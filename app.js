@@ -330,7 +330,7 @@ function avatarMarkup(size="large"){
 }
 function updateAvatar(){["profile-avatar","dashboard-avatar"].forEach(id=>{const el=$(id);if(el)el.innerHTML=avatarMarkup();});}
 function allSessions(){return loadSessions();}
-function completedSessions(){return allSessions().filter(s=>s.completed&&s.result);}
+function completedSessions(){return allSessions().filter(s=>s.completed&&s.result&&s.experienceMode!=="classic");}
 function smartUnlocked(){const sessions=completedSessions();return sessions.length>=3&&sessions.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0)>=30;}
 function getWeakGrammar(){const counts={};completedSessions().forEach(s=>(s.result?.errors||[]).forEach(e=>counts[e.id]=(counts[e.id]||0)+e.count));return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);}
 function renderDashboard(){const level=playerLevel();$("dashboard-greeting").textContent="Bonjour, "+(player.name||"Apprenant")+" !";$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";updateAvatar();}
@@ -358,7 +358,7 @@ function renderProfile(){
  const titles=[{name:"Débutant",ok:true},{name:"Grammar Hunter",ok:completedSessions().length>=3},{name:"N2 Specialist",ok:completedSessions().length>=8}];$("title-gallery").innerHTML=titles.map(x=>'<button class="title-chip '+(player.title===x.name?"selected":"")+'" data-title="'+x.name+'" '+(!x.ok?"disabled":"")+'>'+x.name+(x.ok?"":" · verrouillé")+'</button>').join("");
 }
 function grantSessionRewards(){
- const s=state;if(!s.completed||!s.sessionId)return;
+ const s=state;if(!s.completed||!s.sessionId||s.experienceMode==="classic")return;
  const done=player.completed||[];if(done.includes(s.sessionId))return;
  const answered=Object.keys(s.answers||{}).length,correct=s.result?.score||0;
  player.xp=(player.xp||0)+Math.max(10,correct*2+answered);player.completed=[...done,s.sessionId];savePlayer();
@@ -506,7 +506,7 @@ function renderReview(){
 function startSession(mode="classic",customOrder=null){
   if(DATA.questions.length!==100){alert(t("questionBankError"));return;}
   const lang=state.lang;
-  state={lang:lang,subjectId:"grammar-n2",subjectLabel:"文法 N2",order:customOrder||shuffle(DATA.questions.map((item,index)=>index)),mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  state={lang:lang,experienceMode:getExperienceMode(),subjectId:"grammar-n2",subjectLabel:"文法 N2",order:customOrder||shuffle(DATA.questions.map((item,index)=>index)),mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   if(mode==="timed"){state.timeRemainingMs=300000;state.timeDeadline=Date.now()+state.timeRemainingMs;}
   saveSession();renderQuestion();screen("quiz");setMascot("neutral");
 }
