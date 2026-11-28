@@ -303,16 +303,14 @@ function renderPauseSummary(){
 }
 
 const EXPERIENCE_MODE_KEY="n2-experience-mode-v1";
-function getExperienceMode(){try{return localStorage.getItem(EXPERIENCE_MODE_KEY)||"personalized";}catch(error){return "personalized";}}
-function setExperienceMode(mode){
-  const next=mode==="classic"?"classic":"personalized";
-  try{localStorage.setItem(EXPERIENCE_MODE_KEY,next);}catch(error){}
-  document.querySelectorAll('input[name="experience-mode"]').forEach(input=>input.checked=input.value===next);
-  const status=$("settings-mode-status");if(status)status.textContent=next==="classic"?"Mode classique activé. Tes données de révision sont conservées.":"Expérience personnalisée activée.";
-  return next;
+// La version personnalisée est désormais l'unique expérience du site.
+function getExperienceMode(){return "personalized";}
+function setExperienceMode(){
+  try{localStorage.setItem(EXPERIENCE_MODE_KEY,"personalized");}catch(error){}
+  return "personalized";
 }
-function currentHomeScreen(){return getExperienceMode()==="classic"?"home":"dashboard";}
-function openSettings(){setExperienceMode(getExperienceMode());screen("settings");}
+function currentHomeScreen(){return "dashboard";}
+function openSettings(){screen("settings");}
 
 
 const PLAYER_KEY="n2-player-profile-v1";
@@ -953,10 +951,6 @@ function resumeSession(id){
 
 $("settings-open").addEventListener("click",openSettings);
 $("settings-back").addEventListener("click",()=>screen(currentHomeScreen()));
-document.querySelectorAll('input[name="experience-mode"]').forEach(input=>input.addEventListener("change",()=>{
-  const mode=setExperienceMode(input.value);
-  screen(mode==="classic"?"home":"dashboard");
-}));
 $("dashboard-start").addEventListener("click",()=>{
   state.lang=localStorage.getItem(LANGUAGE_PREF_KEY)||state.lang||"fr";
   $("language-select").value=state.lang;
@@ -1055,7 +1049,7 @@ migrateLegacySave();
 renderReview();
 renderSaves();
 updateHomePandaLine();
-screen(getExperienceMode()==="classic"?"home":(!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language":(!player.setupComplete?"onboarding-intro":"dashboard")));
+screen(!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language":(!player.setupComplete?"onboarding-intro":"dashboard"));
 renderDashboard();
 renderTraining();
 console.info("N631 N2 grammar practice ready",DATA.questions.length,"questions");
