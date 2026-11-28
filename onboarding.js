@@ -218,6 +218,7 @@ function renderProfile(){
  const titles=honoraryTitles();$("title-gallery").innerHTML=titles.map(x=>'<button class="title-chip '+(player.title===x.name?"selected":"")+'" data-title="'+x.name.replace(/"/g,"&quot;")+'" '+(!x.ok?"disabled":"")+' title="'+x.desc.replace(/"/g,"&quot;")+'">'+x.name+'<small>'+x.desc+'</small></button>').join("");
  const floating=document.getElementById("floating-player-avatar");if(floating){const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];floating.textContent=avatar.emoji;}
 }
+window.renderProfile=renderProfile;
 
 
 /* V2 interactions: mode explainer, countdown, player avatar and stats shortcut */
@@ -266,7 +267,6 @@ updateExamCountdown();setInterval(updateExamCountdown,1000);
 $("dashboard-progress-btn").addEventListener("click",()=>screen("progress"));
 $("dashboard-sessions-btn").addEventListener("click",()=>screen("sessions"));
 $("sessions-back").addEventListener("click",()=>screen("dashboard"));
-const sessionsNav=document.querySelector("#mobile-nav button[data-screen=sessions]");if(sessionsNav)sessionsNav.addEventListener("click",()=>screen("sessions"));
 $("dashboard-countdown-btn").addEventListener("click",()=>screen("countdown"));
 $("countdown-back").addEventListener("click",()=>screen("dashboard"));
 function syncFloatingAvatar(){
@@ -275,7 +275,6 @@ function syncFloatingAvatar(){
  const button=document.getElementById("mascot-prank-button");if(button)button.setAttribute("aria-label","Faire réagir "+avatar.name);
 }
 syncFloatingAvatar();setInterval(syncFloatingAvatar,1200);
-document.querySelectorAll("#mobile-nav button[data-screen]").forEach(button=>button.addEventListener("click",()=>screen(button.dataset.screen)));
 
 
 function syncV2GameCopy(){
