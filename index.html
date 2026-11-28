@@ -15,7 +15,7 @@
   gtag('config', 'G-EW2FWT9JTF');
 </script>
 
-<link rel="stylesheet" href="styles.css?v=20261129-v3">
+<link rel="stylesheet" href="styles.css?v=20261129-v4">
 </head>
 <body>
 <div class="grain"></div>
@@ -64,7 +64,7 @@
   <button id="avatar-create-confirm" class="primary-btn onboarding-next" type="button" disabled><span data-onboarding="createPlayer">キャラクターを作成</span><span>→</span></button>
 </section>
 
-<section id="screen-home" class="screen active">
+<section id="screen-home" class="screen">
   <div class="hero home-hero">
     <div class="hero-copy">
       <p class="eyebrow" data-i18n="homeEyebrow">2026年12月9日 · 期末テスト</p>
@@ -104,7 +104,7 @@
 </section>
 
 
-<section id="screen-dashboard" class="screen dashboard-screen">
+<section id="screen-dashboard" class="screen dashboard-screen active">
   <section class="player-summary-card">
     <div id="dashboard-avatar" class="dashboard-avatar" aria-label="Player avatar"></div>
     <div class="player-summary-copy"><p class="eyebrow" data-onboarding="playerCardLabel">PLAYER CARD</p><h1 id="dashboard-greeting">Player</h1><div class="player-level-row"><span id="dashboard-level">Level 1</span><span id="dashboard-xp">0 XP</span></div><div class="player-xp-track"><i id="dashboard-xp-fill"></i></div></div>
@@ -193,11 +193,6 @@
     <label class="settings-field"><span data-onboarding="languageSetting">Langue</span><span class="settings-language-row"><img id="settings-language-flag" class="lang-flag settings-language-flag" src="https://flagcdn.com/w40/fr.png" alt=""><select id="settings-language-select"></select></span></label>
     <label class="settings-field"><span data-onboarding="nickname">Pseudo</span><input id="settings-name-input" maxlength="18" autocomplete="nickname"></label>
     <button id="settings-save-profile" class="primary-btn" type="button" data-onboarding="saveSettings">Enregistrer</button>
-  </div>
-  <div class="settings-card"><div><strong data-onboarding="experienceMode">Expérience du site</strong><p class="muted" data-onboarding="experienceModeDesc">Tu peux revenir à l'interface originale à tout moment.</p></div>
-    <label class="settings-choice"><input type="radio" name="experience-mode" value="personalized"> <span><strong data-onboarding="personalizedMode">Expérience personnalisée</strong><small data-onboarding="personalizedDesc">Personnage, progression, récompenses et statistiques.</small></span></label>
-    <label class="settings-choice"><input type="radio" name="experience-mode" value="classic"> <span><strong data-onboarding="classicMode">Mode classique</strong><small data-onboarding="classicDesc">Interface originale, sans personnage ni gamification.</small></span></label>
-    <p id="settings-mode-status" class="settings-status" aria-live="polite"></p>
   </div>
   <div class="sticky-actions"><button id="settings-back" class="secondary-btn" data-onboarding="back">Retour</button></div>
 </section>
@@ -352,10 +347,10 @@
 </section>
   <button id="mascot-prank-button" class="mascot-prank-button" type="button" aria-label="Ouvrir la fiche personnage" title="Fiche personnage"><span id="floating-player-avatar" aria-hidden="true">★</span></button>
 </main>
-<script src="data.js?v=20261129-v3"></script>
-<script src="question-translations.js?v=20261129-v3"></script>
-<script src="question-explanations.js?v=20261129-v3"></script>
-<script src="app.js?v=20261129-v3"></script>
-<script src="onboarding.js?v=20261129-v3"></script>
+<script src="data.js?v=20261129-v4"></script>
+<script src="question-translations.js?v=20261129-v4"></script>
+<script src="question-explanations.js?v=20261129-v4"></script>
+<script src="app.js?v=20261129-v4"></script>
+<script src="onboarding.js?v=20261129-v4"></script>
 </body>
 </html>

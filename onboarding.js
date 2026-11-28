@@ -26,6 +26,12 @@ be:{introKicker:"期末テスト · 中級1",introTitle:"Падрыхтуйся 
 };
 function copy(){return D[state.lang]||D.en;}
 function tr(key){return copy()[key]||D.en[key]||key;}
+ const FLAG_CODES={"vi":"vn","zh-CN":"cn","zh-TW":"tw","ko":"kr","es":"cl","it":"it","ne":"np","my":"mm","fr":"fr","en":"gb","be":"by"};
+ function updateLanguageFlag(code){
+  const flag=$("settings-language-flag");if(!flag)return;
+  flag.src="https://flagcdn.com/w40/"+(FLAG_CODES[code]||"fr")+".png";
+  flag.alt=(NAMES[code]||code)+" flag";
+ }
 function applyOnboardingTranslations(){
  const dict=copy();
  document.querySelectorAll("[data-onboarding]").forEach(el=>{const key=el.dataset.onboarding;if(dict[key])el.textContent=dict[key];});
@@ -55,10 +61,10 @@ function applyOnboardingTranslations(){
 window.applyOnboardingTranslations=applyOnboardingTranslations;
 function buildLanguageOptions(){
  const grid=$("onboarding-language-grid"),select=$("settings-language-select");
- const flagCode={"zh-CN":"cn","zh-TW":"tw","en":"gb","vi":"vn","ko":"kr","my":"mm","be":"by","es":"cl"};const flag=code=>'<img class="lang-flag" src="https://flagcdn.com/w40/'+(flagCode[code]||code)+'.png" alt="" loading="lazy">';
+ const flag=code=>'<img class="lang-flag" src="https://flagcdn.com/w40/'+(FLAG_CODES[code]||"fr")+'.png" alt="'+(NAMES[code]||code)+' flag" loading="lazy">';
  if(grid)grid.innerHTML=LANGS.map(code=>'<button class="language-choice" type="button" data-onboarding-lang="'+code+'"><span>'+flag(code)+'</span><strong>'+NAMES[code]+'</strong><b>→</b></button>').join("");
  if(select)select.innerHTML=LANGS.map(code=>'<option value="'+code+'">'+NAMES[code]+'</option>').join("");
- const flagEl=$("settings-language-flag");if(flagEl){const code=select?.value||state.lang;const fc={"zh-CN":"cn","zh-TW":"tw","en":"gb","vi":"vn","ko":"kr","my":"mm","be":"by","es":"cl"};flagEl.src="https://flagcdn.com/w40/"+(fc[code]||code)+".png";}
+  updateLanguageFlag(select?.value||state.lang);
 }
 function renderAvatarCatalog(){
  const host=$("avatar-catalog");if(!host)return;
@@ -75,7 +81,7 @@ function selectAvatar(id){
 function renderSettingsValues(){
  const select=$("settings-language-select"),name=$("settings-name-input");
  if(select)select.value=localStorage.getItem(LANGUAGE_PREF_KEY)||state.lang;
- const flagEl=$("settings-language-flag");if(flagEl){const code=select?.value||state.lang;const fc={"zh-CN":"cn","zh-TW":"tw","en":"gb"};flagEl.src="https://flagcdn.com/w40/"+(fc[code]||code)+".png";}
+  updateLanguageFlag(select?.value||state.lang);
  if(name)name.value=player.name||"";
 }
 function chooseLanguage(code){
@@ -100,7 +106,7 @@ $("avatar-create-confirm").addEventListener("click",()=>{
 $("dashboard-profile-btn").addEventListener("click",()=>screen("profile"));
 $("settings-language-select").addEventListener("change",event=>{
  const code=event.target.value;if(!LANGS.includes(code))return;
- const flagEl=$("settings-language-flag");if(flagEl){const fc={"zh-CN":"cn","zh-TW":"tw","en":"gb"};flagEl.src="https://flagcdn.com/w40/"+(fc[code]||code)+".png";}
+  updateLanguageFlag(code);
  state.lang=code;try{localStorage.setItem(LANGUAGE_PREF_KEY,code);}catch(e){}
  $("language-select").value=code;translateUi();applyOnboardingTranslations();renderSettingsValues();trackAnalytics("language_select",{language:code});
 });
@@ -115,7 +121,7 @@ $("settings-open").addEventListener("click",renderSettingsValues);
 if(localStorage.getItem(LANGUAGE_PREF_KEY)&&LANGS.includes(localStorage.getItem(LANGUAGE_PREF_KEY)))state.lang=localStorage.getItem(LANGUAGE_PREF_KEY);
 else state.lang="fr";
 translateUi();applyOnboardingTranslations();renderSettingsValues();updateAvatar();
-const firstScreen=getExperienceMode()==="classic"?"home":(!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language":(!player.setupComplete?"onboarding-intro":"dashboard"));
+const firstScreen=!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language":(!player.setupComplete?"onboarding-intro":"dashboard");
 screen(firstScreen);
 
 function achievementList(){
@@ -212,6 +218,7 @@ function renderProfile(){
  const titles=honoraryTitles();$("title-gallery").innerHTML=titles.map(x=>'<button class="title-chip '+(player.title===x.name?"selected":"")+'" data-title="'+x.name.replace(/"/g,"&quot;")+'" '+(!x.ok?"disabled":"")+' title="'+x.desc.replace(/"/g,"&quot;")+'">'+x.name+'<small>'+x.desc+'</small></button>').join("");
  const floating=document.getElementById("floating-player-avatar");if(floating){const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];floating.textContent=avatar.emoji;}
 }
+window.renderProfile=renderProfile;
 
 
 /* V2 interactions: mode explainer, countdown, player avatar and stats shortcut */
@@ -260,7 +267,6 @@ updateExamCountdown();setInterval(updateExamCountdown,1000);
 $("dashboard-progress-btn").addEventListener("click",()=>screen("progress"));
 $("dashboard-sessions-btn").addEventListener("click",()=>screen("sessions"));
 $("sessions-back").addEventListener("click",()=>screen("dashboard"));
-const sessionsNav=document.querySelector("#mobile-nav button[data-screen=sessions]");if(sessionsNav)sessionsNav.addEventListener("click",()=>screen("sessions"));
 $("dashboard-countdown-btn").addEventListener("click",()=>screen("countdown"));
 $("countdown-back").addEventListener("click",()=>screen("dashboard"));
 function syncFloatingAvatar(){
@@ -269,7 +275,6 @@ function syncFloatingAvatar(){
  const button=document.getElementById("mascot-prank-button");if(button)button.setAttribute("aria-label","Faire réagir "+avatar.name);
 }
 syncFloatingAvatar();setInterval(syncFloatingAvatar,1200);
-document.querySelectorAll("#mobile-nav button[data-screen]").forEach(button=>button.addEventListener("click",()=>screen(button.dataset.screen)));
 
 
 function syncV2GameCopy(){
