@@ -932,6 +932,7 @@ migrateLegacySave();
 renderReview();
 renderSaves();
 updateHomePandaLine();
+screen(currentHomeScreen());
 console.info("N631 N2 grammar practice ready",DATA.questions.length,"questions");
 
 
