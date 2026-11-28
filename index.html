@@ -79,8 +79,8 @@
 
 <section id="screen-dashboard" class="screen dashboard-screen">
   <div class="dashboard-welcome">
-    <div><p class="eyebrow">N2 GRAMMAR PRACTICE</p><h1>Prêt à réviser ?</h1><p class="muted">Progresse à ton rythme, une question à la fois.</p></div>
-    <img src="assets/panda-chibi.svg" alt="Mascotte pixel art" class="dashboard-avatar">
+    <div><p class="eyebrow">N2 GRAMMAR PRACTICE</p><h1 id="dashboard-greeting">Prêt à réviser ?</h1><p class="muted">Progresse à ton rythme, une question à la fois.</p><div class="dashboard-player-line"><span id="dashboard-level">Niveau 1</span><span id="dashboard-xp">0 XP</span></div></div>
+    <div id="dashboard-avatar" class="dashboard-avatar pixel-avatar" aria-label="Ton personnage"></div>
   </div>
   <section class="dashboard-main-card">
     <div class="dashboard-main-copy"><span class="dashboard-kicker">TA PROCHAINE ÉTAPE</span><h2>Une petite session de japonais ?</h2><p>Choisis ta langue d'explication et retrouve les révisions des huit chapitres.</p></div>
@@ -136,8 +136,8 @@
 <section id="screen-settings" class="screen settings-screen">
   <div class="section-heading"><p class="eyebrow">PERSONNALISATION</p><h1>Paramètres</h1><p class="muted">Choisis l'expérience qui te convient. Tes sessions de révision restent conservées.</p></div>
   <div class="settings-card"><div><strong>Expérience du site</strong><p class="muted">Tu peux revenir à l'interface originale à tout moment.</p></div>
-    <label class="settings-choice"><input type="radio" name="experience-mode" value="personalized"> <span><strong>Expérience personnalisée</strong><small>Dashboard et fonctionnalités de progression (en cours de déploiement).</small></span></label>
-    <label class="settings-choice"><input type="radio" name="experience-mode" value="classic"> <span><strong>Mode classique</strong><small>Interface originale, sans personnage ni gamification.</small></span></label>
+    <label class="settings-choice"><input type="radio" name="experience-mode" value="personalized"> <span><strong>Expérience personnalisée</strong><small>Avatar, progression, récompenses et statistiques.</small></span></label>
+    <label class="settings-choice"><input type="radio" name="experience-mode" value="classic"> <span><strong>Mode classique</strong><small>Retrouver le site original, sans personnage ni gamification.</small></span></label>
     <p id="settings-mode-status" class="settings-status" aria-live="polite"></p>
   </div>
   <div class="sticky-actions"><button id="settings-back" class="secondary-btn">Retour</button></div>
