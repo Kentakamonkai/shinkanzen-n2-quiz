@@ -652,7 +652,7 @@ function getBrowserPandaLanguage(){
 function updateHomePandaLine(){
   const language=getBrowserPandaLanguage();
   const line=HOME_PANDA_LINES[language]||HOME_PANDA_LINES.en;
-  const el=$("home-panda-message"),caption=$(".home-panda-caption");
+  const el=$("home-panda-message"),caption=document.querySelector(".home-panda-caption");
   if(el)el.textContent=line;
   if(caption)caption.textContent=line;
 }
