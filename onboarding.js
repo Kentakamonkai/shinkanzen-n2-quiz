@@ -390,35 +390,31 @@ window.renderProfile=renderProfile;
 
 /* V2 interactions: mode explainer, countdown, player avatar and stats shortcut */
 function showGameExplanation(mode){
- const names={classic:"Révision classique",boss:"Boss",survival:"Survival",smart:"Smart Review",timed:"Time Attack"};
- const details={
- classic:"Réponds aux 100 questions de grammaire N2. Tu peux avancer à ton rythme et consulter les explications.",
- boss:"Un défi qui mélange plusieurs matières dans un seul test. Pour le moment, la banque disponible est la grammaire N2.",
- survival:"Le Survival contient 100 questions et s’arrête à ta première mauvaise réponse ou question passée. Pour un perfect clear, tu dois réussir les 100 questions sans erreur ni passage : tu gagnes alors un bonus spécial garanti de +100 XP, en plus des XP habituels. Le bonus de série vaut +2 XP toutes les 5 bonnes réponses (maximum +20 XP).",
- smart:smartUnlocked()?"Une sélection de questions basée sur les notions qui te posent le plus de difficultés.":"Ce mode cible tes points faibles. Il se débloque après 3 sessions terminées et 30 réponses.",
- timed:"Tu disposes de 5 minutes pour répondre au maximum de questions. Choisis une matière ou le mode tout mélangé. Les matières N3, vocabulaire et kanji seront activées quand leurs banques seront disponibles."
- };
- let backdrop=document.getElementById("game-explain-backdrop");
- if(!backdrop){backdrop=document.createElement("div");backdrop.id="game-explain-backdrop";backdrop.className="game-explain-backdrop";backdrop.innerHTML='<section class="game-explain-card" role="dialog" aria-modal="true" aria-labelledby="game-explain-title"><p class="eyebrow">MODE DE JEU // RÈGLES XP</p><h2 id="game-explain-title"></h2><p id="game-explain-desc"></p><div id="time-subject-wrap"></div><p class="game-xp-detail">XP : +8 par bonne réponse. Boss et Smart Review : +15 XP. Time Attack : +15 XP si tu atteins 70 % de bonnes réponses. Survival : +2 XP par tranche de 5 bonnes réponses (maximum +20 XP). Perfect clear Survival : +100 XP garantis si les 100 questions sont réussies sans erreur ni passage ; ce bonus spécial s’ajoute au plafond quotidien standard. Bonus de fin : +5 XP à partir de 10 réponses comptabilisées. Bonus « session parfaite » : +10 XP si tu as au moins 10 réponses, toutes justes et aucune question passée. Aucun XP n’est retiré pour les indices ou le 50/50. Plafond standard : 250 XP par jour, hors bonus spécial de perfect clear Survival. Les niveaux commencent à 50 XP, puis chaque palier demande 25 XP de plus que le précédent.</p><div class="game-explain-actions"><button type="button" class="secondary-btn" id="game-explain-cancel">Retour</button><button type="button" class="primary-btn" id="game-explain-start">Commencer</button></div></section>';
-  document.body.appendChild(backdrop);
- }
- backdrop.querySelector("#game-explain-title").textContent=names[mode]||mode;
- backdrop.querySelector("#game-explain-desc").textContent=details[mode]||"Choisis ton défi.";
- const wrap=backdrop.querySelector("#time-subject-wrap");
- wrap.innerHTML=mode==="timed"||mode==="boss"?'<label>Choisis ton contenu<select id="time-subject"><option value="mixed">Tout mélangé</option><option value="grammar-n2">Grammaire N2</option><option disabled>Grammaire N3 — bientôt disponible</option><option disabled>Vocabulaire — bientôt disponible</option><option disabled>漢字 — bientôt disponible</option></select></label>':"";
- backdrop.classList.remove("hidden");
- backdrop.querySelector("#game-explain-cancel").onclick=()=>backdrop.classList.add("hidden");
- backdrop.querySelector("#game-explain-start").onclick=()=>{
-  backdrop.classList.add("hidden");
-  if(mode==="smart"){
-   if(!smartUnlocked()){alert("Smart Review se débloque après 3 sessions terminées et 30 réponses.");return;}
-   const weak=getWeakGrammar(),subset=DATA.questions.map((q,i)=>weak.includes(q.grammar)?i:-1).filter(i=>i>=0);
-   if(!subset.length){alert("Continue quelques sessions pour identifier tes points faibles.");return;}startSession("smart",subset);
-  }else if(mode==="boss")startSession("boss",shuffle(DATA.questions.map((_,i)=>i)).slice(0,20));
-  else if(mode==="timed")startSession("timed",shuffle(DATA.questions.map((_,i)=>i)));
-  else if(mode==="classic")startSession("classic");
-  else startSession(mode,shuffle(DATA.questions.map((_,i)=>i)));
- };
+  const names={classic:pageText("modeClassicTitle"),boss:pageText("modeBossTitle"),survival:pageText("modeSurvivalTitle"),smart:pageText("modeSmartTitle"),timed:pageText("modeTimedTitle")};
+  const details={classic:pageText("modeClassicDesc"),boss:pageText("modeBossDesc"),survival:pageText("modeSurvivalDesc"),smart:smartUnlocked()?pageText("modeSmartDesc"):pageText("modeSmartLocked"),timed:pageText("modeTimedDesc")};
+  let backdrop=document.getElementById("game-explain-backdrop");
+  if(!backdrop){backdrop=document.createElement("div");backdrop.id="game-explain-backdrop";backdrop.className="game-explain-backdrop";backdrop.innerHTML='<section class="game-explain-card" role="dialog" aria-modal="true" aria-labelledby="game-explain-title"><p class="eyebrow" id="game-explain-kicker"></p><h2 id="game-explain-title"></h2><p id="game-explain-desc"></p><div id="time-subject-wrap"></div><p class="game-xp-detail" id="game-explain-xp"></p><div class="game-explain-actions"><button type="button" class="secondary-btn" id="game-explain-cancel"></button><button type="button" class="primary-btn" id="game-explain-start"></button></div></section>';document.body.appendChild(backdrop);}
+  backdrop.querySelector("#game-explain-kicker").textContent=pageText("gameExplainKicker");
+  backdrop.querySelector("#game-explain-title").textContent=names[mode]||mode;
+  backdrop.querySelector("#game-explain-desc").textContent=details[mode]||pageText("gameChooseChallenge");
+  backdrop.querySelector("#game-explain-xp").textContent=pageText("gameXpRules");
+  backdrop.querySelector("#game-explain-cancel").textContent=pageText("gameBack");
+  backdrop.querySelector("#game-explain-start").textContent=pageText("gameStart");
+  const wrap=backdrop.querySelector("#time-subject-wrap");
+  wrap.innerHTML=mode==="timed"||mode==="boss"?'<label>'+pageText("gameChooseContent")+'<select id="time-subject"><option value="mixed">'+pageText("gameMixed")+'</option><option value="grammar-n2">'+pageText("gameGrammarN2")+'</option><option disabled>'+pageText("gameN3Coming")+'</option><option disabled>'+pageText("gameVocabComing")+'</option><option disabled>'+pageText("gameKanjiComing")+'</option></select></label>':"";
+  backdrop.classList.remove("hidden");
+  backdrop.querySelector("#game-explain-cancel").onclick=()=>backdrop.classList.add("hidden");
+  backdrop.querySelector("#game-explain-start").onclick=()=>{
+   backdrop.classList.add("hidden");
+   if(mode==="smart"){
+    if(!smartUnlocked()){alert(pageText("smartLockedAlert"));return;}
+    const weak=getWeakGrammar(),subset=DATA.questions.map((q,i)=>weak.includes(q.grammar)?i:-1).filter(i=>i>=0);
+    if(!subset.length){alert(pageText("smartMoreSessionsAlert"));return;}startSession("smart",subset);
+   }else if(mode==="boss")startSession("boss",shuffle(DATA.questions.map((_,i)=>i)).slice(0,20));
+   else if(mode==="timed")startSession("timed",shuffle(DATA.questions.map((_,i)=>i)));
+   else if(mode==="classic")startSession("classic");
+   else startSession(mode,shuffle(DATA.questions.map((_,i)=>i)));
+  };
 }
 document.addEventListener("click",event=>{
  const game=event.target.closest(".game-card[data-mode],.mode-card[data-mode]");
@@ -428,7 +424,7 @@ function updateExamCountdown(){
  const target=new Date("2026-12-09T13:30:00+09:00").getTime(),remaining=target-Date.now();
  const values={days:Math.floor(Math.max(0,remaining)/86400000),hours:Math.floor(Math.max(0,remaining)%86400000/3600000),minutes:Math.floor(Math.max(0,remaining)%3600000/60000),seconds:Math.floor(Math.max(0,remaining)%60000/1000)};
  Object.entries(values).forEach(([key,value])=>{const el=document.querySelector('[data-countdown="'+key+'"]');if(el)el.textContent=String(value).padStart(2,"0");});
- const box=document.getElementById("exam-countdown");if(box&&remaining<=0)box.innerHTML="<strong>TEST TIME</strong><p>Bonne chance !</p>";
+ const box=document.getElementById("exam-countdown");if(box&&remaining<=0)box.innerHTML="<strong>"+pageText("countdownDone")+"</strong><p>"+pageText("countdownGoodLuck")+"</p>";
 }
 updateExamCountdown();setInterval(updateExamCountdown,1000);
 $("dashboard-progress-btn").addEventListener("click",()=>screen("progress"));
