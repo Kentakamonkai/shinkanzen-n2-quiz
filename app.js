@@ -402,6 +402,7 @@ function grantSessionRewards(){
  const answered=Object.keys(s.answers||{}).length,correct=s.result?.score||0,mode=s.mode||"classic";
  const modeBonus={boss:15,smart:15,timed:correct>=Math.ceil(answered*.7)?15:0,survival:Math.min(20,Math.floor(correct/5)*2)}[mode]||0;
  const completionBonus=answered>=10?5:0,perfectBonus=answered>=10&&correct===answered?10:0;
+ if(mode==="classic")return; // XP is earned through the mini-games only.
  const earned=addExperience(correct*8+modeBonus+completionBonus+perfectBonus);
  player.lastSessionXP=earned;player.completed=[...done,s.sessionId];savePlayer();
 }
