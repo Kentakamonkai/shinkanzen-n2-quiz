@@ -25,6 +25,7 @@
     <span class="brand-mark">文</span>
     <span><strong data-i18n="brandTitle">期末テスト対策</strong><small data-i18n="brandSubtitle">N631クラス · 2026年12月9日</small></span>
   </a>
+  <button id="settings-open" class="home-nav-btn" type="button">Paramètres</button>
   <button id="feedback-nav-btn" class="home-nav-btn" type="button" data-feedback-i18n="link">Avis</button>
   <button id="global-home-btn" class="home-nav-btn" type="button" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg><span data-i18n="home">Home</span></button>
 </header>
@@ -75,6 +76,34 @@
   <p class="feedback-privacy" data-feedback-i18n="privacy">Le site utilise Google Analytics pour mesurer les visites et la langue choisie. Google peut utiliser des identifiants de navigateur pour établir les statistiques de fréquentation.</p>
 </section>
 
+
+<section id="screen-dashboard" class="screen dashboard-screen">
+  <div class="dashboard-welcome">
+    <div><p class="eyebrow">N2 GRAMMAR PRACTICE</p><h1>Prêt à réviser ?</h1><p class="muted">Progresse à ton rythme, une question à la fois.</p></div>
+    <img src="assets/panda-chibi.svg" alt="Mascotte pixel art" class="dashboard-avatar">
+  </div>
+  <section class="dashboard-main-card">
+    <div class="dashboard-main-copy"><span class="dashboard-kicker">TA PROCHAINE ÉTAPE</span><h2>Une petite session de japonais ?</h2><p>Choisis ta langue d'explication et retrouve les révisions des huit chapitres.</p></div>
+    <label class="select-wrap dashboard-language"><span>Langue des explications</span><select id="dashboard-language-select">
+      <option value="vi">Tiếng Việt</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文（台灣）</option><option value="ko">한국어</option><option value="es">Español</option><option value="it">Italiano</option><option value="ne">नेपाली</option><option value="my">မြန်မာ</option><option value="fr" selected>Français</option><option value="en">English</option><option value="be">Беларуская</option>
+    </select></label>
+    <button id="dashboard-start" class="primary-btn">Commencer une révision <span>→</span></button>
+  </section>
+  <section class="dashboard-shortcuts">
+    <button id="dashboard-training" class="dashboard-shortcut"><span class="shortcut-icon">文</span><span><strong>Entraînement</strong><small>Chapitres et grammaire</small></span><b>›</b></button>
+    <button id="dashboard-progress" class="dashboard-shortcut"><span class="shortcut-icon">↗</span><span><strong>Ma progression</strong><small>Retrouver mes sessions</small></span><b>›</b></button>
+  </section>
+  <p class="dashboard-footnote">Une interface simple pour apprendre sans pression.</p>
+</section>
+<section id="screen-settings" class="screen settings-screen">
+  <div class="section-heading"><p class="eyebrow">PERSONNALISATION</p><h1>Paramètres</h1><p class="muted">Choisis l'expérience qui te convient. Tes sessions de révision restent conservées.</p></div>
+  <div class="settings-card"><div><strong>Expérience du site</strong><p class="muted">Tu peux revenir à l'interface originale à tout moment.</p></div>
+    <label class="settings-choice"><input type="radio" name="experience-mode" value="personalized"> <span><strong>Expérience personnalisée</strong><small>Dashboard et fonctionnalités de progression (en cours de déploiement).</small></span></label>
+    <label class="settings-choice"><input type="radio" name="experience-mode" value="classic"> <span><strong>Mode classique</strong><small>Interface originale, sans personnage ni gamification.</small></span></label>
+    <p id="settings-mode-status" class="settings-status" aria-live="polite"></p>
+  </div>
+  <div class="sticky-actions"><button id="settings-back" class="secondary-btn">Retour</button></div>
+</section>
 
 <section id="screen-feedback" class="screen feedback-screen">
   <div class="section-heading">
