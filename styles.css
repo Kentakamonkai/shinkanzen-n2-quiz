@@ -855,6 +855,8 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 @media(max-width:580px){.mode-stat-grid{grid-template-columns:1fr 1fr}.weak-grammar{align-items:flex-start}}
 
 /* V3: readable progress dashboard and dedicated saved-session archive */
+.topbar-spacer{display:none!important}
+.topbar{grid-template-columns:minmax(0,1fr) auto auto!important}
 .progress-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .progress-kpis article{background:#fff;border:1px solid #e4e9f0;border-radius:15px;padding:17px;display:grid;gap:7px;min-width:0}
 .progress-kpis article>span{font-size:11px;color:#6c7a8c;font-weight:650}
