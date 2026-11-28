@@ -170,6 +170,20 @@ gameChooseContent:"Выберы змест",gameMixed:"Усё разам",gameGr
 sessionsErrorTitle:"Падрабязнасці памылак",sessionsNotAnswered:"Без адказу",sessionsUnavailable:"Адказ недаступны",sessionsYourAnswer:"Твой адказ:",sessionsCorrectAnswer:"Правільны адказ:",sessionsNoErrors:"У гэтай сесіі няма памылак.",sessionsProvisional:"папярэдні вынік",sessionsAccuracyProvisional:"папярэдняя дакладнасць",sessionsQuestions:"пытанняў",sessionsPerfect:"Ідэальная сесія"
 }
 };
+const PAGE_TEXT_EXTRA={
+fr:{trainingEyebrow:"APPRENTISSAGE",progressStartedSuffix:"sessions commencées",chapterPrefix:"Chapitre"},
+en:{trainingEyebrow:"TRAINING",progressStartedSuffix:"sessions started",chapterPrefix:"Chapter"},
+vi:{trainingEyebrow:"LUYỆN TẬP",progressStartedSuffix:"buổi đã bắt đầu",chapterPrefix:"Bài"},
+"zh-CN":{trainingEyebrow:"练习",progressStartedSuffix:"次已开始的练习",chapterPrefix:"第"},
+"zh-TW":{trainingEyebrow:"練習",progressStartedSuffix:"次已開始的練習",chapterPrefix:"第"},
+ko:{trainingEyebrow:"학습",progressStartedSuffix:"개의 시작한 세션",chapterPrefix:"제"},
+es:{trainingEyebrow:"ENTRENAMIENTO",progressStartedSuffix:"sesiones iniciadas",chapterPrefix:"Capítulo"},
+it:{trainingEyebrow:"ALLENAMENTO",progressStartedSuffix:"sessioni iniziate",chapterPrefix:"Capitolo"},
+ne:{trainingEyebrow:"अभ्यास",progressStartedSuffix:"सुरु भएका सत्र",chapterPrefix:"पाठ"},
+my:{trainingEyebrow:"လေ့ကျင့်မှု",progressStartedSuffix:"စတင်ထားသော လေ့လာမှုများ",chapterPrefix:"အခန်း"},
+be:{trainingEyebrow:"НАВУЧАННЕ",progressStartedSuffix:"пачатых сесій",chapterPrefix:"Раздзел"}
+};
+Object.keys(PAGE_TEXT_EXTRA).forEach(lang=>Object.assign(PAGE_TEXT[lang],PAGE_TEXT_EXTRA[lang]));
 function pageText(key){const lang=PAGE_TEXT[state.lang]||PAGE_TEXT.en;return lang[key]||PAGE_TEXT.en[key]||key;}
 window.pageText=pageText;
 
