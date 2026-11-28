@@ -15,7 +15,7 @@
   gtag('config', 'G-EW2FWT9JTF');
 </script>
 
-<link rel="stylesheet" href="styles.css?v=20261129-21">
+<link rel="stylesheet" href="styles.css?v=20261129-redesign1">
 </head>
 <body>
 <div class="grain"></div>
@@ -25,6 +25,7 @@
     <span class="brand-mark">文</span>
     <span><strong data-i18n="brandTitle">期末テスト対策</strong><small data-i18n="brandSubtitle">N631クラス · 2026年12月9日</small></span>
   </a>
+  <button id="settings-open" class="home-nav-btn" type="button">Paramètres</button>
   <button id="feedback-nav-btn" class="home-nav-btn" type="button" data-feedback-i18n="link">Avis</button>
   <button id="global-home-btn" class="home-nav-btn" type="button" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg><span data-i18n="home">Home</span></button>
 </header>
@@ -75,6 +76,78 @@
   <p class="feedback-privacy" data-feedback-i18n="privacy">Le site utilise Google Analytics pour mesurer les visites et la langue choisie. Google peut utiliser des identifiants de navigateur pour établir les statistiques de fréquentation.</p>
 </section>
 
+
+<section id="screen-dashboard" class="screen dashboard-screen">
+  <div class="dashboard-welcome">
+    <div><p class="eyebrow">N2 GRAMMAR PRACTICE</p><h1 id="dashboard-greeting">Prêt à réviser ?</h1><p class="muted">Progresse à ton rythme, une question à la fois.</p><div class="dashboard-player-line"><span id="dashboard-level">Niveau 1</span><span id="dashboard-xp">0 XP</span></div></div>
+    <div id="dashboard-avatar" class="dashboard-avatar pixel-avatar" aria-label="Ton personnage"></div>
+  </div>
+  <section class="dashboard-main-card">
+    <div class="dashboard-main-copy"><span class="dashboard-kicker">TA PROCHAINE ÉTAPE</span><h2>Une petite session de japonais ?</h2><p>Choisis ta langue d'explication et retrouve les révisions des huit chapitres.</p></div>
+    <label class="select-wrap dashboard-language"><span>Langue des explications</span><select id="dashboard-language-select">
+      <option value="vi">Tiếng Việt</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文（台灣）</option><option value="ko">한국어</option><option value="es">Español</option><option value="it">Italiano</option><option value="ne">नेपाली</option><option value="my">မြန်မာ</option><option value="fr" selected>Français</option><option value="en">English</option><option value="be">Беларуская</option>
+    </select></label>
+    <button id="dashboard-start" class="primary-btn">Commencer une révision <span>→</span></button>
+  </section>
+  <section class="dashboard-shortcuts">
+    <button id="dashboard-training" class="dashboard-shortcut"><span class="shortcut-icon">文</span><span><strong>Entraînement</strong><small>Chapitres et grammaire</small></span><b>›</b></button>
+  </section>
+  <section class="daily-mission-card">
+    <div class="daily-mission-heading"><span class="mission-icon">✦</span><div><strong>Défi du jour</strong><small>Répondre à 10 questions</small></div><span id="daily-mission-count">0/10</span></div>
+    <div class="daily-mission-track"><i id="daily-mission-fill"></i></div>
+    <p id="daily-mission-status">Une petite session suffit pour avancer.</p>
+    <button id="daily-mission-start" type="button">Voir les entraînements →</button>
+  </section>
+  <p class="dashboard-footnote">Une interface simple pour apprendre sans pression.</p>
+</section>
+<section id="screen-training" class="screen app-page">
+  <div class="section-heading"><p class="eyebrow">APPRENTISSAGE</p><h1 id="training-heading">Entraînement</h1><p class="muted" id="training-intro">Choisis la façon dont tu veux pratiquer aujourd'hui.</p></div>
+  <div class="mode-list">
+    <button class="mode-card" data-mode="classic"><span class="mode-symbol">文</span><span><strong>Révision classique</strong><small>Les 100 questions des huit chapitres.</small></span><b>›</b></button>
+    <button class="mode-card" data-mode="boss"><span class="mode-symbol">★</span><span><strong>Boss mode</strong><small>20 questions mélangées pour tester tes acquis.</small></span><b>›</b></button>
+    <button class="mode-card" data-mode="survival"><span class="mode-symbol">∞</span><span><strong>Survival</strong><small>Continue jusqu'à ta première erreur.</small></span><b>›</b></button>
+    <button class="mode-card" data-mode="smart"><span class="mode-symbol">◎</span><span><strong>Smart Review</strong><small id="smart-mode-description">Un entraînement ciblé sur tes points faibles.</small><b id="smart-lock">🔒</b></span></button>
+    <button class="mode-card" data-mode="timed"><span class="mode-symbol">◷</span><span><strong>Time Attack</strong><small>10 questions, 5 minutes. Fais le meilleur score possible.</small></span><b>›</b></button>
+  </div>
+  <div class="sticky-actions"><button id="training-back" class="secondary-btn">Retour</button></div>
+</section>
+<section id="screen-progress" class="screen app-page">
+  <div class="section-heading"><p class="eyebrow">TON PARCOURS</p><h1 id="progress-heading">Progression</h1><p class="muted">Tes efforts, session après session.</p></div>
+  <div class="progress-overview" id="progress-overview"></div>
+  <section class="progress-panel"><h2>Calendrier d'activité</h2><div id="activity-calendar" class="activity-calendar"></div></section>
+  <section class="progress-panel"><h2>Journal d'entraînement</h2><div id="training-journal" class="training-journal"></div></section>
+</section>
+<section id="screen-profile" class="screen app-page">
+  <div class="section-heading"><p class="eyebrow">TON ESPACE</p><h1 id="profile-heading">Profil</h1><p class="muted" id="profile-intro">Personnalise ton personnage et consulte tes récompenses.</p></div>
+  <div class="profile-card"><div id="profile-avatar" class="pixel-avatar" aria-label="Aperçu du personnage"></div><div class="profile-identity"><h2 id="profile-name">Apprenant</h2><p id="profile-title">Débutant</p><strong id="profile-level">Niveau 1</strong><div class="xp-track"><i id="profile-xp-bar"></i></div><small id="profile-xp-text">0 / 100 XP</small></div></div>
+  <section class="progress-panel"><div class="panel-heading"><h2>Personnaliser le personnage</h2><button id="avatar-edit-toggle" class="text-btn">Modifier</button></div>
+    <div id="avatar-editor" class="avatar-editor hidden">
+      <label>Nom du personnage<input id="avatar-name" maxlength="18" placeholder="Ton pseudo"></label>
+      <label>Coiffure<select id="avatar-hair"><option value="dark">Brun</option><option value="black">Noir</option><option value="blond">Blond</option><option value="blue">Bleu</option></select></label>
+      <label>Tenue<select id="avatar-outfit"><option value="blue">Bleu</option><option value="navy">Bleu marine</option><option value="mint">Vert menthe</option><option value="gray">Gris</option></select></label>
+      <label>Teint<select id="avatar-skin"><option value="light">Clair</option><option value="medium">Médium</option><option value="deep">Foncé</option></select></label>
+      <label>Accessoire<select id="avatar-accessory"><option value="none">Aucun</option><option value="glasses">Lunettes</option><option value="cap">Casquette</option></select></label>
+      <button id="avatar-save" class="primary-btn">Enregistrer le personnage</button>
+    </div>
+  </section>
+  <section class="progress-panel"><div class="panel-heading"><h2>Succès et badges</h2><span id="achievement-count" class="muted"></span></div><div id="achievement-gallery" class="achievement-gallery"></div></section>
+  <section class="progress-panel"><h2>Titres honorifiques</h2><div id="title-gallery" class="title-gallery"></div></section>
+</section>
+<nav id="mobile-nav" class="mobile-nav" aria-label="Navigation principale">
+  <button data-screen="dashboard" class="active"><span>⌂</span><small>Accueil</small></button>
+  <button data-screen="training"><span>文</span><small>Training</small></button>
+  <button data-screen="progress"><span>↗</span><small>Progression</small></button>
+  <button data-screen="profile"><span>◉</span><small>Profil</small></button>
+</nav>
+<section id="screen-settings" class="screen settings-screen">
+  <div class="section-heading"><p class="eyebrow">PERSONNALISATION</p><h1>Paramètres</h1><p class="muted">Choisis l'expérience qui te convient. Tes sessions de révision restent conservées.</p></div>
+  <div class="settings-card"><div><strong>Expérience du site</strong><p class="muted">Tu peux revenir à l'interface originale à tout moment.</p></div>
+    <label class="settings-choice"><input type="radio" name="experience-mode" value="personalized"> <span><strong>Expérience personnalisée</strong><small>Avatar, progression, récompenses et statistiques.</small></span></label>
+    <label class="settings-choice"><input type="radio" name="experience-mode" value="classic"> <span><strong>Mode classique</strong><small>Retrouver le site original, sans personnage ni gamification.</small></span></label>
+    <p id="settings-mode-status" class="settings-status" aria-live="polite"></p>
+  </div>
+  <div class="sticky-actions"><button id="settings-back" class="secondary-btn">Retour</button></div>
+</section>
 
 <section id="screen-feedback" class="screen feedback-screen">
   <div class="section-heading">
@@ -226,9 +299,9 @@
 </section>
   <button id="mascot-prank-button" class="mascot-prank-button" type="button" aria-label="パンダをタップして遊ぶ" title="Tap the panda for a surprise"><img src="assets/panda-chibi.svg" alt=""></button>
 </main>
-<script src="data.js?v=20261129-21"></script>
-<script src="question-translations.js?v=20261129-21"></script>
-<script src="question-explanations.js?v=20261129-21"></script>
-<script src="app.js?v=20261129-21"></script>
+<script src="data.js?v=20261129-redesign1"></script>
+<script src="question-translations.js?v=20261129-redesign1"></script>
+<script src="question-explanations.js?v=20261129-redesign1"></script>
+<script src="app.js?v=20261129-redesign1"></script>
 </body>
 </html>

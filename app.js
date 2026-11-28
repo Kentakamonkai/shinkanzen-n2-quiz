@@ -301,13 +301,101 @@ function renderPauseSummary(){
   if(answeredEl)answeredEl.textContent=answered+"/100";
   if(fiftyEl)fiftyEl.textContent=String(fifties);
 }
+
+const EXPERIENCE_MODE_KEY="n2-experience-mode-v1";
+function getExperienceMode(){try{return localStorage.getItem(EXPERIENCE_MODE_KEY)||"personalized";}catch(error){return "personalized";}}
+function setExperienceMode(mode){
+  const next=mode==="classic"?"classic":"personalized";
+  try{localStorage.setItem(EXPERIENCE_MODE_KEY,next);}catch(error){}
+  document.querySelectorAll('input[name="experience-mode"]').forEach(input=>input.checked=input.value===next);
+  const status=$("settings-mode-status");if(status)status.textContent=next==="classic"?"Mode classique activé. Tes données de révision sont conservées.":"Expérience personnalisée activée.";
+  return next;
+}
+function currentHomeScreen(){return getExperienceMode()==="classic"?"home":"dashboard";}
+function openSettings(){setExperienceMode(getExperienceMode());screen("settings");}
+
+
+const PLAYER_KEY="n2-player-profile-v1";
+const PLAYER_DEFAULT={name:"Apprenant",hair:"dark",outfit:"blue",skin:"light",accessory:"none",xp:0,completed:[],earned:[],title:"Débutant",setupComplete:false};
+function loadPlayer(){try{return {...PLAYER_DEFAULT,...JSON.parse(localStorage.getItem(PLAYER_KEY)||"{}")};}catch(error){return {...PLAYER_DEFAULT};}}
+let player=loadPlayer(),activeMode="classic",modeTimer=null;
+function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}}
+function playerLevel(){let level=1,xp=player.xp||0;while(xp>=level*100){xp-=level*100;level++;}return {level,within:xp,needed:level*100};}
+function avatarMarkup(size="large"){
+ const skin={light:"#f1c7a5",medium:"#c98f69",deep:"#80523d"}[player.skin]||"#f1c7a5";
+ const hair={dark:"#59402f",black:"#20232d",blond:"#d4ad52",blue:"#3979c9"}[player.hair]||"#59402f";
+ const outfit={blue:"#3979d8",navy:"#273b63",mint:"#61a995",gray:"#778294"}[player.outfit]||"#3979d8";
+ const accessory=player.accessory==="glasses"?'<rect x="35" y="42" width="30" height="8" fill="none" stroke="#26364f" stroke-width="3"/><rect x="49" y="44" width="4" height="2" fill="#26364f"/>':player.accessory==="cap"?'<rect x="28" y="19" width="44" height="8" fill="#2674ee"/><rect x="25" y="26" width="50" height="5" fill="#185ac4"/>':"";
+ return '<svg class="avatar-svg '+size+'" viewBox="0 0 100 112" role="img" aria-label="Personnage pixel art"><rect x="19" y="78" width="62" height="30" fill="'+outfit+'"/><rect x="27" y="28" width="46" height="48" fill="'+skin+'"/><rect x="24" y="22" width="52" height="16" fill="'+hair+'"/><rect x="19" y="30" width="12" height="25" fill="'+hair+'"/><rect x="69" y="30" width="12" height="25" fill="'+hair+'"/><rect x="35" y="43" width="7" height="7" fill="#26364f"/><rect x="59" y="43" width="7" height="7" fill="#26364f"/><rect x="44" y="61" width="13" height="4" fill="#9c5b55"/>'+accessory+'<rect x="15" y="83" width="70" height="25" fill="'+outfit+'"/><rect x="43" y="78" width="14" height="12" fill="'+skin+'"/></svg>';
+}
+function updateAvatar(){["profile-avatar","dashboard-avatar"].forEach(id=>{const el=$(id);if(el)el.innerHTML=avatarMarkup();});}
+function allSessions(){return loadSessions();}
+function completedSessions(){return allSessions().filter(s=>s.completed&&s.result&&s.experienceMode!=="classic");}
+function smartUnlocked(){const sessions=completedSessions();return sessions.length>=3&&sessions.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0)>=30;}
+function getWeakGrammar(){const counts={};completedSessions().forEach(s=>(s.result?.errors||[]).forEach(e=>counts[e.id]=(counts[e.id]||0)+e.count));return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);}
+function localDateKey(date){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");}
+function renderDashboard(){
+ const today=localDateKey(new Date()),sessions=allSessions().filter(s=>s.experienceMode!=="classic"&&s.createdAt&&localDateKey(new Date(s.createdAt))===today);
+ const answered=sessions.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),goal=Math.min(10,answered);
+ if(answered>=10&&player.dailyRewardDate!==today){player.xp=(player.xp||0)+20;player.dailyRewardDate=today;savePlayer();}
+ const level=playerLevel();$("dashboard-greeting").textContent="Bonjour, "+(player.name||"Apprenant")+" !";$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";updateAvatar();
+ $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?"Défi terminé · +20 XP gagnés":"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
+}
+function renderTraining(){const lock=$("smart-lock"),desc=$("smart-mode-description");if(lock)lock.textContent=smartUnlocked()?"›":"🔒";if(desc)desc.textContent=smartUnlocked()?"Tes notions les moins maîtrisées, sélectionnées à partir de tes sessions.":"Débloqué après 3 sessions terminées et 30 réponses.";}
+function renderProgress(){
+ const sessions=allSessions(),done=completedSessions(),answers=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0),accuracy=answers?Math.round(correct/answers*100):0;
+ $("progress-overview").innerHTML='<div class="progress-stats"><article><strong>'+done.length+'</strong><small>Sessions terminées</small></article><article><strong>'+accuracy+'%</strong><small>Réussite globale</small></article><article><strong>'+answers+'</strong><small>Réponses données</small></article></div>';
+ const dates={};const localKey=date=>date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");sessions.forEach(s=>{const stamp=s.createdAt||s.updatedAt;if(stamp){const k=localKey(new Date(stamp));dates[k]=(dates[k]||0)+1;}});
+ const today=new Date(),start=new Date(today.getFullYear(),today.getMonth(),1),first=(start.getDay()+6)%7,days=new Date(today.getFullYear(),today.getMonth()+1,0).getDate();
+ let cells=Array(first).fill('<i class="empty"></i>');for(let d=1;d<=days;d++){const key=localKey(new Date(today.getFullYear(),today.getMonth(),d)),n=dates[key]||0;cells.push('<i class="day level-'+Math.min(n,4)+'">'+d+'</i>');}
+ $("activity-calendar").innerHTML='<div class="calendar-heading">'+today.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})+'</div><div class="calendar-grid">'+["L","M","M","J","V","S","D"].map(x=>'<b>'+x+'</b>').join("")+cells.join("")+'</div>';
+ $("training-journal").innerHTML=sessions.length?sessions.slice(0,12).map(s=>'<article class="journal-row"><span>'+new Date(s.createdAt||s.updatedAt).toLocaleDateString("fr-FR")+'</span><strong>'+(s.modeLabel||"Révision classique")+'</strong><small>'+(s.result?s.result.score+"/100":Object.keys(s.answers||{}).length+" réponses")+'</small></article>').join(""):'<p class="muted">Tes premières sessions apparaîtront ici.</p>';
+}
+function achievementList(){
+ const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),perfect=done.some(s=>s.result?.score===100),chapters=new Set(done.flatMap(s=>(s.result?.chapters||[]).filter(c=>c.answered>0).map(c=>c.ch)));
+ return [{id:"first",name:"Premier pas",desc:"Terminer une première session",ok:done.length>=1,icon:"✦"},{id:"hundred",name:"Centenaire",desc:"Répondre à 100 questions",ok:total>=100,icon:"百"},{id:"perfect",name:"Sans faute",desc:"Obtenir 100/100",ok:perfect,icon:"★"},{id:"explorer",name:"Explorateur",desc:"Travailler les 8 chapitres",ok:chapters.size===8,icon:"文"},{id:"regular",name:"Régulier",desc:"Terminer 5 sessions",ok:done.length>=5,icon:"日"},{id:"veteran",name:"Vétéran",desc:"Répondre à 500 questions",ok:total>=500,icon:"盾"}];
+}
+function renderProfile(){
+ const level=playerLevel();
+ $("avatar-editor").classList.toggle("hidden",!!player.setupComplete);
+ if(!player.setupComplete){$("profile-heading").textContent="Créons ton personnage";$("profile-intro").textContent="Choisis ton apparence. Tu pourras la modifier à tout moment."; $("avatar-edit-toggle").classList.add("hidden");}else{$("profile-heading").textContent="Profil";$("profile-intro").textContent="Personnalise ton personnage et consulte tes récompenses.";$("avatar-edit-toggle").classList.remove("hidden");}$("profile-name").textContent=player.name||"Apprenant";$("profile-level").textContent="Niveau "+level.level;$("profile-title").textContent=player.title||"Débutant";$("profile-xp-text").textContent=level.within+" / "+level.needed+" XP";$("profile-xp-bar").style.width=(level.within/level.needed*100)+"%";updateAvatar();
+ $("avatar-name").value=player.name;$("avatar-hair").value=player.hair;$("avatar-outfit").value=player.outfit;$("avatar-skin").value=player.skin;$("avatar-accessory").value=player.accessory;
+ const achievements=achievementList();$("achievement-count").textContent=achievements.filter(x=>x.ok).length+" / "+achievements.length+" débloqués";
+ $("achievement-gallery").innerHTML=achievements.map(x=>'<article class="achievement '+(x.ok?"earned":"locked")+'"><span>'+x.icon+'</span><strong>'+x.name+'</strong><small>'+x.desc+'</small></article>').join("");
+ const titles=[{name:"Débutant",ok:true},{name:"Grammar Hunter",ok:completedSessions().length>=3},{name:"N2 Specialist",ok:completedSessions().length>=8}];$("title-gallery").innerHTML=titles.map(x=>'<button class="title-chip '+(player.title===x.name?"selected":"")+'" data-title="'+x.name+'" '+(!x.ok?"disabled":"")+'>'+x.name+(x.ok?"":" · verrouillé")+'</button>').join("");
+}
+function grantSessionRewards(){
+ const s=state;if(!s.completed||!s.sessionId||s.experienceMode==="classic")return;
+ const done=player.completed||[];if(done.includes(s.sessionId))return;
+ const answered=Object.keys(s.answers||{}).length,correct=s.result?.score||0;
+ player.xp=(player.xp||0)+Math.max(10,correct*2+answered);player.completed=[...done,s.sessionId];savePlayer();
+}
+function startTimeAttackClock(){if(modeTimer)clearInterval(modeTimer);if(!state.timeDeadline&&state.timeRemainingMs)state.timeDeadline=Date.now()+state.timeRemainingMs;modeTimer=setInterval(()=>{const remaining=Math.max(0,(state.timeDeadline||Date.now())-Date.now());const el=$("question-count");if(el)el.textContent="TIME ATTACK · "+Math.floor(remaining/60000)+":"+String(Math.ceil((remaining%60000)/1000)).padStart(2,"0");if(remaining<=0){clearInterval(modeTimer);modeTimer=null;finish();}},250);}
+function startSelectedMode(mode){
+ activeMode=mode||"classic";if(activeMode==="smart"&&!smartUnlocked()){alert("Smart Review se débloque après 3 sessions terminées et 30 réponses.");return;}
+ if(activeMode==="smart"){const weak=getWeakGrammar();const subset=DATA.questions.map((q,i)=>weak.includes(q.grammar)?i:-1).filter(i=>i>=0);if(!subset.length){alert("Tes sessions ne révèlent pas encore de faiblesse suffisamment nette.");return;}startSession("smart",subset);return;}
+ if(activeMode==="boss")startSession("boss",shuffle(DATA.questions.map((_,i)=>i)).slice(0,20));
+ else if(activeMode==="timed")startSession("timed",shuffle(DATA.questions.map((_,i)=>i)).slice(0,10));
+ else startSession(activeMode,shuffle(DATA.questions.map((_,i)=>i)));
+}
+
 function screen(name){
+  if(name==="home")name=currentHomeScreen();
+  if(getExperienceMode()==="personalized"&&!player.setupComplete&&!["profile","settings"].includes(name))name="profile";
   document.querySelectorAll(".screen").forEach(el=>el.classList.remove("active"));
   $("screen-"+name).classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
   document.body.classList.toggle("show-mascot-prank",name!=="home");
+  document.body.classList.toggle("personalized-mode",getExperienceMode()==="personalized");
   if(name==="home")renderSaves();
-  if(name==="pause")renderPauseSummary();
+  if(name==="pause"){renderPauseSummary();if(modeTimer){clearInterval(modeTimer);modeTimer=null;}if(state.mode==="timed"&&state.timeDeadline)state.timeRemainingMs=Math.max(0,state.timeDeadline-Date.now());}
+  if(name==="quiz"&&state.mode==="timed")startTimeAttackClock();
+  if(name==="dashboard")renderDashboard();
+  if(name==="training")renderTraining();
+  if(name==="progress")renderProgress();
+  if(name==="profile")renderProfile();
+  document.querySelectorAll("#mobile-nav button").forEach(button=>button.classList.toggle("active",button.dataset.screen===name));
+  const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",getExperienceMode()==="personalized"&&["dashboard","training","progress","profile"].includes(name));
 }
 function translateUi(){
   document.querySelectorAll("[data-feedback-i18n]").forEach(el=>{const key=el.dataset.feedbackI18n;const dict=FEEDBACK_I18N[state.lang]||FEEDBACK_I18N.fr;if(dict&&dict[key])el.textContent=dict[key];});
@@ -422,10 +510,11 @@ function renderReview(){
     return '<details class="chapter-accordion" '+(ch===1?"open":"")+'><summary><span>'+escapeHtml(chapterTitle)+'</span><small>'+escapeHtml(itemCount)+'</small></summary><div class="grammar-grid">'+cards+'</div></details>';
   }).join("");
 }
-function startSession(){
+function startSession(mode="classic",customOrder=null){
   if(DATA.questions.length!==100){alert(t("questionBankError"));return;}
   const lang=state.lang;
-  state={lang:lang,subjectId:"grammar-n2",subjectLabel:"文法 N2",order:shuffle(DATA.questions.map((item,index)=>index)),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  state={lang:lang,experienceMode:getExperienceMode(),subjectId:"grammar-n2",subjectLabel:"文法 N2",order:customOrder||shuffle(DATA.questions.map((item,index)=>index)),mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  if(mode==="timed"){state.timeRemainingMs=300000;state.timeDeadline=Date.now()+state.timeRemainingMs;}
   saveSession();renderQuestion();screen("quiz");setMascot("neutral");
 }
 function current(){return DATA.questions[state.order[state.index]];}
@@ -464,9 +553,9 @@ function renderScoreAccess(){
 function renderQuestion(){
   if(!state.order.length)return;
   const question=current(),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
-  $("question-count").textContent=t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+" 100";
+  $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
   $("question-kind").textContent=question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation");
-  $("progress-fill").style.width=(state.index+1)+"%";
+  $("progress-fill").style.width=((state.index+1)/state.order.length*100)+"%";
   $("question-prompt").innerHTML=rubyHtml(question.prompt);
   $("options").innerHTML=question.choices.map((choice,index)=>'<button class="option-btn" data-choice="'+index+'" '+(answered?"disabled":"")+'><span class="letter">'+ "ABCD"[index] +'</span><span>'+rubyHtml(choice)+'</span></button>').join("");
   document.querySelectorAll(".option-btn").forEach(button=>button.addEventListener("click",()=>answer(Number(button.dataset.choice))));
@@ -683,6 +772,7 @@ function showAnswer(choice,restoring){
   setMascot(didSkip?"thinking":(correct?"happy":"sad"));
   renderScoreAccess();
   if(!restoring)saveSession();
+  if(!restoring&&state.mode==="survival"&&!correct){setTimeout(finish,700);}
 }
 function applyFifty(){
   const question=current();
@@ -700,12 +790,12 @@ function useFifty(){
 }
 function nextQuestion(){
   if(!Object.prototype.hasOwnProperty.call(state.answers,state.index))return;
-  if(state.index===99){finish();return;}
+  if(state.index>=state.order.length-1){finish();return;}
   state.index++;saveSession();renderQuestion();
 }
 function jumpToQuestion(){
   const value=Number($("jump-input").value);
-  if(!Number.isInteger(value)||value<1||value>100){
+  if(!Number.isInteger(value)||value<1||value>state.order.length){
     $("jump-input").setCustomValidity(t("jumpInvalid"));
     $("jump-input").reportValidity();return;
   }
@@ -714,8 +804,7 @@ function jumpToQuestion(){
 }
 function calculateResults(){
   const storedAnswers=state.answers&&typeof state.answers==="object"?state.answers:{};
-  const order=Array.isArray(state.order)&&state.order.length===DATA.questions.length
-    ?state.order:DATA.questions.map((_,index)=>index);
+  const order=Array.isArray(state.order)&&state.order.length?state.order:DATA.questions.map((_,index)=>index);
   const selectedAt=position=>{
     if(!Object.prototype.hasOwnProperty.call(storedAnswers,String(position)))return null;
     const raw=storedAnswers[position];
@@ -755,13 +844,13 @@ function calculateResults(){
   });
   const ranked=Object.entries(errors).sort((a,b)=>b[1]-a[1]).map(row=>({id:row[0],count:row[1]}));
   const fifties=Number.isFinite(state.fifties)?state.fifties:Object.keys(state.usedFifty||{}).filter(key=>state.usedFifty[key]).length;
-  return {score:score,accuracy:answered?Math.round(score/answered*100):0,answered:answered,unanswered:100-answered,fifties:fifties,chapters:chapters,errors:ranked,missed:missed};
+  return {score:score,accuracy:answered?Math.round(score/answered*100):0,answered:answered,unanswered:order.length-answered,fifties:fifties,chapters:chapters,errors:ranked,missed:missed};
 }
 function renderResult(result){
   const partial=!state.completed;
   $("result-page-eyebrow").textContent=partial?t("progressReviewEyebrow"):t("finished");
   $("result-page-title").textContent=partial?t("progressReviewTitle"):t("resultTitle");
-  $("final-score").textContent=state.completed?result.score+"/100":result.score+"/"+result.answered;
+  $("final-score").textContent=state.completed?result.score+"/"+result.answered:result.score+"/"+result.answered;
   $("fifty-total").textContent=result.fifties||0;
   $("completed-total").textContent=result.answered;
   $("unanswered-total").textContent=result.unanswered;
@@ -787,9 +876,11 @@ function renderResult(result){
   }).join(""):'<p class="success-note">'+escapeHtml(t("noMisses"))+'</p>';
 }
 function finish(){
+  if(modeTimer){clearInterval(modeTimer);modeTimer=null;}
+  if(state.completed)return;
   state.completed=true;state.paused=false;
   const result=calculateResults();state.result=result;
-  saveSession();renderResult(result);screen("result");
+  saveSession();grantSessionRewards();renderResult(result);screen("result");
 }
 function showProgressResults(){
   if(Object.keys(state.answers||{}).length<10)return;
@@ -797,7 +888,8 @@ function showProgressResults(){
   renderResult(result);screen("result");
 }
 function returnToQuiz(){
-  state.paused=false;state.result=null;saveSession();
+  state.paused=false;
+  if(state.mode==="timed"&&state.timeRemainingMs)state.timeDeadline=Date.now()+state.timeRemainingMs;state.result=null;saveSession();
   screen("quiz");renderQuestion();
 }
 function viewSessionResults(id){
@@ -819,6 +911,29 @@ function resumeSession(id){
   if(state.completed){const result=calculateResults();state.result=result;saveSession();renderResult(result);screen("result");return;}
   renderQuestion();screen(state.paused?"pause":"quiz");
 }
+
+$("settings-open").addEventListener("click",openSettings);
+$("settings-back").addEventListener("click",()=>screen(currentHomeScreen()));
+document.querySelectorAll('input[name="experience-mode"]').forEach(input=>input.addEventListener("change",()=>{
+  const mode=setExperienceMode(input.value);
+  screen(mode==="classic"?"home":"dashboard");
+}));
+$("dashboard-start").addEventListener("click",()=>{
+  state.lang=$("dashboard-language-select").value||"fr";
+  $("language-select").value=state.lang;
+  try{localStorage.setItem(LANGUAGE_PREF_KEY,state.lang);}catch(error){}
+  trackAnalytics("language_select",{language:state.lang});
+  translateUi();savesUseJapanese=false;renderSaves();screen("subject");
+});
+$("dashboard-training").addEventListener("click",()=>screen("training"));
+$("daily-mission-start").addEventListener("click",()=>screen("training"));
+document.querySelectorAll("#mobile-nav button").forEach(button=>button.addEventListener("click",()=>screen(button.dataset.screen)));
+$("training-back").addEventListener("click",()=>screen("dashboard"));
+document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.mode;if(mode==="classic"){state.lang=$("dashboard-language-select").value||"fr";$("language-select").value=state.lang;translateUi();screen("subject");}else startSelectedMode(mode);}));
+$("avatar-edit-toggle").addEventListener("click",()=>{$("avatar-editor").classList.toggle("hidden");});
+$("avatar-save").addEventListener("click",()=>{player.name=$("avatar-name").value.trim()||"Apprenant";player.hair=$("avatar-hair").value;player.outfit=$("avatar-outfit").value;player.skin=$("avatar-skin").value;player.accessory=$("avatar-accessory").value;player.setupComplete=true;savePlayer();renderProfile();$("avatar-editor").classList.add("hidden");screen("dashboard");});
+$("title-gallery").addEventListener("click",event=>{const button=event.target.closest("[data-title]");if(!button||button.disabled)return;player.title=button.dataset.title;savePlayer();renderProfile();});
+
 $("prepare-btn").addEventListener("click",()=>{
   state.lang=$("language-select").value;trackAnalytics("language_select",{language:state.lang});translateUi();savesUseJapanese=false;renderSaves();screen("subject");
 });
@@ -837,7 +952,7 @@ $("fifty-btn").addEventListener("click",useFifty);
 $("dont-know-btn").addEventListener("click",()=>answer(-1));
 $("jump-btn").addEventListener("click",jumpToQuestion);
 $("jump-input").addEventListener("keydown",event=>{if(event.key==="Enter")jumpToQuestion();});
-$("pause-btn").addEventListener("click",()=>{state.paused=true;saveSession();screen("pause");});
+$("pause-btn").addEventListener("click",()=>{state.paused=true;if(state.mode==="timed"&&state.timeDeadline)state.timeRemainingMs=Math.max(0,state.timeDeadline-Date.now());saveSession();screen("pause");});
 $("continue-btn").addEventListener("click",returnToQuiz);
 $("progress-score-btn").addEventListener("click",showProgressResults);
 $("global-home-btn").addEventListener("click",()=>{if(state.sessionId)saveSession();screen("home");});
@@ -895,12 +1010,17 @@ Object.entries(UI_PATCHES).forEach(([lang,translations])=>Object.assign(UI[lang]
 const UI_ACCESSIBILITY_PATCHES = {"vi":{"jumpInvalid":"Vui lòng nhập số từ 1 đến 100.","questionBankError":"Không thể tải bộ câu hỏi. Vui lòng tải lại trang.","homePandaAlt":"Chú gấu trúc pixel chào đón người học.","pandaAlt":"Nhân vật gấu trúc pixel."},"zh-CN":{"jumpInvalid":"请输入1到100之间的数字。","questionBankError":"题库无法使用，请重新加载页面。","homePandaAlt":"欢迎学习者的像素风熊猫。","pandaAlt":"像素风熊猫角色。"},"zh-TW":{"jumpInvalid":"請輸入1到100之間的數字。","questionBankError":"題庫無法使用，請重新載入頁面。","homePandaAlt":"歡迎學習者的像素風熊貓。","pandaAlt":"像素風熊貓角色。"},"ko":{"jumpInvalid":"1부터 100 사이의 숫자를 입력하세요.","questionBankError":"문제 은행을 불러올 수 없습니다. 페이지를 새로고침하세요.","homePandaAlt":"학습자를 반기는 픽셀 아트 판다.","pandaAlt":"픽셀 아트 판다 캐릭터."},"es":{"jumpInvalid":"Introduce un número del 1 al 100.","questionBankError":"No se puede cargar el banco de preguntas. Recarga la página.","homePandaAlt":"Panda pixelado que da la bienvenida a los estudiantes.","pandaAlt":"Personaje de panda en pixel art."},"it":{"jumpInvalid":"Inserisci un numero da 1 a 100.","questionBankError":"La banca dati delle domande non è disponibile. Ricarica la pagina.","homePandaAlt":"Panda in pixel art che dà il benvenuto agli studenti.","pandaAlt":"Mascotte panda in pixel art."},"ne":{"jumpInvalid":"कृपया १ देखि १०० सम्मको सङ्ख्या लेख्नुहोस्।","questionBankError":"प्रश्नहरूको सूची उपलब्ध छैन। कृपया पृष्ठ फेरि लोड गर्नुहोस्।","homePandaAlt":"विद्यार्थीहरूलाई स्वागत गर्ने पिक्सेल कला पाण्डा।","pandaAlt":"पिक्सेल कला पाण्डा पात्र।"},"my":{"jumpInvalid":"၁ မှ ၁၀၀ အတွင်း နံပါတ်တစ်ခု ထည့်ပါ။","questionBankError":"မေးခွန်းစာရင်းကို ဖွင့်မရပါ။ စာမျက်နှာကို ပြန်ဖွင့်ပါ။","homePandaAlt":"သင်ယူသူများကို ကြိုဆိုနေသော pixel art ပန်ဒါ။","pandaAlt":"Pixel art ပန်ဒါဇာတ်ကောင်။"},"fr":{"jumpInvalid":"Entre un numéro entre 1 et 100.","questionBankError":"La banque de questions est indisponible. Recharge la page.","homePandaAlt":"Petit panda en pixel art qui accueille les élèves.","pandaAlt":"Mascotte panda en pixel art."},"en":{"jumpInvalid":"Enter a number from 1 to 100.","questionBankError":"The question bank is unavailable. Please reload the page.","homePandaAlt":"Pixel-art panda welcoming learners.","pandaAlt":"Pixel-art panda mascot."},"be":{"jumpInvalid":"Увядзі лік ад 1 да 100.","questionBankError":"Банк пытанняў недаступны. Калі ласка, перазагрузі старонку.","homePandaAlt":"Панда ў піксельным стылі, якая вітае вучняў.","pandaAlt":"Панда-маскот у піксельным стылі."}};
 Object.entries(UI_ACCESSIBILITY_PATCHES).forEach(([lang,translations])=>Object.assign(UI[lang],translations));
 
+$("dashboard-language-select").value=localStorage.getItem(LANGUAGE_PREF_KEY)||"fr";
+setExperienceMode(getExperienceMode());
 translateUi();
 migrateLegacySave();
 
 renderReview();
 renderSaves();
 updateHomePandaLine();
+screen(getExperienceMode()==="personalized"&&!player.setupComplete?"profile":currentHomeScreen());
+renderDashboard();
+renderTraining();
 console.info("N631 N2 grammar practice ready",DATA.questions.length,"questions");
 
 
