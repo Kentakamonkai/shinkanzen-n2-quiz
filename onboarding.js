@@ -171,17 +171,17 @@ sessionsErrorTitle:"Падрабязнасці памылак",sessionsNotAnswer
 }
 };
 const PAGE_TEXT_EXTRA={
-fr:{trainingEyebrow:"APPRENTISSAGE",progressStartedSuffix:"sessions commencées",chapterPrefix:"Chapitre",sessionsQuestion:"Question"},
-en:{trainingEyebrow:"TRAINING",progressStartedSuffix:"sessions started",chapterPrefix:"Chapter",sessionsQuestion:"Question"},
-vi:{trainingEyebrow:"LUYỆN TẬP",progressStartedSuffix:"buổi đã bắt đầu",chapterPrefix:"Bài",sessionsQuestion:"Câu hỏi"},
-"zh-CN":{trainingEyebrow:"练习",progressStartedSuffix:"次已开始的练习",chapterPrefix:"第",sessionsQuestion:"题目"},
-"zh-TW":{trainingEyebrow:"練習",progressStartedSuffix:"次已開始的練習",chapterPrefix:"第",sessionsQuestion:"題目"},
-ko:{trainingEyebrow:"학습",progressStartedSuffix:"개의 시작한 세션",chapterPrefix:"제",sessionsQuestion:"문항"},
-es:{trainingEyebrow:"ENTRENAMIENTO",progressStartedSuffix:"sesiones iniciadas",chapterPrefix:"Capítulo",sessionsQuestion:"Pregunta"},
-it:{trainingEyebrow:"ALLENAMENTO",progressStartedSuffix:"sessioni iniziate",chapterPrefix:"Capitolo",sessionsQuestion:"Domanda"},
-ne:{trainingEyebrow:"अभ्यास",progressStartedSuffix:"सुरु भएका सत्र",chapterPrefix:"पाठ",sessionsQuestion:"प्रश्न"},
-my:{trainingEyebrow:"လေ့ကျင့်မှု",progressStartedSuffix:"စတင်ထားသော လေ့လာမှုများ",chapterPrefix:"အခန်း",sessionsQuestion:"မေးခွန်း"},
-be:{trainingEyebrow:"НАВУЧАННЕ",progressStartedSuffix:"пачатых сесій",chapterPrefix:"Раздзел",sessionsQuestion:"Пытанне"}
+fr:{trainingEyebrow:"APPRENTISSAGE",progressStartedSuffix:"sessions commencées",chapterPrefix:"Chapitre",sessionsQuestion:"Question",arcadeKicker:"ARCADE · SYSTÈME XP"},
+en:{trainingEyebrow:"TRAINING",progressStartedSuffix:"sessions started",chapterPrefix:"Chapter",sessionsQuestion:"Question",arcadeKicker:"ARCADE · XP SYSTEM"},
+vi:{trainingEyebrow:"LUYỆN TẬP",progressStartedSuffix:"buổi đã bắt đầu",chapterPrefix:"Bài",sessionsQuestion:"Câu hỏi",arcadeKicker:"TRÒ CHƠI · HỆ THỐNG XP"},
+"zh-CN":{trainingEyebrow:"练习",progressStartedSuffix:"次已开始的练习",chapterPrefix:"第",sessionsQuestion:"题目",arcadeKicker:"游戏区 · XP 系统"},
+"zh-TW":{trainingEyebrow:"練習",progressStartedSuffix:"次已開始的練習",chapterPrefix:"第",sessionsQuestion:"題目",arcadeKicker:"遊戲區 · XP 系統"},
+ko:{trainingEyebrow:"학습",progressStartedSuffix:"개의 시작한 세션",chapterPrefix:"제",sessionsQuestion:"문항",arcadeKicker:"아케이드 · XP 시스템"},
+es:{trainingEyebrow:"ENTRENAMIENTO",progressStartedSuffix:"sesiones iniciadas",chapterPrefix:"Capítulo",sessionsQuestion:"Pregunta",arcadeKicker:"ARCADE · SISTEMA DE XP"},
+it:{trainingEyebrow:"ALLENAMENTO",progressStartedSuffix:"sessioni iniziate",chapterPrefix:"Capitolo",sessionsQuestion:"Domanda",arcadeKicker:"ARCADE · SISTEMA XP"},
+ne:{trainingEyebrow:"अभ्यास",progressStartedSuffix:"सुरु भएका सत्र",chapterPrefix:"पाठ",sessionsQuestion:"प्रश्न",arcadeKicker:"आर्केड · XP प्रणाली"},
+my:{trainingEyebrow:"လေ့ကျင့်မှု",progressStartedSuffix:"စတင်ထားသော လေ့လာမှုများ",chapterPrefix:"အခန်း",sessionsQuestion:"မေးခွန်း",arcadeKicker:"ဂိမ်းဇုန် · XP စနစ်"},
+be:{trainingEyebrow:"НАВУЧАННЕ",progressStartedSuffix:"пачатых сесій",chapterPrefix:"Раздзел",sessionsQuestion:"Пытанне",arcadeKicker:"АРКАДА · СІСТЭМА XP"}
 };
 Object.keys(PAGE_TEXT_EXTRA).forEach(lang=>Object.assign(PAGE_TEXT[lang],PAGE_TEXT_EXTRA[lang]));
 function pageText(key){const lang=PAGE_TEXT[state.lang]||PAGE_TEXT.en;return lang[key]||PAGE_TEXT.en[key]||key;}
@@ -202,7 +202,7 @@ function applyOnboardingTranslations(){
  const setText=(selector,key)=>{const el=document.querySelector(selector);if(el)el.textContent=pageText(key);};
  const setButtonLabel=(id,key)=>{const el=$(id);if(!el)return;const span=el.querySelector("span");if(span)span.textContent=pageText(key);else if(el.firstChild&&el.firstChild.nodeType===3)el.firstChild.nodeValue=pageText(key)+" ";};
  setButtonLabel("dashboard-progress-btn","dashboardProgress");setButtonLabel("dashboard-sessions-btn","dashboardSessions");setButtonLabel("dashboard-countdown-btn","dashboardCountdown");
- setText("#screen-training .section-heading .eyebrow","trainingEyebrow");const trainingBack=$("training-back"),sessionsBack=$("sessions-back");if(trainingBack)trainingBack.textContent=tr("back");if(sessionsBack)sessionsBack.textContent=tr("back");
+ setText("#screen-training .section-heading .eyebrow","trainingEyebrow");setText(".game-kicker","arcadeKicker");const trainingBack=$("training-back"),sessionsBack=$("sessions-back");if(trainingBack)trainingBack.textContent=tr("back");if(sessionsBack)sessionsBack.textContent=tr("back");
  setText("#screen-progress .section-heading .eyebrow","progressEyebrow");setText("#screen-progress .section-heading .muted","progressIntro");
  const progressPanels=document.querySelectorAll("#screen-progress .progress-panel h2");[pageText("progressSubjects"),pageText("progressModes"),pageText("progressChapters")].forEach((value,i)=>{if(progressPanels[i])progressPanels[i].textContent=value;});
  setText("#screen-sessions .section-heading .eyebrow","sessionsEyebrow");setText("#screen-sessions .section-heading h1","sessionsTitle");setText("#screen-sessions .section-heading .muted","sessionsIntro");
