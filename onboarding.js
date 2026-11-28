@@ -47,15 +47,17 @@ function applyOnboardingTranslations(){
  const progressHeadings=document.querySelectorAll("#screen-progress .progress-panel h2");if(progressHeadings[0])progressHeadings[0].textContent=tr("calendarLabel");if(progressHeadings[1])progressHeadings[1].textContent=tr("journalLabel");
  const profileHeadings=document.querySelectorAll("#screen-profile .progress-panel h2");if(profileHeadings[1])profileHeadings[1].textContent=tr("badgesLabel");if(profileHeadings[2])profileHeadings[2].textContent=tr("titlesLabel");
  const stats=document.querySelectorAll("#progress-overview .progress-stats article small");[tr("sessionsLabel"),tr("accuracyLabel"),tr("answersLabel")].forEach((v,i)=>{if(stats[i])stats[i].textContent=v;});
- const smartGame=document.querySelector('.game-card[data-mode="smart"]');if(smartGame)smartGame.disabled=!smartUnlocked();
+ const smartGame=document.querySelector('.game-card[data-mode="smart"]');if(smartGame)smartGame.disabled=false;
  const modeCards=document.querySelectorAll(".mode-card");const modeTexts={classic:[tr("revisionTitle"),tr("classicTrainingDesc")],boss:["Boss",tr("bossDesc")],survival:["Survival",tr("survivalDesc")],smart:["Smart Review",smartUnlocked()?tr("smartDesc"):tr("smartLocked")],timed:["Time Attack",tr("timedDesc")]};
  modeCards.forEach(card=>{const data=modeTexts[card.dataset.mode];if(!data)return;const strong=card.querySelector("strong"),small=card.querySelector("small");if(strong)strong.textContent=data[0];if(small)small.textContent=data[1];});
 }
 window.applyOnboardingTranslations=applyOnboardingTranslations;
 function buildLanguageOptions(){
  const grid=$("onboarding-language-grid"),select=$("settings-language-select");
- if(grid)grid.innerHTML=LANGS.map(code=>'<button class="language-choice" type="button" data-onboarding-lang="'+code+'"><span>'+FLAGS[code]+'</span><strong>'+NAMES[code]+'</strong><b>→</b></button>').join("");
- if(select)select.innerHTML=LANGS.map(code=>'<option value="'+code+'">'+FLAGS[code]+' '+NAMES[code]+'</option>').join("");
+ const flagCode={"zh-CN":"cn","zh-TW":"tw","en":"gb"};const flag=code=>'<img class="lang-flag" src="https://flagcdn.com/w40/'+(flagCode[code]||code)+'.png" alt="" loading="lazy">';
+ if(grid)grid.innerHTML=LANGS.map(code=>'<button class="language-choice" type="button" data-onboarding-lang="'+code+'"><span>'+flag(code)+'</span><strong>'+NAMES[code]+'</strong><b>→</b></button>').join("");
+ if(select)select.innerHTML=LANGS.map(code=>'<option value="'+code+'">'+NAMES[code]+'</option>').join("");
+ const flagEl=$("settings-language-flag");if(flagEl){const code=select?.value||state.lang;const fc={"zh-CN":"cn","zh-TW":"tw","en":"gb"};flagEl.src="https://flagcdn.com/w40/"+(fc[code]||code)+".png";}
 }
 function renderAvatarCatalog(){
  const host=$("avatar-catalog");if(!host)return;
@@ -72,6 +74,7 @@ function selectAvatar(id){
 function renderSettingsValues(){
  const select=$("settings-language-select"),name=$("settings-name-input");
  if(select)select.value=localStorage.getItem(LANGUAGE_PREF_KEY)||state.lang;
+ const flagEl=$("settings-language-flag");if(flagEl){const code=select?.value||state.lang;const fc={"zh-CN":"cn","zh-TW":"tw","en":"gb"};flagEl.src="https://flagcdn.com/w40/"+(fc[code]||code)+".png";}
  if(name)name.value=player.name||"";
 }
 function chooseLanguage(code){
@@ -96,6 +99,7 @@ $("avatar-create-confirm").addEventListener("click",()=>{
 $("dashboard-profile-btn").addEventListener("click",()=>screen("profile"));
 $("settings-language-select").addEventListener("change",event=>{
  const code=event.target.value;if(!LANGS.includes(code))return;
+ const flagEl=$("settings-language-flag");if(flagEl){const fc={"zh-CN":"cn","zh-TW":"tw","en":"gb"};flagEl.src="https://flagcdn.com/w40/"+(fc[code]||code)+".png";}
  state.lang=code;try{localStorage.setItem(LANGUAGE_PREF_KEY,code);}catch(e){}
  $("language-select").value=code;translateUi();applyOnboardingTranslations();renderSettingsValues();trackAnalytics("language_select",{language:code});
 });
@@ -112,4 +116,167 @@ else state.lang="fr";
 translateUi();applyOnboardingTranslations();renderSettingsValues();updateAvatar();
 const firstScreen=getExperienceMode()==="classic"?"home":(!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language":(!player.setupComplete?"onboarding-intro":"dashboard"));
 screen(firstScreen);
+
+function achievementList(){
+ const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0);
+ const modes=new Set(done.map(s=>s.mode)),chapters=new Set(done.flatMap(s=>(s.result?.chapters||[]).filter(c=>c.answered>0).map(c=>c.ch)));
+ const streakDays=new Set(done.map(s=>localDateKey(new Date(s.createdAt||s.updatedAt||Date.now()))));
+ const streak=(()=>{let n=0,d=new Date();while(streakDays.has(localDateKey(d))){n++;d.setDate(d.getDate()-1);}return n;})();
+ const perfect=done.filter(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10).length;
+ const xp=Number(player.xp||0), level=playerLevel().level;
+ const countMode=m=>done.filter(s=>s.mode===m).length;
+ const specs=[
+ ["first","Premier pas","Terminer 1 session",done.length>=1,"✦"],
+ ["three","Routine installée","Terminer 3 sessions",done.length>=3,"日"],
+ ["five","Habitude solide","Terminer 5 sessions",done.length>=5,"🌱"],
+ ["ten","Dix séances","Terminer 10 sessions",done.length>=10,"🏅"],
+ ["twenty","Persévérance","Terminer 20 sessions",done.length>=20,"🏆"],
+ ["hundred","Centenaire","Répondre à 100 questions",total>=100,"百"],
+ ["threehundred","Mémoire active","Répondre à 300 questions",total>=300,"📚"],
+ ["fivehundred","Vétéran","Répondre à 500 questions",total>=500,"盾"],
+ ["thousand","Bibliothèque vivante","Répondre à 1 000 questions",total>=1000,"📖"],
+ ["accuracy100","Cent bonnes réponses","Cumuler 100 bonnes réponses",correct>=100,"◎"],
+ ["accuracy300","Précision confirmée","Cumuler 300 bonnes réponses",correct>=300,"🎯"],
+ ["perfect1","Sans faute","Réussir une session parfaite de 10 réponses ou plus",perfect>=1,"★"],
+ ["perfect5","Perfectionniste","Réussir 5 sessions parfaites",perfect>=5,"💎"],
+ ["chapters4","Demi-parcours","Travailler 4 chapitres différents",chapters.size>=4,"🧭"],
+ ["chapters8","Explorateur","Travailler les 8 chapitres",chapters.size>=8,"🗺️"],
+ ["boss1","Premier Boss","Terminer 1 Boss",countMode("boss")>=1,"♛"],
+ ["boss5","Briseur de Boss","Terminer 5 Boss",countMode("boss")>=5,"⚔️"],
+ ["survival1","Survivant","Terminer 1 Survival",countMode("survival")>=1,"∞"],
+ ["survival5","Inarrêtable","Terminer 5 Survival",countMode("survival")>=5,"🔥"],
+ ["smart1","Esprit stratégique","Terminer 1 Smart Review",countMode("smart")>=1,"◎"],
+ ["smart5","Analyste","Terminer 5 Smart Review",countMode("smart")>=5,"🧠"],
+ ["timed1","Contre-la-montre","Terminer 1 Time Attack",countMode("timed")>=1,"⏱️"],
+ ["timed5","Éclair","Terminer 5 Time Attack",countMode("timed")>=5,"⚡"],
+ ["arcade","Joueur complet","Terminer chacun des 4 mini-jeux",["boss","survival","smart","timed"].every(m=>modes.has(m)),"🎮"],
+ ["streak3","Série de 3 jours","Étudier 3 jours consécutifs",streak>=3,"🔥"],
+ ["streak7","Série de 7 jours","Étudier 7 jours consécutifs",streak>=7,"🌟"],
+ ["streak14","Discipline de fer","Étudier 14 jours consécutifs",streak>=14,"🛡️"],
+ ["xp500","Collectionneur d'XP","Gagner 500 XP",xp>=500,"✨"],
+ ["xp1500","Réserve d'énergie","Gagner 1 500 XP",xp>=1500,"🔋"],
+ ["level10","Niveau 10","Atteindre le niveau 10",level>=10,"👑"]
+ ];
+ return specs.map(([id,name,desc,ok,icon])=>({id,name,desc,ok,icon}));
+}
+function honoraryTitles(){
+ const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),modes=new Set(done.map(s=>s.mode)),xp=Number(player.xp||0),level=playerLevel().level;
+ const titles=[
+ ["Débutant","Titre de départ",true],["Apprenti studieux","Terminer 3 sessions",done.length>=3],
+ ["Chasseur de grammaire","Répondre à 100 questions",total>=100],["Gardien du N2","Terminer 5 sessions",done.length>=5],
+ ["Maître des chapitres","Explorer les 8 chapitres",new Set(done.flatMap(s=>(s.result?.chapters||[]).map(c=>c.ch))).size>=8],
+ ["Roi du Boss","Terminer 5 Boss",done.filter(s=>s.mode==="boss").length>=5],
+ ["Survivant légendaire","Terminer 5 Survival",done.filter(s=>s.mode==="survival").length>=5],
+ ["Stratège","Terminer 5 Smart Review",done.filter(s=>s.mode==="smart").length>=5],
+ ["As du chrono","Terminer 5 Time Attack",done.filter(s=>s.mode==="timed").length>=5],
+ ["Polyglotte","Choisir une langue d'interface autre que le français",state.lang!=="fr"],
+ ["Collectionneur d'XP","Gagner 500 XP",xp>=500],["Expert","Atteindre le niveau 10",level>=10],
+ ["Sans-faute","Réussir une session parfaite",done.some(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10)],
+ ["Régulier","Terminer 10 sessions",done.length>=10],["Légende de la classe","Atteindre le niveau 20",level>=20]
+ ];
+ const cultural={
+  vi:["Amateur de phở","Clin d'œil bonus lié à la langue vietnamienne"],
+  "zh-CN":["探索中华美食","Titre bonus associé à l'interface en chinois simplifié"],
+  "zh-TW":["夜市探險家","Titre bonus associé à l'interface en chinois traditionnel"],
+  ko:["김치 탐험가","Titre bonus associé à l'interface coréenne"],
+  es:["Amigo de la siesta","Clin d'œil bonus associé à l'interface espagnole"],
+  it:["Maestro della pasta","Clin d'œil bonus associé à l'interface italienne"],
+  ne:["मोमो प्रेमी","Titre bonus associé à l'interface népalaise"],
+  my:["လက်ဖက်ရည်ချစ်သူ","Titre bonus associé à l'interface birmane"],
+  en:["Tea Time Scholar","Titre bonus associé à l'interface anglaise"],
+  be:["Аматар дранікаў","Titre bonus associé à l'interface biélorusse"],
+  fr:["Fan de crêpes","Clin d'œil bonus associé à l'interface française"]
+ };
+ const bonus=cultural[state.lang]||cultural.fr;titles.push([bonus[0],bonus[1]+" · bonus de langue",true]);
+ return titles.map(([name,desc,ok])=>({name,desc,ok}));
+}
+function renderProfile(){
+ const level=playerLevel();
+ $("profile-heading").textContent="Fiche personnage";$("profile-intro").textContent="Ton personnage, tes récompenses et tes titres.";
+ $("profile-name").textContent=player.name||"Apprenant";$("profile-level").textContent="Niveau "+level.level;$("profile-title").textContent=player.title||"Débutant";
+ $("profile-xp-text").textContent=level.within+" / "+level.needed+" XP";$("profile-xp-bar").style.width=(level.within/level.needed*100)+"%";updateAvatar();
+ const achievements=achievementList();$("achievement-count").textContent=achievements.filter(x=>x.ok).length+" / "+achievements.length+" débloqués";
+ $("achievement-gallery").innerHTML=achievements.map(x=>'<article class="achievement '+(x.ok?"earned":"locked")+'"><span>'+x.icon+'</span><strong>'+x.name+'</strong><small>'+x.desc+(x.ok?" · Débloqué":" · À débloquer")+'</small></article>').join("");
+ const titles=honoraryTitles();$("title-gallery").innerHTML=titles.map(x=>'<button class="title-chip '+(player.title===x.name?"selected":"")+'" data-title="'+x.name.replace(/"/g,"&quot;")+'" '+(!x.ok?"disabled":"")+' title="'+x.desc.replace(/"/g,"&quot;")+'">'+x.name+'<small>'+x.desc+'</small></button>').join("");
+ const floating=document.getElementById("floating-player-avatar");if(floating){const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];floating.textContent=avatar.emoji;}
+}
+
+
+/* V2 interactions: mode explainer, countdown, player avatar and stats shortcut */
+function showGameExplanation(mode){
+ const names={classic:"Révision classique",boss:"Boss",survival:"Survival",smart:"Smart Review",timed:"Time Attack"};
+ const details={
+ classic:"Réponds aux 100 questions de grammaire N2. Tu peux avancer à ton rythme et consulter les explications.",
+ boss:"Un défi qui mélange plusieurs matières dans un seul test. Pour le moment, la banque disponible est la grammaire N2.",
+ survival:"Enchaîne les questions. La partie s'arrête à ta première mauvaise réponse.",
+ smart:smartUnlocked()?"Une sélection de questions basée sur les notions qui te posent le plus de difficultés.":"Ce mode cible tes points faibles. Il se débloque après 3 sessions terminées et 30 réponses.",
+ timed:"Tu disposes de 5 minutes pour répondre au maximum de questions. Choisis une matière ou le mode tout mélangé. Les matières N3, vocabulaire et kanji seront activées quand leurs banques seront disponibles."
+ };
+ let backdrop=document.getElementById("game-explain-backdrop");
+ if(!backdrop){backdrop=document.createElement("div");backdrop.id="game-explain-backdrop";backdrop.className="game-explain-backdrop";backdrop.innerHTML='<section class="game-explain-card" role="dialog" aria-modal="true" aria-labelledby="game-explain-title"><p class="eyebrow">MODE DE JEU // RÈGLES XP</p><h2 id="game-explain-title"></h2><p id="game-explain-desc"></p><div id="time-subject-wrap"></div><p class="game-xp-detail">XP : +8 par bonne réponse, bonus de mode selon le défi, +5 à partir de 10 réponses terminées et +10 pour une session parfaite (10 réponses minimum). Les indices et le 50/50 ne retirent aucun XP. Limite : 250 XP par jour.</p><div class="game-explain-actions"><button type="button" class="secondary-btn" id="game-explain-cancel">Retour</button><button type="button" class="primary-btn" id="game-explain-start">Commencer</button></div></section>';
+  document.body.appendChild(backdrop);
+ }
+ backdrop.querySelector("#game-explain-title").textContent=names[mode]||mode;
+ backdrop.querySelector("#game-explain-desc").textContent=details[mode]||"Choisis ton défi.";
+ const wrap=backdrop.querySelector("#time-subject-wrap");
+ wrap.innerHTML=mode==="timed"||mode==="boss"?'<label>Choisis ton contenu<select id="time-subject"><option value="mixed">Tout mélangé</option><option value="grammar-n2">Grammaire N2</option><option disabled>Grammaire N3 — bientôt disponible</option><option disabled>Vocabulaire — bientôt disponible</option><option disabled>漢字 — bientôt disponible</option></select></label>':"";
+ backdrop.classList.remove("hidden");
+ backdrop.querySelector("#game-explain-cancel").onclick=()=>backdrop.classList.add("hidden");
+ backdrop.querySelector("#game-explain-start").onclick=()=>{
+  backdrop.classList.add("hidden");
+  if(mode==="smart"){
+   if(!smartUnlocked()){alert("Smart Review se débloque après 3 sessions terminées et 30 réponses.");return;}
+   const weak=getWeakGrammar(),subset=DATA.questions.map((q,i)=>weak.includes(q.grammar)?i:-1).filter(i=>i>=0);
+   if(!subset.length){alert("Continue quelques sessions pour identifier tes points faibles.");return;}startSession("smart",subset);
+  }else if(mode==="boss")startSession("boss",shuffle(DATA.questions.map((_,i)=>i)).slice(0,20));
+  else if(mode==="timed")startSession("timed",shuffle(DATA.questions.map((_,i)=>i)));
+  else if(mode==="classic")startSession("classic");
+  else startSession(mode,shuffle(DATA.questions.map((_,i)=>i)));
+ };
+}
+document.addEventListener("click",event=>{
+ const game=event.target.closest(".game-card[data-mode],.mode-card[data-mode]");
+ if(game){event.preventDefault();event.stopImmediatePropagation();showGameExplanation(game.dataset.mode);}
+},true);
+function updateExamCountdown(){
+ const target=new Date("2026-12-09T13:30:00+09:00").getTime(),remaining=target-Date.now();
+ const values={days:Math.floor(Math.max(0,remaining)/86400000),hours:Math.floor(Math.max(0,remaining)%86400000/3600000),minutes:Math.floor(Math.max(0,remaining)%3600000/60000),seconds:Math.floor(Math.max(0,remaining)%60000/1000)};
+ Object.entries(values).forEach(([key,value])=>{const el=document.querySelector('[data-countdown="'+key+'"]');if(el)el.textContent=key==="days"?String(value).padStart(3,"0"):String(value).padStart(2,"0");});
+ const box=document.getElementById("exam-countdown");if(box&&remaining<=0)box.innerHTML="<strong>TEST TIME</strong><p>Bonne chance !</p>";
+}
+updateExamCountdown();setInterval(updateExamCountdown,1000);
+$("dashboard-progress-btn").addEventListener("click",()=>screen("progress"));
+$("dashboard-countdown-btn").addEventListener("click",()=>screen("countdown"));
+$("countdown-back").addEventListener("click",()=>screen("dashboard"));
+function syncFloatingAvatar(){
+ const el=document.getElementById("floating-player-avatar");if(!el)return;
+ const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];el.textContent=avatar.emoji;
+}
+syncFloatingAvatar();setInterval(syncFloatingAvatar,1200);
+const progressNav=document.querySelector('#mobile-nav [data-screen="progress"]');
+if(progressNav){progressNav.addEventListener("click",()=>screen("progress"));}
+
+
+function syncV2GameCopy(){
+ const copy={
+ fr:["Les mini-jeux sont le moyen de gagner de l'XP et de faire monter ton niveau.","Un mélange de plusieurs matières dans un seul test.","5 minutes pour répondre au maximum de questions."],
+ en:["Play mini-games to earn XP and level up.","A mix of several subjects in one test.","5 minutes to answer as many questions as possible."],
+ vi:["Chơi mini-game để kiếm XP và lên cấp.","Bài kiểm tra kết hợp nhiều môn học.","5 phút để trả lời nhiều câu hỏi nhất có thể."],
+ "zh-CN":["通过迷你游戏获得 XP 并提升等级。","在一次测试中混合多门科目。","用 5 分钟尽可能多地回答问题。"],
+ "zh-TW":["透過迷你遊戲獲得 XP 並提升等級。","在一次測驗中混合多個科目。","用 5 分鐘盡可能回答更多題目。"],
+ ko:["미니 게임을 플레이해 XP를 얻고 레벨을 올리세요.","여러 과목을 한 번의 테스트에서 섞어 출제합니다.","5분 동안 최대한 많은 문제에 답하세요."],
+ es:["Juega a los minijuegos para ganar XP y subir de nivel.","Una mezcla de varias materias en una sola prueba.","5 minutos para responder tantas preguntas como puedas."],
+ it:["Gioca ai minigiochi per ottenere XP e salire di livello.","Un mix di più materie in un unico test.","5 minuti per rispondere al maggior numero possibile di domande."],
+ ne:["XP कमाउन र स्तर बढाउन मिनी-गेम खेल्नुहोस्।","एउटै परीक्षामा विभिन्न विषयहरूको मिश्रण।","५ मिनेटमा सकेसम्म धेरै प्रश्नको उत्तर दिनुहोस्।"],
+ my:["XP ရယူပြီး အဆင့်တက်ရန် မီနီဂိမ်းများ ကစားပါ။","စာမေးပွဲတစ်ခုထဲတွင် ဘာသာရပ်များစွာ ရောနှောထားသည်။","၅ မိနစ်အတွင်း မေးခွန်းများကို အများဆုံးဖြေပါ။"],
+ be:["Гуляй у міні-гульні, каб зарабляць XP і павышаць узровень.","Спалучэнне некалькіх прадметаў у адным тэставанні.","5 хвілін, каб адказаць на як мага большую колькасць пытанняў."]
+ };
+ const values=copy[state.lang]||copy.fr;
+ const lead=document.querySelector('[data-onboarding="gameLead"]'),boss=document.querySelector('[data-onboarding="bossDesc"]'),timed=document.querySelector('[data-onboarding="timedDesc"]');
+ if(lead)lead.textContent=values[0];if(boss)boss.textContent=values[1];if(timed)timed.textContent=values[2];
+}
+const originalApplyV2=window.applyOnboardingTranslations;
+window.applyOnboardingTranslations=function(){if(typeof originalApplyV2==="function")originalApplyV2();syncV2GameCopy();};
+syncV2GameCopy();
+
 })();
