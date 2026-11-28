@@ -39,7 +39,7 @@ function applyOnboardingTranslations(){
  const nav=document.querySelectorAll("#mobile-nav button small");
  [tr("navHome"),tr("navTraining"),"Sessions",tr("navProgress"),tr("navProfile")].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});
  const gear=$("settings-open");if(gear){gear.setAttribute("aria-label",tr("settingsTitle"));gear.title=tr("settingsTitle");}
- document.documentElement.lang=state.lang;
+ document.documentElement.lang=state.lang==="es"?"es-CL":state.lang;
  const active=document.querySelector(".screen.active");document.body.classList.toggle("onboarding-flow",!!active&&active.id.startsWith("screen-onboarding-"));
  const dashLevel=$("dashboard-level");if(dashLevel)dashLevel.textContent=tr("levelLabel")+" "+playerLevel().level;
  const profileLevel=$("profile-level");if(profileLevel)profileLevel.textContent=tr("levelLabel")+" "+playerLevel().level;
