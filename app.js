@@ -345,7 +345,7 @@ function localDateKey(date){return date.getFullYear()+"-"+String(date.getMonth()
 function renderDashboard(){
  const today=localDateKey(new Date()),sessions=allSessions().filter(s=>s.experienceMode!=="classic"&&s.createdAt&&localDateKey(new Date(s.createdAt))===today);
  const answered=sessions.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),goal=Math.min(10,answered);
- if(answered>=10&&player.dailyRewardDate!==today){addExperience(20);player.dailyRewardDate=today;savePlayer();}
+ 
  const level=playerLevel();$("dashboard-greeting").textContent=player.name||"Player";$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
  $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?"Défi terminé · +20 XP gagnés":"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
 }
@@ -945,10 +945,8 @@ document.querySelectorAll('input[name="experience-mode"]').forEach(input=>input.
   screen(mode==="classic"?"home":"dashboard");
 }));
 $("dashboard-start").addEventListener("click",()=>{
-  state.lang=$("dashboard-language-select").value||"fr";
+  state.lang=localStorage.getItem(LANGUAGE_PREF_KEY)||state.lang||"fr";
   $("language-select").value=state.lang;
-  try{localStorage.setItem(LANGUAGE_PREF_KEY,state.lang);}catch(error){}
-  trackAnalytics("language_select",{language:state.lang});
   translateUi();savesUseJapanese=false;renderSaves();screen("subject");
 });
 $("dashboard-training").addEventListener("click",()=>screen("training"));
