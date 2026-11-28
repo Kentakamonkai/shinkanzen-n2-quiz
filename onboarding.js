@@ -54,8 +54,9 @@ function applyOnboardingTranslations(){
 window.applyOnboardingTranslations=applyOnboardingTranslations;
 function buildLanguageOptions(){
  const grid=$("onboarding-language-grid"),select=$("settings-language-select");
- if(grid)grid.innerHTML=LANGS.map(code=>'<button class="language-choice" type="button" data-onboarding-lang="'+code+'"><span>'+FLAGS[code]+'</span><strong>'+NAMES[code]+'</strong><b>→</b></button>').join("");
- if(select)select.innerHTML=LANGS.map(code=>'<option value="'+code+'">'+FLAGS[code]+' '+NAMES[code]+'</option>').join("");
+ const flagCode={"zh-CN":"cn","zh-TW":"tw","en":"gb"};const flag=code=>'<img class="lang-flag" src="https://flagcdn.com/w40/'+(flagCode[code]||code)+'.png" alt="" loading="lazy">';
+ if(grid)grid.innerHTML=LANGS.map(code=>'<button class="language-choice" type="button" data-onboarding-lang="'+code+'"><span>'+flag(code)+'</span><strong>'+NAMES[code]+'</strong><b>→</b></button>').join("");
+ if(select)select.innerHTML=LANGS.map(code=>'<option value="'+code+'">'+NAMES[code]+'</option>').join("");
 }
 function renderAvatarCatalog(){
  const host=$("avatar-catalog");if(!host)return;
@@ -112,4 +113,89 @@ else state.lang="fr";
 translateUi();applyOnboardingTranslations();renderSettingsValues();updateAvatar();
 const firstScreen=getExperienceMode()==="classic"?"home":(!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language":(!player.setupComplete?"onboarding-intro":"dashboard"));
 screen(firstScreen);
+
+function achievementList(){
+ const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0);
+ const modes=new Set(done.map(s=>s.mode)),chapters=new Set(done.flatMap(s=>(s.result?.chapters||[]).filter(c=>c.answered>0).map(c=>c.ch)));
+ const streakDays=new Set(done.map(s=>localDateKey(new Date(s.createdAt||s.updatedAt||Date.now()))));
+ const streak=(()=>{let n=0,d=new Date();while(streakDays.has(localDateKey(d))){n++;d.setDate(d.getDate()-1);}return n;})();
+ const perfect=done.filter(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10).length;
+ const xp=Number(player.xp||0), level=playerLevel().level;
+ const countMode=m=>done.filter(s=>s.mode===m).length;
+ const specs=[
+ ["first","Premier pas","Terminer 1 session",done.length>=1,"✦"],
+ ["three","Routine installée","Terminer 3 sessions",done.length>=3,"日"],
+ ["five","Habitude solide","Terminer 5 sessions",done.length>=5,"🌱"],
+ ["ten","Dix séances","Terminer 10 sessions",done.length>=10,"🏅"],
+ ["twenty","Persévérance","Terminer 20 sessions",done.length>=20,"🏆"],
+ ["hundred","Centenaire","Répondre à 100 questions",total>=100,"百"],
+ ["threehundred","Mémoire active","Répondre à 300 questions",total>=300,"📚"],
+ ["fivehundred","Vétéran","Répondre à 500 questions",total>=500,"盾"],
+ ["thousand","Bibliothèque vivante","Répondre à 1 000 questions",total>=1000,"📖"],
+ ["accuracy100","Cent bonnes réponses","Cumuler 100 bonnes réponses",correct>=100,"◎"],
+ ["accuracy300","Précision confirmée","Cumuler 300 bonnes réponses",correct>=300,"🎯"],
+ ["perfect1","Sans faute","Réussir une session parfaite de 10 réponses ou plus",perfect>=1,"★"],
+ ["perfect5","Perfectionniste","Réussir 5 sessions parfaites",perfect>=5,"💎"],
+ ["chapters4","Demi-parcours","Travailler 4 chapitres différents",chapters.size>=4,"🧭"],
+ ["chapters8","Explorateur","Travailler les 8 chapitres",chapters.size>=8,"🗺️"],
+ ["boss1","Premier Boss","Terminer 1 Boss",countMode("boss")>=1,"♛"],
+ ["boss5","Briseur de Boss","Terminer 5 Boss",countMode("boss")>=5,"⚔️"],
+ ["survival1","Survivant","Terminer 1 Survival",countMode("survival")>=1,"∞"],
+ ["survival5","Inarrêtable","Terminer 5 Survival",countMode("survival")>=5,"🔥"],
+ ["smart1","Esprit stratégique","Terminer 1 Smart Review",countMode("smart")>=1,"◎"],
+ ["smart5","Analyste","Terminer 5 Smart Review",countMode("smart")>=5,"🧠"],
+ ["timed1","Contre-la-montre","Terminer 1 Time Attack",countMode("timed")>=1,"⏱️"],
+ ["timed5","Éclair","Terminer 5 Time Attack",countMode("timed")>=5,"⚡"],
+ ["arcade","Joueur complet","Terminer chacun des 4 mini-jeux",["boss","survival","smart","timed"].every(m=>modes.has(m)),"🎮"],
+ ["streak3","Série de 3 jours","Étudier 3 jours consécutifs",streak>=3,"🔥"],
+ ["streak7","Série de 7 jours","Étudier 7 jours consécutifs",streak>=7,"🌟"],
+ ["streak14","Discipline de fer","Étudier 14 jours consécutifs",streak>=14,"🛡️"],
+ ["xp500","Collectionneur d'XP","Gagner 500 XP",xp>=500,"✨"],
+ ["xp1500","Réserve d'énergie","Gagner 1 500 XP",xp>=1500,"🔋"],
+ ["level10","Niveau 10","Atteindre le niveau 10",level>=10,"👑"]
+ ];
+ return specs.map(([id,name,desc,ok,icon])=>({id,name,desc,ok,icon}));
+}
+function honoraryTitles(){
+ const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),modes=new Set(done.map(s=>s.mode)),xp=Number(player.xp||0),level=playerLevel().level;
+ const titles=[
+ ["Débutant","Titre de départ",true],["Apprenti studieux","Terminer 3 sessions",done.length>=3],
+ ["Chasseur de grammaire","Répondre à 100 questions",total>=100],["Gardien du N2","Terminer 5 sessions",done.length>=5],
+ ["Maître des chapitres","Explorer les 8 chapitres",new Set(done.flatMap(s=>(s.result?.chapters||[]).map(c=>c.ch))).size>=8],
+ ["Roi du Boss","Terminer 5 Boss",done.filter(s=>s.mode==="boss").length>=5],
+ ["Survivant légendaire","Terminer 5 Survival",done.filter(s=>s.mode==="survival").length>=5],
+ ["Stratège","Terminer 5 Smart Review",done.filter(s=>s.mode==="smart").length>=5],
+ ["As du chrono","Terminer 5 Time Attack",done.filter(s=>s.mode==="timed").length>=5],
+ ["Polyglotte","Choisir une langue d'interface autre que le français",state.lang!=="fr"],
+ ["Collectionneur d'XP","Gagner 500 XP",xp>=500],["Expert","Atteindre le niveau 10",level>=10],
+ ["Sans-faute","Réussir une session parfaite",done.some(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10)],
+ ["Régulier","Terminer 10 sessions",done.length>=10],["Légende de la classe","Atteindre le niveau 20",level>=20]
+ ];
+ const cultural={
+  vi:["Amateur de phở","Clin d'œil bonus lié à la langue vietnamienne"],
+  "zh-CN":["探索中华美食","Titre bonus associé à l'interface en chinois simplifié"],
+  "zh-TW":["夜市探險家","Titre bonus associé à l'interface en chinois traditionnel"],
+  ko:["김치 탐험가","Titre bonus associé à l'interface coréenne"],
+  es:["Amigo de la siesta","Clin d'œil bonus associé à l'interface espagnole"],
+  it:["Maestro della pasta","Clin d'œil bonus associé à l'interface italienne"],
+  ne:["मोमो प्रेमी","Titre bonus associé à l'interface népalaise"],
+  my:["လက်ဖက်ရည်ချစ်သူ","Titre bonus associé à l'interface birmane"],
+  en:["Tea Time Scholar","Titre bonus associé à l'interface anglaise"],
+  be:["Аматар дранікаў","Titre bonus associé à l'interface biélorusse"],
+  fr:["Fan de crêpes","Clin d'œil bonus associé à l'interface française"]
+ };
+ const bonus=cultural[state.lang]||cultural.fr;titles.push([bonus[0],bonus[1]+" · bonus de langue",true]);
+ return titles.map(([name,desc,ok])=>({name,desc,ok}));
+}
+function renderProfile(){
+ const level=playerLevel();
+ $("profile-heading").textContent="Fiche personnage";$("profile-intro").textContent="Ton personnage, tes récompenses et tes titres.";
+ $("profile-name").textContent=player.name||"Apprenant";$("profile-level").textContent="Niveau "+level.level;$("profile-title").textContent=player.title||"Débutant";
+ $("profile-xp-text").textContent=level.within+" / "+level.needed+" XP";$("profile-xp-bar").style.width=(level.within/level.needed*100)+"%";updateAvatar();
+ const achievements=achievementList();$("achievement-count").textContent=achievements.filter(x=>x.ok).length+" / "+achievements.length+" débloqués";
+ $("achievement-gallery").innerHTML=achievements.map(x=>'<article class="achievement '+(x.ok?"earned":"locked")+'"><span>'+x.icon+'</span><strong>'+x.name+'</strong><small>'+x.desc+(x.ok?" · Débloqué":" · À débloquer")+'</small></article>').join("");
+ const titles=honoraryTitles();$("title-gallery").innerHTML=titles.map(x=>'<button class="title-chip '+(player.title===x.name?"selected":"")+'" data-title="'+x.name.replace(/"/g,"&quot;")+'" '+(!x.ok?"disabled":"")+' title="'+x.desc.replace(/"/g,"&quot;")+'">'+x.name+'<small>'+x.desc+'</small></button>').join("");
+ const floating=document.getElementById("floating-player-avatar");if(floating){const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];floating.textContent=avatar.emoji;}
+}
+
 })();
