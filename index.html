@@ -15,7 +15,7 @@
   gtag('config', 'G-EW2FWT9JTF');
 </script>
 
-<link rel="stylesheet" href="styles.css?v=20261129-redesign2">
+<link rel="stylesheet" href="styles.css?v=20261129-redesign3">
 </head>
 <body>
 <div class="grain"></div>
@@ -25,9 +25,12 @@
     <span class="brand-mark">文</span>
     <span><strong data-i18n="brandTitle">期末テスト対策</strong><small data-i18n="brandSubtitle">N631クラス · 2026年12月9日</small></span>
   </a>
-  <button id="settings-open" class="home-nav-btn settings-icon-btn" type="button" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.8-1.5 2.6-1.3-.5a7.7 7.7 0 0 1-1.7 1l-.2 1.4h-3l-.3-1.4a7.7 7.7 0 0 1-1.7-1l-1.3.5L8 14.3l1.1-.8a7.6 7.6 0 0 1 0-2l-1.1-.8 1.5-2.6 1.3.5a7.7 7.7 0 0 1 1.7-1l.3-1.4h3l.2 1.4a7.7 7.7 0 0 1 1.7 1l1.3-.5 1.5 2.6-1.1.8a7.6 7.6 0 0 1 0 2Z"/></svg></button>
-  <button id="feedback-nav-btn" class="home-nav-btn" type="button" data-feedback-i18n="link">Avis</button>
-  <button id="global-home-btn" class="home-nav-btn" type="button" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg><span data-i18n="home">Home</span></button>
+  <div class="topbar-spacer" aria-hidden="true"></div>
+  <button id="global-home-btn" class="home-nav-btn home-center-btn" type="button" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg><span data-i18n="home">Accueil</span></button>
+  <div class="topbar-actions">
+    <button id="settings-open" class="home-nav-btn settings-icon-btn" type="button" aria-label="Paramètres" title="Paramètres">⚙</button>
+    <button id="feedback-nav-btn" class="home-nav-btn feedback-compact-btn" type="button" data-feedback-i18n="link">Avis</button>
+  </div>
 </header>
 
 <section id="screen-onboarding-language" class="screen onboarding-screen">
@@ -112,7 +115,11 @@
   <section class="player-summary-card">
     <div id="dashboard-avatar" class="dashboard-avatar" aria-label="Player avatar"></div>
     <div class="player-summary-copy"><p class="eyebrow" data-onboarding="playerCardLabel">PLAYER CARD</p><h1 id="dashboard-greeting">Player</h1><div class="player-level-row"><span id="dashboard-level">Level 1</span><span id="dashboard-xp">0 XP</span></div><div class="player-xp-track"><i id="dashboard-xp-fill"></i></div></div>
-    <button id="dashboard-profile-btn" class="profile-detail-btn" type="button"><span data-onboarding="playerDetails">Fiche</span><b>↗</b></button>
+    <div class="player-card-actions">
+      <button id="dashboard-profile-btn" class="profile-detail-btn" type="button"><span data-onboarding="playerDetails">Fiche personnage</span><b>↗</b></button>
+      <button id="dashboard-progress-btn" class="profile-detail-btn progress-prominent-btn" type="button">Progression et stats <b>↗</b></button>
+      <button id="dashboard-countdown-btn" class="profile-detail-btn countdown-shortcut-btn" type="button">Compte à rebours <b>◷</b></button>
+    </div>
   </section>
   <section class="revision-section"><div class="dashboard-section-heading"><div><p class="eyebrow" data-onboarding="studyLabel">STUDY ZONE</p><h2 data-onboarding="revisionTitle">Révisions</h2></div><span data-onboarding="revisionSub">期末テスト</span></div>
     <div class="revision-grid">
@@ -151,10 +158,26 @@
   <section class="progress-panel"><h2>Calendrier d'activité</h2><div id="activity-calendar" class="activity-calendar"></div></section>
   <section class="progress-panel"><h2>Journal d'entraînement</h2><div id="training-journal" class="training-journal"></div></section>
 </section>
+<section id="screen-countdown" class="screen app-page countdown-screen">
+  <div class="countdown-orbit orbit-one"></div><div class="countdown-orbit orbit-two"></div>
+  <div class="countdown-content">
+    <p class="eyebrow">MISSION // 期末テスト</p>
+    <h1>Le compte à rebours final</h1>
+    <p class="countdown-subtitle">中級1 · Mercredi 9 décembre 2026 · 13:30 (Japon)</p>
+    <div id="exam-countdown" class="countdown-digits" aria-live="off">
+      <div><strong data-countdown="days">---</strong><span>JOURS</span></div><i>:</i>
+      <div><strong data-countdown="hours">--</strong><span>HEURES</span></div><i>:</i>
+      <div><strong data-countdown="minutes">--</strong><span>MINUTES</span></div><i>:</i>
+      <div><strong data-countdown="seconds">--</strong><span>SECONDES</span></div>
+    </div>
+    <p class="countdown-motivation">Chaque minute compte. Révise intelligemment, pas dans la panique.</p>
+    <button id="countdown-back" class="primary-btn" type="button">Retour à l'accueil</button>
+  </div>
+</section>
 <section id="screen-profile" class="screen app-page">
   <div class="section-heading"><p class="eyebrow">TON ESPACE</p><h1 id="profile-heading">Profil</h1><p class="muted" id="profile-intro">Personnalise ton personnage et consulte tes récompenses.</p></div>
   <div class="profile-card"><div id="profile-avatar" class="pixel-avatar" aria-label="Aperçu du personnage"></div><div class="profile-identity"><h2 id="profile-name">Apprenant</h2><p id="profile-title">Débutant</p><strong id="profile-level">Niveau 1</strong><div class="xp-track"><i id="profile-xp-bar"></i></div><small id="profile-xp-text">0 / 100 XP</small></div></div>
-  <section class="progress-panel"><div class="panel-heading"><h2>Personnaliser le personnage</h2><button id="avatar-edit-toggle" class="text-btn">Modifier</button></div>
+  <section class="progress-panel"><div class="panel-heading"><h2>Personnage verrouillé</h2><button id="avatar-edit-toggle" class="text-btn" type="button" disabled title="Le personnage choisi à la création ne peut pas être changé.">Verrouillé</button></div><p class="muted">Ton avatar est définitif. Tu peux modifier ton pseudo dans les paramètres.</p>
     <div id="avatar-editor" class="avatar-editor hidden">
       <label>Nom du personnage<input id="avatar-name" maxlength="18" placeholder="Ton pseudo"></label>
       <label>Coiffure<select id="avatar-hair"><option value="dark">Brun</option><option value="black">Noir</option><option value="blond">Blond</option><option value="blue">Bleu</option></select></label>
@@ -336,12 +359,12 @@
   <section class="result-panel missed-panel"><h2 data-i18n="missedQuestions">Questions ratées</h2><div id="missed-list"></div></section>
   <div class="sticky-actions"><button id="result-continue" class="secondary-btn hidden" data-i18n="returnQuiz">Retour au quiz</button><button id="result-restart" class="primary-btn" data-i18n="retry">Recommencer les 100 questions</button></div>
 </section>
-  <button id="mascot-prank-button" class="mascot-prank-button" type="button" aria-label="パンダをタップして遊ぶ" title="Tap the panda for a surprise"><img src="assets/panda-chibi.svg" alt=""></button>
+  <button id="mascot-prank-button" class="mascot-prank-button" type="button" aria-label="Ouvrir la fiche personnage" title="Fiche personnage"><span id="floating-player-avatar" aria-hidden="true">★</span></button>
 </main>
-<script src="data.js?v=20261129-redesign2"></script>
-<script src="question-translations.js?v=20261129-redesign2"></script>
-<script src="question-explanations.js?v=20261129-redesign2"></script>
-<script src="app.js?v=20261129-redesign2"></script>
-<script src="onboarding.js?v=20261129-redesign2"></script>
+<script src="data.js?v=20261129-redesign3"></script>
+<script src="question-translations.js?v=20261129-redesign3"></script>
+<script src="question-explanations.js?v=20261129-redesign3"></script>
+<script src="app.js?v=20261129-redesign3"></script>
+<script src="onboarding.js?v=20261129-redesign3"></script>
 </body>
 </html>
