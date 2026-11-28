@@ -636,3 +636,5 @@ body:not(.personalized-mode) .home-nav-btn{border-radius:999px;background:var(--
 
 /* Avatar sizing inside the compact dashboard header */
 .dashboard-avatar .avatar-svg{width:66px;height:66px}
+
+.daily-mission-card{margin-top:15px;padding:16px;background:#fff;border:1px solid #e8edf5;border-radius:16px}.daily-mission-heading{display:flex;align-items:center;gap:10px}.mission-icon{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:#edf4ff;color:#2674ee}.daily-mission-heading>div{display:grid;gap:3px;flex:1}.daily-mission-heading strong{font-size:12px}.daily-mission-heading small{font-size:10px;color:#718096}.daily-mission-heading>span:last-child{font-size:11px;font-weight:700;color:#2674ee}.daily-mission-track{height:6px;background:#edf1f7;border-radius:20px;margin:13px 0 8px;overflow:hidden}.daily-mission-track i{display:block;width:0;height:100%;background:#2674ee;border-radius:20px}.daily-mission-card p{font-size:10px;color:#718096;margin:0 0 9px}.daily-mission-card button{border:0;background:none;color:#2674ee;padding:0;font-size:11px;font-weight:700;cursor:pointer}
