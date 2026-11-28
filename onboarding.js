@@ -47,6 +47,7 @@ function applyOnboardingTranslations(){
  const modeCards=document.querySelectorAll(".mode-card");const modeTexts={classic:[tr("revisionTitle"),"100 questions"],boss:["Boss",tr("bossDesc")],survival:["Survival",tr("survivalDesc")],smart:["Smart Review",smartUnlocked()?tr("smartDesc"):tr("smartLocked")],timed:["Time Attack",tr("timedDesc")]};
  modeCards.forEach(card=>{const data=modeTexts[card.dataset.mode];if(!data)return;const strong=card.querySelector("strong"),small=card.querySelector("small");if(strong)strong.textContent=data[0];if(small)small.textContent=data[1];});
 }
+window.applyOnboardingTranslations=applyOnboardingTranslations;
 function buildLanguageOptions(){
  const grid=$("onboarding-language-grid"),select=$("settings-language-select");
  if(grid)grid.innerHTML=LANGS.map(code=>'<button class="language-choice" type="button" data-onboarding-lang="'+code+'"><span>'+FLAGS[code]+'</span><strong>'+NAMES[code]+'</strong><b>→</b></button>').join("");
