@@ -9,8 +9,8 @@ const AVATARS=[
 ];
 window.AVATAR_CATALOG=AVATARS;
 const LANGS=["vi","zh-CN","zh-TW","ko","es","it","ne","my","fr","en","be"];
-const FLAGS={"vi":"🇻🇳","zh-CN":"🇨🇳","zh-TW":"🇹🇼","ko":"🇰🇷","es":"🇪🇸","it":"🇮🇹","ne":"🇳🇵","my":"🇲🇲","fr":"🇫🇷","en":"🇬🇧","be":"🇧🇾"};
-const NAMES={"vi":"Tiếng Việt","zh-CN":"简体中文","zh-TW":"繁體中文（台灣）","ko":"한국어","es":"Español","it":"Italiano","ne":"नेपाली","my":"မြန်မာ","fr":"Français","en":"English","be":"Беларуская"};
+const FLAGS={"vi":"🇻🇳","zh-CN":"🇨🇳","zh-TW":"🇹🇼","ko":"🇰🇷","es":"🇨🇱","it":"🇮🇹","ne":"🇳🇵","my":"🇲🇲","fr":"🇫🇷","en":"🇬🇧","be":"🇧🇾"};
+const NAMES={"vi":"Tiếng Việt","zh-CN":"简体中文","zh-TW":"繁體中文（台灣）","ko":"한국어","es":"Español (Chile)","it":"Italiano","ne":"नेपाली","my":"မြန်မာ","fr":"Français","en":"English","be":"Беларуская"};
 const D={
 fr:{introKicker:"期末テスト · 中級1",introTitle:"Prépare ton examen de fin de semestre",introLead:"Akamonkai Japanese Language School · 中級1",overviewExam:"Akamonkai · 中級1",overviewExamSub:"期末テスト — révisions du semestre",n3Sub:"Grammaire vue en cours",kanjiSub:"漢字 à connaître pour le test",themeSub:"Grammaire et vocabulaire par thème",continue:"Continuer",avatarKicker:"CRÉATION DU JOUEUR",avatarTitle:"Choisis ton personnage",avatarLead:"Choisis un personnage et donne-lui un pseudo.",avatarPreview:"Ton futur compagnon de révision",nickname:"Pseudo",avatarLocked:"Attention : le personnage ne pourra plus être changé.",createPlayer:"Créer mon personnage",playerCardLabel:"FICHE JOUEUR",playerDetails:"Ma fiche",studyLabel:"ZONE DE RÉVISION",revisionTitle:"Révisions",revisionSub:"OBJECTIF : 期末テスト",available:"Disponible →",classReview:"Grammaire des cours",comingSoon:"Bientôt disponible",testKanji:"漢字 du test",gameTitle:"MINI-JEUX",gameLead:"Passe en mode joueur. Gagne de l'XP en relevant les défis.",bossDesc:"20 questions mélangées. Le grand défi.",bossXp:"Bonus de défi : +15 XP",survivalDesc:"Continue jusqu'à ta première erreur.",survivalXp:"Bonus de série selon tes bonnes réponses",smartDesc:"Entraîne-toi sur tes points faibles.",smartXp:"Débloqué après 3 sessions et 30 réponses",timedDesc:"10 questions. 5 minutes. À toi de jouer.",timedXp:"Bonus de performance : +15 XP",xpRule:"+8 XP par bonne réponse · bonus de mode · aucun retrait pour les indices · limite de 250 XP par jour.",settingsKicker:"PERSONNALISATION",settingsTitle:"Paramètres",settingsLead:"Change ta langue et ton pseudo. Ton personnage reste le même.",languageSetting:"Langue",saveSettings:"Enregistrer",experienceMode:"Expérience du site",experienceModeDesc:"Tu peux revenir à l'interface originale à tout moment.",personalizedMode:"Expérience personnalisée",personalizedDesc:"Personnage, progression, récompenses et statistiques.",classicMode:"Mode classique",classicDesc:"Interface originale, sans personnage ni gamification.",back:"Retour",saved:"Modifications enregistrées.",playerDefault:"Joueur",trainingTitle:"Mini-jeux",trainingLead:"Choisis ton défi.",progressTitle:"Progression",profileTitle:"Fiche personnage",profileLead:"Ton niveau, tes statistiques et tes badges.",badgesLabel:"Succès et badges",titlesLabel:"Titres honorifiques",calendarLabel:"Calendrier d'activité",journalLabel:"Journal d'entraînement",sessionsLabel:"Sessions terminées",accuracyLabel:"Réussite globale",answersLabel:"Réponses données",levelLabel:"Niveau",defaultTitle:"Débutant",classicTrainingDesc:"Les 100 questions des huit chapitres.",navHome:"Accueil",navTraining:"Mini-jeux",navProgress:"Progression",navProfile:"Personnage",smartLocked:"Verrouillé · 3 sessions + 30 réponses requises"},
 en:{introKicker:"期末テスト · 中級1",introTitle:"Get ready for your end-of-term test",introLead:"Akamonkai Japanese Language School · 中級1",overviewExam:"Akamonkai · 中級1",overviewExamSub:"期末テスト — semester revision",n3Sub:"Grammar studied in class",kanjiSub:"漢字 required for the test",themeSub:"Theme-based grammar and vocabulary",continue:"Continue",avatarKicker:"PLAYER CREATION",avatarTitle:"Choose your character",avatarLead:"Pick a character and give it a nickname.",avatarPreview:"Your new study companion",nickname:"Nickname",avatarLocked:"Your character cannot be changed later.",createPlayer:"Create my character",playerCardLabel:"PLAYER CARD",playerDetails:"My profile",studyLabel:"STUDY ZONE",revisionTitle:"Revision",revisionSub:"GOAL: 期末テスト",available:"Available →",classReview:"Class grammar",comingSoon:"Coming soon",testKanji:"Test 漢字",gameTitle:"MINI GAMES",gameLead:"Enter player mode. Earn XP by taking on challenges.",bossDesc:"20 mixed questions. The big challenge.",bossXp:"Challenge bonus: +15 XP",survivalDesc:"Keep going until your first mistake.",survivalXp:"Streak bonus for correct answers",smartDesc:"Focus on your weakest points.",smartXp:"Unlock after 3 sessions and 30 answers",timedDesc:"10 questions. 5 minutes. Go!",timedXp:"Performance bonus: +15 XP",xpRule:"+8 XP per correct answer · mode bonuses · no hint penalty · 250 XP daily cap.",settingsKicker:"PERSONALIZATION",settingsTitle:"Settings",settingsLead:"Change your language and nickname. Your character stays the same.",languageSetting:"Language",saveSettings:"Save changes",experienceMode:"Site experience",experienceModeDesc:"You can return to the original interface at any time.",personalizedMode:"Personalized experience",personalizedDesc:"Character, progress, rewards and statistics.",classicMode:"Classic mode",classicDesc:"Original interface, without character or gamification.",back:"Back",saved:"Changes saved.",playerDefault:"Player",trainingTitle:"Mini games",trainingLead:"Choose your challenge.",progressTitle:"Progress",profileTitle:"Player profile",profileLead:"Your level, statistics and badges.",badgesLabel:"Achievements and badges",titlesLabel:"Honorary titles",calendarLabel:"Activity calendar",journalLabel:"Training journal",sessionsLabel:"Completed sessions",accuracyLabel:"Overall accuracy",answersLabel:"Answers given",levelLabel:"Level",defaultTitle:"Beginner",classicTrainingDesc:"All 100 questions across eight chapters.",navHome:"Home",navTraining:"Mini games",navProgress:"Progress",navProfile:"Character",smartLocked:"Locked · 3 sessions + 30 answers required"},
@@ -37,9 +37,10 @@ function applyOnboardingTranslations(){
  const profile=$("profile-heading");if(profile)profile.textContent=tr("profileTitle");
  const profileIntro=$("profile-intro");if(profileIntro)profileIntro.textContent=tr("profileLead");
  const nav=document.querySelectorAll("#mobile-nav button small");
- [tr("navHome"),tr("navTraining"),tr("navProgress"),tr("navProfile")].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});
+ const sessionsLabels={fr:"Sessions",en:"Sessions",vi:"Lịch sử","zh-CN":"记录","zh-TW":"紀錄",ko:"기록",es:"Sesiones",it:"Sessioni",ne:"सत्रहरू",my:"မှတ်တမ်း",be:"Сесіі"};
+ [tr("navHome"),tr("navTraining"),sessionsLabels[state.lang]||"Sessions",tr("navProgress"),tr("navProfile")].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});
  const gear=$("settings-open");if(gear){gear.setAttribute("aria-label",tr("settingsTitle"));gear.title=tr("settingsTitle");}
- document.documentElement.lang=state.lang;
+ document.documentElement.lang=state.lang==="es"?"es-CL":state.lang;
  const active=document.querySelector(".screen.active");document.body.classList.toggle("onboarding-flow",!!active&&active.id.startsWith("screen-onboarding-"));
  const dashLevel=$("dashboard-level");if(dashLevel)dashLevel.textContent=tr("levelLabel")+" "+playerLevel().level;
  const profileLevel=$("profile-level");if(profileLevel)profileLevel.textContent=tr("levelLabel")+" "+playerLevel().level;
@@ -54,10 +55,10 @@ function applyOnboardingTranslations(){
 window.applyOnboardingTranslations=applyOnboardingTranslations;
 function buildLanguageOptions(){
  const grid=$("onboarding-language-grid"),select=$("settings-language-select");
- const flagCode={"zh-CN":"cn","zh-TW":"tw","en":"gb"};const flag=code=>'<img class="lang-flag" src="https://flagcdn.com/w40/'+(flagCode[code]||code)+'.png" alt="" loading="lazy">';
+ const flagCode={"zh-CN":"cn","zh-TW":"tw","en":"gb","vi":"vn","ko":"kr","my":"mm","be":"by","es":"cl"};const flag=code=>'<img class="lang-flag" src="https://flagcdn.com/w40/'+(flagCode[code]||code)+'.png" alt="" loading="lazy">';
  if(grid)grid.innerHTML=LANGS.map(code=>'<button class="language-choice" type="button" data-onboarding-lang="'+code+'"><span>'+flag(code)+'</span><strong>'+NAMES[code]+'</strong><b>→</b></button>').join("");
  if(select)select.innerHTML=LANGS.map(code=>'<option value="'+code+'">'+NAMES[code]+'</option>').join("");
- const flagEl=$("settings-language-flag");if(flagEl){const code=select?.value||state.lang;const fc={"zh-CN":"cn","zh-TW":"tw","en":"gb"};flagEl.src="https://flagcdn.com/w40/"+(fc[code]||code)+".png";}
+ const flagEl=$("settings-language-flag");if(flagEl){const code=select?.value||state.lang;const fc={"zh-CN":"cn","zh-TW":"tw","en":"gb","vi":"vn","ko":"kr","my":"mm","be":"by","es":"cl"};flagEl.src="https://flagcdn.com/w40/"+(fc[code]||code)+".png";}
 }
 function renderAvatarCatalog(){
  const host=$("avatar-catalog");if(!host)return;
@@ -155,7 +156,17 @@ function achievementList(){
  ["streak14","Discipline de fer","Étudier 14 jours consécutifs",streak>=14,"🛡️"],
  ["xp500","Collectionneur d'XP","Gagner 500 XP",xp>=500,"✨"],
  ["xp1500","Réserve d'énergie","Gagner 1 500 XP",xp>=1500,"🔋"],
- ["level10","Niveau 10","Atteindre le niveau 10",level>=10,"👑"]
+ ["level10","Niveau 10","Atteindre le niveau 10",level>=10,"👑"],
+ ["twentyfive","Assidu","Répondre à 25 questions dans une session",done.some(s=>Object.keys(s.answers||{}).length>=25),"📅"],
+ ["fivehundredxp","Premier cap XP","Gagner 2 500 XP",xp>=2500,"💠"],
+ ["level5","En progression","Atteindre le niveau 5",level>=5,"⬆️"],
+ ["boss10","Maître du Boss","Terminer 10 Boss",countMode("boss")>=10,"♜"],
+ ["survival10","Dernier debout","Terminer 10 Survival",countMode("survival")>=10,"🧱"],
+ ["smart10","Esprit affûté","Terminer 10 Smart Review",countMode("smart")>=10,"🔎"],
+ ["timed10","Chronométreur","Terminer 10 Time Attack",countMode("timed")>=10,"⌛"],
+ ["perfect10","Précision absolue","Réussir 10 sessions parfaites",perfect>=10,"💯"],
+ ["chapters100","Chapitre maîtrisé","Atteindre 100 % sur un chapitre",done.some(s=>(s.result?.chapters||[]).some(c=>c.answered>0&&c.correct===c.answered)),"📗"],
+ ["sessions50","Grand parcours","Terminer 50 sessions",done.length>=50,"🏵️"]
  ];
  return specs.map(([id,name,desc,ok,icon])=>({id,name,desc,ok,icon}));
 }
@@ -172,14 +183,15 @@ function honoraryTitles(){
  ["Polyglotte","Choisir une langue d'interface autre que le français",state.lang!=="fr"],
  ["Collectionneur d'XP","Gagner 500 XP",xp>=500],["Expert","Atteindre le niveau 10",level>=10],
  ["Sans-faute","Réussir une session parfaite",done.some(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10)],
- ["Régulier","Terminer 10 sessions",done.length>=10],["Légende de la classe","Atteindre le niveau 20",level>=20]
+ ["Régulier","Terminer 10 sessions",done.length>=10],["Légende de la classe","Atteindre le niveau 20",level>=20],
+ ["Maître de la régularité","Terminer 25 sessions",done.length>=25],["Spécialiste du Boss","Terminer 10 Boss",done.filter(s=>s.mode==="boss").length>=10],["Survivant ultime","Terminer 10 Survival",done.filter(s=>s.mode==="survival").length>=10],["Chrono d’élite","Terminer 10 Time Attack",done.filter(s=>s.mode==="timed").length>=10],["Architecte de mémoire","Terminer 10 Smart Review",done.filter(s=>s.mode==="smart").length>=10],["Œil de lynx","Réussir 5 sessions parfaites",done.filter(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10).length>=5],["Marathonien","Répondre à 1 000 questions",total>=1000],["Collectionneur de chapitres","Travailler les 8 chapitres",new Set(done.flatMap(s=>(s.result?.chapters||[]).map(c=>c.ch))).size>=8],["Maître du niveau","Atteindre le niveau 15",level>=15],["Étoile montante","Gagner 2 500 XP",xp>=2500]
  ];
  const cultural={
   vi:["Amateur de phở","Clin d'œil bonus lié à la langue vietnamienne"],
   "zh-CN":["探索中华美食","Titre bonus associé à l'interface en chinois simplifié"],
   "zh-TW":["夜市探險家","Titre bonus associé à l'interface en chinois traditionnel"],
   ko:["김치 탐험가","Titre bonus associé à l'interface coréenne"],
-  es:["Amigo de la siesta","Clin d'œil bonus associé à l'interface espagnole"],
+  es:["Fan del completo","Clin d'œil bonus associé à l'interface espagnole du Chili"],
   it:["Maestro della pasta","Clin d'œil bonus associé à l'interface italienne"],
   ne:["मोमो प्रेमी","Titre bonus associé à l'interface népalaise"],
   my:["လက်ဖက်ရည်ချစ်သူ","Titre bonus associé à l'interface birmane"],
@@ -246,15 +258,18 @@ function updateExamCountdown(){
 }
 updateExamCountdown();setInterval(updateExamCountdown,1000);
 $("dashboard-progress-btn").addEventListener("click",()=>screen("progress"));
+$("dashboard-sessions-btn").addEventListener("click",()=>screen("sessions"));
+$("sessions-back").addEventListener("click",()=>screen("dashboard"));
+const sessionsNav=document.querySelector("#mobile-nav button[data-screen=sessions]");if(sessionsNav)sessionsNav.addEventListener("click",()=>screen("sessions"));
 $("dashboard-countdown-btn").addEventListener("click",()=>screen("countdown"));
 $("countdown-back").addEventListener("click",()=>screen("dashboard"));
 function syncFloatingAvatar(){
  const el=document.getElementById("floating-player-avatar");if(!el)return;
  const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];el.textContent=avatar.emoji;
+ const button=document.getElementById("mascot-prank-button");if(button)button.setAttribute("aria-label","Faire réagir "+avatar.name);
 }
 syncFloatingAvatar();setInterval(syncFloatingAvatar,1200);
-const progressNav=document.querySelector('#mobile-nav [data-screen="progress"]');
-if(progressNav){progressNav.addEventListener("click",()=>screen("progress"));}
+document.querySelectorAll("#mobile-nav button[data-screen]").forEach(button=>button.addEventListener("click",()=>screen(button.dataset.screen)));
 
 
 function syncV2GameCopy(){
@@ -265,7 +280,7 @@ function syncV2GameCopy(){
  "zh-CN":["通过迷你游戏获得 XP 并提升等级。","在一次测试中混合多门科目。","用 5 分钟尽可能多地回答问题。"],
  "zh-TW":["透過迷你遊戲獲得 XP 並提升等級。","在一次測驗中混合多個科目。","用 5 分鐘盡可能回答更多題目。"],
  ko:["미니 게임을 플레이해 XP를 얻고 레벨을 올리세요.","여러 과목을 한 번의 테스트에서 섞어 출제합니다.","5분 동안 최대한 많은 문제에 답하세요."],
- es:["Juega a los minijuegos para ganar XP y subir de nivel.","Una mezcla de varias materias en una sola prueba.","5 minutos para responder tantas preguntas como puedas."],
+ es:["Juega a los minijuegos para ganar XP y subir de nivel.","Una mezcla de varias asignaturas en una sola prueba.","Tienes 5 minutos para responder la mayor cantidad de preguntas posible."],
  it:["Gioca ai minigiochi per ottenere XP e salire di livello.","Un mix di più materie in un unico test.","5 minuti per rispondere al maggior numero possibile di domande."],
  ne:["XP कमाउन र स्तर बढाउन मिनी-गेम खेल्नुहोस्।","एउटै परीक्षामा विभिन्न विषयहरूको मिश्रण।","५ मिनेटमा सकेसम्म धेरै प्रश्नको उत्तर दिनुहोस्।"],
  my:["XP ရယူပြီး အဆင့်တက်ရန် မီနီဂိမ်းများ ကစားပါ။","စာမေးပွဲတစ်ခုထဲတွင် ဘာသာရပ်များစွာ ရောနှောထားသည်။","၅ မိနစ်အတွင်း မေးခွန်းများကို အများဆုံးဖြေပါ။"],
