@@ -623,3 +623,13 @@ body:not(.personalized-mode) .home-nav-btn:hover{background:#f0eee5;border-color
 .dashboard-avatar{padding:7px;object-fit:contain}
 .personalized-mode .home-nav-btn{border-radius:12px;background:#fff;border-color:#e6ebf2;color:#26364f}
 @media(max-width:580px){.personalized-mode .shell{padding:13px 14px 30px}.personalized-mode .topbar{gap:7px;margin-bottom:23px}}
+
+/* Keep the original classic home styling intact */
+body:not(.personalized-mode){--ink:#202c2a;--muted:#72807a;--paper:#f4f0e5;--card:#fffdf6;--line:#d9d5c8;--orange:#c46b45;--orange-dark:#9d4f32;--sage:#dce6d9;--green:#486b58;--red:#a84d42;--shadow:0 16px 42px rgba(31,44,39,.09);background:radial-gradient(circle at 15% 8%,#fffaf0 0,transparent 33%),linear-gradient(145deg,#f4f0e5,#e9e6d9)}
+body:not(.personalized-mode) .shell{max-width:1120px;padding:26px 34px 56px}
+body:not(.personalized-mode) .topbar{margin-bottom:42px;border-color:var(--line)}
+body:not(.personalized-mode) .brand-mark{background:var(--ink);color:#fff3d8}
+body:not(.personalized-mode) .primary-btn{background:var(--orange);color:#fff9ed;border-radius:2px}
+body:not(.personalized-mode) .primary-btn:hover{background:var(--orange-dark)}
+body:not(.personalized-mode) .home-nav-btn{border-radius:999px;background:var(--card);border-color:var(--line);color:var(--ink);min-height:42px;padding:0 17px;font-size:13px}
+@media(max-width:580px){body:not(.personalized-mode) .shell{padding:16px 15px 40px}body:not(.personalized-mode) .topbar{margin-bottom:28px}}
