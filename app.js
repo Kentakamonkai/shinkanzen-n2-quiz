@@ -328,11 +328,12 @@ function avatarMarkup(size="large"){
  const accessory=player.accessory==="glasses"?'<rect x="35" y="42" width="30" height="8" fill="none" stroke="#26364f" stroke-width="3"/><rect x="49" y="44" width="4" height="2" fill="#26364f"/>':player.accessory==="cap"?'<rect x="28" y="19" width="44" height="8" fill="#2674ee"/><rect x="25" y="26" width="50" height="5" fill="#185ac4"/>':"";
  return '<svg class="avatar-svg '+size+'" viewBox="0 0 100 112" role="img" aria-label="Personnage pixel art"><rect x="19" y="78" width="62" height="30" fill="'+outfit+'"/><rect x="27" y="28" width="46" height="48" fill="'+skin+'"/><rect x="24" y="22" width="52" height="16" fill="'+hair+'"/><rect x="19" y="30" width="12" height="25" fill="'+hair+'"/><rect x="69" y="30" width="12" height="25" fill="'+hair+'"/><rect x="35" y="43" width="7" height="7" fill="#26364f"/><rect x="59" y="43" width="7" height="7" fill="#26364f"/><rect x="44" y="61" width="13" height="4" fill="#9c5b55"/>'+accessory+'<rect x="15" y="83" width="70" height="25" fill="'+outfit+'"/><rect x="43" y="78" width="14" height="12" fill="'+skin+'"/></svg>';
 }
-function updateAvatar(){["profile-avatar"].forEach(id=>{const el=$(id);if(el)el.innerHTML=avatarMarkup();});}
+function updateAvatar(){["profile-avatar","dashboard-avatar"].forEach(id=>{const el=$(id);if(el)el.innerHTML=avatarMarkup();});}
 function allSessions(){return loadSessions();}
 function completedSessions(){return allSessions().filter(s=>s.completed&&s.result);}
 function smartUnlocked(){const sessions=completedSessions();return sessions.length>=3&&sessions.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0)>=30;}
 function getWeakGrammar(){const counts={};completedSessions().forEach(s=>(s.result?.errors||[]).forEach(e=>counts[e.id]=(counts[e.id]||0)+e.count));return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);}
+function renderDashboard(){const level=playerLevel();$("dashboard-greeting").textContent="Bonjour, "+(player.name||"Apprenant")+" !";$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";updateAvatar();}
 function renderTraining(){const lock=$("smart-lock"),desc=$("smart-mode-description");if(lock)lock.textContent=smartUnlocked()?"›":"🔒";if(desc)desc.textContent=smartUnlocked()?"Tes notions les moins maîtrisées, sélectionnées à partir de tes sessions.":"Débloqué après 3 sessions terminées et 30 réponses.";}
 function renderProgress(){
  const sessions=allSessions(),done=completedSessions(),answers=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0),accuracy=answers?Math.round(correct/answers*100):0;
@@ -360,6 +361,7 @@ function grantSessionRewards(){
  const answered=Object.keys(s.answers||{}).length,correct=s.result?.score||0;
  player.xp=(player.xp||0)+Math.max(10,correct*2+answered);player.completed=[...done,s.sessionId];savePlayer();
 }
+function startTimeAttackClock(){if(modeTimer)clearInterval(modeTimer);if(!state.timeDeadline&&state.timeRemainingMs)state.timeDeadline=Date.now()+state.timeRemainingMs;modeTimer=setInterval(()=>{const remaining=Math.max(0,(state.timeDeadline||Date.now())-Date.now());const el=$("question-count");if(el)el.textContent="TIME ATTACK · "+Math.floor(remaining/60000)+":"+String(Math.ceil((remaining%60000)/1000)).padStart(2,"0");if(remaining<=0){clearInterval(modeTimer);modeTimer=null;finish();}},250);}
 function startSelectedMode(mode){
  activeMode=mode||"classic";if(activeMode==="smart"&&!smartUnlocked()){alert("Smart Review se débloque après 3 sessions terminées et 30 réponses.");return;}
  if(activeMode==="smart"){const weak=getWeakGrammar();const subset=DATA.questions.map((q,i)=>weak.includes(q.grammar)?i:-1).filter(i=>i>=0);if(!subset.length){alert("Tes sessions ne révèlent pas encore de faiblesse suffisamment nette.");return;}startSession("smart",subset);return;}
@@ -374,8 +376,11 @@ function screen(name){
   $("screen-"+name).classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
   document.body.classList.toggle("show-mascot-prank",name!=="home");
+  document.body.classList.toggle("personalized-mode",getExperienceMode()==="personalized");
   if(name==="home")renderSaves();
-  if(name==="pause")renderPauseSummary();
+  if(name==="pause"){renderPauseSummary();if(modeTimer){clearInterval(modeTimer);modeTimer=null;}if(state.mode==="timed"&&state.timeDeadline)state.timeRemainingMs=Math.max(0,state.timeDeadline-Date.now());}
+  if(name==="quiz"&&state.mode==="timed")startTimeAttackClock();
+  if(name==="dashboard")renderDashboard();
   if(name==="training")renderTraining();
   if(name==="progress")renderProgress();
   if(name==="profile")renderProfile();
@@ -499,6 +504,7 @@ function startSession(mode="classic",customOrder=null){
   if(DATA.questions.length!==100){alert(t("questionBankError"));return;}
   const lang=state.lang;
   state={lang:lang,subjectId:"grammar-n2",subjectLabel:"文法 N2",order:customOrder||shuffle(DATA.questions.map((item,index)=>index)),mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  if(mode==="timed"){state.timeRemainingMs=300000;state.timeDeadline=Date.now()+state.timeRemainingMs;}
   saveSession();renderQuestion();screen("quiz");setMascot("neutral");
 }
 function current(){return DATA.questions[state.order[state.index]];}
@@ -537,7 +543,7 @@ function renderScoreAccess(){
 function renderQuestion(){
   if(!state.order.length)return;
   const question=current(),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
-  $("question-count").textContent=t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
+  $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
   $("question-kind").textContent=question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation");
   $("progress-fill").style.width=(state.index+1)+"%";
   $("question-prompt").innerHTML=rubyHtml(question.prompt);
@@ -779,7 +785,7 @@ function nextQuestion(){
 }
 function jumpToQuestion(){
   const value=Number($("jump-input").value);
-  if(!Number.isInteger(value)||value<1||value>100){
+  if(!Number.isInteger(value)||value<1||value>state.order.length){
     $("jump-input").setCustomValidity(t("jumpInvalid"));
     $("jump-input").reportValidity();return;
   }
@@ -788,8 +794,7 @@ function jumpToQuestion(){
 }
 function calculateResults(){
   const storedAnswers=state.answers&&typeof state.answers==="object"?state.answers:{};
-  const order=Array.isArray(state.order)&&state.order.length===DATA.questions.length
-    ?state.order:DATA.questions.map((_,index)=>index);
+  const order=Array.isArray(state.order)&&state.order.length?state.order:DATA.questions.map((_,index)=>index);
   const selectedAt=position=>{
     if(!Object.prototype.hasOwnProperty.call(storedAnswers,String(position)))return null;
     const raw=storedAnswers[position];
@@ -835,7 +840,7 @@ function renderResult(result){
   const partial=!state.completed;
   $("result-page-eyebrow").textContent=partial?t("progressReviewEyebrow"):t("finished");
   $("result-page-title").textContent=partial?t("progressReviewTitle"):t("resultTitle");
-  $("final-score").textContent=state.completed?result.score+"/100":result.score+"/"+result.answered;
+  $("final-score").textContent=state.completed?result.score+"/"+result.answered:result.score+"/"+result.answered;
   $("fifty-total").textContent=result.fifties||0;
   $("completed-total").textContent=result.answered;
   $("unanswered-total").textContent=result.unanswered;
@@ -861,6 +866,7 @@ function renderResult(result){
   }).join(""):'<p class="success-note">'+escapeHtml(t("noMisses"))+'</p>';
 }
 function finish(){
+  if(modeTimer){clearInterval(modeTimer);modeTimer=null;}
   state.completed=true;state.paused=false;
   const result=calculateResults();state.result=result;
   saveSession();grantSessionRewards();renderResult(result);screen("result");
@@ -871,7 +877,8 @@ function showProgressResults(){
   renderResult(result);screen("result");
 }
 function returnToQuiz(){
-  state.paused=false;state.result=null;saveSession();
+  state.paused=false;
+  if(state.mode==="timed"&&state.timeRemainingMs)state.timeDeadline=Date.now()+state.timeRemainingMs;state.result=null;saveSession();
   screen("quiz");renderQuestion();
 }
 function viewSessionResults(id){
@@ -999,6 +1006,7 @@ renderReview();
 renderSaves();
 updateHomePandaLine();
 screen(currentHomeScreen());
+renderDashboard();
 renderTraining();
 console.info("N631 N2 grammar practice ready",DATA.questions.length,"questions");
 
