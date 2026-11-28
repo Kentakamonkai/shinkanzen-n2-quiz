@@ -333,7 +333,14 @@ function allSessions(){return loadSessions();}
 function completedSessions(){return allSessions().filter(s=>s.completed&&s.result&&s.experienceMode!=="classic");}
 function smartUnlocked(){const sessions=completedSessions();return sessions.length>=3&&sessions.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0)>=30;}
 function getWeakGrammar(){const counts={};completedSessions().forEach(s=>(s.result?.errors||[]).forEach(e=>counts[e.id]=(counts[e.id]||0)+e.count));return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);}
-function renderDashboard(){const level=playerLevel();$("dashboard-greeting").textContent="Bonjour, "+(player.name||"Apprenant")+" !";$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";updateAvatar();}
+function localDateKey(date){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");}
+function renderDashboard(){
+ const today=localDateKey(new Date()),sessions=allSessions().filter(s=>s.experienceMode!=="classic"&&s.createdAt&&localDateKey(new Date(s.createdAt))===today);
+ const answered=sessions.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),goal=Math.min(10,answered);
+ if(answered>=10&&player.dailyRewardDate!==today){player.xp=(player.xp||0)+20;player.dailyRewardDate=today;savePlayer();}
+ const level=playerLevel();$("dashboard-greeting").textContent="Bonjour, "+(player.name||"Apprenant")+" !";$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";updateAvatar();
+ $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?"Défi terminé · +20 XP gagnés":"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
+}
 function renderTraining(){const lock=$("smart-lock"),desc=$("smart-mode-description");if(lock)lock.textContent=smartUnlocked()?"›":"🔒";if(desc)desc.textContent=smartUnlocked()?"Tes notions les moins maîtrisées, sélectionnées à partir de tes sessions.":"Débloqué après 3 sessions terminées et 30 réponses.";}
 function renderProgress(){
  const sessions=allSessions(),done=completedSessions(),answers=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0),accuracy=answers?Math.round(correct/answers*100):0;
@@ -919,6 +926,7 @@ $("dashboard-start").addEventListener("click",()=>{
   translateUi();savesUseJapanese=false;renderSaves();screen("subject");
 });
 $("dashboard-training").addEventListener("click",()=>screen("training"));
+$("daily-mission-start").addEventListener("click",()=>screen("training"));
 document.querySelectorAll("#mobile-nav button").forEach(button=>button.addEventListener("click",()=>screen(button.dataset.screen)));
 $("training-back").addEventListener("click",()=>screen("dashboard"));
 document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.mode;if(mode==="classic"){state.lang=$("dashboard-language-select").value||"fr";$("language-select").value=state.lang;translateUi();screen("subject");}else startSelectedMode(mode);}));
