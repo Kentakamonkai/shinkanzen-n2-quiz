@@ -144,7 +144,7 @@ function achievementList(){
  ["thousand","Bibliothèque vivante","Répondre à 1 000 questions",total>=1000,"📖"],
  ["accuracy100","Cent bonnes réponses","Cumuler 100 bonnes réponses",correct>=100,"◎"],
  ["accuracy300","Précision confirmée","Cumuler 300 bonnes réponses",correct>=300,"🎯"],
- ["perfect1","Sans faute","Réussir une session parfaite de 10 réponses ou plus",perfect>=1,"★"],
+ ["perfect1","Sans faute","Au moins 10 réponses comptabilisées, toutes justes, sans question passée",perfect>=1,"★"],
  ["perfect5","Perfectionniste","Réussir 5 sessions parfaites",perfect>=5,"💎"],
  ["chapters4","Demi-parcours","Travailler 4 chapitres différents",chapters.size>=4,"🧭"],
  ["chapters8","Explorateur","Travailler les 8 chapitres",chapters.size>=8,"🗺️"],
@@ -171,7 +171,6 @@ function achievementList(){
   ["level20","Niveau 20","Atteindre le niveau 20",level>=20,"🏆"],
  ["twentyfive","Assidu","Répondre à 25 questions dans une session",done.some(s=>Object.keys(s.answers||{}).length>=25),"📅"],
  ["fivehundredxp","Premier cap XP","Gagner 2 500 XP",xp>=2500,"💠"],
- ["level5","En progression","Atteindre le niveau 5",level>=5,"⬆️"],
  ["boss10","Maître du Boss","Terminer 10 Boss",countMode("boss")>=10,"♜"],
  ["survival10","Dernier debout","Terminer 10 Survival",countMode("survival")>=10,"🧱"],
  ["smart10","Esprit affûté","Terminer 10 Smart Review",countMode("smart")>=10,"🔎"],
@@ -196,7 +195,7 @@ function honoraryTitles(){
  ["As du chrono","Terminer 5 Time Attack",done.filter(s=>s.mode==="timed").length>=5],
  ["Polyglotte","Choisir une langue d'interface autre que le français",state.lang!=="fr"],
  ["Collectionneur d'XP","Gagner 500 XP",xp>=500],["Expert","Atteindre le niveau 10",level>=10],
- ["Sans-faute","Réussir une session parfaite",done.some(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10)],
+ ["Sans-faute","Au moins 10 réponses comptabilisées, toutes justes, sans question passée",done.some(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10)],
  ["Régulier","Terminer 10 sessions",done.length>=10],["Légende de la classe","Atteindre le niveau 20",level>=20],
  ["Maître de la régularité","Terminer 25 sessions",done.length>=25],["Spécialiste du Boss","Terminer 10 Boss",done.filter(s=>s.mode==="boss").length>=10],["Survivant ultime","Terminer 10 Survival",done.filter(s=>s.mode==="survival").length>=10],["Chrono d’élite","Terminer 10 Time Attack",done.filter(s=>s.mode==="timed").length>=10],["Architecte de mémoire","Terminer 10 Smart Review",done.filter(s=>s.mode==="smart").length>=10],["Œil de lynx","Réussir 5 sessions parfaites",done.filter(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10).length>=5],["Marathonien","Répondre à 1 000 questions",total>=1000],["Collectionneur de chapitres","Travailler les 8 chapitres",new Set(done.flatMap(s=>(s.result?.chapters||[]).map(c=>c.ch))).size>=8],["Maître du niveau","Atteindre le niveau 15",level>=15],["Étoile montante","Gagner 2 500 XP",xp>=2500]
  ];
