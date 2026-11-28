@@ -545,7 +545,7 @@ function renderQuestion(){
   const question=current(),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
   $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
   $("question-kind").textContent=question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation");
-  $("progress-fill").style.width=(state.index+1)+"%";
+  $("progress-fill").style.width=((state.index+1)/state.order.length*100)+"%";
   $("question-prompt").innerHTML=rubyHtml(question.prompt);
   $("options").innerHTML=question.choices.map((choice,index)=>'<button class="option-btn" data-choice="'+index+'" '+(answered?"disabled":"")+'><span class="letter">'+ "ABCD"[index] +'</span><span>'+rubyHtml(choice)+'</span></button>').join("");
   document.querySelectorAll(".option-btn").forEach(button=>button.addEventListener("click",()=>answer(Number(button.dataset.choice))));
@@ -867,6 +867,7 @@ function renderResult(result){
 }
 function finish(){
   if(modeTimer){clearInterval(modeTimer);modeTimer=null;}
+  if(state.completed)return;
   state.completed=true;state.paused=false;
   const result=calculateResults();state.result=result;
   saveSession();grantSessionRewards();renderResult(result);screen("result");
@@ -917,7 +918,7 @@ $("dashboard-start").addEventListener("click",()=>{
 $("dashboard-training").addEventListener("click",()=>screen("training"));
 document.querySelectorAll("#mobile-nav button").forEach(button=>button.addEventListener("click",()=>screen(button.dataset.screen)));
 $("training-back").addEventListener("click",()=>screen("dashboard"));
-document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.mode;if(mode==="classic"){state.lang=$("dashboard-language-select").value||"fr";$("language-select").value=state.lang;screen("subject");}else startSelectedMode(mode);}));
+document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.mode;if(mode==="classic"){state.lang=$("dashboard-language-select").value||"fr";$("language-select").value=state.lang;translateUi();screen("subject");}else startSelectedMode(mode);}));
 $("avatar-edit-toggle").addEventListener("click",()=>{$("avatar-editor").classList.toggle("hidden");});
 $("avatar-save").addEventListener("click",()=>{player.name=$("avatar-name").value.trim()||"Apprenant";player.hair=$("avatar-hair").value;player.outfit=$("avatar-outfit").value;player.skin=$("avatar-skin").value;player.accessory=$("avatar-accessory").value;savePlayer();renderProfile();$("avatar-editor").classList.add("hidden");});
 $("title-gallery").addEventListener("click",event=>{const button=event.target.closest("[data-title]");if(!button||button.disabled)return;player.title=button.dataset.title;savePlayer();renderProfile();});
@@ -941,7 +942,7 @@ $("fifty-btn").addEventListener("click",useFifty);
 $("dont-know-btn").addEventListener("click",()=>answer(-1));
 $("jump-btn").addEventListener("click",jumpToQuestion);
 $("jump-input").addEventListener("keydown",event=>{if(event.key==="Enter")jumpToQuestion();});
-$("pause-btn").addEventListener("click",()=>{state.paused=true;saveSession();screen("pause");});
+$("pause-btn").addEventListener("click",()=>{state.paused=true;if(state.mode==="timed"&&state.timeDeadline)state.timeRemainingMs=Math.max(0,state.timeDeadline-Date.now());saveSession();screen("pause");});
 $("continue-btn").addEventListener("click",returnToQuiz);
 $("progress-score-btn").addEventListener("click",showProgressResults);
 $("global-home-btn").addEventListener("click",()=>{if(state.sessionId)saveSession();screen("home");});
