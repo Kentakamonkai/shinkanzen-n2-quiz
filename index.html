@@ -130,12 +130,12 @@
       <article class="revision-tile coming revision-wide"><span class="revision-icon">🗂️</span><strong>テーマ別</strong><small data-onboarding="themeSub">文法・語彙</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
     </div>
   </section>
-  <section class="game-zone"><div class="game-zone-heading"><div><p class="game-kicker">ARCADE // XP SYSTEM</p><h2 data-onboarding="gameTitle">MINI GAMES</h2><p data-onboarding="gameLead">Passe en mode joueur. Gagne de l'XP en relevant les défis.</p></div><span class="game-zone-mark">✦</span></div>
+  <section class="game-zone"><div class="game-zone-heading"><div><p class="game-kicker">ARCADE // XP SYSTEM</p><h2 data-onboarding="gameTitle">MINI GAMES</h2><p data-onboarding="gameLead">Les mini-jeux sont le meilleur moyen de gagner de l'XP.</p></div><span class="game-zone-mark">✦</span></div>
     <div class="game-grid">
-      <button class="game-card" data-mode="boss" type="button"><span class="game-icon">♛</span><strong>Boss</strong><p data-onboarding="bossDesc">20 questions mélangées. Un défi complet.</p><small data-onboarding="bossXp">Bonus de défi +15 XP</small></button>
+      <button class="game-card" data-mode="boss" type="button"><span class="game-icon">♛</span><strong>Boss</strong><p data-onboarding="bossDesc">Un mélange de plusieurs matières dans un seul test.</p><small data-onboarding="bossXp">Bonus de défi +15 XP</small></button>
       <button class="game-card" data-mode="survival" type="button"><span class="game-icon">∞</span><strong>Survival</strong><p data-onboarding="survivalDesc">Continue jusqu'à ta première erreur.</p><small data-onboarding="survivalXp">Série de bonnes réponses récompensée</small></button>
       <button class="game-card" data-mode="smart" type="button"><span class="game-icon">◎</span><strong>Smart Review</strong><p data-onboarding="smartDesc">Travaille tes points faibles.</p><small id="dashboard-smart-status" data-onboarding="smartXp">Débloqué après 3 sessions et 30 réponses</small></button>
-      <button class="game-card" data-mode="timed" type="button"><span class="game-icon">◷</span><strong>Time Attack</strong><p data-onboarding="timedDesc">10 questions. 5 minutes. À toi de jouer.</p><small data-onboarding="timedXp">Bonus de performance +15 XP</small></button>
+      <button class="game-card" data-mode="timed" type="button"><span class="game-icon">◷</span><strong>Time Attack</strong><p data-onboarding="timedDesc">5 minutes pour répondre au maximum de questions.</p><small data-onboarding="timedXp">Bonus de performance +15 XP</small></button>
     </div>
     <p class="xp-rule-note" data-onboarding="xpRule">+8 XP par bonne réponse · bonus selon le mode · aucun retrait pour les indices.</p>
   </section>
@@ -145,10 +145,10 @@
   <div class="section-heading"><p class="eyebrow">APPRENTISSAGE</p><h1 id="training-heading">Entraînement</h1><p class="muted" id="training-intro">Choisis la façon dont tu veux pratiquer aujourd'hui.</p></div>
   <div class="mode-list">
     <button class="mode-card" data-mode="classic"><span class="mode-symbol">文</span><span><strong>Révision classique</strong><small>Les 100 questions des huit chapitres.</small></span><b>›</b></button>
-    <button class="mode-card" data-mode="boss"><span class="mode-symbol">★</span><span><strong>Boss mode</strong><small>20 questions mélangées pour tester tes acquis.</small></span><b>›</b></button>
+    <button class="mode-card" data-mode="boss"><span class="mode-symbol">★</span><span><strong>Boss mode</strong><small>Un mélange de plusieurs matières dans un seul test.</small></span><b>›</b></button>
     <button class="mode-card" data-mode="survival"><span class="mode-symbol">∞</span><span><strong>Survival</strong><small>Continue jusqu'à ta première erreur.</small></span><b>›</b></button>
     <button class="mode-card" data-mode="smart"><span class="mode-symbol">◎</span><span><strong>Smart Review</strong><small id="smart-mode-description">Un entraînement ciblé sur tes points faibles.</small><b id="smart-lock">🔒</b></span></button>
-    <button class="mode-card" data-mode="timed"><span class="mode-symbol">◷</span><span><strong>Time Attack</strong><small>10 questions, 5 minutes. Fais le meilleur score possible.</small></span><b>›</b></button>
+    <button class="mode-card" data-mode="timed"><span class="mode-symbol">◷</span><span><strong>Time Attack</strong><small>5 minutes pour répondre au maximum de questions.</small></span><b>›</b></button>
   </div>
   <div class="sticky-actions"><button id="training-back" class="secondary-btn">Retour</button></div>
 </section>
@@ -193,13 +193,13 @@
 <nav id="mobile-nav" class="mobile-nav" aria-label="Navigation principale">
   <button data-screen="dashboard" class="active"><span>⌂</span><small>Accueil</small></button>
   <button data-screen="training"><span>文</span><small>Training</small></button>
-  <button data-screen="progress"><span>↗</span><small>Progression</small></button>
-  <button data-screen="profile"><span>◉</span><small>Profil</small></button>
+  <button data-screen="progress"><span>↗</span><small>Stats</small></button>
+  <button data-screen="profile"><span>◉</span><small>Personnage</small></button>
 </nav>
 <section id="screen-settings" class="screen settings-screen">
   <div class="section-heading"><p class="eyebrow" data-onboarding="settingsKicker">PERSONALISATION</p><h1 data-onboarding="settingsTitle">Paramètres</h1><p class="muted" data-onboarding="settingsLead">Modifie ta langue et ton pseudo.</p></div>
   <div class="settings-card settings-preferences">
-    <label class="settings-field"><span data-onboarding="languageSetting">Langue</span><select id="settings-language-select"></select></label>
+    <label class="settings-field"><span data-onboarding="languageSetting">Langue</span><span class="settings-language-row"><img id="settings-language-flag" class="lang-flag settings-language-flag" src="https://flagcdn.com/w40/fr.png" alt=""><select id="settings-language-select"></select></span></label>
     <label class="settings-field"><span data-onboarding="nickname">Pseudo</span><input id="settings-name-input" maxlength="18" autocomplete="nickname"></label>
     <button id="settings-save-profile" class="primary-btn" type="button" data-onboarding="saveSettings">Enregistrer</button>
   </div>
