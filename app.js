@@ -385,15 +385,7 @@ function achievementList(){
  {id:"streak7",name:"Série de 7 jours",desc:"Étudier sept jours de suite",ok:streak>=7,icon:"🏆"}
  ];
 }
-function renderProfile(){
- const level=playerLevel();
- $("avatar-editor").classList.add("hidden");$("avatar-edit-toggle").classList.add("hidden");
- $("profile-heading").textContent="Fiche personnage";$("profile-intro").textContent="Ton personnage et tes récompenses.";$("profile-name").textContent=player.name||"Apprenant";$("profile-level").textContent="Niveau "+level.level;$("profile-title").textContent=player.title||"Débutant";$("profile-xp-text").textContent=level.within+" / "+level.needed+" XP";$("profile-xp-bar").style.width=(level.within/level.needed*100)+"%";updateAvatar();
- $("avatar-name").value=player.name;$("avatar-hair").value=player.hair;$("avatar-outfit").value=player.outfit;$("avatar-skin").value=player.skin;$("avatar-accessory").value=player.accessory;
- const achievements=achievementList();$("achievement-count").textContent=achievements.filter(x=>x.ok).length+" / "+achievements.length+" débloqués";
- $("achievement-gallery").innerHTML=achievements.map(x=>'<article class="achievement '+(x.ok?"earned":"locked")+'"><span>'+x.icon+'</span><strong>'+x.name+'</strong><small>'+x.desc+'</small></article>').join("");
- const titles=[{name:"Débutant",ok:true},{name:"Grammar Hunter",ok:completedSessions().length>=3},{name:"N2 Specialist",ok:completedSessions().length>=8}];$("title-gallery").innerHTML=titles.map(x=>'<button class="title-chip '+(player.title===x.name?"selected":"")+'" data-title="'+x.name+'" '+(!x.ok?"disabled":"")+'>'+x.name+(x.ok?"":" · verrouillé")+'</button>').join("");
-}
+function renderProfile(){if(typeof window.renderProfileV2==="function")window.renderProfileV2();}
 function grantSessionRewards(){
  const s=state;if(!s.completed||!s.sessionId||s.experienceMode==="classic")return;
  const done=player.completed||[];if(done.includes(s.sessionId))return;
@@ -961,8 +953,6 @@ $("daily-mission-start").addEventListener("click",()=>screen("training"));
 document.querySelectorAll("#mobile-nav button").forEach(button=>button.addEventListener("click",()=>screen(button.dataset.screen)));
 $("training-back").addEventListener("click",()=>screen("dashboard"));
 document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.mode;if(mode==="classic"){state.lang=$("dashboard-language-select").value||"fr";$("language-select").value=state.lang;translateUi();screen("subject");}else startSelectedMode(mode);}));
-$("avatar-edit-toggle").addEventListener("click",()=>{$("avatar-editor").classList.toggle("hidden");});
-$("avatar-save").addEventListener("click",()=>{});
 $("title-gallery").addEventListener("click",event=>{const button=event.target.closest("[data-title]");if(!button||button.disabled)return;player.title=button.dataset.title;savePlayer();renderProfile();});
 
 $("prepare-btn").addEventListener("click",()=>{
@@ -1009,7 +999,7 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("restart
 $("result-continue").addEventListener("click",returnToQuiz);
 $("result-restart").addEventListener("click",startSession);
 $("language-select").addEventListener("change",event=>{state.lang=event.target.value;try{localStorage.setItem(LANGUAGE_PREF_KEY,state.lang);}catch(error){}savesUseJapanese=false;translateUi();updateHomePandaLine();renderSaves();});
-$("save-list").addEventListener("click",event=>{
+$("sessions-list").addEventListener("click",event=>{
   const button=event.target.closest("button[data-action]");
   if(!button)return;
   const id=button.dataset.id,action=button.dataset.action;
