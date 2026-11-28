@@ -57,6 +57,7 @@ function buildLanguageOptions(){
  const flagCode={"zh-CN":"cn","zh-TW":"tw","en":"gb"};const flag=code=>'<img class="lang-flag" src="https://flagcdn.com/w40/'+(flagCode[code]||code)+'.png" alt="" loading="lazy">';
  if(grid)grid.innerHTML=LANGS.map(code=>'<button class="language-choice" type="button" data-onboarding-lang="'+code+'"><span>'+flag(code)+'</span><strong>'+NAMES[code]+'</strong><b>→</b></button>').join("");
  if(select)select.innerHTML=LANGS.map(code=>'<option value="'+code+'">'+NAMES[code]+'</option>').join("");
+ const flagEl=$("settings-language-flag");if(flagEl){const code=select?.value||state.lang;const fc={"zh-CN":"cn","zh-TW":"tw","en":"gb"};flagEl.src="https://flagcdn.com/w40/"+(fc[code]||code)+".png";}
 }
 function renderAvatarCatalog(){
  const host=$("avatar-catalog");if(!host)return;
@@ -73,6 +74,7 @@ function selectAvatar(id){
 function renderSettingsValues(){
  const select=$("settings-language-select"),name=$("settings-name-input");
  if(select)select.value=localStorage.getItem(LANGUAGE_PREF_KEY)||state.lang;
+ const flagEl=$("settings-language-flag");if(flagEl){const code=select?.value||state.lang;const fc={"zh-CN":"cn","zh-TW":"tw","en":"gb"};flagEl.src="https://flagcdn.com/w40/"+(fc[code]||code)+".png";}
  if(name)name.value=player.name||"";
 }
 function chooseLanguage(code){
@@ -97,6 +99,7 @@ $("avatar-create-confirm").addEventListener("click",()=>{
 $("dashboard-profile-btn").addEventListener("click",()=>screen("profile"));
 $("settings-language-select").addEventListener("change",event=>{
  const code=event.target.value;if(!LANGS.includes(code))return;
+ const flagEl=$("settings-language-flag");if(flagEl){const fc={"zh-CN":"cn","zh-TW":"tw","en":"gb"};flagEl.src="https://flagcdn.com/w40/"+(fc[code]||code)+".png";}
  state.lang=code;try{localStorage.setItem(LANGUAGE_PREF_KEY,code);}catch(e){}
  $("language-select").value=code;translateUi();applyOnboardingTranslations();renderSettingsValues();trackAnalytics("language_select",{language:code});
 });
@@ -197,5 +200,60 @@ function renderProfile(){
  const titles=honoraryTitles();$("title-gallery").innerHTML=titles.map(x=>'<button class="title-chip '+(player.title===x.name?"selected":"")+'" data-title="'+x.name.replace(/"/g,"&quot;")+'" '+(!x.ok?"disabled":"")+' title="'+x.desc.replace(/"/g,"&quot;")+'">'+x.name+'<small>'+x.desc+'</small></button>').join("");
  const floating=document.getElementById("floating-player-avatar");if(floating){const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];floating.textContent=avatar.emoji;}
 }
+
+
+/* V2 interactions: mode explainer, countdown, player avatar and stats shortcut */
+function showGameExplanation(mode){
+ const names={classic:"Révision classique",boss:"Boss",survival:"Survival",smart:"Smart Review",timed:"Time Attack"};
+ const details={
+ classic:"Réponds aux 100 questions de grammaire N2. Tu peux avancer à ton rythme et consulter les explications.",
+ boss:"Un défi qui mélange plusieurs matières dans un seul test. Pour le moment, la banque disponible est la grammaire N2.",
+ survival:"Enchaîne les questions. La partie s'arrête à ta première mauvaise réponse.",
+ smart:smartUnlocked()?"Une sélection de questions basée sur les notions qui te posent le plus de difficultés.":"Ce mode cible tes points faibles. Il se débloque après 3 sessions terminées et 30 réponses.",
+ timed:"Tu disposes de 5 minutes pour répondre au maximum de questions. Choisis une matière ou le mode tout mélangé. Les matières N3, vocabulaire et kanji seront activées quand leurs banques seront disponibles."
+ };
+ let backdrop=document.getElementById("game-explain-backdrop");
+ if(!backdrop){backdrop=document.createElement("div");backdrop.id="game-explain-backdrop";backdrop.className="game-explain-backdrop";backdrop.innerHTML='<section class="game-explain-card" role="dialog" aria-modal="true" aria-labelledby="game-explain-title"><p class="eyebrow">MODE DE JEU // RÈGLES XP</p><h2 id="game-explain-title"></h2><p id="game-explain-desc"></p><div id="time-subject-wrap"></div><p class="game-xp-detail">XP : +8 par bonne réponse, bonus de mode selon le défi, +5 à partir de 10 réponses terminées et +10 pour une session parfaite (10 réponses minimum). Les indices et le 50/50 ne retirent aucun XP. Limite : 250 XP par jour.</p><div class="game-explain-actions"><button type="button" class="secondary-btn" id="game-explain-cancel">Retour</button><button type="button" class="primary-btn" id="game-explain-start">Commencer</button></div></section>';
+  document.body.appendChild(backdrop);
+ }
+ backdrop.querySelector("#game-explain-title").textContent=names[mode]||mode;
+ backdrop.querySelector("#game-explain-desc").textContent=details[mode]||"Choisis ton défi.";
+ const wrap=backdrop.querySelector("#time-subject-wrap");
+ wrap.innerHTML=mode==="timed"||mode==="boss"?'<label>Choisis ton contenu<select id="time-subject"><option value="mixed">Tout mélangé</option><option value="grammar-n2">Grammaire N2</option><option disabled>Grammaire N3 — bientôt disponible</option><option disabled>Vocabulaire — bientôt disponible</option><option disabled>漢字 — bientôt disponible</option></select></label>':"";
+ backdrop.classList.remove("hidden");
+ backdrop.querySelector("#game-explain-cancel").onclick=()=>backdrop.classList.add("hidden");
+ backdrop.querySelector("#game-explain-start").onclick=()=>{
+  backdrop.classList.add("hidden");
+  if(mode==="smart"){
+   if(!smartUnlocked()){alert("Smart Review se débloque après 3 sessions terminées et 30 réponses.");return;}
+   const weak=getWeakGrammar(),subset=DATA.questions.map((q,i)=>weak.includes(q.grammar)?i:-1).filter(i=>i>=0);
+   if(!subset.length){alert("Continue quelques sessions pour identifier tes points faibles.");return;}startSession("smart",subset);
+  }else if(mode==="boss")startSession("boss",shuffle(DATA.questions.map((_,i)=>i)).slice(0,20));
+  else if(mode==="timed")startSession("timed",shuffle(DATA.questions.map((_,i)=>i)));
+  else if(mode==="classic")startSession("classic");
+  else startSession(mode,shuffle(DATA.questions.map((_,i)=>i)));
+ };
+}
+document.addEventListener("click",event=>{
+ const game=event.target.closest(".game-card[data-mode],.mode-card[data-mode]");
+ if(game){event.preventDefault();event.stopImmediatePropagation();showGameExplanation(game.dataset.mode);}
+},true);
+function updateExamCountdown(){
+ const target=new Date("2026-12-09T13:30:00+09:00").getTime(),remaining=target-Date.now();
+ const values={days:Math.floor(Math.max(0,remaining)/86400000),hours:Math.floor(Math.max(0,remaining)%86400000/3600000),minutes:Math.floor(Math.max(0,remaining)%3600000/60000),seconds:Math.floor(Math.max(0,remaining)%60000/1000)};
+ Object.entries(values).forEach(([key,value])=>{const el=document.querySelector('[data-countdown="'+key+'"]');if(el)el.textContent=key==="days"?String(value).padStart(3,"0"):String(value).padStart(2,"0");});
+ const box=document.getElementById("exam-countdown");if(box&&remaining<=0)box.innerHTML="<strong>TEST TIME</strong><p>Bonne chance !</p>";
+}
+updateExamCountdown();setInterval(updateExamCountdown,1000);
+$("dashboard-progress-btn").addEventListener("click",()=>screen("progress"));
+$("dashboard-countdown-btn").addEventListener("click",()=>screen("countdown"));
+$("countdown-back").addEventListener("click",()=>screen("dashboard"));
+function syncFloatingAvatar(){
+ const el=document.getElementById("floating-player-avatar");if(!el)return;
+ const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];el.textContent=avatar.emoji;
+}
+syncFloatingAvatar();setInterval(syncFloatingAvatar,1200);
+const progressNav=document.querySelector('#mobile-nav [data-screen="progress"]');
+if(progressNav){progressNav.addEventListener("click",()=>screen("progress"));}
 
 })();
