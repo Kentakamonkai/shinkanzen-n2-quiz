@@ -268,8 +268,7 @@ function syncFloatingAvatar(){
  const button=document.getElementById("mascot-prank-button");if(button)button.setAttribute("aria-label","Faire réagir "+avatar.name);
 }
 syncFloatingAvatar();setInterval(syncFloatingAvatar,1200);
-const progressNav=document.querySelector('#mobile-nav [data-screen="progress"]');
-if(progressNav){progressNav.addEventListener("click",()=>screen("progress"));}
+document.querySelectorAll("#mobile-nav button[data-screen]").forEach(button=>button.addEventListener("click",()=>screen(button.dataset.screen)));
 
 
 function syncV2GameCopy(){
