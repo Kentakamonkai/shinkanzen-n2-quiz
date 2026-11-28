@@ -316,19 +316,27 @@ function openSettings(){setExperienceMode(getExperienceMode());screen("settings"
 
 
 const PLAYER_KEY="n2-player-profile-v1";
-const PLAYER_DEFAULT={name:"Apprenant",hair:"dark",outfit:"blue",skin:"light",accessory:"none",xp:0,completed:[],earned:[],title:"Débutant",setupComplete:false};
+const PLAYER_DEFAULT={name:"Player",avatarId:4,xp:0,xpByDay:{},completed:[],earned:[],title:"Débutant",setupComplete:false};
 function loadPlayer(){try{return {...PLAYER_DEFAULT,...JSON.parse(localStorage.getItem(PLAYER_KEY)||"{}")};}catch(error){return {...PLAYER_DEFAULT};}}
 let player=loadPlayer(),activeMode="classic",modeTimer=null;
 function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}}
 function playerLevel(){let level=1,xp=player.xp||0;while(xp>=level*100){xp-=level*100;level++;}return {level,within:xp,needed:level*100};}
 function avatarMarkup(size="large"){
- const skin={light:"#f1c7a5",medium:"#c98f69",deep:"#80523d"}[player.skin]||"#f1c7a5";
- const hair={dark:"#59402f",black:"#20232d",blond:"#d4ad52",blue:"#3979c9"}[player.hair]||"#59402f";
- const outfit={blue:"#3979d8",navy:"#273b63",mint:"#61a995",gray:"#778294"}[player.outfit]||"#3979d8";
- const accessory=player.accessory==="glasses"?'<rect x="35" y="42" width="30" height="8" fill="none" stroke="#26364f" stroke-width="3"/><rect x="49" y="44" width="4" height="2" fill="#26364f"/>':player.accessory==="cap"?'<rect x="28" y="19" width="44" height="8" fill="#2674ee"/><rect x="25" y="26" width="50" height="5" fill="#185ac4"/>':"";
- return '<svg class="avatar-svg '+size+'" viewBox="0 0 100 112" role="img" aria-label="Personnage pixel art"><rect x="19" y="78" width="62" height="30" fill="'+outfit+'"/><rect x="27" y="28" width="46" height="48" fill="'+skin+'"/><rect x="24" y="22" width="52" height="16" fill="'+hair+'"/><rect x="19" y="30" width="12" height="25" fill="'+hair+'"/><rect x="69" y="30" width="12" height="25" fill="'+hair+'"/><rect x="35" y="43" width="7" height="7" fill="#26364f"/><rect x="59" y="43" width="7" height="7" fill="#26364f"/><rect x="44" y="61" width="13" height="4" fill="#9c5b55"/>'+accessory+'<rect x="15" y="83" width="70" height="25" fill="'+outfit+'"/><rect x="43" y="78" width="14" height="12" fill="'+skin+'"/></svg>';
+ const id=Number.isInteger(Number(player.avatarId))?Number(player.avatarId):4;
+ const item=(window.AVATAR_CATALOG||[]).find(entry=>entry.id===id);
+ const emoji=item?item.emoji:"🐼";
+ const label=item?item.name:"Panda";
+ return '<div class="avatar-3d avatar-3d-'+id+' '+size+'" role="img" aria-label="'+label+'"><span>'+emoji+'</span></div>';
 }
 function updateAvatar(){["profile-avatar","dashboard-avatar"].forEach(id=>{const el=$(id);if(el)el.innerHTML=avatarMarkup();});}
+function addExperience(amount){
+ const today=localDateKey(new Date());
+ player.xpByDay=player.xpByDay||{};
+ const used=Number(player.xpByDay[today]||0);
+ const awarded=Math.max(0,Math.min(Math.floor(amount),250-used));
+ if(awarded>0){player.xp=(player.xp||0)+awarded;player.xpByDay[today]=used+awarded;}
+ return awarded;
+}
 function allSessions(){return loadSessions();}
 function completedSessions(){return allSessions().filter(s=>s.completed&&s.result&&s.experienceMode!=="classic");}
 function smartUnlocked(){const sessions=completedSessions();return sessions.length>=3&&sessions.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0)>=30;}
@@ -337,8 +345,8 @@ function localDateKey(date){return date.getFullYear()+"-"+String(date.getMonth()
 function renderDashboard(){
  const today=localDateKey(new Date()),sessions=allSessions().filter(s=>s.experienceMode!=="classic"&&s.createdAt&&localDateKey(new Date(s.createdAt))===today);
  const answered=sessions.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),goal=Math.min(10,answered);
- if(answered>=10&&player.dailyRewardDate!==today){player.xp=(player.xp||0)+20;player.dailyRewardDate=today;savePlayer();}
- const level=playerLevel();$("dashboard-greeting").textContent="Bonjour, "+(player.name||"Apprenant")+" !";$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";updateAvatar();
+ 
+ const level=playerLevel();$("dashboard-greeting").textContent=player.name||"Player";$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
  $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?"Défi terminé · +20 XP gagnés":"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
 }
 function renderTraining(){const lock=$("smart-lock"),desc=$("smart-mode-description");if(lock)lock.textContent=smartUnlocked()?"›":"🔒";if(desc)desc.textContent=smartUnlocked()?"Tes notions les moins maîtrisées, sélectionnées à partir de tes sessions.":"Débloqué après 3 sessions terminées et 30 réponses.";}
@@ -352,13 +360,26 @@ function renderProgress(){
  $("training-journal").innerHTML=sessions.length?sessions.slice(0,12).map(s=>'<article class="journal-row"><span>'+new Date(s.createdAt||s.updatedAt).toLocaleDateString("fr-FR")+'</span><strong>'+(s.modeLabel||"Révision classique")+'</strong><small>'+(s.result?s.result.score+"/100":Object.keys(s.answers||{}).length+" réponses")+'</small></article>').join(""):'<p class="muted">Tes premières sessions apparaîtront ici.</p>';
 }
 function achievementList(){
- const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),perfect=done.some(s=>s.result?.score===100),chapters=new Set(done.flatMap(s=>(s.result?.chapters||[]).filter(c=>c.answered>0).map(c=>c.ch)));
- return [{id:"first",name:"Premier pas",desc:"Terminer une première session",ok:done.length>=1,icon:"✦"},{id:"hundred",name:"Centenaire",desc:"Répondre à 100 questions",ok:total>=100,icon:"百"},{id:"perfect",name:"Sans faute",desc:"Obtenir 100/100",ok:perfect,icon:"★"},{id:"explorer",name:"Explorateur",desc:"Travailler les 8 chapitres",ok:chapters.size===8,icon:"文"},{id:"regular",name:"Régulier",desc:"Terminer 5 sessions",ok:done.length>=5,icon:"日"},{id:"veteran",name:"Vétéran",desc:"Répondre à 500 questions",ok:total>=500,icon:"盾"}];
+ const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0),perfect=done.some(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10),chapters=new Set(done.flatMap(s=>(s.result?.chapters||[]).filter(c=>c.answered>0).map(c=>c.ch))),modes=new Set(done.map(s=>s.mode));
+ const daySet=new Set(done.map(s=>{const d=new Date(s.createdAt||s.updatedAt||Date.now());return localDateKey(d);}));
+ const streak=(()=>{let n=0,d=new Date();while(daySet.has(localDateKey(d))){n++;d.setDate(d.getDate()-1);}return n;})();
+ return [
+ {id:"first",name:"Premier pas",desc:"Terminer une première session",ok:done.length>=1,icon:"✦"},
+ {id:"hundred",name:"Centenaire",desc:"Répondre à 100 questions",ok:total>=100,icon:"百"},
+ {id:"perfect",name:"Sans faute",desc:"Réussir une session parfaite (10 questions ou plus)",ok:perfect,icon:"★"},
+ {id:"explorer",name:"Explorateur",desc:"Travailler les 8 chapitres",ok:chapters.size===8,icon:"文"},
+ {id:"regular",name:"Régulier",desc:"Terminer 5 sessions",ok:done.length>=5,icon:"日"},
+ {id:"veteran",name:"Vétéran",desc:"Répondre à 500 questions",ok:total>=500,icon:"盾"},
+ {id:"accurate",name:"Précision",desc:"Cumuler 100 bonnes réponses",ok:correct>=100,icon:"◎"},
+ {id:"arcade",name:"Joueur complet",desc:"Essayer les quatre mini-jeux",ok:["boss","survival","smart","timed"].every(mode=>modes.has(mode)),icon:"♛"},
+ {id:"streak3",name:"Série de 3 jours",desc:"Étudier trois jours de suite",ok:streak>=3,icon:"🔥"},
+ {id:"streak7",name:"Série de 7 jours",desc:"Étudier sept jours de suite",ok:streak>=7,icon:"🏆"}
+ ];
 }
 function renderProfile(){
  const level=playerLevel();
- $("avatar-editor").classList.toggle("hidden",!!player.setupComplete);
- if(!player.setupComplete){$("profile-heading").textContent="Créons ton personnage";$("profile-intro").textContent="Choisis ton apparence. Tu pourras la modifier à tout moment."; $("avatar-edit-toggle").classList.add("hidden");}else{$("profile-heading").textContent="Profil";$("profile-intro").textContent="Personnalise ton personnage et consulte tes récompenses.";$("avatar-edit-toggle").classList.remove("hidden");}$("profile-name").textContent=player.name||"Apprenant";$("profile-level").textContent="Niveau "+level.level;$("profile-title").textContent=player.title||"Débutant";$("profile-xp-text").textContent=level.within+" / "+level.needed+" XP";$("profile-xp-bar").style.width=(level.within/level.needed*100)+"%";updateAvatar();
+ $("avatar-editor").classList.add("hidden");$("avatar-edit-toggle").classList.add("hidden");
+ $("profile-heading").textContent="Fiche personnage";$("profile-intro").textContent="Ton personnage et tes récompenses.";$("profile-name").textContent=player.name||"Apprenant";$("profile-level").textContent="Niveau "+level.level;$("profile-title").textContent=player.title||"Débutant";$("profile-xp-text").textContent=level.within+" / "+level.needed+" XP";$("profile-xp-bar").style.width=(level.within/level.needed*100)+"%";updateAvatar();
  $("avatar-name").value=player.name;$("avatar-hair").value=player.hair;$("avatar-outfit").value=player.outfit;$("avatar-skin").value=player.skin;$("avatar-accessory").value=player.accessory;
  const achievements=achievementList();$("achievement-count").textContent=achievements.filter(x=>x.ok).length+" / "+achievements.length+" débloqués";
  $("achievement-gallery").innerHTML=achievements.map(x=>'<article class="achievement '+(x.ok?"earned":"locked")+'"><span>'+x.icon+'</span><strong>'+x.name+'</strong><small>'+x.desc+'</small></article>').join("");
@@ -367,8 +388,11 @@ function renderProfile(){
 function grantSessionRewards(){
  const s=state;if(!s.completed||!s.sessionId||s.experienceMode==="classic")return;
  const done=player.completed||[];if(done.includes(s.sessionId))return;
- const answered=Object.keys(s.answers||{}).length,correct=s.result?.score||0;
- player.xp=(player.xp||0)+Math.max(10,correct*2+answered);player.completed=[...done,s.sessionId];savePlayer();
+ const answered=Object.keys(s.answers||{}).length,correct=s.result?.score||0,mode=s.mode||"classic";
+ const modeBonus={boss:15,smart:15,timed:correct>=Math.ceil(answered*.7)?15:0,survival:Math.min(20,Math.floor(correct/5)*2)}[mode]||0;
+ const completionBonus=answered>=10?5:0,perfectBonus=answered>=10&&correct===answered?10:0;
+ const earned=addExperience(correct*8+modeBonus+completionBonus+perfectBonus);
+ player.lastSessionXP=earned;player.completed=[...done,s.sessionId];savePlayer();
 }
 function startTimeAttackClock(){if(modeTimer)clearInterval(modeTimer);if(!state.timeDeadline&&state.timeRemainingMs)state.timeDeadline=Date.now()+state.timeRemainingMs;modeTimer=setInterval(()=>{const remaining=Math.max(0,(state.timeDeadline||Date.now())-Date.now());const el=$("question-count");if(el)el.textContent="TIME ATTACK · "+Math.floor(remaining/60000)+":"+String(Math.ceil((remaining%60000)/1000)).padStart(2,"0");if(remaining<=0){clearInterval(modeTimer);modeTimer=null;finish();}},250);}
 function startSelectedMode(mode){
@@ -381,7 +405,8 @@ function startSelectedMode(mode){
 
 function screen(name){
   if(name==="home")name=currentHomeScreen();
-  if(getExperienceMode()==="personalized"&&!player.setupComplete&&!["profile","settings"].includes(name))name="profile";
+  if(getExperienceMode()==="personalized"&&!localStorage.getItem(LANGUAGE_PREF_KEY)&&!["onboarding-language","settings"].includes(name))name="onboarding-language";
+  if(getExperienceMode()==="personalized"&&localStorage.getItem(LANGUAGE_PREF_KEY)&&!player.setupComplete&&!["profile","settings","onboarding-language","onboarding-intro","onboarding-avatar"].includes(name))name="onboarding-intro";
   document.querySelectorAll(".screen").forEach(el=>el.classList.remove("active"));
   $("screen-"+name).classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
@@ -394,6 +419,7 @@ function screen(name){
   if(name==="training")renderTraining();
   if(name==="progress")renderProgress();
   if(name==="profile")renderProfile();
+  if(typeof applyOnboardingTranslations==="function")applyOnboardingTranslations();
   document.querySelectorAll("#mobile-nav button").forEach(button=>button.classList.toggle("active",button.dataset.screen===name));
   const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",getExperienceMode()==="personalized"&&["dashboard","training","progress","profile"].includes(name));
 }
@@ -626,7 +652,7 @@ function getBrowserPandaLanguage(){
 function updateHomePandaLine(){
   const language=getBrowserPandaLanguage();
   const line=HOME_PANDA_LINES[language]||HOME_PANDA_LINES.en;
-  const el=$("home-panda-message"),caption=$(".home-panda-caption");
+  const el=$("home-panda-message"),caption=document.querySelector(".home-panda-caption");
   if(el)el.textContent=line;
   if(caption)caption.textContent=line;
 }
@@ -919,10 +945,8 @@ document.querySelectorAll('input[name="experience-mode"]').forEach(input=>input.
   screen(mode==="classic"?"home":"dashboard");
 }));
 $("dashboard-start").addEventListener("click",()=>{
-  state.lang=$("dashboard-language-select").value||"fr";
+  state.lang=localStorage.getItem(LANGUAGE_PREF_KEY)||state.lang||"fr";
   $("language-select").value=state.lang;
-  try{localStorage.setItem(LANGUAGE_PREF_KEY,state.lang);}catch(error){}
-  trackAnalytics("language_select",{language:state.lang});
   translateUi();savesUseJapanese=false;renderSaves();screen("subject");
 });
 $("dashboard-training").addEventListener("click",()=>screen("training"));
@@ -931,7 +955,7 @@ document.querySelectorAll("#mobile-nav button").forEach(button=>button.addEventL
 $("training-back").addEventListener("click",()=>screen("dashboard"));
 document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.mode;if(mode==="classic"){state.lang=$("dashboard-language-select").value||"fr";$("language-select").value=state.lang;translateUi();screen("subject");}else startSelectedMode(mode);}));
 $("avatar-edit-toggle").addEventListener("click",()=>{$("avatar-editor").classList.toggle("hidden");});
-$("avatar-save").addEventListener("click",()=>{player.name=$("avatar-name").value.trim()||"Apprenant";player.hair=$("avatar-hair").value;player.outfit=$("avatar-outfit").value;player.skin=$("avatar-skin").value;player.accessory=$("avatar-accessory").value;player.setupComplete=true;savePlayer();renderProfile();$("avatar-editor").classList.add("hidden");screen("dashboard");});
+$("avatar-save").addEventListener("click",()=>{});
 $("title-gallery").addEventListener("click",event=>{const button=event.target.closest("[data-title]");if(!button||button.disabled)return;player.title=button.dataset.title;savePlayer();renderProfile();});
 
 $("prepare-btn").addEventListener("click",()=>{
@@ -1018,7 +1042,7 @@ migrateLegacySave();
 renderReview();
 renderSaves();
 updateHomePandaLine();
-screen(getExperienceMode()==="personalized"&&!player.setupComplete?"profile":currentHomeScreen());
+screen(getExperienceMode()==="classic"?"home":(!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language":(!player.setupComplete?"onboarding-intro":"dashboard")));
 renderDashboard();
 renderTraining();
 console.info("N631 N2 grammar practice ready",DATA.questions.length,"questions");

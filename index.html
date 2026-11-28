@@ -15,7 +15,7 @@
   gtag('config', 'G-EW2FWT9JTF');
 </script>
 
-<link rel="stylesheet" href="styles.css?v=20261129-redesign1">
+<link rel="stylesheet" href="styles.css?v=20261129-redesign2">
 </head>
 <body>
 <div class="grain"></div>
@@ -25,10 +25,41 @@
     <span class="brand-mark">文</span>
     <span><strong data-i18n="brandTitle">期末テスト対策</strong><small data-i18n="brandSubtitle">N631クラス · 2026年12月9日</small></span>
   </a>
-  <button id="settings-open" class="home-nav-btn" type="button">Paramètres</button>
+  <button id="settings-open" class="home-nav-btn settings-icon-btn" type="button" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.8-1.5 2.6-1.3-.5a7.7 7.7 0 0 1-1.7 1l-.2 1.4h-3l-.3-1.4a7.7 7.7 0 0 1-1.7-1l-1.3.5L8 14.3l1.1-.8a7.6 7.6 0 0 1 0-2l-1.1-.8 1.5-2.6 1.3.5a7.7 7.7 0 0 1 1.7-1l.3-1.4h3l.2 1.4a7.7 7.7 0 0 1 1.7 1l1.3-.5 1.5 2.6-1.1.8a7.6 7.6 0 0 1 0 2Z"/></svg></button>
   <button id="feedback-nav-btn" class="home-nav-btn" type="button" data-feedback-i18n="link">Avis</button>
   <button id="global-home-btn" class="home-nav-btn" type="button" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg><span data-i18n="home">Home</span></button>
 </header>
+
+<section id="screen-onboarding-language" class="screen onboarding-screen">
+  <div class="welcome-stage">
+    <div class="welcome-panda-wrap"><img src="assets/panda-chibi.svg" class="welcome-panda" alt="パンダ"></div>
+    <div class="welcome-message"><p>こんにちは！</p><h1>ようこそ！</h1><span>まず、使う言語を選んでください。</span></div>
+    <button id="language-open" class="language-launch-btn" type="button">言語 <span>＋</span></button>
+    <div id="onboarding-language-grid" class="language-grid hidden" aria-label="言語を選ぶ"></div>
+  </div>
+</section>
+<section id="screen-onboarding-intro" class="screen onboarding-screen">
+  <div class="onboarding-heading"><p class="eyebrow" data-onboarding="introKicker">期末テスト · 中級1</p><h1 data-onboarding="introTitle">期末テストの準備をしよう！</h1><p data-onboarding="introLead">赤門会日本語学校・中級1の復習サイト</p></div>
+  <div class="overview-grid">
+    <article class="overview-tile overview-main"><span class="overview-icon">🎓</span><div><strong data-onboarding="overviewExam">Akamonkai · 中級1</strong><small data-onboarding="overviewExamSub">期末テスト対策</small></div></article>
+    <article class="overview-tile"><span class="overview-icon">📘</span><div><strong>文法 N2</strong><small>新完全マスター</small></div></article>
+    <article class="overview-tile"><span class="overview-icon">📝</span><div><strong>文法 N3</strong><small data-onboarding="n3Sub">授業の復習</small></div></article>
+    <article class="overview-tile"><span class="overview-icon">📚</span><div><strong>語彙</strong><small>まとめ 語彙</small></div></article>
+    <article class="overview-tile"><span class="overview-icon">漢</span><div><strong>漢字</strong><small data-onboarding="kanjiSub">テストに出る漢字</small></div></article>
+    <article class="overview-tile"><span class="overview-icon">🗂️</span><div><strong>テーマ別</strong><small data-onboarding="themeSub">文法・語彙</small></div></article>
+  </div>
+  <button id="onboarding-intro-next" class="primary-btn onboarding-next" type="button"><span data-onboarding="continue">次へ</span><span>→</span></button>
+</section>
+<section id="screen-onboarding-avatar" class="screen onboarding-screen">
+  <div class="onboarding-heading"><p class="eyebrow" data-onboarding="avatarKicker">PLAYER SETUP</p><h1 data-onboarding="avatarTitle">キャラクターを選ぼう</h1><p data-onboarding="avatarLead">好きなキャラクターとニックネームを選んでください。</p></div>
+  <div class="avatar-creation-layout">
+    <div class="avatar-preview-card"><div id="avatar-preview" class="avatar-preview"></div><strong id="avatar-preview-name">Player</strong><small data-onboarding="avatarPreview">あなたのキャラクター</small></div>
+    <label class="player-name-field"><span data-onboarding="nickname">ニックネーム</span><input id="onboarding-name" maxlength="18" autocomplete="nickname" placeholder="Player"></label>
+    <p class="avatar-locked-note" data-onboarding="avatarLocked">キャラクターは後から変更できません。</p>
+    <div id="avatar-catalog" class="avatar-catalog" aria-label="キャラクター一覧"></div>
+  </div>
+  <button id="avatar-create-confirm" class="primary-btn onboarding-next" type="button" disabled><span data-onboarding="createPlayer">キャラクターを作成</span><span>→</span></button>
+</section>
 
 <section id="screen-home" class="screen active">
   <div class="hero home-hero">
@@ -78,27 +109,30 @@
 
 
 <section id="screen-dashboard" class="screen dashboard-screen">
-  <div class="dashboard-welcome">
-    <div><p class="eyebrow">N2 GRAMMAR PRACTICE</p><h1 id="dashboard-greeting">Prêt à réviser ?</h1><p class="muted">Progresse à ton rythme, une question à la fois.</p><div class="dashboard-player-line"><span id="dashboard-level">Niveau 1</span><span id="dashboard-xp">0 XP</span></div></div>
-    <div id="dashboard-avatar" class="dashboard-avatar pixel-avatar" aria-label="Ton personnage"></div>
-  </div>
-  <section class="dashboard-main-card">
-    <div class="dashboard-main-copy"><span class="dashboard-kicker">TA PROCHAINE ÉTAPE</span><h2>Une petite session de japonais ?</h2><p>Choisis ta langue d'explication et retrouve les révisions des huit chapitres.</p></div>
-    <label class="select-wrap dashboard-language"><span>Langue des explications</span><select id="dashboard-language-select">
-      <option value="vi">Tiếng Việt</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文（台灣）</option><option value="ko">한국어</option><option value="es">Español</option><option value="it">Italiano</option><option value="ne">नेपाली</option><option value="my">မြန်မာ</option><option value="fr" selected>Français</option><option value="en">English</option><option value="be">Беларуская</option>
-    </select></label>
-    <button id="dashboard-start" class="primary-btn">Commencer une révision <span>→</span></button>
+  <section class="player-summary-card">
+    <div id="dashboard-avatar" class="dashboard-avatar" aria-label="Player avatar"></div>
+    <div class="player-summary-copy"><p class="eyebrow" data-onboarding="playerCardLabel">PLAYER CARD</p><h1 id="dashboard-greeting">Player</h1><div class="player-level-row"><span id="dashboard-level">Level 1</span><span id="dashboard-xp">0 XP</span></div><div class="player-xp-track"><i id="dashboard-xp-fill"></i></div></div>
+    <button id="dashboard-profile-btn" class="profile-detail-btn" type="button"><span data-onboarding="playerDetails">Fiche</span><b>↗</b></button>
   </section>
-  <section class="dashboard-shortcuts">
-    <button id="dashboard-training" class="dashboard-shortcut"><span class="shortcut-icon">文</span><span><strong>Entraînement</strong><small>Chapitres et grammaire</small></span><b>›</b></button>
+  <section class="revision-section"><div class="dashboard-section-heading"><div><p class="eyebrow" data-onboarding="studyLabel">STUDY ZONE</p><h2 data-onboarding="revisionTitle">Révisions</h2></div><span data-onboarding="revisionSub">期末テスト</span></div>
+    <div class="revision-grid">
+      <button id="dashboard-start" class="revision-tile available" type="button"><span class="revision-icon">📘</span><strong>文法 N2</strong><small>新完全マスター</small><span class="availability" data-onboarding="available">Disponible →</span></button>
+      <article class="revision-tile coming"><span class="revision-icon">📝</span><strong>文法 N3</strong><small data-onboarding="classReview">授業の復習</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
+      <article class="revision-tile coming"><span class="revision-icon">📚</span><strong>語彙</strong><small>まとめ 語彙</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
+      <article class="revision-tile coming"><span class="revision-icon">漢</span><strong>漢字</strong><small data-onboarding="testKanji">テストに出る漢字</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
+      <article class="revision-tile coming revision-wide"><span class="revision-icon">🗂️</span><strong>テーマ別</strong><small data-onboarding="themeSub">文法・語彙</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
+    </div>
   </section>
-  <section class="daily-mission-card">
-    <div class="daily-mission-heading"><span class="mission-icon">✦</span><div><strong>Défi du jour</strong><small>Répondre à 10 questions</small></div><span id="daily-mission-count">0/10</span></div>
-    <div class="daily-mission-track"><i id="daily-mission-fill"></i></div>
-    <p id="daily-mission-status">Une petite session suffit pour avancer.</p>
-    <button id="daily-mission-start" type="button">Voir les entraînements →</button>
+  <section class="game-zone"><div class="game-zone-heading"><div><p class="game-kicker">ARCADE // XP SYSTEM</p><h2 data-onboarding="gameTitle">MINI GAMES</h2><p data-onboarding="gameLead">Passe en mode joueur. Gagne de l'XP en relevant les défis.</p></div><span class="game-zone-mark">✦</span></div>
+    <div class="game-grid">
+      <button class="game-card" data-mode="boss" type="button"><span class="game-icon">♛</span><strong>Boss</strong><p data-onboarding="bossDesc">20 questions mélangées. Un défi complet.</p><small data-onboarding="bossXp">Bonus de défi +15 XP</small></button>
+      <button class="game-card" data-mode="survival" type="button"><span class="game-icon">∞</span><strong>Survival</strong><p data-onboarding="survivalDesc">Continue jusqu'à ta première erreur.</p><small data-onboarding="survivalXp">Série de bonnes réponses récompensée</small></button>
+      <button class="game-card" data-mode="smart" type="button"><span class="game-icon">◎</span><strong>Smart Review</strong><p data-onboarding="smartDesc">Travaille tes points faibles.</p><small id="dashboard-smart-status" data-onboarding="smartXp">Débloqué après 3 sessions et 30 réponses</small></button>
+      <button class="game-card" data-mode="timed" type="button"><span class="game-icon">◷</span><strong>Time Attack</strong><p data-onboarding="timedDesc">10 questions. 5 minutes. À toi de jouer.</p><small data-onboarding="timedXp">Bonus de performance +15 XP</small></button>
+    </div>
+    <p class="xp-rule-note" data-onboarding="xpRule">+8 XP par bonne réponse · bonus selon le mode · aucun retrait pour les indices.</p>
   </section>
-  <p class="dashboard-footnote">Une interface simple pour apprendre sans pression.</p>
+  <div class="dashboard-compat hidden" aria-hidden="true"><button id="dashboard-training"></button><select id="dashboard-language-select"><option value="fr">Français</option></select><span id="daily-mission-count"></span><i id="daily-mission-fill"></i><p id="daily-mission-status"></p><button id="daily-mission-start"></button></div>
 </section>
 <section id="screen-training" class="screen app-page">
   <div class="section-heading"><p class="eyebrow">APPRENTISSAGE</p><h1 id="training-heading">Entraînement</h1><p class="muted" id="training-intro">Choisis la façon dont tu veux pratiquer aujourd'hui.</p></div>
@@ -130,8 +164,8 @@
       <button id="avatar-save" class="primary-btn">Enregistrer le personnage</button>
     </div>
   </section>
-  <section class="progress-panel"><div class="panel-heading"><h2>Succès et badges</h2><span id="achievement-count" class="muted"></span></div><div id="achievement-gallery" class="achievement-gallery"></div></section>
-  <section class="progress-panel"><h2>Titres honorifiques</h2><div id="title-gallery" class="title-gallery"></div></section>
+  <section class="progress-panel"><div class="panel-heading"><h2 data-onboarding="badgesLabel">Succès et badges</h2><span id="achievement-count" class="muted"></span></div><div id="achievement-gallery" class="achievement-gallery"></div></section>
+  <section class="progress-panel"><h2 data-onboarding="titlesLabel">Titres honorifiques</h2><div id="title-gallery" class="title-gallery"></div></section>
 </section>
 <nav id="mobile-nav" class="mobile-nav" aria-label="Navigation principale">
   <button data-screen="dashboard" class="active"><span>⌂</span><small>Accueil</small></button>
@@ -140,13 +174,18 @@
   <button data-screen="profile"><span>◉</span><small>Profil</small></button>
 </nav>
 <section id="screen-settings" class="screen settings-screen">
-  <div class="section-heading"><p class="eyebrow">PERSONNALISATION</p><h1>Paramètres</h1><p class="muted">Choisis l'expérience qui te convient. Tes sessions de révision restent conservées.</p></div>
-  <div class="settings-card"><div><strong>Expérience du site</strong><p class="muted">Tu peux revenir à l'interface originale à tout moment.</p></div>
-    <label class="settings-choice"><input type="radio" name="experience-mode" value="personalized"> <span><strong>Expérience personnalisée</strong><small>Avatar, progression, récompenses et statistiques.</small></span></label>
-    <label class="settings-choice"><input type="radio" name="experience-mode" value="classic"> <span><strong>Mode classique</strong><small>Retrouver le site original, sans personnage ni gamification.</small></span></label>
+  <div class="section-heading"><p class="eyebrow" data-onboarding="settingsKicker">PERSONALISATION</p><h1 data-onboarding="settingsTitle">Paramètres</h1><p class="muted" data-onboarding="settingsLead">Modifie ta langue et ton pseudo.</p></div>
+  <div class="settings-card settings-preferences">
+    <label class="settings-field"><span data-onboarding="languageSetting">Langue</span><select id="settings-language-select"></select></label>
+    <label class="settings-field"><span data-onboarding="nickname">Pseudo</span><input id="settings-name-input" maxlength="18" autocomplete="nickname"></label>
+    <button id="settings-save-profile" class="primary-btn" type="button" data-onboarding="saveSettings">Enregistrer</button>
+  </div>
+  <div class="settings-card"><div><strong data-onboarding="experienceMode">Expérience du site</strong><p class="muted" data-onboarding="experienceModeDesc">Tu peux revenir à l'interface originale à tout moment.</p></div>
+    <label class="settings-choice"><input type="radio" name="experience-mode" value="personalized"> <span><strong data-onboarding="personalizedMode">Expérience personnalisée</strong><small data-onboarding="personalizedDesc">Personnage, progression, récompenses et statistiques.</small></span></label>
+    <label class="settings-choice"><input type="radio" name="experience-mode" value="classic"> <span><strong data-onboarding="classicMode">Mode classique</strong><small data-onboarding="classicDesc">Interface originale, sans personnage ni gamification.</small></span></label>
     <p id="settings-mode-status" class="settings-status" aria-live="polite"></p>
   </div>
-  <div class="sticky-actions"><button id="settings-back" class="secondary-btn">Retour</button></div>
+  <div class="sticky-actions"><button id="settings-back" class="secondary-btn" data-onboarding="back">Retour</button></div>
 </section>
 
 <section id="screen-feedback" class="screen feedback-screen">
@@ -299,9 +338,10 @@
 </section>
   <button id="mascot-prank-button" class="mascot-prank-button" type="button" aria-label="パンダをタップして遊ぶ" title="Tap the panda for a surprise"><img src="assets/panda-chibi.svg" alt=""></button>
 </main>
-<script src="data.js?v=20261129-redesign1"></script>
-<script src="question-translations.js?v=20261129-redesign1"></script>
-<script src="question-explanations.js?v=20261129-redesign1"></script>
-<script src="app.js?v=20261129-redesign1"></script>
+<script src="data.js?v=20261129-redesign2"></script>
+<script src="question-translations.js?v=20261129-redesign2"></script>
+<script src="question-explanations.js?v=20261129-redesign2"></script>
+<script src="app.js?v=20261129-redesign2"></script>
+<script src="onboarding.js?v=20261129-redesign2"></script>
 </body>
 </html>
