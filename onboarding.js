@@ -29,7 +29,7 @@ function tr(key){return copy()[key]||D.en[key]||key;}
 function applyOnboardingTranslations(){
  const dict=copy();
  document.querySelectorAll("[data-onboarding]").forEach(el=>{const key=el.dataset.onboarding;if(dict[key])el.textContent=dict[key];});
- const greeting=$("dashboard-greeting");if(greeting)greeting.textContent=player.name||tr("playerDefault");
+ const greeting=$("dashboard-greeting");if(greeting)greeting.textContent=player.name||tr("playerDefault");const dashLevel=$("dashboard-level");if(dashLevel)dashLevel.textContent=tr("levelLabel")+" "+playerLevel().level;
  const smart=$("dashboard-smart-status");if(smart)smart.textContent=smartUnlocked()?tr("smartDesc"):tr("smartLocked");
  const title=$("training-heading");if(title)title.textContent=tr("trainingTitle");
  const intro=$("training-intro");if(intro)intro.textContent=tr("trainingLead");
