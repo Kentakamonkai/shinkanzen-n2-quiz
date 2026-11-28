@@ -318,7 +318,7 @@ const PLAYER_DEFAULT={name:"Player",avatarId:4,xp:0,xpByDay:{},completed:[],earn
 function loadPlayer(){try{return {...PLAYER_DEFAULT,...JSON.parse(localStorage.getItem(PLAYER_KEY)||"{}")};}catch(error){return {...PLAYER_DEFAULT};}}
 let player=loadPlayer(),activeMode="classic",modeTimer=null;
 function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}}
-function playerLevel(){let level=1,xp=player.xp||0;while(xp>=level*100){xp-=level*100;level++;}return {level,within:xp,needed:level*100};}
+function playerLevel(){let level=1,xp=Math.max(0,Number(player.xp)||0),needed=50;while(xp>=needed){xp-=needed;level++;needed=50+(level-1)*25;}return {level,within:xp,needed};}
 function avatarMarkup(size="large"){
  const id=Number.isInteger(Number(player.avatarId))?Number(player.avatarId):4;
  const item=(window.AVATAR_CATALOG||[]).find(entry=>entry.id===id);
@@ -343,9 +343,11 @@ function localDateKey(date){return date.getFullYear()+"-"+String(date.getMonth()
 function renderDashboard(){
  const today=localDateKey(new Date()),sessions=allSessions().filter(s=>s.experienceMode!=="classic"&&s.createdAt&&localDateKey(new Date(s.createdAt))===today);
  const answered=sessions.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),goal=Math.min(10,answered);
+ // Récompense le défi des 10 réponses une seule fois par jour, dans la limite quotidienne.
+ if(goal>=10&&player.dailyMissionRewardDate!==today){player.dailyMissionRewardAmount=addExperience(20);player.dailyMissionRewardDate=today;savePlayer();}
  
  const level=playerLevel();$("dashboard-greeting").textContent=player.name||"Player";$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
- $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?"Défi terminé · +20 XP gagnés":"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
+ $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?(player.dailyMissionRewardAmount>0?"Défi terminé · +"+player.dailyMissionRewardAmount+" XP gagnés":"Défi terminé · limite quotidienne d’XP atteinte"):"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
 }
 function renderTraining(){const lock=$("smart-lock"),desc=$("smart-mode-description");if(lock)lock.textContent=smartUnlocked()?"›":"🔒";if(desc)desc.textContent=smartUnlocked()?"Tes notions les moins maîtrisées, sélectionnées à partir de tes sessions.":"Débloqué après 3 sessions terminées et 30 réponses.";}
 function sessionSnapshot(session){
@@ -379,6 +381,9 @@ function achievementList(){
  {id:"explorer",name:"Explorateur",desc:"Travailler les 8 chapitres",ok:chapters.size===8,icon:"文"},
  {id:"regular",name:"Régulier",desc:"Terminer 5 sessions",ok:done.length>=5,icon:"日"},
  {id:"veteran",name:"Vétéran",desc:"Répondre à 500 questions",ok:total>=500,icon:"盾"},
+  {id:"level2",name:"Niveau 2",desc:"Atteindre le niveau 2",ok:playerLevel().level>=2,icon:"⬆"},
+  {id:"level3",name:"Niveau 3",desc:"Atteindre le niveau 3",ok:playerLevel().level>=3,icon:"🌱"},
+  {id:"level7",name:"Niveau 7",desc:"Atteindre le niveau 7",ok:playerLevel().level>=7,icon:"⭐"},
  {id:"accurate",name:"Précision",desc:"Cumuler 100 bonnes réponses",ok:correct>=100,icon:"◎"},
  {id:"arcade",name:"Joueur complet",desc:"Essayer les quatre mini-jeux",ok:["boss","survival","smart","timed"].every(mode=>modes.has(mode)),icon:"♛"},
  {id:"streak3",name:"Série de 3 jours",desc:"Étudier trois jours de suite",ok:streak>=3,icon:"🔥"},

@@ -144,7 +144,7 @@ function achievementList(){
  ["thousand","Bibliothèque vivante","Répondre à 1 000 questions",total>=1000,"📖"],
  ["accuracy100","Cent bonnes réponses","Cumuler 100 bonnes réponses",correct>=100,"◎"],
  ["accuracy300","Précision confirmée","Cumuler 300 bonnes réponses",correct>=300,"🎯"],
- ["perfect1","Sans faute","Réussir une session parfaite de 10 réponses ou plus",perfect>=1,"★"],
+ ["perfect1","Sans faute","Au moins 10 réponses comptabilisées, toutes justes, sans question passée",perfect>=1,"★"],
  ["perfect5","Perfectionniste","Réussir 5 sessions parfaites",perfect>=5,"💎"],
  ["chapters4","Demi-parcours","Travailler 4 chapitres différents",chapters.size>=4,"🧭"],
  ["chapters8","Explorateur","Travailler les 8 chapitres",chapters.size>=8,"🗺️"],
@@ -162,10 +162,15 @@ function achievementList(){
  ["streak14","Discipline de fer","Étudier 14 jours consécutifs",streak>=14,"🛡️"],
  ["xp500","Collectionneur d'XP","Gagner 500 XP",xp>=500,"✨"],
  ["xp1500","Réserve d'énergie","Gagner 1 500 XP",xp>=1500,"🔋"],
- ["level10","Niveau 10","Atteindre le niveau 10",level>=10,"👑"],
+ ["level2","Premier palier","Atteindre le niveau 2",level>=2,"⬆️"],
+  ["level3","En route","Atteindre le niveau 3",level>=3,"🌱"],
+  ["level5","En progression","Atteindre le niveau 5",level>=5,"🏅"],
+  ["level7","Régulier","Atteindre le niveau 7",level>=7,"⭐"],
+  ["level10","Niveau 10","Atteindre le niveau 10",level>=10,"👑"],
+  ["level15","Niveau 15","Atteindre le niveau 15",level>=15,"💎"],
+  ["level20","Niveau 20","Atteindre le niveau 20",level>=20,"🏆"],
  ["twentyfive","Assidu","Répondre à 25 questions dans une session",done.some(s=>Object.keys(s.answers||{}).length>=25),"📅"],
  ["fivehundredxp","Premier cap XP","Gagner 2 500 XP",xp>=2500,"💠"],
- ["level5","En progression","Atteindre le niveau 5",level>=5,"⬆️"],
  ["boss10","Maître du Boss","Terminer 10 Boss",countMode("boss")>=10,"♜"],
  ["survival10","Dernier debout","Terminer 10 Survival",countMode("survival")>=10,"🧱"],
  ["smart10","Esprit affûté","Terminer 10 Smart Review",countMode("smart")>=10,"🔎"],
@@ -179,7 +184,9 @@ function achievementList(){
 function honoraryTitles(){
  const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),modes=new Set(done.map(s=>s.mode)),xp=Number(player.xp||0),level=playerLevel().level;
  const titles=[
- ["Débutant","Titre de départ",true],["Apprenti studieux","Terminer 3 sessions",done.length>=3],
+ ["Débutant","Titre de départ",true],
+  ["Curieux","Atteindre le niveau 2",level>=2],["Apprenti","Atteindre le niveau 3",level>=3],["Confirmé","Atteindre le niveau 5",level>=5],["Éclaireur","Atteindre le niveau 7",level>=7],["Grand maître","Atteindre le niveau 15",level>=15],["Légende","Atteindre le niveau 20",level>=20],
+  ["Apprenti studieux","Terminer 3 sessions",done.length>=3],
  ["Chasseur de grammaire","Répondre à 100 questions",total>=100],["Gardien du N2","Terminer 5 sessions",done.length>=5],
  ["Maître des chapitres","Explorer les 8 chapitres",new Set(done.flatMap(s=>(s.result?.chapters||[]).map(c=>c.ch))).size>=8],
  ["Roi du Boss","Terminer 5 Boss",done.filter(s=>s.mode==="boss").length>=5],
@@ -188,7 +195,7 @@ function honoraryTitles(){
  ["As du chrono","Terminer 5 Time Attack",done.filter(s=>s.mode==="timed").length>=5],
  ["Polyglotte","Choisir une langue d'interface autre que le français",state.lang!=="fr"],
  ["Collectionneur d'XP","Gagner 500 XP",xp>=500],["Expert","Atteindre le niveau 10",level>=10],
- ["Sans-faute","Réussir une session parfaite",done.some(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10)],
+ ["Sans-faute","Au moins 10 réponses comptabilisées, toutes justes, sans question passée",done.some(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10)],
  ["Régulier","Terminer 10 sessions",done.length>=10],["Légende de la classe","Atteindre le niveau 20",level>=20],
  ["Maître de la régularité","Terminer 25 sessions",done.length>=25],["Spécialiste du Boss","Terminer 10 Boss",done.filter(s=>s.mode==="boss").length>=10],["Survivant ultime","Terminer 10 Survival",done.filter(s=>s.mode==="survival").length>=10],["Chrono d’élite","Terminer 10 Time Attack",done.filter(s=>s.mode==="timed").length>=10],["Architecte de mémoire","Terminer 10 Smart Review",done.filter(s=>s.mode==="smart").length>=10],["Œil de lynx","Réussir 5 sessions parfaites",done.filter(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10).length>=5],["Marathonien","Répondre à 1 000 questions",total>=1000],["Collectionneur de chapitres","Travailler les 8 chapitres",new Set(done.flatMap(s=>(s.result?.chapters||[]).map(c=>c.ch))).size>=8],["Maître du niveau","Atteindre le niveau 15",level>=15],["Étoile montante","Gagner 2 500 XP",xp>=2500]
  ];
@@ -227,12 +234,12 @@ function showGameExplanation(mode){
  const details={
  classic:"Réponds aux 100 questions de grammaire N2. Tu peux avancer à ton rythme et consulter les explications.",
  boss:"Un défi qui mélange plusieurs matières dans un seul test. Pour le moment, la banque disponible est la grammaire N2.",
- survival:"Enchaîne les questions. La partie s'arrête à ta première mauvaise réponse.",
+ survival:"Enchaîne jusqu'à ta première mauvaise réponse ou question passée. Celle-ci est comptée dans le résultat. Le bonus de série vaut +2 XP toutes les 5 bonnes réponses (maximum +20 XP). Le bonus « session parfaite » (+10 XP) exige au moins 10 réponses comptabilisées et aucune erreur ni question passée : en Survival, il faut donc réussir les 100 questions sans faute.",
  smart:smartUnlocked()?"Une sélection de questions basée sur les notions qui te posent le plus de difficultés.":"Ce mode cible tes points faibles. Il se débloque après 3 sessions terminées et 30 réponses.",
  timed:"Tu disposes de 5 minutes pour répondre au maximum de questions. Choisis une matière ou le mode tout mélangé. Les matières N3, vocabulaire et kanji seront activées quand leurs banques seront disponibles."
  };
  let backdrop=document.getElementById("game-explain-backdrop");
- if(!backdrop){backdrop=document.createElement("div");backdrop.id="game-explain-backdrop";backdrop.className="game-explain-backdrop";backdrop.innerHTML='<section class="game-explain-card" role="dialog" aria-modal="true" aria-labelledby="game-explain-title"><p class="eyebrow">MODE DE JEU // RÈGLES XP</p><h2 id="game-explain-title"></h2><p id="game-explain-desc"></p><div id="time-subject-wrap"></div><p class="game-xp-detail">XP : +8 par bonne réponse, bonus de mode selon le défi, +5 à partir de 10 réponses terminées et +10 pour une session parfaite (10 réponses minimum). Les indices et le 50/50 ne retirent aucun XP. Limite : 250 XP par jour.</p><div class="game-explain-actions"><button type="button" class="secondary-btn" id="game-explain-cancel">Retour</button><button type="button" class="primary-btn" id="game-explain-start">Commencer</button></div></section>';
+ if(!backdrop){backdrop=document.createElement("div");backdrop.id="game-explain-backdrop";backdrop.className="game-explain-backdrop";backdrop.innerHTML='<section class="game-explain-card" role="dialog" aria-modal="true" aria-labelledby="game-explain-title"><p class="eyebrow">MODE DE JEU // RÈGLES XP</p><h2 id="game-explain-title"></h2><p id="game-explain-desc"></p><div id="time-subject-wrap"></div><p class="game-xp-detail">XP : +8 par bonne réponse. Boss et Smart Review : +15 XP. Time Attack : +15 XP si tu atteins 70 % de bonnes réponses. Survival : +2 XP par tranche de 5 bonnes réponses (maximum +20 XP). Bonus de fin : +5 XP à partir de 10 réponses comptabilisées. Bonus « session parfaite » : +10 XP si tu as au moins 10 réponses, toutes justes et aucune question passée. Aucun XP n’est retiré pour les indices ou le 50/50. Plafond : 250 XP par jour. Les niveaux commencent à 50 XP, puis chaque palier demande 25 XP de plus que le précédent.</p><div class="game-explain-actions"><button type="button" class="secondary-btn" id="game-explain-cancel">Retour</button><button type="button" class="primary-btn" id="game-explain-start">Commencer</button></div></section>';
   document.body.appendChild(backdrop);
  }
  backdrop.querySelector("#game-explain-title").textContent=names[mode]||mode;
@@ -260,7 +267,7 @@ document.addEventListener("click",event=>{
 function updateExamCountdown(){
  const target=new Date("2026-12-09T13:30:00+09:00").getTime(),remaining=target-Date.now();
  const values={days:Math.floor(Math.max(0,remaining)/86400000),hours:Math.floor(Math.max(0,remaining)%86400000/3600000),minutes:Math.floor(Math.max(0,remaining)%3600000/60000),seconds:Math.floor(Math.max(0,remaining)%60000/1000)};
- Object.entries(values).forEach(([key,value])=>{const el=document.querySelector('[data-countdown="'+key+'"]');if(el)el.textContent=key==="days"?String(value).padStart(3,"0"):String(value).padStart(2,"0");});
+ Object.entries(values).forEach(([key,value])=>{const el=document.querySelector('[data-countdown="'+key+'"]');if(el)el.textContent=String(value).padStart(2,"0");});
  const box=document.getElementById("exam-countdown");if(box&&remaining<=0)box.innerHTML="<strong>TEST TIME</strong><p>Bonne chance !</p>";
 }
 updateExamCountdown();setInterval(updateExamCountdown,1000);
