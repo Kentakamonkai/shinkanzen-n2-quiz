@@ -301,7 +301,21 @@ function renderPauseSummary(){
   if(answeredEl)answeredEl.textContent=answered+"/100";
   if(fiftyEl)fiftyEl.textContent=String(fifties);
 }
+
+const EXPERIENCE_MODE_KEY="n2-experience-mode-v1";
+function getExperienceMode(){try{return localStorage.getItem(EXPERIENCE_MODE_KEY)||"personalized";}catch(error){return "personalized";}}
+function setExperienceMode(mode){
+  const next=mode==="classic"?"classic":"personalized";
+  try{localStorage.setItem(EXPERIENCE_MODE_KEY,next);}catch(error){}
+  document.querySelectorAll('input[name="experience-mode"]').forEach(input=>input.checked=input.value===next);
+  const status=$("settings-mode-status");if(status)status.textContent=next==="classic"?"Mode classique activé. Tes données de révision sont conservées.":"Expérience personnalisée activée.";
+  return next;
+}
+function currentHomeScreen(){return getExperienceMode()==="classic"?"home":"dashboard";}
+function openSettings(){setExperienceMode(getExperienceMode());screen("settings");}
+
 function screen(name){
+  if(name==="home")name=currentHomeScreen();
   document.querySelectorAll(".screen").forEach(el=>el.classList.remove("active"));
   $("screen-"+name).classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
@@ -819,6 +833,23 @@ function resumeSession(id){
   if(state.completed){const result=calculateResults();state.result=result;saveSession();renderResult(result);screen("result");return;}
   renderQuestion();screen(state.paused?"pause":"quiz");
 }
+
+$("settings-open").addEventListener("click",openSettings);
+$("settings-back").addEventListener("click",()=>screen(currentHomeScreen()));
+document.querySelectorAll('input[name="experience-mode"]').forEach(input=>input.addEventListener("change",()=>{
+  const mode=setExperienceMode(input.value);
+  screen(mode==="classic"?"home":"dashboard");
+}));
+$("dashboard-start").addEventListener("click",()=>{
+  state.lang=$("dashboard-language-select").value||"fr";
+  $("language-select").value=state.lang;
+  try{localStorage.setItem(LANGUAGE_PREF_KEY,state.lang);}catch(error){}
+  trackAnalytics("language_select",{language:state.lang});
+  translateUi();savesUseJapanese=false;renderSaves();screen("subject");
+});
+$("dashboard-training").addEventListener("click",()=>screen("subject"));
+$("dashboard-progress").addEventListener("click",()=>{screen("home");});
+
 $("prepare-btn").addEventListener("click",()=>{
   state.lang=$("language-select").value;trackAnalytics("language_select",{language:state.lang});translateUi();savesUseJapanese=false;renderSaves();screen("subject");
 });
