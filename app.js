@@ -350,25 +350,25 @@ function renderDashboard(){
  $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?"Défi terminé · +20 XP gagnés":"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
 }
 function renderTraining(){const lock=$("smart-lock"),desc=$("smart-mode-description");if(lock)lock.textContent=smartUnlocked()?"›":"🔒";if(desc)desc.textContent=smartUnlocked()?"Tes notions les moins maîtrisées, sélectionnées à partir de tes sessions.":"Débloqué après 3 sessions terminées et 30 réponses.";}
+function sessionSnapshot(session){
+ const previous=state;
+ try{state={...session};return calculateResults();}
+ finally{state=previous;}
+}
 function renderProgress(){
- const sessions=allSessions(),done=completedSessions();
- const answers=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0),accuracy=answers?Math.round(correct/answers*100):0;
- const subjectMap={};done.forEach(s=>{const key=s.subjectId||"grammar-n2";if(!subjectMap[key])subjectMap[key]={name:s.subjectLabel||(key==="grammar-n2"?"Grammaire N2":key),sessions:0,answers:0,correct:0};subjectMap[key].sessions++;subjectMap[key].answers+=Object.keys(s.answers||{}).length;subjectMap[key].correct+=Number(s.result?.score||0);});
- const subjectHtml=Object.values(subjectMap).map(x=>'<article class="stat-breakdown"><div><strong>'+x.name+'</strong><span>'+x.sessions+' session(s)</span></div><b>'+Math.round(x.answers?x.correct/x.answers*100:0)+'%</b><small>'+x.correct+' / '+x.answers+' bonnes réponses</small><i><em style="width:'+Math.round(x.answers?x.correct/x.answers*100:0)+'%"></em></i></article>').join("")||'<p class="muted">Aucune session terminée pour le moment.</p>';
- const modes=["classic","boss","survival","smart","timed"],modeNames={classic:"Classique",boss:"Boss",survival:"Survival",smart:"Smart Review",timed:"Time Attack"};
- const modeHtml=modes.map(mode=>{const rows=done.filter(s=>s.mode===mode),a=rows.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),c=rows.reduce((n,s)=>n+Number(s.result?.score||0),0),p=a?Math.round(c/a*100):0;return '<article class="mode-stat"><strong>'+modeNames[mode]+'</strong><b>'+p+'%</b><small>'+rows.length+' session(s) · '+c+'/'+a+'</small></article>';}).join("");
- const grammarErrors={};done.forEach(s=>(s.result?.errors||[]).forEach(e=>{const id=e.id||"unknown";grammarErrors[id]=(grammarErrors[id]||0)+Number(e.count||1);}));
- const weak=Object.entries(grammarErrors).sort((a,b)=>b[1]-a[1]).slice(0,8);
- const weakHtml=weak.length?weak.map(([id,count])=>{const g=getGrammar(id)||{};return '<article class="weak-grammar"><div><strong>'+escapeHtml(g.name||id)+'</strong><small>'+escapeHtml(g.form||"")+'</small></div><span>'+count+' erreur(s)</span></article>';}).join(""):'<p class="muted">Pas encore assez de réponses incorrectes pour identifier des notions prioritaires. Continue les mini-jeux pour obtenir un diagnostic.</p>';
- const chapters={};done.forEach(s=>(s.result?.chapters||[]).forEach(c=>{if(!chapters[c.ch])chapters[c.ch]={a:0,c:0};chapters[c.ch].a+=Number(c.answered||0);chapters[c.ch].c+=Number(c.correct||0);}));
- const chapterRows=Object.entries(chapters).sort((a,b)=>(a[1].a?a[1].c/a[1].a:1)-(b[1].a?b[1].c/b[1].a:1));
- const chapterHtml=chapterRows.map(([ch,x])=>{const p=x.a?Math.round(x.c/x.a*100):0;return '<article class="chapter-stat"><div><strong>Chapitre '+ch+'</strong><b>'+p+'%</b></div><i><em style="width:'+p+'%"></em></i><small>'+x.c+'/'+x.a+' bonnes réponses</small></article>';}).join("")||'<p class="muted">Les résultats par chapitre apparaîtront après tes premières sessions.</p>';
- $("progress-overview").innerHTML='<div class="progress-stats"><article><strong>'+done.length+'</strong><small>Sessions terminées</small></article><article><strong>'+accuracy+'%</strong><small>Réussite globale</small></article><article><strong>'+answers+'</strong><small>Réponses données</small></article><article><strong>'+Number(player.xp||0)+'</strong><small>XP gagnés</small></article></div><section class="progress-panel progress-focus"><h2>À réviser en priorité</h2><p class="muted">Les notions de grammaire où tu as fait le plus d’erreurs sont placées en tête.</p><div class="weak-grammar-list">'+weakHtml+'</div></section><section class="progress-panel"><h2>Résultats par chapitre · Grammaire N2</h2><div class="chapter-stat-list">'+chapterHtml+'</div></section><section class="progress-panel"><h2>Scores par matière</h2><div class="subject-stat-list">'+subjectHtml+'</div></section><section class="progress-panel"><h2>Scores par mini-jeu</h2><div class="mode-stat-grid">'+modeHtml+'</div></section>';
- const dates={};const localKey=date=>date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");sessions.forEach(s=>{const stamp=s.createdAt||s.updatedAt;if(stamp){const k=localKey(new Date(stamp));dates[k]=(dates[k]||0)+1;}});
- const today=new Date(),start=new Date(today.getFullYear(),today.getMonth(),1),first=(start.getDay()+6)%7,days=new Date(today.getFullYear(),today.getMonth()+1,0).getDate();
- let cells=Array(first).fill('<i class="empty"></i>');for(let d=1;d<=days;d++){const key=localKey(new Date(today.getFullYear(),today.getMonth(),d)),n=dates[key]||0;cells.push('<i class="day level-'+Math.min(n,4)+'">'+d+'</i>');}
- $("activity-calendar").innerHTML='<div class="calendar-heading">'+today.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})+'</div><div class="calendar-grid">'+["L","M","M","J","V","S","D"].map(x=>'<b>'+x+'</b>').join("")+cells.join("")+'</div>';
- $("training-journal").innerHTML=sessions.length?sessions.slice(0,12).map(s=>'<article class="journal-row"><span>'+new Date(s.createdAt||s.updatedAt).toLocaleDateString("fr-FR")+'</span><strong>'+(s.modeLabel||"Révision classique")+'</strong><small>'+(s.result?s.result.score+"/100":Object.keys(s.answers||{}).length+" réponses")+'</small></article>').join(""):'<p class="muted">Tes premières sessions apparaîtront ici.</p>';
+ const rows=allSessions().map(session=>({session,result:sessionSnapshot(session)})).filter(row=>row.result.answered>0);
+ const total=rows.reduce((n,row)=>n+row.result.answered,0),correct=rows.reduce((n,row)=>n+row.result.score,0);
+ const accuracy=total?Math.round(correct/total*100):0,completed=rows.filter(row=>row.session.completed).length,active=rows.length-completed;
+ $("progress-overview").innerHTML='<div class="progress-kpis"><article><span>Réussite globale</span><strong>'+accuracy+'%</strong><small>'+correct+' bonnes réponses sur '+total+'</small></article><article><span>Sessions terminées</span><strong>'+completed+'</strong><small>sur '+rows.length+' sessions commencées</small></article><article><span>En cours</span><strong>'+active+'</strong><small>Sessions non terminées</small></article><article><span>XP accumulés</span><strong>'+Number(player.xp||0)+'</strong><small>XP gagnés avec les mini-jeux</small></article></div>';
+ const subjects={};
+ rows.forEach(({session,result})=>{const id=session.subjectId||"grammar-n2";if(!subjects[id])subjects[id]={name:session.subjectLabel||(id==="grammar-n2"?"Grammaire N2":id),answers:0,correct:0,sessions:0,completed:0,best:0};const item=subjects[id];item.answers+=result.answered;item.correct+=result.score;item.sessions++;if(session.completed)item.completed++;item.best=Math.max(item.best,result.accuracy||0);});
+ const subjectRows=Object.values(subjects);
+ $("subject-stat-list").innerHTML=subjectRows.length?subjectRows.map(item=>{const pct=item.answers?Math.round(item.correct/item.answers*100):0;return '<article class="subject-stat-card"><div class="subject-stat-top"><div><h3>'+escapeHtml(item.name)+'</h3><small>'+item.sessions+' session(s) · '+item.completed+' terminée(s)</small></div><strong>'+pct+'%</strong></div><div class="subject-stat-track"><i style="width:'+pct+'%"></i></div><div class="subject-stat-foot"><span>'+item.correct+' / '+item.answers+' bonnes réponses</span><span>Meilleur résultat : '+item.best+'%</span></div></article>';}).join(""):'<p class="muted">Tes résultats par matière apparaîtront après tes premières réponses.</p>';
+ const modes=[["classic","Classique"],["boss","Boss"],["survival","Survival"],["smart","Smart Review"],["timed","Time Attack"]];
+ $("mode-stat-list").innerHTML=modes.map(([id,label])=>{const list=rows.filter(row=>row.session.mode===id),a=list.reduce((n,row)=>n+row.result.answered,0),c=list.reduce((n,row)=>n+row.result.score,0),p=a?Math.round(c/a*100):0;return '<article class="mode-stat-row"><span>'+label+'</span><strong>'+p+'%</strong><small>'+list.length+' session(s) · '+c+'/'+a+'</small></article>';}).join("");
+ const chapters={};rows.filter(row=>(row.session.subjectId||"grammar-n2")==="grammar-n2").forEach(({result})=>result.chapters.forEach(ch=>{if(!chapters[ch.ch])chapters[ch.ch]={a:0,c:0};chapters[ch.ch].a+=ch.answered;chapters[ch.ch].c+=ch.correct;}));
+ const chapterRows=Object.entries(chapters).filter(([,v])=>v.a>0).sort((a,b)=>Number(a[0])-Number(b[0]));
+ $("chapter-stat-list").innerHTML=chapterRows.length?chapterRows.map(([ch,v])=>{const p=Math.round(v.c/v.a*100);return '<article class="chapter-stat"><div><strong>Chapitre '+ch+'</strong><b>'+p+'%</b></div><i><em style="width:'+p+'%"></em></i><small>'+v.c+' / '+v.a+' bonnes réponses</small></article>';}).join(""):'<p class="muted">Les résultats par chapitre apparaîtront après tes premières sessions de grammaire N2.</p>';
 }
 function achievementList(){
  const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0),perfect=done.some(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10),chapters=new Set(done.flatMap(s=>(s.result?.chapters||[]).filter(c=>c.answered>0).map(c=>c.ch))),modes=new Set(done.map(s=>s.mode));
@@ -424,16 +424,17 @@ function screen(name){
   window.scrollTo({top:0,behavior:"smooth"});
   document.body.classList.toggle("show-mascot-prank",name!=="home");
   document.body.classList.toggle("personalized-mode",getExperienceMode()==="personalized");
-  if(name==="home")renderSaves();
+  if(name==="home"){}
   if(name==="pause"){renderPauseSummary();if(modeTimer){clearInterval(modeTimer);modeTimer=null;}if(state.mode==="timed"&&state.timeDeadline)state.timeRemainingMs=Math.max(0,state.timeDeadline-Date.now());}
   if(name==="quiz"&&state.mode==="timed")startTimeAttackClock();
   if(name==="dashboard")renderDashboard();
   if(name==="training")renderTraining();
   if(name==="progress")renderProgress();
+  if(name==="sessions")renderSaves();
   if(name==="profile")renderProfile();
   if(typeof applyOnboardingTranslations==="function")applyOnboardingTranslations();
   document.querySelectorAll("#mobile-nav button").forEach(button=>button.classList.toggle("active",button.dataset.screen===name));
-  const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",getExperienceMode()==="personalized"&&["dashboard","training","progress","profile","countdown"].includes(name));
+  const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",getExperienceMode()==="personalized"&&["dashboard","training","sessions","progress","profile","countdown"].includes(name));
 }
 function translateUi(){
   document.querySelectorAll("[data-feedback-i18n]").forEach(el=>{const key=el.dataset.feedbackI18n;const dict=FEEDBACK_I18N[state.lang]||FEEDBACK_I18N.fr;if(dict&&dict[key])el.textContent=dict[key];});
@@ -492,7 +493,7 @@ function migrateLegacySave(){
 }
 
 function renderSaves(){
-  const host=$("save-list");if(!host)return;
+  const host=$("sessions-list")||$("save-list");if(!host)return;
   const labels=saveText(),groupLabels=labels.group||SAVE_GROUP_LABELS.fr;
   const eyebrow=$("save-section-eyebrow"),heading=$("save-section-title"),description=$("save-section-intro");
   if(eyebrow)eyebrow.textContent=labels.eyebrow||SAVE_UI.ja.eyebrow;
@@ -510,21 +511,21 @@ function renderSaves(){
     const average=scores.length?Math.round(scores.reduce((sum,value)=>sum+value,0)/scores.length):null;
     const subjectName=subjectId==="grammar-n2"?t("subjectName"):(items.find(session=>session.subjectLabel)?.subjectLabel||groupLabels.subjectFallback+" · "+subjectId);
     const cards=items.map(session=>{
-      const answered=Object.keys(session.answers||{}).length,completed=!!session.completed,result=session.result||null;
-      const progress=Math.round(answered/100*100);
+      const answered=Object.keys(session.answers||{}).length,completed=!!session.completed,result=sessionSnapshot(session);
+      const progress=Math.round(answered/Math.max(1,(session.order||[]).length||100)*100);
       const fifties=Number.isFinite(session.fifties)?session.fifties:Object.keys(session.usedFifty||{}).filter(key=>session.usedFifty[key]).length;
       const graph=result&&Array.isArray(result.chapters)?'<div class="save-mini-chart">'+result.chapters.map(row=>{
         const pct=row.answered?row.correct/row.answered*100:0;
         return '<div class="mini-chart-row"><span>'+escapeHtml(chapterName(row.ch))+'</span><i><b style="width:'+pct+'%"></b></i><small>'+row.correct+'/'+row.answered+'</small></div>';
       }).join("")+'</div>':"";
-      const errors=result&&Array.isArray(result.errors)&&result.errors.length?'<p class="save-review-note">'+escapeHtml(labels.review)+'：'+result.errors.slice(0,4).map(row=>escapeHtml((getGrammar(row.id)||{}).name||row.id)).join("・")+'</p>':"";
-      const summary=completed?labels.completed+' · '+(result?result.answered:answered)+'/100 '+labels.questions:labels.inProgress+' · '+answered+'/100 '+labels.questions;
+      const errors=result.missed.length?'<section class="save-error-details"><h4>Erreurs détaillées · '+result.missed.length+'</h4>'+result.missed.map(item=>{const grammar=getGrammar(item.grammar)||{};const wrong=item.skipped?"Non répondu":(item.wrong==null?"Réponse indisponible":item.wrong);const correct=item.correct==null?"Réponse indisponible":item.correct;return '<article class="save-error-item"><div class="save-error-heading"><strong>Question '+item.position+'</strong><span>'+escapeHtml(grammar.name||item.grammar)+'</span></div><p class="save-error-prompt">'+rubyHtml(item.sentence||item.prompt)+'</p><p><b>Ta réponse :</b> '+escapeHtml(wrong)+'</p><p><b>Bonne réponse :</b> '+escapeHtml(correct)+'</p><p class="save-error-why">'+escapeHtml(item.why||"")+'</p><small>'+escapeHtml(item.translation||"")+'</small></article>';}).join("")+'</section>':'<p class="save-review-note">Aucune erreur dans cette session.</p>';
+      const summary=completed?labels.completed+" · "+result.score+"/"+result.answered+" ("+result.accuracy+"%)":labels.inProgress+" · "+answered+"/"+((session.order||[]).length||100)+" questions · score provisoire "+result.score+"/"+result.answered;
       const details=completed
-        ?'<div class="save-completed-score'+(result&&Number(result.score)===100?' perfect-score':'')+'"><span>'+escapeHtml(labels.score)+'</span><strong>'+(result?result.score:0)+'<small>/100</small></strong><em>50/50 · '+fifties+'</em></div>'+graph+errors
-        :'<div class="save-progress"><div><span>'+escapeHtml(labels.answerCount)+'</span><b>'+answered+'/100</b></div><i><b style="width:'+progress+'%"></b></i><small>'+progress+'% · 50/50 · '+fifties+'</small></div>';
+        ?'<div class="save-completed-score'+(result&&Number(result.score)===100?' perfect-score':'')+'"><span>'+escapeHtml(labels.score)+'</span><strong>'+result.score+'<small>/'+result.answered+'</small></strong><em>50/50 · '+fifties+'</em></div>'+graph+errors
+        :'<div class="save-progress"><div><span>'+escapeHtml(labels.answerCount)+'</span><b>'+answered+'/'+((session.order||[]).length||100)+'</b></div><i><b style="width:'+progress+'%"></b></i><small>'+progress+'% · 50/50 · '+fifties+' · '+result.accuracy+'% de réussite provisoire</small></div>'+errors;
       const view='<button data-action="view-details" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.viewDetails||labels.viewResults)+'</button>';
       const resume=completed?"":'<button data-action="resume" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.resume)+'</button>';
-      const scoreBadge=completed?'<span class="save-summary-score">'+(result?result.score:0)+'/100</span>':'';
+      const scoreBadge='<span class="save-summary-score">'+result.score+'/'+result.answered+' · '+result.accuracy+'%</span>';
       return '<details class="saved-session" data-save="'+escapeHtml(session.sessionId)+'"><summary><div class="save-summary-main"><strong>'+escapeHtml(dateLabel(session.createdAt))+'</strong><small>'+escapeHtml(summary)+'</small></div>'+scoreBadge+'<span class="save-summary-arrow">＋</span></summary><div class="save-session-body">'+details+'<div class="save-actions">'+view+resume+'<button class="delete-save" data-action="delete" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.delete)+'</button></div></div></details>';
     }).join("");
     const stats='<div class="save-subject-stats"><span>'+items.length+' '+escapeHtml(groupLabels.sessions)+'</span>'+
@@ -1092,6 +1093,6 @@ console.info("N631 N2 grammar practice ready",DATA.questions.length,"questions")
     button.classList.add("mascot-prank-"+move);
   });
   button.addEventListener("animationend",event=>{
-    if(event.target===button.querySelector("img"))button.classList.remove(...moves.map(name=>"mascot-prank-"+name));
+    if(event.target===button.querySelector("span"))button.classList.remove(...moves.map(name=>"mascot-prank-"+name));
   });
 })();
