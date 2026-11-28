@@ -47,7 +47,7 @@ function applyOnboardingTranslations(){
  const progressHeadings=document.querySelectorAll("#screen-progress .progress-panel h2");if(progressHeadings[0])progressHeadings[0].textContent=tr("calendarLabel");if(progressHeadings[1])progressHeadings[1].textContent=tr("journalLabel");
  const profileHeadings=document.querySelectorAll("#screen-profile .progress-panel h2");if(profileHeadings[1])profileHeadings[1].textContent=tr("badgesLabel");if(profileHeadings[2])profileHeadings[2].textContent=tr("titlesLabel");
  const stats=document.querySelectorAll("#progress-overview .progress-stats article small");[tr("sessionsLabel"),tr("accuracyLabel"),tr("answersLabel")].forEach((v,i)=>{if(stats[i])stats[i].textContent=v;});
- const smartGame=document.querySelector('.game-card[data-mode="smart"]');if(smartGame)smartGame.disabled=!smartUnlocked();
+ const smartGame=document.querySelector('.game-card[data-mode="smart"]');if(smartGame)smartGame.disabled=false;
  const modeCards=document.querySelectorAll(".mode-card");const modeTexts={classic:[tr("revisionTitle"),tr("classicTrainingDesc")],boss:["Boss",tr("bossDesc")],survival:["Survival",tr("survivalDesc")],smart:["Smart Review",smartUnlocked()?tr("smartDesc"):tr("smartLocked")],timed:["Time Attack",tr("timedDesc")]};
  modeCards.forEach(card=>{const data=modeTexts[card.dataset.mode];if(!data)return;const strong=card.querySelector("strong"),small=card.querySelector("small");if(strong)strong.textContent=data[0];if(small)small.textContent=data[1];});
 }
@@ -255,5 +255,28 @@ function syncFloatingAvatar(){
 syncFloatingAvatar();setInterval(syncFloatingAvatar,1200);
 const progressNav=document.querySelector('#mobile-nav [data-screen="progress"]');
 if(progressNav){progressNav.addEventListener("click",()=>screen("progress"));}
+
+
+function syncV2GameCopy(){
+ const copy={
+ fr:["Les mini-jeux sont le moyen de gagner de l'XP et de faire monter ton niveau.","Un mélange de plusieurs matières dans un seul test.","5 minutes pour répondre au maximum de questions."],
+ en:["Play mini-games to earn XP and level up.","A mix of several subjects in one test.","5 minutes to answer as many questions as possible."],
+ vi:["Chơi mini-game để kiếm XP và lên cấp.","Bài kiểm tra kết hợp nhiều môn học.","5 phút để trả lời nhiều câu hỏi nhất có thể."],
+ "zh-CN":["通过迷你游戏获得 XP 并提升等级。","在一次测试中混合多门科目。","用 5 分钟尽可能多地回答问题。"],
+ "zh-TW":["透過迷你遊戲獲得 XP 並提升等級。","在一次測驗中混合多個科目。","用 5 分鐘盡可能回答更多題目。"],
+ ko:["미니 게임을 플레이해 XP를 얻고 레벨을 올리세요.","여러 과목을 한 번의 테스트에서 섞어 출제합니다.","5분 동안 최대한 많은 문제에 답하세요."],
+ es:["Juega a los minijuegos para ganar XP y subir de nivel.","Una mezcla de varias materias en una sola prueba.","5 minutos para responder tantas preguntas como puedas."],
+ it:["Gioca ai minigiochi per ottenere XP e salire di livello.","Un mix di più materie in un unico test.","5 minuti per rispondere al maggior numero possibile di domande."],
+ ne:["XP कमाउन र स्तर बढाउन मिनी-गेम खेल्नुहोस्।","एउटै परीक्षामा विभिन्न विषयहरूको मिश्रण।","५ मिनेटमा सकेसम्म धेरै प्रश्नको उत्तर दिनुहोस्।"],
+ my:["XP ရယူပြီး အဆင့်တက်ရန် မီနီဂိမ်းများ ကစားပါ။","စာမေးပွဲတစ်ခုထဲတွင် ဘာသာရပ်များစွာ ရောနှောထားသည်။","၅ မိနစ်အတွင်း မေးခွန်းများကို အများဆုံးဖြေပါ။"],
+ be:["Гуляй у міні-гульні, каб зарабляць XP і павышаць узровень.","Спалучэнне некалькіх прадметаў у адным тэставанні.","5 хвілін, каб адказаць на як мага большую колькасць пытанняў."]
+ };
+ const values=copy[state.lang]||copy.fr;
+ const lead=document.querySelector('[data-onboarding="gameLead"]'),boss=document.querySelector('[data-onboarding="bossDesc"]'),timed=document.querySelector('[data-onboarding="timedDesc"]');
+ if(lead)lead.textContent=values[0];if(boss)boss.textContent=values[1];if(timed)timed.textContent=values[2];
+}
+const originalApplyV2=window.applyOnboardingTranslations;
+window.applyOnboardingTranslations=function(){if(typeof originalApplyV2==="function")originalApplyV2();syncV2GameCopy();};
+syncV2GameCopy();
 
 })();
