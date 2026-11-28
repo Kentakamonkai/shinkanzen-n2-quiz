@@ -184,6 +184,18 @@ function tr(key){return copy()[key]||D.en[key]||key;}
 function applyOnboardingTranslations(){
  const dict=copy();
  document.querySelectorAll("[data-onboarding]").forEach(el=>{const key=el.dataset.onboarding;if(dict[key])el.textContent=dict[key];});
+
+ const setText=(selector,key)=>{const el=document.querySelector(selector);if(el)el.textContent=pageText(key);};
+ const setButtonLabel=(id,key)=>{const el=$(id);if(!el)return;const span=el.querySelector("span");if(span)span.textContent=pageText(key);else if(el.firstChild&&el.firstChild.nodeType===3)el.firstChild.nodeValue=pageText(key)+" ";};
+ setButtonLabel("dashboard-progress-btn","dashboardProgress");setButtonLabel("dashboard-sessions-btn","dashboardSessions");setButtonLabel("dashboard-countdown-btn","dashboardCountdown");
+ setText("#screen-training .section-heading .eyebrow","trainingEyebrow");
+ setText("#screen-progress .section-heading .eyebrow","progressEyebrow");setText("#screen-progress .section-heading .muted","progressIntro");
+ const progressPanels=document.querySelectorAll("#screen-progress .progress-panel h2");[pageText("progressSubjects"),pageText("progressModes"),pageText("progressChapters")].forEach((value,i)=>{if(progressPanels[i])progressPanels[i].textContent=value;});
+ setText("#screen-sessions .section-heading .eyebrow","sessionsEyebrow");setText("#screen-sessions .section-heading h1","sessionsTitle");setText("#screen-sessions .section-heading .muted","sessionsIntro");
+ setText("#screen-countdown .countdown-content .eyebrow","countdownEyebrow");setText("#screen-countdown .countdown-content h1","countdownTitle");setText("#screen-countdown .countdown-subtitle","countdownSubtitle");setText("#screen-countdown .countdown-motivation","countdownMotivation");setText("#countdown-back","countdownBack");
+ ["days","hours","minutes","seconds"].forEach(key=>{const el=document.querySelector('[data-countdown="'+key+'"]');if(el&&el.nextElementSibling)el.nextElementSibling.textContent=pageText(key);});
+ const navRoot=$("mobile-nav");if(navRoot)navRoot.setAttribute("aria-label",pageText("navMain"));
+
  const greeting=$("dashboard-greeting");if(greeting)greeting.textContent=player.name||tr("playerDefault");
  const smart=$("dashboard-smart-status");if(smart)smart.textContent=smartUnlocked()?tr("smartDesc"):tr("smartLocked");
  const title=$("training-heading");if(title)title.textContent=tr("trainingTitle");
@@ -192,15 +204,14 @@ function applyOnboardingTranslations(){
  const profile=$("profile-heading");if(profile)profile.textContent=tr("profileTitle");
  const profileIntro=$("profile-intro");if(profileIntro)profileIntro.textContent=tr("profileLead");
  const nav=document.querySelectorAll("#mobile-nav button small");
- const sessionsLabels={fr:"Sessions",en:"Sessions",vi:"Lịch sử","zh-CN":"记录","zh-TW":"紀錄",ko:"기록",es:"Sesiones",it:"Sessioni",ne:"सत्रहरू",my:"မှတ်တမ်း",be:"Сесіі"};
- [tr("navHome"),tr("navTraining"),sessionsLabels[state.lang]||"Sessions",tr("navProgress"),tr("navProfile")].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});
+ [tr("navHome"),tr("navTraining"),pageText("navSessions"),pageText("navStats"),tr("navProfile")].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});
  const gear=$("settings-open");if(gear){gear.setAttribute("aria-label",tr("settingsTitle"));gear.title=tr("settingsTitle");}
  document.documentElement.lang=state.lang==="es"?"es-CL":state.lang;
  const active=document.querySelector(".screen.active");document.body.classList.toggle("onboarding-flow",!!active&&active.id.startsWith("screen-onboarding-"));
  const dashLevel=$("dashboard-level");if(dashLevel)dashLevel.textContent=tr("levelLabel")+" "+playerLevel().level;
  const profileLevel=$("profile-level");if(profileLevel)profileLevel.textContent=tr("levelLabel")+" "+playerLevel().level;
  const profileTitle=$("profile-title");if(profileTitle&&player.title==="Débutant")profileTitle.textContent=tr("defaultTitle");
- const progressHeadings=document.querySelectorAll("#screen-progress .progress-panel h2");if(progressHeadings[0])progressHeadings[0].textContent=tr("calendarLabel");if(progressHeadings[1])progressHeadings[1].textContent=tr("journalLabel");
+ const progressHeadings=document.querySelectorAll("#screen-progress .progress-panel h2");[pageText("progressSubjects"),pageText("progressModes"),pageText("progressChapters")].forEach((value,i)=>{if(progressHeadings[i])progressHeadings[i].textContent=value;});
  const profileHeadings=document.querySelectorAll("#screen-profile .progress-panel h2");if(profileHeadings[1])profileHeadings[1].textContent=tr("badgesLabel");if(profileHeadings[2])profileHeadings[2].textContent=tr("titlesLabel");
  const stats=document.querySelectorAll("#progress-overview .progress-stats article small");[tr("sessionsLabel"),tr("accuracyLabel"),tr("answersLabel")].forEach((v,i)=>{if(stats[i])stats[i].textContent=v;});
  const smartGame=document.querySelector('.game-card[data-mode="smart"]');if(smartGame)smartGame.disabled=false;
