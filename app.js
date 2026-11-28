@@ -316,7 +316,7 @@ function openSettings(){setExperienceMode(getExperienceMode());screen("settings"
 
 
 const PLAYER_KEY="n2-player-profile-v1";
-const PLAYER_DEFAULT={name:"Apprenant",hair:"dark",outfit:"blue",skin:"light",accessory:"none",xp:0,completed:[],earned:[],title:"Débutant"};
+const PLAYER_DEFAULT={name:"Apprenant",hair:"dark",outfit:"blue",skin:"light",accessory:"none",xp:0,completed:[],earned:[],title:"Débutant",setupComplete:false};
 function loadPlayer(){try{return {...PLAYER_DEFAULT,...JSON.parse(localStorage.getItem(PLAYER_KEY)||"{}")};}catch(error){return {...PLAYER_DEFAULT};}}
 let player=loadPlayer(),activeMode="classic",modeTimer=null;
 function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}}
@@ -349,7 +349,9 @@ function achievementList(){
  return [{id:"first",name:"Premier pas",desc:"Terminer une première session",ok:done.length>=1,icon:"✦"},{id:"hundred",name:"Centenaire",desc:"Répondre à 100 questions",ok:total>=100,icon:"百"},{id:"perfect",name:"Sans faute",desc:"Obtenir 100/100",ok:perfect,icon:"★"},{id:"explorer",name:"Explorateur",desc:"Travailler les 8 chapitres",ok:chapters.size===8,icon:"文"},{id:"regular",name:"Régulier",desc:"Terminer 5 sessions",ok:done.length>=5,icon:"日"},{id:"veteran",name:"Vétéran",desc:"Répondre à 500 questions",ok:total>=500,icon:"盾"}];
 }
 function renderProfile(){
- const level=playerLevel();$("profile-name").textContent=player.name||"Apprenant";$("profile-level").textContent="Niveau "+level.level;$("profile-title").textContent=player.title||"Débutant";$("profile-xp-text").textContent=level.within+" / "+level.needed+" XP";$("profile-xp-bar").style.width=(level.within/level.needed*100)+"%";updateAvatar();
+ const level=playerLevel();
+ $("avatar-editor").classList.toggle("hidden",!!player.setupComplete);
+ if(!player.setupComplete){$("profile-heading").textContent="Créons ton personnage";$("profile-intro").textContent="Choisis ton apparence. Tu pourras la modifier à tout moment."; $("avatar-edit-toggle").classList.add("hidden");}else{$("profile-heading").textContent="Profil";$("profile-intro").textContent="Personnalise ton personnage et consulte tes récompenses.";$("avatar-edit-toggle").classList.remove("hidden");}$("profile-name").textContent=player.name||"Apprenant";$("profile-level").textContent="Niveau "+level.level;$("profile-title").textContent=player.title||"Débutant";$("profile-xp-text").textContent=level.within+" / "+level.needed+" XP";$("profile-xp-bar").style.width=(level.within/level.needed*100)+"%";updateAvatar();
  $("avatar-name").value=player.name;$("avatar-hair").value=player.hair;$("avatar-outfit").value=player.outfit;$("avatar-skin").value=player.skin;$("avatar-accessory").value=player.accessory;
  const achievements=achievementList();$("achievement-count").textContent=achievements.filter(x=>x.ok).length+" / "+achievements.length+" débloqués";
  $("achievement-gallery").innerHTML=achievements.map(x=>'<article class="achievement '+(x.ok?"earned":"locked")+'"><span>'+x.icon+'</span><strong>'+x.name+'</strong><small>'+x.desc+'</small></article>').join("");
@@ -372,6 +374,7 @@ function startSelectedMode(mode){
 
 function screen(name){
   if(name==="home")name=currentHomeScreen();
+  if(getExperienceMode()==="personalized"&&!player.setupComplete&&!["profile","settings"].includes(name))name="profile";
   document.querySelectorAll(".screen").forEach(el=>el.classList.remove("active"));
   $("screen-"+name).classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
@@ -920,7 +923,7 @@ document.querySelectorAll("#mobile-nav button").forEach(button=>button.addEventL
 $("training-back").addEventListener("click",()=>screen("dashboard"));
 document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.mode;if(mode==="classic"){state.lang=$("dashboard-language-select").value||"fr";$("language-select").value=state.lang;translateUi();screen("subject");}else startSelectedMode(mode);}));
 $("avatar-edit-toggle").addEventListener("click",()=>{$("avatar-editor").classList.toggle("hidden");});
-$("avatar-save").addEventListener("click",()=>{player.name=$("avatar-name").value.trim()||"Apprenant";player.hair=$("avatar-hair").value;player.outfit=$("avatar-outfit").value;player.skin=$("avatar-skin").value;player.accessory=$("avatar-accessory").value;savePlayer();renderProfile();$("avatar-editor").classList.add("hidden");});
+$("avatar-save").addEventListener("click",()=>{player.name=$("avatar-name").value.trim()||"Apprenant";player.hair=$("avatar-hair").value;player.outfit=$("avatar-outfit").value;player.skin=$("avatar-skin").value;player.accessory=$("avatar-accessory").value;player.setupComplete=true;savePlayer();renderProfile();$("avatar-editor").classList.add("hidden");screen("dashboard");});
 $("title-gallery").addEventListener("click",event=>{const button=event.target.closest("[data-title]");if(!button||button.disabled)return;player.title=button.dataset.title;savePlayer();renderProfile();});
 
 $("prepare-btn").addEventListener("click",()=>{
@@ -1007,7 +1010,7 @@ migrateLegacySave();
 renderReview();
 renderSaves();
 updateHomePandaLine();
-screen(currentHomeScreen());
+screen(getExperienceMode()==="personalized"&&!player.setupComplete?"profile":currentHomeScreen());
 renderDashboard();
 renderTraining();
 console.info("N631 N2 grammar practice ready",DATA.questions.length,"questions");
