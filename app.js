@@ -338,9 +338,9 @@ function renderTraining(){const lock=$("smart-lock"),desc=$("smart-mode-descript
 function renderProgress(){
  const sessions=allSessions(),done=completedSessions(),answers=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0),accuracy=answers?Math.round(correct/answers*100):0;
  $("progress-overview").innerHTML='<div class="progress-stats"><article><strong>'+done.length+'</strong><small>Sessions terminées</small></article><article><strong>'+accuracy+'%</strong><small>Réussite globale</small></article><article><strong>'+answers+'</strong><small>Réponses données</small></article></div>';
- const dates={};sessions.forEach(s=>{if(s.createdAt){const k=s.createdAt.slice(0,10);dates[k]=(dates[k]||0)+1;}});
+ const dates={};const localKey=date=>date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");sessions.forEach(s=>{const stamp=s.createdAt||s.updatedAt;if(stamp){const k=localKey(new Date(stamp));dates[k]=(dates[k]||0)+1;}});
  const today=new Date(),start=new Date(today.getFullYear(),today.getMonth(),1),first=(start.getDay()+6)%7,days=new Date(today.getFullYear(),today.getMonth()+1,0).getDate();
- let cells=Array(first).fill('<i class="empty"></i>');for(let d=1;d<=days;d++){const key=new Date(today.getFullYear(),today.getMonth(),d).toISOString().slice(0,10),n=dates[key]||0;cells.push('<i class="day level-'+Math.min(n,4)+'">'+d+'</i>');}
+ let cells=Array(first).fill('<i class="empty"></i>');for(let d=1;d<=days;d++){const key=localKey(new Date(today.getFullYear(),today.getMonth(),d)),n=dates[key]||0;cells.push('<i class="day level-'+Math.min(n,4)+'">'+d+'</i>');}
  $("activity-calendar").innerHTML='<div class="calendar-heading">'+today.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})+'</div><div class="calendar-grid">'+["L","M","M","J","V","S","D"].map(x=>'<b>'+x+'</b>').join("")+cells.join("")+'</div>';
  $("training-journal").innerHTML=sessions.length?sessions.slice(0,12).map(s=>'<article class="journal-row"><span>'+new Date(s.createdAt||s.updatedAt).toLocaleDateString("fr-FR")+'</span><strong>'+(s.modeLabel||"Révision classique")+'</strong><small>'+(s.result?s.result.score+"/100":Object.keys(s.answers||{}).length+" réponses")+'</small></article>').join(""):'<p class="muted">Tes premières sessions apparaîtront ici.</p>';
 }
@@ -837,7 +837,7 @@ function calculateResults(){
   });
   const ranked=Object.entries(errors).sort((a,b)=>b[1]-a[1]).map(row=>({id:row[0],count:row[1]}));
   const fifties=Number.isFinite(state.fifties)?state.fifties:Object.keys(state.usedFifty||{}).filter(key=>state.usedFifty[key]).length;
-  return {score:score,accuracy:answered?Math.round(score/answered*100):0,answered:answered,unanswered:100-answered,fifties:fifties,chapters:chapters,errors:ranked,missed:missed};
+  return {score:score,accuracy:answered?Math.round(score/answered*100):0,answered:answered,unanswered:order.length-answered,fifties:fifties,chapters:chapters,errors:ranked,missed:missed};
 }
 function renderResult(result){
   const partial=!state.completed;
