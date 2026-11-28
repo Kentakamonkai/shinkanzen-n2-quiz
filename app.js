@@ -602,7 +602,7 @@ function renderQuestion(){
   $("next-btn").classList.toggle("hidden",!answered);
   $("fifty-btn").disabled=!!state.usedFifty[state.index]||answered;
   $("dont-know-btn").disabled=answered;
-  $("jump-input").value="";
+  $("jump-input").value="";const jumpAllowed=state.mode==="classic",jumpControl=document.querySelector(".jump-control");if(jumpControl)jumpControl.classList.toggle("hidden",!jumpAllowed);$("jump-input").disabled=!jumpAllowed;$("jump-btn").disabled=!jumpAllowed;
   if(state.usedFifty[state.index])applyFifty();
   if(answered)showAnswer(state.answers[state.index],true);
   else setMascot("neutral");
@@ -833,6 +833,7 @@ function nextQuestion(){
   state.index++;saveSession();renderQuestion();
 }
 function jumpToQuestion(){
+  if(state.mode!=="classic")return;
   const value=Number($("jump-input").value);
   if(!Number.isInteger(value)||value<1||value>state.order.length){
     $("jump-input").setCustomValidity(t("jumpInvalid"));
