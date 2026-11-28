@@ -40,6 +40,7 @@ function applyOnboardingTranslations(){
  [tr("navHome"),tr("navTraining"),tr("navProgress"),tr("navProfile")].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});
  const gear=$("settings-open");if(gear){gear.setAttribute("aria-label",tr("settingsTitle"));gear.title=tr("settingsTitle");}
  document.documentElement.lang=state.lang;
+ const active=document.querySelector(".screen.active");document.body.classList.toggle("onboarding-flow",!!active&&active.id.startsWith("screen-onboarding-"));
 }
 function buildLanguageOptions(){
  const grid=$("onboarding-language-grid"),select=$("settings-language-select");
@@ -95,6 +96,7 @@ $("settings-save-profile").addEventListener("click",()=>{
 });
 const oldProfileEdit=$("avatar-edit-toggle");if(oldProfileEdit)oldProfileEdit.classList.add("hidden");
 buildLanguageOptions();
+$("settings-open").addEventListener("click",renderSettingsValues);
 if(localStorage.getItem(LANGUAGE_PREF_KEY)&&LANGS.includes(localStorage.getItem(LANGUAGE_PREF_KEY)))state.lang=localStorage.getItem(LANGUAGE_PREF_KEY);
 else state.lang="fr";
 translateUi();applyOnboardingTranslations();renderSettingsValues();updateAvatar();
