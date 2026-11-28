@@ -397,9 +397,13 @@ function grantSessionRewards(){
  const answered=Object.keys(s.answers||{}).length,correct=s.result?.score||0,mode=s.mode||"classic";
  const modeBonus={boss:15,smart:15,timed:correct>=Math.ceil(answered*.7)?15:0,survival:Math.min(20,Math.floor(correct/5)*2)}[mode]||0;
  const completionBonus=answered>=10?5:0,perfectBonus=answered>=10&&correct===answered?10:0;
+ // Clear parfait de Survival : les 100 questions dans l'ordre de la session, toutes justes.
+ // Ce bonus exceptionnel de +100 XP est garanti et ne consomme pas le plafond quotidien standard.
+ const survivalClearBonus=mode==="survival"&&s.order?.length===100&&answered===100&&correct===100?100:0;
  if(mode==="classic")return; // XP is earned through the mini-games only.
  const earned=addExperience(correct*8+modeBonus+completionBonus+perfectBonus);
- player.lastSessionXP=earned;player.completed=[...done,s.sessionId];savePlayer();
+ if(survivalClearBonus>0)player.xp=(Number(player.xp)||0)+survivalClearBonus;
+ player.lastSessionXP=earned+survivalClearBonus;player.lastSessionBonus=survivalClearBonus;player.completed=[...done,s.sessionId];savePlayer();
 }
 function startTimeAttackClock(){if(modeTimer)clearInterval(modeTimer);if(!state.timeDeadline&&state.timeRemainingMs)state.timeDeadline=Date.now()+state.timeRemainingMs;modeTimer=setInterval(()=>{const remaining=Math.max(0,(state.timeDeadline||Date.now())-Date.now());const el=$("question-count");if(el)el.textContent="TIME ATTACK · "+Math.floor(remaining/60000)+":"+String(Math.ceil((remaining%60000)/1000)).padStart(2,"0");if(remaining<=0){clearInterval(modeTimer);modeTimer=null;finish();}},250);}
 function startSelectedMode(mode){
