@@ -37,7 +37,8 @@ function applyOnboardingTranslations(){
  const profile=$("profile-heading");if(profile)profile.textContent=tr("profileTitle");
  const profileIntro=$("profile-intro");if(profileIntro)profileIntro.textContent=tr("profileLead");
  const nav=document.querySelectorAll("#mobile-nav button small");
- [tr("navHome"),tr("navTraining"),"Sessions",tr("navProgress"),tr("navProfile")].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});
+ const sessionsLabels={fr:"Sessions",en:"Sessions",vi:"Lịch sử","zh-CN":"记录","zh-TW":"紀錄",ko:"기록",es:"Sesiones",it:"Sessioni",ne:"सत्रहरू",my:"မှတ်တမ်း",be:"Сесіі"};
+ [tr("navHome"),tr("navTraining"),sessionsLabels[state.lang]||"Sessions",tr("navProgress"),tr("navProfile")].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});
  const gear=$("settings-open");if(gear){gear.setAttribute("aria-label",tr("settingsTitle"));gear.title=tr("settingsTitle");}
  document.documentElement.lang=state.lang==="es"?"es-CL":state.lang;
  const active=document.querySelector(".screen.active");document.body.classList.toggle("onboarding-flow",!!active&&active.id.startsWith("screen-onboarding-"));
@@ -156,7 +157,7 @@ function achievementList(){
  ["xp500","Collectionneur d'XP","Gagner 500 XP",xp>=500,"✨"],
  ["xp1500","Réserve d'énergie","Gagner 1 500 XP",xp>=1500,"🔋"],
  ["level10","Niveau 10","Atteindre le niveau 10",level>=10,"👑"],
- ["twentyfive","Assidu","Répondre à 25 questions en une journée",done.some(s=>Object.keys(s.answers||{}).length>=25),"📅"],
+ ["twentyfive","Assidu","Répondre à 25 questions dans une session",done.some(s=>Object.keys(s.answers||{}).length>=25),"📅"],
  ["fivehundredxp","Premier cap XP","Gagner 2 500 XP",xp>=2500,"💠"],
  ["level5","En progression","Atteindre le niveau 5",level>=5,"⬆️"],
  ["boss10","Maître du Boss","Terminer 10 Boss",countMode("boss")>=10,"♜"],
@@ -190,7 +191,7 @@ function honoraryTitles(){
   "zh-CN":["探索中华美食","Titre bonus associé à l'interface en chinois simplifié"],
   "zh-TW":["夜市探險家","Titre bonus associé à l'interface en chinois traditionnel"],
   ko:["김치 탐험가","Titre bonus associé à l'interface coréenne"],
-  es:["Amigo de la siesta","Clin d'œil bonus associé à l'interface espagnole"],
+  es:["Fan del completo","Clin d'œil bonus associé à l'interface espagnole du Chili"],
   it:["Maestro della pasta","Clin d'œil bonus associé à l'interface italienne"],
   ne:["मोमो प्रेमी","Titre bonus associé à l'interface népalaise"],
   my:["လက်ဖက်ရည်ချစ်သူ","Titre bonus associé à l'interface birmane"],
