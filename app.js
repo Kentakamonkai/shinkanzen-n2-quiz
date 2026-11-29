@@ -823,7 +823,7 @@ function renderSaves(){
     const bank=sessionQuizBank(session),questions=bank.questions||[],order=session.order||[],answers=session.answers||{};
     const isTheme=String(session.subjectId||"").startsWith("theme-betsu-");
     const isVocabulary=session.subjectId==="vocabulary";
-    const isGame=!isTheme&&(session.subjectId==="boss-mix"||session.subjectId==="smart-review"||session.mode!=="classic");
+    const isGame=!isTheme&&(session.subjectId==="boss-mix"||session.subjectId==="smart-review"||(!!session.mode&&session.mode!=="classic"));
     const groupKey=isTheme?"theme":(isGame?"games":(isVocabulary?"vocabulary":"n2"));
     const perSub=new Map();
     order.forEach((questionIndex,position)=>{
