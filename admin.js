@@ -25,7 +25,7 @@ function questionLookup(){
  vocab.forEach(q=>add(q._sourceSubject||"vocabulary",q));
  kanji.forEach(q=>add(q._sourceSubject||"kanji",q));
  const theme=window.THEME_BETSU_DATA||{};
- (theme.vocab||[]).forEach(q=>add("theme-betsu-vocab",{term:q[1],prompt:q[1]+"（"+(q[2]||"") +"）",meaning:q[3]}));
+ (theme.vocabulary||[]).forEach(q=>add("theme-betsu-vocab",{term:q[1],prompt:q[1]+"（"+(q[2]||"") +"）",meaning:q[3]}));
  (theme.grammar||[]).forEach(q=>add("theme-betsu-grammar",{grammar:q[1],prompt:q[1]+" — "+q[2],meaning:q[2]}));
  (theme.kanji||[]).forEach(q=>add("theme-betsu-kanji",{kanji:q[1],prompt:q[1]+"（"+(q[2]||"") +"）"}));
  return map;
