@@ -215,6 +215,7 @@ function applyPlayerFeatureCopy(){
 }
 function applyOnboardingTranslations(){
  const dict=copy();
+ renderThemeSettingCopy();
  const activeTitle=honoraryTitles().find(item=>item.name===player.title);
  const dashboardTitle=$("dashboard-honorary-title");if(activeTitle&&dashboardTitle)dashboardTitle.textContent=activeTitle.displayName||activeTitle.name;
  document.querySelectorAll("[data-onboarding]").forEach(el=>{const key=el.dataset.onboarding;if(dict[key])el.textContent=dict[key];});
@@ -277,7 +278,11 @@ function selectAvatar(id){
  updatePlayerCreateButton();
  window.selectedAvatarId=item.id;updatePlayerCreateButton();
 }
+const SITE_THEME_KEY="shinkanzen-site-theme-v1";
+const SITE_THEMES=["night","sakura","matcha","retro","classic"];
+function applySiteTheme(theme){const value=SITE_THEMES.includes(theme)?theme:"classic";document.body.dataset.theme=value;try{localStorage.setItem(SITE_THEME_KEY,value);}catch(error){}const select=$("settings-theme-select");if(select)select.value=value;}
 function renderSettingsValues(){
+ const theme=$("settings-theme-select");if(theme)theme.value=localStorage.getItem(SITE_THEME_KEY)||"classic";
  const select=$("settings-language-select"),name=$("settings-name-input");
  if(select)select.value=localStorage.getItem(LANGUAGE_PREF_KEY)||state.lang;
   updateLanguageFlag(select?.value||state.lang);
@@ -315,6 +320,10 @@ $("settings-language-select").addEventListener("change",event=>{
  applyOnboardingTranslations();
  renderSettingsValues();
 });
+$("settings-theme-select").addEventListener("change",event=>applySiteTheme(event.target.value));
+applySiteTheme(localStorage.getItem(SITE_THEME_KEY)||"classic");
+const themeLabels={fr:["Thème de couleurs","Personnalise les couleurs de ton espace de révision."],en:["Color theme","Choose the color palette for your study space."],vi:["Giao diện màu sắc","Tùy chỉnh màu sắc cho không gian ôn tập."],"zh-CN":["配色主题","自定义复习空间的配色。"],"zh-TW":["色彩主題","自訂複習空間的配色。"],ko:["색상 테마","복습 공간의 색상을 설정하세요."],es:["Tema de color","Personaliza los colores de tu espacio de estudio."],it:["Tema colore","Personalizza i colori del tuo spazio di studio."],ne:["रङ विषयवस्तु","आफ्नो अध्ययन स्थानका रङहरू छान्नुहोस्।"],my:["အရောင်အပြင်အဆင်","စာလေ့လာရာနေရာ၏ အရောင်များကို စိတ်ကြိုက်ပြင်ပါ။"],be:["Каляровая тэма","Наладзь колеры сваёй прасторы для вучобы."]};
+function renderThemeSettingCopy(){const d=themeLabels[state.lang]||themeLabels.en;const label=document.querySelector("[data-theme-setting-label]"),hint=document.querySelector("[data-theme-setting-hint]"),select=$("settings-theme-select");if(label)label.textContent=d[0];if(hint)hint.textContent=d[1];if(select){const names=({fr:["Nuit","Sakura","Matcha","Rétro 8 bits","Naturel"],en:["Night","Sakura","Matcha","8-bit retro","Natural"],vi:["Đêm","Sakura","Matcha","Hoài cổ 8 bit","Tự nhiên"],"zh-CN":["夜间","樱花","抹茶","8 位复古","自然"],"zh-TW":["夜間","櫻花","抹茶","8 位復古","自然"],ko:["나이트","사쿠라","말차","8비트 레트로","내추럴"],es:["Noche","Sakura","Matcha","Retro de 8 bits","Natural"],it:["Notte","Sakura","Matcha","Retrò 8 bit","Naturale"],ne:["रात","साकुरा","माचा","८-बिट रेट्रो","प्राकृतिक"],my:["ည","ဆာကူရာ","မတ်ချာ","8-bit ခေတ်ဟောင်း","သဘာဝ"],be:["Ноч","Сакура","Матча","Рэтра 8-біт","Натуральная"]})[state.lang]||["Night","Sakura","Matcha","8-bit retro","Natural"];Array.from(select.options).forEach((option,index)=>option.textContent=names[index]);}}
 $("settings-save-profile").addEventListener("click",()=>{
  const input=$("settings-name-input"),name=(input.value.trim()||tr("playerDefault")).slice(0,18);
  player.name=name;savePlayer();renderDashboard();applyOnboardingTranslations();
@@ -325,7 +334,7 @@ buildLanguageOptions();
 $("settings-open").addEventListener("click",renderSettingsValues);
 if(localStorage.getItem(LANGUAGE_PREF_KEY)&&LANGS.includes(localStorage.getItem(LANGUAGE_PREF_KEY)))state.lang=localStorage.getItem(LANGUAGE_PREF_KEY);
 else state.lang="fr";
-translateUi();renderSettingsValues();updateAvatar();
+translateUi();renderSettingsValues();renderThemeSettingCopy();applySiteTheme(localStorage.getItem(SITE_THEME_KEY)||"classic");updateAvatar();
 const firstScreen=!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language":(!player.setupComplete?"onboarding-intro":"dashboard");
 // Initial screen selection is deferred until all onboarding constants are initialized.
 
