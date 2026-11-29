@@ -360,6 +360,7 @@ function achievementList(){
  ];
  return specs.map(([id,name,desc,ok,icon])=>({id,name,desc,ok,icon}));
 }
+window.getAchievementListV2=achievementList;
 function honoraryTitles(){
  const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),modes=new Set(done.map(s=>s.mode)),xp=Number(player.xp||0),level=playerLevel().level;
  const titles=[
