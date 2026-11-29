@@ -342,7 +342,9 @@ function addExperience(amount){
 }
 function awardThemeAnswerXP(){addExperience(1);savePlayer();renderDashboard();}
 function questionReviewKey(question,subjectId){
- const source=String(question&&question._sourceSubject||subjectId||"unknown");
+ let source=String(question&&question._sourceSubject||"");
+ if(source==="grammar")source="grammar-n2";
+ if(!source)source=String(subjectId||"")==="vocabulary"||isVocabularyQuestion(question)?"vocabulary":(String(subjectId||"").startsWith("theme-betsu-")?String(subjectId):(subjectId==="kanji"?"kanji":"grammar-n2"));
  const identity=String(question&&(question.id||question.term||question.prompt)||"unknown").normalize("NFKC").trim();
  return source+":"+identity;
 }
@@ -373,6 +375,21 @@ window.studyQuestionSelection={
 
 
 function allSessions(){return loadSessions();}
+function initializeQuestionHistory(){
+ if(player.questionHistoryInitialized)return;
+ const history={};
+ const sessions=loadSessions().slice().sort((a,b)=>new Date(a.createdAt||0)-new Date(b.createdAt||0));
+ sessions.forEach(session=>{
+  const bank=sessionQuizBank(session),questions=bank.questions||[],order=session.order||[];
+  Object.entries(session.answers||{}).forEach(([position,value])=>{
+   const q=questions[order[Number(position)]];if(!q)return;
+   const key=questionReviewKey(q,session.subjectId),entry=history[key]||{seen:0,correct:0,incorrect:0,lastCorrect:false};
+   const correct=Number(value)>=0&&Number(value)===Number(q.answer);
+   entry.seen++;if(correct)entry.correct++;else entry.incorrect++;entry.lastCorrect=correct;history[key]=entry;
+  });
+ });
+ player.questionHistory=history;player.questionHistoryInitialized=true;savePlayer();
+}
 window.themeBetsuBridge={
  awardAnswerXP:awardThemeAnswerXP,
  recordAttempt:recordQuestionAttempt,
@@ -1803,6 +1820,7 @@ $("dashboard-language-select").value=localStorage.getItem(LANGUAGE_PREF_KEY)||"f
 setExperienceMode(getExperienceMode());
 translateUi();
 migrateLegacySave();
+initializeQuestionHistory();
 
 renderReview();
 renderSaves();
