@@ -830,7 +830,27 @@ const VOCABULARY_HINT_DEFINITIONS = {
   "大きな声を出したり騒々しくしたりする。": {fr:"Faire du bruit, parler fort ou provoquer de l’agitation.", en:"To make a loud noise or behave noisily."},
   "音や声が多く、落ち着かない。": {fr:"Bruyant, avec beaucoup de sons ou de voix, et peu propice au calme.", en:"Noisy, with many sounds or voices and little peace."},
   "非常に騒がしく、落ち着かない。": {fr:"Très bruyant et agité.", en:"Extremely noisy and rowdy."},
-  "音や声がうるさい。": {fr:"Se dit d’un bruit ou d’une voix particulièrement gênants.", en:"Describes noise or voices that are annoyingly loud."}
+  "音や声がうるさい。": {fr:"Se dit d’un bruit ou d’une voix particulièrement gênants.", en:"Describes noise or voices that are annoyingly loud."},
+  "人や音が多く、活気がある。": {fr:"Animé, avec beaucoup de monde et de bruit ; vivant.", en:"Lively and bustling, with many people and sounds."},
+  "壁などに勝手に文字や絵を書く。": {fr:"Écrire ou dessiner sans autorisation sur un mur ou une autre surface.", en:"To write or draw on a wall or other surface without permission."},
+  "激しく動き回り、周囲を困らせる。": {fr:"Bouger violemment et sans contrôle, en dérangeant les personnes autour.", en:"To move around wildly and cause trouble for others nearby."},
+  "頭を何かに強く当てる。": {fr:"Se cogner violemment la tête contre quelque chose.", en:"To bang one's head against something."},
+  "拳などで相手の顔を打つ。": {fr:"Frapper le visage de quelqu’un avec le poing ou autre chose.", en:"To hit someone in the face with a fist or similar."},
+  "足を使って物を強く押し出す。": {fr:"Frapper ou pousser fortement quelque chose avec le pied.", en:"To kick something forcefully."},
+  "猫の耳をつかんで強く引く。": {fr:"Saisir l’oreille d’un chat et tirer dessus avec force.", en:"To grab and pull a cat's ear forcefully."},
+  "動物に意地悪をしたり、苦しめたりする。": {fr:"Maltraiter un animal ou lui faire subir des actes cruels.", en:"To mistreat or torment an animal."},
+  "海で泳いだり遊んだりするために行く。": {fr:"Aller à la mer pour se baigner ou s’amuser dans l’eau.", en:"To go to the sea to swim or play in the water."},
+  "太陽の光を浴びて過ごす。": {fr:"Passer du temps en s’exposant à la lumière du soleil.", en:"To spend time basking in the sunlight."},
+  "太陽からの光を体や物に受ける。": {fr:"Recevoir la lumière émise par le soleil.", en:"To be exposed to sunlight."},
+  "太陽の光で肌の色が濃くなる。": {fr:"Avoir la peau qui fonce sous l’effet du soleil ; bronzer.", en:"For one's skin to darken from exposure to the sun; to tan."},
+  "肌が非常に黒くなる。": {fr:"Se dit d’une peau qui devient très foncée.", en:"For the skin to become very dark."},
+  "目にかけているサングラスを取る。": {fr:"Enlever les lunettes de soleil que l’on porte.", en:"To take off the sunglasses one is wearing."},
+  "サングラスで日光が遮られた部分の跡が肌に残っている。": {fr:"Avoir sur la peau la marque laissée par les zones protégées du soleil par les lunettes.", en:"To have a tan line on the skin where sunglasses blocked the sun."},
+  "体から汗が出る。": {fr:"Transpirer ; produire de la sueur.", en:"To sweat; to perspire."},
+  "水面の下へ入る。": {fr:"Descendre sous la surface de l’eau.", en:"To go beneath the surface of the water."},
+  "水中で息ができなくなり、沈みそうになる。": {fr:"Être en difficulté dans l’eau, ne plus pouvoir respirer et risquer de couler.", en:"To be unable to breathe in water and be at risk of drowning."},
+  "綱を手でしっかり握る。": {fr:"Saisir fermement une corde avec la main.", en:"To grip a rope firmly with one's hand."},
+  "魚を逃げないように取る。": {fr:"Capturer un poisson pour l’empêcher de s’échapper.", en:"To catch a fish so that it cannot escape."}
 };
 
 function localizedVocabularyDefinition(question){
