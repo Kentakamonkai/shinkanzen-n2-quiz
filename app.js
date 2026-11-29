@@ -790,7 +790,27 @@ const VOCABULARY_HINT_DEFINITIONS = {
   "相手の気遣いに対し、元気であると丁寧に答える表現。": {fr:"Réponse polie indiquant que l’on va bien, en remerciant l’autre de son attention.", en:"A polite reply saying one is well and thanking the other person for asking."},
   "贈り物を渡すときに、へりくだって添える表現。": {fr:"Formule humble que l’on ajoute en offrant un cadeau.", en:"A humble expression used when presenting a gift."},
   "感謝を伝える基本的な表現。": {fr:"Expression courante permettant d’exprimer sa gratitude.", en:"A basic expression used to show gratitude."},
-  "相手の好意を受けて、気兼ねせずに食べると伝える表現。": {fr:"Expression indiquant que l’on accepte volontiers de manger ce que l’on nous offre.", en:"An expression indicating that one will gladly accept and eat what is offered."}
+  "相手の好意を受けて、気兼ねせずに食べると伝える表現。": {fr:"Expression indiquant que l’on accepte volontiers de manger ce que l’on nous offre.", en:"An expression indicating that one will gladly accept and eat what is offered."},
+  "食事を急がず楽しんで食べるよう勧める丁寧な表現。": {fr:"Formule polie invitant quelqu’un à savourer son repas sans se presser.", en:"A polite expression inviting someone to enjoy their meal without rushing."},
+  "友人に自宅へ来てもらう。": {fr:"Inviter un ami à venir chez soi.", en:"To invite a friend to one's home."},
+  "座ったときに快適に感じるソファー。": {fr:"Canapé sur lequel on est confortablement assis.", en:"A sofa that feels comfortable to sit on."},
+  "寝たときに快適に感じるベッド。": {fr:"Lit sur lequel on dort confortablement.", en:"A bed that feels comfortable to sleep in."},
+  "その場所にいると快適で落ち着ける家。": {fr:"Maison dans laquelle on se sent bien et détendu.", en:"A home in which one feels comfortable and at ease."},
+  "外へ出ず、自宅で時間を使う。": {fr:"Passer du temps chez soi sans sortir.", en:"To spend time at home rather than going out."},
+  "急がず、落ち着いて時間を過ごす。": {fr:"Prendre son temps et passer un moment tranquillement.", en:"To take one's time and spend time calmly."},
+  "気持ちに余裕を持って、ゆったり過ごす。": {fr:"Passer un moment sans stress, à son rythme et sans se presser.", en:"To relax and take things easy, without feeling rushed."},
+  "緊張を解いて、リラックスする。": {fr:"Se détendre en relâchant la tension.", en:"To unwind and relax."},
+  "不便や不快さが少ない状態で生活する。": {fr:"Vivre dans de bonnes conditions, avec peu de désagréments ou d’inconfort.", en:"To live comfortably, with little inconvenience or discomfort."},
+  "通常の価格の半分で販売する特売。": {fr:"Promotion durant laquelle un article est vendu à la moitié de son prix habituel.", en:"A sale in which an item is sold for half its usual price."},
+  "高すぎず、買いやすい価格。": {fr:"Prix raisonnable, qui reste abordable.", en:"A reasonable, affordable price."},
+  "掃除や洗濯、料理など家庭内の仕事をする。": {fr:"Effectuer les tâches domestiques comme le ménage, la lessive ou la cuisine.", en:"To do household chores such as cleaning, laundry, and cooking."},
+  "食事の後、テーブルの上の物を整理する。": {fr:"Ranger ce qui se trouve sur la table après le repas.", en:"To clear and tidy the table after a meal."},
+  "食べ物の汚れが付いた皿や茶碗など。": {fr:"Assiettes, bols et autres ustensiles portant des restes ou des traces de nourriture.", en:"Plates, bowls, and other dishes with food residue on them."},
+  "子どもを育てる。": {fr:"Élever un enfant.", en:"To raise a child."},
+  "子どもを愛情を持って大切にする。": {fr:"Traiter un enfant avec affection et attention.", en:"To cherish and care for a child affectionately."},
+  "必要以上にわがままを許してしまう。": {fr:"Céder excessivement aux caprices de quelqu’un, notamment d’un enfant.", en:"To indulge someone's whims excessively, especially a child's."},
+  "子どもに生活上の規則や礼儀を教える。": {fr:"Apprendre à un enfant les règles de vie et les bonnes manières.", en:"To teach a child rules of conduct and good manners."},
+  "尻を手などで打つ。": {fr:"Frapper les fesses avec la main ou un autre objet.", en:"To hit someone's buttocks with a hand or another object."}
 };
 
 function localizedVocabularyDefinition(question){
