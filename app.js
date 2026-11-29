@@ -498,6 +498,7 @@ function setAppLanguage(code){
   const selector=$("language-select");if(selector)selector.value=code;
   savesUseJapanese=false;
   translateUi();
+  if(typeof window.applyOnboardingTranslations==="function")window.applyOnboardingTranslations();
   updateHomePandaLine();
   renderSaves();
   trackAnalytics("language_select",{language:code});
