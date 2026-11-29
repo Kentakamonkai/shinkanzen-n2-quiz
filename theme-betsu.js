@@ -21,31 +21,48 @@ const L=()=>LANG[lang()]||LANG.fr;
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const chapters=[1,2,3,4,5];
-function open(){category="";$("theme-category-grid").innerHTML=[["vocab",L().vocab,L().vocabNote],["grammar",L().grammar,L().grammarNote],["kanji",L().kanji,L().kanjiNote]].map(([id,title,note])=>'<button class="subject-card" data-theme-cat="'+id+'"><strong>'+esc(title)+'</strong><small>'+esc(note)+'</small></button>').join("");$("theme-chapter-panel").classList.add("hidden");$("theme-practice-panel").classList.add("hidden");$("theme-heading").textContent="テーマ別";$("theme-intro").textContent=L().intro;$("theme-back").textContent=L().back;screen("theme-betsu");}
-function choose(id){category=id;$("theme-category-title").textContent=({vocab:L().vocab,grammar:L().grammar,kanji:L().kanji})[id];$("theme-category-note").textContent=({vocab:L().vocabNote,grammar:L().grammarNote,kanji:L().kanjiNote})[id];$("theme-chapter-grid").innerHTML=chapters.map(ch=>'<button class="subject-card" data-theme-ch="'+ch+'"><strong>'+L().chapter+" "+ch+'</strong><small>'+({vocab:D.vocabulary.filter(x=>x[0]===ch).length+" mots",grammar:D.grammar.filter(x=>x[0]===ch).length+" points",kanji:D.kanji.filter(x=>x[0]===ch).length+" kanji"}[id])+'</small></button>').join("");$("theme-chapter-panel").classList.remove("hidden");$("theme-practice-panel").classList.add("hidden");}
+function open(){category="";$("theme-category-grid").innerHTML=[["vocab","言葉"],["grammar","文法"],["kanji","漢字"]].map(([id,title])=>'<button class="theme-category-card" data-theme-cat="'+id+'"><span>'+title+'</span></button>').join("");$("theme-chapter-panel").classList.add("hidden");$("theme-practice-panel").classList.add("hidden");$("theme-heading").textContent="テーマ別";$("theme-intro").textContent="カテゴリーを選択してください。";$("theme-back").textContent=L().back;screen("theme-betsu");}
+function choose(id){category=id;$("theme-category-title").textContent=({vocab:"言葉",grammar:"文法",kanji:"漢字"})[id];$("theme-chapter-grid").innerHTML=chapters.map(ch=>'<button class="theme-chapter-card" data-theme-ch="'+ch+'"><span>第'+ch+'課</span></button>').join("");$("theme-chapter-panel").classList.remove("hidden");$("theme-practice-panel").classList.add("hidden");}
 function grammarExamplePrompt(){return ({fr:"Choisis une phrase qui illustre cette notion :",en:"Choose a sentence that illustrates this grammar point:",vi:"Chọn câu minh họa điểm ngữ pháp này:", "zh-CN":"选择一个体现该语法点的句子：","zh-TW":"選擇一個呈現此文法項目的句子：",ko:"이 문법 항목을 보여 주는 문장을 고르세요:",es:"Elige una frase que ilustre este punto gramatical:",it:"Scegli una frase che illustri questo punto grammaticale:",ne:"यो व्याकरण बुँदा देखाउने वाक्य छान्नुहोस्:",my:"ဤသဒ္ဒါအချက်ကို ဖော်ပြသော ဝါကျကို ရွေးပါ:",be:"Выберы сказ, які ілюструе гэтую граматычную тэму:"})[lang()]||"Choose a sentence that illustrates this grammar point:";}
 function grammarSelectPrompt(){return ({fr:"Quelle phrase correspond à cette notion ?",en:"Which sentence matches this grammar point?",vi:"Câu nào phù hợp với điểm ngữ pháp này?","zh-CN":"哪句话符合这个语法点？","zh-TW":"哪個句子符合這個文法項目？",ko:"어느 문장이 이 문법 항목에 해당하나요?",es:"¿Qué frase corresponde a este punto gramatical?",it:"Quale frase corrisponde a questo punto grammaticale?",ne:"कुन वाक्य यो व्याकरण बुँदासँग मिल्छ?",my:"မည်သည့်ဝါကျသည် ဤသဒ္ဒါအချက်နှင့် ကိုက်ညီသနည်း?",be:"Які сказ адпавядае гэтай граматычнай тэме?"})[lang()]||"Which sentence matches this grammar point?";}
 function grammarIdentifyPrompt(){return ({fr:"Identifie la notion grammaticale utilisée :",en:"Identify the grammar point used:",vi:"Xác định điểm ngữ pháp được sử dụng:","zh-CN":"指出这里使用的语法点：","zh-TW":"指出這裡使用的文法項目：",ko:"사용된 문법 항목을 고르세요:",es:"Identifica el punto gramatical utilizado:",it:"Individua il punto grammaticale utilizzato:",ne:"प्रयोग गरिएको व्याकरण बुँदा पहिचान गर्नुहोस्:",my:"အသုံးပြုထားသော သဒ္ဒါအချက်ကို ဖော်ထုတ်ပါ:",be:"Вызнач граматычную тэму, якая тут выкарыстоўваецца:"})[lang()]||"Identify the grammar point used:";}
+function choiceSet(answer,distractors){const values=[...new Set([answer,...shuffle(distractors).filter(x=>x&&x!==answer)])].slice(0,4);while(values.length<4)values.push(answer);return shuffle(values);}
+const GAP_TARGETS={
+"～ようになる／～なくなる":["ようになりました","読めなくなってきました","運動するようになりました"],
+"～がる":["会いたがっています","ほしがっていた"],
+"～ては／といけない":["引いては／引くといけない","さびしがっては／さびしがるといけない"],
+"～ないで／ずにいる":["寝ないで／寝ずにいる","持てずにいます"],
+"～と、～た":["食べると","言うと"],
+"～ことにする／した":["起きることにします","いることにしました"],
+"～ことにしている／していた":["食べないことにしています","勉強することにしていた"],
+"～ながら（同時）":["歌いながら","歩きながら"],
+"～ながら（逆接）":["行こうと思いながら","会っていながら"],
+"～うちに":["温かいうちに","読んでいるうちに"],
+"～うちは":["朝のうちは","若いうちは"],
+"～(さ)せてあげる／やる":["使わせてあげました","習わせてやりたい"],
+"～としか～ない":["やったとしか言えません","入ったとしか考えられない"],
+"～ほど～はない／いない":["ケーキほどおいしい物はありません","チンさんほどよく勉強する学生はいないでしょう"],
+"～ほど（程度）":["猫の手も借りたいほど","痛くなるほど"],
+"～て／ないでほしい":["手伝ってほしい","帰らないでほしい"],
+"～とは思えない":["住めるようになるとは思えません","してくれるとは思えません"],
+"～たばかり":["来たばかり","習ったばかり"],
+"～て／でたまらない":["痛くてたまらなかった","帰りたくてたまらなくなりました"],
+"～(よ)うともしない":["あやまろうともせずに","読もうともしない"],
+"～なんて":["会社員なんて","忘れるなんて"]
+};
 function makeQuestions(){
-if(category==="vocab"){const words=D.vocabulary.filter(x=>x[0]===chapter);return shuffle(words.flatMap((w)=>[{type:"choice",prompt:w[1],label:L().read,answer:w[2]||"Lecture non fournie",choices:shuffle([w[2]||"—",...shuffle(words.filter(x=>x!==w&&x[2]).map(x=>x[2])).slice(0,3)])},{type:"choice",prompt:w[2]||w[1],label:L().identify,answer:w[1],choices:shuffle([w[1],...shuffle(words.filter(x=>x!==w).map(x=>x[1])).slice(0,3)])}]));}
+if(category==="vocab"){const words=D.vocabulary.filter(x=>x[0]===chapter);return shuffle(words.flatMap(w=>{const reading=w[2]||w[1],wordChoices=choiceSet(w[1],words.filter(x=>x!==w).map(x=>x[1])),readingChoices=choiceSet(reading,words.filter(x=>x!==w).map(x=>x[2]||x[1]));return [{type:"choice",prompt:"「"+reading+"」と読む言葉は（　）です。",label:"空欄に入る言葉を選んでください。",answer:w[1],choices:wordChoices},{type:"choice",prompt:"「"+w[1]+"」の読み方は（　）です。",label:"空欄に入る読み方を選んでください。",answer:reading,choices:readingChoices}];}));}
 if(category==="grammar"){
-const gs=D.grammar.filter(x=>x[0]===chapter);
-const allExamples=gs.flatMap(g=>g[4].map(sentence=>({sentence,grammar:g[1]})));
-const pool=shuffle(allExamples);
-const out=[];
+const gs=D.grammar.filter(x=>x[0]===chapter),out=[];
 gs.forEach(g=>{
-const others=gs.filter(x=>x!==g);
-const examples=g[4];
-const distractorExamples=shuffle(pool.filter(x=>x.grammar!==g[1]));
-// 1–2 : identifier la notion à partir de deux phrases différentes.
-examples.slice(0,2).forEach(sentence=>out.push({type:"choice",prompt:sentence,label:L().grammarPrompt,answer:g[1],choices:shuffle([g[1],...shuffle(others.map(x=>x[1])).slice(0,3)])}));
-// 3 : retrouver un exemple correspondant à une notion.
-out.push({type:"choice",prompt:g[1],label:grammarExamplePrompt(),answer:examples[0],choices:shuffle([examples[0],...distractorExamples.slice(0,3).map(x=>x.sentence)])});
-// 4 : reconnaître la phrase qui illustre la notion parmi des phrases proches du même chapitre.
-out.push({type:"choice",prompt:g[1],label:grammarSelectPrompt(),answer:examples[examples.length-1],choices:shuffle([examples[examples.length-1],...shuffle(pool.filter(x=>x.grammar!==g[1])).slice(0,3).map(x=>x.sentence)])});
-// 5 : reconnaître la forme grammaticale à partir d'une autre phrase, sans réutiliser systématiquement la première.
-const sentence=examples[examples.length>1?1:0];
-out.push({type:"choice",prompt:sentence,label:grammarIdentifyPrompt(),answer:g[1],choices:shuffle([g[1],...shuffle(others.map(x=>x[1])).slice(0,3)])});
+const targets=GAP_TARGETS[g[1]]||[];
+const examples=g[4].map((sentence,i)=>({sentence,target:targets[i]||""})).filter(x=>x.target&&x.sentence.includes(x.target));
+if(!examples.length)return;
+for(let i=0;i<5;i++){
+const source=examples[i%examples.length];let target=source.target;
+if(i>=2&&target.length>=5){const cut=Math.max(2,Math.floor(target.length*(i%2?0.55:0.45)));target=i%2?target.slice(-cut):target.slice(0,cut);}
+out.push({type:"choice",prompt:source.sentence.replace(target,"（　）"),label:"空欄に入る最も適切な表現を選んでください。",answer:target,choices:choiceSet(target,gs.filter(x=>x!==g).flatMap(x=>GAP_TARGETS[x[1]]||[]))});
+}
 });
 return shuffle(out);
 }
@@ -53,7 +70,7 @@ return shuffle(D.kanji.filter(x=>x[0]===chapter).map(k=>({type:"text",prompt:k[1
 }
 function begin(){questions=makeQuestions();pos=0;correct=0;checked=false;$("theme-practice-panel").classList.remove("hidden");$("theme-chapter-panel").classList.add("hidden");render();}
 function render(){const q=questions[pos];if(!q){finish();return;}checked=false;$("theme-question-count").textContent=L().progress+" "+(pos+1)+" / "+questions.length;$("theme-question-type").textContent=category==="kanji"?(q.group==="A"?L().A:L().B):category==="vocab"?"新しい言葉":"使いましょう";$("theme-progress-fill").style.width=(pos/questions.length*100)+"%";$("theme-question-prompt").textContent=q.prompt;$("theme-question-extra").textContent=q.label;$("theme-feedback").className="feedback hidden";$("theme-feedback").textContent="";$("theme-next").classList.add("hidden");$("theme-check").classList.remove("hidden");$("theme-check").textContent=L().check;
-if(q.type==="text"){$("theme-answer-area").innerHTML='<label class="theme-answer-label" for="theme-text-answer">'+esc(L().write)+'</label><input id="theme-text-answer" class="theme-text-answer" type="text" lang="ja" autocomplete="off" autocapitalize="off" placeholder="ひらがな" /><p class="theme-hint">'+esc(L().hint)+'</p>';}else{$("theme-answer-area").innerHTML='<div class="theme-options">'+q.choices.map((c,i)=>'<button type="button" class="theme-option" data-theme-option="'+i+'">'+esc(c)+'</button>').join("")+'</div>';}}
+if(q.type==="text"){$("theme-answer-area").innerHTML='<label class="theme-answer-label" for="theme-text-answer">'+esc(L().kanjiPrompt)+'</label><input id="theme-text-answer" class="theme-text-answer" type="text" lang="ja" autocomplete="off" autocapitalize="off" placeholder="ひらがな" />';}else{$("theme-answer-area").innerHTML='<div class="theme-options">'+q.choices.map((c,i)=>'<button type="button" class="theme-option" data-theme-option="'+i+'">'+esc(c)+'</button>').join("")+'</div>';}}
 function normalize(s){return String(s||"").normalize("NFKC").replace(/[\s、。・,\.]/g,"").toLowerCase();}
 function check(){if(checked)return;const q=questions[pos];let value="";if(q.type==="text"){value=$("theme-text-answer").value.trim();if(!value){$("theme-feedback").textContent=L().empty;$("theme-feedback").className="feedback";return;}}else{const active=document.querySelector(".theme-option.selected");if(!active)return;value=q.choices[Number(active.dataset.themeOption)];}
 const ok=normalize(value)===normalize(q.answer);if(ok)correct++;checked=true;$("theme-feedback").className="feedback "+(ok?"correct":"incorrect");$("theme-feedback").textContent=(ok?L().correct:L().wrong)+" "+L().answer+" : "+q.answer;if(q.type==="choice")document.querySelectorAll(".theme-option").forEach(b=>{b.disabled=true;if(b.textContent===q.answer)b.classList.add("is-correct");});else $("theme-text-answer").disabled=true;$("theme-check").classList.add("hidden");$("theme-next").classList.remove("hidden");$("theme-next").textContent=pos===questions.length-1?L().finish:L().next;}
