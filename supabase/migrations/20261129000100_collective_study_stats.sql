@@ -60,7 +60,7 @@ begin
   end if;
   if p_session_id is null or char_length(p_session_id) not between 1 and 100
      or p_question_key is null or char_length(p_question_key) not between 1 and 200
-     or p_subject_id not in ('grammar-n2', 'vocabulary', 'boss-mix')
+     or p_subject_id is null or p_subject_id not in ('grammar-n2', 'vocabulary', 'boss-mix')
      or p_is_correct is null then
     raise exception 'Invalid answer event';
   end if;
@@ -109,7 +109,7 @@ begin
     raise exception 'Authentication required';
   end if;
   if p_session_id is null or char_length(p_session_id) not between 1 and 100
-     or p_subject_id not in ('grammar-n2', 'vocabulary', 'boss-mix')
+     or p_subject_id is null or p_subject_id not in ('grammar-n2', 'vocabulary', 'boss-mix')
      or p_total_questions is null or p_total_questions not between 0 and 1000
      or p_correct_answers is null or p_correct_answers not between 0 and p_total_questions then
     raise exception 'Invalid completed session';
