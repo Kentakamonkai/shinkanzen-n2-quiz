@@ -367,9 +367,7 @@ function renderProgress(){
  $("subject-stat-list").innerHTML=subjectRows.length?subjectRows.map(item=>{const pct=item.answers?Math.round(item.correct/item.answers*100):0;return '<article class="subject-stat-card"><div class="subject-stat-top"><div><h3>'+escapeHtml(item.name)+'</h3><small>'+item.sessions+' '+pt("progressSessionUnit")+' · '+item.completed+' '+pt("progressCompletedUnit")+'</small></div><strong>'+pct+'%</strong></div><div class="subject-stat-track"><i style="width:'+pct+'%"></i></div><div class="subject-stat-foot"><span>'+item.correct+' / '+item.answers+' '+pt("progressAnswers")+'</span><span>'+pt("progressBest")+' : '+item.best+'%</span></div></article>';}).join(""):'<p class="muted">'+pt("progressNoData")+'</p>';
  const modes=[["classic",pt("modeClassicTitle")],["boss",pt("modeBossTitle")],["survival",pt("modeSurvivalTitle")],["smart",pt("modeSmartTitle")],["timed",pt("modeTimedTitle")]];
  $("mode-stat-list").innerHTML=modes.map(([id,label])=>{const list=rows.filter(row=>row.session.mode===id),a=list.reduce((n,row)=>n+row.result.answered,0),c=list.reduce((n,row)=>n+row.result.score,0),p=a?Math.round(c/a*100):0;return '<article class="mode-stat-row"><span>'+label+'</span><strong>'+p+'%</strong><small>'+list.length+' '+pt("progressSessionUnit")+' · '+c+'/'+a+'</small></article>';}).join("");
- const chapters={};rows.filter(row=>(row.session.subjectId||"grammar-n2")==="grammar-n2").forEach(({result})=>result.chapters.forEach(ch=>{if(!chapters[ch.ch])chapters[ch.ch]={a:0,c:0};chapters[ch.ch].a+=ch.answered;chapters[ch.ch].c+=ch.correct;}));
- const chapterRows=Object.entries(chapters).filter(([,v])=>v.a>0).sort((a,b)=>Number(a[0])-Number(b[0]));
- $("chapter-stat-list").innerHTML=chapterRows.length?chapterRows.map(([ch,v])=>{const p=Math.round(v.c/v.a*100);return '<article class="chapter-stat"><div><strong>'+t("chapterLabel").replace("{n}",String(ch))+'</strong><b>'+p+'%</b></div><i><em style="width:'+p+'%"></em></i><small>'+v.c+' / '+v.a+' '+pt("progressAnswers")+'</small></article>';}).join(""):'<p class="muted">'+pt("progressChapterEmpty")+'</p>';
+
 }
 function achievementList(){
  const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0),perfect=done.some(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10),chapters=new Set(done.flatMap(s=>(s.result?.chapters||[]).filter(c=>c.answered>0).map(c=>c.ch))),modes=new Set(done.map(s=>s.mode));
@@ -445,6 +443,8 @@ function translateUi(){
   const names=LANGUAGE_NAMES_NATIVE;
   if(names)Array.from($("language-select").options).forEach(option=>{option.textContent=names[option.value]||option.textContent;});
   const languageSelect=$("language-select");if(languageSelect)languageSelect.setAttribute("aria-label",t("languageLabel"));
+  const disclaimer={fr:"Site amateur : des erreurs peuvent subsister.",en:"This is an amateur project; some errors may remain.",vi:"Đây là trang web do cá nhân thực hiện; có thể vẫn còn lỗi.", "zh-CN":"本网站为个人业余项目，内容可能存在错误。","zh-TW":"本網站為個人業餘專案，內容可能有誤。",ko:"이 사이트는 개인이 만든 비공식 사이트이며 오류가 있을 수 있습니다.",es:"Este es un sitio amateur; puede contener errores.",it:"Questo è un sito amatoriale; potrebbero esserci degli errori.",ne:"यो व्यक्तिगत रुचिमा बनाइएको साइट हो; यसमा त्रुटिहरू हुन सक्छन्।",my:"ဤဝဘ်ဆိုက်သည် ဝါသနာအရ ပြုလုပ်ထားခြင်းဖြစ်ပြီး အမှားများ ပါဝင်နိုင်သည်။",be:"Гэты сайт створаны аматарам, таму ў ім могуць быць памылкі."};
+  const disclaimerNode=$("site-disclaimer");if(disclaimerNode)disclaimerNode.textContent=disclaimer[state.lang]||disclaimer.fr;
   const homeButton=$("global-home-btn");if(homeButton)homeButton.setAttribute("aria-label",t("home"));
   const brandLink=document.querySelector(".brand");if(brandLink)brandLink.setAttribute("aria-label",t("home"));
   const homePanda=$("home-panda-image"),quizPanda=$("panda-image"),pausePanda=$("pause-panda-image");
@@ -510,7 +510,7 @@ function renderSaves(){
     const scores=completedItems.map(session=>Number(session.result.score));
     const best=scores.length?Math.max(...scores):null;
     const average=scores.length?Math.round(scores.reduce((sum,value)=>sum+value,0)/scores.length):null;
-    const subjectName=subjectId==="grammar-n2"?t("subjectName"):(items.find(session=>session.subjectLabel)?.subjectLabel||groupLabels.subjectFallback+" · "+subjectId);
+    const subjectName=subjectId==="grammar-n2"?t("subjectName"):(subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"語彙"):(items.find(session=>session.subjectLabel)?.subjectLabel||groupLabels.subjectFallback+" · "+subjectId));
     const cards=items.map(session=>{
       const answered=Object.keys(session.answers||{}).length,completed=!!session.completed,result=sessionSnapshot(session);
       const progress=Math.round(answered/Math.max(1,(session.order||[]).length||100)*100);
@@ -602,7 +602,7 @@ function renderQuestion(){
   const question=current(),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
   $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
   $("question-kind").textContent=state.subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].choose)||"Choisis le mot ou l’expression"):(question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation"));
-  document.querySelectorAll('#screen-quiz [data-i18n="subjectName"]').forEach(el=>el.textContent=state.subjectLabel||t("subjectName"));
+  document.querySelectorAll('#screen-quiz [data-i18n="subjectName"]').forEach(el=>el.textContent=state.subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"語彙"):t("subjectName"));
   const jumpInput=$("jump-input");if(jumpInput)jumpInput.max=String(state.order.length);
   $("progress-fill").style.width=((state.index+1)/state.order.length*100)+"%";
   $("question-prompt").innerHTML=rubyHtml(question.prompt);
@@ -1261,7 +1261,7 @@ function calculateResults(){
     row.answered++;
     const isCorrect=selected===question.answer;
     if(isCorrect){score++;row.correct++;return;}
-    const errorKey=question.grammar||question.term||"vocabulary";errors[errorKey]=(errors[errorKey]||0)+1;
+    const errorKey=state.subjectId==="vocabulary"?"vocab-"+(question.week||1)+"-"+(question.day||1):(question.grammar||question.term||"vocabulary");errors[errorKey]=(errors[errorKey]||0)+1;
     missed.push({
       position:position+1,
       questionIndex:questionIndex,
@@ -1298,6 +1298,16 @@ function renderResult(result){
     return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(state.subjectId==="vocabulary"?"Semaine":t("chapterShort"))+' '+row.ch+'</strong><span>'+row.correct+'/'+row.answered+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div><small>'+escapeHtml(t("chapterAnswered"))+' '+row.answered+'/'+row.total+'</small></div>';
   }).join("");
   $("mistake-summary").innerHTML=result.errors.length?result.errors.slice(0,8).map(row=>{
+    if(state.subjectId==="vocabulary"){
+      const bank=window.ACTIVE_QUIZ_DATA||window.VOCABULARY_QUIZ_DATA;
+      const parts=String(row.id).match(/^vocab-(\d+)-(\d+)$/);
+      const item=parts&&bank?bank.questions.find(question=>Number(question.week)===Number(parts[1])&&Number(question.day)===Number(parts[2])):null;
+      const weeks={fr:"Semaine",en:"Week",vi:"Tuần","zh-CN":"第","zh-TW":"第",ko:"주차",es:"Semana",it:"Settimana",ne:"हप्ता",my:"အပတ်",be:"Тыдзень"};
+      const days={fr:"jour",en:"day",vi:"ngày","zh-CN":"周","zh-TW":"週",ko:"일차",es:"día",it:"giorno",ne:"दिन",my:"ရက်",be:"дзень"};
+      const lang=state.lang||"fr",week=item&&item.week,day=item&&item.day;
+      const label=item?(lang==="zh-CN"||lang==="zh-TW"?weeks[lang]+week+" · "+days[lang]+day:weeks[lang]+" "+week+" · "+days[lang]+" "+day):row.id;
+      return '<article class="mistake-row"><div><strong>'+escapeHtml(label)+'</strong></div><span class="mistake-count">'+row.count+'×</span></article>';
+    }
     const grammar=getGrammar(row.id)||{},detail=questionExplanation({grammar:row.id});
     return '<article class="mistake-row"><div><strong>'+escapeHtml(grammar.name||row.id)+'</strong><p>'+escapeHtml(detail)+'</p></div><span class="mistake-count">'+row.count+'×</span></article>';
   }).join(""):'<p class="success-note">'+escapeHtml(t("noMistakes"))+'</p>';
@@ -1345,7 +1355,9 @@ function resumeSession(id){
   window.ACTIVE_QUIZ_DATA=session.subjectId==="vocabulary"?window.VOCABULARY_QUIZ_DATA:window.GRAMMAR_QUIZ_DATA;
   window.ACTIVE_VOCABULARY_CATEGORY=session.vocabularyCategory||"all";
   window.ACTIVE_VOCABULARY_LABEL=session.subjectLabel||"語彙";
-  state={...session,lang:selectedLanguage};savesUseJapanese=false;
+  state={...session,lang:selectedLanguage};
+  if(state.subjectId==="vocabulary")state.subjectLabel=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[selectedLanguage]&&window.VOCABULARY_UI_LABELS[selectedLanguage].subject)||"語彙";
+  savesUseJapanese=false;
   $("language-select").value=state.lang;translateUi();updateHomePandaLine();renderSaves();
   if(state.completed){const result=calculateResults();state.result=result;saveSession();renderResult(result);screen("result");return;}
   renderQuestion();screen(state.paused?"pause":"quiz");
