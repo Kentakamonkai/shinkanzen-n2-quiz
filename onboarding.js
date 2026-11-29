@@ -187,7 +187,7 @@ Object.keys(PAGE_TEXT_EXTRA).forEach(lang=>Object.assign(PAGE_TEXT[lang],PAGE_TE
 function pageText(key){const lang=PAGE_TEXT[state.lang]||PAGE_TEXT.en;return lang[key]||PAGE_TEXT.en[key]||key;}
 window.pageText=pageText;
 
-function copy(){return D[state.lang]||D.en;}
+function copy(){const base=D[state.lang]||D.en;const labels={fr:["Titres honorifiques","Collection de titres"],en:["Honorary titles","Title collection"],vi:["Danh hiệu","Bộ sưu tập danh hiệu"],"zh-CN":["荣誉称号","称号收藏"],"zh-TW":["榮譽稱號","稱號收藏"],ko:["명예 칭호","칭호 컬렉션"],es:["Títulos honoríficos","Colección de títulos"],it:["Titoli onorifici","Collezione di titoli"],ne:["मानार्थ उपाधिहरू","उपाधि सङ्ग्रह"],my:["ဂုဏ်ထူးဆောင် ဘွဲ့များ","ဘွဲ့စုဆောင်းမှု"],be:["Ганаровыя тытулы","Калекцыя тытулаў"]};const pair=labels[state.lang]||labels.en;return {...base,badgesLabel:pair[0],titlesLabel:pair[1]};}
 function tr(key){return copy()[key]||D.en[key]||key;}
  const FLAG_CODES={"vi":"vn","zh-CN":"cn","zh-TW":"tw","ko":"kr","es":"cl","it":"it","ne":"np","my":"mm","fr":"fr","en":"gb","be":"by"};
  function updateLanguageFlag(code){
@@ -260,6 +260,7 @@ function renderSettingsValues(){
 }
 function chooseLanguage(code){
  if(!LANGS.includes(code))return;
+ if(code!==state.lang){player.languageChanges=(Number(player.languageChanges)||0)+1;savePlayer();}
  state.lang=code;try{localStorage.setItem(LANGUAGE_PREF_KEY,code);}catch(e){}
  $("language-select").value=code;translateUi();applyOnboardingTranslations();trackAnalytics("language_select",{language:code});savesUseJapanese=false;renderSaves();
  screen(player.setupComplete?"dashboard":"onboarding-intro");
@@ -281,6 +282,7 @@ $("dashboard-profile-btn").addEventListener("click",()=>screen("profile"));
 $("settings-language-select").addEventListener("change",event=>{
  const code=event.target.value;if(!LANGS.includes(code))return;
   updateLanguageFlag(code);
+ if(code!==state.lang){player.languageChanges=(Number(player.languageChanges)||0)+1;savePlayer();}
  state.lang=code;try{localStorage.setItem(LANGUAGE_PREF_KEY,code);}catch(e){}
  $("language-select").value=code;translateUi();applyOnboardingTranslations();renderSettingsValues();trackAnalytics("language_select",{language:code});
 });
@@ -367,7 +369,7 @@ function honoraryTitles(){
  ["Survivant légendaire","Terminer 5 Survival",done.filter(s=>s.mode==="survival").length>=5],
  ["Stratège","Terminer 5 Smart Review",done.filter(s=>s.mode==="smart").length>=5],
  ["As du chrono","Terminer 5 Time Attack",done.filter(s=>s.mode==="timed").length>=5],
- ["Polyglotte","Choisir une langue d'interface autre que le français",state.lang!=="fr"],
+ ["Polyglotte","Changer la langue de l'interface cinq fois",Number(player.languageChanges||0)>=5],
  ["Collectionneur d'XP","Gagner 500 XP",xp>=500],["Expert","Atteindre le niveau 10",level>=10],
  ["Sans-faute","Au moins 10 réponses comptabilisées, toutes justes, sans question passée",done.some(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10)],
  ["Régulier","Terminer 10 sessions",done.length>=10],["Légende de la classe","Atteindre le niveau 20",level>=20],
@@ -391,13 +393,15 @@ function honoraryTitles(){
  const titleStyles=["title-style-0","title-style-1","title-style-2","title-style-3","title-style-4","title-style-5","title-style-6","title-style-7","title-style-8","title-style-9","title-style-10","title-style-11"];
  return titles.map(([name,desc,ok],index)=>({name,desc,ok,style:titleStyles[index%titleStyles.length],ornament:titleOrnaments[index%titleOrnaments.length],index}));
 }
+const REWARD_BADGE_NAMES={"fr":{"first":"Premier pas","hundred":"Centenaire","perfect":"Sans faute","explorer":"Explorateur","regular":"Régulier","veteran":"Vétéran","level2":"Niveau 2","level3":"Niveau 3","level7":"Niveau 7","accurate":"Précision","arcade":"Joueur complet","streak3":"Série de 3 jours","streak7":"Série de 7 jours"},"en":{"first":"First steps","hundred":"Century","perfect":"Flawless","explorer":"Explorer","regular":"Regular","veteran":"Veteran","level2":"Level 2","level3":"Level 3","level7":"Level 7","accurate":"Accuracy","arcade":"All-rounder","streak3":"3-day streak","streak7":"7-day streak"},"vi":{"first":"Bước đầu tiên","hundred":"Trăm câu hỏi","perfect":"Không sai sót","explorer":"Nhà thám hiểm","regular":"Chăm chỉ","veteran":"Cựu binh","level2":"Cấp độ 2","level3":"Cấp độ 3","level7":"Cấp độ 7","accurate":"Chính xác","arcade":"Người chơi toàn diện","streak3":"Chuỗi 3 ngày","streak7":"Chuỗi 7 ngày"},"zh-CN":{"first":"迈出第一步","hundred":"百题达人","perfect":"完美无误","explorer":"探索者","regular":"坚持不懈","veteran":"资深玩家","level2":"等级 2","level3":"等级 3","level7":"等级 7","accurate":"精准","arcade":"全能玩家","streak3":"连续学习 3 天","streak7":"连续学习 7 天"},"zh-TW":{"first":"踏出第一步","hundred":"百題達人","perfect":"完美無誤","explorer":"探索者","regular":"持之以恆","veteran":"資深玩家","level2":"等級 2","level3":"等級 3","level7":"等級 7","accurate":"精準","arcade":"全能玩家","streak3":"連續學習 3 天","streak7":"連續學習 7 天"},"ko":{"first":"첫걸음","hundred":"백 문제 달성","perfect":"완벽","explorer":"탐험가","regular":"꾸준함","veteran":"베테랑","level2":"레벨 2","level3":"레벨 3","level7":"레벨 7","accurate":"정확도","arcade":"올라운더","streak3":"3일 연속 학습","streak7":"7일 연속 학습"},"es":{"first":"Primeros pasos","hundred":"Centenario","perfect":"Impecable","explorer":"Explorador","regular":"Constante","veteran":"Veterano","level2":"Nivel 2","level3":"Nivel 3","level7":"Nivel 7","accurate":"Precisión","arcade":"Jugador completo","streak3":"Racha de 3 días","streak7":"Racha de 7 días"},"it":{"first":"Primi passi","hundred":"Centenario","perfect":"Senza errori","explorer":"Esploratore","regular":"Costante","veteran":"Veterano","level2":"Livello 2","level3":"Livello 3","level7":"Livello 7","accurate":"Precisione","arcade":"Giocatore completo","streak3":"Serie di 3 giorni","streak7":"Serie di 7 giorni"},"ne":{"first":"पहिलो पाइला","hundred":"सय प्रश्न","perfect":"पूर्ण सही","explorer":"अन्वेषक","regular":"नियमित","veteran":"अनुभवी","level2":"स्तर २","level3":"स्तर ३","level7":"स्तर ७","accurate":"शुद्धता","arcade":"बहुमुखी खेलाडी","streak3":"३ दिन लगातार","streak7":"७ दिन लगातार"},"my":{"first":"ပထမခြေလှမ်း","hundred":"မေးခွန်း ၁၀၀","perfect":"အမှားမရှိ","explorer":"စူးစမ်းသူ","regular":"ပုံမှန်လေ့လာသူ","veteran":"ကျွမ်းကျင်သူ","level2":"အဆင့် ၂","level3":"အဆင့် ၃","level7":"အဆင့် ၇","accurate":"တိကျမှု","arcade":"ဘက်စုံကစားသမား","streak3":"၃ ရက်ဆက်တိုက်","streak7":"၇ ရက်ဆက်တိုက်"},"be":{"first":"Першыя крокі","hundred":"Сто пытанняў","perfect":"Без памылак","explorer":"Даследчык","regular":"Старанны","veteran":"Ветэран","level2":"Узровень 2","level3":"Узровень 3","level7":"Узровень 7","accurate":"Дакладнасць","arcade":"Універсальны гулец","streak3":"3 дні запар","streak7":"7 дзён запар"}};
+function localizedBadge(badge){const dict=REWARD_BADGE_NAMES[state.lang]||REWARD_BADGE_NAMES.en;return {...badge,name:dict[badge.id]||badge.name};}
 function renderProfile(){
  const level=playerLevel();
  $("profile-heading").textContent="Fiche personnage";$("profile-intro").textContent="Ton personnage, tes récompenses et tes titres.";
  $("profile-name").textContent=player.name||"Apprenant";$("profile-level").textContent="Niveau "+level.level;$("profile-title").textContent=player.title||"Débutant";
  $("profile-xp-text").textContent=level.within+" / "+level.needed+" XP";$("profile-xp-bar").style.width=(level.within/level.needed*100)+"%";updateAvatar();
  const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
- const achievements=achievementList(),unlockedBadges=achievements.filter(x=>x.ok);
+ const achievements=achievementList().map(localizedBadge),unlockedBadges=achievements.filter(x=>x.ok);
  const count=$("achievement-count");if(count)count.textContent=unlockedBadges.length+" / "+achievements.length+" débloqués";
  $("achievement-gallery").innerHTML=achievements.map(x=>'<button type="button" class="achievement '+(x.ok?"earned":"locked")+(player.pinnedBadge===x.id?" pinned":"")+'" data-badge="'+esc(x.id)+'" '+(!x.ok?"disabled":"")+' aria-pressed="'+(player.pinnedBadge===x.id)+'"><span class="achievement-icon">'+esc(x.icon)+'</span><strong>'+esc(x.name)+'</strong><small>'+esc(x.desc)+'</small><em class="achievement-pin-state">'+(x.ok?(player.pinnedBadge===x.id?"Épinglé sur l’avatar":"Épingler sur l’avatar"):"À débloquer")+'</em></button>').join("");
  const titles=honoraryTitles(),unlockedTitles=titles.filter(x=>x.ok);
