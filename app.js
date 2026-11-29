@@ -850,7 +850,27 @@ const VOCABULARY_HINT_DEFINITIONS = {
   "水面の下へ入る。": {fr:"Descendre sous la surface de l’eau.", en:"To go beneath the surface of the water."},
   "水中で息ができなくなり、沈みそうになる。": {fr:"Être en difficulté dans l’eau, ne plus pouvoir respirer et risquer de couler.", en:"To be unable to breathe in water and be at risk of drowning."},
   "綱を手でしっかり握る。": {fr:"Saisir fermement une corde avec la main.", en:"To grip a rope firmly with one's hand."},
-  "魚を逃げないように取る。": {fr:"Capturer un poisson pour l’empêcher de s’échapper.", en:"To catch a fish so that it cannot escape."}
+  "魚を逃げないように取る。": {fr:"Capturer un poisson pour l’empêcher de s’échapper.", en:"To catch a fish so that it cannot escape."},
+  "釣り針などを使って魚を取る。": {fr:"Attraper un poisson à l’aide d’un hameçon ou d’un autre matériel de pêche.", en:"To catch a fish using a hook or other fishing equipment."},
+  "魚が網に絡まって、抜けられなくなる。": {fr:"Se dit d’un poisson qui se retrouve pris dans un filet et ne peut plus s’en dégager.", en:"For a fish to become entangled in a net and unable to get free."},
+  "シャワーの水を体に当てて洗う。": {fr:"Se laver en faisant couler l’eau de la douche sur son corps.", en:"To wash by letting shower water run over one's body."},
+  "光がまったくなく、非常に暗い部屋。": {fr:"Pièce extrêmement sombre, où il n’y a aucune lumière.", en:"A very dark room with no light at all."},
+  "服のボタンを留めた状態から外す。": {fr:"Défaire les boutons d’un vêtement.", en:"To unbutton a piece of clothing."},
+  "ロープを握って体を支える。": {fr:"S’agripper à une corde pour soutenir son corps.", en:"To hold onto a rope for support."},
+  "警察などに取り押さえられる。": {fr:"Être maîtrisé et arrêté par la police ou une autre autorité.", en:"To be apprehended or restrained by the police or another authority."},
+  "棚を上から吊り下げて設置する。": {fr:"Installer une étagère en la suspendant par le haut.", en:"To install a shelf by suspending it from above."},
+  "だましの手口にだまされる。": {fr:"Se faire tromper par une escroquerie ou une ruse.", en:"To fall for a scam or trick."},
+  "物を何かに掛けたり、絡ませたりする。": {fr:"Accrocher ou enchevêtrer un objet à quelque chose.", en:"To hook or snag something onto another object."},
+  "オールを使ってボートを進める。": {fr:"Faire avancer un bateau à l’aide de rames.", en:"To propel a boat using oars."},
+  "ボートが上下逆さまになる。": {fr:"Se dit d’un bateau qui se retourne, quille vers le haut.", en:"For a boat to capsize and turn upside down."},
+  "ボートがどこへ行ったか、現在どこにあるか。": {fr:"La direction prise par un bateau ou l’endroit où il se trouve actuellement.", en:"Where a boat has gone or where it is currently located."},
+  "船を岸に近づける。": {fr:"Amener un bateau tout près du rivage.", en:"To bring a boat close to shore."},
+  "ペダルを足で踏んで自転車を進める。": {fr:"Faire avancer un vélo en appuyant sur les pédales avec les pieds.", en:"To move a bicycle forward by pedaling."},
+  "物の上下や表裏を逆にする。": {fr:"Retourner un objet pour en inverser le haut et le bas ou l’endroit et l’envers.", en:"To turn something upside down or inside out."},
+  "どこにいるのか分からなくなること。": {fr:"Fait de ne plus savoir où se trouve une personne ou une chose.", en:"The state of not knowing where someone or something is."},
+  "サメがこちらの近くへ移動してくる。": {fr:"Un requin se déplace pour s’approcher de nous.", en:"A shark moves closer to us."},
+  "いろいろな場所へ行く。": {fr:"Se rendre dans différents endroits.", en:"To go to various places."},
+  "さまざまな場所。": {fr:"Différents endroits ; une variété de lieux.", en:"Various places; a range of locations."}
 };
 
 function localizedVocabularyDefinition(question){
