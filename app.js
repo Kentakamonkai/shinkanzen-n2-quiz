@@ -938,10 +938,36 @@ function renderScoreAccess(){
   const button=$("progress-score-btn");
   if(button)button.classList.toggle("hidden",count<10||!!state.completed);
 }
+const QUESTION_REPORT_UI={"vi":{"label":"Báo lỗi câu hỏi","prompt":"Hãy mô tả vấn đề bạn gặp phải trong câu hỏi này:","ok":"Đã gửi báo cáo. Cảm ơn bạn!","fail":"Không thể gửi báo cáo. Vui lòng thử lại sau."},"zh-CN":{"label":"报告题目问题","prompt":"请描述这道题存在的问题：","ok":"问题已提交，感谢反馈！","fail":"提交失败，请稍后重试。"},"zh-TW":{"label":"回報題目問題","prompt":"請描述這道題目的問題：","ok":"問題已送出，感謝回報！","fail":"無法送出，請稍後再試。"},"ko":{"label":"문항 오류 신고","prompt":"이 문항의 문제를 설명해 주세요:","ok":"신고가 접수되었습니다. 감사합니다!","fail":"신고를 전송하지 못했습니다. 나중에 다시 시도해 주세요."},"es":{"label":"Informar de un problema","prompt":"Describe el problema de esta pregunta:","ok":"Informe enviado. ¡Gracias!","fail":"No se pudo enviar. Inténtalo más tarde."},"it":{"label":"Segnala un problema","prompt":"Descrivi il problema di questa domanda:","ok":"Segnalazione inviata. Grazie!","fail":"Invio non riuscito. Riprova più tardi."},"ne":{"label":"प्रश्नको समस्या रिपोर्ट गर्नुहोस्","prompt":"यस प्रश्नमा भएको समस्या वर्णन गर्नुहोस्:","ok":"रिपोर्ट पठाइयो। धन्यवाद!","fail":"रिपोर्ट पठाउन सकिएन। पछि फेरि प्रयास गर्नुहोस्।"},"my":{"label":"မေးခွန်းပြဿနာကို တိုင်ကြားရန်","prompt":"ဤမေးခွန်းတွင် တွေ့ရသော ပြဿနာကို ဖော်ပြပါ။","ok":"တိုင်ကြားချက် ပေးပို့ပြီးပါပြီ။ ကျေးဇူးတင်ပါသည်။","fail":"မပို့နိုင်ပါ။ နောက်မှ ထပ်ကြိုးစားပါ။"},"fr":{"label":"Signaler un problème","prompt":"Décris le problème rencontré dans cette question :","ok":"Signalement envoyé. Merci !","fail":"Impossible d’envoyer le signalement. Réessaie plus tard."},"en":{"label":"Report a problem","prompt":"Describe the problem with this question:","ok":"Report sent. Thank you!","fail":"Could not send the report. Please try again later."},"be":{"label":"Паведаміць пра праблему","prompt":"Апішы праблему ў гэтым пытанні:","ok":"Паведамленне адпраўлена. Дзякуй!","fail":"Не ўдалося адправіць. Паспрабуй пазней."}};
+function reportCurrentQuestion(){
+  const question=current();if(!question)return;
+  const copy=QUESTION_REPORT_UI[state.lang]||QUESTION_REPORT_UI.en;
+  const details=window.prompt(copy.prompt);
+  if(details===null)return;
+  if(!details.trim()){window.alert(copy.prompt);return;}
+  const button=$("report-question-btn");if(button)button.disabled=true;
+  const index=state.order[state.index],selected=Object.prototype.hasOwnProperty.call(state.answers,state.index)?state.answers[state.index]:null;
+  const payload={
+    subject_id:state.subjectId||"grammar-n2",
+    question_key:(question._sourceSubject||"grammar")+":"+(question.id||question.grammar||question.translationIndex),
+    question_prompt:question.prompt||"",
+    question_choices:question.choices||[],
+    correct_answer:question.choices?.[question.answer]??"",
+    selected_answer:selected===null?"":(selected===-1?"(non répondu)":(question.choices?.[selected]??"")),
+    translation:localizedTranslation(question,question.translationIndex),
+    language:state.lang||"fr",
+    question_number:Number.isInteger(index)?index+1:null,
+    session_id:state.sessionId||"",
+    issue_details:details.trim(),
+    browser_info:navigator.userAgent||""
+  };
+  Promise.resolve(window.collectiveSync?.reportQuestion?.(payload)).then(ok=>window.alert(ok?copy.ok:copy.fail)).catch(()=>window.alert(copy.fail)).finally(()=>{if(button)button.disabled=false;});
+}
 function renderQuestion(){
   if(!state.order.length)return;
   const question=current(),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
   $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
+  const reportButton=$("report-question-btn");if(reportButton){const reportCopy=QUESTION_REPORT_UI[state.lang]||QUESTION_REPORT_UI.en;reportButton.title=reportCopy.label;reportButton.setAttribute("aria-label",reportCopy.label);reportButton.disabled=false;}
   $("question-kind").textContent=isVocabularyQuestion(question)?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].choose)||"Choisis le mot ou l’expression"):(question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation"));
   document.querySelectorAll('#screen-quiz [data-i18n="subjectName"]').forEach(el=>el.textContent=state.subjectId==="boss-mix"?"文法・語彙":(state.subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"語彙"):t("subjectName")));
   const jumpInput=$("jump-input");if(jumpInput)jumpInput.max=String(state.order.length);
@@ -1527,7 +1553,7 @@ function localizedTranslation(question,questionIndex){
     return t("translationUnavailable");
   }
   if(isVocabularyQuestion(question))return localizedVocabularyDefinition(question);
-  const index=Number.isInteger(questionIndex)?questionIndex:activeBank.questions.indexOf(question);
+  const index=Number.isInteger(question?.translationIndex)?question.translationIndex:(Number.isInteger(questionIndex)?questionIndex:activeBank.questions.indexOf(question));
   const bank=window.N2_QUESTION_TRANSLATIONS||{};
   const translated=bank[state.lang]&&bank[state.lang][index];
   return translated||t("translationUnavailable");
@@ -1818,6 +1844,7 @@ Object.entries(UI_PATCHES).forEach(([lang,translations])=>Object.assign(UI[lang]
 const UI_ACCESSIBILITY_PATCHES = {"vi":{"jumpInvalid":"Vui lòng nhập số từ 1 đến 100.","questionBankError":"Không thể tải bộ câu hỏi. Vui lòng tải lại trang.","homePandaAlt":"Chú gấu trúc pixel chào đón người học.","pandaAlt":"Nhân vật gấu trúc pixel."},"zh-CN":{"jumpInvalid":"请输入1到100之间的数字。","questionBankError":"题库无法使用，请重新加载页面。","homePandaAlt":"欢迎学习者的像素风熊猫。","pandaAlt":"像素风熊猫角色。"},"zh-TW":{"jumpInvalid":"請輸入1到100之間的數字。","questionBankError":"題庫無法使用，請重新載入頁面。","homePandaAlt":"歡迎學習者的像素風熊貓。","pandaAlt":"像素風熊貓角色。"},"ko":{"jumpInvalid":"1부터 100 사이의 숫자를 입력하세요.","questionBankError":"문제 은행을 불러올 수 없습니다. 페이지를 새로고침하세요.","homePandaAlt":"학습자를 반기는 픽셀 아트 판다.","pandaAlt":"픽셀 아트 판다 캐릭터."},"es":{"jumpInvalid":"Introduce un número del 1 al 100.","questionBankError":"No se puede cargar el banco de preguntas. Recarga la página.","homePandaAlt":"Panda pixelado que da la bienvenida a los estudiantes.","pandaAlt":"Personaje de panda en pixel art."},"it":{"jumpInvalid":"Inserisci un numero da 1 a 100.","questionBankError":"La banca dati delle domande non è disponibile. Ricarica la pagina.","homePandaAlt":"Panda in pixel art che dà il benvenuto agli studenti.","pandaAlt":"Mascotte panda in pixel art."},"ne":{"jumpInvalid":"कृपया १ देखि १०० सम्मको सङ्ख्या लेख्नुहोस्।","questionBankError":"प्रश्नहरूको सूची उपलब्ध छैन। कृपया पृष्ठ फेरि लोड गर्नुहोस्।","homePandaAlt":"विद्यार्थीहरूलाई स्वागत गर्ने पिक्सेल कला पाण्डा।","pandaAlt":"पिक्सेल कला पाण्डा पात्र।"},"my":{"jumpInvalid":"၁ မှ ၁၀၀ အတွင်း နံပါတ်တစ်ခု ထည့်ပါ။","questionBankError":"မေးခွန်းစာရင်းကို ဖွင့်မရပါ။ စာမျက်နှာကို ပြန်ဖွင့်ပါ။","homePandaAlt":"သင်ယူသူများကို ကြိုဆိုနေသော pixel art ပန်ဒါ။","pandaAlt":"Pixel art ပန်ဒါဇာတ်ကောင်။"},"fr":{"jumpInvalid":"Entre un numéro entre 1 et 100.","questionBankError":"La banque de questions est indisponible. Recharge la page.","homePandaAlt":"Petit panda en pixel art qui accueille les élèves.","pandaAlt":"Mascotte panda en pixel art."},"en":{"jumpInvalid":"Enter a number from 1 to 100.","questionBankError":"The question bank is unavailable. Please reload the page.","homePandaAlt":"Pixel-art panda welcoming learners.","pandaAlt":"Pixel-art panda mascot."},"be":{"jumpInvalid":"Увядзі лік ад 1 да 100.","questionBankError":"Банк пытанняў недаступны. Калі ласка, перазагрузі старонку.","homePandaAlt":"Панда ў піксельным стылі, якая вітае вучняў.","pandaAlt":"Панда-маскот у піксельным стылі."}};
 Object.entries(UI_ACCESSIBILITY_PATCHES).forEach(([lang,translations])=>Object.assign(UI[lang],translations));
 
+$("report-question-btn")?.addEventListener("click",reportCurrentQuestion);
 $("dashboard-language-select").value=localStorage.getItem(LANGUAGE_PREF_KEY)||"fr";
 setExperienceMode(getExperienceMode());
 translateUi();
