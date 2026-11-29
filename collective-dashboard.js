@@ -11,7 +11,7 @@
  function labels(){document.querySelectorAll("[data-collective]").forEach(el=>el.textContent=tr(el.dataset.collective))}
  function number(n){return (Number(n)||0).toLocaleString(language()==="ja"?"ja-JP":language()==="en"?"en-US":"fr-FR")}
  function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
- function questionName(key){const raw=String(key||"").replace(/^(grammar|vocabulary):/,"");for(const bank of [window.GRAMMAR_QUIZ_DATA,window.VOCABULARY_QUIZ_DATA]){const q=bank&&bank.questions&&bank.questions.find(x=>String(x.id||"")===raw);if(q)return q.grammar||q.term||q.word||q.name||raw}return raw}
+ function questionName(key){const match=String(key||"").match(/^(grammar|vocabulary):(.*)$/);const source=match?match[1]:"";const raw=match?match[2]:String(key||"");const banks=source==="vocabulary"?[window.VOCABULARY_QUIZ_DATA,window.GRAMMAR_QUIZ_DATA]:source==="grammar"?[window.GRAMMAR_QUIZ_DATA,window.VOCABULARY_QUIZ_DATA]:[window.GRAMMAR_QUIZ_DATA,window.VOCABULARY_QUIZ_DATA];for(const bank of banks){const q=bank&&bank.questions&&bank.questions.find(x=>String(x.id||"")===raw);if(q){const label=source==="vocabulary"?(q.term||q.word||q.name):(q.name||q.term||q.word);if(label)return label}}return raw}
  async function load(){
   labels();const status=$("collective-status"),stats=$("collective-stats"),weak=$("collective-weak-points");
   status.hidden=false;status.classList.remove("error");status.textContent=tr("loading");stats.hidden=true;
