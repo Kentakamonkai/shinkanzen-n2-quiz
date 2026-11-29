@@ -27,6 +27,7 @@
  function home(){
   const d=tr();$("kanji-range-grid").innerHTML=d.ranges.map((n,i)=>'<button type="button" class="kanji-range-option '+(selected.has(i)?"selected":"")+'" data-range="'+i+'"><strong>'+n+'</strong><small>'+range(i).length+" "+d.words+'</small><em>'+(selected.has(i)?"✓ "+d.selected:"＋ "+d.select)+'</em></button>').join("");
   $("kanji-range-grid").querySelectorAll("[data-range]").forEach(b=>b.onclick=()=>{const n=+b.dataset.range;selected.has(n)?selected.delete(n):selected.add(n);home()});
+  $("kanji-start-selected").textContent=d.start+" →";
   $("kanji-selection-count").textContent=selected.size+" "+d.blocks;
   $("kanji-start-selected").disabled=!selected.size||!rows().length;
   const p=load(),errors=rows().filter(x=>p[key(x)]&&p[key(x)].mistakes>0&&p[key(x)].stage!=="mastered"),mastered=rows().filter(x=>record(x).stage==="mastered");
@@ -43,8 +44,8 @@
   const quiz=$("kanji-quiz-view");quiz.querySelectorAll(".kanji-quiz-top,.kanji-progress-track,.kanji-flashcard,.kanji-quiz-foot").forEach(el=>el.hidden=false);const done=quiz.querySelector(".kanji-session-done");if(done)done.remove();view("quiz");next()
  }
  function next(){
-  if(!deck.length&&againQueue.length){deck.push(againQueue.shift().item)}
   if(!deck.length&&delayed.length){deck=delayed.splice(0).sort(()=>Math.random()-.5)}
+  if(!deck.length&&againQueue.length){deck=againQueue.splice(0).map(entry=>entry.item)}
   if(!deck.length){finish();return}
   current=deck.shift();
   againQueue.forEach(entry=>{entry.wait=Math.max(0,entry.wait-1)});
@@ -54,7 +55,7 @@
  function finish(){
   const quiz=$("kanji-quiz-view");quiz.querySelectorAll(".kanji-quiz-top,.kanji-progress-track,.kanji-flashcard,.kanji-quiz-foot").forEach(el=>el.hidden=true);
   let panel=quiz.querySelector(".kanji-session-done");if(!panel){panel=document.createElement("div");panel.className="kanji-panel kanji-session-done";quiz.appendChild(panel)}
-  panel.innerHTML='<p class="eyebrow">SESSION COMPLETE</p><h2>'+tr().done+'</h2><p>'+tr().doneText+'</p><strong>'+seen+' / '+total+'</strong><p><button id="kanji-finish-home" class="primary-btn" type="button">← 漢字を選ぶ</button></p>';
+  panel.innerHTML='<p class="eyebrow">SESSION COMPLETE</p><h2>'+tr().done+'</h2><p>'+tr().doneText+'</p><strong>'+seen+' / '+total+'</strong><p><button id="kanji-finish-home" class="primary-btn" type="button">← '+tr().select+'</button></p>';
   $("kanji-finish-home").onclick=()=>{view("home");home()};
  }
  function draw(){
