@@ -428,10 +428,10 @@ function renderProfile(){
  const titleCount=$("title-count");if(titleCount)titleCount.textContent=unlockedTitles.length+" / "+titles.length+" "+tr("titlesUnlockedCount");
  const featured=$("featured-title-card");
  if(featured&&selected){featured.className="featured-title-card "+selected.style;featured.innerHTML='<span class="featured-title-ornament" aria-hidden="true">'+esc(selected.ornament)+'</span><div class="featured-title-copy"><small>'+esc(tr("equippedTitleLabel"))+'</small><strong>'+esc(selected.displayName||selected.name)+'</strong><span>'+esc(selected.displayDesc||selected.desc)+'</span></div><span class="featured-title-seal" aria-hidden="true">称号</span>';}
- $("title-gallery").innerHTML=titles.map(x=>'<button type="button" class="title-chip '+x.style+' '+(x.ok?"unlocked":"locked")+(player.title===x.name?" selected":"")+'" data-title="'+esc(x.name)+'" '+(!x.ok?"disabled":"")+' aria-pressed="'+(player.title===x.name)+'" title="'+esc(x.displayDesc||x.desc)+'"><span class="title-chip-mark" aria-hidden="true">'+esc(x.ornament)+'</span><span class="title-chip-copy"><strong>'+esc(x.name)+'</strong><small>'+esc(x.desc)+'</small></span><span class="title-chip-state">'+(x.ok?(player.title===x.name?tr("titleEquipped"):tr("titleUnlocked")):tr("titleLocked"))+'</span></button>').join("");
+ $("title-gallery").innerHTML=titles.map(x=>'<button type="button" class="title-chip '+x.style+' '+(x.ok?"unlocked":"locked")+(player.title===x.name?" selected":"")+'" data-title="'+esc(x.name)+'" '+(!x.ok?"disabled":"")+' aria-pressed="'+(player.title===x.name)+'" title="'+esc(x.displayDesc||x.desc)+'"><span class="title-chip-mark" aria-hidden="true">'+esc(x.ornament)+'</span><span class="title-chip-copy"><strong>'+esc(x.displayName||x.name)+'</strong><small>'+esc(x.displayDesc||x.desc)+'</small></span><span class="title-chip-state">'+(x.ok?(player.title===x.name?tr("titleEquipped"):tr("titleUnlocked")):tr("titleLocked"))+'</span></button>').join("");
  const floating=document.getElementById("floating-player-avatar");if(floating){const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];floating.textContent=avatar.emoji;}
 }
-window.renderProfile=renderProfile;
+window.renderProfileV2=renderProfile;
 
 
 /* V2 interactions: mode explainer, countdown, player avatar and stats shortcut */
