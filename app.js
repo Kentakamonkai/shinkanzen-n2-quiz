@@ -410,7 +410,7 @@ function startSelectedMode(mode){
  if(activeMode==="vocabulary"){
    const bank=window.VOCABULARY_QUIZ_DATA;
    if(!bank||!Array.isArray(bank.questions)||!bank.questions.length){alert("Aucune question de vocabulaire disponible.");return;}
-   window.ACTIVE_QUIZ_DATA=bank;window.ACTIVE_VOCABULARY_CATEGORY="all";
+   window.ACTIVE_QUIZ_DATA=bank;window.ACTIVE_VOCABULARY_CATEGORY="all";state.vocabularyCategory="all";
    const lang=state.lang||$("language-select").value||"fr";
    window.ACTIVE_VOCABULARY_LABEL=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙";
    startSession("vocab-game",shuffle(bank.questions.map((_,i)=>i)).slice(0,50));return;
@@ -543,7 +543,7 @@ function renderSaves(){
   const categoryFallback={fr:{w1:"Semaine 1 uniquement",w2:"Semaine 2 uniquement",w3:"Semaine 3 uniquement",w12:"Semaines 1 + 2",w23:"Semaines 2 + 3",all:"Tout mélangé"},en:{w1:"Week 1 only",w2:"Week 2 only",w3:"Week 3 only",w12:"Weeks 1 + 2",w23:"Weeks 2 + 3",all:"All weeks mixed"}};
   const fallback=categoryFallback[state.lang]||categoryFallback.fr;
   const subjectOf=session=>session.subjectId==="vocabulary"?((categoryNames.subject)||"語彙"):"N2";
-  const subtypeOf=session=>session.subjectId==="vocabulary"?(fallback[categoryMap[session.vocabularyCategory||"all"]]||fallback.all):"";
+  const subtypeOf=session=>session.subjectId==="vocabulary"?(categoryNames.categories?.[session.vocabularyCategory||"all"]||fallback[categoryMap[session.vocabularyCategory||"all"]]||fallback.all):"";
   const typeOf=session=>subjectOf(session)+" · "+(modes[session.mode]||session.modeLabel||modes.classic);
   const categoryKey=session=>(session.subjectId||"grammar-n2")+"|"+(session.mode||"classic");
   const categoryTitle=session=>typeOf(session);
