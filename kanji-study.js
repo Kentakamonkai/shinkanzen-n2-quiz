@@ -54,7 +54,7 @@
   deck=active.filter(x=>!["hard","easy1"].includes(record(x).stage)).sort(()=>Math.random()-.5);
   delayed=active.filter(x=>["hard","easy1"].includes(record(x).stage)).sort(()=>Math.random()-.5);
   againQueue=[];seen=0;seenKeys=new Set();total=active.length;current=null;sessionReviewedKeys=new Set();sessionStartedAt=new Date().toISOString();sessionTotal=active.length;sessionType=type||"selected";sessionId="kanji-study-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);sessionItems=active.slice();sessionAnswers={};sessionMistakes=[];sessionFirstAnswers=new Set();
-  const quiz=$("kanji-quiz-view");quiz.querySelectorAll(".kanji-quiz-top,.kanji-progress-track,.kanji-flashcard,.kanji-quiz-foot").forEach(el=>el.hidden=false);const done=quiz.querySelector(".kanji-session-done");if(done)done.remove();view("quiz");next()
+  const quiz=$("kanji-quiz-view");quiz.querySelectorAll(".kanji-quiz-top,.kanji-progress-track,.kanji-flashcard,.kanji-quiz-foot").forEach(el=>el.hidden=false);const done=quiz.querySelector(".kanji-session-done");if(done)done.remove();view("quiz");saveStudySession(false);next()
  }
  function next(){
   if(current&&answered){sessionReviewedKeys.add(key(current));saveStudySession(false);}
@@ -109,7 +109,7 @@
   fb.innerHTML=(ok?tr().correct:wrongAttempt?tr().wrong:"")+'<span class="kanji-correct-answer">'+escapeHtml(answerWord)+'</span><small>'+escapeHtml(answerReading||"")+'</small>';
   $("kanji-answer-area").innerHTML="";
   if(wrongAttempt){$("kanji-next").classList.remove("hidden");return}
-  if(ok&&r.mistakes===0&&r.stage==="new"){r.stage="easy1";r.easyCount=1;put(current,r);delayed.push(current);$("kanji-next").classList.remove("hidden");return}
+  if(!writingMode&&ok&&r.mistakes===0&&r.stage==="new"){r.stage="easy1";r.easyCount=1;put(current,r);delayed.push(current);$("kanji-next").classList.remove("hidden");return}
   $("kanji-rating-area").className="kanji-rating-area";$("kanji-rating-area").innerHTML='<button data-rate="again">'+tr().again+'</button><button data-rate="hard">'+tr().hard+'</button><button data-rate="easy">'+tr().easy+'</button>';
   $("kanji-rating-area").querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>rate(b.dataset.rate));
  }
