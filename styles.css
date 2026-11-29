@@ -1002,7 +1002,7 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 /* Character identity redesign — editorial typography, collectible titles and avatar pins */
 .personalized-mode #screen-profile>.section-heading{margin-bottom:20px}
 .personalized-mode #screen-profile>.section-heading .eyebrow{letter-spacing:.22em;color:#9a7941}
-.personalized-mode #profile-heading{font-family:var(--display-font);font-size:clamp(32px,6vw,48px);font-weight:700;letter-spacing:-.035em;color:#1e2b3b}
+.personalized-mode #profile-heading{font-family:var(--display-font);font-size:clamp(32px,6vw,48px);font-weight:700;letter-spacing:-.035em;color:#f0d48b!important;text-shadow:0 2px 14px rgba(8,18,38,.35),0 0 1px #fff8; -webkit-text-fill-color:#f0d48b}
 .personalized-mode #profile-intro{font-size:13px;color:#7b8798}
 .character-hero{position:relative;isolation:isolate;margin:0 0 20px;padding:18px;border:1px solid #dce4ef;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 88% 12%,rgba(222,232,250,.85),transparent 32%),linear-gradient(135deg,#fff 0%,#f6f8fc 58%,#edf2fa 100%);box-shadow:0 18px 48px rgba(30,49,79,.09)}
 .character-hero:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-70px;bottom:-110px;border:1px solid rgba(95,122,163,.18);border-radius:50%;box-shadow:0 0 0 16px rgba(95,122,163,.035),0 0 0 34px rgba(95,122,163,.025)}
