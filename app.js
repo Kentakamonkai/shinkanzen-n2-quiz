@@ -368,55 +368,28 @@ function sessionSnapshot(session){
 function collectMistakeNotebook(completedOnly=false){
  const grouped=new Map();
  allSessions().filter(session=>!completedOnly||(session.completed&&session.experienceMode!=="classic")).forEach(session=>{
-  const bank=sessionQuizBank(session),previous=state,previousBank=window.ACTIVE_QUIZ_DATA;
-  try{
-   // Build mistakes directly from the saved answers. Do not rely on the
-   // result-screen calculation, which can omit in-progress session answers.
-   state={...session,lang:session.lang||previous.lang};
-   window.ACTIVE_QUIZ_DATA=bank;
-   const answers=session.answers&&typeof session.answers==="object"?session.answers:{};
-   const order=Array.isArray(session.order)&&session.order.length?session.order:bank.questions.map((_,index)=>index);
-   order.forEach((questionIndex,position)=>{
-    if(!Object.prototype.hasOwnProperty.call(answers,String(position)))return;
-    const raw=answers[position];
-    const selected=raw===-1||raw==="-1"?-1:Number(raw);
-    if(!Number.isInteger(selected)||selected< -1||selected>3)return;
-    const question=bank.questions[questionIndex]||bank.questions[position];
-    if(!question||selected===question.answer)return;
-    const missed={
-     position:position+1,
-     questionIndex:questionIndex,
-     prompt:question.prompt||"",
-     sentence:completedSentence(question),
-     wrong:selected===-1?null:(question.choices&&question.choices[selected]!=null?question.choices[selected]:null),
-     correct:question.choices&&question.choices[question.answer]!=null?question.choices[question.answer]:null,
-     grammar:question.grammar||question.term,
-     skipped:selected===-1,
-     why:questionExplanation(question),
-     translation:localizedTranslation(question,questionIndex)
-    };
-    const isKanji=session.subjectId==="kanji"||question._sourceSubject==="kanji"||question.kind==="kanji"||question.category==="kanji";
-    const isVocab=!isKanji&&(session.subjectId==="vocabulary"||isVocabularyQuestion(question));
-    const type=isKanji?"kanji":(isVocab?"vocabulary":"grammar");
-    const concept=type==="grammar"?(question.grammar||missed.grammar||question.term||question.id||"notion inconnue"):(type==="vocabulary"?(question.term||missed.grammar||question.id||"mot inconnu"):(question.kanji||question.character||question.term||question.id||"kanji inconnu"));
-    const key=type+":"+String(concept).normalize("NFKC").trim().toLocaleLowerCase();
-    let item=grouped.get(key);
-    if(!item){
-     const grammar=type==="grammar"?getGrammar(concept):null;
-     const detail=type==="grammar"?(grammar?.meaning||missed.why||""):(type==="vocabulary"?localizedVocabularyDefinition(question):(question.meaning||question.hint||""));
-     item={key,id:String(concept),type,title:type==="grammar"?(grammar?.name||String(concept)):String(concept),detail,form:grammar?.form||(type==="kanji"?(question.reading||question.kunyomi||question.onyomi||""):""),example:grammar?.example||"",count:0,sessions:new Set(),lastDate:"",lastWrong:null,lastCorrect:null,lastSentence:"",lastWhy:"",occurrences:[]};
-    }
-    item.count++;item.sessions.add(session.sessionId||session.createdAt||"session");
-    const date=session.createdAt||session.updatedAt||"";
-    if(!item.lastDate||new Date(date).getTime()>=new Date(item.lastDate).getTime()){
-     item.lastDate=date;item.lastWrong=missed.wrong;item.lastCorrect=missed.correct;item.lastSentence=missed.sentence||missed.prompt||"";item.lastWhy=missed.why||item.detail;
-    }
-    item.occurrences.push({sessionId:session.sessionId||"",date,wrong:missed.wrong,correct:missed.correct,sentence:missed.sentence||missed.prompt||"",skipped:!!missed.skipped});
-   });
-  }finally{
-   state=previous;
-   window.ACTIVE_QUIZ_DATA=previousBank;
-  }
+  const bank=sessionQuizBank(session),result=sessionSnapshot(session);
+  (result.missed||[]).forEach(missed=>{
+   const question=bank.questions[missed.questionIndex]||{};
+   const isKanji=session.subjectId==="kanji"||question._sourceSubject==="kanji"||question.kind==="kanji"||question.category==="kanji";
+   const isVocab=!isKanji&&(session.subjectId==="vocabulary"||isVocabularyQuestion(question));
+   const type=isKanji?"kanji":(isVocab?"vocabulary":"grammar");
+   const concept=type==="grammar"?(question.grammar||missed.grammar||question.term||question.id||"notion inconnue"):(type==="vocabulary"?(question.term||missed.grammar||question.id||"mot inconnu"):(question.kanji||question.character||question.term||question.id||"kanji inconnu"));
+   const key=type+":"+String(concept).normalize("NFKC").trim().toLocaleLowerCase();
+   let item=grouped.get(key);
+   if(!item){
+    const grammar=type==="grammar"?getGrammar(concept):null;
+    const detail=type==="grammar"?(grammar?.meaning||missed.why||""):(type==="vocabulary"?localizedVocabularyDefinition(question):(question.meaning||question.hint||""));
+    item={key,id:String(concept),type,title:type==="grammar"?(grammar?.name||String(concept)):String(concept),detail,form:grammar?.form||(type==="kanji"?(question.reading||question.kunyomi||question.onyomi||""):""),example:grammar?.example||"",count:0,sessions:new Set(),lastDate:"",lastWrong:null,lastCorrect:null,lastSentence:"",lastWhy:"",occurrences:[]};
+    grouped.set(key,item);
+   }
+   item.count++;item.sessions.add(session.sessionId||session.createdAt||"session");
+   const date=session.createdAt||session.updatedAt||"";
+   if(!item.lastDate||new Date(date).getTime()>=new Date(item.lastDate).getTime()){
+    item.lastDate=date;item.lastWrong=missed.wrong;item.lastCorrect=missed.correct;item.lastSentence=missed.sentence||missed.prompt||"";item.lastWhy=missed.why||item.detail;
+   }
+   item.occurrences.push({sessionId:session.sessionId||"",date,wrong:missed.wrong,correct:missed.correct,sentence:missed.sentence||missed.prompt||"",skipped:!!missed.skipped});
+  });
  });
  return Array.from(grouped.values()).map(item=>({...item,sessions:item.sessions.size})).sort((a,b)=>b.count-a.count||new Date(b.lastDate||0)-new Date(a.lastDate||0));
 }
