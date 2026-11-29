@@ -1358,7 +1358,7 @@ function calculateResults(){
     row.answered++;
     const isCorrect=selected===question.answer;
     if(isCorrect){score++;row.correct++;return;}
-    const errorKey=isVocabularyQuestion(question)?"vocab-"+(question.week||1)+"-"+(question.day||1):(question.grammar||question.term||"vocabulary");errors[errorKey]=(errors[errorKey]||0)+1;
+    const errorKey=isVocabularyQuestion(question)?(state.subjectId==="mixed"?"vocab-term-"+question.term:"vocab-"+(question.week||1)+"-"+(question.day||1)):(question.grammar||question.term||"vocabulary");errors[errorKey]=(errors[errorKey]||0)+1;
     missed.push({
       position:position+1,
       questionIndex:questionIndex,
@@ -1396,10 +1396,11 @@ function renderResult(result){
     return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(state.subjectId==="vocabulary"?"Semaine":t("chapterShort"))+' '+row.ch+'</strong><span>'+row.correct+'/'+row.answered+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div><small>'+escapeHtml(t("chapterAnswered"))+' '+row.answered+'/'+row.total+'</small></div>';
   }).join("");
   $("mistake-summary").innerHTML=result.errors.length?result.errors.slice(0,8).map(row=>{
-    if(state.subjectId==="vocabulary"||(state.subjectId==="mixed"&&String(row.id).startsWith("vocab-"))){
+    if(state.subjectId==="vocabulary"||(state.subjectId==="mixed"&&String(row.id).startsWith("vocab-term-"))){
       const bank=window.ACTIVE_QUIZ_DATA||window.VOCABULARY_QUIZ_DATA;
+      const term=state.subjectId==="mixed"?String(row.id).slice("vocab-term-".length):"";
       const parts=String(row.id).match(/^vocab-(\d+)-(\d+)$/);
-      const item=parts&&bank?bank.questions.find(question=>Number(question.week)===Number(parts[1])&&Number(question.day)===Number(parts[2])):null;
+      const item=state.subjectId==="mixed"?bank?.questions.find(question=>question.term===term):parts&&bank?bank.questions.find(question=>Number(question.week)===Number(parts[1])&&Number(question.day)===Number(parts[2])):null;
       const weeks={fr:"Semaine",en:"Week",vi:"Tuần","zh-CN":"第","zh-TW":"第",ko:"주차",es:"Semana",it:"Settimana",ne:"हप्ता",my:"အပတ်",be:"Тыдзень"};
       const days={fr:"jour",en:"day",vi:"ngày","zh-CN":"周","zh-TW":"週",ko:"일차",es:"día",it:"giorno",ne:"दिन",my:"ရက်",be:"дзень"};
       const lang=state.lang||"fr",week=item&&item.week,day=item&&item.day;
