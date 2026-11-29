@@ -530,6 +530,15 @@ function extraRewardStats(){
   subjectSessions[subject]=subset.length;
   subjectAnswers[subject]=subset.reduce((n,session)=>n+Object.keys(session.answers||{}).length,0);
  });
+ // Kanji study has its own review engine and local history rather than quiz-session records.
+ try{
+  const kanjiSessions=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");
+  const kanjiProgress=JSON.parse(localStorage.getItem("kanji-study-progress-v1")||"{}");
+  const reviewedFromHistory=Array.isArray(kanjiSessions)?kanjiSessions.reduce((n,item)=>n+Math.max(0,Number(item.reviewed)||0),0):0;
+  const reviewedFromProgress=Object.values(kanjiProgress||{}).filter(item=>item&&(Number(item.mistakes)>0||item.stage&&item.stage!=="new"||Number(item.easyCount)>0)).length;
+  subjectSessions.kanji=Math.max(subjectSessions.kanji,Array.isArray(kanjiSessions)?kanjiSessions.length:0,reviewedFromProgress>0?1:0);
+  subjectAnswers.kanji=Math.max(subjectAnswers.kanji,reviewedFromHistory,reviewedFromProgress);
+ }catch(error){}
  const modeSessions={};
  ["classic","boss","survival","smart","timed","vocab-game"].forEach(mode=>modeSessions[mode]=done.filter(session=>(session.mode||"classic")===mode).length);
  const days=new Set(done.map(s=>localDateKey(new Date(s.createdAt||s.updatedAt||Date.now()))));
