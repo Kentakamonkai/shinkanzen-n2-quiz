@@ -21,7 +21,32 @@
  function key(x){return x.id||x.__studyId||legacyKey(x)}
  function load(){try{return JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){return {}}}
  function record(x){const p=load();return p[key(x)]||p[legacyKey(x)]||{mistakes:0,stage:"new",easyCount:0}}
- function exampleContainsWord(x){if(!x.example)return true;const token=String(x.word||"").replace(/〜/g,"").replace(/\(お\)/g,"");return !!(token&&x.example.includes(token))}
+ function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+ function targetInExample(x){
+  const example=String(x.example||"");if(!example||!x.word)return null;
+  const word=String(x.word).replace(/〜/g,"").replace(/\(お\)/g,"");
+  const trailing=(word.match(/[ぁ-ゖー]+$/)||[""])[0],core=word.slice(0,word.length-trailing.length);
+  if(!core||!/[一-龯々]/.test(core))return null;
+  const start=example.indexOf(core);if(start<0)return null;
+  let end=start+core.length;
+  while(end<example.length&&/[ぁ-ゖー]/.test(example[end]))end++;
+  let reading=String(x.reading||"");
+  if(trailing&&reading.endsWith(trailing))reading=reading.slice(0,-trailing.length);
+  return {start,end,surface:example.slice(start,end),kana:reading+example.slice(start+core.length,end)};
+ }
+ function exampleContainsWord(x){if(!x.example)return true;const token=String(x.word||"").replace(/〜/g,"").replace(/\(お\)/g,"");return !!(token&&x.example.includes(token))}")}
+ function targetInExample(x){
+  const example=String(x.example||"");if(!example||!x.word)return null;
+  const word=String(x.word).replace(/〜/g,"").replace(/\(お\)/g,"");
+  const trailing=(word.match(/[ぁ-ゖー]+$/)||[""])[0],core=word.slice(0,word.length-trailing.length);
+  if(!core||!/[一-龯々]/.test(core))return null;
+  const match=example.match(new RegExp(escapeRegExp(core)+"[ぁ-ゖー]*"));
+  if(!match)return null;
+  let reading=String(x.reading||"");
+  if(trailing&&reading.endsWith(trailing))reading=reading.slice(0,-trailing.length);
+  return {start:match.index,end:match.index+match[0].length,surface:match[0],kana:reading+match[0].slice(core.length)};
+ }
+ function exampleContainsWord(x){if(!x.example)return true;const target=targetInExample(x);return !!(target&&target.surface===String(x.word||"").replace(/〜/g,"").replace(/\(お\)/g,""))}
  function put(x,r){const p=load();p[key(x)]=r;localStorage.setItem(STORE,JSON.stringify(p))}
  function range(i){return i===0?rows().filter(x=>x.step===1):rows().filter(x=>x.step===2&&x.number>=(i-1)*50+1&&x.number<=i*50)}
  function home(){
@@ -59,16 +84,24 @@
   $("kanji-finish-home").onclick=()=>{view("home");home()};
  }
  function draw(){
-  const x=current,contains=exampleContainsWord(x),d=tr();
+  const x=current,target=targetInExample(x),contains=exampleContainsWord(x),d=tr(),example=String(x.example||x.word||"");
   $("kanji-card-kanji").textContent=x.kanji;$("kanji-card-index").textContent=String(seen).padStart(2,"0");
-  $("kanji-card-prompt").textContent=contains?d.read:d.write;$("kanji-example").textContent=x.example||x.word;
+  $("kanji-card-prompt").textContent=contains?d.read:d.write;
+  if(target){
+   const before=escapeHtml(example.slice(0,target.start)),after=escapeHtml(example.slice(target.end)),shown=escapeHtml(contains?target.surface:target.kana);
+   $("kanji-example").innerHTML=before+'<mark class="kanji-target-word">'+shown+'</mark>'+after;
+  }else $("kanji-example").textContent=example;
   $("kanji-feedback").className="kanji-feedback hidden";$("kanji-rating-area").className="kanji-rating-area hidden";$("kanji-next").classList.add("hidden");
   $("kanji-progress-label").textContent=seen+" / "+total;$("kanji-progress-fill").style.width=(total?Math.min(100,seen/total*100):0)+"%";
   if(contains){$("kanji-answer-area").innerHTML='<div class="kanji-answer-row"><input id="kanji-reading-input" type="text" placeholder="ひらがな"><button id="kanji-check-answer" class="primary-btn" type="button">'+d.check+'</button></div>';$("kanji-check-answer").onclick=check;$("kanji-reading-input").onkeydown=e=>{if(e.key==="Enter")check()};$("kanji-reading-input").focus()}
   else{$("kanji-answer-area").innerHTML='<button id="kanji-reveal-answer" class="primary-btn" type="button">'+d.show+'</button>';$("kanji-reveal-answer").onclick=()=>reveal(false)}
  }
  function reveal(ok,wrongAttempt){
-  if(answered)return;answered=true;const r=record(current),fb=$("kanji-feedback");fb.className="kanji-feedback"+(ok?"":" is-wrong");fb.innerHTML=(ok?tr().correct:tr().wrong)+'<span class="kanji-correct-answer">'+current.word+'</span><small>'+(current.reading||"")+'</small>';$("kanji-answer-area").innerHTML="";
+  if(answered)return;answered=true;const r=record(current),fb=$("kanji-feedback"),target=targetInExample(current),writingMode=!exampleContainsWord(current);
+  const answerWord=writingMode&&target?target.surface:current.word,answerReading=writingMode&&target?target.kana:current.reading;
+  fb.className="kanji-feedback"+(wrongAttempt?" is-wrong":"");
+  fb.innerHTML=(ok?tr().correct:wrongAttempt?tr().wrong:"")+'<span class="kanji-correct-answer">'+escapeHtml(answerWord)+'</span><small>'+escapeHtml(answerReading||"")+'</small>';
+  $("kanji-answer-area").innerHTML="";
   if(wrongAttempt){$("kanji-next").classList.remove("hidden");return}
   if(ok&&r.mistakes===0&&r.stage==="new"){r.stage="easy1";r.easyCount=1;put(current,r);delayed.push(current);$("kanji-next").classList.remove("hidden");return}
   $("kanji-rating-area").className="kanji-rating-area";$("kanji-rating-area").innerHTML='<button data-rate="again">'+tr().again+'</button><button data-rate="hard">'+tr().hard+'</button><button data-rate="easy">'+tr().easy+'</button>';
@@ -76,7 +109,7 @@
  }
  function normalizeReading(value){return String(value||"").normalize("NFKC").replace(/\s/g,"").replace(/[ァ-ン]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60))}
  function check(){const v=normalizeReading($("kanji-reading-input").value);if(!v)return;const r=record(current);if(v===normalizeReading(current.reading))reveal(true);else{r.mistakes++;r.stage="again";put(current,r);againQueue.push({item:current,wait:10});reveal(false,true)}}
- function rate(v){const r=record(current);if(v==="again"){r.stage="again";againQueue.push({item:current,wait:10})}else if(v==="hard"){r.stage="hard";delayed.push(current)}else{r.easyCount=(r.easyCount||0)+1;if(r.easyCount>=2)r.stage="mastered";else{r.stage="easy1";delayed.push(current)}}put(current,r);$("kanji-rating-area").classList.add("hidden");$("kanji-next").classList.remove("hidden")}
+ function rate(v){const r=record(current);if(v==="again"){r.stage="again";againQueue.push({item:current,wait:10})}else if(v==="hard"){r.stage="hard";delayed.push(current)}else{r.easyCount=(r.easyCount||0)+1;if(r.easyCount>=2)r.stage="mastered";else{r.stage="easy1";delayed.push(current)}}put(current,r);$("kanji-rating-area").classList.add("hidden");next()}
  function mastered(){
   const list=rows().filter(x=>record(x).stage==="mastered");$("kanji-mastered-list").innerHTML=list.length?list.map(x=>'<div class="kanji-mastered-row"><div><strong>'+x.word+'</strong><small> · '+x.kanji+' · '+(x.example||"")+'</small></div><button data-reset="'+key(x)+'">'+tr().reset+'</button></div>').join(""):"<p>"+tr().empty+"</p>";
   $("kanji-mastered-list").querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{const x=list.find(y=>key(y)===b.dataset.reset);put(x,{mistakes:0,stage:"new",easyCount:0});mastered();home()});

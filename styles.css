@@ -1879,3 +1879,8 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .kanji-mastered-view>.secondary-btn{width:auto}
 .kanji-quiz-view.hidden,.kanji-mastered-view.hidden,.kanji-home-view.hidden{display:none!important}
 @media(max-width:680px){.kanji-range-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kanji-secondary-grid{grid-template-columns:1fr}.kanji-selection-footer{align-items:stretch;flex-direction:column}.kanji-selection-footer .primary-btn{width:100%}.kanji-hero-mark{font-size:5rem;padding:0}.kanji-flashcard{min-height:340px}.kanji-rating-area{grid-template-columns:1fr}.kanji-rating-area button{padding:.7rem}}
+
+
+/* Kanji prompt clarity and centered reveal action */
+.kanji-target-word{color:#a34d2e;text-decoration:underline;text-decoration-color:#c98b55;text-decoration-thickness:2px;text-underline-offset:.16em;background:rgba(224,169,111,.16);border-radius:5px;padding:0 .08em;font-weight:700;}
+#kanji-reveal-answer{display:block;width:auto;margin:0 auto;}
