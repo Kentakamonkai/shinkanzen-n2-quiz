@@ -1907,9 +1907,10 @@ function closeRestartDialog(){$("restart-dialog").classList.add("hidden");}
 function removeCurrentSession(){
   const id=state.sessionId;
   if(!id)return;
-  const sessions=loadSessions().filter(item=>item.sessionId!==id);
+  const deleted=loadSessions().find(item=>item.sessionId===id),sessions=loadSessions().filter(item=>item.sessionId!==id);
   localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji")));
-  renderSaves();
+  if(deleted?.subjectId==="kanji"){try{const history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");localStorage.setItem("kanji-study-sessions-v1",JSON.stringify(history.filter(item=>item.id!==id)));}catch(error){}}
+  renderSaves();renderProgress();renderMistakeNotebook(true);
 }
 $("restart-btn").addEventListener("click",openRestartDialog);
 $("restart-save").addEventListener("click",()=>{
