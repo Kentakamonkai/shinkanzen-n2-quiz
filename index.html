@@ -133,7 +133,7 @@
     <div class="game-grid">
       <button class="game-card" data-mode="boss" type="button"><span class="game-icon">♛</span><strong>Boss</strong><p data-onboarding="bossDesc">Un mélange aléatoire de grammaire N2 et de vocabulaire.</p><small data-onboarding="bossXp">Bonus de défi +15 XP</small></button>
       <button class="game-card" data-mode="survival" type="button"><span class="game-icon">∞</span><strong>Survival</strong><p data-onboarding="survivalDesc">Continue jusqu'à ta première erreur.</p><small data-onboarding="survivalXp">Série de bonnes réponses récompensée</small></button>
-      <button class="game-card" data-mode="smart" type="button" disabled aria-disabled="true"><span class="game-icon">◎</span><strong>Smart Review</strong><p data-onboarding="smartDesc">Travaille tes points faibles.</p><small id="dashboard-smart-status" data-onboarding="smartXp">Débloqué après 3 sessions et 30 réponses</small></button>
+      <button class="game-card" data-mode="smart" type="button"><span class="game-icon">◎</span><strong>Smart Review</strong><p data-onboarding="smartDesc">Travaille tes points faibles.</p><small id="dashboard-smart-status" data-onboarding="smartXp">Débloqué après 3 sessions et 30 réponses</small></button>
       <button class="game-card" data-mode="timed" type="button"><span class="game-icon">◷</span><strong>Time Attack</strong><p data-onboarding="timedDesc">5 minutes pour répondre au maximum de questions.</p><small data-onboarding="timedXp">Bonus de performance +15 XP</small></button>
     </div>
     <p class="xp-rule-note" data-onboarding="xpRule">+8 XP par bonne réponse · bonus selon le mode · aucun retrait pour les indices.</p>
@@ -156,7 +156,7 @@
     <button class="mode-card" data-mode="classic"><span class="mode-symbol">文</span><span><strong>Révision classique</strong><small>Les 100 questions des huit chapitres.</small></span><b>›</b></button>
     <button class="mode-card" data-mode="boss"><span class="mode-symbol">★</span><span><strong>Boss mode</strong><small>Un mélange aléatoire de toutes les notions de grammaire N2.</small></span><b>›</b></button>
     <button class="mode-card" data-mode="survival"><span class="mode-symbol">∞</span><span><strong>Survival</strong><small>Continue jusqu'à ta première erreur.</small></span><b>›</b></button>
-    <button class="mode-card" data-mode="smart" disabled aria-disabled="true"><span class="mode-symbol">◎</span><span><strong>Smart Review</strong><small id="smart-mode-description">Un entraînement ciblé sur tes points faibles.</small><b id="smart-lock">🔒</b></span></button>
+    <button class="mode-card" data-mode="smart" type="button"><span class="mode-symbol">◎</span><span><strong>Smart Review</strong><small id="smart-mode-description">Un entraînement ciblé sur tes points faibles.</small><b id="smart-lock">🔒</b></span></button>
     <button class="mode-card" data-mode="timed"><span class="mode-symbol">◷</span><span><strong>Time Attack</strong><small>5 minutes pour répondre au maximum de questions.</small></span><b>›</b></button>
   </div>
   <div class="sticky-actions"><button id="training-back" class="secondary-btn">Retour</button></div>
@@ -164,12 +164,12 @@
 
 <section id="screen-theme-betsu" class="screen app-page">
  <div class="section-heading"><p class="eyebrow">テーマ別 · 第1課〜第5課</p><h1 id="theme-heading">テーマ別</h1><p id="theme-intro" class="muted">Choisis une catégorie et un chapitre pour commencer.</p></div>
- <div id="theme-category-grid" class="subject-grid theme-category-grid"></div>
- <div id="theme-chapter-panel" class="theme-chapter-panel hidden"><h2 id="theme-category-title"></h2><p id="theme-category-note" class="muted"></p><div id="theme-chapter-grid" class="subject-grid"></div></div>
+ <div id="theme-category-grid" class="theme-category-grid"></div>
+ <div id="theme-chapter-panel" class="theme-chapter-panel hidden"><h2 id="theme-category-title"></h2><div class="theme-chapter-group"><div id="theme-chapter-grid" class="theme-chapter-grid"></div></div></div>
  <div id="theme-practice-panel" class="theme-practice-panel hidden"><div class="theme-question-meta"><span id="theme-question-count"></span><span id="theme-question-type"></span></div><div class="progress-track"><div id="theme-progress-fill"></div></div><article class="question-card theme-question-card"><p id="theme-question-prompt" class="theme-question-prompt"></p><div id="theme-question-extra"></div><div id="theme-answer-area"></div><div id="theme-feedback" class="feedback hidden"></div><div class="theme-practice-actions"><button id="theme-check" class="primary-btn" type="button"></button><button id="theme-next" class="primary-btn hidden" type="button"></button></div></article></div>
  <div class="sticky-actions"><button id="theme-back" class="secondary-btn" type="button"></button></div>
 </section>
-\n<section id="screen-progress" class="screen app-page">
+<section id="screen-progress" class="screen app-page">
   <div class="section-heading"><p class="eyebrow">TON PARCOURS</p><h1 id="progress-heading">Progression et stats</h1><p class="muted">Une vue claire de tes résultats par matière et de tes habitudes de révision.</p></div>
   <div id="progress-overview" class="progress-overview"></div>
   <section class="progress-panel"><h2>Résultats par matière</h2><div id="subject-stat-list" class="subject-stat-list"></div></section>
