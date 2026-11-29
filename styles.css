@@ -967,3 +967,8 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .sessions-flat-item .save-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .sessions-flat-item .save-actions button{min-height:36px}
 @media(max-width:580px){.sessions-category-grid{grid-template-columns:1fr}.sessions-flat-item>summary{gap:7px;padding:11px}.sessions-flat-item .save-summary-score{font-size:10px}}
+
+/* XP rules: short, scannable lines in the mini-game explanation */
+.game-xp-detail{white-space:pre-line;margin:14px 0 4px;padding:14px 16px;border:1px solid #e5edf7;border-radius:14px;background:#f6f9fd;color:#34445b!important;font-size:13px;line-height:1.75;font-weight:600}
+.game-explain-card #time-subject-wrap{margin-top:14px}
+.game-explain-card #time-subject-wrap label{font-size:13px}
