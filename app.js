@@ -245,7 +245,7 @@ const LANGUAGE_PREF_KEY="shinkanzenN2Language";
 let savedLanguagePreference="fr";
 try{const storedLanguage=localStorage.getItem(LANGUAGE_PREF_KEY);if(LANGS.includes(storedLanguage))savedLanguagePreference=storedLanguage;}catch(error){}
 let state = {lang:savedLanguagePreference,order:[],index:0,answers:{},usedFifty:{},paused:false};
-let savesUseJapanese = true;
+let savesUseJapanese = false;
 
 const SAVE_UI={
   ja:{locale:"ja-JP",eyebrow:"学習の記録",title:"保存した学習記録",description:"このブラウザに保存された学習履歴です。",empty:"まだ学習記録はありません。クイズを始めると、ここに自動で保存されます。",legacyDate:"以前のバージョンからの保存 · 日時不明",unknownDate:"保存日時不明",completed:"完了",inProgress:"学習中",questions:"問",answerCount:"回答済み",score:"得点",review:"復習ポイント",chapterPrefix:"第",chapterSuffix:"課",viewResults:"結果を見る",resume:"学習を再開",delete:"削除",deleteConfirm:"この学習記録を削除しますか？"},
@@ -278,7 +278,7 @@ Object.keys(SAVE_UI).forEach(lang=>{
   SAVE_UI[lang].viewDetails=SAVE_DETAILS_LABELS[lang]||SAVE_DETAILS_LABELS.fr;
   SAVE_UI[lang].group=SAVE_GROUP_LABELS[lang]||SAVE_GROUP_LABELS.fr;
 });
-function saveText(){return savesUseJapanese?SAVE_UI.ja:(SAVE_UI[state.lang]||SAVE_UI.ja);}
+function saveText(){return SAVE_UI[state.lang]||SAVE_UI.fr;}
 
 
 const FEEDBACK_I18N={"fr":{"link":"Avis","eyebrow":"VOTRE AVIS","title":"Avis et suggestions","intro":"Une erreur dans une question ? Une idée pour améliorer le site ? Vous pouvez me le signaler ici.","privacy":"Le site utilise Google Analytics pour mesurer les visites et la langue choisie. Google peut utiliser des identifiants de navigateur pour établir les statistiques de fréquentation.","back":"Retour au site"},"en":{"link":"Feedback","eyebrow":"YOUR FEEDBACK","title":"Feedback and suggestions","intro":"Found an error in a question or have an idea to improve the site? Let me know here.","privacy":"This site uses Google Analytics to measure visits and selected languages. Google may use browser identifiers to compile visitor statistics.","back":"Back to the site"},"vi":{"link":"Góp ý","eyebrow":"Ý KIẾN CỦA BẠN","title":"Góp ý và đề xuất","intro":"Bạn phát hiện lỗi trong câu hỏi hoặc có ý tưởng cải thiện trang web? Hãy gửi cho tôi tại đây.","privacy":"Trang web sử dụng Google Analytics để thống kê lượt truy cập và ngôn ngữ được chọn. Google có thể sử dụng mã định danh trình duyệt để lập thống kê.","back":"Quay lại trang web"},"zh-CN":{"link":"反馈","eyebrow":"您的反馈","title":"意见与建议","intro":"发现题目有错误，或有改进网站的想法？欢迎在这里告诉我。","privacy":"本网站使用 Google Analytics 统计访问量和所选语言。Google 可能会使用浏览器标识符来生成访问统计。","back":"返回网站"},"zh-TW":{"link":"意見回饋","eyebrow":"您的意見","title":"意見與建議","intro":"發現題目有錯誤，或有改善網站的想法嗎？歡迎在這裡告訴我。","privacy":"本網站使用 Google Analytics 統計造訪次數及所選語言。Google 可能會使用瀏覽器識別碼來產生造訪統計。","back":"返回網站"},"ko":{"link":"의견","eyebrow":"여러분의 의견","title":"의견 및 제안","intro":"문제에 오류가 있거나 사이트를 개선할 아이디어가 있나요? 여기에서 알려 주세요.","privacy":"이 사이트는 방문 횟수와 선택한 언어를 측정하기 위해 Google Analytics를 사용합니다. Google은 방문 통계를 위해 브라우저 식별자를 사용할 수 있습니다.","back":"사이트로 돌아가기"},"es":{"link":"Opiniones","eyebrow":"TU OPINIÓN","title":"Opiniones y sugerencias","intro":"¿Has encontrado un error en una pregunta o tienes una idea para mejorar la web? Cuéntamelo aquí.","privacy":"Este sitio utiliza Google Analytics para medir las visitas y los idiomas seleccionados. Google puede utilizar identificadores del navegador para elaborar estadísticas de visitas.","back":"Volver al sitio"},"it":{"link":"Feedback","eyebrow":"LA TUA OPINIONE","title":"Opinioni e suggerimenti","intro":"Hai trovato un errore in una domanda o hai un'idea per migliorare il sito? Segnalamelo qui.","privacy":"Questo sito utilizza Google Analytics per misurare le visite e le lingue selezionate. Google può utilizzare identificatori del browser per elaborare statistiche sulle visite.","back":"Torna al sito"},"ne":{"link":"सुझाव","eyebrow":"तपाईंको प्रतिक्रिया","title":"प्रतिक्रिया र सुझाव","intro":"प्रश्नमा त्रुटि भेट्नुभयो वा वेबसाइट सुधार गर्ने कुनै विचार छ? यहाँ जानकारी दिनुहोस्।","privacy":"यो वेबसाइटले भ्रमण र चयन गरिएको भाषा मापन गर्न Google Analytics प्रयोग गर्छ। Google ले भ्रमणसम्बन्धी तथ्याङ्क बनाउन ब्राउजर पहिचानकर्ता प्रयोग गर्न सक्छ।","back":"वेबसाइटमा फर्कनुहोस्"},"my":{"link":"အကြံပြုချက်","eyebrow":"သင့်အမြင်","title":"အကြံပြုချက်များ","intro":"မေးခွန်းတစ်ခုမှာ အမှားတွေ့ပါသလား၊ ဝဘ်ဆိုက်ကို ပိုကောင်းအောင်လုပ်ဖို့ အကြံရှိပါသလား။ ဒီမှာ ပြောပြနိုင်ပါတယ်။","privacy":"ဤဝဘ်ဆိုက်သည် လာရောက်ကြည့်ရှုမှုနှင့် ရွေးချယ်ထားသော ဘာသာစကားကို တိုင်းတာရန် Google Analytics ကို အသုံးပြုသည်။ Google သည် စာရင်းအင်းပြုလုပ်ရန် ဘရောက်ဇာအမှတ်အသားများကို အသုံးပြုနိုင်သည်။","back":"ဝဘ်ဆိုက်သို့ ပြန်သွားရန်"},"be":{"link":"Водгук","eyebrow":"ВАШ ВОДГУК","title":"Водгукі і прапановы","intro":"Знайшлі памылку ў пытанні або маеце ідэю, як палепшыць сайт? Напішыце тут.","privacy":"Сайт выкарыстоўвае Google Analytics для падліку наведванняў і выбраных моў. Google можа выкарыстоўваць ідэнтыфікатары браўзера для стварэння статыстыкі наведванняў.","back":"Вярнуцца на сайт"}};
@@ -394,7 +394,7 @@ function grantSessionRewards(){
  const s=state;if(!s.completed||!s.sessionId||s.experienceMode==="classic")return;
  const done=player.completed||[];if(done.includes(s.sessionId))return;
  const answered=Object.keys(s.answers||{}).length,correct=s.result?.score||0,mode=s.mode||"classic";
- const modeBonus={boss:15,smart:15,timed:correct>=Math.ceil(answered*.7)?15:0,survival:Math.min(20,Math.floor(correct/5)*2)}[mode]||0;
+ const modeBonus={boss:15,smart:15,timed:correct>=Math.ceil(answered*.7)?15:0,survival:Math.min(20,Math.floor(correct/5)*2),"vocab-game":0}[mode]||0;
  const completionBonus=answered>=10?5:0,perfectBonus=answered>=10&&correct===answered?10:0;
  // Clear parfait de Survival : les 100 questions dans l'ordre de la session, toutes justes.
  // Ce bonus exceptionnel de +100 XP est garanti et ne consomme pas le plafond quotidien standard.
@@ -406,8 +406,17 @@ function grantSessionRewards(){
 }
 function startTimeAttackClock(){if(modeTimer)clearInterval(modeTimer);if(!state.timeDeadline&&state.timeRemainingMs)state.timeDeadline=Date.now()+state.timeRemainingMs;modeTimer=setInterval(()=>{const remaining=Math.max(0,(state.timeDeadline||Date.now())-Date.now());const el=$("question-count");if(el)el.textContent="TIME ATTACK · "+Math.floor(remaining/60000)+":"+String(Math.ceil((remaining%60000)/1000)).padStart(2,"0");if(remaining<=0){clearInterval(modeTimer);modeTimer=null;finish();}},250);}
 function startSelectedMode(mode){
+ activeMode=mode||"classic";
+ if(activeMode==="vocabulary"){
+   const bank=window.VOCABULARY_QUIZ_DATA;
+   if(!bank||!Array.isArray(bank.questions)||!bank.questions.length){alert("Aucune question de vocabulaire disponible.");return;}
+   window.ACTIVE_QUIZ_DATA=bank;window.ACTIVE_VOCABULARY_CATEGORY="all";
+   const lang=state.lang||$("language-select").value||"fr";
+   window.ACTIVE_VOCABULARY_LABEL=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙";
+   startSession("vocab-game",shuffle(bank.questions.map((_,i)=>i)).slice(0,50));return;
+ }
  window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
- activeMode=mode||"classic";if(activeMode==="smart"&&!smartUnlocked()){alert("Smart Review se débloque après 3 sessions terminées et 30 réponses.");return;}
+ if(activeMode==="smart"&&!smartUnlocked()){alert("Smart Review se débloque après 3 sessions terminées et 30 réponses.");return;}
  if(activeMode==="smart"){const weak=getWeakGrammar();const subset=DATA.questions.map((q,i)=>weak.includes(q.grammar)?i:-1).filter(i=>i>=0);if(!subset.length){alert("Tes sessions ne révèlent pas encore de faiblesse suffisamment nette.");return;}startSession("smart",subset);return;}
  if(activeMode==="boss")startSession("boss",shuffle(DATA.questions.map((_,i)=>i)).slice(0,20));
  else if(activeMode==="timed")startSession("timed",shuffle(DATA.questions.map((_,i)=>i)).slice(0,10));
@@ -445,6 +454,7 @@ function translateUi(){
   const languageSelect=$("language-select");if(languageSelect)languageSelect.setAttribute("aria-label",t("languageLabel"));
   const disclaimer={fr:"Site amateur : des erreurs peuvent subsister.",en:"This is an amateur project; some errors may remain.",vi:"Đây là trang web do cá nhân thực hiện; có thể vẫn còn lỗi.", "zh-CN":"本网站为个人业余项目，内容可能存在错误。","zh-TW":"本網站為個人業餘專案，內容可能有誤。",ko:"이 사이트는 개인이 만든 비공식 사이트이며 오류가 있을 수 있습니다.",es:"Este es un sitio amateur; puede contener errores.",it:"Questo è un sito amatoriale; potrebbero esserci degli errori.",ne:"यो व्यक्तिगत रुचिमा बनाइएको साइट हो; यसमा त्रुटिहरू हुन सक्छन्।",my:"ဤဝဘ်ဆိုက်သည် ဝါသနာအရ ပြုလုပ်ထားခြင်းဖြစ်ပြီး အမှားများ ပါဝင်နိုင်သည်။",be:"Гэты сайт створаны аматарам, таму ў ім могуць быць памылкі."};
   const disclaimerNode=$("site-disclaimer");if(disclaimerNode)disclaimerNode.textContent=disclaimer[state.lang]||disclaimer.fr;
+  const vocabGame=document.querySelector('.game-card[data-mode="vocabulary"] strong');if(vocabGame)vocabGame.textContent=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"Vocabulaire";
   const homeButton=$("global-home-btn");if(homeButton)homeButton.setAttribute("aria-label",t("home"));
   const brandLink=document.querySelector(".brand");if(brandLink)brandLink.setAttribute("aria-label",t("home"));
   const homePanda=$("home-panda-image"),quizPanda=$("panda-image"),pausePanda=$("pause-panda-image");
@@ -495,45 +505,71 @@ function migrateLegacySave(){
 
 function renderSaves(){
   const host=$("sessions-list")||$("save-list");if(!host)return;
-  const labels=saveText(),groupLabels=labels.group||SAVE_GROUP_LABELS.fr;
+  const labels=saveText(),sessions=loadSessions();
+  const page={
+    fr:{title:"Sessions enregistrées",description:"Toutes tes sessions, avec leur type, leur sous-type et leurs résultats.",list:"Toutes les sessions",stats:"Statistiques par catégorie",completed:"terminées",active:"en cours",accuracy:"Réussite",empty:"Aucune session enregistrée pour le moment."},
+    en:{title:"Saved sessions",description:"All sessions, with their type, subtype and results.",list:"All sessions",stats:"Statistics by category",completed:"completed",active:"in progress",accuracy:"Accuracy",empty:"No saved sessions yet."},
+    vi:{title:"Phiên đã lưu",description:"Tất cả phiên học cùng loại, nội dung phụ và kết quả.",list:"Tất cả phiên học",stats:"Thống kê theo danh mục",completed:"đã hoàn thành",active:"đang học",accuracy:"Tỷ lệ đúng",empty:"Chưa có phiên học nào được lưu."},
+    "zh-CN":{title:"已保存的学习记录",description:"所有学习记录及其类型、子类型和成绩。",list:"全部记录",stats:"分类统计",completed:"已完成",active:"进行中",accuracy:"正确率",empty:"目前没有已保存的记录。"},
+    "zh-TW":{title:"已儲存的學習紀錄",description:"所有學習紀錄及其類型、子類型與成績。",list:"全部紀錄",stats:"分類統計",completed:"已完成",active:"進行中",accuracy:"正確率",empty:"目前沒有已儲存的紀錄。"},
+    ko:{title:"저장된 학습 기록",description:"모든 학습 기록의 유형, 세부 유형 및 결과입니다.",list:"전체 학습 기록",stats:"유형별 통계",completed:"완료",active:"진행 중",accuracy:"정답률",empty:"저장된 학습 기록이 없습니다."},
+    es:{title:"Sesiones guardadas",description:"Todas las sesiones, con su tipo, subtipo y resultados.",list:"Todas las sesiones",stats:"Estadísticas por categoría",completed:"completadas",active:"en curso",accuracy:"Aciertos",empty:"Todavía no hay sesiones guardadas."},
+    it:{title:"Sessioni salvate",description:"Tutte le sessioni, con tipo, sottotipo e risultati.",list:"Tutte le sessioni",stats:"Statistiche per categoria",completed:"completate",active:"in corso",accuracy:"Precisione",empty:"Non ci sono ancora sessioni salvate."},
+    ne:{title:"सुरक्षित सत्रहरू",description:"सबै सत्रका प्रकार, उपप्रकार र नतिजाहरू।",list:"सबै सत्रहरू",stats:"वर्गअनुसार तथ्याङ्क",completed:"पूरा",active:"जारी",accuracy:"सही उत्तर",empty:"अहिलेसम्म कुनै सत्र सुरक्षित गरिएको छैन।"},
+    my:{title:"သိမ်းဆည်းထားသော လေ့ကျင့်မှုများ",description:"လေ့ကျင့်မှုအမျိုးအစား၊ အမျိုးအစားခွဲနှင့် ရလဒ်များ။",list:"လေ့ကျင့်မှုအားလုံး",stats:"အမျိုးအစားအလိုက် စာရင်း",completed:"ပြီးဆုံး",active:"လုပ်ဆောင်ဆဲ",accuracy:"မှန်ကန်မှု",empty:"သိမ်းဆည်းထားသော လေ့ကျင့်မှု မရှိသေးပါ။"},
+    be:{title:"Захаваныя сесіі",description:"Усе сесіі з іх тыпам, падтыпам і вынікамі.",list:"Усе сесіі",stats:"Статыстыка па катэгорыях",completed:"завершана",active:"у працэсе",accuracy:"Дакладнасць",empty:"Пакуль няма захаваных сесій."}
+  }[state.lang]||{title:"Sessions enregistrées",description:"Toutes tes sessions.",list:"Toutes les sessions",stats:"Statistiques par catégorie",completed:"terminées",active:"en cours",accuracy:"Réussite",empty:"Aucune session enregistrée."};
   const eyebrow=$("save-section-eyebrow"),heading=$("save-section-title"),description=$("save-section-intro");
-  if(eyebrow)eyebrow.textContent=labels.eyebrow||SAVE_UI.ja.eyebrow;
-  if(heading)heading.textContent=labels.title;
-  if(description)description.textContent=labels.description;
-  const sessions=loadSessions();
-  if(!sessions.length){host.innerHTML='<p class="no-saves">'+escapeHtml(labels.empty)+'</p>';return;}
-  const groups=new Map();
-  sessions.forEach(session=>{const key=session.subjectId||"grammar-n2";if(!groups.has(key))groups.set(key,[]);groups.get(key).push(session);});
-  const chapterName=number=>labels.chapterPrefix+number+labels.chapterSuffix;
-  host.innerHTML=[...groups.entries()].map(([subjectId,items])=>{
-    const completedItems=items.filter(session=>session.completed&&session.result&&Number.isFinite(Number(session.result.score)));
-    const scores=completedItems.map(session=>Number(session.result.score));
-    const best=scores.length?Math.max(...scores):null;
-    const average=scores.length?Math.round(scores.reduce((sum,value)=>sum+value,0)/scores.length):null;
-    const subjectName=subjectId==="grammar-n2"?t("subjectName"):(subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"語彙"):(items.find(session=>session.subjectLabel)?.subjectLabel||groupLabels.subjectFallback+" · "+subjectId));
-    const cards=items.map(session=>{
-      const answered=Object.keys(session.answers||{}).length,completed=!!session.completed,result=sessionSnapshot(session);
-      const progress=Math.round(answered/Math.max(1,(session.order||[]).length||100)*100);
-      const fifties=Number.isFinite(session.fifties)?session.fifties:Object.keys(session.usedFifty||{}).filter(key=>session.usedFifty[key]).length;
-      const graph=result&&Array.isArray(result.chapters)?'<div class="save-mini-chart">'+result.chapters.map(row=>{
-        const pct=row.answered?row.correct/row.answered*100:0;
-        return '<div class="mini-chart-row"><span>'+escapeHtml(chapterName(row.ch))+'</span><i><b style="width:'+pct+'%"></b></i><small>'+row.correct+'/'+row.answered+'</small></div>';
-      }).join("")+'</div>':"";
-      const errors=result.missed.length?'<section class="save-error-details"><h4>'+pt("sessionsErrorTitle")+' · '+result.missed.length+'</h4>'+result.missed.map(item=>{const grammar=getGrammar(item.grammar)||{};const wrong=item.skipped?pt("sessionsNotAnswered"):(item.wrong==null?pt("sessionsUnavailable"):item.wrong);const correct=item.correct==null?pt("sessionsUnavailable"):item.correct;return '<article class="save-error-item"><div class="save-error-heading"><strong>'+pt("sessionsQuestion")+' '+item.position+'</strong><span>'+escapeHtml(grammar.name||item.grammar)+'</span></div><p class="save-error-prompt">'+rubyHtml(item.sentence||item.prompt)+'</p><p><b>'+pt("sessionsYourAnswer")+'</b> '+escapeHtml(wrong)+'</p><p><b>'+pt("sessionsCorrectAnswer")+'</b> '+escapeHtml(correct)+'</p><p class="save-error-why">'+escapeHtml(item.why||"")+'</p><small>'+escapeHtml(item.translation||"")+'</small></article>';}).join("")+'</section>':'<p class="save-review-note">'+pt("sessionsNoErrors")+'</p>';
-      const summary=completed?labels.completed+" · "+result.score+"/"+result.answered+" ("+result.accuracy+"%)":labels.inProgress+" · "+answered+"/"+((session.order||[]).length||100)+" "+pt("sessionsQuestions")+" · "+pt("sessionsProvisional")+" "+result.score+"/"+result.answered;
-      const details=completed
-        ?'<div class="save-completed-score'+(result&&Number(result.score)===100?' perfect-score':'')+'"><span>'+escapeHtml(labels.score)+'</span><strong>'+result.score+'<small>/'+result.answered+'</small></strong><em>50/50 · '+fifties+'</em></div>'+graph+errors
-        :'<div class="save-progress"><div><span>'+escapeHtml(labels.answerCount)+'</span><b>'+answered+'/'+((session.order||[]).length||100)+'</b></div><i><b style="width:'+progress+'%"></b></i><small>'+progress+'% · 50/50 · '+fifties+' · '+result.accuracy+'% '+pt("sessionsAccuracyProvisional")+'</small></div>'+errors;
-      const view='<button data-action="view-details" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.viewDetails||labels.viewResults)+'</button>';
-      const resume=completed?"":'<button data-action="resume" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.resume)+'</button>';
-      const scoreBadge='<span class="save-summary-score">'+result.score+'/'+result.answered+' · '+result.accuracy+'%</span>';
-      return '<details class="saved-session" data-save="'+escapeHtml(session.sessionId)+'"><summary><div class="save-summary-main"><strong>'+escapeHtml(dateLabel(session.createdAt))+'</strong><small>'+escapeHtml(summary)+'</small></div>'+scoreBadge+'<span class="save-summary-arrow">＋</span></summary><div class="save-session-body">'+details+'<div class="save-actions">'+view+resume+'<button class="delete-save" data-action="delete" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.delete)+'</button></div></div></details>';
-    }).join("");
-    const stats='<div class="save-subject-stats"><span>'+items.length+' '+escapeHtml(groupLabels.sessions)+'</span>'+
-      (best===null?'':'<span>'+escapeHtml(groupLabels.best)+' <strong>'+best+'/100</strong></span>')+
-      (average===null?'':'<span>'+escapeHtml(groupLabels.average)+' <strong>'+average+'/100</strong></span>')+'</div>';
-    return '<details class="save-subject-group"><summary class="save-subject-heading"><h3>'+escapeHtml(subjectName)+'</h3>'+stats+'<span class="save-subject-toggle" aria-hidden="true">⌄</span></summary><div class="save-subject-sessions">'+cards+'</div></details>';
+  if(eyebrow)eyebrow.textContent=labels.eyebrow||"Historique";
+  if(heading)heading.textContent=page.title;
+  if(description)description.textContent=page.description;
+  if(!sessions.length){host.innerHTML='<p class="no-saves">'+escapeHtml(page.empty)+'</p>';return;}
+  const modeNames={
+    fr:{classic:"Révision classique",boss:"Boss",survival:"Survival",smart:"Smart Review",timed:"Time Attack","vocab-game":"Mini-jeu"},
+    en:{classic:"Classic review",boss:"Boss",survival:"Survival",smart:"Smart Review",timed:"Time Attack","vocab-game":"Mini-game"},
+    vi:{classic:"Ôn tập",boss:"Boss",survival:"Sinh tồn",smart:"Ôn tập thông minh",timed:"Tăng tốc","vocab-game":"Trò chơi"},
+    "zh-CN":{classic:"常规复习",boss:"Boss模式",survival:"生存模式",smart:"智能复习",timed:"限时挑战","vocab-game":"小游戏"},
+    "zh-TW":{classic:"一般複習",boss:"Boss模式",survival:"生存模式",smart:"智慧複習",timed:"限時挑戰","vocab-game":"小遊戲"},
+    ko:{classic:"일반 복습",boss:"보스",survival:"서바이벌",smart:"스마트 복습",timed:"타임 어택","vocab-game":"미니 게임"},
+    es:{classic:"Repaso clásico",boss:"Boss",survival:"Supervivencia",smart:"Repaso inteligente",timed:"Contrarreloj","vocab-game":"Minijuego"},
+    it:{classic:"Ripasso classico",boss:"Boss",survival:"Sopravvivenza",smart:"Ripasso intelligente",timed:"A tempo","vocab-game":"Minigioco"},
+    ne:{classic:"सामान्य अभ्यास",boss:"बोस",survival:"सर्भाइभल",smart:"स्मार्ट अभ्यास",timed:"समय चुनौती","vocab-game":"मिनी खेल"},
+    my:{classic:"ပုံမှန်လေ့ကျင့်မှု",boss:"Boss",survival:"Survival",smart:"Smart Review",timed:"Time Attack","vocab-game":"မီနီဂိမ်း"},
+    be:{classic:"Звычайнае паўтарэнне",boss:"Бос",survival:"Выжыванне",smart:"Разумнае паўтарэнне",timed:"На час","vocab-game":"Міні-гульня"}
+  };
+  const modes=modeNames[state.lang]||modeNames.fr;
+  const categoryNames=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang])||{};
+  const categoryMap={w1:"w1",w2:"w2",w3:"w3",w12:"w12",w23:"w23",all:"all"};
+  const categoryFallback={fr:{w1:"Semaine 1 uniquement",w2:"Semaine 2 uniquement",w3:"Semaine 3 uniquement",w12:"Semaines 1 + 2",w23:"Semaines 2 + 3",all:"Tout mélangé"},en:{w1:"Week 1 only",w2:"Week 2 only",w3:"Week 3 only",w12:"Weeks 1 + 2",w23:"Weeks 2 + 3",all:"All weeks mixed"}};
+  const fallback=categoryFallback[state.lang]||categoryFallback.fr;
+  const subjectOf=session=>session.subjectId==="vocabulary"?((categoryNames.subject)||"語彙"):"N2";
+  const subtypeOf=session=>session.subjectId==="vocabulary"?(fallback[categoryMap[session.vocabularyCategory||"all"]]||fallback.all):"";
+  const typeOf=session=>subjectOf(session)+" · "+(modes[session.mode]||session.modeLabel||modes.classic);
+  const categoryKey=session=>(session.subjectId||"grammar-n2")+"|"+(session.mode||"classic");
+  const categoryTitle=session=>typeOf(session);
+  const stats=new Map();
+  sessions.forEach(session=>{
+    const key=categoryKey(session),snap=sessionSnapshot(session);
+    if(!stats.has(key))stats.set(key,{title:categoryTitle(session),total:0,completed:0,active:0,answers:0,correct:0});
+    const item=stats.get(key);item.total++;if(session.completed)item.completed++;else item.active++;
+    item.answers+=snap.answered;item.correct+=snap.score;
+  });
+  const summary='<section class="sessions-category-summary"><h2>'+escapeHtml(page.stats)+'</h2><div class="sessions-category-grid">'+[...stats.values()].map(item=>{
+    const pct=item.answers?Math.round(item.correct/item.answers*100):0;
+    return '<article class="sessions-category-card"><h3>'+escapeHtml(item.title)+'</h3><strong>'+item.total+' '+escapeHtml(labels.group?.sessions||"sessions")+'</strong><p>'+item.completed+' '+escapeHtml(page.completed)+' · '+item.active+' '+escapeHtml(page.active)+'</p><div class="subject-stat-track"><i style="width:'+pct+'%"></i></div><small>'+escapeHtml(page.accuracy)+' : '+pct+'% · '+item.correct+'/'+item.answers+'</small></article>';
+  }).join("")+'</div></section>';
+  const cards=sessions.map(session=>{
+    const snap=sessionSnapshot(session),answered=snap.answered,total=(session.order||[]).length||100;
+    const completed=!!session.completed,pct=answered?Math.round(answered/total*100):0;
+    const status=completed?labels.completed:labels.inProgress;
+    const subtype=subtypeOf(session);
+    const score=completed?snap.score+"/"+snap.answered+" · "+snap.accuracy+"%":snap.score+"/"+snap.answered+" · "+snap.accuracy+"%";
+    const buttons='<button data-action="view-details" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.viewDetails||labels.viewResults)+'</button>'+
+      (completed?"":'<button data-action="resume" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.resume)+'</button>')+
+      '<button class="delete-save" data-action="delete" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.delete)+'</button>';
+    return '<details class="saved-session sessions-flat-item"><summary><div class="save-summary-main"><strong>'+escapeHtml(dateLabel(session.createdAt))+'</strong><small>'+escapeHtml(typeOf(session))+(subtype?' · '+escapeHtml(subtype):'')+' · '+escapeHtml(status)+' · '+escapeHtml(answered+'/'+total)+'</small></div><span class="save-summary-score">'+escapeHtml(score)+'</span><span class="save-summary-arrow">＋</span></summary><div class="save-session-body"><div class="save-progress"><div><span>'+escapeHtml(labels.answerCount)+'</span><b>'+answered+'/'+total+'</b></div><i><b style="width:'+pct+'%"></b></i><small>'+escapeHtml(page.accuracy)+' · '+snap.accuracy+'% · 50/50 · '+Number(session.fifties||0)+'</small></div><div class="save-actions">'+buttons+'</div></div></details>';
   }).join("");
+  host.innerHTML=summary+'<section class="sessions-flat-list"><h2>'+escapeHtml(page.list)+'</h2>'+cards+'</section>';
 }
 function renderReview(){
   const chapters=Array.from({length:8},(_,i)=>i+1);
@@ -559,7 +595,7 @@ function startSession(mode="classic",customOrder=null){
   const vocabularyWeeks=({w1:[1],w2:[2],w3:[3],w12:[1,2],w23:[2,3],all:[1,2,3]})[previousVocabularyCategory]||[1,2,3];
   const vocabularyPool=isVocabulary?bank.questions.map((item,index)=>index).filter(index=>vocabularyWeeks.includes(bank.questions[index].week)):[];
   const lang=state.lang;
-  state={lang:lang,experienceMode:getExperienceMode(),subjectId:isVocabulary?"vocabulary":"grammar-n2",subjectLabel:isVocabulary?(window.ACTIVE_VOCABULARY_LABEL||((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙")):"文法 N2",order:customOrder||(isVocabulary?shuffle(vocabularyPool).slice(0,50):shuffle(bank.questions.map((item,index)=>index))),vocabularyCategory:isVocabulary?(window.ACTIVE_VOCABULARY_CATEGORY||"all"):null,mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  state={lang:lang,experienceMode:getExperienceMode(),subjectId:isVocabulary?"vocabulary":"grammar-n2",subjectLabel:isVocabulary?(window.ACTIVE_VOCABULARY_LABEL||((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙")):"文法 N2",order:customOrder||(isVocabulary?shuffle(vocabularyPool).slice(0,50):shuffle(bank.questions.map((item,index)=>index))),vocabularyCategory:isVocabulary?(window.ACTIVE_VOCABULARY_CATEGORY||"all"):null,mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack","vocab-game":"Mini-jeu vocabulaire"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   if(mode==="timed"){state.timeRemainingMs=300000;state.timeDeadline=Date.now()+state.timeRemainingMs;}
   saveSession();renderQuestion();screen("quiz");setMascot("neutral");
 }
@@ -1390,6 +1426,7 @@ $("subject-grammar").addEventListener("click",()=>{renderReview();screen("review
 $("subject-back").addEventListener("click",()=>screen("home"));
 $("back-subject").addEventListener("click",()=>screen("subject"));
 $("start-btn").addEventListener("click",startSession);
+$("review-start-top").addEventListener("click",startSession);
 $("next-btn").addEventListener("click",nextQuestion);
 $("fifty-btn").addEventListener("click",useFifty);
 $("dont-know-btn").addEventListener("click",()=>answer(-1));
