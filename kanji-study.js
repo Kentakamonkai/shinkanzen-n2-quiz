@@ -32,7 +32,13 @@
   $("kanji-start-errors").disabled=!errors.length;$("kanji-start-errors").textContent=errors.length?d.errors:d.zero;
  }
  function view(v){$("kanji-home-view").classList.toggle("hidden",v!=="home");$("kanji-quiz-view").classList.toggle("hidden",v!=="quiz");$("kanji-mastered-view").classList.toggle("hidden",v!=="mastered")}
- function begin(items){if(!items.length){alert(tr().noData);return}deck=items.slice().sort(()=>Math.random()-.5);delayed=[];seen=0;total=items.length;view("quiz");next()}
+ function begin(items){
+  const active=items.filter(x=>record(x).stage!=="mastered");
+  if(!active.length){alert(tr().noData);return}
+  deck=active.filter(x=>!["hard","easy1"].includes(record(x).stage)).sort(()=>Math.random()-.5);
+  delayed=active.filter(x=>["hard","easy1"].includes(record(x).stage)).sort(()=>Math.random()-.5);
+  seen=0;total=active.length;view("quiz");next()
+ }
  function next(){
   if(!deck.length&&delayed.length)deck=delayed.splice(0).sort(()=>Math.random()-.5);
   if(!deck.length){$("kanji-quiz-view").innerHTML='<div class="kanji-panel"><p class="eyebrow">SESSION COMPLETE</p><h2>'+tr().done+'</h2><p>'+tr().doneText+'</p><strong>'+seen+' / '+total+'</strong><button id="kanji-finish-home" class="primary-btn" type="button">← '+tr().all+'</button></div>';$("kanji-finish-home").onclick=()=>location.reload();return}
@@ -63,7 +69,7 @@
  function init(){
   if(!$("dashboard-kanji"))return;
   $("dashboard-kanji").onclick=()=>{selected.clear();home();view("home");screen("kanji-study")};
-  $("kanji-start-selected").onclick=()=>{const items=rows().filter(x=>Array.from(selected).some(i=>range(i).some(y=>key(y)===key(x))));if(items.length&&confirm(tr().ready(items.length)))begin(items)};
+  $("kanji-start-selected").onclick=()=>{const items=rows().filter(x=>record(x).stage!=="mastered"&&Array.from(selected).some(i=>range(i).some(y=>key(y)===key(x))));if(items.length&&confirm(tr().ready(items.length)))begin(items)};
   $("kanji-start-errors").onclick=()=>{const p=load();begin(rows().filter(x=>p[key(x)]&&p[key(x)].mistakes>0&&p[key(x)].stage!=="mastered"))};
   $("kanji-open-mastered").onclick=()=>{mastered();view("mastered")};$("kanji-mastered-back").onclick=()=>view("home");
   $("kanji-quit").onclick=()=>{if(confirm(tr().quit)){view("home");home()}};
