@@ -1300,7 +1300,8 @@ function renderResult(result){
   $("mistake-summary").innerHTML=result.errors.length?result.errors.slice(0,8).map(row=>{
     if(state.subjectId==="vocabulary"){
       const bank=window.ACTIVE_QUIZ_DATA||window.VOCABULARY_QUIZ_DATA;
-      const parts=String(row.id).match(/^vocab-(\\d+)-(\\d+)$/);\n      const item=parts&&bank?bank.questions.find(question=>Number(question.week)===Number(parts[1])&&Number(question.day)===Number(parts[2])):null;
+      const parts=String(row.id).match(/^vocab-(\d+)-(\d+)$/);
+      const item=parts&&bank?bank.questions.find(question=>Number(question.week)===Number(parts[1])&&Number(question.day)===Number(parts[2])):null;
       const weeks={fr:"Semaine",en:"Week",vi:"Tuần","zh-CN":"第","zh-TW":"第",ko:"주차",es:"Semana",it:"Settimana",ne:"हप्ता",my:"အပတ်",be:"Тыдзень"};
       const days={fr:"jour",en:"day",vi:"ngày","zh-CN":"周","zh-TW":"週",ko:"일차",es:"día",it:"giorno",ne:"दिन",my:"ရက်",be:"дзень"};
       const lang=state.lang||"fr",week=item&&item.week,day=item&&item.day;
