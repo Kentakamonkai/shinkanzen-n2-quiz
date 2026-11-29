@@ -321,7 +321,7 @@ function loadPlayer(){try{return {...PLAYER_DEFAULT,...JSON.parse(localStorage.g
 let player=loadPlayer(),activeMode="classic",modeTimer=null;
 function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}if(player.setupComplete&&window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"");}
 window.addEventListener("collective-sync-ready",()=>{if(player.setupComplete&&window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"");});
-function playerLevel(){let level=1,xp=Math.max(0,Number(player.xp)||0),needed=50;while(xp>=needed){xp-=needed;level++;needed=50+(level-1)*25;}return {level,within:xp,needed};}
+function playerLevel(){let level=1,xp=Math.max(0,Number(player.xp)||0),needed=15;while(xp>=needed){xp-=needed;level++;needed=15+(level-1)*2;}return {level,within:xp,needed};}
 function avatarMarkup(size="large"){
  const id=Number.isInteger(Number(player.avatarId))?Number(player.avatarId):4;
  const item=(window.AVATAR_CATALOG||[]).find(entry=>entry.id===id);
@@ -540,7 +540,7 @@ function renderMistakeNotebook(refresh=false){
  document.querySelectorAll("[data-mistake-nav]").forEach(node=>node.textContent=copy.nav);
  const topicHead=document.querySelector("[data-mistake-topic-head]"),errorHead=document.querySelector("[data-mistake-error-head]"),topicLabel=document.querySelector("[data-mistake-topic-label]"),errorLabel=document.querySelector("[data-mistake-error-label]");
  if(topicHead)topicHead.textContent=copy.reviewLabel;if(errorHead)errorHead.textContent=copy.totalLabel;if(topicLabel)topicLabel.textContent=copy.topics;if(errorLabel)errorLabel.textContent=copy.errors;
- const themeLabel=({fr:"Thématique",en:"Theme-based",vi:"Theo chủ đề","zh-CN":"主题分类","zh-TW":"主題分類",ko:"주제별",es:"Por tema",it:"Per tema",ne:"विषयअनुसार",my:"အကြောင်းအရာအလိုက်",be:"Тэматычныя"})[state.lang]||"テーマ別";
+ const themeLabel="テーマ別";
   const filterLabels={all:copy.all,grammar:copy.grammar,kanji:copy.kanji,vocabulary:copy.vocabulary,"theme-betsu":themeLabel};
  document.querySelectorAll("[data-mistake-filter]").forEach(button=>{const filter=button.dataset.mistakeFilter;button.textContent=filterLabels[filter]||filter;button.classList.toggle("active",filter===mistakeNotebookFilter);button.setAttribute("aria-pressed",String(filter===mistakeNotebookFilter));});
  if(search){search.placeholder=copy.search;search.setAttribute("aria-label",copy.search);}
@@ -852,10 +852,10 @@ function renderSaves(){
     if(!entries.length)return '<article class="sessions-category-card"><h3>'+escapeHtml(group.title)+'</h3><p>'+escapeHtml(page.empty)+'</p></article>';
     const total=entries.reduce((n,item)=>n+item.answers,0),correct=entries.reduce((n,item)=>n+item.correct,0),pct=total?Math.round(correct/total*100):0;
     const sessionCount=new Set(entries.flatMap(item=>[...item.sessions])).size;
-    return '<article class="sessions-category-card"><h3>'+escapeHtml(group.title)+'</h3><strong>'+sessionCount+' '+escapeHtml(labels.group?.sessions||"sessions")+'</strong><div class="sessions-category-subgroups">'+entries.map(item=>{
+    return '<details class="sessions-category-card"><summary><span class="sessions-category-heading"><h3>'+escapeHtml(group.title)+'</h3><small>'+sessionCount+' '+escapeHtml(labels.group?.sessions||"sessions")+'</small></span><strong>'+pct+'%</strong><span class="sessions-category-chevron" aria-hidden="true">⌄</span></summary><div class="sessions-category-content"><div class="sessions-category-subgroups">'+entries.map(item=>{
       const rate=item.answers?Math.round(item.correct/item.answers*100):0;
       return '<div class="sessions-category-subgroup"><h4>'+escapeHtml(item.title)+'</h4><p>'+item.sessions.size+' session(s) · '+item.completed+' '+escapeHtml(page.completed)+' · '+item.active+' '+escapeHtml(page.active)+'</p><div class="subject-stat-track"><i style="width:'+rate+'%"></i></div><small>'+escapeHtml(page.accuracy)+' : '+rate+'% · '+item.correct+'/'+item.answers+'</small></div>';
-    }).join("")+'</div><small class="sessions-category-total">'+escapeHtml(page.accuracy)+' globale : '+pct+'% · '+correct+'/'+total+'</small></article>';
+    }).join("")+'</div><small class="sessions-category-total">'+escapeHtml(page.accuracy)+' globale : '+pct+'% · '+correct+'/'+total+'</small></div></details>';
   }).join("")+'</div></section>';
   const cards=sessions.map(session=>{
     const snap=sessionSnapshot(session),answered=snap.answered,total=(session.order||[]).length||100;
