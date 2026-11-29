@@ -5,6 +5,7 @@
 
   let client = null;
   let identityPromise = null;
+  let lastNickname = null;
 
   function getClient() {
     if (client) return client;
@@ -95,6 +96,28 @@
     }
   }
 
+  async function setPlayerNickname(nickname) {
+    const clean = String(nickname || "").trim().slice(0, 18);
+    if (!clean || clean === lastNickname) return true;
+    try {
+      await ensureIdentity();
+      const response = await getClient().rpc("set_player_nickname", { p_nickname: clean });
+      if (response.error) throw response.error;
+      lastNickname = clean;
+      return true;
+    } catch (error) {
+      console.warn("[Collective sync] Nickname was not synced.", error);
+      return false;
+    }
+  }
+
+  async function getPlayerNicknames(adminCode) {
+    await ensureIdentity();
+    const response = await getClient().rpc("get_admin_player_nicknames", { p_admin_code: String(adminCode || "") });
+    if (response.error) throw response.error;
+    return Array.isArray(response.data) ? response.data : [];
+  }
+
   async function getOverview() {
     await ensureIdentity();
     const response = await getClient().rpc("get_group_overview");
@@ -132,6 +155,7 @@
   window.collectiveSync = {
     ready: ensureIdentity().then(function () {
       console.info("[Collective sync] Anonymous connection ready.");
+      window.dispatchEvent(new Event("collective-sync-ready"));
       return true;
     }).catch(function (error) {
       console.warn("[Collective sync] Connection unavailable; local study still works.", error);
@@ -143,6 +167,8 @@
     getWeakPoints: getWeakPoints,
     getSubjectStats: getSubjectStats,
     getDailyStats: getDailyStats,
-    getRecentActivity: getRecentActivity
+    getRecentActivity: getRecentActivity,
+    setPlayerNickname: setPlayerNickname,
+    getPlayerNicknames: getPlayerNicknames
   };
 })();

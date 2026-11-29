@@ -319,7 +319,8 @@ const PLAYER_KEY="n2-player-profile-v1";
 const PLAYER_DEFAULT={name:"Player",avatarId:4,xp:0,xpByDay:{},completed:[],earned:[],title:"Débutant",setupComplete:false};
 function loadPlayer(){try{return {...PLAYER_DEFAULT,...JSON.parse(localStorage.getItem(PLAYER_KEY)||"{}")};}catch(error){return {...PLAYER_DEFAULT};}}
 let player=loadPlayer(),activeMode="classic",modeTimer=null;
-function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}}
+function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}if(player.setupComplete&&window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"");}
+window.addEventListener("collective-sync-ready",()=>{if(player.setupComplete&&window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"");});
 function playerLevel(){let level=1,xp=Math.max(0,Number(player.xp)||0),needed=50;while(xp>=needed){xp-=needed;level++;needed=50+(level-1)*25;}return {level,within:xp,needed};}
 function avatarMarkup(size="large"){
  const id=Number.isInteger(Number(player.avatarId))?Number(player.avatarId):4;
@@ -339,8 +340,11 @@ function addExperience(amount){
  if(awarded>0)player.xp=(Number(player.xp)||0)+awarded;
  return awarded;
 }
+function awardThemeAnswerXP(){addExperience(1);savePlayer();renderDashboard();}
+
 function allSessions(){return loadSessions();}
 window.themeBetsuBridge={
+ awardAnswerXP:awardThemeAnswerXP,
  syncedAnswers:new Set(),syncedSessions:new Set(),
  save(payload){
   try{
@@ -374,16 +378,17 @@ window.themeBetsuBridge={
 };
 
 function completedSessions(){return allSessions().filter(s=>s.completed&&s.result&&s.experienceMode!=="classic");}
-function smartUnlocked(){return collectMistakeNotebook(false).some(item=>item.count>0);}
+function smartUnlocked(){return collectMistakeNotebook(false).filter(item=>item.count>=2).length>=3;}
 function smartTopicKey(session,question){
  const isKanji=session.subjectId==="kanji"||question._sourceSubject==="kanji"||question.kind==="kanji"||question.category==="kanji";
- const isVocab=!isKanji&&(session.subjectId==="vocabulary"||isVocabularyQuestion(question)||question._sourceSubject==="vocabulary");
+ const isVocab=!isKanji&&(session.subjectId==="vocabulary"||session.subjectId==="theme-betsu-vocab"||isVocabularyQuestion(question)||question._sourceSubject==="vocabulary"||question._sourceSubject==="theme-betsu-vocab");
  const type=isKanji?"kanji":(isVocab?"vocabulary":"grammar");
- const concept=type==="grammar"?(question.grammar||question.term||question.id||"notion inconnue"):(type==="vocabulary"?(question.term||question.id||"mot inconnu"):(question.kanji||question.character||question.term||question.id||"kanji inconnu"));
- return type+":"+String(concept).normalize("NFKC").trim().toLocaleLowerCase();
+ const concept=type==="grammar"?(question.grammarName||question.grammar||question.term||question.id||"notion inconnue"):(type==="vocabulary"?(question.term||question.id||"mot inconnu"):(question.kanji||question.character||question.term||question.prompt||question.id||"kanji inconnu"));
+ const sourceLabel=(String(session.subjectId||"").startsWith("theme-betsu-")||String(question._sourceSubject||"").startsWith("theme-betsu-"))?"テーマ別":((session.subjectId==="vocabulary"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="vocabulary"))?"語彙":((session.subjectId==="kanji"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="kanji"))?"漢字":"N2"));
+ return sourceLabel+":"+type+":"+String(concept).normalize("NFKC").trim().toLocaleLowerCase();
 }
 function createSmartReviewBank(){
- const weak=collectMistakeNotebook(false).filter(item=>item.count>0).sort((a,b)=>b.count-a.count).slice(0,5);
+ const weak=collectMistakeNotebook(false).filter(item=>item.count>=2).sort((a,b)=>b.count-a.count).slice(0,5);
  if(!weak.length)return null;
  const selected=new Set(weak.map(item=>item.key)),pool=[],seen=new Set();
  allSessions().forEach(session=>{
@@ -412,8 +417,9 @@ function renderDashboard(){
  const level=playerLevel();$("dashboard-greeting").textContent=player.name||"Player";const honor=$("dashboard-honorary-title");if(honor)honor.textContent=player.title||"Débutant";const notebookButton=$("dashboard-mistakes-btn"),notebookCopy=MISTAKE_NOTEBOOK_COPY[state.lang]||MISTAKE_NOTEBOOK_COPY.fr,frequentMistakesLabel=({fr:"Erreurs fréquentes",en:"Frequent mistakes",vi:"Lỗi thường gặp","zh-CN":"常见错误","zh-TW":"常見錯誤",ko:"자주 하는 실수",es:"Errores frecuentes",it:"Errori frequenti",ne:"बारम्बार हुने गल्तीहरू",my:"မကြာခဏမှားသောအချက်များ",be:"Частыя памылкі"})[state.lang]||"Frequent mistakes";if(notebookButton){const label=notebookButton.querySelector("span");if(label)label.textContent=frequentMistakesLabel;}document.querySelectorAll("[data-mistake-nav]").forEach(node=>node.textContent=notebookCopy.nav);
  updateMobileNavLabels();$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
  $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?(player.dailyMissionRewardAmount>0?"Défi terminé · +"+player.dailyMissionRewardAmount+" XP gagnés":"Défi terminé."):"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
+ renderSmartReviewStatus();
 }
-function renderSmartReviewStatus(){const ready=smartUnlocked(),count=collectMistakeNotebook(false).filter(item=>item.count>0).length;const lock=$("smart-lock"),desc=$("smart-mode-description"),status=$("dashboard-smart-status");if(lock)lock.textContent="›";if(desc)desc.textContent=ready?"25 questions ciblées sur tes thèmes les plus ratés.":"Les thèmes à revoir apparaîtront après tes premières erreurs.";if(status)status.textContent=ready?count+" thèmes à retravailler":"Disponible après tes premières erreurs.";}
+function renderSmartReviewStatus(){const repeated=collectMistakeNotebook(false).filter(item=>item.count>=2),ready=repeated.length>=3;const lock=$("smart-lock"),desc=$("smart-mode-description"),status=$("dashboard-smart-status");document.querySelectorAll("[data-mode=smart]").forEach(button=>{button.classList.toggle("is-locked",!ready);button.setAttribute("aria-disabled",String(!ready));});if(lock)lock.textContent=ready?"›":"🔒";if(desc)desc.textContent=ready?"25 questions ciblées sur tes thèmes les plus ratés.":"Débloqué après 3 notions ratées au moins deux fois chacune.";if(status)status.textContent=ready?repeated.length+" notions récurrentes à retravailler":"Verrouillé · 3 notions récurrentes requises.";}
 function renderTraining(){renderSmartReviewStatus();}
 function sessionQuizBank(session){
  if(String(session.subjectId||"").startsWith("theme-betsu-"))return {questions:Array.isArray(session.themeQuestionBank)?session.themeQuestionBank:[]};
@@ -440,7 +446,7 @@ function collectMistakeNotebook(completedOnly=false){
    const isVocab=!isKanji&&(isThemeVocab||session.subjectId==="vocabulary"||isVocabularyQuestion(question));
    const type=isKanji?"kanji":(isVocab?"vocabulary":"grammar");
    const concept=type==="grammar"?(question.grammarName||question.grammar||missed.grammar||question.term||question.id||"notion inconnue"):(type==="vocabulary"?(question.term||missed.grammar||question.id||"mot inconnu"):(question.kanji||question.character||question.term||question.prompt||question.id||"kanji inconnu"));
-   const sourceLabel=String(session.subjectId||"").startsWith("theme-betsu-")?"テーマ別":((session.subjectId==="vocabulary"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="vocabulary"))?"語彙":((session.subjectId==="kanji"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="kanji"))?"漢字":"N2"));
+   const sourceLabel=(String(session.subjectId||"").startsWith("theme-betsu-")||String(question._sourceSubject||"").startsWith("theme-betsu-"))?"テーマ別":((session.subjectId==="vocabulary"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="vocabulary"))?"語彙":((session.subjectId==="kanji"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="kanji"))?"漢字":"N2"));
    const key=sourceLabel+":"+type+":"+String(concept).normalize("NFKC").trim().toLocaleLowerCase();
    let item=grouped.get(key);
    if(!item){
@@ -608,7 +614,7 @@ function startTimeAttackClock(){if(modeTimer)clearInterval(modeTimer);if(!state.
 function startSelectedMode(mode){
  activeMode=mode||"classic";
  window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
- if(activeMode==="smart"){const smartBank=createSmartReviewBank();if(!smartBank){alert("Aucune erreur personnelle n’a encore été enregistrée. Termine une session avec quelques réponses incorrectes pour activer Smart Review.");return;}window.ACTIVE_QUIZ_DATA=smartBank;startSession("smart",shuffle(smartBank.questions.map((_,i)=>i)).slice(0,25));return;}
+ if(activeMode==="smart"){if(!smartUnlocked()){renderSmartReviewStatus();return;}const smartBank=createSmartReviewBank();if(!smartBank){alert("Aucune erreur personnelle n’a encore été enregistrée. Termine une session avec quelques réponses incorrectes pour activer Smart Review.");return;}window.ACTIVE_QUIZ_DATA=smartBank;startSession("smart",shuffle(smartBank.questions.map((_,i)=>i)).slice(0,25));return;}
  if(activeMode==="boss"){window.ACTIVE_QUIZ_DATA=BOSS_QUIZ_DATA;startSession("boss",shuffle(BOSS_QUIZ_DATA.questions.map((_,i)=>i)).slice(0,20));}
  else if(activeMode==="timed")startSession("timed",shuffle(DATA.questions.map((_,i)=>i)).slice(0,10));
  else startSession(activeMode,shuffle(DATA.questions.map((_,i)=>i)));
@@ -877,6 +883,7 @@ function answer(choice){
   const selected=Number(choice);
   if(!Number.isInteger(selected)||selected< -1||selected>3)return;
   state.answers[state.index]=selected;
+  if(state.mode==="classic"&&selected>=0){addExperience(1);savePlayer();}
   if(window.collectiveSync&&typeof window.collectiveSync.recordAnswer==="function"){
     void window.collectiveSync.recordAnswer(current(),selected,state);
   }
