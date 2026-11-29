@@ -526,12 +526,12 @@ function extraRewardStats(){
  };
  const subjectSessions={},subjectAnswers={};
  ["grammar","vocabulary","kanji","theme"].forEach(subject=>{
-  const subset=active.filter(session=>subjectMatch(session,subject));
+  const subset=done.filter(session=>subjectMatch(session,subject));
   subjectSessions[subject]=subset.length;
   subjectAnswers[subject]=subset.reduce((n,session)=>n+Object.keys(session.answers||{}).length,0);
  });
  const modeSessions={};
- ["classic","boss","survival","smart","timed","vocab-game"].forEach(mode=>modeSessions[mode]=active.filter(session=>(session.mode||"classic")===mode).length);
+ ["classic","boss","survival","smart","timed","vocab-game"].forEach(mode=>modeSessions[mode]=done.filter(session=>(session.mode||"classic")===mode).length);
  const days=new Set(done.map(s=>localDateKey(new Date(s.createdAt||s.updatedAt||Date.now()))));
  const perfect=done.filter(session=>{
   const count=Object.keys(session.answers||{}).length;
