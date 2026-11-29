@@ -473,6 +473,12 @@ function syncKanjiStudyRecord(record){
    if(!saved)kanjiSyncedSessions.delete(session.sessionId);
   }
  }).catch(error=>console.warn("[Kanji collective sync]",error));
+ if(session.completed){
+  const done=Array.isArray(player.completed)?player.completed:[];
+  if(!done.includes(session.sessionId)){const result=sessionSnapshot(session);addExperience(result.score);player.completed=[...done,session.sessionId];savePlayer();}
+ }
+ if($("screen-dashboard")?.classList.contains("active"))renderDashboard();
+ if($("screen-profile")?.classList.contains("active"))renderProfile();
 }
 window.kanjiStudyBridge={save:syncKanjiStudyRecord};
 window.addEventListener("kanji-study-session-saved",event=>syncKanjiStudyRecord(event.detail));
