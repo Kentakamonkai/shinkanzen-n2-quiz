@@ -716,8 +716,68 @@ const PANDA_VOCAB={
 "流暢":{reading:"りゅうちょう",meaning:{"fr":"qui parle couramment, avec aisance","vi":"nói trôi chảy, lưu loát","zh-CN":"流利","zh-TW":"流利","ko":"유창한","es":"que habla con fluidez","it":"che parla con scioltezza","ne":"धाराप्रवाह बोल्ने","my":"ချောမွေ့စွာ ပြောတတ်သော"}},
 "管理体制":{reading:"かんりたいせい",meaning:{"fr":"organisation de la gestion et du contrôle","vi":"hệ thống quản lý và kiểm soát","zh-CN":"管理制度","zh-TW":"管理體制","ko":"관리 체계","es":"sistema de gestión y control","it":"sistema di gestione e controllo","ne":"व्यवस्थापन तथा नियन्त्रण प्रणाली","my":"စီမံခန့်ခွဲမှုနှင့် ထိန်းချုပ်မှုစနစ်"}}
 };
+const VOCABULARY_HINT_DEFINITIONS = {
+  "物件の情報を載せて配る紙。": {fr:"Prospectus présentant les informations sur un logement, distribué aux passants.", en:"A leaflet distributed to share information about a property."},
+  "家賃を払って借りるアパート。": {fr:"Appartement que l’on loue en payant un loyer.", en:"An apartment rented in exchange for rent."},
+  "部屋を借りるために毎月払うお金。": {fr:"Somme versée chaque mois pour louer un logement.", en:"Money paid each month to rent a room or home."},
+  "建物の管理に使う費用。": {fr:"Frais destinés à l’entretien et à la gestion de l’immeuble.", en:"Fees used for the upkeep and management of a building."},
+  "お金を払う必要がないこと。": {fr:"Le fait de ne rien avoir à payer ; gratuité.", en:"The fact that no payment is required; being free of charge."},
+  "お金を払って利用すること。": {fr:"Le fait de devoir payer pour utiliser un service ou un bien.", en:"The fact that payment is required to use something."},
+  "集合住宅の一種。": {fr:"Type de logement collectif, généralement un immeuble d’appartements.", en:"A type of multi-unit residential building."},
+  "契約時に貸主へ預ける保証金。": {fr:"Dépôt de garantie versé au propriétaire lors de la signature du bail.", en:"A security deposit paid to the landlord when signing a lease."},
+  "部屋を借りる際に貸主へ支払う一時金。": {fr:"Somme forfaitaire non remboursable versée au propriétaire lors de la location (礼金).", en:"A non-refundable lump sum paid to the landlord when renting (key money)."},
+  "居室一つとダイニングキッチンがある間取り。": {fr:"Agencement comprenant une pièce principale et une cuisine-salle à manger (1DK).", en:"A layout with one room and a dining kitchen (1DK)."},
+  "居室二つとリビング・ダイニング・キッチンがある間取り。": {fr:"Agencement comprenant deux pièces et un séjour avec cuisine et salle à manger (2LDK).", en:"A layout with two rooms and a living-dining-kitchen area (2LDK)."},
+  "歩いて約5分かかる距離。": {fr:"Distance correspondant à environ cinq minutes de marche.", en:"A distance of about a five-minute walk."},
+  "三つの階がある建物。": {fr:"Bâtiment qui comporte trois étages.", en:"A building with three floors."},
+  "窓や部屋が南の方角を向いていること。": {fr:"Orientation d’une pièce ou de ses fenêtres vers le sud.", en:"A room or its windows facing south."},
+  "建築されてから10年が経過していること。": {fr:"Se dit d’un bâtiment construit il y a dix ans.", en:"A building that was constructed ten years ago."},
+  "自転車を置いておく場所。": {fr:"Emplacement prévu pour garer les vélos.", en:"A designated place to park bicycles."},
+  "空間が広く、ゆとりがある。": {fr:"Se dit d’un espace vaste et dégagé, où l’on ne se sent pas à l’étroit.", en:"Spacious, with plenty of room."},
+  "見渡したときの景色がよい。": {fr:"Se dit d’un endroit qui offre une belle vue.", en:"Having a pleasant view of the surroundings."},
+  "太陽の光がよく当たる。": {fr:"Se dit d’un lieu bien exposé au soleil.", en:"Receiving plenty of sunlight."},
+  "道を歩く人の数が多い。": {fr:"Se dit d’une rue où passent beaucoup de piétons.", en:"Having many pedestrians passing by."},
+  "集合住宅ではなく、独立した一戸の住宅。": {fr:"Maison individuelle, qui ne fait pas partie d’un immeuble collectif.", en:"A detached house rather than a unit in a shared building."},
+  "洗濯物を干すための設備や場所。": {fr:"Équipement ou espace permettant de faire sécher le linge.", en:"A facility or space for hanging laundry to dry."},
+  "浴槽やシャワーがある部屋。": {fr:"Pièce équipée d’une baignoire ou d’une douche.", en:"A room containing a bathtub or shower."},
+  "洗面台があり、顔や手を洗う場所。": {fr:"Pièce équipée d’un lavabo, où l’on se lave le visage et les mains.", en:"A room with a washbasin for washing one's face and hands."},
+  "家族と離れて一人で生活すること。": {fr:"Fait de vivre seul, séparément de sa famille.", en:"Living alone, apart from one's family."},
+  "一人で住むこと。": {fr:"Fait d’habiter seul.", en:"The act or state of living alone."},
+  "近くに住む人たちとの交流。": {fr:"Relations et échanges avec les personnes qui habitent à proximité.", en:"Interaction with people who live nearby."},
+  "人と関係を持ち、交流する。": {fr:"Entretenir une relation avec quelqu’un et fréquenter cette personne.", en:"To have a relationship with someone and interact with them."},
+  "友達と一緒に行動する。": {fr:"Accompagner un ami et passer du temps avec lui.", en:"To accompany a friend or spend time doing something with them."},
+  "引っ越しのために荷物をまとめて梱包する。": {fr:"Rassembler et emballer ses affaires en vue d’un déménagement.", en:"To pack one's belongings in preparation for moving."},
+  "地域のお知らせが載った板や書類を順番に隣家へ渡す。": {fr:"Faire circuler de voisin en voisin un tableau ou document contenant des informations locales.", en:"To pass a neighborhood notice board or document from one household to the next."},
+  "この近くの地域。": {fr:"Le quartier ou la zone située ici, à proximité.", en:"The area around this place."},
+  "この周辺・この近く。": {fr:"Les environs ; un endroit proche d’ici.", en:"The vicinity; somewhere nearby."},
+  "ちょうど正面の位置。": {fr:"Position située exactement devant quelque chose.", en:"The position directly in front of something."},
+  "すぐ後ろの位置。": {fr:"Position située juste derrière quelque chose.", en:"The position immediately behind something."},
+  "中央の位置。": {fr:"Position située au milieu ; le centre.", en:"The central position; the middle."},
+  "正面から少し右または左にずれた前方。": {fr:"Position située devant, légèrement décalée vers la droite ou la gauche.", en:"A position ahead and slightly to the right or left."},
+  "荷物を入れる厚い紙製の箱。": {fr:"Boîte en carton épais servant à transporter ou ranger des objets.", en:"A sturdy cardboard box used for carrying or storing things."},
+  "段ボール箱などを留める粘着テープ。": {fr:"Ruban adhésif utilisé notamment pour fermer les cartons.", en:"Adhesive tape, especially tape used to seal cardboard boxes."},
+  "ポリエチレンなどで作られた袋。": {fr:"Sac fabriqué notamment en polyéthylène.", en:"A bag made from polyethylene or a similar plastic."},
+  "店で会計後に商品を入れる袋。": {fr:"Sac dans lequel un magasin place les achats après le passage en caisse.", en:"A bag used by a shop to carry purchases after checkout."},
+  "卵や牛乳などを入れる容器。": {fr:"Emballage ou récipient destiné à contenir des produits comme les œufs ou le lait.", en:"A container or package for products such as eggs or milk."},
+  "肉などを載せて販売する浅い容器。": {fr:"Barquette peu profonde sur laquelle on présente notamment la viande à la vente.", en:"A shallow tray used to display and sell items such as meat."},
+  "瓶やペットボトルのふた。": {fr:"Bouchon ou couvercle d’une bouteille ou d’une bouteille en plastique.", en:"The lid or cap of a bottle or plastic drink bottle."},
+  "商品名や情報などを表示した紙・シール。": {fr:"Étiquette en papier ou autocollant indiquant le nom ou les informations d’un produit.", en:"A paper label or sticker displaying a product name or other information."},
+  "飲料などに使われるプラスチック製のボトル。": {fr:"Bouteille en plastique utilisée notamment pour les boissons.", en:"A plastic bottle commonly used for drinks."},
+  "古いものをやめて、新しいものを買う。": {fr:"Remplacer un objet ancien en achetant un nouvel exemplaire.", en:"To replace an old item by buying a new one."},
+  "電気を使って動く製品。": {fr:"Appareil ou produit qui fonctionne à l’électricité.", en:"A product or appliance that runs on electricity."},
+  "エネルギーの使用を少なくすること。": {fr:"Réduction de la quantité d’énergie consommée.", en:"Reducing the amount of energy used."},
+  "電気料金をできるだけ少なくする。": {fr:"Réduire autant que possible le montant de sa facture d’électricité.", en:"To reduce electricity costs as much as possible."},
+  "ごみが少しずつ増えて、そこに残る。": {fr:"Se dit des déchets qui s’accumulent progressivement.", en:"Waste gradually accumulating in a place."},
+  "資源として再利用できるよう回収に出す。": {fr:"Déposer un objet dans la filière de collecte afin qu’il soit recyclé.", en:"To put something out for collection so it can be recycled."},
+  "必要のない物を捨てたり、手放したりする。": {fr:"Se débarrasser des objets dont on n’a plus besoin.", en:"To dispose of or get rid of things one no longer needs."},
+  "種類ごとにごみを分ける。": {fr:"Trier les déchets selon leur catégorie.", en:"To sort waste by type."}
+};
+
 function localizedVocabularyDefinition(question){
   const term=String(question&&question.term||"");
+  const hint=String(question&&question.hint||"");
+  const hintEntry=VOCABULARY_HINT_DEFINITIONS[hint];
+  if(hintEntry&&hintEntry[state.lang])return hintEntry[state.lang];
   const entry=(typeof PANDA_VOCAB!=="undefined"&&PANDA_VOCAB[term])?PANDA_VOCAB[term]:null;
   if(entry&&entry.meaning&&entry.meaning[state.lang])return entry.meaning[state.lang];
   return VOCAB_DEFINITION_FALLBACK[state.lang]||VOCAB_DEFINITION_FALLBACK.fr;
