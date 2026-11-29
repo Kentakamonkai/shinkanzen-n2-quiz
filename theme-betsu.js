@@ -163,7 +163,7 @@ const USAGE_SENTENCES={
   "信じる": "彼は約束を守る人だから、私は彼の言葉を（　）。"
 };
 function makeQuestions(){
-if(category==="vocab"){const words=D.vocabulary.filter(x=>chapter===0||x[0]===chapter);return shuffle(words.map(w=>{const answer=w[1]==="それほど～ない"?"それほど":w[1].replace(/^～/,"");const choices=choiceSet(answer,words.filter(x=>x!==w).map(x=>x[1]==="それほど～ない"?"それほど":x[1].replace(/^～/,"")));return {type:"choice",prompt:USAGE_SENTENCES[w[1]],label:L().vocabBlankLabel,answer,choices};}));}
+if(category==="vocab"){const words=D.vocabulary.filter(x=>chapter===0||x[0]===chapter);return shuffle(words.map(w=>{const answer=w[1]==="それほど～ない"?"それほど":w[1].replace(/^～/,"");const choices=choiceSet(answer,words.filter(x=>x!==w).map(x=>x[1]==="それほど～ない"?"それほど":x[1].replace(/^～/,"")));return {type:"choice",prompt:USAGE_SENTENCES[w[1]],label:L().vocabBlankLabel,answer,choices,term:w[1],meaning:w[3]||""};}));}
 if(category==="grammar"){
 const gs=D.grammar.filter(x=>chapter===0||x[0]===chapter),out=[];
 gs.forEach(g=>{
@@ -191,8 +191,9 @@ function normalize(s){return String(s||"").normalize("NFKC").replace(/[\s、。�
 function check(){if(checked)return;const q=questions[pos];let value="";if(q.type==="text"){value=$("theme-text-answer").value.trim();if(!value){$("theme-feedback").textContent=L().empty;$("theme-feedback").className="feedback";return;}}else{const active=document.querySelector(".theme-option.selected");if(!active)return;value=q.choices[Number(active.dataset.themeOption)];}
 const ok=normalize(value)===normalize(q.answer);if(ok)correct++;checked=true;
 const bankQuestion=themeBank[pos];if(q.type==="text"){bankQuestion.choices=[q.answer,value,"",""];bankQuestion.answer=0;themeAnswers[pos]=ok?0:1;}else{bankQuestion.choices=q.choices.slice();bankQuestion.answer=q.choices.indexOf(q.answer);themeAnswers[pos]=q.choices.indexOf(value);}
-$("theme-feedback").className="feedback "+(ok?"correct":"incorrect");const localized=typeof q.translations==="object"?(q.translations[lang()]||q.translations.fr):q.translation;
-$("theme-feedback").innerHTML="<strong>"+esc((ok?L().correct:L().wrong)+" "+L().answer+" : "+q.answer)+"</strong>"+(localized?"<p class=\"theme-sentence-translation\">"+esc(localized)+"</p>":(q.meaning?"<p class=\"theme-sentence-translation\">"+esc(q.meaning)+"</p>":""));
+$("theme-feedback").className="feedback "+(ok?"correct":"incorrect");const localized=typeof q.translations==="object"?(q.translations[lang()]||""):q.translation;
+const frenchGloss=lang()==="fr"&&q.meaning?q.meaning:"";
+$("theme-feedback").innerHTML="<strong>"+esc((ok?L().correct:L().wrong)+" "+L().answer+" : "+q.answer)+"</strong>"+(localized?"<p class=\"theme-sentence-translation\">"+esc(localized)+"</p>":(frenchGloss?"<p class=\"theme-sentence-translation\">"+esc(frenchGloss)+"</p>":""));
 if(q.type==="choice")document.querySelectorAll(".theme-option").forEach(b=>{b.disabled=true;if(b.textContent===q.answer)b.classList.add("is-correct");if(b.classList.contains("selected")&&!ok)b.classList.add("is-incorrect");});else{$("theme-text-answer").disabled=true;$("theme-text-answer").classList.toggle("is-incorrect",!ok);$("theme-text-answer").classList.toggle("is-correct",ok);}
 persistThemeSession(false);$("theme-check").classList.add("hidden");$("theme-next").classList.remove("hidden");$("theme-next").textContent=pos===questions.length-1?L().finish:L().next;}
 function persistThemeSession(completed){
