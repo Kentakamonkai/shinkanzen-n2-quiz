@@ -41,7 +41,7 @@
     grid.querySelectorAll("[data-vocab-category]").forEach(button=>button.addEventListener("click",()=>{
       const category=categories.find(c=>c.id===button.dataset.vocabCategory);
       const pool=data.questions.map((q,index)=>({q,index})).filter(item=>category.weeks.includes(item.q.week)).map(item=>item.index);
-      window.ACTIVE_QUIZ_DATA=data;window.ACTIVE_VOCABULARY_LABEL=l[categories.find(c=>c.id===category.id).label];window.ACTIVE_VOCABULARY_CATEGORY=category.id;
+      window.ACTIVE_QUIZ_DATA=data;window.ACTIVE_VOCABULARY_LABEL=l.subject;window.ACTIVE_VOCABULARY_CATEGORY=category.id;
       const selector=document.getElementById("language-select");if(selector)window.ACTIVE_VOCABULARY_LANGUAGE=selector.value||"fr";
       startSession("classic",shuffle(pool).slice(0,50));
     }));
