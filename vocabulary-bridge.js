@@ -65,9 +65,9 @@
     const days=[1,2,3,4,5,6];
     dayGrid.innerHTML='<div class="section-heading"><h2>'+weekTitles[selectedWeek]+'</h2><p class="muted">'+l[0]+' '+selectedWeek+'</p></div>'+
       '<button class="primary-btn" type="button" data-vocab-start-week="'+selectedWeek+'">'+l[2]+'</button>'+
-      '<div class="review-list">'+days.map(d=>{
+      '<div class="subject-grid">'+days.map(d=>{
         const count=data.questions.filter(q=>q.week===selectedWeek&&q.day===d).length;
-        return '<button class="review-card" type="button" data-vocab-day="'+d+'"><span class="review-number">'+String(d).padStart(2,"0")+'</span><span class="review-copy"><strong>'+l[1]+' '+d+' · '+dayTitles[selectedWeek+"-"+d]+'</strong><small>'+count+' questions</small></span><span>→</span></button>';
+        return '<button class="subject-card vocab-day-card" type="button" data-vocab-day="'+d+'"><span class="subject-icon"><b>'+String(d).padStart(2,"0")+'</b><span>日</span></span><span class="subject-copy"><strong>'+l[1]+' '+d+' · '+dayTitles[selectedWeek+"-"+d]+'</strong><small>'+count+' questions</small></span><span class="subject-arrow">→</span></button>';
       }).join("")+'</div>';
   }
   document.getElementById("subject-vocabulary")?.addEventListener("click",()=>{
