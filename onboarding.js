@@ -228,7 +228,7 @@ function applyOnboardingTranslations(){
  const profileLevel=$("profile-level");if(profileLevel)profileLevel.textContent=tr("levelLabel")+" "+playerLevel().level;
  const profileTitle=$("profile-title");if(profileTitle&&player.title==="Débutant")profileTitle.textContent=tr("defaultTitle");
  const progressHeadings=document.querySelectorAll("#screen-progress .progress-panel h2");[pageText("progressSubjects"),pageText("progressModes"),pageText("progressChapters")].forEach((value,i)=>{if(progressHeadings[i])progressHeadings[i].textContent=value;});
- const profileHeadings=document.querySelectorAll("#screen-profile .progress-panel h2");if(profileHeadings[1])profileHeadings[1].textContent=tr("badgesLabel");if(profileHeadings[2])profileHeadings[2].textContent=tr("titlesLabel");
+ const badgesHeading=document.querySelector("#screen-profile .badge-panel .profile-collapsible-summary h2");if(badgesHeading)badgesHeading.textContent=tr("badgesLabel");const titlesHeading=document.querySelector("#screen-profile .title-honors-panel .profile-collapsible-summary h2");if(titlesHeading)titlesHeading.textContent=tr("titlesLabel");
  const stats=document.querySelectorAll("#progress-overview .progress-stats article small");[tr("sessionsLabel"),tr("accuracyLabel"),tr("answersLabel")].forEach((v,i)=>{if(stats[i])stats[i].textContent=v;});
  const smartGame=document.querySelector('.game-card[data-mode="smart"]');if(smartGame)smartGame.disabled=false;
   const modeCards=document.querySelectorAll(".mode-card");const modeTexts={classic:[tr("revisionTitle"),tr("classicTrainingDesc")],boss:["Boss",tr("bossDesc")],survival:["Survival",tr("survivalDesc")],smart:["Smart Review",smartUnlocked()?tr("smartDesc"):tr("smartLocked")],timed:["Time Attack",tr("timedDesc")]};
