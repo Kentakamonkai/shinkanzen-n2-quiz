@@ -229,6 +229,7 @@ function applyOnboardingTranslations(){
  const profileHeadings=document.querySelectorAll("#screen-profile .progress-panel h2");if(profileHeadings[1])profileHeadings[1].textContent=tr("badgesLabel");if(profileHeadings[2])profileHeadings[2].textContent=tr("titlesLabel");
  const stats=document.querySelectorAll("#progress-overview .progress-stats article small");[tr("sessionsLabel"),tr("accuracyLabel"),tr("answersLabel")].forEach((v,i)=>{if(stats[i])stats[i].textContent=v;});
  const smartGame=document.querySelector('.game-card[data-mode="smart"]');if(smartGame)smartGame.disabled=false;
+ const vocabularyGame=document.querySelector('.game-card[data-mode="vocabulary"]');if(vocabularyGame){const label=window.VOCABULARY_UI_LABELS?.[state.lang]?.subject||"Vocabulary";const strong=vocabularyGame.querySelector("strong"),small=vocabularyGame.querySelector("small");if(strong)strong.textContent=label;if(small)small.textContent="50 questions";}
  const modeCards=document.querySelectorAll(".mode-card");const modeTexts={classic:[tr("revisionTitle"),tr("classicTrainingDesc")],boss:["Boss",tr("bossDesc")],survival:["Survival",tr("survivalDesc")],smart:["Smart Review",smartUnlocked()?tr("smartDesc"):tr("smartLocked")],timed:["Time Attack",tr("timedDesc")]};
  modeCards.forEach(card=>{const data=modeTexts[card.dataset.mode];if(!data)return;const strong=card.querySelector("strong"),small=card.querySelector("small");if(strong)strong.textContent=data[0];if(small)small.textContent=data[1];});
 }
