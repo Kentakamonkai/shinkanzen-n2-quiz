@@ -111,6 +111,24 @@
     return Array.isArray(response.data) ? response.data : [];
   }
 
+  async function getSubjectStats() {
+    await ensureIdentity();
+    const response = await getClient().rpc("get_group_subject_stats");
+    if (response.error) throw response.error;
+    return Array.isArray(response.data) ? response.data : [];
+  }
+  async function getDailyStats(days) {
+    await ensureIdentity();
+    const response = await getClient().rpc("get_group_daily_stats", { p_days: Math.max(1,Math.min(90,Number(days)||30)) });
+    if (response.error) throw response.error;
+    return Array.isArray(response.data) ? response.data : [];
+  }
+  async function getRecentActivity(limit) {
+    await ensureIdentity();
+    const response = await getClient().rpc("get_group_recent_activity", { p_limit: Math.max(1,Math.min(100,Number(limit)||25)) });
+    if (response.error) throw response.error;
+    return Array.isArray(response.data) ? response.data : [];
+  }
   window.collectiveSync = {
     ready: ensureIdentity().then(function () {
       console.info("[Collective sync] Anonymous connection ready.");
@@ -122,6 +140,9 @@
     recordAnswer: recordAnswer,
     recordSession: recordSession,
     getOverview: getOverview,
-    getWeakPoints: getWeakPoints
+    getWeakPoints: getWeakPoints,
+    getSubjectStats: getSubjectStats,
+    getDailyStats: getDailyStats,
+    getRecentActivity: getRecentActivity
   };
 })();
