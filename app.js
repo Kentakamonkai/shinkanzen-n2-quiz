@@ -350,7 +350,8 @@ function renderDashboard(){
  // Récompense le défi des 10 réponses une seule fois par jour, dans la limite quotidienne.
  if(goal>=10&&player.dailyMissionRewardDate!==today){player.dailyMissionRewardAmount=addExperience(20);player.dailyMissionRewardDate=today;savePlayer();}
  
- const level=playerLevel();$("dashboard-greeting").textContent=player.name||"Player";const honor=$("dashboard-honorary-title");if(honor)honor.textContent=player.title||"Débutant";const notebookButton=$("dashboard-mistakes-btn"),notebookCopy=MISTAKE_NOTEBOOK_COPY[state.lang]||MISTAKE_NOTEBOOK_COPY.fr;if(notebookButton){const label=notebookButton.querySelector("span");if(label)label.textContent=notebookCopy.nav;}document.querySelectorAll("[data-mistake-nav]").forEach(node=>node.textContent=notebookCopy.nav);$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
+ const level=playerLevel();$("dashboard-greeting").textContent=player.name||"Player";const honor=$("dashboard-honorary-title");if(honor)honor.textContent=player.title||"Débutant";const notebookButton=$("dashboard-mistakes-btn"),notebookCopy=MISTAKE_NOTEBOOK_COPY[state.lang]||MISTAKE_NOTEBOOK_COPY.fr;if(notebookButton){const label=notebookButton.querySelector("span");if(label)label.textContent=notebookCopy.nav;}document.querySelectorAll("[data-mistake-nav]").forEach(node=>node.textContent=notebookCopy.nav);
+ updateMobileNavLabels();$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
  $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?(player.dailyMissionRewardAmount>0?"Défi terminé · +"+player.dailyMissionRewardAmount+" XP gagnés":"Défi terminé."):"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
 }
 function renderTraining(){const lock=$("smart-lock"),desc=$("smart-mode-description");if(lock)lock.textContent=smartUnlocked()?"›":"🔒";if(desc)desc.textContent=smartUnlocked()?"Tes notions les moins maîtrisées, sélectionnées à partir de tes sessions.":"Débloqué après 3 sessions terminées et 30 réponses.";}
@@ -509,6 +510,11 @@ function achievementList(){
  {id:"streak7",name:"Série de 7 jours",desc:"Étudier sept jours de suite",ok:streak>=7,icon:"🏆"}
  ];
 }
+function updateMobileNavLabels(){
+ const copy=MISTAKE_NOTEBOOK_COPY[state.lang]||MISTAKE_NOTEBOOK_COPY.fr;
+ const mistakeLabel=$("mobile-nav-mistakes-label");
+ if(mistakeLabel)mistakeLabel.textContent=copy.nav;
+}
 function renderProfile(){if(typeof window.renderProfileV2==="function")window.renderProfileV2();}
 function grantSessionRewards(){
  const s=state;if(!s.completed||!s.sessionId||s.experienceMode==="classic")return;
@@ -554,6 +560,7 @@ function screen(name){
   if(name==="mistakes")renderMistakeNotebook(true);
   if(name==="profile")renderProfile();
   if(typeof applyOnboardingTranslations==="function")applyOnboardingTranslations();
+  updateMobileNavLabels();
   document.querySelectorAll("#mobile-nav button").forEach(button=>button.classList.toggle("active",button.dataset.screen===name));
   const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",getExperienceMode()==="personalized"&&["dashboard","training","sessions","progress","mistakes","profile","countdown"].includes(name));
 }
@@ -582,6 +589,7 @@ function setAppLanguage(code){
   const selector=$("language-select");if(selector)selector.value=code;
   savesUseJapanese=false;
   translateUi();
+  updateMobileNavLabels();
   if(typeof window.applyOnboardingTranslations==="function")window.applyOnboardingTranslations();
   updateHomePandaLine();
   renderSaves();
