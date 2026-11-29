@@ -177,8 +177,14 @@
 <section id="screen-profile" class="screen app-page">
   <div class="section-heading"><p class="eyebrow">TON ESPACE</p><h1 id="profile-heading">Profil</h1><p class="muted" id="profile-intro">Personnalise ton personnage et consulte tes récompenses.</p></div>
   <div class="profile-card"><div id="profile-avatar" class="pixel-avatar" aria-label="Aperçu du personnage"></div><div class="profile-identity"><h2 id="profile-name">Apprenant</h2><p id="profile-title">Débutant</p><strong id="profile-level">Niveau 1</strong><div class="xp-track"><i id="profile-xp-bar"></i></div><small id="profile-xp-text">0 / 50 XP</small></div></div>
-  <section class="progress-panel"><div class="panel-heading"><h2 data-onboarding="badgesLabel">Succès et badges</h2><span id="achievement-count" class="muted"></span></div><div id="achievement-gallery" class="achievement-gallery"></div></section>
-  <section class="progress-panel"><h2 data-onboarding="titlesLabel">Titres honorifiques</h2><div id="title-gallery" class="title-gallery"></div></section>
+  <details class="progress-panel profile-collapsible">
+    <summary class="profile-collapsible-summary"><h2 data-onboarding="badgesLabel">Badges</h2><span id="achievement-count" class="profile-reward-count"></span><span class="profile-collapse-icon" aria-hidden="true">＋</span></summary>
+    <div class="profile-collapsible-content"><div id="achievement-gallery" class="achievement-gallery"></div></div>
+  </details>
+  <details class="progress-panel profile-collapsible title-honors-panel">
+    <summary class="profile-collapsible-summary"><h2 data-onboarding="titlesLabel">Titres honorifiques</h2><span id="title-count" class="profile-reward-count"></span><span class="profile-collapse-icon" aria-hidden="true">＋</span></summary>
+    <div class="profile-collapsible-content"><p class="title-honors-intro">Débloque des titres en progressant et choisis celui qui représente ton parcours.</p><div id="title-gallery" class="title-gallery"></div></div>
+  </details>
 </section>
 <nav id="mobile-nav" class="mobile-nav" aria-label="Navigation principale">
   <button data-screen="dashboard" class="active"><span>⌂</span><small>Accueil</small></button>
