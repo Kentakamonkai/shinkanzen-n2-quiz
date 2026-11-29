@@ -408,6 +408,7 @@ function grantSessionRewards(){
 }
 function startTimeAttackClock(){if(modeTimer)clearInterval(modeTimer);if(!state.timeDeadline&&state.timeRemainingMs)state.timeDeadline=Date.now()+state.timeRemainingMs;modeTimer=setInterval(()=>{const remaining=Math.max(0,(state.timeDeadline||Date.now())-Date.now());const el=$("question-count");if(el)el.textContent="TIME ATTACK · "+Math.floor(remaining/60000)+":"+String(Math.ceil((remaining%60000)/1000)).padStart(2,"0");if(remaining<=0){clearInterval(modeTimer);modeTimer=null;finish();}},250);}
 function startSelectedMode(mode){
+ window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
  activeMode=mode||"classic";if(activeMode==="smart"&&!smartUnlocked()){alert("Smart Review se débloque après 3 sessions terminées et 30 réponses.");return;}
  if(activeMode==="smart"){const weak=getWeakGrammar();const subset=DATA.questions.map((q,i)=>weak.includes(q.grammar)?i:-1).filter(i=>i>=0);if(!subset.length){alert("Tes sessions ne révèlent pas encore de faiblesse suffisamment nette.");return;}startSession("smart",subset);return;}
  if(activeMode==="boss")startSession("boss",shuffle(DATA.questions.map((_,i)=>i)).slice(0,20));
@@ -550,13 +551,16 @@ function renderReview(){
   }).join("");
 }
 function startSession(mode="classic",customOrder=null){
-  if(DATA.questions.length!==100){alert(t("questionBankError"));return;}
+  const bank=window.ACTIVE_QUIZ_DATA||DATA;
+  if(bank===DATA&&bank.questions.length!==100){alert(t("questionBankError"));return;}
+  if(bank!==DATA&&!bank.questions.length){alert("Aucune question de vocabulaire disponible.");return;}
+  const isVocabulary=bank===window.VOCABULARY_QUIZ_DATA;
   const lang=state.lang;
-  state={lang:lang,experienceMode:getExperienceMode(),subjectId:"grammar-n2",subjectLabel:"文法 N2",order:customOrder||shuffle(DATA.questions.map((item,index)=>index)),mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  state={lang:lang,experienceMode:getExperienceMode(),subjectId:isVocabulary?"vocabulary":"grammar-n2",subjectLabel:isVocabulary?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙"):"文法 N2",order:customOrder||shuffle(bank.questions.map((item,index)=>index)),mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   if(mode==="timed"){state.timeRemainingMs=300000;state.timeDeadline=Date.now()+state.timeRemainingMs;}
   saveSession();renderQuestion();screen("quiz");setMascot("neutral");
 }
-function current(){return DATA.questions[state.order[state.index]];}
+function current(){return (window.ACTIVE_QUIZ_DATA||DATA).questions[state.order[state.index]];}
 function matchGrammars(source){
   const normalized=String(source||"").replace(/[～〜]/g,"").replace(/[（）()]/g,"");
   return DATA.grammar.filter(grammar=>{
@@ -566,6 +570,7 @@ function matchGrammars(source){
   });
 }
 function renderQuick(question){
+  if(state.subjectId==="vocabulary"){$("quick-reference-panel").classList.add("hidden");$("side-card").classList.add("hidden");return;}
   const choices=question.choices||[];
   const completedOptions=choices.map(choice=>question.kind==="blank"
     ?question.prompt.replace(/（[　\s]*）/,choice)
@@ -593,7 +598,9 @@ function renderQuestion(){
   if(!state.order.length)return;
   const question=current(),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
   $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
-  $("question-kind").textContent=question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation");
+  $("question-kind").textContent=state.subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].choose)||"Choisis le mot ou l’expression"):(question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation"));
+  document.querySelectorAll('#screen-quiz [data-i18n="subjectName"]').forEach(el=>el.textContent=state.subjectLabel||t("subjectName"));
+  const jumpInput=$("jump-input");if(jumpInput)jumpInput.max=String(state.order.length);
   $("progress-fill").style.width=((state.index+1)/state.order.length*100)+"%";
   $("question-prompt").innerHTML=rubyHtml(question.prompt);
   $("options").innerHTML=question.choices.map((choice,index)=>'<button class="option-btn" data-choice="'+index+'" '+(answered?"disabled":"")+'><span class="letter">'+ "ABCD"[index] +'</span><span>'+rubyHtml(choice)+'</span></button>').join("");
@@ -775,12 +782,15 @@ const WHY_FR={
 };
 function questionExplanation(question){
   const id=question.grammar;
+  if(state.subjectId==="vocabulary")return question.hint||"Le contexte permet de retrouver le mot ou l’expression approprié.";
   if(state.lang==="fr")return WHY_FR[id]||question.hint||"Le sens de la phrase correspond à cette construction grammaticale.";
   const explanations=window.N2_QUESTION_EXPLANATIONS&&window.N2_QUESTION_EXPLANATIONS[state.lang];
   return (explanations&&explanations[id])||t("whyContext")+" "+localizedGloss(id)+".";
 }
 function localizedTranslation(question,questionIndex){
-  const index=Number.isInteger(questionIndex)?questionIndex:DATA.questions.indexOf(question);
+  const activeBank=window.ACTIVE_QUIZ_DATA||DATA;
+  if(state.subjectId==="vocabulary")return question.hint||t("translationUnavailable");
+  const index=Number.isInteger(questionIndex)?questionIndex:activeBank.questions.indexOf(question);
   const bank=window.N2_QUESTION_TRANSLATIONS||{};
   const translated=bank[state.lang]&&bank[state.lang][index];
   return translated||t("translationUnavailable");
@@ -792,7 +802,7 @@ function showAnswer(choice,restoring){
     if(index===question.answer)button.classList.add(didSkip?"revealed-answer":"correct");
     else if(index===choice&&!didSkip)button.classList.add("incorrect");
   });
-  const grammar=getGrammar(question.grammar);
+  const grammar=state.subjectId==="vocabulary"?null:getGrammar(question.grammar);
   const selected=didSkip?t("notAnswered"):question.choices[choice];
   const right=question.choices[question.answer];
   const message=didSkip?pickLocalizedPanda("skip"):(correct?pickLocalizedPanda("happy"):pickLocalizedPanda("sad"));
@@ -803,7 +813,7 @@ function showAnswer(choice,restoring){
   }else{
     detailParts.push('<div class="answer-compare"><div class="answer-chip answer-chip-correct"><small>'+escapeHtml(t("correctAnswer"))+'</small><strong>'+rubyHtml(right)+'</strong></div><div class="answer-chip answer-chip-user"><small>'+escapeHtml(t("yourAnswer"))+'</small><strong>'+rubyHtml(selected)+'</strong></div></div>');
   }
-  detailParts.push('<section class="feedback-explanation"><b>'+escapeHtml(t("translation"))+'</b><p class="feedback-translation">'+escapeHtml(localizedTranslation(question))+'</p><b>'+escapeHtml(t("whyTitle"))+'</b><p>'+escapeHtml(questionExplanation(question))+'</p><small class="feedback-grammar">'+escapeHtml(grammar?grammar.name:"")+'</small></section>');
+  detailParts.push('<section class="feedback-explanation"><b>'+escapeHtml(t("translation"))+'</b><p class="feedback-translation">'+escapeHtml(localizedTranslation(question))+'</p><b>'+escapeHtml(t("whyTitle"))+'</b><p>'+escapeHtml(questionExplanation(question))+'</p><small class="feedback-grammar">'+escapeHtml(grammar?grammar.name:(question.term||""))+'</small></section>');
   $("feedback").className="feedback"+(!correct&&!didSkip?" wrong":"");
   $("feedback").innerHTML=detailParts.join("");
   $("next-btn").classList.remove("hidden");
@@ -844,7 +854,8 @@ function jumpToQuestion(){
 }
 function calculateResults(){
   const storedAnswers=state.answers&&typeof state.answers==="object"?state.answers:{};
-  const order=Array.isArray(state.order)&&state.order.length?state.order:DATA.questions.map((_,index)=>index);
+  const bank=window.ACTIVE_QUIZ_DATA||DATA;
+  const order=Array.isArray(state.order)&&state.order.length?state.order:bank.questions.map((_,index)=>index);
   const selectedAt=position=>{
     if(!Object.prototype.hasOwnProperty.call(storedAnswers,String(position)))return null;
     const raw=storedAnswers[position];
@@ -859,16 +870,16 @@ function calculateResults(){
   const errors={};
   const missed=[];
   order.forEach((questionIndex,position)=>{
-    const question=DATA.questions[questionIndex]||DATA.questions[position];
+    const question=bank.questions[questionIndex]||bank.questions[position];
     if(!question)return;
-    const row=chapters[(question.ch||1)-1]||chapters[0];
+    const row=chapters[(question.ch||question.week||1)-1]||chapters[0];
     row.total++;
     const selected=selectedAt(position);
     if(selected===null)return;
     row.answered++;
     const isCorrect=selected===question.answer;
     if(isCorrect){score++;row.correct++;return;}
-    errors[question.grammar]=(errors[question.grammar]||0)+1;
+    const errorKey=question.grammar||question.term||"vocabulary";errors[errorKey]=(errors[errorKey]||0)+1;
     missed.push({
       position:position+1,
       questionIndex:questionIndex,
@@ -876,7 +887,7 @@ function calculateResults(){
       sentence:completedSentence(question),
       wrong:selected===-1?null:(question.choices&&question.choices[selected]!=null?question.choices[selected]:null),
       correct:question.choices&&question.choices[question.answer]!=null?question.choices[question.answer]:null,
-      grammar:question.grammar,
+      grammar:question.grammar||question.term,
       skipped:selected===-1,
       why:questionExplanation(question),
       translation:localizedTranslation(question,questionIndex)
@@ -889,7 +900,9 @@ function calculateResults(){
 function renderResult(result){
   const partial=!state.completed;
   $("result-page-eyebrow").textContent=partial?t("progressReviewEyebrow"):t("finished");
-  $("result-page-title").textContent=partial?t("progressReviewTitle"):t("resultTitle");
+  $("result-page-title").textContent=state.subjectId==="vocabulary"?(partial?"Bilan provisoire du vocabulaire":"Bilan du vocabulaire"):(partial?t("progressReviewTitle"):t("resultTitle"));
+  const chapterHeading=document.querySelector("#screen-result .result-panel h2");if(chapterHeading&&state.subjectId==="vocabulary")chapterHeading.textContent="Résultats par semaine";
+  if(state.subjectId==="vocabulary")$("result-restart").textContent=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].restart)||"Recommencer la session";
   $("final-score").textContent=state.completed?result.score+"/"+result.answered:result.score+"/"+result.answered;
   $("fifty-total").textContent=result.fifties||0;
   $("completed-total").textContent=result.answered;
@@ -900,7 +913,7 @@ function renderResult(result){
   $("result-restart").classList.toggle("hidden",partial);
   $("chapter-stats").innerHTML=result.chapters.map(row=>{
     const percent=row.answered?Math.round(row.correct/row.answered*100):0;
-    return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(t("chapterShort"))+' '+row.ch+'</strong><span>'+row.correct+'/'+row.answered+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div><small>'+escapeHtml(t("chapterAnswered"))+' '+row.answered+'/'+row.total+'</small></div>';
+    return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(state.subjectId==="vocabulary"?"Semaine":t("chapterShort"))+' '+row.ch+'</strong><span>'+row.correct+'/'+row.answered+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div><small>'+escapeHtml(t("chapterAnswered"))+' '+row.answered+'/'+row.total+'</small></div>';
   }).join("");
   $("mistake-summary").innerHTML=result.errors.length?result.errors.slice(0,8).map(row=>{
     const grammar=getGrammar(row.id)||{},detail=questionExplanation({grammar:row.id});
@@ -911,7 +924,7 @@ function renderResult(result){
     const wrong=item.skipped?t("notAnswered"):(item.wrong==null||String(item.wrong).trim()===""?t("answerUnavailable"):String(item.wrong));
     const correct=item.correct==null||String(item.correct).trim()===""?t("answerUnavailable"):String(item.correct);
     const why=item.why||questionExplanation({grammar:item.grammar});
-    const translation=item.translation||localizedTranslation(DATA.questions[item.questionIndex],item.questionIndex);
+    const translation=item.translation||localizedTranslation((window.ACTIVE_QUIZ_DATA||DATA).questions[item.questionIndex],item.questionIndex);
     return '<article class="missed-item"><div class="missed-heading"><span>Q'+item.position+'</span><strong>'+escapeHtml(grammar.name||item.grammar)+'</strong></div><p class="missed-japanese">'+rubyHtml(item.sentence||item.prompt)+'</p><div class="missed-answers"><p><b>'+escapeHtml(t("wrongAnswer"))+' :</b> '+escapeHtml(wrong)+'</p><p><b>'+escapeHtml(t("correctAnswer"))+' :</b> '+escapeHtml(correct)+'</p></div><div class="missed-explanation"><b>'+escapeHtml(t("whyTitle"))+'</b><p>'+escapeHtml(why)+'</p><b>'+escapeHtml(t("translation"))+'</b><p>'+escapeHtml(translation)+'</p></div></article>';
   }).join(""):'<p class="success-note">'+escapeHtml(t("noMisses"))+'</p>';
 }
@@ -936,6 +949,7 @@ function viewSessionResults(id){
   const session=loadSessions().find(item=>item.sessionId===id);
   if(!session)return;
   const selectedLanguage=$("language-select").value||state.lang||"fr";
+  window.ACTIVE_QUIZ_DATA=session.subjectId==="vocabulary"?window.VOCABULARY_QUIZ_DATA:window.GRAMMAR_QUIZ_DATA;
   state={...session,lang:selectedLanguage};savesUseJapanese=false;
   $("language-select").value=state.lang;translateUi();updateHomePandaLine();renderSaves();
   const result=calculateResults();state.result=result;
