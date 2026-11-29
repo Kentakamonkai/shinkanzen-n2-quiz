@@ -810,7 +810,27 @@ const VOCABULARY_HINT_DEFINITIONS = {
   "子どもを愛情を持って大切にする。": {fr:"Traiter un enfant avec affection et attention.", en:"To cherish and care for a child affectionately."},
   "必要以上にわがままを許してしまう。": {fr:"Céder excessivement aux caprices de quelqu’un, notamment d’un enfant.", en:"To indulge someone's whims excessively, especially a child's."},
   "子どもに生活上の規則や礼儀を教える。": {fr:"Apprendre à un enfant les règles de vie et les bonnes manières.", en:"To teach a child rules of conduct and good manners."},
-  "尻を手などで打つ。": {fr:"Frapper les fesses avec la main ou un autre objet.", en:"To hit someone's buttocks with a hand or another object."}
+  "尻を手などで打つ。": {fr:"Frapper les fesses avec la main ou un autre objet.", en:"To hit someone's buttocks with a hand or another object."},
+  "していることをやめる。": {fr:"Cesser ce que l’on est en train de faire.", en:"To stop doing what one is doing."},
+  "おなかに子どもを宿す。": {fr:"Porter un enfant dans son ventre ; être enceinte.", en:"To conceive and carry a child; to become pregnant."},
+  "母親が赤ちゃんを出産する。": {fr:"Mettre un bébé au monde.", en:"For a mother to give birth to a baby."},
+  "赤ちゃんを背中に乗せて抱える。": {fr:"Porter un bébé sur son dos.", en:"To carry a baby on one's back."},
+  "赤ちゃんのおむつを新しいものにする。": {fr:"Remplacer la couche d’un bébé par une couche propre.", en:"To change a baby's diaper for a clean one."},
+  "赤ちゃんにおむつを付ける。": {fr:"Mettre une couche à un bébé.", en:"To put a diaper on a baby."},
+  "食事を作ることなど、台所で行う仕事。": {fr:"Travaux effectués dans la cuisine, notamment la préparation des repas.", en:"Kitchen work, including preparing meals."},
+  "食器を台所のシンクまで運ぶ。": {fr:"Apporter la vaisselle jusqu’à l’évier de la cuisine.", en:"To carry the dishes to the kitchen sink."},
+  "子どもを育て、世話をすること。": {fr:"Fait d’élever un enfant et de s’en occuper au quotidien.", en:"The act of raising and caring for a child."},
+  "子どもが親などに頼り、わがままを言ったり寄り添ったりする。": {fr:"Se dit d’un enfant qui recherche l’attention et la proximité d’un parent, parfois en faisant des caprices.", en:"A child seeking a parent's affection and attention, sometimes by acting clingy or demanding."},
+  "礼儀や生活習慣を身につけさせること。": {fr:"Action d’inculquer à un enfant les bonnes manières et les habitudes de vie.", en:"Teaching someone manners and everyday habits."},
+  "人や動物が母親の体から出てくる。": {fr:"Venir au monde, pour un être humain ou un animal.", en:"For a person or animal to be born."},
+  "赤ちゃんなどを腕の中に抱える。": {fr:"Tenir un bébé ou une autre personne dans ses bras.", en:"To hold a baby or someone in one's arms."},
+  "使い捨てできる紙製のおむつ。": {fr:"Couche jetable en papier ou en matière absorbante.", en:"A disposable paper-based diaper."},
+  "元気でいたずら好きな子ども。": {fr:"Enfant plein d’énergie et qui aime faire des bêtises.", en:"An energetic, mischievous child."},
+  "人を困らせたり驚かせたりする行動をする。": {fr:"Faire quelque chose pour embêter ou surprendre quelqu’un.", en:"To play a prank or do something that troubles or surprises someone."},
+  "大きな声を出したり騒々しくしたりする。": {fr:"Faire du bruit, parler fort ou provoquer de l’agitation.", en:"To make a loud noise or behave noisily."},
+  "音や声が多く、落ち着かない。": {fr:"Bruyant, avec beaucoup de sons ou de voix, et peu propice au calme.", en:"Noisy, with many sounds or voices and little peace."},
+  "非常に騒がしく、落ち着かない。": {fr:"Très bruyant et agité.", en:"Extremely noisy and rowdy."},
+  "音や声がうるさい。": {fr:"Se dit d’un bruit ou d’une voix particulièrement gênants.", en:"Describes noise or voices that are annoyingly loud."}
 };
 
 function localizedVocabularyDefinition(question){
