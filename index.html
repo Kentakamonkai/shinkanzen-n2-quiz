@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261129-rewards2">
+<link rel="stylesheet" href="styles.css?v=20261130-avataradmin1">
 </head>
 <body>
 <div class="grain"></div>
@@ -56,17 +56,47 @@
   </div>
   <button id="onboarding-intro-next" class="primary-btn onboarding-next" type="button"><span data-onboarding="continue">次へ</span><span>→</span></button>
 </section>
-<section id="screen-onboarding-avatar" class="screen onboarding-screen">
-  <div class="onboarding-heading"><p class="eyebrow" data-onboarding="avatarKicker">PLAYER SETUP</p><h1 data-onboarding="avatarTitle">キャラクターを選ぼう</h1><p data-onboarding="avatarLead">好きなキャラクターとニックネームを選んでください。</p></div>
-  <div class="avatar-creation-layout">
-    <div class="avatar-preview-card"><div id="avatar-preview" class="avatar-preview"></div><strong id="avatar-preview-name">Player</strong><small data-onboarding="avatarPreview">あなたのキャラクター</small></div>
-    <label class="player-name-field"><span data-onboarding="nickname">ニックネーム</span><input id="onboarding-name" maxlength="18" autocomplete="nickname" placeholder="Player"></label>
-    <p class="avatar-locked-note" data-onboarding="avatarLocked">キャラクターは後から変更できません。</p>
-    <div id="avatar-catalog" class="avatar-catalog" aria-label="キャラクター一覧"></div>
+<section id="screen-onboarding-avatar" class="screen onboarding-screen player-creation-screen">
+  <div class="player-creation-shell">
+    <div class="player-creation-heading">
+      <p class="eyebrow" data-onboarding="avatarKicker">CRÉATION DU JOUEUR</p>
+      <h1 data-onboarding="avatarTitle">Choisis ton compagnon de révision</h1>
+      <p data-onboarding="avatarLead">Crée ton personnage et prépare ton espace pour progresser en japonais.</p>
+    </div>
+    <div class="player-creation-layout">
+      <section class="player-creation-main">
+        <div class="avatar-preview-card player-preview-card">
+          <span class="player-preview-kicker">MY STUDY PARTNER</span>
+          <div id="avatar-preview" class="avatar-preview"></div>
+          <strong id="avatar-preview-name">Player</strong>
+          <small data-onboarding="avatarPreview">Ton compagnon de révision</small>
+        </div>
+        <div class="player-setup-panel">
+          <label class="player-name-field" for="onboarding-name">
+            <span data-onboarding="nickname">Pseudo</span>
+            <input id="onboarding-name" maxlength="18" autocomplete="nickname" placeholder="Ton pseudo" required aria-required="true">
+          </label>
+          <p class="player-name-required" id="onboarding-name-required" role="status">Choisis un pseudo pour continuer.</p>
+          <div class="avatar-catalog-heading"><strong>CHOISIS TON PERSONNAGE</strong><span>20 personnages</span></div>
+          <div id="avatar-catalog" class="avatar-catalog" aria-label="Personnages disponibles"></div>
+          <p class="avatar-locked-note" data-onboarding="avatarLocked">Tu pourras modifier ton pseudo dans les paramètres.</p>
+        </div>
+      </section>
+      <aside class="player-study-preview">
+        <div class="player-study-preview-heading"><span class="player-preview-kicker">STUDY WORLD // 学習</span><h2 data-player-feature="title">Ton espace d'étude</h2><p data-player-feature="lead">Un compagnon, plusieurs façons de progresser.</p></div>
+        <div class="player-feature-list">
+          <article class="player-feature-card"><span>文</span><div><strong>文法 N2</strong><small data-player-feature="grammar">Entraîne-toi avec les questions du Shin Kanzen Master.</small></div></article>
+          <article class="player-feature-card"><span>語</span><div><strong>語彙</strong><small data-player-feature="vocab">Enrichis ton vocabulaire avec des exercices ciblés.</small></div></article>
+          <article class="player-feature-card"><span>漢</span><div><strong>漢字</strong><small data-player-feature="kanji">Mémorise les kanjis et révise tes erreurs.</small></div></article>
+          <article class="player-feature-card"><span>冊</span><div><strong>テーマ別</strong><small data-player-feature="theme">Révise les mots, la grammaire et les kanjis par chapitre.</small></div></article>
+          <article class="player-feature-card"><span>✦</span><div><strong>MINI GAMES</strong><small data-player-feature="games">Gagne de l'XP avec des défis et des modes de jeu.</small></div></article>
+        </div>
+        <p class="player-feature-footnote" data-player-feature="note">Ces espaces seront accessibles depuis ton tableau de bord après la création du personnage.</p>
+      </aside>
+    </div>
+    <button id="avatar-create-confirm" class="primary-btn onboarding-next player-create-btn" type="button" disabled><span data-onboarding="createPlayer">Créer mon personnage</span><span>→</span></button>
   </div>
-  <button id="avatar-create-confirm" class="primary-btn onboarding-next" type="button" disabled><span data-onboarding="createPlayer">キャラクターを作成</span><span>→</span></button>
 </section>
-
 <section id="screen-home" class="screen">
   <div class="hero home-hero">
     <div class="hero-copy">
@@ -144,16 +174,34 @@
   <div class="dashboard-compat hidden" aria-hidden="true"><button id="dashboard-training"></button><select id="dashboard-language-select"><option value="fr">Français</option></select><span id="daily-mission-count"></span><i id="daily-mission-fill"></i><p id="daily-mission-status"></p><button id="daily-mission-start"></button></div>
 </section>
 <section id="screen-admin" class="screen app-page admin-screen">
-<div class="section-heading"><p class="eyebrow">ADMINISTRATION</p><h1>Admin</h1><p class="muted">Tableau de bord des statistiques pédagogiques anonymisées.</p></div>
+<div class="section-heading"><p class="eyebrow">ADMINISTRATION</p><h1>Admin</h1><p class="muted">Centre de pilotage du site : activité pédagogique, retours des utilisateurs et audience.</p></div>
 <div id="admin-login-panel" class="admin-login-panel"><form id="admin-login-form" class="admin-login-form"><label for="admin-password">Mot de passe</label><input id="admin-password" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="Mot de passe" required><button class="primary-btn" type="submit">Accéder à l'administration</button><p id="admin-login-error" class="admin-login-error" aria-live="polite"></p></form><p class="admin-security-note">Ce code masque simplement l'interface : il est intégré au JavaScript public et ne constitue pas une authentification sécurisée. Aucune donnée personnelle individuelle n'est affichée ici.</p></div>
-<div id="admin-dashboard" class="admin-dashboard hidden"><div class="admin-toolbar"><span id="admin-last-updated">En attente des données…</span><div><button id="admin-refresh" class="secondary-btn" type="button">Actualiser</button><button id="admin-lock" class="secondary-btn" type="button">Verrouiller</button></div></div>
-<div id="admin-kpis" class="admin-kpis"></div>
-<section class="admin-panel"><h2>Activité pédagogique · 30 jours</h2><p class="muted">Réponses enregistrées par jour (ce graphique ne représente pas les visites du site).</p><div id="admin-daily-chart" class="admin-daily-chart"></div></section>
-<section class="admin-panel"><h2>Résultats par matière</h2><div id="admin-subject-stats" class="admin-subject-stats"></div></section>
-<section class="admin-panel"><h2>Questions les plus problématiques</h2><p class="muted">Classement par nombre d'erreurs, puis par taux d'erreur.</p><div id="admin-weak-questions" class="admin-weak-questions"></div></section>
-<section class="admin-panel"><h2>Signalements de problèmes</h2><p class="muted">Chaque signalement conserve le contexte complet de la question, les choix proposés, la bonne réponse, la traduction affichée et les informations techniques utiles.</p><div id="admin-question-reports" class="admin-question-reports"></div></section>
-<section class="admin-panel"><h2>Comptes créés · pseudos</h2><p class="muted">Uniquement les pseudos enregistrés sur le site, sans e-mail ni identifiant.</p><div id="admin-usernames" class="admin-usernames"></div></section>
-<section class="admin-panel"><h2>Flux récent · réponses anonymisées</h2><p class="muted">Actualisation automatique toutes les 30 secondes. Aucun nom ni identifiant individuel.</p><div id="admin-recent-activity" class="admin-recent-activity"></div></section><p id="admin-data-error" class="admin-data-error" role="status"></p></div>
+<div id="admin-dashboard" class="admin-dashboard hidden">
+  <div class="admin-toolbar"><span id="admin-last-updated">En attente des données…</span><div><button id="admin-refresh" class="secondary-btn" type="button">Actualiser</button><button id="admin-lock" class="secondary-btn" type="button">Verrouiller</button></div></div>
+  <nav class="admin-menu" aria-label="Navigation de l'administration">
+    <a href="#admin-section-overview">Vue d'ensemble</a><a href="#admin-section-learning">Apprentissage</a><a href="#admin-section-reports">Retours & signalements</a><a href="#admin-section-users">Joueurs</a><a href="#admin-section-forms">Google Forms</a><a href="#admin-section-analytics">Google Analytics</a>
+  </nav>
+  <section id="admin-section-overview" class="admin-overview-section"><h2 class="admin-section-title">Vue d'ensemble</h2><div id="admin-kpis" class="admin-kpis"></div></section>
+  <details id="admin-section-learning" class="admin-panel admin-accordion" open><summary><span><small>01 · APPRENTISSAGE</small><strong>Activité et résultats pédagogiques</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content">
+    <section class="admin-subpanel"><h3>Activité pédagogique · 30 jours</h3><p class="muted">Réponses enregistrées par jour (ce graphique ne représente pas les visites du site).</p><div id="admin-daily-chart" class="admin-daily-chart"></div></section>
+    <section class="admin-subpanel"><h3>Résultats par matière</h3><div id="admin-subject-stats" class="admin-subject-stats"></div></section>
+    <section class="admin-subpanel"><h3>Questions les plus problématiques</h3><p class="muted">Classement par nombre d'erreurs, puis par taux d'erreur.</p><div id="admin-weak-questions" class="admin-weak-questions"></div></section>
+  </div></details>
+  <details id="admin-section-reports" class="admin-panel admin-accordion"><summary><span><small>02 · RETOURS UTILISATEURS</small><strong>Signalements de problèmes</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content"><p class="muted">Signalements envoyés depuis les exercices du site, avec le contexte de la question et les informations nécessaires à sa correction.</p><div id="admin-question-reports" class="admin-question-reports"></div></div></details>
+  <details id="admin-section-users" class="admin-panel admin-accordion"><summary><span><small>03 · COMMUNAUTÉ</small><strong>Joueurs et activité récente</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content">
+    <section class="admin-subpanel"><h3>Comptes créés · pseudos</h3><p class="muted">Uniquement les pseudos enregistrés sur le site, sans e-mail ni identifiant.</p><div id="admin-usernames" class="admin-usernames"></div></section>
+    <section class="admin-subpanel"><h3>Flux récent · réponses anonymisées</h3><p class="muted">Actualisation automatique toutes les 30 secondes. Aucun nom ni identifiant individuel.</p><div id="admin-recent-activity" class="admin-recent-activity"></div></section>
+  </div></details>
+  <details id="admin-section-forms" class="admin-panel admin-accordion"><summary><span><small>04 · FORMULAIRES</small><strong>Réponses Google Forms</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content">
+    <div class="admin-integration-card"><div><span class="admin-integration-icon">✉</span><div><h3>Formulaire d'avis et de suggestions</h3><p class="muted">Consulte les réponses envoyées par les utilisateurs directement dans Google Forms. L'accès dépend du compte Google propriétaire du formulaire.</p></div></div><a class="admin-external-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfS-4ObZ1SUjEytiJVGJdCp8PRtnJfkU8rn3FEqvkAHOM_7uw/edit#responses" target="_blank" rel="noopener noreferrer">Ouvrir les réponses <span>↗</span></a></div>
+    <p class="admin-integration-note">Les réponses Google Forms ne sont pas encore importées dans cette page. Pour les afficher ici automatiquement, il faudra connecter la feuille Google Sheets associée au formulaire à une source serveur sécurisée. Les signalements envoyés depuis les exercices restent consultables dans « Retours & signalements ».</p>
+  </div></details>
+  <details id="admin-section-analytics" class="admin-panel admin-accordion"><summary><span><small>05 · AUDIENCE</small><strong>Google Analytics 4</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content">
+    <div class="admin-integration-card"><div><span class="admin-integration-icon">◷</span><div><h3>Statistiques de fréquentation</h3><p class="muted">Le site envoie déjà des événements à Google Analytics 4 via l'identifiant de mesure G-EW2FWT9JTF.</p></div></div><a class="admin-external-link" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">Ouvrir Google Analytics <span>↗</span></a></div>
+    <p class="admin-integration-note">Les métriques (visiteurs, sessions, pages consultées, pays, appareils, etc.) ne peuvent pas être récupérées directement depuis cette page statique sans connexion API côté serveur. Aucune donnée de fréquentation n'est simulée ici.</p>
+  </div></details>
+  <p id="admin-data-error" class="admin-data-error" role="status"></p>
+</div>
 <div class="sticky-actions"><button id="admin-back" class="secondary-btn" type="button">Retour à l'accueil</button></div></section>
 <section id="screen-collective" class="screen app-page collective-screen">
   <div class="section-heading"><p class="eyebrow">赤門会 // <span data-collective="eyebrowProgress">PROGRESSION DE LA CLASSE</span></p><h1 data-collective="title">Progression collective</h1><p class="muted" data-collective="intro">Les statistiques sont partagées avec la classe et ne révèlent pas les résultats individuels.</p></div>
@@ -481,7 +529,7 @@
 <script src="vocabulary-week3-day6.js?v=20261129-vocab1"></script>
 <script src="question-translations.js?v=20261129-report1"></script>
 <script src="question-explanations.js?v=20261129-v7"></script>
-<script src="app.js?v=20261129-rewards2"></script>
+<script src="app.js?v=20261130-avataradmin1"></script>
 <script src="kanji-study-data.js?v=20261129-kanji1"></script>
 <script src="kanji-study-data-1-90.js?v=20261129-kanji3"></script>
 <script src="kanji-study-data-91-190.js?v=20261129-kanji3"></script>
@@ -490,12 +538,12 @@
 <script src="vocabulary-definitions.js?v=20261129-definitions1"></script>
 <script src="vocabulary-definitions-i18n.js?v=20261129-i18n1"></script>
 <script src="vocabulary-bridge.js?v=20261129-random25"></script>
-<script src="onboarding.js?v=20261129-rewards2"></script>
+<script src="onboarding.js?v=20261130-avataradmin1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="collective-sync.js?v=20261129-report1"></script>
 <script src="collective-dashboard.js?v=20261129-theme-history1"></script>
 <script src="theme-betsu-data.js?v=20261129-v1"></script>
-<script src="theme-betsu.js?v=20261129-report1"></script>
-<script src="admin.js?v=20261129-report1"></script>
+<script src="theme-betsu.js?v=20261130-avataradmin1"></script>
+<script src="admin.js?v=20261130-avataradmin1"></script>
 </body>
 </html>
