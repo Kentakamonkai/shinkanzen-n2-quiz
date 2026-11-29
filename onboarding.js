@@ -521,7 +521,7 @@ function extraRewardStats(){
   if(subject==="theme")return id.startsWith("theme-betsu-");
   if(subject==="kanji")return id==="kanji"||id==="theme-betsu-kanji";
   if(subject==="vocabulary")return id==="vocabulary"||id==="theme-betsu-vocab";
-  return id==="grammar-n2"||id==="grammar"||(!session.subjectId&&!isVocabularyQuestion((sessionQuizBank(session).questions||[])[0]||{}));
+  return id==="grammar-n2"||id==="grammar"||!session.subjectId;
  };
  const subjectSessions={},subjectAnswers={};
  ["grammar","vocabulary","kanji","theme"].forEach(subject=>{
