@@ -35,7 +35,7 @@
  function begin(items){if(!items.length){alert(tr().noData);return}deck=items.slice().sort(()=>Math.random()-.5);delayed=[];seen=0;total=items.length;view("quiz");next()}
  function next(){
   if(!deck.length&&delayed.length)deck=delayed.splice(0).sort(()=>Math.random()-.5);
-  if(!deck.length){$("kanji-quiz-view").innerHTML='<div class="kanji-panel"><p class="eyebrow">SESSION COMPLETE</p><h2>'+tr().done+'</h2><p>'+tr().doneText+'</p><strong>'+seen+' / '+total+'</strong><button id="kanji-finish-home" class="primary-btn" type="button">← '+tr().all+'</button></div>';$("kanji-finish-home").onclick=()=>{view("home");home()};return}
+  if(!deck.length){$("kanji-quiz-view").innerHTML='<div class="kanji-panel"><p class="eyebrow">SESSION COMPLETE</p><h2>'+tr().done+'</h2><p>'+tr().doneText+'</p><strong>'+seen+' / '+total+'</strong><button id="kanji-finish-home" class="primary-btn" type="button">← '+tr().all+'</button></div>';$("kanji-finish-home").onclick=()=>location.reload();return}
   current=deck.shift();seen++;answered=false;draw();
  }
  function draw(){
