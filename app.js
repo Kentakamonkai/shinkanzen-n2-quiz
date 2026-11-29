@@ -766,7 +766,7 @@ function screen(name){
   document.body.classList.remove("show-mascot-prank");
   document.body.classList.toggle("personalized-mode",getExperienceMode()==="personalized");
   if(name==="home"){}
-  if(name==="pause"){renderPauseSummary();if(modeTimer){clearInterval(modeTimer);modeTimer=null;}if(state.mode==="timed"&&state.timeDeadline)state.timeRemainingMs=Math.max(0,state.timeDeadline-Date.now());if(state.mode==="boss"&&state.boss?.deadline){state.boss.timeRemainingMs=Math.max(0,state.boss.deadline-Date.now());stopBossClock();}}
+  if(name==="pause"){renderPauseSummary();if(modeTimer){clearInterval(modeTimer);modeTimer=null;}if(state.mode==="timed"&&state.timeDeadline)state.timeRemainingMs=Math.max(0,state.timeDeadline-Date.now());if(state.mode==="boss"&&state.boss?.deadline){if(state.boss.timeRemainingMs==null)state.boss.timeRemainingMs=Math.max(0,state.boss.deadline-Date.now());stopBossClock();}}
   if(name==="quiz"&&state.mode==="timed")startTimeAttackClock();
   if(name==="quiz"&&state.mode==="boss")startBossClock();
   if(name==="dashboard")renderDashboard();
@@ -1108,7 +1108,7 @@ function updateBossHud(){
 }
 function stopBossClock(){if(bossTimer){clearInterval(bossTimer);bossTimer=null;}}
 function bossTimeout(){if(state.mode!=="boss"||Object.prototype.hasOwnProperty.call(state.answers,state.index))return;stopBossClock();answer(-2);}
-function startBossClock(){if(state.mode!=="boss"||!state.boss||state.boss.hp>50||Object.prototype.hasOwnProperty.call(state.answers,state.index)||state.paused)return;const b=state.boss;if(b.timerQuestionIndex!==state.index){b.timerQuestionIndex=state.index;b.deadline=Date.now()+30000;b.timeRemainingMs=null;}if(!b.deadline)b.deadline=Date.now()+30000;stopBossClock();bossTimer=setInterval(()=>{if(state.mode!=="boss"||state.paused){stopBossClock();return;}const remaining=Math.max(0,state.boss.deadline-Date.now());updateBossHud();if(remaining<=0)bossTimeout();},200);updateBossHud();}
+function startBossClock(){if(state.mode!=="boss"||!state.boss||state.boss.hp>50||Object.prototype.hasOwnProperty.call(state.answers,state.index)||state.paused)return;const b=state.boss;if(b.timerQuestionIndex!==state.index){b.timerQuestionIndex=state.index;b.deadline=Date.now()+30000;b.timeRemainingMs=null;saveSession();}if(!b.deadline)b.deadline=Date.now()+30000;stopBossClock();bossTimer=setInterval(()=>{if(state.mode!=="boss"||state.paused){stopBossClock();return;}const remaining=Math.max(0,state.boss.deadline-Date.now());updateBossHud();if(remaining<=0)bossTimeout();},200);updateBossHud();}
 function completedSentence(question){
   if(question&&question._sourceSubject==="kanji")return question.prompt||question.word||"";
   const answer=question.choices[question.answer];
