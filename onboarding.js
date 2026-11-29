@@ -267,7 +267,7 @@ function renderAvatarCatalog(){
 }
 function updatePlayerCreateButton(){
  const confirm=$("avatar-create-confirm"),name=$("onboarding-name");
- if(confirm)confirm.disabled=!(Number.isInteger(window.selectedAvatarId)&&!!name?.value.trim());
+ if(confirm)confirm.disabled=!(Number.isInteger(window.selectedAvatarId)&&!!name?.value.trim());const note=$("onboarding-name-required");if(note)note.hidden=!!name?.value.trim();
 }
 function selectAvatar(id){
  const item=AVATARS.find(x=>x.id===Number(id));if(!item)return;
@@ -648,7 +648,8 @@ function renderProfile(){
 }
 window.renderProfileV2=renderProfile;
 window.addEventListener("kanji-study-session-saved",()=>renderProfile());
-// Safe to select the initial screen now: all translation constants are initialized.
+// Safe to translate and select the initial screen now: all reward and language constants are initialized.
+applyOnboardingTranslations();
 screen(firstScreen);
 
 
