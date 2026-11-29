@@ -468,7 +468,7 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "id": "w3d4_030",
     "week": 3,
     "day": 4,
-    "term": "熱中になる",
+    "term": "熱中する",
     "kind": "blank",
     "prompt": "彼は趣味の写真撮影に（　　　）と、時間を忘れてしまう。",
     "choices": [
