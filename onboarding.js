@@ -275,7 +275,7 @@ function selectAvatar(id){
  const preview=$("avatar-preview");if(preview)preview.innerHTML='<span class="avatar-emoji">'+item.emoji+'</span>';
  const name=$("avatar-preview-name");if(name)name.textContent=$("onboarding-name").value.trim()||tr("playerDefault");
  updatePlayerCreateButton();
- window.selectedAvatarId=item.id;
+ window.selectedAvatarId=item.id;updatePlayerCreateButton();
 }
 function renderSettingsValues(){
  const select=$("settings-language-select"),name=$("settings-name-input");
