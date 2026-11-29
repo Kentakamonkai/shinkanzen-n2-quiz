@@ -1793,4 +1793,4 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .admin-usernames-list li{padding:9px 11px;border:1px solid var(--line,#ddd);border-radius:10px;overflow-wrap:anywhere;}
 @media(max-width:620px){.admin-question-row{grid-template-columns:1fr 1fr;gap:7px}.admin-question-main{grid-column:1/-1}.admin-question-row .admin-rate-track{grid-column:1/-1}}
 .theme-all-chapters span{font-size:clamp(.78rem,2.8vw,.98rem);white-space:nowrap;letter-spacing:-.035em;}
-.mode-card.is-locked{opacity:.48;filter:grayscale(1);cursor:not-allowed;}
+.mode-card.is-locked,.game-card.is-locked{opacity:.48;filter:grayscale(1);cursor:not-allowed;}
