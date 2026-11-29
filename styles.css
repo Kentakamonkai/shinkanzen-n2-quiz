@@ -1726,3 +1726,26 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
  background:linear-gradient(120deg,#20a8b3,#147d99);
  box-shadow:0 7px 20px rgba(16,153,169,.3),0 0 17px rgba(49,211,211,.16);
 }
+
+
+/* Theme Betsu practice */
+.theme-category-grid,.theme-chapter-panel .subject-grid{margin:22px 0}
+.theme-category-grid .subject-card,.theme-chapter-panel .subject-card{min-height:112px;text-align:left;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.theme-category-grid .subject-card strong,.theme-chapter-panel .subject-card strong{font-size:1.05rem}
+.theme-category-grid .subject-card small,.theme-chapter-panel .subject-card small{color:var(--muted);line-height:1.5}
+.theme-chapter-panel,.theme-practice-panel{margin-top:24px}
+.theme-question-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.85rem;margin:18px 0 10px}
+.theme-question-card{margin-top:22px}
+.theme-question-prompt{font-size:1.35rem;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+#theme-question-extra{color:var(--muted);margin:12px 0 18px}
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.theme-option{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px;text-align:left;color:var(--ink);min-height:56px;overflow-wrap:anywhere}
+.theme-option.selected{border-color:var(--green);background:var(--sage)}
+.theme-option.is-correct{border-color:var(--green);background:var(--sage)}
+.theme-option:disabled{opacity:1}
+.theme-answer-label{display:block;margin:8px 0;color:var(--muted)}
+.theme-text-answer{width:100%;font:inherit;font-size:1.3rem;padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.theme-hint{font-size:.82rem;color:var(--muted)}
+.theme-practice-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.theme-practice-actions button{flex:1}
+@media(max-width:600px){.theme-options{grid-template-columns:1fr}.theme-question-prompt{font-size:1.15rem}.theme-question-meta{font-size:.78rem}}
