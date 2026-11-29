@@ -849,7 +849,7 @@ function renderSaves(){
   });
   const summary='<section class="sessions-category-summary"><h2>'+escapeHtml(page.stats)+'</h2><div class="sessions-category-grid">'+Object.values(groups).map(group=>{
     const entries=[...group.subs.values()].sort((a,b)=>a.title.localeCompare(b.title,"ja"));
-    if(!entries.length)return '<article class="sessions-category-card"><h3>'+escapeHtml(group.title)+'</h3><p>'+escapeHtml(page.empty)+'</p></article>';
+    if(!entries.length)return '<details class="sessions-category-card"><summary><span class="sessions-category-heading"><h3>'+escapeHtml(group.title)+'</h3><small>0 '+escapeHtml(labels.group?.sessions||"sessions")+'</small></span><strong>—</strong><span class="sessions-category-chevron" aria-hidden="true">⌄</span></summary><div class="sessions-category-content"><p>'+escapeHtml(page.empty)+'</p></div></details>';
     const total=entries.reduce((n,item)=>n+item.answers,0),correct=entries.reduce((n,item)=>n+item.correct,0),pct=total?Math.round(correct/total*100):0;
     const sessionCount=new Set(entries.flatMap(item=>[...item.sessions])).size;
     return '<details class="sessions-category-card"><summary><span class="sessions-category-heading"><h3>'+escapeHtml(group.title)+'</h3><small>'+sessionCount+' '+escapeHtml(labels.group?.sessions||"sessions")+'</small></span><strong>'+pct+'%</strong><span class="sessions-category-chevron" aria-hidden="true">⌄</span></summary><div class="sessions-category-content"><div class="sessions-category-subgroups">'+entries.map(item=>{
