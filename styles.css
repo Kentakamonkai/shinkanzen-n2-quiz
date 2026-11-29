@@ -1990,7 +1990,7 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .theme-reading-entry .theme-text-answer{flex:1;min-width:0;width:auto}
 .theme-inline-check{flex:0 0 auto;min-width:116px;min-height:54px;border-radius:12px;padding:0 18px}
 @media(max-width:640px){.theme-chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.theme-chapter-card{min-height:104px;font-size:1.25rem}.theme-chapter-card.theme-all-chapters{min-height:112px;font-size:1.3rem}.theme-reading-entry{gap:7px}.theme-inline-check{min-width:92px;padding:0 12px}.theme-category-card{min-height:138px}}
-@media(max-width:380px){.theme-reading-entry{flex-direction:column}.theme-inline-check{width:100%}}
+@media(max-width:380px){.theme-reading-entry{gap:6px}.theme-inline-check{min-width:84px;padding:0 8px;font-size:11px}}
 
 /* Ten rotating avatar motions */
 .avatar-3d .avatar-emoji{display:inline-block;transform-origin:50% 80%;will-change:transform}
