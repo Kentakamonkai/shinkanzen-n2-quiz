@@ -1000,6 +1000,7 @@ function renderReview(){
   }).join("");
 }
 function startSession(mode="classic",customOrder=null){
+  stopBossClock();
   const bank=window.ACTIVE_QUIZ_DATA||DATA;
   if(bank===DATA&&bank.questions.length!==100){alert(t("questionBankError"));return;}
   if(bank!==DATA&&!bank.questions.length){alert("Aucune question de vocabulaire disponible.");return;}
@@ -1079,6 +1080,7 @@ function reportCurrentQuestion(){
 }
 function renderQuestion(){
   if(!state.order.length)return;
+  const bossHud=document.getElementById("boss-hud");if(bossHud)bossHud.classList.toggle("hidden",state.mode!=="boss");
   if(state.mode==="boss")updateBossHud();
   const question=current(),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
   $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
@@ -1938,7 +1940,7 @@ $("jump-input").addEventListener("keydown",event=>{if(event.key==="Enter")jumpTo
 $("pause-btn").addEventListener("click",()=>{state.paused=true;if(state.mode==="timed"&&state.timeDeadline)state.timeRemainingMs=Math.max(0,state.timeDeadline-Date.now());if(state.mode==="boss"&&state.boss?.deadline){state.boss.timeRemainingMs=Math.max(0,state.boss.deadline-Date.now());stopBossClock();}saveSession();screen("pause");});
 $("continue-btn").addEventListener("click",returnToQuiz);
 $("progress-score-btn").addEventListener("click",showProgressResults);
-$("global-home-btn").addEventListener("click",()=>{if(state.sessionId)saveSession();screen("home");});
+$("global-home-btn").addEventListener("click",()=>{if(state.mode==="boss"&&!state.completed){state.paused=true;if(state.boss?.deadline)state.boss.timeRemainingMs=Math.max(0,state.boss.deadline-Date.now());stopBossClock();}if(state.sessionId)saveSession();screen("home");});
 function openRestartDialog(){$("restart-dialog").classList.remove("hidden");}
 function closeRestartDialog(){$("restart-dialog").classList.add("hidden");}
 function removeCurrentSession(){
