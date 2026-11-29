@@ -936,3 +936,14 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .progress-kpis article>span{font-size:10px;line-height:1.3}
 .progress-kpis article>strong{font-size:24px;line-height:1}
 .progress-kpis article>small{font-size:9px;line-height:1.35}
+
+/* UI fixes: progress KPI layout and avatar-only corner control */
+#screen-progress .progress-overview{display:block;width:100%;min-width:0}
+#screen-progress .progress-kpis{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+#screen-progress .progress-kpis article{min-width:0;min-height:116px;overflow:hidden;border-radius:14px;box-shadow:0 2px 8px rgba(31,44,39,.04)}
+#mascot-prank-button{background:#fff!important;background-image:none!important;overflow:visible}
+#mascot-prank-button::before{content:none!important;display:none!important;background:none!important}
+#mascot-prank-button img{display:none!important}
+#floating-player-avatar{position:relative;z-index:2;display:grid;place-items:center;width:100%;height:100%;font-size:35px;line-height:1;background:transparent}
+.site-disclaimer{margin:10px auto 0;max-width:900px;text-align:center;color:#7b857f;font-size:11px;line-height:1.5;padding:0 14px}
+@media(max-width:700px){#screen-progress .progress-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#screen-progress .progress-kpis article{min-height:104px;padding:13px}#screen-progress .progress-kpis article>strong{font-size:26px}}
