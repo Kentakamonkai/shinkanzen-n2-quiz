@@ -380,14 +380,15 @@ function collectMistakeNotebook(completedOnly=false){
    let item=grouped.get(key);
    if(!item){
     const grammar=type==="grammar"?getGrammar(concept):null;
-    const detail=type==="grammar"?(grammar?.meaning||missed.why||""):(type==="vocabulary"?localizedVocabularyDefinition(question):(question.meaning||question.hint||""));
+    const grammarExplanation=grammar?(window.N2_QUESTION_EXPLANATIONS?.[state.lang]?.[grammar.id]||window.N2_QUESTION_EXPLANATIONS?.fr?.[grammar.id]||grammar.meaning||missed.why||""):"";
+    const detail=type==="grammar"?grammarExplanation:(type==="vocabulary"?localizedVocabularyDefinition(question):(question.meaning||question.hint||""));
     item={key,id:String(concept),type,title:type==="grammar"?(grammar?.name||String(concept)):String(concept),detail,form:grammar?.form||(type==="kanji"?(question.reading||question.kunyomi||question.onyomi||""):""),example:grammar?.example||"",count:0,sessions:new Set(),lastDate:"",lastWrong:null,lastCorrect:null,lastSentence:"",lastWhy:"",occurrences:[]};
     grouped.set(key,item);
    }
    item.count++;item.sessions.add(session.sessionId||session.createdAt||"session");
    const date=session.createdAt||session.updatedAt||"";
    if(!item.lastDate||new Date(date).getTime()>=new Date(item.lastDate).getTime()){
-    item.lastDate=date;item.lastWrong=missed.wrong;item.lastCorrect=missed.correct;item.lastSentence=missed.sentence||missed.prompt||"";item.lastWhy=missed.why||item.detail;
+    item.lastDate=date;item.lastWrong=missed.wrong;item.lastCorrect=missed.correct;item.lastSentence=missed.sentence||missed.prompt||"";item.lastWhy=item.type==="grammar"?item.detail:(missed.why||item.detail);
    }
    item.occurrences.push({sessionId:session.sessionId||"",date,wrong:missed.wrong,correct:missed.correct,sentence:missed.sentence||missed.prompt||"",skipped:!!missed.skipped});
   });
