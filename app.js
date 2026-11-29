@@ -490,6 +490,21 @@ function translateUi(){
   if(quizPanda)quizPanda.alt=t("pandaAlt");
   if(pausePanda)pausePanda.alt=t("pandaAlt");
 }
+function setAppLanguage(code){
+  if(!LANGS.includes(code))return false;
+  if(code!==state.lang){player.languageChanges=(Number(player.languageChanges)||0)+1;savePlayer();}
+  state.lang=code;
+  try{localStorage.setItem(LANGUAGE_PREF_KEY,code);}catch(error){}
+  const selector=$("language-select");if(selector)selector.value=code;
+  savesUseJapanese=false;
+  translateUi();
+  updateHomePandaLine();
+  renderSaves();
+  trackAnalytics("language_select",{language:code});
+  return true;
+}
+window.setAppLanguage=setAppLanguage;
+
 function dateLabel(value){
   const labels=saveText();
   if(!value)return labels.legacyDate;
@@ -1492,7 +1507,7 @@ $("restart-dialog").addEventListener("click",event=>{if(event.target===$("restar
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("restart-dialog").classList.contains("hidden"))closeRestartDialog();});
 $("result-continue").addEventListener("click",returnToQuiz);
 $("result-restart").addEventListener("click",startSession);
-$("language-select").addEventListener("change",event=>{const next=event.target.value;if(next!==state.lang){player.languageChanges=(Number(player.languageChanges)||0)+1;savePlayer();}state.lang=next;try{localStorage.setItem(LANGUAGE_PREF_KEY,state.lang);}catch(error){}savesUseJapanese=false;translateUi();updateHomePandaLine();renderSaves();});
+$("language-select").addEventListener("change",event=>setAppLanguage(event.target.value));
 $("sessions-list").addEventListener("click",event=>{
   const button=event.target.closest("button[data-action]");
   if(!button)return;
