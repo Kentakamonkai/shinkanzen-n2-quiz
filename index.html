@@ -126,7 +126,7 @@
       <article class="revision-tile coming"><span class="revision-icon">📝</span><strong>文法 N3</strong><small data-onboarding="classReview">授業の復習</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
       <button id="dashboard-vocabulary" class="revision-tile available" type="button"><span class="revision-icon">📚</span><strong>語彙</strong><small>まとめ 語彙 · 50問ランダム</small><span class="availability" data-onboarding="available">Disponible →</span></button>
       <article class="revision-tile coming"><span class="revision-icon">漢</span><strong>漢字</strong><small data-onboarding="testKanji">テストに出る漢字</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
-      <article class="revision-tile coming revision-wide"><span class="revision-icon">🗂️</span><strong>テーマ別</strong><small data-onboarding="themeSub">文法・語彙</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
+      <button id="dashboard-theme-betsu" class="revision-tile available revision-wide" type="button"><span class="revision-icon">🗂️</span><strong>テーマ別</strong><small>第1課〜第5課 · 言葉・文法・漢字</small><span class="availability">Disponible →</span></button>
     </div>
   </section>
   <section class="game-zone"><div class="game-zone-heading"><div><p class="game-kicker">ARCADE // XP SYSTEM</p><h2 data-onboarding="gameTitle">MINI GAMES</h2><p data-onboarding="gameLead">Les mini-jeux sont le meilleur moyen de gagner de l'XP.</p></div><span class="game-zone-mark">✦</span></div>
@@ -161,7 +161,15 @@
   </div>
   <div class="sticky-actions"><button id="training-back" class="secondary-btn">Retour</button></div>
 </section>
-<section id="screen-progress" class="screen app-page">
+
+<section id="screen-theme-betsu" class="screen app-page">
+ <div class="section-heading"><p class="eyebrow">テーマ別 · 第1課〜第5課</p><h1 id="theme-heading">テーマ別</h1><p id="theme-intro" class="muted">Choisis une catégorie et un chapitre pour commencer.</p></div>
+ <div id="theme-category-grid" class="subject-grid theme-category-grid"></div>
+ <div id="theme-chapter-panel" class="theme-chapter-panel hidden"><h2 id="theme-category-title"></h2><p id="theme-category-note" class="muted"></p><div id="theme-chapter-grid" class="subject-grid"></div></div>
+ <div id="theme-practice-panel" class="theme-practice-panel hidden"><div class="theme-question-meta"><span id="theme-question-count"></span><span id="theme-question-type"></span></div><div class="progress-track"><div id="theme-progress-fill"></div></div><article class="question-card theme-question-card"><p id="theme-question-prompt" class="theme-question-prompt"></p><div id="theme-question-extra"></div><div id="theme-answer-area"></div><div id="theme-feedback" class="feedback hidden"></div><div class="theme-practice-actions"><button id="theme-check" class="primary-btn" type="button"></button><button id="theme-next" class="primary-btn hidden" type="button"></button></div></article></div>
+ <div class="sticky-actions"><button id="theme-back" class="secondary-btn" type="button"></button></div>
+</section>
+\n<section id="screen-progress" class="screen app-page">
   <div class="section-heading"><p class="eyebrow">TON PARCOURS</p><h1 id="progress-heading">Progression et stats</h1><p class="muted">Une vue claire de tes résultats par matière et de tes habitudes de révision.</p></div>
   <div id="progress-overview" class="progress-overview"></div>
   <section class="progress-panel"><h2>Résultats par matière</h2><div id="subject-stat-list" class="subject-stat-list"></div></section>
@@ -428,5 +436,5 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="collective-sync.js?v=20261129-sync1"></script>
 <script src="collective-dashboard.js?v=20261129-language-fix1"></script>
-</body>
+<script src="theme-betsu-data.js?v=20261129-v1"></script>\n<script src="theme-betsu.js?v=20261129-v1"></script>\n</body>
 </html>
