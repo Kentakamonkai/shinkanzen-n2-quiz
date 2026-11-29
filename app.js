@@ -411,17 +411,17 @@ function achievementList(){
  const daySet=new Set(done.map(s=>{const d=new Date(s.createdAt||s.updatedAt||Date.now());return localDateKey(d);}));
  const streak=(()=>{let n=0,d=new Date();while(daySet.has(localDateKey(d))){n++;d.setDate(d.getDate()-1);}return n;})();
  return [
- {id:"first",name:"Premier pas",desc:"Terminer une première session",ok:done.length>=1,icon:"✦"},
- {id:"hundred",name:"Centenaire",desc:"Répondre à 100 questions",ok:total>=100,icon:"百"},
- {id:"perfect",name:"Sans faute",desc:"Réussir une session parfaite (10 questions ou plus)",ok:perfect,icon:"★"},
- {id:"explorer",name:"Explorateur",desc:"Travailler les 8 chapitres",ok:chapters.size===8,icon:"文"},
- {id:"regular",name:"Régulier",desc:"Terminer 5 sessions",ok:done.length>=5,icon:"日"},
- {id:"veteran",name:"Vétéran",desc:"Répondre à 500 questions",ok:total>=500,icon:"盾"},
-  {id:"level2",name:"Niveau 2",desc:"Atteindre le niveau 2",ok:playerLevel().level>=2,icon:"⬆"},
+ {id:"first",name:"Premier pas",desc:"Terminer une première session",ok:done.length>=1,icon:"🌟"},
+ {id:"hundred",name:"Centenaire",desc:"Répondre à 100 questions",ok:total>=100,icon:"💯"},
+ {id:"perfect",name:"Sans faute",desc:"Réussir une session parfaite (10 questions ou plus)",ok:perfect,icon:"🏅"},
+ {id:"explorer",name:"Explorateur",desc:"Travailler les 8 chapitres",ok:chapters.size===8,icon:"📚"},
+ {id:"regular",name:"Régulier",desc:"Terminer 5 sessions",ok:done.length>=5,icon:"🗓️"},
+ {id:"veteran",name:"Vétéran",desc:"Répondre à 500 questions",ok:total>=500,icon:"🛡️"},
+  {id:"level2",name:"Niveau 2",desc:"Atteindre le niveau 2",ok:playerLevel().level>=2,icon:"⬆️"},
   {id:"level3",name:"Niveau 3",desc:"Atteindre le niveau 3",ok:playerLevel().level>=3,icon:"🌱"},
   {id:"level7",name:"Niveau 7",desc:"Atteindre le niveau 7",ok:playerLevel().level>=7,icon:"⭐"},
- {id:"accurate",name:"Précision",desc:"Cumuler 100 bonnes réponses",ok:correct>=100,icon:"◎"},
- {id:"arcade",name:"Joueur complet",desc:"Essayer les quatre mini-jeux",ok:["boss","survival","smart","timed"].every(mode=>modes.has(mode)),icon:"♛"},
+ {id:"accurate",name:"Précision",desc:"Cumuler 100 bonnes réponses",ok:correct>=100,icon:"🎯"},
+ {id:"arcade",name:"Joueur complet",desc:"Essayer les quatre mini-jeux",ok:["boss","survival","smart","timed"].every(mode=>modes.has(mode)),icon:"👑"},
  {id:"streak3",name:"Série de 3 jours",desc:"Étudier trois jours de suite",ok:streak>=3,icon:"🔥"},
  {id:"streak7",name:"Série de 7 jours",desc:"Étudier sept jours de suite",ok:streak>=7,icon:"🏆"}
  ];
