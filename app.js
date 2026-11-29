@@ -847,10 +847,12 @@ function renderSaves(){
     if(!perSub.size)perSub.set(groupKey==="games"?(modes[session.mode]||session.modeLabel||"Mini-jeu"):"Général",{answered:0,correct:0});
     perSub.forEach((counts,sub)=>add(groupKey,sub,session,counts.answered,counts.correct));
   });
-  const summary='<section class="sessions-category-summary"><h2>'+escapeHtml(page.stats)+'</h2><div class="sessions-category-grid">'+Object.values(groups).filter(group=>group.subs.size).map(group=>{
+  const summary='<section class="sessions-category-summary"><h2>'+escapeHtml(page.stats)+'</h2><div class="sessions-category-grid">'+Object.values(groups).map(group=>{
     const entries=[...group.subs.values()].sort((a,b)=>a.title.localeCompare(b.title,"ja"));
+    if(!entries.length)return '<article class="sessions-category-card"><h3>'+escapeHtml(group.title)+'</h3><p>'+escapeHtml(page.empty)+'</p></article>';
     const total=entries.reduce((n,item)=>n+item.answers,0),correct=entries.reduce((n,item)=>n+item.correct,0),pct=total?Math.round(correct/total*100):0;
-    return '<article class="sessions-category-card"><h3>'+escapeHtml(group.title)+'</h3><strong>'+entries.reduce((n,item)=>n+item.sessions.size,0)+' '+escapeHtml(labels.group?.sessions||"sessions")+'</strong><div class="sessions-category-subgroups">'+entries.map(item=>{
+    const sessionCount=new Set(entries.flatMap(item=>[...item.sessions])).size;
+    return '<article class="sessions-category-card"><h3>'+escapeHtml(group.title)+'</h3><strong>'+sessionCount+' '+escapeHtml(labels.group?.sessions||"sessions")+'</strong><div class="sessions-category-subgroups">'+entries.map(item=>{
       const rate=item.answers?Math.round(item.correct/item.answers*100):0;
       return '<div class="sessions-category-subgroup"><h4>'+escapeHtml(item.title)+'</h4><p>'+item.sessions.size+' session(s) · '+item.completed+' '+escapeHtml(page.completed)+' · '+item.active+' '+escapeHtml(page.active)+'</p><div class="subject-stat-track"><i style="width:'+rate+'%"></i></div><small>'+escapeHtml(page.accuracy)+' : '+rate+'% · '+item.correct+'/'+item.answers+'</small></div>';
     }).join("")+'</div><small class="sessions-category-total">'+escapeHtml(page.accuracy)+' globale : '+pct+'% · '+correct+'/'+total+'</small></article>';
