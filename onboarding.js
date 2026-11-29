@@ -582,7 +582,7 @@ function extraRewardDescription(rule,lang){
 const baseAchievementList=achievementList;
 achievementList=function(){
  const stats=extraRewardStats();
- const extras=EXTRA_BADGE_DEFS.map(([id,nameIndex,icon,rule])=>({id:"extra-"+id,name:"Badge · "+EXTRA_TITLE_DEFS[nameIndex].name,desc:extraRewardDescription(rule,"fr"),ok:extraRuleMet(stats,rule),icon,extraNameIndex:nameIndex,extraRule:rule}));
+ const extras=EXTRA_BADGE_DEFS.map(([id,nameIndex,icon,rule],index)=>({id:"extra-"+id,name:"Badge · "+EXTRA_TITLE_DEFS[nameIndex].name,desc:extraRewardDescription(rule,"fr"),ok:extraRuleMet(stats,rule),icon,extraNameIndex:nameIndex,extraNameRepeat:EXTRA_BADGE_DEFS.slice(0,index).filter(item=>item[1]===nameIndex).length+1,extraRule:rule}));
  return baseAchievementList().concat(extras);
 };
 window.getAchievementListV2=achievementList;
@@ -597,7 +597,7 @@ const baseLocalizedBadge=localizedBadge;
 localizedBadge=function(badge){
  if(badge.extraNameIndex==null)return baseLocalizedBadge(badge);
  const lang=state.lang||"en",copy=EXTRA_REWARD_COPY[lang]||EXTRA_REWARD_COPY.en,names=EXTRA_TITLE_NAMES[lang]||EXTRA_TITLE_NAMES.en;
- const name=copy.prefix+" · "+(names[badge.extraNameIndex]||EXTRA_TITLE_NAMES.en[badge.extraNameIndex]);
+ const name=copy.prefix+" · "+(names[badge.extraNameIndex]||EXTRA_TITLE_NAMES.en[badge.extraNameIndex])+(badge.extraNameRepeat>1?" "+badge.extraNameRepeat:"");
  const desc=extraRewardDescription(badge.extraRule,lang);
  return {...badge,name,displayName:name,desc,displayDesc:desc};
 };
