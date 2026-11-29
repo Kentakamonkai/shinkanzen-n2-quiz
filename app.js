@@ -320,6 +320,7 @@ const PLAYER_DEFAULT={name:"Player",avatarId:4,xp:0,xpByDay:{},completed:[],earn
 function loadPlayer(){try{return {...PLAYER_DEFAULT,...JSON.parse(localStorage.getItem(PLAYER_KEY)||"{}")};}catch(error){return {...PLAYER_DEFAULT};}}
 let player=loadPlayer(),activeMode="classic",modeTimer=null;
 function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}if(window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"");}
+window.addEventListener("collective-sync-ready",()=>{if(player.setupComplete&&window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"");});
 function playerLevel(){let level=1,xp=Math.max(0,Number(player.xp)||0),needed=50;while(xp>=needed){xp-=needed;level++;needed=50+(level-1)*25;}return {level,within:xp,needed};}
 function avatarMarkup(size="large"){
  const id=Number.isInteger(Number(player.avatarId))?Number(player.avatarId):4;
@@ -386,7 +387,7 @@ function smartTopicKey(session,question){
  return type+":"+String(concept).normalize("NFKC").trim().toLocaleLowerCase();
 }
 function createSmartReviewBank(){
- const weak=collectMistakeNotebook(false).filter(item=>item.count>0).sort((a,b)=>b.count-a.count).slice(0,5);
+ const weak=collectMistakeNotebook(false).filter(item=>item.count>=2).sort((a,b)=>b.count-a.count).slice(0,5);
  if(!weak.length)return null;
  const selected=new Set(weak.map(item=>item.key)),pool=[],seen=new Set();
  allSessions().forEach(session=>{
