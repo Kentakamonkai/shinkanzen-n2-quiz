@@ -300,7 +300,7 @@ function renderPauseSummary(){
   const answered=Object.keys(state.answers||{}).length;
   const fifties=Number.isFinite(state.fifties)?state.fifties:Object.keys(state.usedFifty||{}).filter(key=>state.usedFifty[key]).length;
   const answeredEl=$("pause-answered"),fiftyEl=$("pause-fifties");
-  if(answeredEl)answeredEl.textContent=answered+"/100";
+  if(answeredEl)answeredEl.textContent=answered+"/"+(state.order||[]).length;
   if(fiftyEl)fiftyEl.textContent=String(fifties);
 }
 
@@ -341,10 +341,58 @@ function addExperience(amount){
  return awarded;
 }
 function awardThemeAnswerXP(){addExperience(1);savePlayer();renderDashboard();}
+function questionReviewKey(question,subjectId){
+ let source=String(question&&question._sourceSubject||"");
+ if(source==="grammar")source="grammar-n2";
+ if(!source)source=String(subjectId||"")==="vocabulary"||isVocabularyQuestion(question)?"vocabulary":(String(subjectId||"").startsWith("theme-betsu-")?String(subjectId):(subjectId==="kanji"?"kanji":"grammar-n2"));
+ const identity=String(question&&(question.id||question.term||question.prompt)||"unknown").normalize("NFKC").trim();
+ return source+":"+identity;
+}
+function recordQuestionAttempt(question,subjectId,wasCorrect){
+ if(!question)return;
+ if(!player.questionHistory||typeof player.questionHistory!=="object")player.questionHistory={};
+ const key=questionReviewKey(question,subjectId),previous=player.questionHistory[key]||{seen:0,correct:0,incorrect:0};
+ previous.seen=(Number(previous.seen)||0)+1;
+ if(wasCorrect){previous.correct=(Number(previous.correct)||0)+1;previous.lastCorrect=true;}
+ else{previous.incorrect=(Number(previous.incorrect)||0)+1;previous.lastCorrect=false;}
+ previous.updatedAt=Date.now();player.questionHistory[key]=previous;savePlayer();
+}
+function prioritizeQuestionIndices(indices,questions,subjectId,limit){
+ const history=player.questionHistory||{};
+ return shuffle(indices).sort((a,b)=>{
+  const qa=questions[a],qb=questions[b],ha=history[questionReviewKey(qa,subjectId)],hb=history[questionReviewKey(qb,subjectId)];
+  const rank=h=>!h?0:(h.lastCorrect===false?0:2);
+  return rank(ha)-rank(hb);
+ }).slice(0,limit);
+}
+window.studyQuestionSelection={
+ selectQuestions(pool,subjectId,limit){const indexed=pool.map((question,index)=>({question,index}));return shuffle(indexed).sort((a,b)=>{
+  const history=player.questionHistory||{},ha=history[questionReviewKey(a.question,subjectId)],hb=history[questionReviewKey(b.question,subjectId)];
+  const rank=h=>!h?0:(h.lastCorrect===false?0:2);return rank(ha)-rank(hb);
+ }).slice(0,limit).map(item=>item.question);},
+ recordAttempt:recordQuestionAttempt
+};
+
 
 function allSessions(){return loadSessions();}
+function initializeQuestionHistory(){
+ if(player.questionHistoryInitialized)return;
+ const history={};
+ const sessions=loadSessions().slice().sort((a,b)=>new Date(a.createdAt||0)-new Date(b.createdAt||0));
+ sessions.forEach(session=>{
+  const bank=sessionQuizBank(session),questions=bank.questions||[],order=session.order||[];
+  Object.entries(session.answers||{}).forEach(([position,value])=>{
+   const q=questions[order[Number(position)]];if(!q)return;
+   const key=questionReviewKey(q,session.subjectId),entry=history[key]||{seen:0,correct:0,incorrect:0,lastCorrect:false};
+   const correct=Number(value)>=0&&Number(value)===Number(q.answer);
+   entry.seen++;if(correct)entry.correct++;else entry.incorrect++;entry.lastCorrect=correct;history[key]=entry;
+  });
+ });
+ player.questionHistory=history;player.questionHistoryInitialized=true;savePlayer();
+}
 window.themeBetsuBridge={
  awardAnswerXP:awardThemeAnswerXP,
+ recordAttempt:recordQuestionAttempt,
  syncedAnswers:new Set(),syncedSessions:new Set(),
  save(payload){
   try{
@@ -756,35 +804,69 @@ function renderSaves(){
   };
   const modes=modeNames[state.lang]||modeNames.fr;
   const categoryNames=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang])||{};
-  const categoryMap={w1:"w1",w2:"w2",w3:"w3",w12:"w12",w23:"w23",all:"all"};
-  const categoryFallback={fr:{w1:"Semaine 1 uniquement",w2:"Semaine 2 uniquement",w3:"Semaine 3 uniquement",w12:"Semaines 1 + 2",w23:"Semaines 2 + 3",all:"Tout mélangé"},en:{w1:"Week 1 only",w2:"Week 2 only",w3:"Week 3 only",w12:"Weeks 1 + 2",w23:"Weeks 2 + 3",all:"All weeks mixed"}};
-  const fallback=categoryFallback[state.lang]||categoryFallback.fr;
-  const subjectOf=session=>session.subjectId==="vocabulary"?((categoryNames.subject)||"語彙"):(String(session.subjectId||"").startsWith("theme-betsu-")?("テーマ別 · "+({vocab:"言葉",grammar:"文法",kanji:"漢字"}[session.themeCategory||session.subjectId.replace("theme-betsu-","")]||"")):"N2");
-   const subtypeOf=session=>session.subjectId==="vocabulary"?(categoryNames.categories?.[session.vocabularyCategory||"all"]||fallback[categoryMap[session.vocabularyCategory||"all"]]||fallback.all):(String(session.subjectId||"").startsWith("theme-betsu-")?(((session.themeChapter==null?1:Number(session.themeChapter)))===0?"全課":"第"+(Number(session.themeChapter)||1)+"課"):"");
-  const typeOf=session=>subjectOf(session)+" · "+(modes[session.mode]||session.modeLabel||modes.classic);
-  const categoryKey=session=>categoryTitle(session).trim().toLocaleLowerCase();
-  const categoryTitle=session=>typeOf(session);
-  const stats=new Map();
+  const fallback={w1:"Semaine 1",w2:"Semaine 2",w3:"Semaine 3",w12:"Semaines 1 + 2",w23:"Semaines 2 + 3",all:"Toutes les semaines"};
+  const groups={
+    n2:{title:"N2",subs:new Map()},
+    vocabulary:{title:"語彙",subs:new Map()},
+    theme:{title:"テーマ別",subs:new Map()},
+    games:{title:"Mini-jeu",subs:new Map()}
+  };
+  const add=(groupKey,subKey,session,answered,correct)=>{
+    const group=groups[groupKey];if(!group)return;
+    const key=String(subKey||"Général");
+    if(!group.subs.has(key))group.subs.set(key,{title:key,sessions:new Set(),completed:0,active:0,answers:0,correct:0});
+    const item=group.subs.get(key);
+    if(!item.sessions.has(session.sessionId)){item.sessions.add(session.sessionId);if(session.completed)item.completed++;else item.active++;}
+    item.answers+=answered;item.correct+=correct;
+  };
   sessions.forEach(session=>{
-    const key=categoryKey(session),snap=sessionSnapshot(session);
-    if(!stats.has(key))stats.set(key,{title:categoryTitle(session),total:0,completed:0,active:0,answers:0,correct:0});
-    const item=stats.get(key);item.total++;if(session.completed)item.completed++;else item.active++;
-    item.answers+=snap.answered;item.correct+=snap.score;
+    const bank=sessionQuizBank(session),questions=bank.questions||[],order=session.order||[],answers=session.answers||{};
+    const isTheme=String(session.subjectId||"").startsWith("theme-betsu-");
+    const isVocabulary=session.subjectId==="vocabulary";
+    const isGame=!isTheme&&(session.subjectId==="boss-mix"||session.subjectId==="smart-review"||(!!session.mode&&session.mode!=="classic"));
+    const groupKey=isTheme?"theme":(isGame?"games":(isVocabulary?"vocabulary":"n2"));
+    const perSub=new Map();
+    order.forEach((questionIndex,position)=>{
+      const q=questions[questionIndex]||{};
+      let sub="Général";
+      if(groupKey==="n2")sub=q.ch?"第"+q.ch+"課":"N2";
+      else if(groupKey==="vocabulary"){
+        const week=Number(q.week)||0;
+        sub=week?("Semaine "+week):(categoryNames.categories?.[session.vocabularyCategory||"all"]||fallback[session.vocabularyCategory||"all"]||"語彙");
+      }else if(groupKey==="theme"){
+        const cat=({vocab:"言葉",grammar:"文法",kanji:"漢字"})[session.themeCategory||String(session.subjectId).replace("theme-betsu-","")]||"";
+        const chapter=Number(session.themeChapter);
+        sub=cat+" · "+(chapter===0?"第1～5課":(chapter?"第"+chapter+"課":"全課"));
+      }else sub=modes[session.mode]||session.modeLabel||"Mini-jeu";
+      if(!perSub.has(sub))perSub.set(sub,{answered:0,correct:0});
+      if(Object.prototype.hasOwnProperty.call(answers,position)){
+        const selected=Number(answers[position]),entry=perSub.get(sub);entry.answered++;
+        if(selected>=0&&selected===Number(q.answer))entry.correct++;
+      }
+    });
+    if(!perSub.size)perSub.set(groupKey==="games"?(modes[session.mode]||session.modeLabel||"Mini-jeu"):"Général",{answered:0,correct:0});
+    perSub.forEach((counts,sub)=>add(groupKey,sub,session,counts.answered,counts.correct));
   });
-  const summary='<section class="sessions-category-summary"><h2>'+escapeHtml(page.stats)+'</h2><div class="sessions-category-grid">'+[...stats.values()].map(item=>{
-    const pct=item.answers?Math.round(item.correct/item.answers*100):0;
-    return '<article class="sessions-category-card"><h3>'+escapeHtml(item.title)+'</h3><strong>'+item.total+' '+escapeHtml(labels.group?.sessions||"sessions")+'</strong><p>'+item.completed+' '+escapeHtml(page.completed)+' · '+item.active+' '+escapeHtml(page.active)+'</p><div class="subject-stat-track"><i style="width:'+pct+'%"></i></div><small>'+escapeHtml(page.accuracy)+' : '+pct+'% · '+item.correct+'/'+item.answers+'</small></article>';
+  const summary='<section class="sessions-category-summary"><h2>'+escapeHtml(page.stats)+'</h2><div class="sessions-category-grid">'+Object.values(groups).map(group=>{
+    const entries=[...group.subs.values()].sort((a,b)=>a.title.localeCompare(b.title,"ja"));
+    if(!entries.length)return '<article class="sessions-category-card"><h3>'+escapeHtml(group.title)+'</h3><p>'+escapeHtml(page.empty)+'</p></article>';
+    const total=entries.reduce((n,item)=>n+item.answers,0),correct=entries.reduce((n,item)=>n+item.correct,0),pct=total?Math.round(correct/total*100):0;
+    const sessionCount=new Set(entries.flatMap(item=>[...item.sessions])).size;
+    return '<article class="sessions-category-card"><h3>'+escapeHtml(group.title)+'</h3><strong>'+sessionCount+' '+escapeHtml(labels.group?.sessions||"sessions")+'</strong><div class="sessions-category-subgroups">'+entries.map(item=>{
+      const rate=item.answers?Math.round(item.correct/item.answers*100):0;
+      return '<div class="sessions-category-subgroup"><h4>'+escapeHtml(item.title)+'</h4><p>'+item.sessions.size+' session(s) · '+item.completed+' '+escapeHtml(page.completed)+' · '+item.active+' '+escapeHtml(page.active)+'</p><div class="subject-stat-track"><i style="width:'+rate+'%"></i></div><small>'+escapeHtml(page.accuracy)+' : '+rate+'% · '+item.correct+'/'+item.answers+'</small></div>';
+    }).join("")+'</div><small class="sessions-category-total">'+escapeHtml(page.accuracy)+' globale : '+pct+'% · '+correct+'/'+total+'</small></article>';
   }).join("")+'</div></section>';
   const cards=sessions.map(session=>{
     const snap=sessionSnapshot(session),answered=snap.answered,total=(session.order||[]).length||100;
     const completed=!!session.completed,pct=answered?Math.round(answered/total*100):0;
     const status=completed?labels.completed:labels.inProgress;
-    const subtype=subtypeOf(session);
-    const score=completed?snap.score+"/"+snap.answered+" · "+snap.accuracy+"%":snap.score+"/"+snap.answered+" · "+snap.accuracy+"%";
-    const buttons='<button data-action="view-details" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.viewDetails||labels.viewResults)+'</button>'+
-      (completed?"":'<button data-action="resume" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.resume)+'</button>')+
-      '<button class="delete-save" data-action="delete" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.delete)+'</button>';
-    return '<details class="saved-session sessions-flat-item"><summary><div class="save-summary-main"><strong>'+escapeHtml(dateLabel(session.createdAt))+'</strong><small>'+escapeHtml(typeOf(session))+(subtype?' · '+escapeHtml(subtype):'')+' · '+escapeHtml(status)+' · '+escapeHtml(answered+'/'+total)+'</small></div><span class="save-summary-score">'+escapeHtml(score)+'</span><span class="save-summary-arrow">＋</span></summary><div class="save-session-body"><div class="save-progress"><div><span>'+escapeHtml(labels.answerCount)+'</span><b>'+answered+'/'+total+'</b></div><i><b style="width:'+pct+'%"></b></i><small>'+escapeHtml(page.accuracy)+' · '+snap.accuracy+'% · 50/50 · '+Number(session.fifties||0)+'</small></div><div class="save-actions">'+buttons+'</div></div></details>';
+    const subtype=String(session.subjectId||"").startsWith("theme-betsu-")?(({vocab:"言葉",grammar:"文法",kanji:"漢字"})[session.themeCategory]||"")+" · "+(Number(session.themeChapter)===0?"第1～5課":"第"+(Number(session.themeChapter)||1)+"課"):(session.subjectId==="vocabulary"?(categoryNames.categories?.[session.vocabularyCategory||"all"]||fallback[session.vocabularyCategory||"all"]||"語彙"):"");
+    const sessionTitle=String(session.subjectId||"").startsWith("theme-betsu-")?"テーマ別":(session.subjectId==="vocabulary"?"語彙":(session.subjectId==="boss-mix"||session.subjectId==="smart-review"||session.mode!=="classic"?"Mini-jeu":"N2"));
+    const mode=modes[session.mode]||session.modeLabel||modes.classic;
+    const score=snap.score+"/"+snap.answered+" · "+snap.accuracy+"%";
+    const buttons='<button data-action="view-details" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.viewDetails||labels.viewResults)+'</button>'+(completed?"":'<button data-action="resume" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.resume)+'</button>')+'<button class="delete-save" data-action="delete" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.delete)+'</button>';
+    return '<details class="saved-session sessions-flat-item"><summary><div class="save-summary-main"><strong>'+escapeHtml(dateLabel(session.createdAt))+'</strong><small>'+escapeHtml(sessionTitle)+(subtype?' · '+escapeHtml(subtype):'')+' · '+escapeHtml(mode)+' · '+escapeHtml(status)+' · '+escapeHtml(answered+'/'+total)+'</small></div><span class="save-summary-score">'+escapeHtml(score)+'</span><span class="save-summary-arrow">＋</span></summary><div class="save-session-body"><div class="save-progress"><div><span>'+escapeHtml(labels.answerCount)+'</span><b>'+answered+'/'+total+'</b></div><i><b style="width:'+pct+'%"></b></i><small>'+escapeHtml(page.accuracy)+' · '+snap.accuracy+'% · 50/50 · '+Number(session.fifties||0)+'</small></div><div class="save-actions">'+buttons+'</div></div></details>';
   }).join("");
   host.innerHTML=summary+'<section class="sessions-flat-list"><h2>'+escapeHtml(page.list)+'</h2>'+cards+'</section>';
 }
@@ -814,7 +896,10 @@ function startSession(mode="classic",customOrder=null){
   const vocabularyWeeks=({w1:[1],w2:[2],w3:[3],w12:[1,2],w23:[2,3],all:[1,2,3]})[previousVocabularyCategory]||[1,2,3];
   const vocabularyPool=isVocabulary?bank.questions.map((item,index)=>index).filter(index=>vocabularyWeeks.includes(bank.questions[index].week)):[];
   const lang=state.lang;
-  state={lang:lang,experienceMode:getExperienceMode(),subjectId:isSmartReview?"smart-review":(isBossMixed?"boss-mix":(isVocabulary?"vocabulary":"grammar-n2")),subjectLabel:isSmartReview?"Smart Review":(isBossMixed?"文法・語彙":(isVocabulary?(window.ACTIVE_VOCABULARY_LABEL||((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙")):"文法 N2")),smartQuestionBank:isSmartReview?bank.questions:null,order:customOrder||(isVocabulary?shuffle(vocabularyPool).slice(0,50):shuffle(bank.questions.map((item,index)=>index))),vocabularyCategory:isVocabulary?(window.ACTIVE_VOCABULARY_CATEGORY||"all"):null,mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack","vocab-game":"Mini-jeu vocabulaire"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  const pool=customOrder|| (isVocabulary?vocabularyPool:bank.questions.map((item,index)=>index));
+  const sessionSize=isVocabulary?50:(mode==="classic"?25:pool.length);
+  const order=prioritizeQuestionIndices(pool,bank.questions,isVocabulary?"vocabulary":(isBossMixed?"boss-mix":(isSmartReview?"smart-review":"grammar-n2")),sessionSize);
+  state={lang:lang,experienceMode:getExperienceMode(),subjectId:isSmartReview?"smart-review":(isBossMixed?"boss-mix":(isVocabulary?"vocabulary":"grammar-n2")),subjectLabel:isSmartReview?"Smart Review":(isBossMixed?"文法・語彙":(isVocabulary?(window.ACTIVE_VOCABULARY_LABEL||((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙")):"文法 N2")),smartQuestionBank:isSmartReview?bank.questions:null,order:order,vocabularyCategory:isVocabulary?(window.ACTIVE_VOCABULARY_CATEGORY||"all"):null,mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack","vocab-game":"Mini-jeu vocabulaire"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   if(mode==="timed"){state.timeRemainingMs=300000;state.timeDeadline=Date.now()+state.timeRemainingMs;}
   saveSession();renderQuestion();screen("quiz");setMascot("neutral");
 }
@@ -883,6 +968,7 @@ function answer(choice){
   const selected=Number(choice);
   if(!Number.isInteger(selected)||selected< -1||selected>3)return;
   state.answers[state.index]=selected;
+  recordQuestionAttempt(current(),state.subjectId,selected>=0&&selected===Number(current().answer));
   if(state.mode==="classic"&&selected>=0){addExperience(1);savePlayer();}
   if(window.collectiveSync&&typeof window.collectiveSync.recordAnswer==="function"){
     void window.collectiveSync.recordAnswer(current(),selected,state);
@@ -1555,6 +1641,7 @@ function renderResult(result){
   $("result-page-title").textContent=state.subjectId==="vocabulary"?(partial?"Bilan provisoire du vocabulaire":"Bilan du vocabulaire"):(state.subjectId==="boss-mix"?(partial?"Bilan provisoire du Boss mode":"Bilan du Boss mode"):(partial?t("progressReviewTitle"):t("resultTitle")));
   const chapterHeading=document.querySelector("#screen-result .result-panel h2");if(chapterHeading&&state.subjectId==="vocabulary")chapterHeading.textContent="Résultats par semaine";else if(chapterHeading&&state.subjectId==="boss-mix")chapterHeading.textContent="Résultats par matière";
   if(state.subjectId==="vocabulary")$("result-restart").textContent=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].restart)||"Recommencer la session";
+  if(state.subjectId==="grammar-n2")$("result-restart").textContent=({fr:"Refaire 25 questions",en:"Retry 25 questions",vi:"Làm lại 25 câu hỏi","zh-CN":"重新答25道题","zh-TW":"重新作答25題",ko:"25문제 다시 풀기",es:"Repetir 25 preguntas",it:"Ripeti 25 domande",ne:"२५ प्रश्न फेरि गर्नुहोस्",my:"မေးခွန်း ၂၅ ခု ပြန်ဖြေပါ",be:"Паўтарыць 25 пытанняў"})[state.lang]||"Retry 25 questions";
   $("final-score").textContent=state.completed?result.score+"/"+result.answered:result.score+"/"+result.answered;
   $("fifty-total").textContent=result.fifties||0;
   $("completed-total").textContent=result.answered;
@@ -1735,6 +1822,7 @@ $("dashboard-language-select").value=localStorage.getItem(LANGUAGE_PREF_KEY)||"f
 setExperienceMode(getExperienceMode());
 translateUi();
 migrateLegacySave();
+initializeQuestionHistory();
 
 renderReview();
 renderSaves();

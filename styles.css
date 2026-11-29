@@ -1794,3 +1794,12 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 @media(max-width:620px){.admin-question-row{grid-template-columns:1fr 1fr;gap:7px}.admin-question-main{grid-column:1/-1}.admin-question-row .admin-rate-track{grid-column:1/-1}}
 .theme-all-chapters span{font-size:clamp(.78rem,2.8vw,.98rem);white-space:nowrap;letter-spacing:-.035em;}
 .mode-card.is-locked,.game-card.is-locked{opacity:.48;filter:grayscale(1);cursor:not-allowed;}
+
+/* Saved-session statistics: category groups with readable subcategories */
+.sessions-category-subgroups{display:grid;gap:10px;margin:12px 0 9px;}
+.sessions-category-subgroup{padding:10px;border:1px solid #edf0f4;border-radius:10px;background:#fafbfd;min-width:0;}
+.sessions-category-subgroup h4{font-size:12px;margin:0 0 5px;overflow-wrap:anywhere;}
+.sessions-category-subgroup p{margin:0 0 6px;font-size:10px;color:#718096;}
+.sessions-category-subgroup .subject-stat-track{margin:5px 0;}
+.sessions-category-total{display:block;padding-top:8px;border-top:1px solid #edf0f4;}
+@media(max-width:580px){.sessions-category-card{padding:11px}.sessions-category-subgroup{padding:8px}}
