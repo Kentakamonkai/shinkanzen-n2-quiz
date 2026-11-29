@@ -411,6 +411,11 @@ function renderMistakeNotebook(){
  const copy=MISTAKE_NOTEBOOK_COPY[state.lang]||MISTAKE_NOTEBOOK_COPY.fr,items=collectMistakeNotebook(false);
  const host=$("mistake-notebook-list"),search=$("mistake-notebook-search");
  if(!host)return;
+ const setText=(id,value)=>{const node=$(id);if(node)node.textContent=value;};
+ setText("mistake-notebook-eyebrow",copy.eyebrow);setText("mistake-notebook-title",copy.title);setText("mistake-notebook-intro",copy.intro);setText("mistakes-back",copy.back);
+ document.querySelectorAll("[data-mistake-nav]").forEach(node=>node.textContent=copy.nav);
+ const topicLabel=document.querySelector("[data-mistake-topic-label]"),errorLabel=document.querySelector("[data-mistake-error-label]");
+ if(topicLabel)topicLabel.textContent=copy.topics;if(errorLabel)errorLabel.textContent=copy.errors;
  const filterLabels={all:copy.all,grammar:copy.grammar,kanji:copy.kanji,vocabulary:copy.vocabulary};
  document.querySelectorAll("[data-mistake-filter]").forEach(button=>{const filter=button.dataset.mistakeFilter;button.textContent=filterLabels[filter]||filter;button.classList.toggle("active",filter===mistakeNotebookFilter);button.setAttribute("aria-pressed",String(filter===mistakeNotebookFilter));});
  if(search){search.placeholder=copy.search;search.setAttribute("aria-label",copy.search);}
