@@ -97,9 +97,10 @@
   else{$("kanji-answer-area").innerHTML='<button id="kanji-reveal-answer" class="primary-btn" type="button">'+d.show+'</button>';$("kanji-reveal-answer").onclick=()=>reveal(false)}
  }
  function reveal(ok,wrongAttempt){
-  if(answered)return;answered=true;const r=record(current),fb=$("kanji-feedback");
+  if(answered)return;answered=true;const r=record(current),fb=$("kanji-feedback"),target=targetInExample(current),writingMode=!exampleContainsWord(current);
+  const answerWord=writingMode&&target?target.surface:current.word,answerReading=writingMode&&target?target.kana:current.reading;
   fb.className="kanji-feedback"+(wrongAttempt?" is-wrong":"");
-  fb.innerHTML=(ok?tr().correct:wrongAttempt?tr().wrong:"")+'<span class="kanji-correct-answer">'+escapeHtml(current.word)+'</span><small>'+escapeHtml(current.reading||"")+'</small>';
+  fb.innerHTML=(ok?tr().correct:wrongAttempt?tr().wrong:"")+'<span class="kanji-correct-answer">'+escapeHtml(answerWord)+'</span><small>'+escapeHtml(answerReading||"")+'</small>';
   $("kanji-answer-area").innerHTML="";
   if(wrongAttempt){$("kanji-next").classList.remove("hidden");return}
   if(ok&&r.mistakes===0&&r.stage==="new"){r.stage="easy1";r.easyCount=1;put(current,r);delayed.push(current);$("kanji-next").classList.remove("hidden");return}
