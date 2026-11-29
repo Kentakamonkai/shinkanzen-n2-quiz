@@ -60,7 +60,7 @@ const examples=g[4].map((sentence,i)=>({sentence,target:targets[i]||""})).filter
 if(!examples.length)return;
 for(let i=0;i<5;i++){
 const source=examples[i%examples.length];let target=source.target;
-if(i>=2&&target.length>=5){const cut=Math.max(2,Math.floor(target.length*(i%2?0.55:0.45)));target=i%2?target.slice(-cut):target.slice(0,cut);}
+
 out.push({type:"choice",prompt:source.sentence.replace(target,"（　）"),label:"空欄に入る最も適切な表現を選んでください。",answer:target,choices:choiceSet(target,gs.filter(x=>x!==g).flatMap(x=>GAP_TARGETS[x[1]]||[]))});
 }
 });
