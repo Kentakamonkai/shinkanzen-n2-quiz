@@ -352,9 +352,9 @@ function renderDashboard(){
 }
 function renderTraining(){const lock=$("smart-lock"),desc=$("smart-mode-description");if(lock)lock.textContent=smartUnlocked()?"›":"🔒";if(desc)desc.textContent=smartUnlocked()?"Tes notions les moins maîtrisées, sélectionnées à partir de tes sessions.":"Débloqué après 3 sessions terminées et 30 réponses.";}
 function sessionSnapshot(session){
- const previous=state;
- try{state={...session};return calculateResults();}
- finally{state=previous;}
+ const previous=state,previousBank=window.ACTIVE_QUIZ_DATA;
+ try{state={...session};window.ACTIVE_QUIZ_DATA=session.subjectId==="boss-mix"?BOSS_QUIZ_DATA:(session.subjectId==="vocabulary"?window.VOCABULARY_QUIZ_DATA:window.GRAMMAR_QUIZ_DATA);return calculateResults();}
+ finally{state=previous;window.ACTIVE_QUIZ_DATA=previousBank;}
 }
 function renderProgress(){
  const rows=allSessions().map(session=>({session,result:sessionSnapshot(session)})).filter(row=>row.result.answered>0);
@@ -1229,14 +1229,14 @@ const WHY_FR={
 };
 function questionExplanation(question){
   const id=question.grammar;
-  if(state.subjectId==="vocabulary")return localizedVocabularyDefinition(question);
+  if(isVocabularyQuestion(question))return localizedVocabularyDefinition(question);
   if(state.lang==="fr")return WHY_FR[id]||question.hint||"Le sens de la phrase correspond à cette construction grammaticale.";
   const explanations=window.N2_QUESTION_EXPLANATIONS&&window.N2_QUESTION_EXPLANATIONS[state.lang];
   return (explanations&&explanations[id])||t("whyContext")+" "+localizedGloss(id)+".";
 }
 function localizedTranslation(question,questionIndex){
   const activeBank=window.ACTIVE_QUIZ_DATA||DATA;
-  if(state.subjectId==="vocabulary")return localizedVocabularyDefinition(question);
+  if(isVocabularyQuestion(question))return localizedVocabularyDefinition(question);
   const index=Number.isInteger(questionIndex)?questionIndex:activeBank.questions.indexOf(question);
   const bank=window.N2_QUESTION_TRANSLATIONS||{};
   const translated=bank[state.lang]&&bank[state.lang][index];
@@ -1327,7 +1327,7 @@ function calculateResults(){
     row.answered++;
     const isCorrect=selected===question.answer;
     if(isCorrect){score++;row.correct++;return;}
-    const errorKey=state.subjectId==="vocabulary"?"vocab-"+(question.week||1)+"-"+(question.day||1):(question.grammar||question.term||"vocabulary");errors[errorKey]=(errors[errorKey]||0)+1;
+    const errorKey=isVocabularyQuestion(question)?"vocab-"+(question.week||1)+"-"+(question.day||1):(question.grammar||question.term||"vocabulary");errors[errorKey]=(errors[errorKey]||0)+1;
     missed.push({
       position:position+1,
       questionIndex:questionIndex,
@@ -1364,7 +1364,7 @@ function renderResult(result){
     return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(state.subjectId==="vocabulary"?"Semaine":t("chapterShort"))+' '+row.ch+'</strong><span>'+row.correct+'/'+row.answered+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div><small>'+escapeHtml(t("chapterAnswered"))+' '+row.answered+'/'+row.total+'</small></div>';
   }).join("");
   $("mistake-summary").innerHTML=result.errors.length?result.errors.slice(0,8).map(row=>{
-    if(state.subjectId==="vocabulary"){
+    if(state.subjectId==="vocabulary"||row.id.startsWith("vocab-")){
       const bank=window.ACTIVE_QUIZ_DATA||window.VOCABULARY_QUIZ_DATA;
       const parts=String(row.id).match(/^vocab-(\d+)-(\d+)$/);
       const item=parts&&bank?bank.questions.find(question=>Number(question.week)===Number(parts[1])&&Number(question.day)===Number(parts[2])):null;
