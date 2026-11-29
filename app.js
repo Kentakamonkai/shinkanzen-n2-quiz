@@ -440,7 +440,7 @@ function collectMistakeNotebook(completedOnly=false){
    const isVocab=!isKanji&&(isThemeVocab||session.subjectId==="vocabulary"||isVocabularyQuestion(question));
    const type=isKanji?"kanji":(isVocab?"vocabulary":"grammar");
    const concept=type==="grammar"?(question.grammar||missed.grammar||question.term||question.id||"notion inconnue"):(type==="vocabulary"?(question.term||missed.grammar||question.id||"mot inconnu"):(question.kanji||question.character||question.term||question.prompt||question.id||"kanji inconnu"));
-   const sourceLabel=String(session.subjectId||"").startsWith("theme-betsu-")?"テーマ別":(session.subjectId==="vocabulary"?"語彙":(session.subjectId==="kanji"?"漢字":"N2"));
+   const sourceLabel=String(session.subjectId||"").startsWith("theme-betsu-")?"テーマ別":((session.subjectId==="vocabulary"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="vocabulary"))?"語彙":((session.subjectId==="kanji"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="kanji"))?"漢字":"N2"));
    const key=sourceLabel+":"+type+":"+String(concept).normalize("NFKC").trim().toLocaleLowerCase();
    let item=grouped.get(key);
    if(!item){
