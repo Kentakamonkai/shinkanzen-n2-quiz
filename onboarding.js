@@ -506,7 +506,8 @@ const EXTRA_BADGE_DEFS=[
  ["xp100",30,"✨",{type:"xp",n:100}],["xp250",31,"🔋",{type:"xp",n:250}],["xp1000",0,"💫",{type:"xp",n:1000}],
  ["level4",1,"⬆️",{type:"level",n:4}],["level6",2,"🪜",{type:"level",n:6}],["level8",3,"⭐",{type:"level",n:8}],["level12",4,"👑",{type:"level",n:12}],["level25",5,"🏆",{type:"level",n:25}],
  ["oneSession50",6,"🚀",{type:"sessionQuestions",n:50}],["oneSession100",7,"💯",{type:"sessionQuestions",n:100}],
- ["dailyChallenge1",8,"🌅",{type:"daily",n:1}],["allSubjects1",9,"🧭",{type:"allSubjects",n:1}]
+ ["dailyChallenge1",8,"🌅",{type:"daily",n:1}],["allSubjects1",9,"🧭",{type:"allSubjects",n:1}],
+ ["theme50",22,"📚",{type:"subjectAnswers",subject:"theme",n:50}],["kanji50",20,"🖋️",{type:"subjectAnswers",subject:"kanji",n:50}],["vocab50",21,"🔡",{type:"subjectAnswers",subject:"vocabulary",n:50}]
 ];
 function extraRewardStats(){
  const sessions=typeof allSessions==="function"?allSessions():completedSessions(),active=sessions.filter(s=>Object.keys(s.answers||{}).length>0),done=active.filter(s=>s.completed);
