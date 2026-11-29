@@ -2022,3 +2022,9 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .perfect-petal:nth-child(4n){color:#e5a0b6}
 @keyframes perfectPetalFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0) scale(.65)}12%{opacity:.95}88%{opacity:.9}100%{opacity:0;transform:translate3d(var(--petal-drift),112vh,0) rotate(var(--petal-rotation)) scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.avatar-3d .avatar-emoji{animation:none!important}.perfect-petal-rain{display:none!important}.player-creation-shell *{scroll-behavior:auto}}
+
+.kanji-mastery-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 2px}
+.kanji-mastery-stats>div{display:grid;gap:3px;padding:11px 12px;border:1px solid var(--line,#e4e1d8);border-radius:12px;background:rgba(244,243,235,.72)}
+.kanji-mastery-stats strong{font-family:var(--display-font);font-size:18px;color:var(--ink)}
+.kanji-mastery-stats small{font-size:10px;color:var(--muted);line-height:1.4}
+@media(max-width:520px){.kanji-mastery-stats{gap:6px}.kanji-mastery-stats>div{padding:9px 7px}.kanji-mastery-stats strong{font-size:16px}.kanji-mastery-stats small{font-size:9px}}
