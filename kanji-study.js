@@ -21,7 +21,7 @@
  function key(x){return x.id||x.__studyId||legacyKey(x)}
  function load(){try{return JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){return {}}}
  function record(x){const p=load();return p[key(x)]||p[legacyKey(x)]||{mistakes:0,stage:"new",easyCount:0}}
- function exampleContainsWord(x){const token=String(x.word||"").replace(/〜/g,"").replace(/\(お\)/g,"");return !!(token&&x.example&&x.example.includes(token))}
+ function exampleContainsWord(x){if(!x.example)return true;const token=String(x.word||"").replace(/〜/g,"").replace(/\(お\)/g,"");return !!(token&&x.example.includes(token))}
  function put(x,r){const p=load();p[key(x)]=r;localStorage.setItem(STORE,JSON.stringify(p))}
  function range(i){return i===0?rows().filter(x=>x.step===1):rows().filter(x=>x.step===2&&x.number>=(i-1)*50+1&&x.number<=i*50)}
  function home(){
