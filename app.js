@@ -380,7 +380,7 @@ function renderProgress(){
   const childHtml=children.length?'<div class="subject-stat-sublist">'+children.map(child=>statsLine(child.label,makeStats(child.rows))).join("")+'</div>':"";
   return '<article class="subject-stat-card"><div class="subject-stat-top"><div><h3>'+escapeHtml(group.label)+'</h3><small>'+summary.sessions+' '+pt("progressSessionUnit")+' · '+summary.completed+' '+pt("progressCompletedUnit")+'</small></div><strong>'+pct(summary)+'%</strong></div><div class="subject-stat-track"><i style="width:'+pct(summary)+'%"></i></div><div class="subject-stat-foot"><span>'+summary.correct+' / '+summary.answers+' '+pt("progressAnswers")+'</span><span>'+pt("progressBest")+' : '+summary.best+'%</span></div>'+childHtml+'</article>';
  }).join("")||'<p class="muted">'+pt("progressNoData")+'</p>';
- const modeGroups=[{id:"classic",label:pt("modeClassicTitle"),modes:["classic"]},{id:"mini-games",label:pt("gameTitle"),modes:["boss","survival","smart","timed","vocab-game"]}];
+ const modeGroups=[{id:"classic",label:pt("modeClassicTitle"),modes:["classic"]},{id:"mini-games",label:pt("trainingTitle"),modes:["boss","survival","smart","timed","vocab-game"]}];
  $("mode-stat-list").innerHTML=modeGroups.map(group=>{
   const groupRows=rows.filter(row=>group.modes.includes(row.session.mode));
   const groupStats=makeStats(groupRows);
