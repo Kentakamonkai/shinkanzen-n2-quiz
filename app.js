@@ -574,6 +574,21 @@ function collectMistakeNotebook(completedOnly=false){
    item.occurrences.push({sessionId:session.sessionId||"",date,wrong:missed.wrong,correct:missed.correct,sentence:missed.sentence||missed.prompt||"",skipped:!!missed.skipped});
   });
  });
+ try{
+  const progress=JSON.parse(localStorage.getItem("kanji-study-progress-v1")||"{}"),rows=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[];
+  const legacyCounts=new Map(),samples=new Map();
+  rows.forEach((question,index)=>{
+   const id=String(question.id||question.__studyId||("kanji-row-"+index)),legacy=[question.step,question.number,question.word,question.example].join("|"),saved=progress[id]||progress[legacy]||{},count=Math.max(0,Number(saved.mistakes)||0);
+   if(!count)return;
+   const concept=String(question.word||question.kanji||id),key="漢字:kanji:"+concept.normalize("NFKC").trim().toLocaleLowerCase();
+   legacyCounts.set(key,(legacyCounts.get(key)||0)+count);if(!samples.has(key))samples.set(key,question);
+  });
+  legacyCounts.forEach((count,key)=>{
+   let item=grouped.get(key);const question=samples.get(key)||{};
+   if(!item){item={key,id:String(question.word||question.kanji||key),type:"kanji",sourceLabel:"漢字",title:String(question.word||question.kanji||key),detail:question.meaning||"",form:question.reading||"",example:question.example||"",count:0,sessions:new Set(),lastDate:"",lastWrong:"—",lastCorrect:question.word||question.kanji||"",lastSentence:question.example||"",lastWhy:question.reading||"",occurrences:[]};grouped.set(key,item);}
+   item.count=Math.max(item.count,count);
+  });
+ }catch(error){}
  return Array.from(grouped.values()).map(item=>({...item,sessions:item.sessions.size})).sort((a,b)=>b.count-a.count||new Date(b.lastDate||0)-new Date(a.lastDate||0));
 }
 window.getMistakeNotebookData=options=>collectMistakeNotebook(!!(options&&options.completedOnly));
