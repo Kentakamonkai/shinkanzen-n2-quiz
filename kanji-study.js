@@ -30,7 +30,7 @@
   $("kanji-start-selected").textContent=d.start+" →";
   $("kanji-selection-count").textContent=selected.size+" "+d.blocks;
   $("kanji-start-selected").disabled=!selected.size||!rows().length;
-  const p=load(),errors=rows().filter(x=>p[key(x)]&&p[key(x)].mistakes>0&&p[key(x)].stage!=="mastered"),mastered=rows().filter(x=>record(x).stage==="mastered");
+  const errors=rows().filter(x=>record(x).mistakes>0&&record(x).stage!=="mastered"),mastered=rows().filter(x=>record(x).stage==="mastered");
   $("kanji-error-count").textContent=errors.length;$("kanji-mastered-count").textContent=mastered.length;
   $("kanji-start-errors").disabled=!errors.length;$("kanji-start-errors").textContent=errors.length?d.errors:d.zero;
  }
@@ -85,7 +85,7 @@
   if(!$("dashboard-kanji"))return;
   $("dashboard-kanji").onclick=()=>{selected.clear();home();view("home");screen("kanji-study")};
   $("kanji-start-selected").onclick=()=>{const items=rows().filter(x=>record(x).stage!=="mastered"&&Array.from(selected).some(i=>range(i).some(y=>key(y)===key(x))));if(items.length&&confirm(tr().ready(items.length)))begin(items)};
-  $("kanji-start-errors").onclick=()=>{const p=load();begin(rows().filter(x=>p[key(x)]&&p[key(x)].mistakes>0&&p[key(x)].stage!=="mastered"))};
+  $("kanji-start-errors").onclick=()=>begin(rows().filter(x=>record(x).mistakes>0&&record(x).stage!=="mastered"));
   $("kanji-open-mastered").onclick=()=>{mastered();view("mastered")};$("kanji-mastered-back").onclick=()=>view("home");
   $("kanji-quit").onclick=()=>{if(confirm(tr().quit)){view("home");home()}};
   $("kanji-next").onclick=()=>{$("kanji-next").classList.add("hidden");next()};
