@@ -15,7 +15,10 @@
   gtag('config', 'G-EW2FWT9JTF');
 </script>
 
-<link rel="stylesheet" href="styles.css?v=20261129-xp-progress1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261129-character1">
 </head>
 <body>
 <div class="grain"></div>
@@ -108,7 +111,7 @@
 <section id="screen-dashboard" class="screen dashboard-screen active">
   <section class="player-summary-card">
     <div id="dashboard-avatar" class="dashboard-avatar" aria-label="Player avatar"></div>
-    <div class="player-summary-copy"><p class="eyebrow" data-onboarding="playerCardLabel">PLAYER CARD</p><h1 id="dashboard-greeting">Player</h1><div class="player-level-row"><span id="dashboard-level">Level 1</span><span id="dashboard-xp">0 XP</span></div><div class="player-xp-track"><i id="dashboard-xp-fill"></i></div></div>
+    <div class="player-summary-copy"><p class="eyebrow" data-onboarding="playerCardLabel">PLAYER CARD</p><h1 id="dashboard-greeting">Player</h1><div class="dashboard-honorary-title" id="dashboard-honorary-title">Débutant</div><div class="player-level-row"><span id="dashboard-level">Level 1</span><span id="dashboard-xp">0 XP</span></div><div class="player-xp-track"><i id="dashboard-xp-fill"></i></div></div>
     <div class="player-card-actions">
       <button id="dashboard-profile-btn" class="profile-detail-btn" type="button"><span data-onboarding="playerDetails">Fiche personnage</span><b>↗</b></button>
       <button id="dashboard-progress-btn" class="profile-detail-btn progress-prominent-btn" type="button">Progression et stats <b>↗</b></button>
@@ -176,10 +179,14 @@
 </section>
 <section id="screen-profile" class="screen app-page">
   <div class="section-heading"><p class="eyebrow">TON ESPACE</p><h1 id="profile-heading">Profil</h1><p class="muted" id="profile-intro">Personnalise ton personnage et consulte tes récompenses.</p></div>
-  <div class="profile-card"><div id="profile-avatar" class="pixel-avatar" aria-label="Aperçu du personnage"></div><div class="profile-identity"><h2 id="profile-name">Apprenant</h2><p id="profile-title">Débutant</p><strong id="profile-level">Niveau 1</strong><div class="xp-track"><i id="profile-xp-bar"></i></div><small id="profile-xp-text">0 / 50 XP</small></div></div>
-  <details class="progress-panel profile-collapsible">
+  <section class="character-hero">
+    <div class="character-hero-kicker"><span>PLAYER ARCHIVE</span><span>期末テスト · N2</span></div>
+    <div class="profile-card"><div id="profile-avatar" class="pixel-avatar" aria-label="Aperçu du personnage"></div><div class="profile-identity"><span class="profile-identity-kicker">CHARACTER PROFILE</span><h2 id="profile-name">Apprenant</h2><p id="profile-title">Débutant</p><strong id="profile-level">Niveau 1</strong><div class="xp-track"><i id="profile-xp-bar"></i></div><small id="profile-xp-text">0 / 50 XP</small></div></div>
+    <div id="featured-title-card" class="featured-title-card title-style-0"><span class="featured-title-ornament" aria-hidden="true">✦</span><div class="featured-title-copy"><small>TITRE ÉQUIPÉ</small><strong>Débutant</strong><span>Ton parcours commence ici.</span></div><span class="featured-title-seal" aria-hidden="true">称号</span></div>
+  </section>
+  <details class="progress-panel profile-collapsible badge-panel">
     <summary class="profile-collapsible-summary"><h2 data-onboarding="badgesLabel">Badges</h2><span id="achievement-count" class="profile-reward-count"></span><span class="profile-collapse-icon" aria-hidden="true">＋</span></summary>
-    <div class="profile-collapsible-content"><div id="achievement-gallery" class="achievement-gallery"></div></div>
+    <div class="profile-collapsible-content"><p class="badge-panel-hint" data-onboarding="badgePinHint">Choisis un badge débloqué pour l’épingler sur ton avatar.</p><div id="achievement-gallery" class="achievement-gallery"></div></div>
   </details>
   <details class="progress-panel profile-collapsible title-honors-panel">
     <summary class="profile-collapsible-summary"><h2 data-onboarding="titlesLabel">Titres honorifiques</h2><span id="title-count" class="profile-reward-count"></span><span class="profile-collapse-icon" aria-hidden="true">＋</span></summary>
@@ -381,8 +388,8 @@
 <script src="vocabulary-week3-day6.js?v=20261129-vocab1"></script>
 <script src="question-translations.js?v=20261129-v7"></script>
 <script src="question-explanations.js?v=20261129-v7"></script>
-<script src="app.js?v=20261129-xp-progress1"></script>
+<script src="app.js?v=20261129-character1"></script>
 <script src="vocabulary-bridge.js?v=20261129-ui1"></script>
-<script src="onboarding.js?v=20261129-xp-progress1"></script>
+<script src="onboarding.js?v=20261129-character1"></script>
 </body>
 </html>
