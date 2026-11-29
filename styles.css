@@ -1471,3 +1471,112 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
   .mistake-notebook-card{animation:none;transition:none}
   .mistake-notebook-filters button{transition:none}
 }
+
+
+/* Electric-blue player card — scoped to the home dashboard */
+#screen-dashboard .player-summary-card{
+  position:relative;isolation:isolate;overflow:hidden;
+  gap:18px;padding:19px 20px;margin:0 0 30px;
+  border:1px solid rgba(112,174,255,.34);border-radius:22px;
+  background:
+    radial-gradient(circle at 8% 0%,rgba(50,133,255,.28),transparent 38%),
+    radial-gradient(circle at 92% 100%,rgba(48,117,220,.18),transparent 34%),
+    linear-gradient(135deg,#122344 0%,#0c1930 58%,#080f20 100%);
+  box-shadow:0 16px 38px rgba(8,20,42,.2),inset 0 1px 0 rgba(255,255,255,.09);
+}
+#screen-dashboard .player-summary-card:before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.12;
+  background-image:linear-gradient(rgba(130,179,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(130,179,255,.22) 1px,transparent 1px);
+  background-size:30px 30px;
+  mask-image:linear-gradient(110deg,transparent 12%,#000 100%);
+}
+#screen-dashboard .player-summary-card:after{
+  content:"";position:absolute;z-index:-1;width:240px;height:240px;right:20%;top:-190px;
+  border:1px solid rgba(125,186,255,.2);border-radius:50%;
+  box-shadow:0 0 0 18px rgba(125,186,255,.035),0 0 0 38px rgba(125,186,255,.025);
+  pointer-events:none;
+}
+#screen-dashboard .dashboard-avatar{
+  position:relative;flex:0 0 84px;width:84px;height:84px;
+  border:1px solid rgba(126,184,255,.55);border-radius:19px;
+  background:linear-gradient(145deg,#244b86,#10213e);
+  box-shadow:0 0 0 5px rgba(89,155,255,.08),0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.2);
+}
+#screen-dashboard .dashboard-avatar .avatar-3d{
+  background:radial-gradient(circle at 32% 22%,#456da5 0,#244575 62%,#142a4b 100%);
+  box-shadow:inset 0 2px 8px rgba(255,255,255,.22),inset 0 -5px 12px rgba(4,13,29,.22);
+}
+#screen-dashboard .player-summary-copy .eyebrow{color:#83baff;letter-spacing:.2em;font-weight:800}
+#screen-dashboard .player-summary-copy h1{
+  color:#f4f8ff;font-family:var(--display-font);font-weight:700;
+  letter-spacing:-.025em;text-shadow:0 2px 18px rgba(91,159,255,.2);
+}
+#screen-dashboard .player-level-row{color:#91c1ff}
+#screen-dashboard .player-level-row span:last-child{color:#b7c9e5}
+#screen-dashboard .player-xp-track{
+  height:6px;margin-top:10px;background:rgba(190,215,255,.16);
+  border:1px solid rgba(151,192,255,.12);box-shadow:inset 0 1px 2px rgba(0,0,0,.22);
+}
+#screen-dashboard .player-xp-track i{
+  background:linear-gradient(90deg,#3285ff,#78bdff);
+  box-shadow:0 0 12px rgba(72,157,255,.65);
+}
+#screen-dashboard .dashboard-honorary-title{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid #e7c978;border-radius:999px;
+  background:linear-gradient(110deg,#fff4c8 0%,#e8c66e 32%,#fff0b4 57%,#c99a3c 100%);
+  color:#604718;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 12px rgba(221,174,73,.2);
+  text-shadow:0 1px 0 rgba(255,255,255,.65);
+}
+#screen-dashboard .dashboard-honorary-title:after{
+  content:"";position:absolute;z-index:-1;top:-60%;left:-35%;width:24%;height:220%;
+  transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
+  animation:player-title-glint 5.5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes player-title-glint{0%,65%{left:-35%;opacity:0}72%{opacity:.9}90%,100%{left:125%;opacity:0}}
+#screen-dashboard .player-card-actions{position:relative;z-index:1;gap:8px;min-width:174px}
+#screen-dashboard .player-card-actions .profile-detail-btn{
+  position:relative;min-height:39px;justify-content:space-between;gap:10px;
+  padding:9px 12px;border:1px solid rgba(120,174,255,.28);border-radius:11px;
+  background:linear-gradient(135deg,rgba(47,91,151,.36),rgba(20,42,75,.72));
+  color:#dceaff;font-size:11px;font-weight:700;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+  transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+#screen-dashboard .player-card-actions .profile-detail-btn b{color:#82baff;font-size:14px;transition:transform .18s ease,color .18s ease}
+#screen-dashboard .player-card-actions .profile-detail-btn:hover{
+  transform:translateY(-2px);border-color:rgba(112,181,255,.75);
+  background:linear-gradient(135deg,rgba(53,112,190,.56),rgba(24,52,91,.88));
+  box-shadow:0 6px 18px rgba(0,0,0,.18),0 0 16px rgba(50,133,255,.13),inset 0 1px 0 rgba(255,255,255,.12);
+}
+#screen-dashboard .player-card-actions .profile-detail-btn:hover b{transform:translate(2px,-1px);color:#c3e0ff}
+#screen-dashboard .player-card-actions .profile-detail-btn:focus-visible{
+  outline:2px solid #8fc4ff;outline-offset:3px;
+}
+#screen-dashboard .player-card-actions #dashboard-profile-btn{
+  border-color:rgba(95,164,255,.75);
+  background:linear-gradient(120deg,#3285ff,#1b5fc7);
+  color:#fff;box-shadow:0 5px 17px rgba(26,103,220,.27),inset 0 1px 0 rgba(255,255,255,.25);
+}
+#screen-dashboard .player-card-actions #dashboard-profile-btn b{color:#fff}
+#screen-dashboard .player-card-actions #dashboard-profile-btn:hover{
+  background:linear-gradient(120deg,#4a98ff,#2671df);
+  box-shadow:0 7px 21px rgba(26,103,220,.34),0 0 18px rgba(65,145,255,.2);
+}
+@media(max-width:700px){
+  #screen-dashboard .player-summary-card{display:grid;grid-template-columns:70px minmax(0,1fr);gap:13px;padding:16px}
+  #screen-dashboard .dashboard-avatar{width:70px;height:70px;flex-basis:70px;border-radius:16px}
+  #screen-dashboard .player-summary-copy h1{font-size:clamp(19px,5vw,24px)}
+  #screen-dashboard .player-card-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;gap:7px}
+  #screen-dashboard .player-card-actions .profile-detail-btn{min-width:0;min-height:40px;padding:9px 10px;font-size:10px}
+}
+@media(max-width:390px){
+  #screen-dashboard .player-card-actions{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  #screen-dashboard .dashboard-honorary-title:after{animation:none}
+  #screen-dashboard .player-card-actions .profile-detail-btn,
+  #screen-dashboard .player-card-actions .profile-detail-btn b{transition:none}
+}
