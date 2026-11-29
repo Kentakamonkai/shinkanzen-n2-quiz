@@ -22,7 +22,19 @@
  function load(){try{return JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){return {}}}
  function record(x){const p=load();return p[key(x)]||p[legacyKey(x)]||{mistakes:0,stage:"new",easyCount:0}}
  function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
- function escapeRegExp(value){return String(value).replace(/[.*+?^${}()|[\]\\]/g,"\\ function exampleContainsWord(x){if(!x.example)return true;const token=String(x.word||"").replace(/〜/g,"").replace(/\(お\)/g,"");return !!(token&&x.example.includes(token))}")}
+ function targetInExample(x){
+  const example=String(x.example||"");if(!example||!x.word)return null;
+  const word=String(x.word).replace(/〜/g,"").replace(/\(お\)/g,"");
+  const trailing=(word.match(/[ぁ-ゖー]+$/)||[""])[0],core=word.slice(0,word.length-trailing.length);
+  if(!core||!/[一-龯々]/.test(core))return null;
+  const start=example.indexOf(core);if(start<0)return null;
+  let end=start+core.length;
+  while(end<example.length&&/[ぁ-ゖー]/.test(example[end]))end++;
+  let reading=String(x.reading||"");
+  if(trailing&&reading.endsWith(trailing))reading=reading.slice(0,-trailing.length);
+  return {start,end,surface:example.slice(start,end),kana:reading+example.slice(start+core.length,end)};
+ }
+ function exampleContainsWord(x){if(!x.example)return true;const token=String(x.word||"").replace(/〜/g,"").replace(/\(お\)/g,"");return !!(token&&x.example.includes(token))}")}
  function targetInExample(x){
   const example=String(x.example||"");if(!example||!x.word)return null;
   const word=String(x.word).replace(/〜/g,"").replace(/\(お\)/g,"");
