@@ -23,9 +23,32 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const chapters=[1,2,3,4,5];
 function open(){category="";$("theme-category-grid").innerHTML=[["vocab",L().vocab,L().vocabNote],["grammar",L().grammar,L().grammarNote],["kanji",L().kanji,L().kanjiNote]].map(([id,title,note])=>'<button class="subject-card" data-theme-cat="'+id+'"><strong>'+esc(title)+'</strong><small>'+esc(note)+'</small></button>').join("");$("theme-chapter-panel").classList.add("hidden");$("theme-practice-panel").classList.add("hidden");$("theme-heading").textContent="テーマ別";$("theme-intro").textContent=L().intro;$("theme-back").textContent=L().back;screen("theme-betsu");}
 function choose(id){category=id;$("theme-category-title").textContent=({vocab:L().vocab,grammar:L().grammar,kanji:L().kanji})[id];$("theme-category-note").textContent=({vocab:L().vocabNote,grammar:L().grammarNote,kanji:L().kanjiNote})[id];$("theme-chapter-grid").innerHTML=chapters.map(ch=>'<button class="subject-card" data-theme-ch="'+ch+'"><strong>'+L().chapter+" "+ch+'</strong><small>'+({vocab:D.vocabulary.filter(x=>x[0]===ch).length+" mots",grammar:D.grammar.filter(x=>x[0]===ch).length+" points",kanji:D.kanji.filter(x=>x[0]===ch).length+" kanji"}[id])+'</small></button>').join("");$("theme-chapter-panel").classList.remove("hidden");$("theme-practice-panel").classList.add("hidden");}
+function grammarExamplePrompt(){return ({fr:"Choisis une phrase qui illustre cette notion :",en:"Choose a sentence that illustrates this grammar point:",vi:"Chọn câu minh họa điểm ngữ pháp này:", "zh-CN":"选择一个体现该语法点的句子：","zh-TW":"選擇一個呈現此文法項目的句子：",ko:"이 문법 항목을 보여 주는 문장을 고르세요:",es:"Elige una frase que ilustre este punto gramatical:",it:"Scegli una frase che illustri questo punto grammaticale:",ne:"यो व्याकरण बुँदा देखाउने वाक्य छान्नुहोस्:",my:"ဤသဒ္ဒါအချက်ကို ဖော်ပြသော ဝါကျကို ရွေးပါ:",be:"Выберы сказ, які ілюструе гэтую граматычную тэму:"})[lang()]||"Choose a sentence that illustrates this grammar point:";}
+function grammarSelectPrompt(){return ({fr:"Quelle phrase correspond à cette notion ?",en:"Which sentence matches this grammar point?",vi:"Câu nào phù hợp với điểm ngữ pháp này?","zh-CN":"哪句话符合这个语法点？","zh-TW":"哪個句子符合這個文法項目？",ko:"어느 문장이 이 문법 항목에 해당하나요?",es:"¿Qué frase corresponde a este punto gramatical?",it:"Quale frase corrisponde a questo punto grammaticale?",ne:"कुन वाक्य यो व्याकरण बुँदासँग मिल्छ?",my:"မည်သည့်ဝါကျသည် ဤသဒ္ဒါအချက်နှင့် ကိုက်ညီသနည်း?",be:"Які сказ адпавядае гэтай граматычнай тэме?"})[lang()]||"Which sentence matches this grammar point?";}
+function grammarIdentifyPrompt(){return ({fr:"Identifie la notion grammaticale utilisée :",en:"Identify the grammar point used:",vi:"Xác định điểm ngữ pháp được sử dụng:","zh-CN":"指出这里使用的语法点：","zh-TW":"指出這裡使用的文法項目：",ko:"사용된 문법 항목을 고르세요:",es:"Identifica el punto gramatical utilizado:",it:"Individua il punto grammaticale utilizzato:",ne:"प्रयोग गरिएको व्याकरण बुँदा पहिचान गर्नुहोस्:",my:"အသုံးပြုထားသော သဒ္ဒါအချက်ကို ဖော်ထုတ်ပါ:",be:"Вызнач граматычную тэму, якая тут выкарыстоўваецца:"})[lang()]||"Identify the grammar point used:";}
 function makeQuestions(){
 if(category==="vocab"){const words=D.vocabulary.filter(x=>x[0]===chapter);return shuffle(words.flatMap((w)=>[{type:"choice",prompt:w[1],label:L().read,answer:w[2]||"Lecture non fournie",choices:shuffle([w[2]||"—",...shuffle(words.filter(x=>x!==w&&x[2]).map(x=>x[2])).slice(0,3)])},{type:"choice",prompt:w[2]||w[1],label:L().identify,answer:w[1],choices:shuffle([w[1],...shuffle(words.filter(x=>x!==w).map(x=>x[1])).slice(0,3)])}]));}
-if(category==="grammar"){const gs=D.grammar.filter(x=>x[0]===chapter);return shuffle(gs.flatMap(g=>Array.from({length:5},(_,i)=>({type:"choice",prompt:g[4][i%g[4].length],label:L().grammarPrompt,answer:g[1],choices:shuffle([g[1],...shuffle(gs.filter(x=>x!==g).map(x=>x[1])).slice(0,3)])}))));}
+if(category==="grammar"){
+const gs=D.grammar.filter(x=>x[0]===chapter);
+const allExamples=gs.flatMap(g=>g[4].map(sentence=>({sentence,grammar:g[1]})));
+const pool=shuffle(allExamples);
+const out=[];
+gs.forEach(g=>{
+const others=gs.filter(x=>x!==g);
+const examples=g[4];
+const distractorExamples=shuffle(pool.filter(x=>x.grammar!==g[1]));
+// 1–2 : identifier la notion à partir de deux phrases différentes.
+examples.slice(0,2).forEach(sentence=>out.push({type:"choice",prompt:sentence,label:L().grammarPrompt,answer:g[1],choices:shuffle([g[1],...shuffle(others.map(x=>x[1])).slice(0,3)])}));
+// 3 : retrouver un exemple correspondant à une notion.
+out.push({type:"choice",prompt:g[1],label:grammarExamplePrompt(),answer:examples[0],choices:shuffle([examples[0],...distractorExamples.slice(0,3).map(x=>x.sentence)])});
+// 4 : reconnaître la phrase qui illustre la notion parmi des phrases proches du même chapitre.
+out.push({type:"choice",prompt:g[1],label:grammarSelectPrompt(),answer:examples[examples.length-1],choices:shuffle([examples[examples.length-1],...shuffle(pool.filter(x=>x.grammar!==g[1])).slice(0,3).map(x=>x.sentence)])});
+// 5 : reconnaître la forme grammaticale à partir d'une autre phrase, sans réutiliser systématiquement la première.
+const sentence=examples[examples.length>1?1:0];
+out.push({type:"choice",prompt:sentence,label:grammarIdentifyPrompt(),answer:g[1],choices:shuffle([g[1],...shuffle(others.map(x=>x[1])).slice(0,3)])});
+});
+return shuffle(out);
+}
 return shuffle(D.kanji.filter(x=>x[0]===chapter).map(k=>({type:"text",prompt:k[1],answer:k[2],label:L().kanjiPrompt,group:k[3]})));
 }
 function begin(){questions=makeQuestions();pos=0;correct=0;checked=false;$("theme-practice-panel").classList.remove("hidden");$("theme-chapter-panel").classList.add("hidden");render();}
