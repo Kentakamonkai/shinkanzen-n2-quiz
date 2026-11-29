@@ -43,7 +43,19 @@
   let selectedWeek = 1;
   const lang = () => document.getElementById("language-select")?.value || "fr";
   const L = () => labels[lang()] || labels.fr;
-  window.VOCABULARY_UI_LABELS = Object.fromEntries(Object.entries(labels).map(([key,value])=>[key,{subject:value[9],choose:value[9]==="Vocabulary"?"Choose the correct word or expression":"Choisis le mot ou l’expression",restart:value[9]==="Vocabulary"?"Restart session":"Recommencer la session"}]));
+  window.VOCABULARY_UI_LABELS = {
+    vi:{subject:"Từ vựng",choose:"Chọn từ hoặc cụm từ đúng",restart:"Bắt đầu lại phiên"},
+    "zh-CN":{subject:"词汇",choose:"请选择正确的词语或表达。",restart:"重新开始本次练习"},
+    "zh-TW":{subject:"詞彙",choose:"請選擇正確的詞語或表達。",restart:"重新開始本次練習"},
+    ko:{subject:"어휘",choose:"알맞은 단어 또는 표현을 고르세요.",restart:"세션 다시 시작"},
+    es:{subject:"Vocabulario",choose:"Elige la palabra o expresión correcta.",restart:"Reiniciar la sesión"},
+    it:{subject:"Vocabolario",choose:"Scegli la parola o l'espressione corretta.",restart:"Ricomincia la sessione"},
+    ne:{subject:"शब्दावली",choose:"सही शब्द वा अभिव्यक्ति छान्नुहोस्।",restart:"सत्र फेरि सुरु गर्नुहोस्"},
+    my:{subject:"ဝေါဟာရ",choose:"မှန်ကန်သော စကားလုံး သို့မဟုတ် အသုံးအနှုန်းကို ရွေးပါ။",restart:"လေ့ကျင့်မှုကို ပြန်စပါ"},
+    fr:{subject:"Vocabulaire",choose:"Choisis le mot ou l’expression correcte",restart:"Recommencer la session"},
+    en:{subject:"Vocabulary",choose:"Choose the correct word or expression",restart:"Restart session"},
+    be:{subject:"Слоўнік",choose:"Выберы правільнае слова або выраз.",restart:"Пачаць сесію нанова"}
+  };
   const weekGrid = document.getElementById("vocabulary-week-grid");
   const dayGrid = document.getElementById("vocabulary-day-grid");
 
