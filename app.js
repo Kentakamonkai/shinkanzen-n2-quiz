@@ -406,9 +406,11 @@ const MISTAKE_NOTEBOOK_COPY={
  my:{nav:"အမှားများ",reviewLabel:"ပြန်လေ့လာရန်",totalLabel:"အမှားစုစုပေါင်း",eyebrow:"ပြန်လည်လေ့လာရန် မှတ်စု",title:"ကျွန်ုပ်၏ အမှားများ",intro:"မှားခဲ့သော သဒ္ဒါ၊ ကန်ဂျီနှင့် ဝေါဟာရများကို ပြန်လည်ကြည့်ရှုပါ။ နောက်တစ်ကြိမ် လေ့လာမှုအတွက် အမှားတိုင်းကို သိမ်းဆည်းထားသည်။",all:"အားလုံး",grammar:"သဒ္ဒါ",kanji:"ကန်ဂျီ",vocabulary:"ဝေါဟာရ",search:"သဒ္ဒါ၊ ကန်ဂျီ သို့မဟုတ် စကားလုံး ရှာရန်…",errors:"ကြိမ် မှား",topics:"ပြန်လေ့လာရန်",emptyTitle:"အမှားမရှိသေးပါ",emptyText:"လေ့ကျင့်မှုအပြီး မှားသောအဖြေများကို ဤနေရာတွင် အလိုအလျောက် သိမ်းဆည်းမည်။",noResults:"ဤစစ်ထုတ်မှုအတွက် ရလဒ်မရှိပါ။",attempts:"ကြိမ် မှား",sessions:"ကြိမ် လေ့လာ",meaning:"အဓိကအချက်",form:"ပုံစံ",example:"ဥပမာ",last:"နောက်ဆုံးအမှား",wrong:"သင့်အဖြေ",correct:"အဖြေမှန်",skipped:"ကျော်သွားသောမေးခွန်း",unknown:"ရှင်းလင်းချက် မရှိပါ။",back:"ပင်မစာမျက်နှာသို့",date:"နောက်ဆုံးကြိုးစားမှု"},
  be:{nav:"Памылкі",reviewLabel:"Для паўтарэння",totalLabel:"Усяго памылак",eyebrow:"ТВОЙ СЛОЎНІК ПАМЫЛАК",title:"Мае памылкі",intro:"Паўтарай граматыку, кандзі і лексіку, у якіх дапускаў памылкі. Усе памылкі захоўваюцца для наступных заняткаў.",all:"Усё",grammar:"Граматыка",kanji:"Кандзі",vocabulary:"Лексіка",search:"Пошук тэмы, кандзі або слова…",errors:"памылак",topics:"тэм для паўтарэння",emptyTitle:"Памылак пакуль няма",emptyText:"Няправільныя адказы будуць аўтаматычна з'яўляцца тут пасля заняткаў.",noResults:"Па гэтых фільтрах нічога не знойдзена.",attempts:"памылак",sessions:"заняткаў",meaning:"Галоўнае",form:"Канструкцыя",example:"Прыклад",last:"Апошняя памылка",wrong:"Твой адказ",correct:"Правільны адказ",skipped:"Пытанне прапушчана",unknown:"Тлумачэнне недаступнае.",back:"На галоўную",date:"Апошняя спроба"}
 };
-let mistakeNotebookFilter="all",mistakeNotebookSearch="";
-function renderMistakeNotebook(){
- const copy=MISTAKE_NOTEBOOK_COPY[state.lang]||MISTAKE_NOTEBOOK_COPY.fr,items=collectMistakeNotebook(false);
+let mistakeNotebookFilter="all",mistakeNotebookSearch="",mistakeNotebookItemsCache=null;
+function renderMistakeNotebook(refresh=false){
+ const copy=MISTAKE_NOTEBOOK_COPY[state.lang]||MISTAKE_NOTEBOOK_COPY.fr;
+ if(refresh||!mistakeNotebookItemsCache)mistakeNotebookItemsCache=collectMistakeNotebook(false);
+ const items=mistakeNotebookItemsCache;
  const host=$("mistake-notebook-list"),search=$("mistake-notebook-search");
  if(!host)return;
  const setText=(id,value)=>{const node=$(id);if(node)node.textContent=value;};
@@ -548,7 +550,7 @@ function screen(name){
   if(name==="training")renderTraining();
   if(name==="progress")renderProgress();
   if(name==="sessions")renderSaves();
-  if(name==="mistakes")renderMistakeNotebook();
+  if(name==="mistakes")renderMistakeNotebook(true);
   if(name==="profile")renderProfile();
   if(typeof applyOnboardingTranslations==="function")applyOnboardingTranslations();
   document.querySelectorAll("#mobile-nav button").forEach(button=>button.classList.toggle("active",button.dataset.screen===name));
@@ -599,6 +601,7 @@ function loadSessions(){
 }
 function saveSession(){
   if(!state.sessionId)return;
+  mistakeNotebookItemsCache=null;
   state.updatedAt=new Date().toISOString();
   try{
     const sessions=loadSessions();
