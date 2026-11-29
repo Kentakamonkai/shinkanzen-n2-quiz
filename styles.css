@@ -1712,3 +1712,17 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
  .personalized-mode #screen-profile .character-hero{padding:12px}
  .personalized-mode #screen-profile .profile-card{padding:12px}
 }
+
+/* Distinct teal accent for the frequent-mistakes shortcut. */
+#screen-dashboard .player-card-actions .mistakes-shortcut-btn{
+ border-color:rgba(70,213,211,.62);
+ background:linear-gradient(120deg,#168e9c,#12677f);
+ color:#f0ffff;
+ box-shadow:0 5px 16px rgba(16,133,151,.22),inset 0 1px 0 rgba(255,255,255,.16);
+}
+#screen-dashboard .player-card-actions .mistakes-shortcut-btn b{color:#a5ffff}
+#screen-dashboard .player-card-actions .mistakes-shortcut-btn:hover{
+ border-color:rgba(111,245,238,.9);
+ background:linear-gradient(120deg,#20a8b3,#147d99);
+ box-shadow:0 7px 20px rgba(16,153,169,.3),0 0 17px rgba(49,211,211,.16);
+}
