@@ -125,7 +125,7 @@
       <button id="dashboard-start" class="revision-tile available" type="button"><span class="revision-icon">📘</span><strong>文法 N2</strong><small>新完全マスター</small><span class="availability" data-onboarding="available">Disponible →</span></button>
       <article class="revision-tile coming"><span class="revision-icon">📝</span><strong>文法 N3</strong><small data-onboarding="classReview">授業の復習</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
       <button id="dashboard-vocabulary" class="revision-tile available" type="button"><span class="revision-icon">📚</span><strong>語彙</strong><small>まとめ 語彙 · 50問ランダム</small><span class="availability" data-onboarding="available">Disponible →</span></button>
-      <article class="revision-tile coming"><span class="revision-icon">漢</span><strong>漢字</strong><small data-onboarding="testKanji">テストに出る漢字</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
+      <button id="dashboard-kanji" class="revision-tile available" type="button"><span class="revision-icon">漢</span><strong>漢字</strong><small data-onboarding="testKanji">漢字を選んで練習</small><span class="availability" data-onboarding="available">Disponible →</span></button>
       <button id="dashboard-theme-betsu" class="revision-tile available revision-wide" type="button"><span class="revision-icon">🗂️</span><strong>テーマ別</strong><small>第1課〜第5課 · 言葉・文法・漢字</small><span class="availability">Disponible →</span></button>
     </div>
   </section>
@@ -420,6 +420,43 @@
   <section class="result-panel missed-panel"><h2 data-i18n="missedQuestions">Questions ratées</h2><div id="missed-list"></div></section>
   <div class="sticky-actions"><button id="result-continue" class="secondary-btn hidden" data-i18n="returnQuiz">Retour au quiz</button><button id="result-restart" class="primary-btn" data-i18n="retry">Recommencer les 100 questions</button></div>
 </section>
+
+<section id="screen-kanji-study" class="screen kanji-study-screen">
+  <div class="kanji-hero">
+    <div><p class="eyebrow">漢字 · STUDY STUDIO</p><h1>漢字を、使える力に。</h1><p class="kanji-hero-sub">一つずつ覚えて、何度も出会って、自分のものにする。</p></div>
+    <div class="kanji-hero-mark" aria-hidden="true">漢</div>
+  </div>
+  <div id="kanji-home-view" class="kanji-home-view">
+    <section class="kanji-panel">
+      <div class="kanji-panel-heading"><div><p class="eyebrow">YOUR STUDY PATH</p><h2>漢字を選ぶ</h2><p>復習したい範囲を選んでください。</p></div><span class="kanji-panel-symbol">01</span></div>
+      <div id="kanji-range-grid" class="kanji-range-grid"></div>
+      <div class="kanji-selection-footer"><span id="kanji-selection-count">0 ブロック選択中</span><button id="kanji-start-selected" class="primary-btn" type="button" disabled>選択した範囲を始める →</button></div>
+    </section>
+    <div class="kanji-secondary-grid">
+      <section class="kanji-panel kanji-error-panel"><div class="kanji-panel-heading"><div><p class="eyebrow">FOCUSED REVIEW</p><h2>間違えた漢字</h2><p>これまでに間違えた言葉を集中して復習。</p></div><span class="kanji-panel-symbol">02</span></div><div class="kanji-error-count"><strong id="kanji-error-count">0</strong><span>語</span></div><button id="kanji-start-errors" class="secondary-btn" type="button" disabled>間違えた言葉を復習 →</button></section>
+      <section class="kanji-panel kanji-mastered-panel"><div class="kanji-panel-heading"><div><p class="eyebrow">COLLECTION</p><h2>覚えた言葉</h2><p>二度「簡単！」と評価した言葉の一覧。</p></div><span class="kanji-panel-symbol">03</span></div><div class="kanji-error-count"><strong id="kanji-mastered-count">0</strong><span>語</span></div><button id="kanji-open-mastered" class="secondary-btn" type="button">覚えた言葉を見る →</button></section>
+    </div>
+  </div>
+  <section id="kanji-quiz-view" class="kanji-quiz-view hidden">
+    <div class="kanji-quiz-top"><button id="kanji-quit" class="text-btn" type="button">← 一覧に戻る</button><span id="kanji-queue-label">NEW WORDS</span><span id="kanji-progress-label">0 / 0</span></div>
+    <div class="kanji-progress-track"><i id="kanji-progress-fill"></i></div>
+    <article class="kanji-flashcard">
+      <div class="kanji-card-meta"><span id="kanji-card-kanji">漢</span><span id="kanji-card-index">01</span></div>
+      <p class="kanji-card-prompt" id="kanji-card-prompt">この言葉を読んでください。</p>
+      <div id="kanji-example" class="kanji-example"></div>
+      <div id="kanji-answer-area" class="kanji-answer-area"></div>
+      <div id="kanji-feedback" class="kanji-feedback hidden"></div>
+      <div id="kanji-rating-area" class="kanji-rating-area hidden"></div>
+    </article>
+    <div class="kanji-quiz-foot"><span>REPEAT · REMEMBER · MASTER</span><button id="kanji-next" class="primary-btn hidden" type="button">次へ →</button></div>
+  </section>
+  <section id="kanji-mastered-view" class="kanji-mastered-view hidden">
+    <div class="kanji-panel-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2>覚えた言葉</h2><p>もう一度復習したい言葉は、リセットできます。</p></div></div>
+    <div id="kanji-mastered-list" class="kanji-mastered-list"></div>
+    <button id="kanji-mastered-back" class="secondary-btn" type="button">← 戻る</button>
+  </section>
+</section>
+
   <p id="site-disclaimer" class="site-disclaimer">Site amateur : des erreurs peuvent subsister.</p>
   </main>
 <script src="data.js?v=20261129-report1"></script>
@@ -444,6 +481,8 @@
 <script src="question-translations.js?v=20261129-report1"></script>
 <script src="question-explanations.js?v=20261129-v7"></script>
 <script src="app.js?v=20261129-report1"></script>
+<script src="kanji-study-data.js?v=20261129-v1"></script>
+<script src="kanji-study.js?v=20261129-v1"></script>
 <script src="vocabulary-definitions.js?v=20261129-definitions1"></script>
 <script src="vocabulary-definitions-i18n.js?v=20261129-i18n1"></script>
 <script src="vocabulary-bridge.js?v=20261129-random25"></script>
