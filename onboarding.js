@@ -381,7 +381,7 @@ function honoraryTitles(){
  ["Maître de la régularité","Terminer 25 sessions",done.length>=25],["Spécialiste du Boss","Terminer 10 Boss",done.filter(s=>s.mode==="boss").length>=10],["Survivant ultime","Terminer 10 Survival",done.filter(s=>s.mode==="survival").length>=10],["Chrono d’élite","Terminer 10 Time Attack",done.filter(s=>s.mode==="timed").length>=10],["Architecte de mémoire","Terminer 10 Smart Review",done.filter(s=>s.mode==="smart").length>=10],["Œil de lynx","Réussir 5 sessions parfaites",done.filter(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10).length>=5],["Marathonien","Répondre à 1 000 questions",total>=1000],["Collectionneur de chapitres","Travailler les 8 chapitres",new Set(done.flatMap(s=>(s.result?.chapters||[]).map(c=>c.ch))).size>=8],["Maître du niveau","Atteindre le niveau 15",level>=15],["Étoile montante","Gagner 2 500 XP",xp>=2500]
  ];
  const cultural={
-  vi:["Amateur de phở","Clin d'œil bonus lié à la langue vietnamienne"],
+  vi:["Amateur de Pho","Clin d'œil bonus lié à la langue vietnamienne"],
   "zh-CN":["探索中华美食","Titre bonus associé à l'interface en chinois simplifié"],
   "zh-TW":["夜市探險家","Titre bonus associé à l'interface en chinois traditionnel"],
   ko:["김치 탐험가","Titre bonus associé à l'interface coréenne"],
