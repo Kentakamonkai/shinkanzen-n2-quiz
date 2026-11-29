@@ -1123,3 +1123,8 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 #screen-quiz .mascot-image{position:relative;flex:0 0 82px;width:82px;height:82px;object-fit:contain}
 #screen-quiz .mascot-bubble{position:relative;top:auto;right:auto;max-width:none;min-width:0;flex:1;text-align:left;overflow-wrap:anywhere}
 @media(max-width:580px){#screen-quiz .mascot-stage{min-height:78px;gap:8px;margin-bottom:8px}#screen-quiz .mascot-image{flex-basis:68px;width:68px;height:68px}#screen-quiz .mascot-bubble{font-size:11px;padding:8px 10px}}
+
+/* Disabled Smart Review is visibly unavailable while maintenance is ongoing */
+.game-card:disabled,.mode-card:disabled{opacity:.42;filter:grayscale(1);cursor:not-allowed;box-shadow:none!important;transform:none!important}
+.game-card:disabled strong,.mode-card:disabled strong{color:#8792a2}
+.game-card:disabled p,.game-card:disabled small,.mode-card:disabled small{color:#9aa3b1}
