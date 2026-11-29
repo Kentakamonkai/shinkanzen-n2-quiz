@@ -111,6 +111,26 @@
     }
   }
 
+  async function reportQuestion(payload) {
+    try {
+      if (!payload || !String(payload.issue_details || "").trim()) return false;
+      await ensureIdentity();
+      const response = await getClient().rpc("submit_question_report", { p_payload: payload });
+      if (response.error) throw response.error;
+      return !!response.data;
+    } catch (error) {
+      console.warn("[Collective sync] Question report could not be submitted.", error);
+      return false;
+    }
+  }
+
+  async function getQuestionReports(adminCode) {
+    await ensureIdentity();
+    const response = await getClient().rpc("get_admin_question_reports", { p_admin_code: String(adminCode || "") });
+    if (response.error) throw response.error;
+    return Array.isArray(response.data) ? response.data : [];
+  }
+
   async function getPlayerNicknames(adminCode) {
     await ensureIdentity();
     const response = await getClient().rpc("get_admin_player_nicknames", { p_admin_code: String(adminCode || "") });
@@ -169,6 +189,8 @@
     getDailyStats: getDailyStats,
     getRecentActivity: getRecentActivity,
     setPlayerNickname: setPlayerNickname,
-    getPlayerNicknames: getPlayerNicknames
+    getPlayerNicknames: getPlayerNicknames,
+    reportQuestion: reportQuestion,
+    getQuestionReports: getQuestionReports
   };
 })();
