@@ -381,6 +381,7 @@ function collectMistakeNotebook(completedOnly=false){
     const grammar=type==="grammar"?getGrammar(concept):null;
     const detail=type==="grammar"?(grammar?.meaning||missed.why||""):(type==="vocabulary"?localizedVocabularyDefinition(question):(question.meaning||question.hint||""));
     item={key,id:String(concept),type,title:type==="grammar"?(grammar?.name||String(concept)):String(concept),detail,form:grammar?.form||(type==="kanji"?(question.reading||question.kunyomi||question.onyomi||""):""),example:grammar?.example||"",count:0,sessions:new Set(),lastDate:"",lastWrong:null,lastCorrect:null,lastSentence:"",lastWhy:"",occurrences:[]};
+    grouped.set(key,item);
    }
    item.count++;item.sessions.add(session.sessionId||session.createdAt||"session");
    const date=session.createdAt||session.updatedAt||"";
