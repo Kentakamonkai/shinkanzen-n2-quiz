@@ -381,7 +381,7 @@ function honoraryTitles(){
  ["Maître de la régularité","Terminer 25 sessions",done.length>=25],["Spécialiste du Boss","Terminer 10 Boss",done.filter(s=>s.mode==="boss").length>=10],["Survivant ultime","Terminer 10 Survival",done.filter(s=>s.mode==="survival").length>=10],["Chrono d’élite","Terminer 10 Time Attack",done.filter(s=>s.mode==="timed").length>=10],["Architecte de mémoire","Terminer 10 Smart Review",done.filter(s=>s.mode==="smart").length>=10],["Œil de lynx","Réussir 5 sessions parfaites",done.filter(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10).length>=5],["Marathonien","Répondre à 1 000 questions",total>=1000],["Collectionneur de chapitres","Travailler les 8 chapitres",new Set(done.flatMap(s=>(s.result?.chapters||[]).map(c=>c.ch))).size>=8],["Maître du niveau","Atteindre le niveau 15",level>=15],["Étoile montante","Gagner 2 500 XP",xp>=2500]
  ];
  const cultural={
-  vi:["Amateur de Pho","Clin d'œil bonus lié à la langue vietnamienne"],
+  vi:["Người mê phở","Danh hiệu thưởng gắn với ngôn ngữ tiếng Việt"],
   "zh-CN":["探索中华美食","Titre bonus associé à l'interface en chinois simplifié"],
   "zh-TW":["夜市探險家","Titre bonus associé à l'interface en chinois traditionnel"],
   ko:["김치 탐험가","Titre bonus associé à l'interface coréenne"],
@@ -398,7 +398,7 @@ function honoraryTitles(){
  const titleStyles=["title-style-0","title-style-1","title-style-2","title-style-3","title-style-4","title-style-5","title-style-6","title-style-7","title-style-8","title-style-9","title-style-10","title-style-11"];
  return titles.map(([name,desc,ok],index)=>{
   const localeNames=TITLE_NAME_LOCALIZED[state.lang]||TITLE_NAME_LOCALIZED.en;
-  const displayName=state.lang==="vi"&&index===31?"Amateur de Pho":(localeNames[index]||name);
+  const displayName=state.lang==="vi"&&index===31?"Người mê phở":(localeNames[index]||name);
   const types={0:["start"],1:["level",2],2:["level",3],3:["level",5],4:["level",7],5:["level",15],6:["level",20],7:["sessions",3],8:["answers",100],9:["sessions",5],10:["chapters"],11:["boss",5],12:["survival",5],13:["smart",5],14:["timed",5],15:["poly"],16:["xp",500],17:["level",10],18:["perfect"],19:["sessions",10],20:["level",20],21:["sessions",25],22:["boss",10],23:["survival",10],24:["timed",10],25:["smart",10],26:["perfect5"],27:["answers",1000],28:["chapters"],29:["level",15],30:["xp",2500],31:["culture"]};
   const rule=types[index]||["start"];
   const displayDesc=rewardDescription(rule[0],rule[1],state.lang);

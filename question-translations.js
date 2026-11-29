@@ -75,7 +75,7 @@ fr:[
 "Dans cette région, l'agriculture est un secteur important, tout comme le tourisme.",
 "Cette remarque était non seulement impolie, mais elle était aussi contraire aux faits.",
 "Elle parle couramment non seulement japonais, mais aussi anglais et chinois.",
-"Les conditions de candidature ne se limitent ni à l'âge ni à l'expérience.",
+"Les candidatures sont ouvertes quel que soit l’âge, et aucune expérience préalable n’est exigée.",
 "Ce produit est performant et consomme peu d'électricité.",
 "Cette enquête a été menée au sujet des problèmes environnementaux.",
 "Un débat se poursuit parmi les habitants autour de la nouvelle ordonnance.",

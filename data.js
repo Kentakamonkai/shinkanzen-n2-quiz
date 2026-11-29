@@ -43,7 +43,8 @@ window.GRAMMAR_QUIZ_DATA = (() => {
     {id:"no_moto",ch:8,name:"～のもとで・～のもとに",meaning:"Sous ; dans le cadre ou sous l’autorité / les conditions de.",form:"N＋のもとで／のもとに",example:"専門家の指導のもとで、実験を行った。",dist:"のもとで indique souvent le cadre d’une action ; のもとに apparaît dans des expressions comme sous la bannière de."},
     {id:"mukeda",ch:8,name:"～向けだ",meaning:"Destiné à ; conçu pour un public cible.",form:"N＋向け（だ／のN）",example:"この教材は中級者向けに作られている。",dist:"Indique le public visé ; ne signifie pas simplement « populaire auprès de »."}
   ];
-  const q = (ch,kind,prompt,choices,answer,grammar,hint) => ({ch,kind,prompt,choices,answer,grammar,hint});
+  let questionTranslationIndex = 0;
+  const q = (ch,kind,prompt,choices,answer,grammar,hint) => ({ch,kind,prompt,choices,answer,grammar,hint,translationIndex:questionTranslationIndex++});
   const Q = [
     q(1,"blank","ご利用の（　　　）は、こちらの窓口で手続きをお願いします。",["際に","最中に","うちに","次第"],0,"sai","Annonce formelle au moment d’une action."),
     q(1,"blank","新しい部署に異動する（　　　）、関係者に挨拶をした。",["最中に","たとたんに","かと思うと","に際して"],3,"ni_sai","Il s’agit du début d’une nouvelle étape importante."),
