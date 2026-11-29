@@ -138,6 +138,7 @@
 
 
 <section id="screen-dashboard" class="screen dashboard-screen active">
+  <aside id="december-exam-message" class="december-exam-message hidden" aria-live="polite"><span class="december-message-mark">✦</span><div><p class="december-message-kicker">12月9日 · EXAM DAY</p><h2 id="december-exam-title">Aujourd’hui, c’est le grand jour.</h2><p id="december-exam-copy">Respire, fais confiance à tout le travail accompli et donne le meilleur de toi-même. 頑張って！</p></div></aside>
   <section class="player-summary-card">
     <div id="dashboard-avatar" class="dashboard-avatar" aria-label="Player avatar"></div>
     <div class="player-summary-copy"><p class="eyebrow" data-onboarding="playerCardLabel">PLAYER CARD</p><h1 id="dashboard-greeting">Player</h1><div class="dashboard-honorary-title" id="dashboard-honorary-title">Débutant</div><div class="player-level-row"><span id="dashboard-level">Level 1</span><span id="dashboard-xp">0 XP</span></div><div class="player-xp-track"><i id="dashboard-xp-fill"></i></div></div>
@@ -152,11 +153,11 @@
   <section class="collective-launch-panel"><div><p class="eyebrow">赤門会 // <span data-collective="eyebrowProgress">PROGRESSION DE LA CLASSE</span></p><h2 data-collective="launchTitle">Progression de la classe</h2><p data-collective="launchLead">Fais avancer toute la classe grâce à tes réponses.</p></div><button id="dashboard-collective-btn" class="profile-detail-btn" type="button"><span data-collective="open">Voir les statistiques</span><b>↗</b></button></section>
   <section class="revision-section"><div class="dashboard-section-heading"><div><p class="eyebrow" data-onboarding="studyLabel">STUDY ZONE</p><h2 data-onboarding="revisionTitle">Révisions</h2></div><span data-onboarding="revisionSub">期末テスト</span></div>
     <div class="revision-grid">
-      <button id="dashboard-start" class="revision-tile available" type="button"><span class="revision-icon">📘</span><strong>文法 N2</strong><small>新完全マスター</small><span class="availability" data-onboarding="available">Disponible →</span></button>
-      <article class="revision-tile coming"><span class="revision-icon">📝</span><strong>文法 N3</strong><small data-onboarding="classReview">授業の復習</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
-      <button id="dashboard-vocabulary" class="revision-tile available" type="button"><span class="revision-icon">📚</span><strong>語彙</strong><small>まとめ 語彙 · 50問ランダム</small><span class="availability" data-onboarding="available">Disponible →</span></button>
-      <button id="dashboard-kanji" class="revision-tile available" type="button"><span class="revision-icon">漢</span><strong>漢字</strong><small data-onboarding="testKanji">漢字を選んで練習</small><span class="availability" data-onboarding="available">Disponible →</span></button>
-      <button id="dashboard-theme-betsu" class="revision-tile available revision-wide" type="button"><span class="revision-icon">🗂️</span><strong>テーマ別</strong><small>第1課〜第5課 · 言葉・文法・漢字</small><span class="availability">Disponible →</span></button>
+      <button id="dashboard-start" class="revision-tile available revision-grammar" type="button"><span class="revision-icon">📘</span><strong>文法 N2</strong><small>新完全マスター</small><span class="availability" data-onboarding="available">Disponible →</span></button>
+      <article class="revision-tile coming revision-n3"><span class="revision-icon">📝</span><strong>文法 N3</strong><small data-onboarding="classReview">授業の復習</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
+      <button id="dashboard-vocabulary" class="revision-tile available revision-vocabulary" type="button"><span class="revision-icon">📚</span><strong>語彙</strong><small>まとめ 語彙 · 50問ランダム</small><span class="availability" data-onboarding="available">Disponible →</span></button>
+      <button id="dashboard-kanji" class="revision-tile available revision-kanji" type="button"><span class="revision-icon">漢</span><strong>漢字</strong><small data-onboarding="testKanji">漢字を選んで練習</small><span class="availability" data-onboarding="available">Disponible →</span></button>
+      <button id="dashboard-theme-betsu" class="revision-tile available revision-wide revision-theme" type="button"><span class="revision-icon">🗂️</span><strong>テーマ別</strong><small>第1課〜第5課 · 言葉・文法・漢字</small><span class="availability" data-onboarding="available">Disponible →</span></button>
     </div>
   </section>
   <section class="game-zone"><div class="game-zone-heading"><div><p class="game-kicker">ARCADE // XP SYSTEM</p><h2 data-onboarding="gameTitle">MINI GAMES</h2><p data-onboarding="gameLead">Les mini-jeux sont le meilleur moyen de gagner de l'XP.</p></div><span class="game-zone-mark">✦</span></div>
@@ -170,7 +171,7 @@
   </section>
   <p id="site-disclaimer" class="site-disclaimer">Site amateur : des erreurs peuvent subsister.</p>
   <div class="dashboard-admin-entry"><button id="admin-open" class="secondary-btn admin-open-btn" type="button">Admin</button></div>
-  <p class="dashboard-admin-signature">健汰</p>
+  <p class="dashboard-admin-signature">健太</p>
   <div class="dashboard-compat hidden" aria-hidden="true"><button id="dashboard-training"></button><select id="dashboard-language-select"><option value="fr">Français</option></select><span id="daily-mission-count"></span><i id="daily-mission-fill"></i><p id="daily-mission-status"></p><button id="daily-mission-start"></button></div>
 </section>
 <section id="screen-admin" class="screen app-page admin-screen">
@@ -311,6 +312,7 @@
   <div class="settings-card settings-preferences">
     <label class="settings-field"><span data-onboarding="languageSetting">Langue</span><span class="settings-language-row"><img id="settings-language-flag" class="lang-flag settings-language-flag" src="https://flagcdn.com/w40/fr.png" alt=""><select id="settings-language-select"></select></span></label>
     <label class="settings-field"><span data-onboarding="nickname">Pseudo</span><input id="settings-name-input" maxlength="18" autocomplete="nickname"></label>
+    <label class="settings-field theme-setting-field"><span data-theme-setting-label>Thème de couleurs</span><select id="settings-theme-select" aria-label="Thème de couleurs"><option value="night">Nuit</option><option value="sakura">Sakura</option><option value="matcha">Matcha</option><option value="retro">Rétro 8 bits</option><option value="classic">Naturel</option></select><small data-theme-setting-hint>Personnalise les couleurs de ton espace de révision.</small></label>
     <button id="settings-save-profile" class="primary-btn" type="button" data-onboarding="saveSettings">Enregistrer</button>
   </div>
   <div class="sticky-actions"><button id="settings-back" class="secondary-btn" data-onboarding="back">Retour</button></div>
