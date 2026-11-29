@@ -33,6 +33,7 @@
    else{const q=bank&&bank.questions&&bank.questions.find(item=>String(item.grammar||"")===raw);if(q&&q.grammar){const g=bank.grammar&&bank.grammar.find(item=>item.id===q.grammar);if(g&&g.name)name=g.name;}}
   }
   if(source==="vocabulary"||!source){const bank=window.VOCABULARY_QUIZ_DATA,q=bank&&bank.questions&&bank.questions.find(item=>String(item.id||"")===raw);if(q)name=q.term||q.word||q.name||raw;}
+  if(source==="kanji"){const rows=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[],item=rows.find(entry=>String(entry.id||entry.__studyId||[entry.step,entry.number,entry.word,entry.example].join("|"))===raw);if(item)name=(item.word||raw)+(item.kanji?" · "+item.kanji:"");}
   const labels={"grammar":"N2 · 文法","vocabulary":"語彙","theme-betsu-vocab":"テーマ別 · 言葉","theme-betsu-grammar":"テーマ別 · 文法","theme-betsu-kanji":"テーマ別 · 漢字","kanji":"漢字"};
   return labels[source]?labels[source]+" · "+name:name;
  }
