@@ -11,7 +11,27 @@
  function labels(){document.querySelectorAll("[data-collective]").forEach(el=>el.textContent=tr(el.dataset.collective))}
  function number(n){return (Number(n)||0).toLocaleString(language()==="ja"?"ja-JP":language()==="en"?"en-US":"fr-FR")}
  function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
- function questionName(key){const match=String(key||"").match(/^(grammar|vocabulary):(.*)$/);const source=match?match[1]:"";const raw=match?match[2]:String(key||"");const banks=source==="vocabulary"?[window.VOCABULARY_QUIZ_DATA,window.GRAMMAR_QUIZ_DATA]:source==="grammar"?[window.GRAMMAR_QUIZ_DATA,window.VOCABULARY_QUIZ_DATA]:[window.GRAMMAR_QUIZ_DATA,window.VOCABULARY_QUIZ_DATA];for(const bank of banks){const q=bank&&bank.questions&&bank.questions.find(x=>String(x.id||"")===raw);if(q){const label=source==="vocabulary"?(q.term||q.word||q.name):(q.name||q.term||q.word);if(label)return label}}return raw}
+ function questionName(key){
+  const match=String(key||"").match(/^(grammar|vocabulary):(.*)$/);
+  const source=match?match[1]:"";
+  const raw=match?match[2]:String(key||"");
+  if(source==="grammar"||!source){
+   const bank=window.GRAMMAR_QUIZ_DATA;
+   const grammar=bank&&bank.grammar&&bank.grammar.find(item=>String(item.id||"")===raw);
+   if(grammar&&grammar.name)return grammar.name;
+   const question=bank&&bank.questions&&bank.questions.find(item=>String(item.grammar||"")===raw);
+   if(question&&question.grammar){
+    const matched=bank.grammar&&bank.grammar.find(item=>item.id===question.grammar);
+    if(matched&&matched.name)return matched.name;
+   }
+  }
+  if(source==="vocabulary"||!source){
+   const bank=window.VOCABULARY_QUIZ_DATA;
+   const question=bank&&bank.questions&&bank.questions.find(item=>String(item.id||"")===raw);
+   if(question)return question.term||question.word||question.name||raw;
+  }
+  return raw;
+ }
  async function load(){
   labels();const status=$("collective-status"),stats=$("collective-stats"),weak=$("collective-weak-points");
   status.hidden=false;status.classList.remove("error");status.textContent=tr("loading");stats.hidden=true;
