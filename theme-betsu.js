@@ -192,8 +192,7 @@ function check(){if(checked)return;const q=questions[pos];let value="";if(q.type
 const ok=normalize(value)===normalize(q.answer);if(ok)correct++;checked=true;
 const bankQuestion=themeBank[pos];if(q.type==="text"){bankQuestion.choices=[q.answer,value,"",""];bankQuestion.answer=0;themeAnswers[pos]=ok?0:1;}else{bankQuestion.choices=q.choices.slice();bankQuestion.answer=q.choices.indexOf(q.answer);themeAnswers[pos]=q.choices.indexOf(value);}
 $("theme-feedback").className="feedback "+(ok?"correct":"incorrect");const localized=typeof q.translations==="object"?(q.translations[lang()]||""):q.translation;
-const frenchGloss=lang()==="fr"&&q.meaning?q.meaning:"";
-$("theme-feedback").innerHTML="<strong>"+esc((ok?L().correct:L().wrong)+" "+L().answer+" : "+q.answer)+"</strong>"+(localized?"<p class=\"theme-sentence-translation\">"+esc(localized)+"</p>":(frenchGloss?"<p class=\"theme-sentence-translation\">"+esc(frenchGloss)+"</p>":""));
+$("theme-feedback").innerHTML="<strong>"+esc((ok?L().correct:L().wrong)+" "+L().answer+" : "+q.answer)+"</strong>"+(localized?"<p class=\"theme-sentence-translation\">"+esc(localized)+"</p>":"");
 if(q.type==="choice")document.querySelectorAll(".theme-option").forEach(b=>{b.disabled=true;if(b.textContent===q.answer)b.classList.add("is-correct");if(b.classList.contains("selected")&&!ok)b.classList.add("is-incorrect");});else{$("theme-text-answer").disabled=true;$("theme-text-answer").classList.toggle("is-incorrect",!ok);$("theme-text-answer").classList.toggle("is-correct",ok);}
 persistThemeSession(false);$("theme-check").classList.add("hidden");$("theme-next").classList.remove("hidden");$("theme-next").textContent=pos===questions.length-1?L().finish:L().next;}
 function persistThemeSession(completed){
