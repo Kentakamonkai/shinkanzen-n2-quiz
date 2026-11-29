@@ -77,12 +77,14 @@
   if(!item||!sessionId)return;
   const index=sessionItems.findIndex(x=>key(x)===key(item));if(index<0)return;
   sessionReviewedKeys.add(key(item));sessionAnswers[index]=isCorrect?0:1;
-  if(!isCorrect)sessionMistakes.push({questionIndex:index,wrong:wrongAnswer||"À revoir",correct:item.word,sentence:item.example||"",prompt:item.word,why:item.reading||"",skipped:false});
+  if(!isCorrect)sessionMistakes.push({questionIndex:index,position:index+1,grammar:item.kanji||item.word,wrong:wrongAnswer||"À revoir",correct:item.word,sentence:item.example||"",prompt:item.word,why:item.reading||"",skipped:false});
   if(window.studyQuestionSelection?.recordAttempt)window.studyQuestionSelection.recordAttempt({id:key(item),_sourceSubject:"kanji",kanji:item.kanji,term:item.word}, "kanji", !!isCorrect);
   saveStudySession(false);
  }
  function finish(){
   saveStudySession(true);
+  const finalCorrect=Object.values(sessionAnswers).filter(value=>Number(value)===0).length;
+  if(sessionTotal>0&&finalCorrect===sessionTotal)window.showPerfectPetals?.();
   const quiz=$("kanji-quiz-view");quiz.querySelectorAll(".kanji-quiz-top,.kanji-progress-track,.kanji-flashcard,.kanji-quiz-foot").forEach(el=>el.hidden=true);
   let panel=quiz.querySelector(".kanji-session-done");if(!panel){panel=document.createElement("div");panel.className="kanji-panel kanji-session-done";quiz.appendChild(panel)}
   panel.innerHTML='<p class="eyebrow">SESSION COMPLETE</p><h2>'+tr().done+'</h2><p>'+tr().doneText+'</p><strong>'+seen+' / '+total+'</strong><p><button id="kanji-finish-home" class="primary-btn" type="button">← '+tr().select+'</button></p>';
