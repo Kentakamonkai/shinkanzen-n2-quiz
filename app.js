@@ -319,7 +319,7 @@ const PLAYER_KEY="n2-player-profile-v1";
 const PLAYER_DEFAULT={name:"Player",avatarId:4,xp:0,xpByDay:{},completed:[],earned:[],title:"Débutant",setupComplete:false};
 function loadPlayer(){try{return {...PLAYER_DEFAULT,...JSON.parse(localStorage.getItem(PLAYER_KEY)||"{}")};}catch(error){return {...PLAYER_DEFAULT};}}
 let player=loadPlayer(),activeMode="classic",modeTimer=null;
-function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}if(window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"");}
+function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}if(player.setupComplete&&window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"");}
 window.addEventListener("collective-sync-ready",()=>{if(player.setupComplete&&window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"");});
 function playerLevel(){let level=1,xp=Math.max(0,Number(player.xp)||0),needed=50;while(xp>=needed){xp-=needed;level++;needed=50+(level-1)*25;}return {level,within:xp,needed};}
 function avatarMarkup(size="large"){
