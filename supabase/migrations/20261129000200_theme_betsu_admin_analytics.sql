@@ -33,7 +33,7 @@ create or replace function public.get_group_recent_activity(p_limit integer defa
 returns table(created_at timestamptz,subject_id text,is_correct boolean,question_key text)
 language sql stable security definer set search_path=''
 as $$
- select created_at,subject_id,is_correct,question_key from public.group_answer_events order by created_at desc limit greatest(1,least(coalesce(p_limit,25),100));
+ select events.created_at,events.subject_id,events.is_correct,events.question_key from public.group_answer_events as events order by events.created_at desc limit greatest(1,least(coalesce(p_limit,25),100));
 $$;
 revoke all on function public.get_group_subject_stats() from public,anon;
 revoke all on function public.get_group_daily_stats(integer) from public,anon;
