@@ -325,7 +325,9 @@ function avatarMarkup(size="large"){
  const item=(window.AVATAR_CATALOG||[]).find(entry=>entry.id===id);
  const emoji=item?item.emoji:"🐼";
  const label=item?item.name:"Panda";
- return '<div class="avatar-3d avatar-3d-'+id+' '+size+'" role="img" aria-label="'+label+'"><span>'+emoji+'</span></div>';
+ const pinned=(typeof achievementList==="function"?achievementList():[]).find(b=>b.id===player.pinnedBadge&&b.ok);
+ const pin=pinned?'<span class="avatar-badge-pin" aria-hidden="true">'+pinned.icon+'</span>':"";
+ return '<div class="avatar-3d avatar-3d-'+id+' '+size+'" role="img" aria-label="'+label+(pinned?' · badge '+pinned.name:"")+'"><span class="avatar-emoji">'+emoji+'</span>'+pin+'</div>';
 }
 function updateAvatar(){["profile-avatar","dashboard-avatar"].forEach(id=>{const el=$(id);if(el)el.innerHTML=avatarMarkup();});}
 function addExperience(amount){
@@ -344,7 +346,7 @@ function renderDashboard(){
  // Récompense le défi des 10 réponses une seule fois par jour, dans la limite quotidienne.
  if(goal>=10&&player.dailyMissionRewardDate!==today){player.dailyMissionRewardAmount=addExperience(20);player.dailyMissionRewardDate=today;savePlayer();}
  
- const level=playerLevel();$("dashboard-greeting").textContent=player.name||"Player";$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
+ const level=playerLevel();$("dashboard-greeting").textContent=player.name||"Player";const honor=$("dashboard-honorary-title");if(honor)honor.textContent=player.title||"Débutant";$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
  $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?(player.dailyMissionRewardAmount>0?"Défi terminé · +"+player.dailyMissionRewardAmount+" XP gagnés":"Défi terminé."):"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
 }
 function renderTraining(){const lock=$("smart-lock"),desc=$("smart-mode-description");if(lock)lock.textContent=smartUnlocked()?"›":"🔒";if(desc)desc.textContent=smartUnlocked()?"Tes notions les moins maîtrisées, sélectionnées à partir de tes sessions.":"Débloqué après 3 sessions terminées et 30 réponses.";}
@@ -1435,6 +1437,7 @@ document.querySelectorAll("#mobile-nav button").forEach(button=>button.addEventL
 $("training-back").addEventListener("click",()=>screen("dashboard"));
 document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.mode;if(mode==="classic"){state.lang=$("dashboard-language-select").value||"fr";$("language-select").value=state.lang;translateUi();screen("subject");}else startSelectedMode(mode);}));
 $("title-gallery").addEventListener("click",event=>{const button=event.target.closest("[data-title]");if(!button||button.disabled)return;player.title=button.dataset.title;savePlayer();renderProfile();});
+$("achievement-gallery").addEventListener("click",event=>{const button=event.target.closest("[data-badge]");if(!button||button.disabled)return;player.pinnedBadge=player.pinnedBadge===button.dataset.badge?null:button.dataset.badge;savePlayer();renderProfile();});
 
 $("prepare-btn").addEventListener("click",()=>{
   state.lang=$("language-select").value;trackAnalytics("language_select",{language:state.lang});translateUi();savesUseJapanese=false;renderSaves();screen("subject");
