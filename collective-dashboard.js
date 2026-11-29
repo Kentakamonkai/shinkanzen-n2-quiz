@@ -25,25 +25,16 @@
  function number(n){const locale=({"zh-CN":"zh-CN","zh-TW":"zh-TW",ja:"ja-JP",en:"en-US",vi:"vi-VN",ko:"ko-KR",es:"es-ES",it:"it-IT",ne:"ne-NP",my:"my-MM",be:"be-BY",fr:"fr-FR"})[language()]||"en-US";return (Number(n)||0).toLocaleString(locale)}
  function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
  function questionName(key){
-  const match=String(key||"").match(/^(grammar|vocabulary):(.*)$/);
-  const source=match?match[1]:"";
-  const raw=match?match[2]:String(key||"");
+  const match=String(key||"").match(/^([^:]+):(.*)$/),source=match?match[1]:"",raw=match?match[2]:String(key||"");
+  let name=raw;
   if(source==="grammar"||!source){
-   const bank=window.GRAMMAR_QUIZ_DATA;
-   const grammar=bank&&bank.grammar&&bank.grammar.find(item=>String(item.id||"")===raw);
-   if(grammar&&grammar.name)return grammar.name;
-   const question=bank&&bank.questions&&bank.questions.find(item=>String(item.grammar||"")===raw);
-   if(question&&question.grammar){
-    const matched=bank.grammar&&bank.grammar.find(item=>item.id===question.grammar);
-    if(matched&&matched.name)return matched.name;
-   }
+   const bank=window.GRAMMAR_QUIZ_DATA,grammar=bank&&bank.grammar&&bank.grammar.find(item=>String(item.id||"")===raw);
+   if(grammar&&grammar.name)name=grammar.name;
+   else{const q=bank&&bank.questions&&bank.questions.find(item=>String(item.grammar||"")===raw);if(q&&q.grammar){const g=bank.grammar&&bank.grammar.find(item=>item.id===q.grammar);if(g&&g.name)name=g.name;}}
   }
-  if(source==="vocabulary"||!source){
-   const bank=window.VOCABULARY_QUIZ_DATA;
-   const question=bank&&bank.questions&&bank.questions.find(item=>String(item.id||"")===raw);
-   if(question)return question.term||question.word||question.name||raw;
-  }
-  return raw;
+  if(source==="vocabulary"||!source){const bank=window.VOCABULARY_QUIZ_DATA,q=bank&&bank.questions&&bank.questions.find(item=>String(item.id||"")===raw);if(q)name=q.term||q.word||q.name||raw;}
+  const labels={"grammar":"N2 · 文法","vocabulary":"語彙","theme-betsu-vocab":"テーマ別 · 言葉","theme-betsu-grammar":"テーマ別 · 文法","theme-betsu-kanji":"テーマ別 · 漢字","kanji":"漢字"};
+  return labels[source]?labels[source]+" · "+name:name;
  }
  async function load(){
   labels();const status=$("collective-status"),stats=$("collective-stats"),weak=$("collective-weak-points");
