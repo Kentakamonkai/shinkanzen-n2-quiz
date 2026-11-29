@@ -119,7 +119,7 @@
     <div class="revision-grid">
       <button id="dashboard-start" class="revision-tile available" type="button"><span class="revision-icon">📘</span><strong>文法 N2</strong><small>新完全マスター</small><span class="availability" data-onboarding="available">Disponible →</span></button>
       <article class="revision-tile coming"><span class="revision-icon">📝</span><strong>文法 N3</strong><small data-onboarding="classReview">授業の復習</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
-      <article class="revision-tile coming"><span class="revision-icon">📚</span><strong>語彙</strong><small>まとめ 語彙</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
+      <button id="dashboard-vocabulary" class="revision-tile available" type="button"><span class="revision-icon">📚</span><strong>語彙</strong><small>まとめ 語彙 · 50問ランダム</small><span class="availability" data-onboarding="available">Disponible →</span></button>
       <article class="revision-tile coming"><span class="revision-icon">漢</span><strong>漢字</strong><small data-onboarding="testKanji">テストに出る漢字</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
       <article class="revision-tile coming revision-wide"><span class="revision-icon">🗂️</span><strong>テーマ別</strong><small data-onboarding="themeSub">文法・語彙</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
     </div>
@@ -232,22 +232,16 @@
       <span class="subject-copy"><strong data-i18n="subjectName">文法 N2</strong><small data-i18n="subjectDescription">新完全マスター · 第1課〜第8課</small></span>
       <span class="subject-arrow">→</span>
     </button>
-    <button id="subject-vocabulary" class="subject-card">
-      <span class="subject-icon" aria-label="語彙"><b>語</b><span>彙</span></span>
-      <span class="subject-copy"><strong>語彙</strong><small>新完全マスター · 第1週〜第3週</small></span>
-      <span class="subject-arrow">→</span>
-    </button>
-  </div>
+      </div>
   <div class="subject-options">
   </div>
   <div class="sticky-actions"><button id="subject-back" class="secondary-btn" data-i18n="back">戻る</button></div>
 </section>
 
 <section id="screen-vocabulary" class="screen">
-  <div class="section-heading"><p class="eyebrow" id="vocabulary-kicker">語彙 · VOCABULAIRE</p><h1 id="vocabulary-heading">Vocabulaire · 新完全マスター</h1><p class="muted" id="vocabulary-intro">Choisis une semaine, puis une journée. Chaque session teste les mots et expressions du manuel.</p></div>
-  <div id="vocabulary-week-grid" class="subject-grid"></div>
-  <div id="vocabulary-day-grid" class="subject-grid"></div>
-  <div class="sticky-actions"><button id="vocabulary-back" class="secondary-btn">Retour</button></div>
+  <div class="section-heading"><p class="eyebrow" id="vocabulary-kicker">語彙 · VOCABULAIRE</p><h1 id="vocabulary-heading">Vocabulaire · 新完全マスター</h1><p class="muted" id="vocabulary-intro">Une session contient 50 questions tirées au hasard parmi les 606 entrées du manuel.</p></div>
+  <div class="subject-grid"><article class="subject-card"><span class="subject-icon"><b>50</b><span>問</span></span><span class="subject-copy"><strong id="vocabulary-bank-title">Tout le vocabulaire</strong><small id="vocabulary-bank-count">606 entrées disponibles</small></span></article></div>
+  <div class="sticky-actions"><button id="vocabulary-back" class="secondary-btn">Retour</button><button id="vocabulary-start" class="primary-btn">Commencer une session de 50 questions →</button></div>
 </section>
 
 <section id="screen-review" class="screen">
@@ -380,8 +374,8 @@
 <script src="vocabulary-week3-day6.js?v=20261129-vocab1"></script>
 <script src="question-translations.js?v=20261129-v7"></script>
 <script src="question-explanations.js?v=20261129-v7"></script>
-<script src="app.js?v=20261129-vocab1"></script>
-<script src="vocabulary-bridge.js?v=20261129-vocab1"></script>
+<script src="app.js?v=20261129-vocab2"></script>
+<script src="vocabulary-bridge.js?v=20261129-vocab2"></script>
 <script src="onboarding.js?v=20261129-v7"></script>
 </body>
 </html>
