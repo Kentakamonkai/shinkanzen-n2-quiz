@@ -1884,3 +1884,24 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 /* Kanji prompt clarity and centered reveal action */
 .kanji-target-word{color:#a34d2e;text-decoration:underline;text-decoration-color:#c98b55;text-decoration-thickness:2px;text-underline-offset:.16em;background:rgba(224,169,111,.16);border-radius:5px;padding:0 .08em;font-weight:700;}
 #kanji-reveal-answer{display:block;width:auto;margin:0 auto;}
+
+
+/* Saved-session category statistics: one compact accordion per subject */
+.sessions-category-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.sessions-category-card{padding:0;overflow:hidden}
+.sessions-category-card>summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;list-style:none}
+.sessions-category-card>summary::-webkit-details-marker{display:none}
+.sessions-category-heading{display:grid;gap:3px;min-width:0}
+.sessions-category-heading h3{margin:0;font-size:14px}
+.sessions-category-heading small{font-size:10px;color:var(--muted,#718096)}
+.sessions-category-card>summary>strong{font-size:17px;color:#225fae;font-variant-numeric:tabular-nums}
+.sessions-category-chevron{font-size:20px;color:#8292a8;transition:transform .18s}
+.sessions-category-card[open]>summary{background:#f7faff;border-bottom:1px solid #e8edf5}
+.sessions-category-card[open] .sessions-category-chevron{transform:rotate(180deg)}
+.sessions-category-content{padding:12px 15px}
+.sessions-category-content .sessions-category-subgroups{display:grid;gap:9px}
+.sessions-category-content .sessions-category-total{display:block;margin-top:12px;padding-top:10px;border-top:1px solid #edf1f6;color:#718096;font-size:10px}
+.dashboard-admin-entry{display:flex;justify-content:center;padding:8px 16px 0}
+.dashboard-admin-signature{margin:4px 0 22px;text-align:center;color:var(--muted,#8792a3);font-family:"Noto Serif JP",serif;font-size:10px;letter-spacing:.18em}
+#screen-dashboard .site-disclaimer{margin:22px auto 4px}
+@media(max-width:580px){.sessions-category-card>summary{padding:12px}.sessions-category-content{padding:10px}}
