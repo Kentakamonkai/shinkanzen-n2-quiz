@@ -407,14 +407,6 @@ function grantSessionRewards(){
 function startTimeAttackClock(){if(modeTimer)clearInterval(modeTimer);if(!state.timeDeadline&&state.timeRemainingMs)state.timeDeadline=Date.now()+state.timeRemainingMs;modeTimer=setInterval(()=>{const remaining=Math.max(0,(state.timeDeadline||Date.now())-Date.now());const el=$("question-count");if(el)el.textContent="TIME ATTACK · "+Math.floor(remaining/60000)+":"+String(Math.ceil((remaining%60000)/1000)).padStart(2,"0");if(remaining<=0){clearInterval(modeTimer);modeTimer=null;finish();}},250);}
 function startSelectedMode(mode){
  activeMode=mode||"classic";
- if(activeMode==="vocabulary"){
-   const bank=window.VOCABULARY_QUIZ_DATA;
-   if(!bank||!Array.isArray(bank.questions)||!bank.questions.length){alert("Aucune question de vocabulaire disponible.");return;}
-   window.ACTIVE_QUIZ_DATA=bank;window.ACTIVE_VOCABULARY_CATEGORY="all";state.vocabularyCategory="all";
-   const lang=state.lang||$("language-select").value||"fr";
-   window.ACTIVE_VOCABULARY_LABEL=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙";
-   startSession("vocab-game",shuffle(bank.questions.map((_,i)=>i)).slice(0,50));return;
- }
  window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
  if(activeMode==="smart"&&!smartUnlocked()){alert("Smart Review se débloque après 3 sessions terminées et 30 réponses.");return;}
  if(activeMode==="smart"){const weak=getWeakGrammar();const subset=DATA.questions.map((q,i)=>weak.includes(q.grammar)?i:-1).filter(i=>i>=0);if(!subset.length){alert("Tes sessions ne révèlent pas encore de faiblesse suffisamment nette.");return;}startSession("smart",subset);return;}
@@ -454,7 +446,6 @@ function translateUi(){
   const languageSelect=$("language-select");if(languageSelect)languageSelect.setAttribute("aria-label",t("languageLabel"));
   const disclaimer={fr:"Site amateur : des erreurs peuvent subsister.",en:"This is an amateur project; some errors may remain.",vi:"Đây là trang web do cá nhân thực hiện; có thể vẫn còn lỗi.", "zh-CN":"本网站为个人业余项目，内容可能存在错误。","zh-TW":"本網站為個人業餘專案，內容可能有誤。",ko:"이 사이트는 개인이 만든 비공식 사이트이며 오류가 있을 수 있습니다.",es:"Este es un sitio amateur; puede contener errores.",it:"Questo è un sito amatoriale; potrebbero esserci degli errori.",ne:"यो व्यक्तिगत रुचिमा बनाइएको साइट हो; यसमा त्रुटिहरू हुन सक्छन्।",my:"ဤဝဘ်ဆိုက်သည် ဝါသနာအရ ပြုလုပ်ထားခြင်းဖြစ်ပြီး အမှားများ ပါဝင်နိုင်သည်။",be:"Гэты сайт створаны аматарам, таму ў ім могуць быць памылкі."};
   const disclaimerNode=$("site-disclaimer");if(disclaimerNode)disclaimerNode.textContent=disclaimer[state.lang]||disclaimer.fr;
-  const vocabGame=document.querySelector('.game-card[data-mode="vocabulary"] strong');if(vocabGame)vocabGame.textContent=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"Vocabulaire";
   const homeButton=$("global-home-btn");if(homeButton)homeButton.setAttribute("aria-label",t("home"));
   const brandLink=document.querySelector(".brand");if(brandLink)brandLink.setAttribute("aria-label",t("home"));
   const homePanda=$("home-panda-image"),quizPanda=$("panda-image"),pausePanda=$("pause-panda-image");
