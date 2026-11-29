@@ -1084,7 +1084,7 @@ function renderQuestion(){
   $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
   if(state.mode==="boss"){$("question-count").textContent="BOSS · "+String(state.index+1).padStart(2,"0")+" / "+state.order.length;const source=current()._sourceSubject;const names={grammar:"Grammaire",vocabulary:"Vocabulaire",kanji:"漢字"};document.querySelectorAll("#screen-quiz .question-meta [data-i18n=\"subjectName\"],#screen-quiz .quiz-top [data-i18n=\"subjectName\"]").forEach(el=>el.textContent=names[source]||"Boss");}
   const reportButton=$("report-question-btn");if(reportButton){const reportCopy=QUESTION_REPORT_UI[state.lang]||QUESTION_REPORT_UI.en;reportButton.title=reportCopy.label;reportButton.setAttribute("aria-label",reportCopy.label);reportButton.disabled=false;}
-  $("question-kind").textContent=isVocabularyQuestion(question)?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].choose)||"Choisis le mot ou l’expression"):(question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation"));
+  $("question-kind").textContent=question._sourceSubject==="kanji"?"Choisis la lecture correcte":(isVocabularyQuestion(question)?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].choose)||"Choisis le mot ou l’expression"):(question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation")));
   document.querySelectorAll('#screen-quiz [data-i18n="subjectName"]').forEach(el=>el.textContent=state.subjectId==="boss-mix"?"文法・語彙":(state.subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"語彙"):t("subjectName")));
   const jumpInput=$("jump-input");if(jumpInput)jumpInput.max=String(state.order.length);
   $("progress-fill").style.width=((state.index+1)/state.order.length*100)+"%";
@@ -1110,6 +1110,7 @@ function stopBossClock(){if(bossTimer){clearInterval(bossTimer);bossTimer=null;}
 function bossTimeout(){if(state.mode!=="boss"||Object.prototype.hasOwnProperty.call(state.answers,state.index))return;stopBossClock();answer(-2);}
 function startBossClock(){if(state.mode!=="boss"||!state.boss||state.boss.hp>50||Object.prototype.hasOwnProperty.call(state.answers,state.index)||state.paused)return;const b=state.boss;if(b.timerQuestionIndex!==state.index){b.timerQuestionIndex=state.index;b.deadline=Date.now()+30000;b.timeRemainingMs=null;}if(!b.deadline)b.deadline=Date.now()+30000;stopBossClock();bossTimer=setInterval(()=>{if(state.mode!=="boss"||state.paused){stopBossClock();return;}const remaining=Math.max(0,state.boss.deadline-Date.now());updateBossHud();if(remaining<=0)bossTimeout();},200);updateBossHud();}
 function completedSentence(question){
+  if(question&&question._sourceSubject==="kanji")return question.prompt||question.word||"";
   const answer=question.choices[question.answer];
   return question.kind==="blank"?question.prompt.replace(/（[　\s]*）/,answer):question.prompt+answer;
 }
@@ -1930,7 +1931,7 @@ $("fifty-btn").addEventListener("click",useFifty);
 $("dont-know-btn").addEventListener("click",()=>answer(-1));
 $("jump-btn").addEventListener("click",jumpToQuestion);
 $("jump-input").addEventListener("keydown",event=>{if(event.key==="Enter")jumpToQuestion();});
-$("pause-btn").addEventListener("click",()=>{state.paused=true;if(state.mode==="timed"&&state.timeDeadline)state.timeRemainingMs=Math.max(0,state.timeDeadline-Date.now());saveSession();screen("pause");});
+$("pause-btn").addEventListener("click",()=>{state.paused=true;if(state.mode==="timed"&&state.timeDeadline)state.timeRemainingMs=Math.max(0,state.timeDeadline-Date.now());if(state.mode==="boss"&&state.boss?.deadline){state.boss.timeRemainingMs=Math.max(0,state.boss.deadline-Date.now());stopBossClock();}saveSession();screen("pause");});
 $("continue-btn").addEventListener("click",returnToQuiz);
 $("progress-score-btn").addEventListener("click",showProgressResults);
 $("global-home-btn").addEventListener("click",()=>{if(state.sessionId)saveSession();screen("home");});
