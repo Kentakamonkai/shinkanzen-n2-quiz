@@ -14,7 +14,7 @@
  my:{selected:"ရွေးထားသည်",select:"ရွေးရန်",ranges:["အဆင့် ၁","အဆင့် ၂ · 1–50","အဆင့် ၂ · 51–100","အဆင့် ၂ · 101–150","အဆင့် ၂ · 151–200","အဆင့် ၂ · 201–250"],blocks:"ခု ရွေးထားသည်",start:"ပြန်လည်လေ့ကျင့်မည်",ready:n=>"စကားလုံး "+n+" လုံးကို လေ့ကျင့်ပါမည်။ စတင်မလား။",errors:"အမှားများကို ပြန်လေ့ကျင့်မည်",zero:"ပြန်လေ့ကျင့်ရန် စကားလုံးမရှိသေးပါ",again:"ပြန်လေ့ကျင့်ရန်",hard:"ခက်ခဲသည်",easy:"လွယ်ကူသည်!",check:"စစ်ဆေးမည်",show:"အဖြေပြမည်",next:"ဆက်ရန်",correct:"မှန်ပါသည်!",wrong:"မမှန်သေးပါ။ အဖြေမှာ:",write:"စက္ကူပေါ်တွင် ကန်ဂျီဖြင့်ရေးပြီး အဖြေကိုစစ်ဆေးပါ။",read:"စကားလုံးကိုဖတ်ပြီး ဟိရဂနဖြင့် ရိုက်ထည့်ပါ။",done:"လေ့ကျင့်မှုပြီးဆုံး",doneText:"ဤအကြိမ်အတွက် စကားလုံးများအားလုံး ပြီးဆုံးပါပြီ။",quit:"လေ့ကျင့်မှုမှ ထွက်မလား။",mastered:"ကျွမ်းကျင်ပြီးသော စကားလုံးများ",reset:"ပြန်စမည်",empty:"ကျွမ်းကျင်ပြီးသော စကားလုံး မရှိသေးပါ။",words:"လုံး",noData:"အကြောင်းအရာကို ဖွင့်နေသည်။"},
  be:{selected:"Выбрана",select:"Выбраць",ranges:["Крок 1","Крок 2 · 1–50","Крок 2 · 51–100","Крок 2 · 101–150","Крок 2 · 151–200","Крок 2 · 201–250"],blocks:"выбраныя блокі",start:"Пачаць паўтарэнне",ready:n=>"Вы паўторыце "+n+" слоў. Пачаць?",errors:"Паўтарыць памылкі",zero:"Пакуль няма слоў для паўтарэння",again:"Паўтарыць",hard:"Складана",easy:"Лёгка!",check:"Праверыць",show:"Паказаць адказ",next:"Далей",correct:"Правільна!",wrong:"Не зусім. Правільны адказ:",write:"Напішыце гэтае слова кандзі на паперы, затым праверце адказ.",read:"Прачытайце слова і ўвядзіце яго чытанне хіраганай.",done:"Сесію завершана",doneText:"Вы паўтарылі ўсе словы гэтай сесіі.",quit:"Выйсці з паўтарэння?",mastered:"Вывучаныя словы",reset:"Скінуць",empty:"Пакуль няма вывучаных слоў.",words:"слоў",noData:"Матэрыял загружаецца."}
  };
- let selected=new Set(),deck=[],delayed=[],againQueue=[],current=null,seen=0,total=0,answered=false,seenKeys=new Set(),sessionReviewedKeys=new Set(),sessionStartedAt=null,sessionTotal=0,sessionType="selected",sessionSaved=false;
+ let selected=new Set(),deck=[],delayed=[],againQueue=[],current=null,seen=0,total=0,answered=false,seenKeys=new Set(),sessionReviewedKeys=new Set(),sessionStartedAt=null,sessionTotal=0,sessionType="selected",sessionId=null;
  const lang=()=>L[localStorage.getItem("shinkanzenN2Language")||document.documentElement.lang]||L.fr, tr=()=>lang();
  function rows(){const data=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[];data.forEach((x,i)=>{if(!x.__studyId)x.__studyId="kanji-row-"+i});return data}
  function legacyKey(x){return [x.step,x.number,x.word,x.example].join("|")}
@@ -53,7 +53,7 @@
   if(!active.length){alert(tr().noData);return}
   deck=active.filter(x=>!["hard","easy1"].includes(record(x).stage)).sort(()=>Math.random()-.5);
   delayed=active.filter(x=>["hard","easy1"].includes(record(x).stage)).sort(()=>Math.random()-.5);
-  againQueue=[];seen=0;seenKeys=new Set();total=active.length;current=null;sessionReviewedKeys=new Set();sessionStartedAt=new Date().toISOString();sessionTotal=active.length;sessionType=type||"selected";sessionSaved=false;
+  againQueue=[];seen=0;seenKeys=new Set();total=active.length;current=null;sessionReviewedKeys=new Set();sessionStartedAt=new Date().toISOString();sessionTotal=active.length;sessionType=type||"selected";sessionId="kanji-study-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);
   const quiz=$("kanji-quiz-view");quiz.querySelectorAll(".kanji-quiz-top,.kanji-progress-track,.kanji-flashcard,.kanji-quiz-foot").forEach(el=>el.hidden=false);const done=quiz.querySelector(".kanji-session-done");if(done)done.remove();view("quiz");next()
  }
  function next(){
@@ -66,15 +66,14 @@
   const due=againQueue.filter(entry=>entry.wait===0);againQueue=againQueue.filter(entry=>entry.wait>0);due.forEach(entry=>deck.push(entry.item));
   seenKeys.add(key(current));seen=seenKeys.size;answered=false;draw();
  }
- function saveStudySession(){
-  if(sessionSaved||!sessionStartedAt)return;
-  const record={id:"kanji-study-"+Date.now(),startedAt:sessionStartedAt,completedAt:new Date().toISOString(),reviewed:sessionReviewedKeys.size,total:sessionTotal,type:sessionType};
-  try{const history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");history.unshift(record);localStorage.setItem("kanji-study-sessions-v1",JSON.stringify(history.slice(0,100)));}catch(e){}
-  sessionSaved=true;
+ function saveStudySession(completed){
+  if(!sessionStartedAt||!sessionId||!sessionReviewedKeys.size)return;
+  const record={id:sessionId,startedAt:sessionStartedAt,completedAt:completed?new Date().toISOString():null,reviewed:sessionReviewedKeys.size,total:sessionTotal,type:sessionType};
+  try{const history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");const index=history.findIndex(item=>item.id===sessionId);if(index>=0)history[index]=record;else history.unshift(record);localStorage.setItem("kanji-study-sessions-v1",JSON.stringify(history.slice(0,100)));}catch(e){}
   window.dispatchEvent(new CustomEvent("kanji-study-session-saved",{detail:record}));
  }
  function finish(){
-  saveStudySession();
+  saveStudySession(true);
   const quiz=$("kanji-quiz-view");quiz.querySelectorAll(".kanji-quiz-top,.kanji-progress-track,.kanji-flashcard,.kanji-quiz-foot").forEach(el=>el.hidden=true);
   let panel=quiz.querySelector(".kanji-session-done");if(!panel){panel=document.createElement("div");panel.className="kanji-panel kanji-session-done";quiz.appendChild(panel)}
   panel.innerHTML='<p class="eyebrow">SESSION COMPLETE</p><h2>'+tr().done+'</h2><p>'+tr().doneText+'</p><strong>'+seen+' / '+total+'</strong><p><button id="kanji-finish-home" class="primary-btn" type="button">← '+tr().select+'</button></p>';
@@ -82,7 +81,7 @@
  }
  function draw(){
   const x=current,target=targetInExample(x),contains=exampleContainsWord(x),d=tr(),example=String(x.example||x.word||"");
-  $("kanji-card-kanji").textContent=x.kanji;$("kanji-card-index").textContent=String(seen).padStart(2,"0");
+  $("kanji-card-kanji").textContent=x.kanji;$("kanji-card-kanji").hidden=!contains;$("kanji-card-index").textContent=String(seen).padStart(2,"0");
   $("kanji-card-prompt").textContent=contains?d.read:d.write;
   if(target){
    const before=escapeHtml(example.slice(0,target.start)),after=escapeHtml(example.slice(target.end)),shown=escapeHtml(contains?target.surface:target.kana);
@@ -94,7 +93,7 @@
   else{$("kanji-answer-area").innerHTML='<button id="kanji-reveal-answer" class="primary-btn" type="button">'+d.show+'</button>';$("kanji-reveal-answer").onclick=()=>reveal(false)}
  }
  function reveal(ok,wrongAttempt){
-  if(answered)return;answered=true;const r=record(current),fb=$("kanji-feedback"),target=targetInExample(current),writingMode=!exampleContainsWord(current);
+  if(answered)return;answered=true;sessionReviewedKeys.add(key(current));saveStudySession(false);const r=record(current),fb=$("kanji-feedback"),target=targetInExample(current),writingMode=!exampleContainsWord(current);if(writingMode)$("kanji-card-kanji").hidden=false;
   const answerWord=writingMode&&target?target.surface:current.word,answerReading=writingMode&&target?target.kana:current.reading;
   fb.className="kanji-feedback"+(wrongAttempt?" is-wrong":"");
   fb.innerHTML=(ok?tr().correct:wrongAttempt?tr().wrong:"")+'<span class="kanji-correct-answer">'+escapeHtml(answerWord)+'</span><small>'+escapeHtml(answerReading||"")+'</small>';

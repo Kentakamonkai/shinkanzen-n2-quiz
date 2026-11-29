@@ -622,6 +622,7 @@ function renderProfile(){
  const floating=document.getElementById("floating-player-avatar");if(floating){const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];floating.textContent=avatar.emoji;}
 }
 window.renderProfileV2=renderProfile;
+window.addEventListener("kanji-study-session-saved",()=>renderProfile());
 // Safe to select the initial screen now: all translation constants are initialized.
 screen(firstScreen);
 
