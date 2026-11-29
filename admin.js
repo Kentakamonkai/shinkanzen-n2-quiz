@@ -61,6 +61,7 @@ async function refresh(){const status=$("admin-last-updated"),error=$("admin-dat
 function lock(){unlocked=false;if(timer){clearInterval(timer);timer=null;}$("admin-dashboard").classList.add("hidden");$("admin-login-panel").classList.remove("hidden");$("admin-password").value="";$("admin-login-error").textContent="";}
 $("admin-open")?.addEventListener("click",()=>{lock();show("admin");});
 $("admin-login-form")?.addEventListener("submit",e=>{e.preventDefault();if($("admin-password").value===CODE){unlocked=true;$("admin-login-panel").classList.add("hidden");$("admin-dashboard").classList.remove("hidden");refresh();if(timer)clearInterval(timer);timer=setInterval(()=>{if(unlocked&&$("screen-admin").classList.contains("active"))refresh();},30000);}else{$("admin-login-error").textContent="Mot de passe incorrect.";$("admin-password").select();}});
+document.querySelectorAll(".admin-menu a").forEach(link=>link.addEventListener("click",()=>{const target=document.getElementById(String(link.getAttribute("href")||"").slice(1));if(target instanceof HTMLDetailsElement)target.open=true;}));
 $("admin-refresh")?.addEventListener("click",refresh);
 $("admin-lock")?.addEventListener("click",lock);
 $("admin-back")?.addEventListener("click",()=>{lock();show("dashboard");});
