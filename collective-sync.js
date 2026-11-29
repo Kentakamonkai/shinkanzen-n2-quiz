@@ -1,0 +1,126 @@
+"use strict";
+(function () {
+  const SUPABASE_URL = "https://zrrglzpbuyujvqgvtvah.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YE71lg8R4RQqeh3UmbWSNQ_s2D7fqpe";
+
+  let client = null;
+  let identityPromise = null;
+
+  function getClient() {
+    if (client) return client;
+    if (!window.supabase || typeof window.supabase.createClient !== "function") {
+      throw new Error("Supabase client library did not load.");
+    }
+    client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: {
+        autoRefreshToken: true,
+        persistSession: true,
+        detectSessionInUrl: false
+      }
+    });
+    return client;
+  }
+
+  async function ensureIdentity() {
+    if (identityPromise) return identityPromise;
+    identityPromise = (async function () {
+      const supabase = getClient();
+      const current = await supabase.auth.getSession();
+      if (current.error) throw current.error;
+      if (current.data && current.data.session) return current.data.session;
+
+      const created = await supabase.auth.signInAnonymously();
+      if (created.error) throw created.error;
+      if (!created.data || !created.data.session) {
+        throw new Error("Anonymous sign-in did not return a session.");
+      }
+      return created.data.session;
+    })().catch(function (error) {
+      identityPromise = null;
+      throw error;
+    });
+    return identityPromise;
+  }
+
+  function questionKey(question, subjectId) {
+    const source = question && question._sourceSubject
+      ? question._sourceSubject
+      : (question && (/^w[1-3]d[1-6]_/.test(question.id || "") || Number.isInteger(question.week))
+          ? "vocabulary"
+          : "grammar");
+    const id = question && question.id ? String(question.id) :
+      String((question && (question.grammar || question.term)) || "unknown");
+    return source + ":" + id.slice(0, 180);
+  }
+
+  async function recordAnswer(question, selected, quizState) {
+    try {
+      if (!question || !quizState || !quizState.sessionId || !quizState.subjectId) return;
+      const session = await ensureIdentity();
+      const correctIndex = Number(question.answer);
+      const selectedIndex = Number(selected);
+      const isCorrect = selectedIndex >= 0 && selectedIndex === correctIndex;
+      const result = await getClient().rpc("record_group_answer", {
+        p_session_id: String(quizState.sessionId),
+        p_question_key: questionKey(question, quizState.subjectId),
+        p_subject_id: String(quizState.subjectId),
+        p_is_correct: isCorrect
+      });
+      if (result.error) throw result.error;
+      return true;
+    } catch (error) {
+      console.warn("[Collective sync] Answer was kept locally; cloud sync failed.", error);
+      return false;
+    }
+  }
+
+  async function recordSession(quizState, result) {
+    try {
+      if (!quizState || !quizState.sessionId || !quizState.subjectId || !result) return;
+      await ensureIdentity();
+      const total = Math.max(0, Number(result.answered) || 0);
+      const correct = Math.max(0, Math.min(total, Number(result.score) || 0));
+      const saved = await getClient().rpc("record_group_session", {
+        p_session_id: String(quizState.sessionId),
+        p_subject_id: String(quizState.subjectId),
+        p_total_questions: total,
+        p_correct_answers: correct
+      });
+      if (saved.error) throw saved.error;
+      return true;
+    } catch (error) {
+      console.warn("[Collective sync] Session was kept locally; cloud sync failed.", error);
+      return false;
+    }
+  }
+
+  async function getOverview() {
+    await ensureIdentity();
+    const response = await getClient().rpc("get_group_overview");
+    if (response.error) throw response.error;
+    return response.data;
+  }
+
+  async function getWeakPoints(limit) {
+    await ensureIdentity();
+    const response = await getClient().rpc("get_group_weak_points", {
+      p_limit: Math.max(1, Math.min(50, Number(limit) || 10))
+    });
+    if (response.error) throw response.error;
+    return Array.isArray(response.data) ? response.data : [];
+  }
+
+  window.collectiveSync = {
+    ready: ensureIdentity().then(function () {
+      console.info("[Collective sync] Anonymous connection ready.");
+      return true;
+    }).catch(function (error) {
+      console.warn("[Collective sync] Connection unavailable; local study still works.", error);
+      return false;
+    }),
+    recordAnswer: recordAnswer,
+    recordSession: recordSession,
+    getOverview: getOverview,
+    getWeakPoints: getWeakPoints
+  };
+})();
