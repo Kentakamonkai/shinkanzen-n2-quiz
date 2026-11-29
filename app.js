@@ -1,5 +1,18 @@
 "use strict";
 const DATA=window.GRAMMAR_QUIZ_DATA, STORE_KEY="shinkanzen-n2-quiz-v1";
+function getMixedQuizData(){
+ if(!window.MIXED_QUIZ_DATA){
+  const grammar=window.GRAMMAR_QUIZ_DATA?.questions||[];
+  const vocabulary=window.VOCABULARY_QUIZ_DATA?.questions||[];
+  window.MIXED_QUIZ_DATA={questions:[...grammar,...vocabulary]};
+ }
+ return window.MIXED_QUIZ_DATA;
+}
+function isVocabularyQuestion(question){
+ return !!(question&&question.week!=null&&question.day!=null&&/^w[1-3]d\d+_/.test(String(question.id||"")));
+}
+const MIXED_SUBJECT_LABELS={fr:"Mix complet",en:"Full mix",vi:"Trộn toàn bộ","zh-CN":"全部混合","zh-TW":"全部混合",ko:"전체 혼합",es:"Mezcla completa",it:"Mix completo",ne:"सबै मिश्रण",my:"အားလုံးရောနှော",be:"Усе разам"};
+
 const LANGS=["vi","zh-CN","zh-TW","ko","es","it","ne","my","fr","en","be"];
 const UI={
 vi:{eyebrow:"Biến ngữ pháp thành kỹ năng.",subtitle:"新完全マスター文法 · Bài 1–8",step1:"BƯỚC 01",chooseLanguage:"Chọn ngôn ngữ giải thích",languageNote:"Câu hỏi và lựa chọn luôn bằng tiếng Nhật.",language:"Ngôn ngữ",prepare:"Xem bảng ôn tập",savedProgress:"Tìm thấy phiên học đã lưu.",resume:"Tiếp tục",step2:"BƯỚC 02",reviewTitle:"Ôn tập ngữ pháp · Bài 6–8",reviewIntro:"Xem lại cấu trúc, cách dùng và sắc thái trước khi bắt đầu.",back:"Quay lại",startQuiz:"Bắt đầu bài kiểm tra",practice:"LUYỆN TẬP",pause:"Tạm dừng",restart:"Làm lại",fifty:"50/50",next:"Câu tiếp theo",quickReference:"TRA CỨU NHANH",referenceNote:"Bài 6–8 · cấu trúc trong các lựa chọn",paused:"Đã tạm dừng",pauseText:"Tiến độ đã được lưu trên thiết bị này.",continueQuiz:"Tiếp tục",home:"Trang chủ",finished:"HOÀN THÀNH",resultTitle:"Tổng kết buổi học",score:"Điểm",completed:"Câu đã làm",outOf:"trên 100",chapterResults:"Kết quả theo bài",reviewMistakes:"Nội dung cần ôn lại",missedQuestions:"Câu trả lời sai",retry:"Làm lại 100 câu",correct:"Chính xác!",incorrect:"Chưa chính xác",correctAnswer:"Đáp án đúng",fiftyDone:"Đã loại hai phương án sai.",allCorrect:"Tuyệt vời! Không có câu sai.",noMistakes:"Không có lỗi lặp lại đáng chú ý.",noMisses:"Không có câu sai.",reason:"Đây là cấu trúc phù hợp nhất với ngữ cảnh.",restartConfirm:"Xóa tiến độ hiện tại và bắt đầu lại?" },
@@ -351,9 +364,11 @@ function renderDashboard(){
 }
 function renderTraining(){const lock=$("smart-lock"),desc=$("smart-mode-description");if(lock)lock.textContent=smartUnlocked()?"›":"🔒";if(desc)desc.textContent=smartUnlocked()?"Tes notions les moins maîtrisées, sélectionnées à partir de tes sessions.":"Débloqué après 3 sessions terminées et 30 réponses.";}
 function sessionSnapshot(session){
- const previous=state;
- try{state={...session};return calculateResults();}
- finally{state=previous;}
+ const previous=state,previousBank=window.ACTIVE_QUIZ_DATA;
+ try{
+  window.ACTIVE_QUIZ_DATA=session.subjectId==="vocabulary"?window.VOCABULARY_QUIZ_DATA:session.subjectId==="mixed"?getMixedQuizData():window.GRAMMAR_QUIZ_DATA;
+  state={...session};return calculateResults();
+ }finally{state=previous;window.ACTIVE_QUIZ_DATA=previousBank;}
 }
 function renderProgress(){
  const rows=allSessions().map(session=>({session,result:sessionSnapshot(session)})).filter(row=>row.result.answered>0);
@@ -444,7 +459,13 @@ function startSelectedMode(mode){
  window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
  if(activeMode==="smart"&&!smartUnlocked()){alert("Smart Review se débloque après 3 sessions terminées et 30 réponses.");return;}
  if(activeMode==="smart"){const weak=getWeakGrammar();const subset=DATA.questions.map((q,i)=>weak.includes(q.grammar)?i:-1).filter(i=>i>=0);if(!subset.length){alert("Tes sessions ne révèlent pas encore de faiblesse suffisamment nette.");return;}startSession("smart",subset);return;}
- if(activeMode==="boss")startSession("boss",shuffle(DATA.questions.map((_,i)=>i)).slice(0,20));
+ if(activeMode==="boss"){
+  const mixed=getMixedQuizData(),grammarCount=DATA.questions.length,vocabularyCount=(window.VOCABULARY_QUIZ_DATA?.questions||[]).length;
+  const grammarOrder=shuffle(DATA.questions.map((_,i)=>i)).slice(0,10);
+  const vocabularyOrder=shuffle(Array.from({length:vocabularyCount},(_,i)=>grammarCount+i)).slice(0,10);
+  window.ACTIVE_QUIZ_DATA=mixed;
+  startSession("boss",shuffle([...grammarOrder,...vocabularyOrder]));
+ }
  else if(activeMode==="timed")startSession("timed",shuffle(DATA.questions.map((_,i)=>i)).slice(0,10));
  else startSession(activeMode,shuffle(DATA.questions.map((_,i)=>i)));
 }
@@ -616,11 +637,12 @@ function startSession(mode="classic",customOrder=null){
   if(bank===DATA&&bank.questions.length!==100){alert(t("questionBankError"));return;}
   if(bank!==DATA&&!bank.questions.length){alert("Aucune question de vocabulaire disponible.");return;}
   const isVocabulary=bank===window.VOCABULARY_QUIZ_DATA;
+  const isMixed=bank===window.MIXED_QUIZ_DATA;
   const previousVocabularyCategory=state.vocabularyCategory||window.ACTIVE_VOCABULARY_CATEGORY||"all";
   const vocabularyWeeks=({w1:[1],w2:[2],w3:[3],w12:[1,2],w23:[2,3],all:[1,2,3]})[previousVocabularyCategory]||[1,2,3];
   const vocabularyPool=isVocabulary?bank.questions.map((item,index)=>index).filter(index=>vocabularyWeeks.includes(bank.questions[index].week)):[];
   const lang=state.lang;
-  state={lang:lang,experienceMode:getExperienceMode(),subjectId:isVocabulary?"vocabulary":"grammar-n2",subjectLabel:isVocabulary?(window.ACTIVE_VOCABULARY_LABEL||((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙")):"文法 N2",order:customOrder||(isVocabulary?shuffle(vocabularyPool).slice(0,50):shuffle(bank.questions.map((item,index)=>index))),vocabularyCategory:isVocabulary?(window.ACTIVE_VOCABULARY_CATEGORY||"all"):null,mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack","vocab-game":"Mini-jeu vocabulaire"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  state={lang:lang,experienceMode:getExperienceMode(),subjectId:isMixed?"mixed":isVocabulary?"vocabulary":"grammar-n2",subjectLabel:isMixed?(MIXED_SUBJECT_LABELS[lang]||MIXED_SUBJECT_LABELS.fr):isVocabulary?(window.ACTIVE_VOCABULARY_LABEL||((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙")):"文法 N2",order:customOrder||(isVocabulary?shuffle(vocabularyPool).slice(0,50):shuffle(bank.questions.map((item,index)=>index))),vocabularyCategory:isVocabulary?(window.ACTIVE_VOCABULARY_CATEGORY||"all"):null,mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack","vocab-game":"Mini-jeu vocabulaire"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   if(mode==="timed"){state.timeRemainingMs=300000;state.timeDeadline=Date.now()+state.timeRemainingMs;}
   saveSession();renderQuestion();screen("quiz");setMascot("neutral");
 }
@@ -634,7 +656,7 @@ function matchGrammars(source){
   });
 }
 function renderQuick(question){
-  if(state.subjectId==="vocabulary"){$("quick-reference-panel").classList.add("hidden");$("side-card").classList.add("hidden");return;}
+  if(isVocabularyQuestion(question)){$("quick-reference-panel").classList.add("hidden");$("side-card").classList.add("hidden");return;}
   const choices=question.choices||[];
   const completedOptions=choices.map(choice=>question.kind==="blank"
     ?question.prompt.replace(/（[　\s]*）/,choice)
@@ -662,8 +684,8 @@ function renderQuestion(){
   if(!state.order.length)return;
   const question=current(),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
   $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
-  $("question-kind").textContent=state.subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].choose)||"Choisis le mot ou l’expression"):(question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation"));
-  document.querySelectorAll('#screen-quiz [data-i18n="subjectName"]').forEach(el=>el.textContent=state.subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"語彙"):t("subjectName"));
+  $("question-kind").textContent=isVocabularyQuestion(question)?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].choose)||"Choisis le mot ou l’expression"):(question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation"));
+  document.querySelectorAll('#screen-quiz [data-i18n="subjectName"]').forEach(el=>el.textContent=state.subjectId==="mixed"?(MIXED_SUBJECT_LABELS[state.lang]||MIXED_SUBJECT_LABELS.fr):state.subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"語彙"):t("subjectName"));
   const jumpInput=$("jump-input");if(jumpInput)jumpInput.max=String(state.order.length);
   $("progress-fill").style.width=((state.index+1)/state.order.length*100)+"%";
   $("question-prompt").innerHTML=rubyHtml(question.prompt);
@@ -1144,13 +1166,27 @@ const VOCABULARY_HINT_DEFINITIONS = {
   "体調や健康に関する表現を選ぶ。": {fr:"Choisir l’expression qui concerne l’état physique ou la santé.", en:"Choose the expression relating to physical condition or health.",vi:"Chọn cách diễn đạt liên quan đến tình trạng cơ thể hoặc sức khỏe.","zh-CN":"选择与身体状况或健康有关的表达。","zh-TW":"選擇與身體狀況或健康有關的表達。",ko:"몸 상태나 건강에 관한 표현을 고르다.",es:"Elegir una expresión relacionada con el estado físico o la salud.",it:"Scegliere un’espressione relativa alle condizioni fisiche o alla salute.",ne:"शारीरिक अवस्था वा स्वास्थ्यसम्बन्धी अभिव्यक्ति छान्नु।",my:"ကိုယ်ခန္ဓာအခြေအနေ သို့မဟုတ် ကျန်းမာရေးနှင့် သက်ဆိုင်သော အသုံးအနှုန်းကို ရွေးချယ်ခြင်း။",be:"Wybrać wyrażenie związane ze stanem fizycznym lub zdrowiem."}
 };
 
+const GENERIC_VOCABULARY_HINTS=new Set([
+ "文脈に合う性格・人物の特徴を選ぶ。",
+ "文脈に合う様子・状態を表す表現を選ぶ。",
+ "動作や体の動きを表す表現を選ぶ。",
+ "気持ちや態度を表す表現を選ぶ。",
+ "人との関係や態度を表す表現を選ぶ。",
+ "体調や健康に関する表現を選ぶ。"
+]);
+const VOCABULARY_TERM_DEFINITIONS={
+ "快適な暮らし":{fr:"Mode de vie confortable, dans lequel le logement et les équipements rendent le quotidien agréable et pratique.",en:"A comfortable lifestyle, with a home and facilities that make everyday life pleasant and convenient.",vi:"Cuộc sống thoải mái, với nhà ở và tiện nghi giúp sinh hoạt hằng ngày dễ chịu, thuận tiện.","zh-CN":"舒适便利的生活方式，居住环境和设施让日常生活更加轻松愉快。","zh-TW":"舒適便利的生活方式，居住環境和設備讓日常生活更加輕鬆愉快。",ko:"주거 환경과 설비가 잘 갖춰져 일상생활이 편안하고 쾌적한 삶.",es:"Un estilo de vida cómodo, con una vivienda y unas instalaciones que hacen agradable y práctico el día a día.",it:"Uno stile di vita confortevole, con una casa e servizi che rendono piacevole e pratica la vita quotidiana.",ne:"दैनिक जीवनलाई सहज र रमाइलो बनाउने घर र सुविधासहितको आरामदायी जीवन।",my:"နေ့စဉ်ဘဝကို သက်တောင့်သက်သာနှင့် အဆင်ပြေစေသော အိမ်နှင့် အသုံးအဆောင်များပါဝင်သည့် နေထိုင်မှုပုံစံ။",be:"Камфортны лад жыцця з жыллём і выгодамі, якія робяць паўсядзённасць прыемнай і зручнай."},
+ "快適な":{fr:"Confortable, agréable à vivre ou à utiliser ; qui procure une sensation de bien-être.",en:"Comfortable or pleasant; providing a feeling of ease and well-being.",vi:"Thoải mái, dễ chịu; tạo cảm giác tiện nghi và khỏe khoắn.","zh-CN":"舒适的；令人感到轻松愉快的。","zh-TW":"舒適的；令人感到輕鬆愉快的。",ko:"쾌적한, 편안한; 기분 좋고 불편함이 없는.",es:"Cómodo y agradable; que produce una sensación de bienestar.",it:"Confortevole e piacevole; che dà una sensazione di benessere.",ne:"आरामदायी र सुखद; सहजता र सन्तुष्टि दिने।",my:"သက်တောင့်သက်သာရှိသော၊ သာယာသော။",be:"Камфортны, прыемны; такі, што стварае адчуванне дабрабыту."}
+};
 function localizedVocabularyDefinition(question){
   const term=String(question&&question.term||"");
   const hint=String(question&&question.hint||"");
-  const hintEntry=VOCABULARY_HINT_DEFINITIONS[hint];
-  if(hintEntry&&hintEntry[state.lang])return hintEntry[state.lang];
+  const termEntry=VOCABULARY_TERM_DEFINITIONS[term];
+  if(termEntry&&termEntry[state.lang])return termEntry[state.lang];
   const entry=(typeof PANDA_VOCAB!=="undefined"&&PANDA_VOCAB[term])?PANDA_VOCAB[term]:null;
   if(entry&&entry.meaning&&entry.meaning[state.lang])return entry.meaning[state.lang];
+  const hintEntry=VOCABULARY_HINT_DEFINITIONS[hint];
+  if(!GENERIC_VOCABULARY_HINTS.has(hint)&&hintEntry&&hintEntry[state.lang])return hintEntry[state.lang];
   return VOCAB_DEFINITION_FALLBACK[state.lang]||VOCAB_DEFINITION_FALLBACK.fr;
 }
 function vocabularyDefinitionLabel(language){return VOCAB_DEFINITION_LABELS[language]||VOCAB_DEFINITION_LABELS.fr;}
@@ -1225,14 +1261,14 @@ const WHY_FR={
 };
 function questionExplanation(question){
   const id=question.grammar;
-  if(state.subjectId==="vocabulary")return localizedVocabularyDefinition(question);
+  if(isVocabularyQuestion(question))return localizedVocabularyDefinition(question);
   if(state.lang==="fr")return WHY_FR[id]||question.hint||"Le sens de la phrase correspond à cette construction grammaticale.";
   const explanations=window.N2_QUESTION_EXPLANATIONS&&window.N2_QUESTION_EXPLANATIONS[state.lang];
   return (explanations&&explanations[id])||t("whyContext")+" "+localizedGloss(id)+".";
 }
 function localizedTranslation(question,questionIndex){
   const activeBank=window.ACTIVE_QUIZ_DATA||DATA;
-  if(state.subjectId==="vocabulary")return localizedVocabularyDefinition(question);
+  if(isVocabularyQuestion(question))return localizedVocabularyDefinition(question);
   const index=Number.isInteger(questionIndex)?questionIndex:activeBank.questions.indexOf(question);
   const bank=window.N2_QUESTION_TRANSLATIONS||{};
   const translated=bank[state.lang]&&bank[state.lang][index];
@@ -1245,7 +1281,7 @@ function showAnswer(choice,restoring){
     if(index===question.answer)button.classList.add(didSkip?"revealed-answer":"correct");
     else if(index===choice&&!didSkip)button.classList.add("incorrect");
   });
-  const grammar=state.subjectId==="vocabulary"?null:getGrammar(question.grammar);
+  const grammar=isVocabularyQuestion(question)?null:getGrammar(question.grammar);
   const selected=didSkip?t("notAnswered"):question.choices[choice];
   const right=question.choices[question.answer];
   const message=didSkip?pickLocalizedPanda("skip"):(correct?pickLocalizedPanda("happy"):pickLocalizedPanda("sad"));
@@ -1256,7 +1292,7 @@ function showAnswer(choice,restoring){
   }else{
     detailParts.push('<div class="answer-compare"><div class="answer-chip answer-chip-correct"><small>'+escapeHtml(t("correctAnswer"))+'</small><strong>'+rubyHtml(right)+'</strong></div><div class="answer-chip answer-chip-user"><small>'+escapeHtml(t("yourAnswer"))+'</small><strong>'+rubyHtml(selected)+'</strong></div></div>');
   }
-  if(state.subjectId==="vocabulary"){detailParts.push('<section class="feedback-explanation"><b>'+escapeHtml(vocabularyDefinitionLabel(state.lang))+'</b><p class="feedback-translation">'+escapeHtml(localizedVocabularyDefinition(question))+'</p><small class="feedback-grammar">'+escapeHtml(question.term||"") +'</small></section>');}else{detailParts.push('<section class="feedback-explanation"><b>'+escapeHtml(t("translation"))+'</b><p class="feedback-translation">'+escapeHtml(localizedTranslation(question))+'</p><b>'+escapeHtml(t("whyTitle"))+'</b><p>'+escapeHtml(questionExplanation(question))+'</p><small class="feedback-grammar">'+escapeHtml(grammar?grammar.name:(question.term||""))+'</small></section>');}
+  if(isVocabularyQuestion(question)){detailParts.push('<section class="feedback-explanation"><b>'+escapeHtml(vocabularyDefinitionLabel(state.lang))+'</b><p class="feedback-translation">'+escapeHtml(localizedVocabularyDefinition(question))+'</p><small class="feedback-grammar">'+escapeHtml(question.term||"") +'</small></section>');}else{detailParts.push('<section class="feedback-explanation"><b>'+escapeHtml(t("translation"))+'</b><p class="feedback-translation">'+escapeHtml(localizedTranslation(question))+'</p><b>'+escapeHtml(t("whyTitle"))+'</b><p>'+escapeHtml(questionExplanation(question))+'</p><small class="feedback-grammar">'+escapeHtml(grammar?grammar.name:(question.term||""))+'</small></section>');}
   $("feedback").className="feedback"+(!correct&&!didSkip?" wrong":"");
   $("feedback").innerHTML=detailParts.join("");
   $("next-btn").classList.remove("hidden");
@@ -1322,7 +1358,7 @@ function calculateResults(){
     row.answered++;
     const isCorrect=selected===question.answer;
     if(isCorrect){score++;row.correct++;return;}
-    const errorKey=state.subjectId==="vocabulary"?"vocab-"+(question.week||1)+"-"+(question.day||1):(question.grammar||question.term||"vocabulary");errors[errorKey]=(errors[errorKey]||0)+1;
+    const errorKey=isVocabularyQuestion(question)?"vocab-"+(question.week||1)+"-"+(question.day||1):(question.grammar||question.term||"vocabulary");errors[errorKey]=(errors[errorKey]||0)+1;
     missed.push({
       position:position+1,
       questionIndex:questionIndex,
@@ -1331,6 +1367,7 @@ function calculateResults(){
       wrong:selected===-1?null:(question.choices&&question.choices[selected]!=null?question.choices[selected]:null),
       correct:question.choices&&question.choices[question.answer]!=null?question.choices[question.answer]:null,
       grammar:question.grammar||question.term,
+      vocabulary:isVocabularyQuestion(question),
       skipped:selected===-1,
       why:questionExplanation(question),
       translation:localizedTranslation(question,questionIndex)
@@ -1343,8 +1380,8 @@ function calculateResults(){
 function renderResult(result){
   const partial=!state.completed;
   $("result-page-eyebrow").textContent=partial?t("progressReviewEyebrow"):t("finished");
-  $("result-page-title").textContent=state.subjectId==="vocabulary"?(partial?"Bilan provisoire du vocabulaire":"Bilan du vocabulaire"):(partial?t("progressReviewTitle"):t("resultTitle"));
-  const chapterHeading=document.querySelector("#screen-result .result-panel h2");if(chapterHeading&&state.subjectId==="vocabulary")chapterHeading.textContent="Résultats par semaine";
+  $("result-page-title").textContent=state.subjectId==="mixed"?"Bilan du Boss":state.subjectId==="vocabulary"?(partial?"Bilan provisoire du vocabulaire":"Bilan du vocabulaire"):(partial?t("progressReviewTitle"):t("resultTitle"));
+  const chapterHeading=document.querySelector("#screen-result .result-panel h2");if(chapterHeading&&state.subjectId==="vocabulary")chapterHeading.textContent="Résultats par semaine";else if(chapterHeading&&state.subjectId==="mixed")chapterHeading.textContent="Résultats par chapitre et semaine";
   if(state.subjectId==="vocabulary")$("result-restart").textContent=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].restart)||"Recommencer la session";
   $("final-score").textContent=state.completed?result.score+"/"+result.answered:result.score+"/"+result.answered;
   $("fifty-total").textContent=result.fifties||0;
@@ -1359,15 +1396,15 @@ function renderResult(result){
     return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(state.subjectId==="vocabulary"?"Semaine":t("chapterShort"))+' '+row.ch+'</strong><span>'+row.correct+'/'+row.answered+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div><small>'+escapeHtml(t("chapterAnswered"))+' '+row.answered+'/'+row.total+'</small></div>';
   }).join("");
   $("mistake-summary").innerHTML=result.errors.length?result.errors.slice(0,8).map(row=>{
-    if(state.subjectId==="vocabulary"){
+    if(state.subjectId==="vocabulary"||(state.subjectId==="mixed"&&String(row.id).startsWith("vocab-"))){
       const bank=window.ACTIVE_QUIZ_DATA||window.VOCABULARY_QUIZ_DATA;
       const parts=String(row.id).match(/^vocab-(\d+)-(\d+)$/);
       const item=parts&&bank?bank.questions.find(question=>Number(question.week)===Number(parts[1])&&Number(question.day)===Number(parts[2])):null;
       const weeks={fr:"Semaine",en:"Week",vi:"Tuần","zh-CN":"第","zh-TW":"第",ko:"주차",es:"Semana",it:"Settimana",ne:"हप्ता",my:"အပတ်",be:"Тыдзень"};
       const days={fr:"jour",en:"day",vi:"ngày","zh-CN":"周","zh-TW":"週",ko:"일차",es:"día",it:"giorno",ne:"दिन",my:"ရက်",be:"дзень"};
       const lang=state.lang||"fr",week=item&&item.week,day=item&&item.day;
-      const label=item?(lang==="zh-CN"||lang==="zh-TW"?weeks[lang]+week+" · "+days[lang]+day:weeks[lang]+" "+week+" · "+days[lang]+" "+day):row.id;
-      return '<article class="mistake-row"><div><strong>'+escapeHtml(label)+'</strong></div><span class="mistake-count">'+row.count+'×</span></article>';
+      const label=item?(state.subjectId==="mixed"?item.term:(lang==="zh-CN"||lang==="zh-TW"?weeks[lang]+week+" · "+days[lang]+day:weeks[lang]+" "+week+" · "+days[lang]+" "+day)):row.id;
+      return '<article class="mistake-row"><div><strong>'+escapeHtml(label)+'</strong>'+(state.subjectId==="mixed"&&item?'<p>'+escapeHtml(localizedVocabularyDefinition(item))+'</p>':"")+'</div><span class="mistake-count">'+row.count+'×</span></article>';
     }
     const grammar=getGrammar(row.id)||{},detail=questionExplanation({grammar:row.id});
     return '<article class="mistake-row"><div><strong>'+escapeHtml(grammar.name||row.id)+'</strong><p>'+escapeHtml(detail)+'</p></div><span class="mistake-count">'+row.count+'×</span></article>';
@@ -1402,7 +1439,7 @@ function viewSessionResults(id){
   const session=loadSessions().find(item=>item.sessionId===id);
   if(!session)return;
   const selectedLanguage=$("language-select").value||state.lang||"fr";
-  window.ACTIVE_QUIZ_DATA=session.subjectId==="vocabulary"?window.VOCABULARY_QUIZ_DATA:window.GRAMMAR_QUIZ_DATA;
+  window.ACTIVE_QUIZ_DATA=session.subjectId==="vocabulary"?window.VOCABULARY_QUIZ_DATA:session.subjectId==="mixed"?getMixedQuizData():window.GRAMMAR_QUIZ_DATA;
   state={...session,lang:selectedLanguage};savesUseJapanese=false;
   $("language-select").value=state.lang;translateUi();updateHomePandaLine();renderSaves();
   const result=calculateResults();state.result=result;
@@ -1413,7 +1450,7 @@ function resumeSession(id){
   const session=loadSessions().find(item=>item.sessionId===id);
   if(!session)return;
   const selectedLanguage=$("language-select").value||state.lang||"fr";
-  window.ACTIVE_QUIZ_DATA=session.subjectId==="vocabulary"?window.VOCABULARY_QUIZ_DATA:window.GRAMMAR_QUIZ_DATA;
+  window.ACTIVE_QUIZ_DATA=session.subjectId==="vocabulary"?window.VOCABULARY_QUIZ_DATA:session.subjectId==="mixed"?getMixedQuizData():window.GRAMMAR_QUIZ_DATA;
   window.ACTIVE_VOCABULARY_CATEGORY=session.vocabularyCategory||"all";
   window.ACTIVE_VOCABULARY_LABEL=session.subjectLabel||"語彙";
   state={...session,lang:selectedLanguage};
