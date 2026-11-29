@@ -220,7 +220,7 @@ function applyOnboardingTranslations(){
  const profile=$("profile-heading");if(profile)profile.textContent=tr("profileTitle");
  const profileIntro=$("profile-intro");if(profileIntro)profileIntro.textContent=tr("profileLead");
  const nav=document.querySelectorAll("#mobile-nav button small");
- [tr("navHome"),tr("navTraining"),pageText("navSessions"),pageText("navStats")].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});if(nav[5])nav[5].textContent=tr("navProfile");
+ [tr("navHome"),pageText("navSessions"),pageText("navStats")].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});if(nav[4])nav[4].textContent=tr("navProfile");
  const gear=$("settings-open");if(gear){gear.setAttribute("aria-label",tr("settingsTitle"));gear.title=tr("settingsTitle");}
  document.documentElement.lang=state.lang==="es"?"es-CL":state.lang;
  const active=document.querySelector(".screen.active");document.body.classList.toggle("onboarding-flow",!!active&&active.id.startsWith("screen-onboarding-"));
