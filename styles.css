@@ -802,7 +802,7 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .game-explain-card label{display:grid;gap:7px;margin:16px 0;font-size:12px;font-weight:800}
 .game-explain-card select{height:44px;border:1px solid #dce5f1;border-radius:10px;padding:0 10px;background:#fff}
 .game-explain-actions{display:flex;gap:9px;margin-top:18px}.game-explain-actions button{flex:1}
-@media(max-width:700px){.topbar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}.topbar .brand{max-width:150px}.home-center-btn{min-width:0;padding:0 9px!important}.topbar-actions{gap:5px}.feedback-compact-btn{padding:0 8px!important}.player-card-actions{max-width:124px}.player-card-actions .profile-detail-btn{font-size:9px;padding:8px 5px}.countdown-digits{gap:4px}.countdown-digits div{border-radius:11px}.countdown-digits span{font-size:7px}}
+@media(max-width:700px){.topbar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}.topbar .brand{max-width:150px}.home-center-btn{min-width:0;padding:0 9px!important}.topbar-actions{gap:5px}.feedback-compact-btn{padding:0 8px!important}.countdown-digits{gap:4px}.countdown-digits div{border-radius:11px}.countdown-digits span{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.countdown-digits>i,.countdown-orbit{animation:none!important}}
 
 .settings-language-row{display:flex;align-items:center;gap:10px;max-width:420px}.settings-language-row select{flex:1}
@@ -1128,3 +1128,30 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .game-card:disabled,.mode-card:disabled{opacity:.42;filter:grayscale(1);cursor:not-allowed;box-shadow:none!important;transform:none!important}
 .game-card:disabled strong,.mode-card:disabled strong{color:#8792a2}
 .game-card:disabled p,.game-card:disabled small,.mode-card:disabled small{color:#9aa3b1}
+
+
+/* Responsive player card: let the action grid use the full mobile card width. */
+@media(max-width:700px){
+  .player-summary-card{width:100%;min-width:0;box-sizing:border-box}
+  .player-card-actions{width:100%;max-width:none!important;min-width:0;flex:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .player-card-actions .profile-detail-btn{box-sizing:border-box;width:100%;min-width:0;min-height:48px;padding:9px 10px;font-size:clamp(10px,2.8vw,12px);line-height:1.25;white-space:normal;overflow-wrap:anywhere;justify-content:space-between;gap:6px}
+  .player-card-actions .profile-detail-btn span{min-width:0;text-align:left}
+  .player-card-actions .profile-detail-btn b{flex:0 0 auto}
+}
+@media(max-width:360px){
+  .player-summary-card{padding:12px;gap:10px}
+  .player-card-actions{gap:7px}
+  .player-card-actions .profile-detail-btn{padding:8px 7px;font-size:10px}
+}
+
+/* Keep badge pictograms legible across emoji and CJK font stacks. */
+.avatar-3d .avatar-badge-pin{
+  box-sizing:border-box;display:grid;place-items:center;
+  width:28px;height:28px;min-width:28px;padding:0;
+  overflow:visible;line-height:1;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif!important;
+  font-size:16px!important;font-weight:700;
+}
+@media(max-width:680px){
+  .dashboard-avatar .avatar-3d .avatar-badge-pin{right:2px;top:2px;width:27px;height:27px;min-width:27px;font-size:15px!important}
+}
