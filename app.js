@@ -408,6 +408,7 @@ function grantSessionRewards(){
 }
 function startTimeAttackClock(){if(modeTimer)clearInterval(modeTimer);if(!state.timeDeadline&&state.timeRemainingMs)state.timeDeadline=Date.now()+state.timeRemainingMs;modeTimer=setInterval(()=>{const remaining=Math.max(0,(state.timeDeadline||Date.now())-Date.now());const el=$("question-count");if(el)el.textContent="TIME ATTACK · "+Math.floor(remaining/60000)+":"+String(Math.ceil((remaining%60000)/1000)).padStart(2,"0");if(remaining<=0){clearInterval(modeTimer);modeTimer=null;finish();}},250);}
 function startSelectedMode(mode){
+ window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
  activeMode=mode||"classic";if(activeMode==="smart"&&!smartUnlocked()){alert("Smart Review se débloque après 3 sessions terminées et 30 réponses.");return;}
  if(activeMode==="smart"){const weak=getWeakGrammar();const subset=DATA.questions.map((q,i)=>weak.includes(q.grammar)?i:-1).filter(i=>i>=0);if(!subset.length){alert("Tes sessions ne révèlent pas encore de faiblesse suffisamment nette.");return;}startSession("smart",subset);return;}
  if(activeMode==="boss")startSession("boss",shuffle(DATA.questions.map((_,i)=>i)).slice(0,20));
@@ -597,7 +598,9 @@ function renderQuestion(){
   if(!state.order.length)return;
   const question=current(),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
   $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
-  $("question-kind").textContent=question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation");
+  $("question-kind").textContent=state.subjectId==="vocabulary"?"Choisis le mot ou l’expression":(question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation"));
+  document.querySelectorAll('#screen-quiz [data-i18n="subjectName"]').forEach(el=>el.textContent=state.subjectLabel||t("subjectName"));
+  const jumpInput=$("jump-input");if(jumpInput)jumpInput.max=String(state.order.length);
   $("progress-fill").style.width=((state.index+1)/state.order.length*100)+"%";
   $("question-prompt").innerHTML=rubyHtml(question.prompt);
   $("options").innerHTML=question.choices.map((choice,index)=>'<button class="option-btn" data-choice="'+index+'" '+(answered?"disabled":"")+'><span class="letter">'+ "ABCD"[index] +'</span><span>'+rubyHtml(choice)+'</span></button>').join("");
@@ -810,7 +813,7 @@ function showAnswer(choice,restoring){
   }else{
     detailParts.push('<div class="answer-compare"><div class="answer-chip answer-chip-correct"><small>'+escapeHtml(t("correctAnswer"))+'</small><strong>'+rubyHtml(right)+'</strong></div><div class="answer-chip answer-chip-user"><small>'+escapeHtml(t("yourAnswer"))+'</small><strong>'+rubyHtml(selected)+'</strong></div></div>');
   }
-  detailParts.push('<section class="feedback-explanation"><b>'+escapeHtml(t("translation"))+'</b><p class="feedback-translation">'+escapeHtml(localizedTranslation(question))+'</p><b>'+escapeHtml(t("whyTitle"))+'</b><p>'+escapeHtml(questionExplanation(question))+'</p><small class="feedback-grammar">'+escapeHtml(grammar?grammar.name:"")+'</small></section>');
+  detailParts.push('<section class="feedback-explanation"><b>'+escapeHtml(t("translation"))+'</b><p class="feedback-translation">'+escapeHtml(localizedTranslation(question))+'</p><b>'+escapeHtml(t("whyTitle"))+'</b><p>'+escapeHtml(questionExplanation(question))+'</p><small class="feedback-grammar">'+escapeHtml(grammar?grammar.name:(question.term||""))+'</small></section>');
   $("feedback").className="feedback"+(!correct&&!didSkip?" wrong":"");
   $("feedback").innerHTML=detailParts.join("");
   $("next-btn").classList.remove("hidden");
@@ -897,7 +900,9 @@ function calculateResults(){
 function renderResult(result){
   const partial=!state.completed;
   $("result-page-eyebrow").textContent=partial?t("progressReviewEyebrow"):t("finished");
-  $("result-page-title").textContent=partial?t("progressReviewTitle"):t("resultTitle");
+  $("result-page-title").textContent=state.subjectId==="vocabulary"?(partial?"Bilan provisoire du vocabulaire":"Bilan du vocabulaire"):(partial?t("progressReviewTitle"):t("resultTitle"));
+  const chapterHeading=document.querySelector("#screen-result .result-panel h2");if(chapterHeading&&state.subjectId==="vocabulary")chapterHeading.textContent="Résultats par semaine";
+  if(state.subjectId==="vocabulary")$("result-restart").textContent="Recommencer la session";
   $("final-score").textContent=state.completed?result.score+"/"+result.answered:result.score+"/"+result.answered;
   $("fifty-total").textContent=result.fifties||0;
   $("completed-total").textContent=result.answered;
@@ -908,7 +913,7 @@ function renderResult(result){
   $("result-restart").classList.toggle("hidden",partial);
   $("chapter-stats").innerHTML=result.chapters.map(row=>{
     const percent=row.answered?Math.round(row.correct/row.answered*100):0;
-    return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(t("chapterShort"))+' '+row.ch+'</strong><span>'+row.correct+'/'+row.answered+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div><small>'+escapeHtml(t("chapterAnswered"))+' '+row.answered+'/'+row.total+'</small></div>';
+    return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(state.subjectId==="vocabulary"?"Semaine":t("chapterShort"))+' '+row.ch+'</strong><span>'+row.correct+'/'+row.answered+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div><small>'+escapeHtml(t("chapterAnswered"))+' '+row.answered+'/'+row.total+'</small></div>';
   }).join("");
   $("mistake-summary").innerHTML=result.errors.length?result.errors.slice(0,8).map(row=>{
     const grammar=getGrammar(row.id)||{},detail=questionExplanation({grammar:row.id});
