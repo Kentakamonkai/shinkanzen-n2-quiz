@@ -556,7 +556,7 @@ function startSession(mode="classic",customOrder=null){
   if(bank!==DATA&&!bank.questions.length){alert("Aucune question de vocabulaire disponible.");return;}
   const isVocabulary=bank===window.VOCABULARY_QUIZ_DATA;
   const lang=state.lang;
-  state={lang:lang,experienceMode:getExperienceMode(),subjectId:isVocabulary?"vocabulary":"grammar-n2",subjectLabel:isVocabulary?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙"):"文法 N2",order:customOrder||(isVocabulary?shuffle(bank.questions.map((item,index)=>index)).slice(0,50):shuffle(bank.questions.map((item,index)=>index))),mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  state={lang:lang,experienceMode:getExperienceMode(),subjectId:isVocabulary?"vocabulary":"grammar-n2",subjectLabel:isVocabulary?(window.ACTIVE_VOCABULARY_LABEL||((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙")):"文法 N2",order:customOrder||(isVocabulary?shuffle(bank.questions.map((item,index)=>index)).slice(0,50):shuffle(bank.questions.map((item,index)=>index))),vocabularyCategory:isVocabulary?(window.ACTIVE_VOCABULARY_CATEGORY||"all"):null,mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   if(mode==="timed"){state.timeRemainingMs=300000;state.timeDeadline=Date.now()+state.timeRemainingMs;}
   saveSession();renderQuestion();screen("quiz");setMascot("neutral");
 }
@@ -609,7 +609,7 @@ function renderQuestion(){
   $("next-btn").classList.toggle("hidden",!answered);
   $("fifty-btn").disabled=!!state.usedFifty[state.index]||answered;
   $("dont-know-btn").disabled=answered;
-  $("jump-input").value="";const jumpAllowed=state.mode==="classic",jumpControl=document.querySelector(".jump-control");if(jumpControl)jumpControl.classList.toggle("hidden",!jumpAllowed);$("jump-input").disabled=!jumpAllowed;$("jump-btn").disabled=!jumpAllowed;
+  $("jump-input").value="";const jumpAllowed=state.mode==="classic"&&state.subjectId!=="vocabulary",jumpControl=document.querySelector(".jump-control");if(jumpControl)jumpControl.classList.toggle("hidden",!jumpAllowed);$("jump-input").disabled=!jumpAllowed;$("jump-btn").disabled=!jumpAllowed;
   if(state.usedFifty[state.index])applyFifty();
   if(answered)showAnswer(state.answers[state.index],true);
   else setMascot("neutral");
@@ -713,7 +713,7 @@ const PANDA_VOCAB={
 "流暢":{reading:"りゅうちょう",meaning:{"fr":"qui parle couramment, avec aisance","vi":"nói trôi chảy, lưu loát","zh-CN":"流利","zh-TW":"流利","ko":"유창한","es":"que habla con fluidez","it":"che parla con scioltezza","ne":"धाराप्रवाह बोल्ने","my":"ချောမွေ့စွာ ပြောတတ်သော"}},
 "管理体制":{reading:"かんりたいせい",meaning:{"fr":"organisation de la gestion et du contrôle","vi":"hệ thống quản lý và kiểm soát","zh-CN":"管理制度","zh-TW":"管理體制","ko":"관리 체계","es":"sistema de gestión y control","it":"sistema di gestione e controllo","ne":"व्यवस्थापन तथा नियन्त्रण प्रणाली","my":"စီမံခန့်ခွဲမှုနှင့် ထိန်းချုပ်မှုစနစ်"}}
 };
-const PANDA_VOCAB_EN_BE={"始業":["start of classes or work","пачатак заняткаў або працы"],"負担":["burden; responsibility","цяжар; абавязак"],"商店街":["shopping street","гандлёвая вуліца"],"衰退":["decline; downturn","заняпад; спад"],"責任者":["person in charge","адказная асоба"],"応募条件":["application requirements","умовы падачы заяўкі"],"経験の有無":["whether or not one has experience","наяўнасць або адсутнасць досведу"],"専門知識":["specialized knowledge","спецыяльныя веды"],"実務経験":["practical work experience","практычны досвед працы"],"消費電力":["power consumption","спажыванне электраэнергіі"],"条例":["ordinance; local regulation","пастанова; мясцовы нарматыўны акт"],"交渉":["negotiation","перамовы"],"主張":["assertion; claim","сцвярджэнне; пазіцыя"],"審査":["screening; examination","праверка; разгляд"],"合意":["agreement; consensus","згода; дамоўленасць"],"民話":["folk tale","народная казка"],"流暢":["fluent","свабодны; беглы"],"管理体制":["management system","сістэма кіравання"]};
+function localizedVocabularyDefinition(question){\n  const term=String(question&&question.term||"");\n  const entry=(typeof PANDA_VOCAB!=="undefined"&&PANDA_VOCAB[term])?PANDA_VOCAB[term]:null;\n  if(entry&&entry.meaning&&entry.meaning[state.lang])return entry.meaning[state.lang];\n  return VOCAB_DEFINITION_FALLBACK[state.lang]||VOCAB_DEFINITION_FALLBACK.fr;\n}\nfunction vocabularyDefinitionLabel(language){return VOCAB_DEFINITION_LABELS[language]||VOCAB_DEFINITION_LABELS.fr;}\nconst VOCAB_DEFINITION_LABELS={fr:"Définition",en:"Definition",vi:"Định nghĩa","zh-CN":"词义","zh-TW":"詞義",ko:"뜻",es:"Definición",it:"Definizione",ne:"अर्थ",my:"အဓိပ္ပာယ်",be:"Значэнне"};\nconst VOCAB_DEFINITION_FALLBACK={fr:"Définition non disponible pour cette entrée.",en:"No definition is available for this entry.",vi:"Chưa có định nghĩa cho mục từ này.","zh-CN":"暂未提供该词条的释义。","zh-TW":"尚未提供此詞條的釋義。",ko:"이 항목의 뜻은 아직 제공되지 않습니다.",es:"No hay una definición disponible para esta entrada.",it:"La definizione di questa voce non è disponibile.",ne:"यस प्रविष्टिको अर्थ उपलब्ध छैन।",my:"ဤစကားလုံးအတွက် အဓိပ္ပာယ် မရရှိသေးပါ။",be:"Тлумачэнне гэтага слова пакуль недаступнае."};\nconst PANDA_VOCAB_EN_BE={"始業":["start of classes or work","пачатак заняткаў або працы"],"負担":["burden; responsibility","цяжар; абавязак"],"商店街":["shopping street","гандлёвая вуліца"],"衰退":["decline; downturn","заняпад; спад"],"責任者":["person in charge","адказная асоба"],"応募条件":["application requirements","умовы падачы заяўкі"],"経験の有無":["whether or not one has experience","наяўнасць або адсутнасць досведу"],"専門知識":["specialized knowledge","спецыяльныя веды"],"実務経験":["practical work experience","практычны досвед працы"],"消費電力":["power consumption","спажыванне электраэнергіі"],"条例":["ordinance; local regulation","пастанова; мясцовы нарматыўны акт"],"交渉":["negotiation","перамовы"],"主張":["assertion; claim","сцвярджэнне; пазіцыя"],"審査":["screening; examination","праверка; разгляд"],"合意":["agreement; consensus","згода; дамоўленасць"],"民話":["folk tale","народная казка"],"流暢":["fluent","свабодны; беглы"],"管理体制":["management system","сістэма кіравання"]};
 Object.entries(PANDA_VOCAB_EN_BE).forEach(([word,values])=>{if(PANDA_VOCAB[word]){PANDA_VOCAB[word].meaning.en=values[0];PANDA_VOCAB[word].meaning.be=values[1];}});
 
 function pandaVocabulary(question){
@@ -782,14 +782,14 @@ const WHY_FR={
 };
 function questionExplanation(question){
   const id=question.grammar;
-  if(state.subjectId==="vocabulary")return question.hint||"Le contexte permet de retrouver le mot ou l’expression approprié.";
+  if(state.subjectId==="vocabulary")return localizedVocabularyDefinition(question);
   if(state.lang==="fr")return WHY_FR[id]||question.hint||"Le sens de la phrase correspond à cette construction grammaticale.";
   const explanations=window.N2_QUESTION_EXPLANATIONS&&window.N2_QUESTION_EXPLANATIONS[state.lang];
   return (explanations&&explanations[id])||t("whyContext")+" "+localizedGloss(id)+".";
 }
 function localizedTranslation(question,questionIndex){
   const activeBank=window.ACTIVE_QUIZ_DATA||DATA;
-  if(state.subjectId==="vocabulary")return question.hint||t("translationUnavailable");
+  if(state.subjectId==="vocabulary")return localizedVocabularyDefinition(question);
   const index=Number.isInteger(questionIndex)?questionIndex:activeBank.questions.indexOf(question);
   const bank=window.N2_QUESTION_TRANSLATIONS||{};
   const translated=bank[state.lang]&&bank[state.lang][index];
@@ -813,7 +813,7 @@ function showAnswer(choice,restoring){
   }else{
     detailParts.push('<div class="answer-compare"><div class="answer-chip answer-chip-correct"><small>'+escapeHtml(t("correctAnswer"))+'</small><strong>'+rubyHtml(right)+'</strong></div><div class="answer-chip answer-chip-user"><small>'+escapeHtml(t("yourAnswer"))+'</small><strong>'+rubyHtml(selected)+'</strong></div></div>');
   }
-  detailParts.push('<section class="feedback-explanation"><b>'+escapeHtml(t("translation"))+'</b><p class="feedback-translation">'+escapeHtml(localizedTranslation(question))+'</p><b>'+escapeHtml(t("whyTitle"))+'</b><p>'+escapeHtml(questionExplanation(question))+'</p><small class="feedback-grammar">'+escapeHtml(grammar?grammar.name:(question.term||""))+'</small></section>');
+  if(state.subjectId==="vocabulary"){detailParts.push('<section class="feedback-explanation"><b>'+escapeHtml(vocabularyDefinitionLabel(state.lang))+'</b><p class="feedback-translation">'+escapeHtml(localizedVocabularyDefinition(question))+'</p><small class="feedback-grammar">'+escapeHtml(question.term||"") +'</small></section>');}else{detailParts.push('<section class="feedback-explanation"><b>'+escapeHtml(t("translation"))+'</b><p class="feedback-translation">'+escapeHtml(localizedTranslation(question))+'</p><b>'+escapeHtml(t("whyTitle"))+'</b><p>'+escapeHtml(questionExplanation(question))+'</p><small class="feedback-grammar">'+escapeHtml(grammar?grammar.name:(question.term||""))+'</small></section>');}
   $("feedback").className="feedback"+(!correct&&!didSkip?" wrong":"");
   $("feedback").innerHTML=detailParts.join("");
   $("next-btn").classList.remove("hidden");
