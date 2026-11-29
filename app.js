@@ -788,9 +788,9 @@ function questionExplanation(question){
   return (explanations&&explanations[id])||t("whyContext")+" "+localizedGloss(id)+".";
 }
 function localizedTranslation(question,questionIndex){
-  const bank=window.ACTIVE_QUIZ_DATA||DATA;
+  const activeBank=window.ACTIVE_QUIZ_DATA||DATA;
   if(state.subjectId==="vocabulary")return question.hint||t("translationUnavailable");
-  const index=Number.isInteger(questionIndex)?questionIndex:bank.questions.indexOf(question);
+  const index=Number.isInteger(questionIndex)?questionIndex:activeBank.questions.indexOf(question);
   const bank=window.N2_QUESTION_TRANSLATIONS||{};
   const translated=bank[state.lang]&&bank[state.lang][index];
   return translated||t("translationUnavailable");
