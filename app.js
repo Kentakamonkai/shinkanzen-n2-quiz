@@ -324,8 +324,10 @@ function playerLevel(){let level=1,xp=Math.max(0,Number(player.xp)||0),needed=50
 function avatarMarkup(size="large"){
  const id=Number.isInteger(Number(player.avatarId))?Number(player.avatarId):4;
  const item=(window.AVATAR_CATALOG||[]).find(entry=>entry.id===id);
- const emoji=item?item.emoji:"🐼";
- const label=item?item.name:"Panda";
+ // Keep the selected robot visible even during the brief period before the avatar catalog loads.
+ const fallback=id===9?{emoji:"🤖",name:"Robot"}:{emoji:"🐼",name:"Panda"};
+ const emoji=item?item.emoji:fallback.emoji;
+ const label=item?item.name:fallback.name;
  const pinned=(typeof achievementList==="function"?achievementList():[]).find(b=>b.id===player.pinnedBadge&&b.ok);
  const pin=pinned?'<span class="avatar-badge-pin" aria-hidden="true">'+pinned.icon+'</span>':"";
  return '<div class="avatar-3d avatar-3d-'+id+' '+size+'" role="img" aria-label="'+label+(pinned?' · badge '+pinned.name:"")+'"><span class="avatar-emoji">'+emoji+'</span>'+pin+'</div>';
