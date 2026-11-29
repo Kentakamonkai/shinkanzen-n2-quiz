@@ -830,7 +830,7 @@ function saveSession(){
     const copy=JSON.parse(JSON.stringify(state));
     if(index>=0)sessions[index]=copy;else sessions.unshift(copy);
     sessions.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
-    localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.slice(0,40)));
+    localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji").slice(0,40)));
     renderSaves();
   }catch(error){console.warn("Could not save the session",error);}
 }
@@ -1884,7 +1884,7 @@ function removeCurrentSession(){
   const id=state.sessionId;
   if(!id)return;
   const sessions=loadSessions().filter(item=>item.sessionId!==id);
-  localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions));
+  localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji")));
   renderSaves();
 }
 $("restart-btn").addEventListener("click",openRestartDialog);
