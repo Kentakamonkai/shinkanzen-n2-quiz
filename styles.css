@@ -1803,3 +1803,18 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .sessions-category-subgroup .subject-stat-track{margin:5px 0;}
 .sessions-category-total{display:block;padding-top:8px;border-top:1px solid #edf0f4;}
 @media(max-width:580px){.sessions-category-card{padding:11px}.sessions-category-subgroup{padding:8px}}
+
+/* Per-question reporting */
+.question-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.question-report-btn{margin-left:auto;width:34px;height:34px;border:1px solid var(--line,#ddd);border-radius:50%;background:transparent;color:var(--muted,#666);font-size:19px;line-height:1;cursor:pointer}
+.question-report-btn:hover{color:var(--orange,#b76b38);border-color:var(--orange,#b76b38);background:#fff8ed}
+.question-report-btn:disabled{opacity:.45;cursor:wait}
+.admin-question-reports{display:grid;gap:10px}
+.admin-report-card{border:1px solid var(--line,#ddd);border-radius:12px;padding:12px 14px;background:var(--panel,#fff)}
+.admin-report-card summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.admin-report-card summary>span:first-child{display:grid;gap:4px;min-width:0}
+.admin-report-card summary strong{overflow-wrap:anywhere}
+.admin-report-card summary small{color:var(--muted,#777);font-size:.78rem}
+.admin-report-detail{border-top:1px solid var(--line,#ddd);margin-top:10px;padding-top:8px;font-size:.86rem;line-height:1.55;overflow-wrap:anywhere}
+.admin-report-detail p{margin:8px 0}
+.admin-report-detail code{font-size:.78rem;overflow-wrap:anywhere}
