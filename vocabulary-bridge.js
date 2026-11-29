@@ -46,7 +46,8 @@
       startSession("classic",shuffle(pool).slice(0,50));
     }));
   };
-  window.VOCABULARY_UI_LABELS=Object.fromEntries(Object.entries(labels).map(([language,l])=>[language,{subject:l.subject,choose:l.choose,restart:"Restart"}]));
+  const restartLabels={vi:"Bắt đầu lại phiên","zh-CN":"重新开始本次练习","zh-TW":"重新開始本次練習",ko:"세션 다시 시작",es:"Reiniciar la sesión",it:"Ricomincia la sessione",ne:"सत्र फेरि सुरु गर्नुहोस्",my:"လေ့ကျင့်မှုကို ပြန်စပါ",fr:"Recommencer la session",en:"Restart session",be:"Пачаць сесію нанова"};
+  window.VOCABULARY_UI_LABELS=Object.fromEntries(Object.entries(labels).map(([language,l])=>[language,{subject:l.subject,choose:l.choose,restart:restartLabels[language]}]));
   document.getElementById("dashboard-vocabulary")?.addEventListener("click",()=>{
     window.ACTIVE_QUIZ_DATA=data;applyLabels();screen("vocabulary");
   });
