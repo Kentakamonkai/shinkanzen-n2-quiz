@@ -155,6 +155,7 @@
   window.collectiveSync = {
     ready: ensureIdentity().then(function () {
       console.info("[Collective sync] Anonymous connection ready.");
+      window.dispatchEvent(new Event("collective-sync-ready"));
       return true;
     }).catch(function (error) {
       console.warn("[Collective sync] Connection unavailable; local study still works.", error);
