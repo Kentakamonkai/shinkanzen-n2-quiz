@@ -360,11 +360,11 @@ window.themeBetsuBridge={
      if(!ready)return;
      for(const [position,selected] of Object.entries(session.answers)){
       const syncKey=session.sessionId+":"+position;if(this.syncedAnswers.has(syncKey))continue;
-      const q=session.themeQuestionBank[Number(position)];if(q){await sync.recordAnswer(q,selected,{sessionId:session.sessionId,subjectId:session.subjectId});this.syncedAnswers.add(syncKey);}
+      const q=session.themeQuestionBank[Number(position)];if(q){this.syncedAnswers.add(syncKey);const saved=await sync.recordAnswer(q,selected,{sessionId:session.sessionId,subjectId:session.subjectId});if(!saved)this.syncedAnswers.delete(syncKey);}
      }
      if(session.completed&&!this.syncedSessions.has(session.sessionId)){
-      const result=sessionSnapshot(session);
-      await sync.recordSession({sessionId:session.sessionId,subjectId:session.subjectId},{answered:result.answered,score:result.score});this.syncedSessions.add(session.sessionId);
+      const result=sessionSnapshot(session);this.syncedSessions.add(session.sessionId);
+      const saved=await sync.recordSession({sessionId:session.sessionId,subjectId:session.subjectId},{answered:result.answered,score:result.score});if(!saved)this.syncedSessions.delete(session.sessionId);
      }
     }).catch(error=>console.warn("[Theme Betsu sync]",error));
    }
