@@ -331,7 +331,7 @@ const firstScreen=!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language"
 
 function achievementList(){
  const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0);
- const modes=new Set(done.map(s=>s.mode)),chapters=new Set(done.flatMap(s=>(s.result?.chapters||[]).filter(c=>c.answered>0).map(c=>c.ch)));
+ const modes=new Set(done.map(s=>s.mode)),chapters=new Set(done.filter(s=>s.subjectId!=="kanji").flatMap(s=>(s.result?.chapters||[]).filter(c=>c.answered>0).map(c=>c.ch)));
  const streakDays=new Set(done.map(s=>localDateKey(new Date(s.createdAt||s.updatedAt||Date.now()))));
  const streak=(()=>{let n=0,d=new Date();while(streakDays.has(localDateKey(d))){n++;d.setDate(d.getDate()-1);}return n;})();
  const perfect=done.filter(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10).length;
