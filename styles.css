@@ -972,3 +972,32 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .game-xp-detail{white-space:pre-line;margin:14px 0 4px;padding:14px 16px;border:1px solid #e5edf7;border-radius:14px;background:#f6f9fd;color:#34445b!important;font-size:13px;line-height:1.75;font-weight:600}
 .game-explain-card #time-subject-wrap{margin-top:14px}
 .game-explain-card #time-subject-wrap label{font-size:13px}
+
+/* Character profile: compact collapsible reward sections */
+.profile-collapsible{padding:0;overflow:hidden}
+.profile-collapsible>.profile-collapsible-summary{display:flex;align-items:center;gap:10px;min-height:58px;padding:13px 16px;cursor:pointer;list-style:none}
+.profile-collapsible>.profile-collapsible-summary::-webkit-details-marker{display:none}
+.profile-collapsible-summary h2{margin:0;flex:1;font-size:15px}
+.profile-reward-count{font-size:10px;font-weight:750;color:#54708f;background:#f0f5fc;border:1px solid #e0e9f5;border-radius:999px;padding:5px 9px;white-space:nowrap}
+.profile-collapse-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#f0f4fa;color:#61758f;font-size:17px;transition:transform .2s,background .2s}
+.profile-collapsible[open] .profile-collapse-icon{transform:rotate(45deg);background:#e8f1ff;color:#2467c4}
+.profile-collapsible-content{padding:0 15px 16px;border-top:1px solid #edf1f7}
+.profile-collapsible-content>.achievement-gallery,.profile-collapsible-content>.title-gallery{padding-top:14px}
+.title-honors-panel{background:linear-gradient(145deg,#fff 0%,#fbf8ef 100%);border-color:#e8dfc8}
+.title-honors-panel .profile-reward-count{background:#f7f0dc;border-color:#eadcb7;color:#8a6a27}
+.title-honors-panel .profile-collapse-icon{background:#f5eedb;color:#98732c}
+.title-honors-intro{margin:13px 0 0;color:#8a7958;font-size:11px;line-height:1.5}
+.title-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding-top:12px}
+.title-chip{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;gap:9px;min-width:0;min-height:75px;text-align:left;border:1px solid #e7dfcb;border-radius:13px;padding:10px 11px;background:linear-gradient(145deg,#fffdf7,#f8f2e4);color:#6d572e;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.title-chip.unlocked:hover{transform:translateY(-2px);border-color:#d2b66e;box-shadow:0 5px 14px rgba(130,101,42,.1)}
+.title-chip .title-chip-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#f1e4bd;color:#a27a25;font-size:16px}
+.title-chip-copy{display:grid;gap:4px;min-width:0}
+.title-chip-copy strong{font-size:11px;line-height:1.3;color:#59451f}
+.title-chip-copy small{font-size:9px;line-height:1.35;color:#927f5b}
+.title-chip-state{grid-column:2;font-size:8px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#96752e}
+.title-chip.selected{border-color:#c49a3d;background:linear-gradient(145deg,#fff8df,#f4e4b3);box-shadow:inset 0 0 0 1px #dfc27a,0 3px 10px rgba(130,101,42,.1)}
+.title-chip.selected .title-chip-mark{background:#dfc27a;color:#fff}
+.title-chip.locked{background:#f6f7f9;border-color:#e6e9ee;color:#8b95a3;cursor:not-allowed}
+.title-chip.locked .title-chip-mark{background:#e9edf2;color:#9aa4b2}
+.title-chip.locked .title-chip-copy strong,.title-chip.locked .title-chip-copy small,.title-chip.locked .title-chip-state{color:#9aa4b2}
+@media(max-width:580px){.title-gallery{grid-template-columns:1fr}.profile-collapsible>.profile-collapsible-summary{padding:12px}.profile-collapsible-content{padding:0 12px 13px}}

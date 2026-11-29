@@ -536,7 +536,7 @@ function renderSaves(){
   const subjectOf=session=>session.subjectId==="vocabulary"?((categoryNames.subject)||"語彙"):"N2";
   const subtypeOf=session=>session.subjectId==="vocabulary"?(categoryNames.categories?.[session.vocabularyCategory||"all"]||fallback[categoryMap[session.vocabularyCategory||"all"]]||fallback.all):"";
   const typeOf=session=>subjectOf(session)+" · "+(modes[session.mode]||session.modeLabel||modes.classic);
-  const categoryKey=session=>(session.subjectId||"grammar-n2")+"|"+(session.mode||"classic");
+  const categoryKey=session=>categoryTitle(session).trim().toLocaleLowerCase();
   const categoryTitle=session=>typeOf(session);
   const stats=new Map();
   sessions.forEach(session=>{
