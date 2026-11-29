@@ -310,7 +310,7 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "day": 2,
     "term": "あふれた話",
     "kind": "blank",
-    "prompt": "彼の話は細かい説明が多く、情報が（　　　）内容だった。",
+    "prompt": "彼の説明は細かい情報に（　　　）話だった。",
     "choices": [
       "あふれた",
       "空っぽの",
