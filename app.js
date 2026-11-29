@@ -329,11 +329,8 @@ function avatarMarkup(size="large"){
 }
 function updateAvatar(){["profile-avatar","dashboard-avatar"].forEach(id=>{const el=$(id);if(el)el.innerHTML=avatarMarkup();});}
 function addExperience(amount){
- const today=localDateKey(new Date());
- player.xpByDay=player.xpByDay||{};
- const used=Number(player.xpByDay[today]||0);
- const awarded=Math.max(0,Math.min(Math.floor(amount),250-used));
- if(awarded>0){player.xp=(player.xp||0)+awarded;player.xpByDay[today]=used+awarded;}
+ const awarded=Math.max(0,Math.floor(Number(amount)||0));
+ if(awarded>0)player.xp=(Number(player.xp)||0)+awarded;
  return awarded;
 }
 function allSessions(){return loadSessions();}
@@ -348,7 +345,7 @@ function renderDashboard(){
  if(goal>=10&&player.dailyMissionRewardDate!==today){player.dailyMissionRewardAmount=addExperience(20);player.dailyMissionRewardDate=today;savePlayer();}
  
  const level=playerLevel();$("dashboard-greeting").textContent=player.name||"Player";$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
- $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?(player.dailyMissionRewardAmount>0?"Défi terminé · +"+player.dailyMissionRewardAmount+" XP gagnés":"Défi terminé · limite quotidienne d’XP atteinte"):"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
+ $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?(player.dailyMissionRewardAmount>0?"Défi terminé · +"+player.dailyMissionRewardAmount+" XP gagnés":"Défi terminé."):"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
 }
 function renderTraining(){const lock=$("smart-lock"),desc=$("smart-mode-description");if(lock)lock.textContent=smartUnlocked()?"›":"🔒";if(desc)desc.textContent=smartUnlocked()?"Tes notions les moins maîtrisées, sélectionnées à partir de tes sessions.":"Débloqué après 3 sessions terminées et 30 réponses.";}
 function sessionSnapshot(session){
@@ -361,13 +358,48 @@ function renderProgress(){
  const total=rows.reduce((n,row)=>n+row.result.answered,0),correct=rows.reduce((n,row)=>n+row.result.score,0);
  const accuracy=total?Math.round(correct/total*100):0,completed=rows.filter(row=>row.session.completed).length,active=rows.length-completed;
  $("progress-overview").innerHTML='<div class="progress-kpis"><article><span>'+pt("kpiAccuracy")+'</span><strong>'+accuracy+'%</strong><small>'+correct+' '+pt("kpiCorrect")+' '+total+'</small></article><article><span>'+pt("kpiCompleted")+'</span><strong>'+completed+'</strong><small>'+rows.length+' '+pt("progressStartedSuffix")+'</small></article><article><span>'+pt("kpiActive")+'</span><strong>'+active+'</strong><small>'+pt("kpiActiveSub")+'</small></article><article><span>'+pt("kpiXp")+'</span><strong>'+Number(player.xp||0)+'</strong><small>'+pt("kpiXpSub")+'</small></article></div>';
- const subjects={};
- rows.forEach(({session,result})=>{const id=session.subjectId||"grammar-n2";if(!subjects[id])subjects[id]={name:session.subjectLabel||(id==="grammar-n2"?t("subjectName"):id),answers:0,correct:0,sessions:0,completed:0,best:0};const item=subjects[id];item.answers+=result.answered;item.correct+=result.score;item.sessions++;if(session.completed)item.completed++;item.best=Math.max(item.best,result.accuracy||0);});
- const subjectRows=Object.values(subjects);
- $("subject-stat-list").innerHTML=subjectRows.length?subjectRows.map(item=>{const pct=item.answers?Math.round(item.correct/item.answers*100):0;return '<article class="subject-stat-card"><div class="subject-stat-top"><div><h3>'+escapeHtml(item.name)+'</h3><small>'+item.sessions+' '+pt("progressSessionUnit")+' · '+item.completed+' '+pt("progressCompletedUnit")+'</small></div><strong>'+pct+'%</strong></div><div class="subject-stat-track"><i style="width:'+pct+'%"></i></div><div class="subject-stat-foot"><span>'+item.correct+' / '+item.answers+' '+pt("progressAnswers")+'</span><span>'+pt("progressBest")+' : '+item.best+'%</span></div></article>';}).join(""):'<p class="muted">'+pt("progressNoData")+'</p>';
- const modes=[["classic",pt("modeClassicTitle")],["boss",pt("modeBossTitle")],["survival",pt("modeSurvivalTitle")],["smart",pt("modeSmartTitle")],["timed",pt("modeTimedTitle")]];
- $("mode-stat-list").innerHTML=modes.map(([id,label])=>{const list=rows.filter(row=>row.session.mode===id),a=list.reduce((n,row)=>n+row.result.answered,0),c=list.reduce((n,row)=>n+row.result.score,0),p=a?Math.round(c/a*100):0;return '<article class="mode-stat-row"><span>'+label+'</span><strong>'+p+'%</strong><small>'+list.length+' '+pt("progressSessionUnit")+' · '+c+'/'+a+'</small></article>';}).join("");
-
+ const lang=state.lang||localStorage.getItem(LANGUAGE_PREF_KEY)||"fr";
+ const vocabLabels=window.VOCABULARY_UI_LABELS?.[lang];
+ const categoryLabel=(session)=>vocabLabels?.categories?.[session.vocabularyCategory||"all"]||session.vocabularyCategory||"Tout mélangé";
+ const makeStats=(items)=>items.reduce((acc,row)=>{acc.answers+=row.result.answered;acc.correct+=row.result.score;acc.sessions++;if(row.session.completed)acc.completed++;acc.best=Math.max(acc.best,row.result.accuracy||0);return acc;},{answers:0,correct:0,sessions:0,completed:0,best:0});
+ const pct=item=>item.answers?Math.round(item.correct/item.answers*100):0;
+ const statsLine=(label,item,extraClass="")=>'<div class="progress-stat-line '+extraClass+'"><span>'+escapeHtml(label)+'</span><strong>'+pct(item)+'%</strong><small>'+item.sessions+' '+pt("progressSessionUnit")+' · '+item.correct+'/'+item.answers+'</small></div>';
+ const subjectGroups={};
+ rows.forEach(row=>{
+  const session=row.session,id=session.subjectId||"grammar-n2";
+  if(!subjectGroups[id])subjectGroups[id]={id,label:id==="vocabulary"?(vocabLabels?.subject||"Vocabulaire"):(session.subjectLabel||t("subjectName")),rows:[],children:{}};
+  const parent=subjectGroups[id];parent.rows.push(row);
+  if(id==="vocabulary"){
+   const key=session.vocabularyCategory||"all";
+   if(!parent.children[key])parent.children[key]={label:categoryLabel(session),rows:[]};
+   parent.children[key].rows.push(row);
+  }
+ });
+ $("subject-stat-list").innerHTML=Object.values(subjectGroups).map(group=>{
+  const summary=makeStats(group.rows),children=Object.values(group.children);
+  const childHtml=children.length?'<div class="subject-stat-sublist">'+children.map(child=>statsLine(child.label,makeStats(child.rows))).join("")+'</div>':"";
+  return '<article class="subject-stat-card"><div class="subject-stat-top"><div><h3>'+escapeHtml(group.label)+'</h3><small>'+summary.sessions+' '+pt("progressSessionUnit")+' · '+summary.completed+' '+pt("progressCompletedUnit")+'</small></div><strong>'+pct(summary)+'%</strong></div><div class="subject-stat-track"><i style="width:'+pct(summary)+'%"></i></div><div class="subject-stat-foot"><span>'+summary.correct+' / '+summary.answers+' '+pt("progressAnswers")+'</span><span>'+pt("progressBest")+' : '+summary.best+'%</span></div>'+childHtml+'</article>';
+ }).join("")||'<p class="muted">'+pt("progressNoData")+'</p>';
+ const modeGroups=[{id:"classic",label:pt("modeClassicTitle"),modes:["classic"]},{id:"mini-games",label:pt("trainingTitle"),modes:["boss","survival","smart","timed","vocab-game"]}];
+ $("mode-stat-list").innerHTML=modeGroups.map(group=>{
+  const groupRows=rows.filter(row=>group.modes.includes(row.session.mode));
+  const groupStats=makeStats(groupRows);
+  const modes=[...new Set(groupRows.map(row=>row.session.mode))];
+  const children=modes.map(mode=>{
+   const modeRows=groupRows.filter(row=>row.session.mode===mode),modeStats=makeStats(modeRows);
+   const modeLabel=pt(({classic:"modeClassicTitle",boss:"modeBossTitle",survival:"modeSurvivalTitle",smart:"modeSmartTitle",timed:"modeTimedTitle","vocab-game":"modeVocabTitle"})[mode]||"modeBossTitle");
+   const subjects=[...new Set(modeRows.map(row=>row.session.subjectId||"grammar-n2"))];
+   const subjectBreakdown=subjects.map(subjectId=>{
+    const subjectRows=modeRows.filter(row=>(row.session.subjectId||"grammar-n2")===subjectId);
+    const subjectLabel=subjectId==="vocabulary"?(vocabLabels?.subject||"Vocabulaire"):(subjectRows[0]?.session.subjectLabel||t("subjectName"));
+    if(subjectId!=="vocabulary")return statsLine(subjectLabel,makeStats(subjectRows),"nested");
+    const categories=[...new Set(subjectRows.map(row=>row.session.vocabularyCategory||"all"))];
+    return '<div class="progress-stat-nested-group">'+statsLine(subjectLabel,makeStats(subjectRows),"nested")+'<div class="progress-stat-subnested">'+categories.map(category=>{const subset=subjectRows.filter(row=>(row.session.vocabularyCategory||"all")===category);return statsLine(categoryLabel(subset[0].session),makeStats(subset),"nested");}).join("")+'</div></div>';
+   }).join("");
+   return '<details class="mode-stat-accordion"><summary><span>'+escapeHtml(modeLabel)+'</span><strong>'+pct(modeStats)+'%</strong><small>'+modeStats.sessions+' '+pt("progressSessionUnit")+' · '+modeStats.correct+'/'+modeStats.answers+'</small></summary><div class="mode-stat-children">'+subjectBreakdown+'</div></details>';
+  }).join("");
+  return '<details class="mode-stat-category"><summary><span>'+escapeHtml(group.label)+'</span><strong>'+pct(groupStats)+'%</strong><small>'+groupStats.sessions+' '+pt("progressSessionUnit")+' · '+groupStats.correct+'/'+groupStats.answers+'</small></summary><div class="mode-stat-category-content">'+(children||'<p class="muted">'+pt("progressNoData")+'</p>')+'</div></details>';
+ }).join("");
 }
 function achievementList(){
  const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0),perfect=done.some(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10),chapters=new Set(done.flatMap(s=>(s.result?.chapters||[]).filter(c=>c.answered>0).map(c=>c.ch))),modes=new Set(done.map(s=>s.mode));
@@ -397,7 +429,7 @@ function grantSessionRewards(){
  const modeBonus={boss:15,smart:15,timed:correct>=Math.ceil(answered*.7)?15:0,survival:Math.min(20,Math.floor(correct/5)*2),"vocab-game":0}[mode]||0;
  const completionBonus=answered>=10?5:0,perfectBonus=answered>=10&&correct===answered?10:0;
  // Clear parfait de Survival : les 100 questions dans l'ordre de la session, toutes justes.
- // Ce bonus exceptionnel de +100 XP est garanti et ne consomme pas le plafond quotidien standard.
+ // Ce bonus exceptionnel de +100 XP est garanti en plus des XP habituels.
  const survivalClearBonus=mode==="survival"&&s.order?.length===100&&answered===100&&correct===100?100:0;
  if(mode==="classic")return; // XP is earned through the mini-games only.
  const earned=addExperience(correct*8+modeBonus+completionBonus+perfectBonus);
