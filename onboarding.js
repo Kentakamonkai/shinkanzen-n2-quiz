@@ -262,9 +262,9 @@ function renderSettingsValues(){
 }
 function chooseLanguage(code){
  if(!LANGS.includes(code))return;
- if(code!==state.lang){player.languageChanges=(Number(player.languageChanges)||0)+1;savePlayer();}
- state.lang=code;try{localStorage.setItem(LANGUAGE_PREF_KEY,code);}catch(e){}
- $("language-select").value=code;translateUi();applyOnboardingTranslations();trackAnalytics("language_select",{language:code});savesUseJapanese=false;renderSaves();
+ state.lang=code;
+ if(typeof window.setAppLanguage==="function")window.setAppLanguage(code);
+ applyOnboardingTranslations();
  screen(player.setupComplete?"dashboard":"onboarding-intro");
 }
 document.addEventListener("click",event=>{
@@ -283,10 +283,11 @@ $("avatar-create-confirm").addEventListener("click",()=>{
 $("dashboard-profile-btn").addEventListener("click",()=>screen("profile"));
 $("settings-language-select").addEventListener("change",event=>{
  const code=event.target.value;if(!LANGS.includes(code))return;
-  updateLanguageFlag(code);
- if(code!==state.lang){player.languageChanges=(Number(player.languageChanges)||0)+1;savePlayer();}
- state.lang=code;try{localStorage.setItem(LANGUAGE_PREF_KEY,code);}catch(e){}
- $("language-select").value=code;translateUi();applyOnboardingTranslations();renderSettingsValues();trackAnalytics("language_select",{language:code});
+ updateLanguageFlag(code);
+ state.lang=code;
+ if(typeof window.setAppLanguage==="function")window.setAppLanguage(code);
+ applyOnboardingTranslations();
+ renderSettingsValues();
 });
 $("settings-save-profile").addEventListener("click",()=>{
  const input=$("settings-name-input"),name=(input.value.trim()||tr("playerDefault")).slice(0,18);
@@ -298,7 +299,7 @@ buildLanguageOptions();
 $("settings-open").addEventListener("click",renderSettingsValues);
 if(localStorage.getItem(LANGUAGE_PREF_KEY)&&LANGS.includes(localStorage.getItem(LANGUAGE_PREF_KEY)))state.lang=localStorage.getItem(LANGUAGE_PREF_KEY);
 else state.lang="fr";
-translateUi();applyOnboardingTranslations();renderSettingsValues();updateAvatar();
+translateUi();renderSettingsValues();updateAvatar();
 const firstScreen=!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language":(!player.setupComplete?"onboarding-intro":"dashboard");
 screen(firstScreen);
 
@@ -432,6 +433,7 @@ function renderProfile(){
  const floating=document.getElementById("floating-player-avatar");if(floating){const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];floating.textContent=avatar.emoji;}
 }
 window.renderProfileV2=renderProfile;
+applyOnboardingTranslations();
 
 
 /* V2 interactions: mode explainer, countdown, player avatar and stats shortcut */
