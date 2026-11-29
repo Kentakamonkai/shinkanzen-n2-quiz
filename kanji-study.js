@@ -57,7 +57,7 @@
   const quiz=$("kanji-quiz-view");quiz.querySelectorAll(".kanji-quiz-top,.kanji-progress-track,.kanji-flashcard,.kanji-quiz-foot").forEach(el=>el.hidden=false);const done=quiz.querySelector(".kanji-session-done");if(done)done.remove();view("quiz");next()
  }
  function next(){
-  if(current&&answered){sessionReviewedKeys.add(key(current));saveStudySession(false);}
+  if(current&&answered)sessionReviewedKeys.add(key(current));
   if(!deck.length&&delayed.length){deck=delayed.splice(0).sort(()=>Math.random()-.5)}
   if(!deck.length&&againQueue.length){deck=againQueue.splice(0).map(entry=>entry.item)}
   if(!deck.length){finish();return}
@@ -93,7 +93,7 @@
   else{$("kanji-answer-area").innerHTML='<button id="kanji-reveal-answer" class="primary-btn" type="button">'+d.show+'</button>';$("kanji-reveal-answer").onclick=()=>reveal(false)}
  }
  function reveal(ok,wrongAttempt){
-  if(answered)return;answered=true;const r=record(current),fb=$("kanji-feedback"),target=targetInExample(current),writingMode=!exampleContainsWord(current);if(writingMode)$("kanji-card-kanji").hidden=false;
+  if(answered)return;answered=true;sessionReviewedKeys.add(key(current));saveStudySession(false);const r=record(current),fb=$("kanji-feedback"),target=targetInExample(current),writingMode=!exampleContainsWord(current);if(writingMode)$("kanji-card-kanji").hidden=false;
   const answerWord=writingMode&&target?target.surface:current.word,answerReading=writingMode&&target?target.kana:current.reading;
   fb.className="kanji-feedback"+(wrongAttempt?" is-wrong":"");
   fb.innerHTML=(ok?tr().correct:wrongAttempt?tr().wrong:"")+'<span class="kanji-correct-answer">'+escapeHtml(answerWord)+'</span><small>'+escapeHtml(answerReading||"")+'</small>';
