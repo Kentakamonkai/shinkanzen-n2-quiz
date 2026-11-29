@@ -384,7 +384,8 @@ function smartTopicKey(session,question){
  const isVocab=!isKanji&&(session.subjectId==="vocabulary"||isVocabularyQuestion(question)||question._sourceSubject==="vocabulary");
  const type=isKanji?"kanji":(isVocab?"vocabulary":"grammar");
  const concept=type==="grammar"?(question.grammar||question.term||question.id||"notion inconnue"):(type==="vocabulary"?(question.term||question.id||"mot inconnu"):(question.kanji||question.character||question.term||question.id||"kanji inconnu"));
- return type+":"+String(concept).normalize("NFKC").trim().toLocaleLowerCase();
+ const sourceLabel=String(session.subjectId||"").startsWith("theme-betsu-")?"テーマ別":((session.subjectId==="vocabulary"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="vocabulary"))?"語彙":((session.subjectId==="kanji"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="kanji"))?"漢字":"N2"));
+ return sourceLabel+":"+type+":"+String(concept).normalize("NFKC").trim().toLocaleLowerCase();
 }
 function createSmartReviewBank(){
  const weak=collectMistakeNotebook(false).filter(item=>item.count>=2).sort((a,b)=>b.count-a.count).slice(0,5);
@@ -881,7 +882,7 @@ function answer(choice){
   const selected=Number(choice);
   if(!Number.isInteger(selected)||selected< -1||selected>3)return;
   state.answers[state.index]=selected;
-  if(state.mode==="classic"){addExperience(1);savePlayer();}
+  if(state.mode==="classic"&&selected>=0){addExperience(1);savePlayer();}
   if(window.collectiveSync&&typeof window.collectiveSync.recordAnswer==="function"){
     void window.collectiveSync.recordAnswer(current(),selected,state);
   }
