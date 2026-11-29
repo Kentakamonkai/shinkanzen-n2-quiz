@@ -457,7 +457,7 @@ function screen(name){
   document.querySelectorAll(".screen").forEach(el=>el.classList.remove("active"));
   $("screen-"+name).classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
-  document.body.classList.toggle("show-mascot-prank",name!=="home");
+  document.body.classList.remove("show-mascot-prank");
   document.body.classList.toggle("personalized-mode",getExperienceMode()==="personalized");
   if(name==="home"){}
   if(name==="pause"){renderPauseSummary();if(modeTimer){clearInterval(modeTimer);modeTimer=null;}if(state.mode==="timed"&&state.timeDeadline)state.timeRemainingMs=Math.max(0,state.timeDeadline-Date.now());}
@@ -1444,7 +1444,7 @@ document.querySelectorAll("#mobile-nav button").forEach(button=>button.addEventL
 $("training-back").addEventListener("click",()=>screen("dashboard"));
 document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.mode;if(mode==="classic"){state.lang=$("dashboard-language-select").value||"fr";$("language-select").value=state.lang;translateUi();screen("subject");}else startSelectedMode(mode);}));
 $("title-gallery").addEventListener("click",event=>{const button=event.target.closest("[data-title]");if(!button||button.disabled)return;player.title=button.dataset.title;savePlayer();renderProfile();});
-$("achievement-gallery").addEventListener("click",event=>{const button=event.target.closest("[data-badge]");if(!button||button.disabled)return;player.pinnedBadge=player.pinnedBadge===button.dataset.badge?null:button.dataset.badge;savePlayer();renderProfile();});
+$("achievement-gallery").addEventListener("click",event=>{const button=event.target.closest("[data-badge]");if(!button||button.disabled)return;player.pinnedBadge=String(player.pinnedBadge||"")===String(button.dataset.badge)?null:String(button.dataset.badge);savePlayer();updateAvatar();renderProfile();});
 
 $("prepare-btn").addEventListener("click",()=>{
   state.lang=$("language-select").value;trackAnalytics("language_select",{language:state.lang});translateUi();savesUseJapanese=false;renderSaves();screen("subject");
@@ -1490,7 +1490,7 @@ $("restart-dialog").addEventListener("click",event=>{if(event.target===$("restar
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("restart-dialog").classList.contains("hidden"))closeRestartDialog();});
 $("result-continue").addEventListener("click",returnToQuiz);
 $("result-restart").addEventListener("click",startSession);
-$("language-select").addEventListener("change",event=>{state.lang=event.target.value;try{localStorage.setItem(LANGUAGE_PREF_KEY,state.lang);}catch(error){}savesUseJapanese=false;translateUi();updateHomePandaLine();renderSaves();});
+$("language-select").addEventListener("change",event=>{const next=event.target.value;if(next!==state.lang){player.languageChanges=(Number(player.languageChanges)||0)+1;savePlayer();}state.lang=next;try{localStorage.setItem(LANGUAGE_PREF_KEY,state.lang);}catch(error){}savesUseJapanese=false;translateUi();updateHomePandaLine();renderSaves();});
 $("sessions-list").addEventListener("click",event=>{
   const button=event.target.closest("button[data-action]");
   if(!button)return;
@@ -1554,21 +1554,3 @@ console.info("N631 N2 grammar practice ready",DATA.questions.length,"questions")
   },15000);
 })();
 
-// Tap the small corner panda for a random, playful reaction.
-(function(){
-  const button=$("mascot-prank-button");
-  if(!button)return;
-  const moves=["hop","spin","dance","wiggle","flop"];
-  let previous="";
-  button.addEventListener("click",()=>{
-    const choices=moves.filter(move=>move!==previous);
-    const move=choices[Math.floor(Math.random()*choices.length)];
-    previous=move;
-    button.classList.remove(...moves.map(name=>"mascot-prank-"+name));
-    void button.offsetWidth;
-    button.classList.add("mascot-prank-"+move);
-  });
-  button.addEventListener("animationend",event=>{
-    if(event.target===button.querySelector("span"))button.classList.remove(...moves.map(name=>"mascot-prank-"+name));
-  });
-})();

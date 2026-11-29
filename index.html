@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261129-boss-vocab1">
+<link rel="stylesheet" href="styles.css?v=20261129-player-fixes">
 </head>
 <body>
 <div class="grain"></div>
@@ -29,7 +29,7 @@
     <span><strong data-i18n="brandTitle">期末テスト対策</strong><small data-i18n="brandSubtitle">N631クラス · 2026年12月9日</small></span>
   </a>
   <div class="topbar-spacer" aria-hidden="true"></div>
-  <button id="global-home-btn" class="home-nav-btn home-center-btn" type="button" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg><span data-i18n="home">Accueil</span></button>
+  <button id="global-home-btn" class="home-nav-btn home-center-btn" type="button" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg></button>
   <div class="topbar-actions">
     <button id="settings-open" class="home-nav-btn settings-icon-btn" type="button" aria-label="Paramètres" title="Paramètres"><span aria-hidden="true">⚙</span><span class="topbar-button-label">Paramètres</span></button>
     <button id="feedback-nav-btn" class="home-nav-btn feedback-compact-btn" type="button" data-feedback-i18n="link">Avis</button>
@@ -184,11 +184,11 @@
     <div id="featured-title-card" class="featured-title-card title-style-0"><span class="featured-title-ornament" aria-hidden="true">✦</span><div class="featured-title-copy"><small>TITRE ÉQUIPÉ</small><strong>Débutant</strong><span>Ton parcours commence ici.</span></div><span class="featured-title-seal" aria-hidden="true">称号</span></div>
   </section>
   <details class="progress-panel profile-collapsible badge-panel">
-    <summary class="profile-collapsible-summary"><h2 data-onboarding="badgesLabel">Badges</h2><span id="achievement-count" class="profile-reward-count"></span><span class="profile-collapse-icon" aria-hidden="true">＋</span></summary>
+    <summary class="profile-collapsible-summary"><h2 data-onboarding="badgesLabel">Titres honorifiques</h2><span id="achievement-count" class="profile-reward-count"></span><span class="profile-collapse-icon" aria-hidden="true">＋</span></summary>
     <div class="profile-collapsible-content"><p class="badge-panel-hint" data-onboarding="badgePinHint">Choisis un badge débloqué pour l’épingler sur ton avatar.</p><div id="achievement-gallery" class="achievement-gallery"></div></div>
   </details>
   <details class="progress-panel profile-collapsible title-honors-panel">
-    <summary class="profile-collapsible-summary"><h2 data-onboarding="titlesLabel">Titres honorifiques</h2><span id="title-count" class="profile-reward-count"></span><span class="profile-collapse-icon" aria-hidden="true">＋</span></summary>
+    <summary class="profile-collapsible-summary"><h2 data-onboarding="titlesLabel">Collection de titres</h2><span id="title-count" class="profile-reward-count"></span><span class="profile-collapse-icon" aria-hidden="true">＋</span></summary>
     <div class="profile-collapsible-content"><p class="title-honors-intro" data-onboarding="titlesHint">Débloque des titres en progressant et choisis celui qui représente ton parcours.</p><div id="title-gallery" class="title-gallery"></div></div>
   </details>
 </section>
@@ -365,8 +365,7 @@
   <div class="sticky-actions"><button id="result-continue" class="secondary-btn hidden" data-i18n="returnQuiz">Retour au quiz</button><button id="result-restart" class="primary-btn" data-i18n="retry">Recommencer les 100 questions</button></div>
 </section>
   <p id="site-disclaimer" class="site-disclaimer">Site amateur : des erreurs peuvent subsister.</p>
-  <button id="mascot-prank-button" class="mascot-prank-button" type="button" aria-label="Ouvrir la fiche personnage" title="Fiche personnage"><span id="floating-player-avatar" aria-hidden="true">★</span></button>
-</main>
+  </main>
 <script src="data.js?v=20261129-v7"></script>
 <script src="vocabulary.js?v=20261129-vocab1"></script>
 <script src="vocabulary-day2.js?v=20261129-vocab1"></script>
@@ -388,8 +387,8 @@
 <script src="vocabulary-week3-day6.js?v=20261129-vocab1"></script>
 <script src="question-translations.js?v=20261129-v7"></script>
 <script src="question-explanations.js?v=20261129-v7"></script>
-<script src="app.js?v=20261129-boss-vocab1"></script>
+<script src="app.js?v=20261129-player-fixes"></script>
 <script src="vocabulary-bridge.js?v=20261129-ui1"></script>
-<script src="onboarding.js?v=20261129-character1"></script>
+<script src="onboarding.js?v=20261129-player-fixes"></script>
 </body>
 </html>
