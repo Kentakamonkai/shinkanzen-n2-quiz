@@ -119,6 +119,7 @@
       <button id="dashboard-mistakes-btn" class="profile-detail-btn mistakes-shortcut-btn" type="button"><span>Erreurs</span><b>↗</b></button>
     </div>
   </section>
+  <section class="collective-launch-panel"><div><p class="eyebrow">N631 // TEAM PROGRESS</p><h2 data-collective="launchTitle">Progression de la classe</h2><p data-collective="launchLead">Fais avancer toute la classe grâce à tes réponses.</p></div><button id="dashboard-collective-btn" class="profile-detail-btn" type="button"><span data-collective="open">Voir les statistiques</span><b>↗</b></button></section>
   <section class="revision-section"><div class="dashboard-section-heading"><div><p class="eyebrow" data-onboarding="studyLabel">STUDY ZONE</p><h2 data-onboarding="revisionTitle">Révisions</h2></div><span data-onboarding="revisionSub">期末テスト</span></div>
     <div class="revision-grid">
       <button id="dashboard-start" class="revision-tile available" type="button"><span class="revision-icon">📘</span><strong>文法 N2</strong><small>新完全マスター</small><span class="availability" data-onboarding="available">Disponible →</span></button>
@@ -138,6 +139,16 @@
     <p class="xp-rule-note" data-onboarding="xpRule">+8 XP par bonne réponse · bonus selon le mode · aucun retrait pour les indices.</p>
   </section>
   <div class="dashboard-compat hidden" aria-hidden="true"><button id="dashboard-training"></button><select id="dashboard-language-select"><option value="fr">Français</option></select><span id="daily-mission-count"></span><i id="daily-mission-fill"></i><p id="daily-mission-status"></p><button id="daily-mission-start"></button></div>
+</section>
+<section id="screen-collective" class="screen app-page collective-screen">
+  <div class="section-heading"><p class="eyebrow">N631 // TEAM PROGRESS</p><h1 data-collective="title">Progression collective</h1><p class="muted" data-collective="intro">Les statistiques sont partagées avec la classe et ne révèlent pas les résultats individuels.</p></div>
+  <div id="collective-status" class="collective-status" role="status" aria-live="polite" data-collective="loading">Connexion aux statistiques…</div>
+  <div id="collective-stats" class="collective-stats" hidden>
+    <article><span data-collective="participants">Participants</span><strong id="collective-participants">0</strong></article><article><span data-collective="answers">Réponses données</span><strong id="collective-answers">0</strong></article><article><span data-collective="accuracy">Réussite collective</span><strong id="collective-accuracy">0 %</strong></article><article><span data-collective="sessions">Sessions terminées</span><strong id="collective-sessions">0</strong></article>
+  </div>
+  <section class="collective-panel"><div class="collective-panel-heading"><div><p class="eyebrow">SHARED MILESTONES</p><h2 data-collective="milestones">Objectifs de la classe</h2></div><span id="collective-milestone-mark">✦</span></div><div id="collective-milestone" class="collective-milestone">100 bonnes réponses pour débloquer le premier objectif.</div></section>
+  <section class="collective-panel"><div class="collective-panel-heading"><div><p class="eyebrow">FOCUS // REVISION</p><h2 data-collective="weakTitle">Points à retravailler</h2></div></div><p class="muted" data-collective="weakLead">Les questions qui ont posé le plus de difficultés à la classe.</p><div id="collective-weak-points" class="collective-weak-points"><p class="muted">Aucune donnée pour le moment.</p></div></section>
+  <div class="sticky-actions"><button id="collective-refresh" class="primary-btn" type="button" data-collective="refresh">Actualiser</button><button id="collective-back" class="secondary-btn" type="button" data-collective="back">Retour au tableau de bord</button></div>
 </section>
 <section id="screen-training" class="screen app-page">
   <div class="section-heading"><p class="eyebrow">APPRENTISSAGE</p><h1 id="training-heading">Entraînement</h1><p class="muted" id="training-intro">Choisis la façon dont tu veux pratiquer aujourd'hui.</p></div>
@@ -417,5 +428,6 @@
 <script src="onboarding.js?v=20261129-initfix2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="collective-sync.js?v=20261129-sync1"></script>
+<script src="collective-dashboard.js?v=20261129-dashboard1"></script>
 </body>
 </html>
