@@ -387,16 +387,26 @@ function honoraryTitles(){
   fr:["Fan de crêpes","Clin d'œil bonus associé à l'interface française"]
  };
  const bonus=cultural[state.lang]||cultural.fr;titles.push([bonus[0],bonus[1]+" · bonus de langue",true]);
- return titles.map(([name,desc,ok])=>({name,desc,ok}));
+ const titleOrnaments=["✦","王","文","♛","月","盾","蓮","龍","星","冠","⚔","∞","桜","☼","◆","羽","鏡","⚜","鳥","花","稲","波","宝","☯","剣","翼","珠","光","炎","紋","扇"];
+ const titleStyles=["title-style-0","title-style-1","title-style-2","title-style-3","title-style-4","title-style-5","title-style-6","title-style-7","title-style-8","title-style-9","title-style-10","title-style-11"];
+ return titles.map(([name,desc,ok],index)=>({name,desc,ok,style:titleStyles[index%titleStyles.length],ornament:titleOrnaments[index%titleOrnaments.length],index}));
 }
 function renderProfile(){
  const level=playerLevel();
  $("profile-heading").textContent="Fiche personnage";$("profile-intro").textContent="Ton personnage, tes récompenses et tes titres.";
  $("profile-name").textContent=player.name||"Apprenant";$("profile-level").textContent="Niveau "+level.level;$("profile-title").textContent=player.title||"Débutant";
  $("profile-xp-text").textContent=level.within+" / "+level.needed+" XP";$("profile-xp-bar").style.width=(level.within/level.needed*100)+"%";updateAvatar();
- const achievements=achievementList();$("achievement-count").textContent=achievements.filter(x=>x.ok).length+" / "+achievements.length+" débloqués";
- $("achievement-gallery").innerHTML=achievements.map(x=>'<article class="achievement '+(x.ok?"earned":"locked")+'"><span>'+x.icon+'</span><strong>'+x.name+'</strong><small>'+x.desc+(x.ok?" · Débloqué":" · À débloquer")+'</small></article>').join("");
- const titles=honoraryTitles();const unlockedTitles=titles.filter(x=>x.ok).length;const titleCount=$("title-count");if(titleCount)titleCount.textContent=unlockedTitles+" / "+titles.length+" "+tr("titlesUnlockedCount");$("title-gallery").innerHTML=titles.map(x=>'<button class="title-chip '+(x.ok?"unlocked":"locked")+(player.title===x.name?" selected":"")+'" data-title="'+x.name.replace(/"/g,"&quot;")+'" '+(!x.ok?"disabled":"")+' title="'+x.desc.replace(/"/g,"&quot;")+'"><span class="title-chip-mark" aria-hidden="true">✦</span><span class="title-chip-copy"><strong>'+x.name+'</strong><small>'+x.desc+'</small></span><span class="title-chip-state">'+(x.ok?(player.title===x.name?tr("titleEquipped"):tr("titleUnlocked")):tr("titleLocked"))+'</span></button>').join("");
+ const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ const achievements=achievementList(),unlockedBadges=achievements.filter(x=>x.ok);
+ const count=$("achievement-count");if(count)count.textContent=unlockedBadges.length+" / "+achievements.length+" débloqués";
+ $("achievement-gallery").innerHTML=achievements.map(x=>'<button type="button" class="achievement '+(x.ok?"earned":"locked")+(player.pinnedBadge===x.id?" pinned":"")+'" data-badge="'+esc(x.id)+'" '+(!x.ok?"disabled":"")+' aria-pressed="'+(player.pinnedBadge===x.id)+'"><span class="achievement-icon">'+esc(x.icon)+'</span><strong>'+esc(x.name)+'</strong><small>'+esc(x.desc)+'</small><em class="achievement-pin-state">'+(x.ok?(player.pinnedBadge===x.id?"Épinglé sur l’avatar":"Épingler sur l’avatar"):"À débloquer")+'</em></button>').join("");
+ const titles=honoraryTitles(),unlockedTitles=titles.filter(x=>x.ok);
+ if(!titles.some(x=>x.name===player.title&&x.ok)){player.title=unlockedTitles[0]?.name||"Débutant";savePlayer();}
+ const selected=titles.find(x=>x.name===player.title&&x.ok)||unlockedTitles[0];
+ const titleCount=$("title-count");if(titleCount)titleCount.textContent=unlockedTitles.length+" / "+titles.length+" "+tr("titlesUnlockedCount");
+ const featured=$("featured-title-card");
+ if(featured&&selected){featured.className="featured-title-card "+selected.style;featured.innerHTML='<span class="featured-title-ornament" aria-hidden="true">'+esc(selected.ornament)+'</span><div class="featured-title-copy"><small>'+esc(tr("equippedTitleLabel"))+'</small><strong>'+esc(selected.name)+'</strong><span>'+esc(selected.desc)+'</span></div><span class="featured-title-seal" aria-hidden="true">称号</span>';}
+ $("title-gallery").innerHTML=titles.map(x=>'<button type="button" class="title-chip '+x.style+' '+(x.ok?"unlocked":"locked")+(player.title===x.name?" selected":"")+'" data-title="'+esc(x.name)+'" '+(!x.ok?"disabled":"")+' aria-pressed="'+(player.title===x.name)+'" title="'+esc(x.desc)+'"><span class="title-chip-mark" aria-hidden="true">'+esc(x.ornament)+'</span><span class="title-chip-copy"><strong>'+esc(x.name)+'</strong><small>'+esc(x.desc)+'</small></span><span class="title-chip-state">'+(x.ok?(player.title===x.name?tr("titleEquipped"):tr("titleUnlocked")):tr("titleLocked"))+'</span></button>').join("");
  const floating=document.getElementById("floating-player-avatar");if(floating){const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];floating.textContent=avatar.emoji;}
 }
 window.renderProfile=renderProfile;
