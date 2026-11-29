@@ -318,7 +318,7 @@ function openSettings(){screen("settings");}
 const PLAYER_KEY="n2-player-profile-v1";
 const PLAYER_DEFAULT={name:"Player",avatarId:4,xp:0,xpByDay:{},completed:[],earned:[],title:"Débutant",setupComplete:false};
 function loadPlayer(){try{return {...PLAYER_DEFAULT,...JSON.parse(localStorage.getItem(PLAYER_KEY)||"{}")};}catch(error){return {...PLAYER_DEFAULT};}}
-let player=loadPlayer(),activeMode="classic",modeTimer=null;
+let player=loadPlayer(),activeMode="classic",modeTimer=null,avatarMotionIndex=0;
 function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}if(player.setupComplete&&window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"");}
 window.addEventListener("collective-sync-ready",()=>{if(player.setupComplete&&window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"");});
 function playerLevel(){let level=1,xp=Math.max(0,Number(player.xp)||0),needed=15;while(xp>=needed){xp-=needed;level++;needed=15+(level-1)*2;}return {level,within:xp,needed};}
@@ -334,7 +334,26 @@ function avatarMarkup(size="large"){
  const pin=pinned?'<span class="avatar-badge-pin" aria-hidden="true">'+pinned.icon+'</span>':"";
  return '<div class="avatar-3d avatar-3d-'+id+' '+size+'" role="img" aria-label="'+label+(pinned?' · badge '+pinned.name:"")+'"><span class="avatar-emoji">'+emoji+'</span>'+pin+'</div>';
 }
-function updateAvatar(){["profile-avatar","dashboard-avatar"].forEach(id=>{const el=$(id);if(el)el.innerHTML=avatarMarkup();});}
+const AVATAR_MOTIONS=["float","hop","spin","wiggle","pulse","tilt","bounce","wave","sway","spark"];
+function updateAvatar(){
+ const motion=AVATAR_MOTIONS[avatarMotionIndex%AVATAR_MOTIONS.length];avatarMotionIndex++;
+ ["profile-avatar","dashboard-avatar"].forEach(id=>{const el=$(id);if(el){el.innerHTML=avatarMarkup();const avatar=el.querySelector(".avatar-3d");if(avatar)avatar.classList.add("avatar-motion-"+motion);}});
+}
+function showPerfectPetals(){
+ const layer=document.createElement("div");layer.className="perfect-petal-rain";layer.setAttribute("aria-hidden","true");
+ const petals=["✿","❀","✾","❁"];
+ for(let i=0;i<54;i++){
+  const petal=document.createElement("span");petal.className="perfect-petal";petal.textContent=petals[i%petals.length];
+  petal.style.setProperty("--petal-left",(Math.random()*100).toFixed(2)+"%");
+  petal.style.setProperty("--petal-delay",(Math.random()*1.7).toFixed(2)+"s");
+  petal.style.setProperty("--petal-duration",(3.2+Math.random()*2.2).toFixed(2)+"s");
+  petal.style.setProperty("--petal-drift",((Math.random()-.5)*260).toFixed(0)+"px");
+  petal.style.setProperty("--petal-rotation",((Math.random()-.5)*900).toFixed(0)+"deg");
+  layer.appendChild(petal);
+ }
+ document.body.appendChild(layer);setTimeout(()=>layer.remove(),6200);
+}
+window.showPerfectPetals=showPerfectPetals;
 function addExperience(amount){
  const awarded=Math.max(0,Math.floor(Number(amount)||0));
  if(awarded>0)player.xp=(Number(player.xp)||0)+awarded;
@@ -1711,7 +1730,7 @@ function finish(){
   if(window.collectiveSync&&typeof window.collectiveSync.recordSession==="function"){
     void window.collectiveSync.recordSession(state,result);
   }
-  saveSession();grantSessionRewards();renderResult(result);screen("result");
+  saveSession();grantSessionRewards();renderResult(result);screen("result");if(result.answered>0&&result.unanswered===0&&result.score===result.answered)showPerfectPetals();
 }
 function showProgressResults(){
   if(Object.keys(state.answers||{}).length<10)return;
