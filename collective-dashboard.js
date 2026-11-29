@@ -25,10 +25,11 @@
    stats.hidden=false;status.hidden=true;
   }catch(e){console.warn("[Collective dashboard]",e);status.classList.add("error");status.textContent=tr("failed")}
  }
+ function switchScreen(name){document.querySelectorAll(".screen").forEach(el=>el.classList.remove("active"));const target=$("screen-"+name);if(target)target.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
  document.addEventListener("DOMContentLoaded",()=>{
-  $("dashboard-collective-btn")?.addEventListener("click",()=>{window.screen("collective");load()});
+  $("dashboard-collective-btn")?.addEventListener("click",()=>{switchScreen("collective");load()});
   $("collective-refresh")?.addEventListener("click",load);
-  $("collective-back")?.addEventListener("click",()=>window.screen("dashboard"));
+  $("collective-back")?.addEventListener("click",()=>switchScreen("dashboard"));
   $("language-select")?.addEventListener("change",labels);
  });
  window.collectiveDashboard={refresh:load};
