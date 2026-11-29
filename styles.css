@@ -2,7 +2,7 @@
 .example-translation{font-size:11px!important;color:#78827a!important;line-height:1.55;margin-top:5px!important;border-top:1px dashed #dedacd;padding-top:7px}.review-card{display:flex;flex-direction:column;align-items:flex-start}.review-card .review-example{margin-top:12px!important}
 
 
-/* N631 exam-preparation interface */
+/* 赤門会 exam-preparation interface */
 .home-hero{grid-template-columns:1fr 180px;align-items:center;margin-bottom:34px}
 .home-hero h1{font-size:clamp(48px,7vw,78px);line-height:1.02}
 .home-hero .hero-lede{max-width:650px;line-height:1.8}
