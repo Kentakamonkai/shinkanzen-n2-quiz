@@ -383,6 +383,7 @@ function renderDashboard(){
 function renderSmartReviewStatus(){const ready=smartUnlocked(),count=collectMistakeNotebook(false).filter(item=>item.count>0).length;const lock=$("smart-lock"),desc=$("smart-mode-description"),status=$("dashboard-smart-status");if(lock)lock.textContent="›";if(desc)desc.textContent=ready?"25 questions ciblées sur tes thèmes les plus ratés.":"Les thèmes à revoir apparaîtront après tes premières erreurs.";if(status)status.textContent=ready?count+" thèmes à retravailler":"Disponible après tes premières erreurs.";}
 function renderTraining(){renderSmartReviewStatus();}
 function sessionQuizBank(session){
+ if(session.subjectId==="smart-review")return {questions:Array.isArray(session.smartQuestionBank)?session.smartQuestionBank:[]};
  if(session.subjectId==="boss-mix")return BOSS_QUIZ_DATA;
  if(session.subjectId==="vocabulary")return window.VOCABULARY_QUIZ_DATA||DATA;
  if(session.subjectId==="kanji"&&window.KANJI_QUIZ_DATA)return window.KANJI_QUIZ_DATA;
