@@ -182,7 +182,7 @@ return shuffle(D.kanji.filter(x=>chapter===0||x[0]===chapter).map(k=>({type:"tex
 }
 function begin(){
 const hashQuestion=(q)=>{const raw=[category,chapter,q.prompt,q.answer,q.term,q.grammarName].join("|");let hash=0;for(let i=0;i<raw.length;i++)hash=((hash<<5)-hash+raw.charCodeAt(i))|0;return "theme-"+category+"-"+chapter+"-"+Math.abs(hash).toString(36);};
-const pool=makeQuestions().map(q=>({...q,id:hashQuestion(q),_sourceSubject:"theme-betsu-"+category,ch:chapter}));
+const pool=Array.from(new Map(makeQuestions().map(q=>{const item={...q,id:hashQuestion(q),_sourceSubject:"theme-betsu-"+category,ch:chapter};return [item.id,item];})).values());
 questions=window.studyQuestionSelection?window.studyQuestionSelection.selectQuestions(pool,"theme-betsu-"+category,25):shuffle(pool).slice(0,25);
 pos=0;correct=0;checked=false;themeAnswers={};themeBank=questions.map(q=>({id:q.id,term:category==="vocab"?(q.term||q.answer):"",grammar:category==="grammar"?(q.grammarName||""):"",grammarName:q.grammarName||"",kanji:category==="kanji"?q.prompt:"",prompt:q.prompt,choices:q.type==="choice"?q.choices.slice():[q.answer,"","",""],answer:q.type==="choice"?q.choices.indexOf(q.answer):0,ch:chapter,kind:category==="kanji"?"kanji":"blank",meaning:q.meaning||"",form:q.form||"",example:q.example||"",_sourceSubject:"theme-betsu-"+category}));
 themeSessionId="theme-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);themeSessionCreatedAt=new Date().toISOString();persistThemeSession(false);
