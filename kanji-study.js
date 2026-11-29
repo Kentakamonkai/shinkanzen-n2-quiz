@@ -20,6 +20,7 @@
  function key(x){return x.id||[x.step,x.number,x.word,x.example].join("|")}
  function load(){try{return JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){return {}}}
  function record(x){return load()[key(x)]||{mistakes:0,stage:"new",easyCount:0}}
+ function exampleContainsWord(x){const token=String(x.word||"").replace(/〜/g,"").replace(/\(お\)/g,"");return !!(token&&x.example&&x.example.includes(token))}
  function put(x,r){const p=load();p[key(x)]=r;localStorage.setItem(STORE,JSON.stringify(p))}
  function range(i){return i===0?rows().filter(x=>x.step===1):rows().filter(x=>x.step===2&&x.number>=(i-1)*50+1&&x.number<=i*50)}
  function home(){
@@ -45,7 +46,7 @@
   current=deck.shift();seen++;answered=false;draw();
  }
  function draw(){
-  const x=current,contains=x.example&&x.example.includes(x.word),d=tr();
+  const x=current,contains=exampleContainsWord(x),d=tr();
   $("kanji-card-kanji").textContent=x.kanji;$("kanji-card-index").textContent=String(seen).padStart(2,"0");
   $("kanji-card-prompt").textContent=contains?d.read:d.write;$("kanji-example").textContent=x.example||x.word;
   $("kanji-feedback").className="kanji-feedback hidden";$("kanji-rating-area").className="kanji-rating-area hidden";$("kanji-next").classList.add("hidden");
