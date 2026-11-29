@@ -423,7 +423,7 @@ window.themeBetsuBridge={
    const sessions=loadSessions(),index=sessions.findIndex(item=>item.sessionId===session.sessionId);
    if(index>=0)sessions[index]=session;else sessions.unshift(session);
    sessions.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
-   localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.slice(0,40)));
+   localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji").slice(0,40)));
    mistakeNotebookItemsCache=null;renderSaves();renderProgress();renderMistakeNotebook(true);
    const sync=window.collectiveSync;
    if(sync&&sync.ready){
@@ -450,7 +450,7 @@ function syncKanjiStudyRecord(record){
  const session=kanjiRecordAsSession(record);if(!session)return;
  const sessions=loadSessions(),index=sessions.findIndex(item=>item.sessionId===session.sessionId);
  if(index>=0)sessions[index]=session;else sessions.unshift(session);
- try{localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.slice(0,40)));}catch(error){}
+ /* Kanji history stays compact in its dedicated store; only quiz sessions are duplicated here. */
  mistakeNotebookItemsCache=null;
  renderSaves();
  if($("screen-progress")?.classList.contains("active"))renderProgress();
@@ -1819,7 +1819,7 @@ function viewSessionResults(id){
   state={...session,lang:selectedLanguage};savesUseJapanese=false;
   $("language-select").value=state.lang;translateUi();updateHomePandaLine();renderSaves();
   const result=sessionSnapshot(session);state.result=result;
-  saveSession();
+  if(session.subjectId!=="kanji")saveSession();
   renderResult(result);screen("result");
 }
 function resumeSession(id){
@@ -1909,7 +1909,7 @@ $("sessions-list").addEventListener("click",event=>{
   if(action==="delete"){
     if(!confirm(saveText().deleteConfirm))return;
     const deleted=loadSessions().find(item=>item.sessionId===id),sessions=loadSessions().filter(item=>item.sessionId!==id);
-    localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions));if(deleted?.subjectId==="kanji"){try{const history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");localStorage.setItem("kanji-study-sessions-v1",JSON.stringify(history.filter(item=>item.id!==id)));}catch(error){}}renderSaves();renderProgress();renderMistakeNotebook(true);
+    localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji")));if(deleted?.subjectId==="kanji"){try{const history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");localStorage.setItem("kanji-study-sessions-v1",JSON.stringify(history.filter(item=>item.id!==id)));}catch(error){}}renderSaves();renderProgress();renderMistakeNotebook(true);
   }
 });
 
