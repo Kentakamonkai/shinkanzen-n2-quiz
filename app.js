@@ -550,13 +550,16 @@ function renderReview(){
   }).join("");
 }
 function startSession(mode="classic",customOrder=null){
-  if(DATA.questions.length!==100){alert(t("questionBankError"));return;}
+  const bank=window.ACTIVE_QUIZ_DATA||DATA;
+  if(bank===DATA&&bank.questions.length!==100){alert(t("questionBankError"));return;}
+  if(bank!==DATA&&!bank.questions.length){alert("Aucune question de vocabulaire disponible.");return;}
+  const isVocabulary=bank===window.VOCABULARY_QUIZ_DATA;
   const lang=state.lang;
-  state={lang:lang,experienceMode:getExperienceMode(),subjectId:"grammar-n2",subjectLabel:"文法 N2",order:customOrder||shuffle(DATA.questions.map((item,index)=>index)),mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  state={lang:lang,experienceMode:getExperienceMode(),subjectId:isVocabulary?"vocabulary":"grammar-n2",subjectLabel:isVocabulary?"語彙":"文法 N2",order:customOrder||shuffle(bank.questions.map((item,index)=>index)),mode:mode,modeLabel:({classic:"Révision classique",boss:"Boss mode",survival:"Survival",smart:"Smart Review",timed:"Time Attack"}[mode]||"Révision classique"),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   if(mode==="timed"){state.timeRemainingMs=300000;state.timeDeadline=Date.now()+state.timeRemainingMs;}
   saveSession();renderQuestion();screen("quiz");setMascot("neutral");
 }
-function current(){return DATA.questions[state.order[state.index]];}
+function current(){return (window.ACTIVE_QUIZ_DATA||DATA).questions[state.order[state.index]];}
 function matchGrammars(source){
   const normalized=String(source||"").replace(/[～〜]/g,"").replace(/[（）()]/g,"");
   return DATA.grammar.filter(grammar=>{
@@ -566,6 +569,7 @@ function matchGrammars(source){
   });
 }
 function renderQuick(question){
+  if(state.subjectId==="vocabulary"){$("quick-reference-panel").classList.add("hidden");$("side-card").classList.add("hidden");return;}
   const choices=question.choices||[];
   const completedOptions=choices.map(choice=>question.kind==="blank"
     ?question.prompt.replace(/（[　\s]*）/,choice)
@@ -775,12 +779,15 @@ const WHY_FR={
 };
 function questionExplanation(question){
   const id=question.grammar;
+  if(state.subjectId==="vocabulary")return question.hint||"Le contexte permet de retrouver le mot ou l’expression approprié.";
   if(state.lang==="fr")return WHY_FR[id]||question.hint||"Le sens de la phrase correspond à cette construction grammaticale.";
   const explanations=window.N2_QUESTION_EXPLANATIONS&&window.N2_QUESTION_EXPLANATIONS[state.lang];
   return (explanations&&explanations[id])||t("whyContext")+" "+localizedGloss(id)+".";
 }
 function localizedTranslation(question,questionIndex){
-  const index=Number.isInteger(questionIndex)?questionIndex:DATA.questions.indexOf(question);
+  const bank=window.ACTIVE_QUIZ_DATA||DATA;
+  if(state.subjectId==="vocabulary")return question.hint||t("translationUnavailable");
+  const index=Number.isInteger(questionIndex)?questionIndex:bank.questions.indexOf(question);
   const bank=window.N2_QUESTION_TRANSLATIONS||{};
   const translated=bank[state.lang]&&bank[state.lang][index];
   return translated||t("translationUnavailable");
@@ -792,7 +799,7 @@ function showAnswer(choice,restoring){
     if(index===question.answer)button.classList.add(didSkip?"revealed-answer":"correct");
     else if(index===choice&&!didSkip)button.classList.add("incorrect");
   });
-  const grammar=getGrammar(question.grammar);
+  const grammar=state.subjectId==="vocabulary"?null:getGrammar(question.grammar);
   const selected=didSkip?t("notAnswered"):question.choices[choice];
   const right=question.choices[question.answer];
   const message=didSkip?pickLocalizedPanda("skip"):(correct?pickLocalizedPanda("happy"):pickLocalizedPanda("sad"));
@@ -844,7 +851,8 @@ function jumpToQuestion(){
 }
 function calculateResults(){
   const storedAnswers=state.answers&&typeof state.answers==="object"?state.answers:{};
-  const order=Array.isArray(state.order)&&state.order.length?state.order:DATA.questions.map((_,index)=>index);
+  const bank=window.ACTIVE_QUIZ_DATA||DATA;
+  const order=Array.isArray(state.order)&&state.order.length?state.order:bank.questions.map((_,index)=>index);
   const selectedAt=position=>{
     if(!Object.prototype.hasOwnProperty.call(storedAnswers,String(position)))return null;
     const raw=storedAnswers[position];
@@ -859,16 +867,16 @@ function calculateResults(){
   const errors={};
   const missed=[];
   order.forEach((questionIndex,position)=>{
-    const question=DATA.questions[questionIndex]||DATA.questions[position];
+    const question=bank.questions[questionIndex]||bank.questions[position];
     if(!question)return;
-    const row=chapters[(question.ch||1)-1]||chapters[0];
+    const row=chapters[(question.ch||question.week||1)-1]||chapters[0];
     row.total++;
     const selected=selectedAt(position);
     if(selected===null)return;
     row.answered++;
     const isCorrect=selected===question.answer;
     if(isCorrect){score++;row.correct++;return;}
-    errors[question.grammar]=(errors[question.grammar]||0)+1;
+    const errorKey=question.grammar||question.term||"vocabulary";errors[errorKey]=(errors[errorKey]||0)+1;
     missed.push({
       position:position+1,
       questionIndex:questionIndex,
@@ -876,7 +884,7 @@ function calculateResults(){
       sentence:completedSentence(question),
       wrong:selected===-1?null:(question.choices&&question.choices[selected]!=null?question.choices[selected]:null),
       correct:question.choices&&question.choices[question.answer]!=null?question.choices[question.answer]:null,
-      grammar:question.grammar,
+      grammar:question.grammar||question.term,
       skipped:selected===-1,
       why:questionExplanation(question),
       translation:localizedTranslation(question,questionIndex)
@@ -911,7 +919,7 @@ function renderResult(result){
     const wrong=item.skipped?t("notAnswered"):(item.wrong==null||String(item.wrong).trim()===""?t("answerUnavailable"):String(item.wrong));
     const correct=item.correct==null||String(item.correct).trim()===""?t("answerUnavailable"):String(item.correct);
     const why=item.why||questionExplanation({grammar:item.grammar});
-    const translation=item.translation||localizedTranslation(DATA.questions[item.questionIndex],item.questionIndex);
+    const translation=item.translation||localizedTranslation((window.ACTIVE_QUIZ_DATA||DATA).questions[item.questionIndex],item.questionIndex);
     return '<article class="missed-item"><div class="missed-heading"><span>Q'+item.position+'</span><strong>'+escapeHtml(grammar.name||item.grammar)+'</strong></div><p class="missed-japanese">'+rubyHtml(item.sentence||item.prompt)+'</p><div class="missed-answers"><p><b>'+escapeHtml(t("wrongAnswer"))+' :</b> '+escapeHtml(wrong)+'</p><p><b>'+escapeHtml(t("correctAnswer"))+' :</b> '+escapeHtml(correct)+'</p></div><div class="missed-explanation"><b>'+escapeHtml(t("whyTitle"))+'</b><p>'+escapeHtml(why)+'</p><b>'+escapeHtml(t("translation"))+'</b><p>'+escapeHtml(translation)+'</p></div></article>';
   }).join(""):'<p class="success-note">'+escapeHtml(t("noMisses"))+'</p>';
 }
@@ -936,6 +944,7 @@ function viewSessionResults(id){
   const session=loadSessions().find(item=>item.sessionId===id);
   if(!session)return;
   const selectedLanguage=$("language-select").value||state.lang||"fr";
+  window.ACTIVE_QUIZ_DATA=session.subjectId==="vocabulary"?window.VOCABULARY_QUIZ_DATA:window.GRAMMAR_QUIZ_DATA;
   state={...session,lang:selectedLanguage};savesUseJapanese=false;
   $("language-select").value=state.lang;translateUi();updateHomePandaLine();renderSaves();
   const result=calculateResults();state.result=result;
