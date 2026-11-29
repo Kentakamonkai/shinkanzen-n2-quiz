@@ -486,7 +486,8 @@ function renderMistakeNotebook(refresh=false){
  document.querySelectorAll("[data-mistake-nav]").forEach(node=>node.textContent=copy.nav);
  const topicHead=document.querySelector("[data-mistake-topic-head]"),errorHead=document.querySelector("[data-mistake-error-head]"),topicLabel=document.querySelector("[data-mistake-topic-label]"),errorLabel=document.querySelector("[data-mistake-error-label]");
  if(topicHead)topicHead.textContent=copy.reviewLabel;if(errorHead)errorHead.textContent=copy.totalLabel;if(topicLabel)topicLabel.textContent=copy.topics;if(errorLabel)errorLabel.textContent=copy.errors;
- const filterLabels={all:copy.all,grammar:copy.grammar,kanji:copy.kanji,vocabulary:copy.vocabulary,"theme-betsu":"テーマ別"};
+ const themeLabel=({fr:"Thématique",en:"Theme-based",vi:"Theo chủ đề","zh-CN":"主题分类","zh-TW":"主題分類",ko:"주제별",es:"Por tema",it:"Per tema",ne:"विषयअनुसार",my:"အကြောင်းအရာအလိုက်",be:"Тэматычныя"})[state.lang]||"テーマ別";
+  const filterLabels={all:copy.all,grammar:copy.grammar,kanji:copy.kanji,vocabulary:copy.vocabulary,"theme-betsu":themeLabel};
  document.querySelectorAll("[data-mistake-filter]").forEach(button=>{const filter=button.dataset.mistakeFilter;button.textContent=filterLabels[filter]||filter;button.classList.toggle("active",filter===mistakeNotebookFilter);button.setAttribute("aria-pressed",String(filter===mistakeNotebookFilter));});
  if(search){search.placeholder=copy.search;search.setAttribute("aria-label",copy.search);}
  const totalErrors=items.reduce((sum,item)=>sum+item.count,0);
@@ -522,7 +523,7 @@ function renderProgress(){
  const subjectGroups={};
  rows.forEach(row=>{
   const session=row.session,subjectId=session.subjectId||"grammar-n2",isTheme=subjectId.startsWith("theme-betsu-"),id=isTheme?"theme-betsu":subjectId;
-  if(!subjectGroups[id])subjectGroups[id]={id,label:id==="vocabulary"?(vocabLabels?.subject||"語彙"):(id==="theme-betsu"?"テーマ別":(session.subjectLabel||t("subjectName"))),rows:[],children:{}};
+  if(!subjectGroups[id])subjectGroups[id]={id,label:id==="vocabulary"?("語彙"):(id==="theme-betsu"?"テーマ別":(session.subjectLabel||t("subjectName"))),rows:[],children:{}};
   const parent=subjectGroups[id];parent.rows.push(row);
   if(id==="vocabulary"){
    const key=session.vocabularyCategory||"all";
@@ -553,7 +554,7 @@ function renderProgress(){
    const subjects=[...new Set(modeRows.map(row=>row.session.subjectId||"grammar-n2"))];
    const subjectBreakdown=subjects.map(subjectId=>{
     const subjectRows=modeRows.filter(row=>(row.session.subjectId||"grammar-n2")===subjectId);
-    const subjectLabel=subjectId==="vocabulary"?(vocabLabels?.subject||"Vocabulaire"):(subjectRows[0]?.session.subjectLabel||t("subjectName"));
+    const subjectLabel=subjectId==="vocabulary"?("語彙"):(subjectRows[0]?.session.subjectLabel||t("subjectName"));
     if(subjectId!=="vocabulary")return statsLine(subjectLabel,makeStats(subjectRows),"nested");
     const categories=[...new Set(subjectRows.map(row=>row.session.vocabularyCategory||"all"))];
     return '<div class="progress-stat-nested-group">'+statsLine(subjectLabel,makeStats(subjectRows),"nested")+'<div class="progress-stat-subnested">'+categories.map(category=>{const subset=subjectRows.filter(row=>(row.session.vocabularyCategory||"all")===category);return statsLine(categoryLabel(subset[0].session),makeStats(subset),"nested");}).join("")+'</div></div>';
@@ -1430,7 +1431,7 @@ function localizedTranslation(question,questionIndex){
   if(question&&String(question._sourceSubject||"").startsWith("theme-betsu-")){
     const translated=question.translations?.[state.lang]||question.translation?.[state.lang]||question.translation;
     if(typeof translated==="string"&&translated.trim())return translated;
-    return question.meaning||question.hint||t("translationUnavailable");
+    return t("translationUnavailable");
   }
   if(isVocabularyQuestion(question))return localizedVocabularyDefinition(question);
   const index=Number.isInteger(questionIndex)?questionIndex:activeBank.questions.indexOf(question);
