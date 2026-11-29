@@ -48,7 +48,7 @@ begin
     left(coalesce(p_payload->>'selected_answer',''),500),
     left(coalesce(p_payload->>'translation',''),1500),
     left(coalesce(p_payload->>'language','en'),12),
-    case when coalesce(p_payload->>'question_number','') ~ '^\\d+$' then (p_payload->>'question_number')::integer else null end,
+    case when coalesce(p_payload->>'question_number','') ~ '^[0-9]+$' then (p_payload->>'question_number')::integer else null end,
     left(coalesce(p_payload->>'session_id',''),120),
     v_details,
     left(coalesce(p_payload->>'browser_info',''),500)
