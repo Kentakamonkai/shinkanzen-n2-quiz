@@ -1838,7 +1838,10 @@ function renderResult(result){
     const grammar=getGrammar(row.id)||{},detail=questionExplanation({grammar:row.id});
     return '<article class="mistake-row"><div><strong>'+escapeHtml(grammar.name||row.id)+'</strong><p>'+escapeHtml(detail)+'</p></div><span class="mistake-count">'+row.count+'×</span></article>';
   }).join(""):'<p class="success-note">'+escapeHtml(t("noMistakes"))+'</p>';
-  $("missed-list").innerHTML=result.missed.length?result.missed.map(item=>{
+  const missedQuestions=state.mode==="boss"?result.missed.filter(item=>!item.skipped):result.missed;
+  const bossReview=result.missed.filter(item=>item.skipped);
+  const bossReviewHost=document.getElementById("boss-review-list");if(bossReviewHost){bossReviewHost.classList.toggle("hidden",state.mode!=="boss"||!bossReview.length);bossReviewHost.innerHTML=bossReview.map(item=>'<article class="missed-item"><div class="missed-heading"><span>Q'+item.position+'</span><strong>'+escapeHtml(item.grammar||"漢字")+' · À revoir</strong></div><p class="missed-japanese">'+rubyHtml(item.sentence||item.prompt)+'</p><p><b>'+escapeHtml(t("correctAnswer"))+' :</b> '+escapeHtml(item.correct||"—")+'</p><p>'+escapeHtml(item.why||"")+"</p></article>").join("");}
+  $("missed-list").innerHTML=missedQuestions.length?missedQuestions.map(item=>{
     const grammar=getGrammar(item.grammar)||{};
     const wrong=item.skipped?t("notAnswered"):(item.wrong==null||String(item.wrong).trim()===""?t("answerUnavailable"):String(item.wrong));
     const correct=item.correct==null||String(item.correct).trim()===""?t("answerUnavailable"):String(item.correct);
