@@ -319,7 +319,7 @@ const PLAYER_KEY="n2-player-profile-v1";
 const PLAYER_DEFAULT={name:"Player",avatarId:4,xp:0,xpByDay:{},completed:[],earned:[],title:"Débutant",setupComplete:false};
 function loadPlayer(){try{return {...PLAYER_DEFAULT,...JSON.parse(localStorage.getItem(PLAYER_KEY)||"{}")};}catch(error){return {...PLAYER_DEFAULT};}}
 let player=loadPlayer(),activeMode="classic",modeTimer=null;
-function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}}
+function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}if(window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"");}
 function playerLevel(){let level=1,xp=Math.max(0,Number(player.xp)||0),needed=50;while(xp>=needed){xp-=needed;level++;needed=50+(level-1)*25;}return {level,within:xp,needed};}
 function avatarMarkup(size="large"){
  const id=Number.isInteger(Number(player.avatarId))?Number(player.avatarId):4;
@@ -339,8 +339,11 @@ function addExperience(amount){
  if(awarded>0)player.xp=(Number(player.xp)||0)+awarded;
  return awarded;
 }
+function awardThemeAnswerXP(){addExperience(1);savePlayer();renderDashboard();}
+
 function allSessions(){return loadSessions();}
 window.themeBetsuBridge={
+ awardAnswerXP:awardThemeAnswerXP,
  syncedAnswers:new Set(),syncedSessions:new Set(),
  save(payload){
   try{
@@ -374,7 +377,7 @@ window.themeBetsuBridge={
 };
 
 function completedSessions(){return allSessions().filter(s=>s.completed&&s.result&&s.experienceMode!=="classic");}
-function smartUnlocked(){return collectMistakeNotebook(false).some(item=>item.count>0);}
+function smartUnlocked(){return collectMistakeNotebook(false).filter(item=>item.count>=2).length>=3;}
 function smartTopicKey(session,question){
  const isKanji=session.subjectId==="kanji"||question._sourceSubject==="kanji"||question.kind==="kanji"||question.category==="kanji";
  const isVocab=!isKanji&&(session.subjectId==="vocabulary"||isVocabularyQuestion(question)||question._sourceSubject==="vocabulary");
@@ -413,7 +416,7 @@ function renderDashboard(){
  updateMobileNavLabels();$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
  $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?(player.dailyMissionRewardAmount>0?"Défi terminé · +"+player.dailyMissionRewardAmount+" XP gagnés":"Défi terminé."):"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
 }
-function renderSmartReviewStatus(){const ready=smartUnlocked(),count=collectMistakeNotebook(false).filter(item=>item.count>0).length;const lock=$("smart-lock"),desc=$("smart-mode-description"),status=$("dashboard-smart-status");if(lock)lock.textContent="›";if(desc)desc.textContent=ready?"25 questions ciblées sur tes thèmes les plus ratés.":"Les thèmes à revoir apparaîtront après tes premières erreurs.";if(status)status.textContent=ready?count+" thèmes à retravailler":"Disponible après tes premières erreurs.";}
+function renderSmartReviewStatus(){const repeated=collectMistakeNotebook(false).filter(item=>item.count>=2),ready=repeated.length>=3;const lock=$("smart-lock"),desc=$("smart-mode-description"),status=$("dashboard-smart-status");document.querySelectorAll("[data-mode=smart]").forEach(button=>{button.classList.toggle("is-locked",!ready);button.setAttribute("aria-disabled",String(!ready));});if(lock)lock.textContent=ready?"›":"🔒";if(desc)desc.textContent=ready?"25 questions ciblées sur tes thèmes les plus ratés.":"Débloqué après 3 notions ratées au moins deux fois chacune.";if(status)status.textContent=ready?repeated.length+" notions récurrentes à retravailler":"Verrouillé · 3 notions récurrentes requises.";}
 function renderTraining(){renderSmartReviewStatus();}
 function sessionQuizBank(session){
  if(String(session.subjectId||"").startsWith("theme-betsu-"))return {questions:Array.isArray(session.themeQuestionBank)?session.themeQuestionBank:[]};
@@ -608,7 +611,7 @@ function startTimeAttackClock(){if(modeTimer)clearInterval(modeTimer);if(!state.
 function startSelectedMode(mode){
  activeMode=mode||"classic";
  window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
- if(activeMode==="smart"){const smartBank=createSmartReviewBank();if(!smartBank){alert("Aucune erreur personnelle n’a encore été enregistrée. Termine une session avec quelques réponses incorrectes pour activer Smart Review.");return;}window.ACTIVE_QUIZ_DATA=smartBank;startSession("smart",shuffle(smartBank.questions.map((_,i)=>i)).slice(0,25));return;}
+ if(activeMode==="smart"){if(!smartUnlocked()){renderSmartReviewStatus();return;}const smartBank=createSmartReviewBank();if(!smartBank){alert("Aucune erreur personnelle n’a encore été enregistrée. Termine une session avec quelques réponses incorrectes pour activer Smart Review.");return;}window.ACTIVE_QUIZ_DATA=smartBank;startSession("smart",shuffle(smartBank.questions.map((_,i)=>i)).slice(0,25));return;}
  if(activeMode==="boss"){window.ACTIVE_QUIZ_DATA=BOSS_QUIZ_DATA;startSession("boss",shuffle(BOSS_QUIZ_DATA.questions.map((_,i)=>i)).slice(0,20));}
  else if(activeMode==="timed")startSession("timed",shuffle(DATA.questions.map((_,i)=>i)).slice(0,10));
  else startSession(activeMode,shuffle(DATA.questions.map((_,i)=>i)));
@@ -877,6 +880,7 @@ function answer(choice){
   const selected=Number(choice);
   if(!Number.isInteger(selected)||selected< -1||selected>3)return;
   state.answers[state.index]=selected;
+  if(state.mode==="classic"){addExperience(1);savePlayer();}
   if(window.collectiveSync&&typeof window.collectiveSync.recordAnswer==="function"){
     void window.collectiveSync.recordAnswer(current(),selected,state);
   }
