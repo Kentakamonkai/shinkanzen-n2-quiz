@@ -431,6 +431,167 @@ be:{sessions:"Завяршыць {n} заняткаў",answers:"Адказаць
 };
 function localizedBadgeDescription(id,lang,fallback){const rule=BADGE_DESCRIPTION_RULES[id];if(!rule)return fallback;const d=BADGE_DESCRIPTION_TEMPLATES[lang]||BADGE_DESCRIPTION_TEMPLATES.en;let out=d[rule[0]]||fallback;if(rule[0]==="mode")out=out.replace("{mode}",d.modes[rule[1]]||rule[1]);return out.replace("{n}",String(rule[rule.length-1]));}
 function localizedBadge(badge){const dict=REWARD_BADGE_NAMES[state.lang]||REWARD_BADGE_NAMES.en;const descriptions=BADGE_DESCRIPTION_LOCALIZED[state.lang]||BADGE_DESCRIPTION_LOCALIZED.en;const titleNames=TITLE_NAME_LOCALIZED[state.lang]||TITLE_NAME_LOCALIZED.en;const fallback=titleNames[BADGE_TITLE_FALLBACK_INDEX[badge.id]]||titleNames[0]||badge.name;const name=dict[badge.id]||fallback;return {...badge,name,displayName:name,desc:localizedBadgeDescription(badge.id,state.lang,descriptions[badge.id]||badge.desc)};}
+
+/* Expanded rewards for the newer revision formats. All rewards use the same
+   localized profile gallery and the same avatar-pin mechanism as existing badges. */
+const EXTRA_TITLE_NAMES={
+ fr:["Étincelle","Échauffement","En rythme","Premier exploit","Bon départ","Carnet ouvert","Visiteur régulier","Routine en marche","Petit marathon","Poche d'XP","Réserve d'XP","Énergie bleue","Grimpeur","À mi-chemin","Étoile montante","Presque expert","Légende en devenir","Un jour à la fois","Deux jours lancés","Petite habitude","Ami des kanji","Chasseur de mots","Explorateur テーマ別","Esprit grammaire","Joueur de Boss","Survivant","Stratège junior","As du chrono","Sans hésiter","Réponse éclair","Collectionneur","Club niveau 30"],
+ en:["Daily Spark","Warm-up","In the Groove","First Triumph","Good Start","Notebook Open","Regular Visitor","Building a Routine","Mini Marathon","XP Pocket","XP Reserve","Blue Energy","Level Climber","Halfway There","Rising Star","Almost an Expert","Legend in the Making","One Day at a Time","Two Days Running","Little Habit","Kanji Fan","Word Hunter","テーマ別 Explorer","Grammar Mind","Boss Player","Survivor","Junior Strategist","Time Ace","No Hesitation","Quick Answer","Collector","Level 30 Club"],
+ vi:["Tia sáng mỗi ngày","Khởi động","Vào guồng","Chiến thắng đầu tiên","Khởi đầu tốt","Mở sổ học","Khách quen","Tạo thói quen","Marathon nhỏ","Túi XP","Kho XP","Năng lượng xanh","Người leo cấp","Đi được nửa chặng","Ngôi sao đang lên","Gần thành chuyên gia","Huyền thoại tương lai","Từng ngày một","Hai ngày liên tiếp","Thói quen nhỏ","Người mê kanji","Thợ săn từ vựng","Nhà khám phá テーマ別","Tư duy ngữ pháp","Người chơi Boss","Người sống sót","Chiến lược gia tập sự","Cao thủ thời gian","Không do dự","Trả lời nhanh","Nhà sưu tập","Câu lạc bộ cấp 30"],
+ "zh-CN":["每日火花","热身完毕","渐入佳境","初次突破","良好开端","打开学习笔记","常客","养成习惯","小型马拉松","经验零钱包","经验储备","蓝色能量","等级攀登者","完成一半","冉冉升起","接近专家","未来传奇","日进一步","连续两天","小小习惯","汉字爱好者","词汇猎手","テーマ別探索者","语法达人","Boss玩家","生存者","初级策略家","计时高手","毫不犹豫","闪电回答","收藏家","等级30俱乐部"],
+ "zh-TW":["每日火花","暖身完畢","漸入佳境","首次突破","良好開端","打開學習筆記","常客","養成習慣","小型馬拉松","經驗零錢包","經驗儲備","藍色能量","等級攀登者","完成一半","冉冉升起","接近專家","未來傳奇","每日進步","連續兩天","小小習慣","漢字愛好者","詞彙獵人","テーマ別探索者","文法達人","Boss玩家","生存者","初級策略家","計時高手","毫不猶豫","閃電回答","收藏家","等級30俱樂部"],
+ ko:["오늘의 불꽃","워밍업","리듬을 타다","첫 번째 성취","좋은 출발","학습 노트 시작","단골 학습자","습관 만들기","작은 마라톤","XP 주머니","XP 비축","푸른 에너지","레벨 등반가","절반 도달","떠오르는 별","전문가 직전","미래의 전설","하루하루 꾸준히","이틀 연속","작은 습관","한자 애호가","단어 사냥꾼","テーマ別 탐험가","문법의 감각","보스 플레이어","생존자","초보 전략가","타임 에이스","망설임 없이","빠른 정답","수집가","레벨 30 클럽"],
+ es:["Chispa diaria","Calentamiento","En racha","Primer logro","Buen comienzo","Cuaderno abierto","Visitante habitual","Creando una rutina","Pequeño maratón","Bolsillo de XP","Reserva de XP","Energía azul","Escalador de niveles","A mitad de camino","Estrella emergente","Casi experto","Leyenda en ciernes","Un día a la vez","Dos días seguidos","Pequeño hábito","Fan de los kanji","Cazador de palabras","Explorador de テーマ別","Mente gramatical","Jugador de Boss","Superviviente","Estratega principiante","As del tiempo","Sin dudar","Respuesta relámpago","Coleccionista","Club nivel 30"],
+ it:["Scintilla quotidiana","Riscaldamento","In ritmo","Prima impresa","Buon inizio","Quaderno aperto","Visitatore abituale","Una nuova routine","Piccola maratona","Tasca XP","Riserva XP","Energia blu","Scalatore di livelli","A metà strada","Stella nascente","Quasi esperto","Leggenda in divenire","Un giorno alla volta","Due giorni di fila","Piccola abitudine","Amico dei kanji","Cacciatore di parole","Esploratore テーマ別","Mente grammaticale","Giocatore Boss","Sopravvissuto","Stratega junior","Asso del tempo","Senza esitazione","Risposta lampo","Collezionista","Club livello 30"],
+ ne:["दैनिक चमक","वार्म-अप","लयमा","पहिलो उपलब्धि","राम्रो सुरुवात","अध्ययन पुस्तिका","नियमित आगन्तुक","बानी बसाउँदै","सानो म्याराथन","XP खल्ती","XP सञ्चय","नीलो ऊर्जा","स्तर आरोही","आधा बाटो","उदीयमान तारा","विशेषज्ञ बन्ने क्रममा","भविष्यको किंवदन्ती","दिनदिनै एक कदम","लगातार दुई दिन","सानो बानी","कान्जी प्रेमी","शब्द शिकारी","テーマ別 अन्वेषक","व्याकरण मन","बोस खेलाडी","जीवित विजेता","कनिष्ठ रणनीतिकार","समयका उस्ताद","नहिचकिचाई","छिटो उत्तर","सङ्कलक","स्तर ३० क्लब"],
+ my:["နေ့စဉ်တောက်ပမှု","သွေးပူလေ့ကျင့်ခန်း","အရှိန်ရလာပြီ","ပထမဆုံးအောင်မြင်မှု","ကောင်းမွန်သောအစ","မှတ်စုစာအုပ်ဖွင့်ပြီ","ပုံမှန်လာသူ","အလေ့အကျင့်တည်ဆောက်ခြင်း","မာရသွန်အသေးစား","XP အိတ်ကပ်","XP သိုလှောင်မှု","အပြာရောင်စွမ်းအင်","အဆင့်တက်သူ","တစ်ဝက်ရောက်ပြီ","တက်သစ်စကြယ်","ကျွမ်းကျင်သူဖြစ်လုနီး","အနာဂတ်ဒဏ္ဍာရီ","တစ်နေ့တစ်လှမ်း","နှစ်ရက်ဆက်တိုက်","အလေ့အကျင့်ငယ်","ကန်ဂျီဝါသနာရှင်","စကားလုံးရှာဖွေသူ","テーマ別 စူးစမ်းသူ","သဒ္ဒါစိတ်ဓာတ်","Boss ကစားသမား","အသက်ရှင်ကျန်သူ","လက်ထောက်မဟာဗျူဟာသမား","အချိန်ကျွမ်းကျင်သူ","မတွန့်ဆုတ်သူ","လျင်မြန်သောအဖြေ","စုဆောင်းသူ","အဆင့် ၃၀ ကလပ်"],
+ be:["Штодзённая іскра","Размінка","У рытме","Першы поспех","Добры пачатак","Нататнік адкрыты","Пастаянны наведнік","Стварэнне звычкі","Малы марафон","Кішэнны XP","Запас XP","Сіняя энергія","Пакарыцель узроўняў","Палова шляху","Узыходзячая зорка","Амаль эксперт","Будучая легенда","Крок за днём","Два дні запар","Малая звычка","Аматар канзі","Паляўнічы на словы","Даследчык テーマ別","Граматычны розум","Гулец Boss","Выжыўшы","Малодшы стратэг","Майстар часу","Без ваганняў","Хуткі адказ","Калекцыянер","Клуб 30-га ўзроўню"]
+};
+const EXTRA_REWARD_COPY={
+ fr:{prefix:"Badge",answers:"Répondre à {n} question(s)",correct:"Obtenir {n} bonne(s) réponse(s)",sessions:"Terminer {n} session(s)",subjectSessions:"Terminer {n} session(s) de {subject}",subjectAnswers:"Répondre à {n} questions de {subject}",mode:"Terminer {n} partie(s) de {subject}",perfect:"Réussir {n} session(s) parfaite(s)",days:"Étudier {n} jour(s) différent(s)",xp:"Gagner {n} XP",level:"Atteindre le niveau {n}",sessionQuestions:"Répondre à {n} questions dans une session",daily:"Terminer le défi quotidien",allSubjects:"Terminer une session dans chaque matière",subjects:{grammar:"grammaire N2",vocabulary:"vocabulaire",kanji:"kanji",theme:"テーマ別"},modes:{classic:"révision classique", "vocab-game":"jeu de vocabulaire"}},
+ en:{prefix:"Badge",answers:"Answer {n} question(s)",correct:"Get {n} correct answer(s)",sessions:"Complete {n} session(s)",subjectSessions:"Complete {n} {subject} session(s)",subjectAnswers:"Answer {n} {subject} questions",mode:"Complete {n} {subject} game(s)",perfect:"Complete {n} perfect session(s)",days:"Study on {n} different day(s)",xp:"Earn {n} XP",level:"Reach level {n}",sessionQuestions:"Answer {n} questions in one session",daily:"Complete the daily challenge",allSubjects:"Complete a session in every subject",subjects:{grammar:"N2 grammar",vocabulary:"vocabulary",kanji:"kanji",theme:"テーマ別"},modes:{classic:"classic review","vocab-game":"vocabulary game"}},
+ vi:{prefix:"Huy hiệu",answers:"Trả lời {n} câu hỏi",correct:"Đạt {n} câu trả lời đúng",sessions:"Hoàn thành {n} buổi học",subjectSessions:"Hoàn thành {n} buổi {subject}",subjectAnswers:"Trả lời {n} câu hỏi {subject}",mode:"Hoàn thành {n} lượt {subject}",perfect:"Hoàn thành {n} buổi học hoàn hảo",days:"Học vào {n} ngày khác nhau",xp:"Kiếm {n} XP",level:"Đạt cấp độ {n}",sessionQuestions:"Trả lời {n} câu hỏi trong một buổi",daily:"Hoàn thành thử thách hằng ngày",allSubjects:"Hoàn thành một buổi ở mọi môn",subjects:{grammar:"ngữ pháp N2",vocabulary:"từ vựng",kanji:"kanji",theme:"テーマ別"},modes:{classic:"ôn tập thường","vocab-game":"trò chơi từ vựng"}},
+ "zh-CN":{prefix:"徽章",answers:"回答 {n} 道题",correct:"获得 {n} 个正确答案",sessions:"完成 {n} 次学习",subjectSessions:"完成 {n} 次{subject}学习",subjectAnswers:"回答 {n} 道{subject}题",mode:"完成 {n} 次{subject}挑战",perfect:"完成 {n} 次完美学习",days:"在 {n} 个不同日期学习",xp:"获得 {n} XP",level:"达到等级 {n}",sessionQuestions:"在一次学习中回答 {n} 道题",daily:"完成每日挑战",allSubjects:"每门科目都完成一次学习",subjects:{grammar:"N2语法",vocabulary:"词汇",kanji:"汉字",theme:"テーマ別"},modes:{classic:"常规复习","vocab-game":"词汇游戏"}},
+ "zh-TW":{prefix:"徽章",answers:"回答 {n} 題",correct:"取得 {n} 個正確答案",sessions:"完成 {n} 次學習",subjectSessions:"完成 {n} 次{subject}學習",subjectAnswers:"回答 {n} 道{subject}題",mode:"完成 {n} 次{subject}挑戰",perfect:"完成 {n} 次完美學習",days:"在 {n} 個不同日期學習",xp:"獲得 {n} XP",level:"達到等級 {n}",sessionQuestions:"在一次學習中回答 {n} 題",daily:"完成每日挑戰",allSubjects:"每門科目都完成一次學習",subjects:{grammar:"N2文法",vocabulary:"詞彙",kanji:"漢字",theme:"テーマ別"},modes:{classic:"一般複習","vocab-game":"詞彙遊戲"}},
+ ko:{prefix:"배지",answers:"문제 {n}개 답변",correct:"정답 {n}개 달성",sessions:"학습 세션 {n}회 완료",subjectSessions:"{subject} 세션 {n}회 완료",subjectAnswers:"{subject} 문제 {n}개 답변",mode:"{subject} {n}회 완료",perfect:"완벽한 세션 {n}회 완료",days:"서로 다른 날짜 {n}일 학습",xp:"XP {n} 획득",level:"레벨 {n} 달성",sessionQuestions:"한 세션에서 문제 {n}개 답변",daily:"일일 도전 완료",allSubjects:"모든 과목에서 한 번씩 학습",subjects:{grammar:"N2 문법",vocabulary:"어휘",kanji:"한자",theme:"テーマ別"},modes:{classic:"일반 복습","vocab-game":"어휘 게임"}},
+ es:{prefix:"Insignia",answers:"Responder {n} pregunta(s)",correct:"Conseguir {n} respuesta(s) correcta(s)",sessions:"Completar {n} sesión(es)",subjectSessions:"Completar {n} sesión(es) de {subject}",subjectAnswers:"Responder {n} preguntas de {subject}",mode:"Completar {n} partida(s) de {subject}",perfect:"Completar {n} sesión(es) perfecta(s)",days:"Estudiar en {n} día(s) diferente(s)",xp:"Conseguir {n} XP",level:"Alcanzar el nivel {n}",sessionQuestions:"Responder {n} preguntas en una sesión",daily:"Completar el reto diario",allSubjects:"Completar una sesión en cada materia",subjects:{grammar:"gramática N2",vocabulary:"vocabulario",kanji:"kanji",theme:"テーマ別"},modes:{classic:"repaso clásico","vocab-game":"juego de vocabulario"}},
+ it:{prefix:"Distintivo",answers:"Rispondere a {n} domande",correct:"Ottenere {n} risposte corrette",sessions:"Completare {n} sessioni",subjectSessions:"Completare {n} sessioni di {subject}",subjectAnswers:"Rispondere a {n} domande di {subject}",mode:"Completare {n} partite di {subject}",perfect:"Completare {n} sessioni perfette",days:"Studiare in {n} giorni diversi",xp:"Ottenere {n} XP",level:"Raggiungere il livello {n}",sessionQuestions:"Rispondere a {n} domande in una sessione",daily:"Completare la sfida quotidiana",allSubjects:"Completare una sessione in ogni materia",subjects:{grammar:"grammatica N2",vocabulary:"vocabolario",kanji:"kanji",theme:"テーマ別"},modes:{classic:"ripasso classico","vocab-game":"gioco di vocaboli"}},
+ ne:{prefix:"ब्याज",answers:"{n} प्रश्नको उत्तर दिनुहोस्",correct:"{n} सही उत्तर प्राप्त गर्नुहोस्",sessions:"{n} अध्ययन सत्र पूरा गर्नुहोस्",subjectSessions:"{subject} का {n} सत्र पूरा गर्नुहोस्",subjectAnswers:"{subject} का {n} प्रश्नको उत्तर दिनुहोस्",mode:"{subject} का {n} खेल पूरा गर्नुहोस्",perfect:"{n} पूर्ण सत्र पूरा गर्नुहोस्",days:"{n} फरक दिन अध्ययन गर्नुहोस्",xp:"{n} XP कमाउनुहोस्",level:"स्तर {n} मा पुग्नुहोस्",sessionQuestions:"एउटै सत्रमा {n} प्रश्नको उत्तर दिनुहोस्",daily:"दैनिक चुनौती पूरा गर्नुहोस्",allSubjects:"हरेक विषयमा एक सत्र पूरा गर्नुहोस्",subjects:{grammar:"N2 व्याकरण",vocabulary:"शब्दावली",kanji:"कान्जी",theme:"テーマ別"},modes:{classic:"सामान्य अभ्यास","vocab-game":"शब्दावली खेल"}},
+ my:{prefix:"တံဆိပ်",answers:"မေးခွန်း {n} ခု ဖြေဆိုပါ",correct:"အဖြေမှန် {n} ခု ရယူပါ",sessions:"လေ့လာမှုအကြိမ် {n} ကြိမ် ပြီးပါ",subjectSessions:"{subject} လေ့လာမှု {n} ကြိမ် ပြီးပါ",subjectAnswers:"{subject} မေးခွန်း {n} ခု ဖြေပါ",mode:"{subject} ကစားပွဲ {n} ကြိမ် ပြီးပါ",perfect:"ပြီးပြည့်စုံသော လေ့လာမှု {n} ကြိမ် ပြီးပါ",days:"မတူညီသောနေ့ {n} ရက်တွင် လေ့လာပါ",xp:"XP {n} ရယူပါ",level:"အဆင့် {n} သို့ ရောက်ပါ",sessionQuestions:"လေ့လာမှုတစ်ကြိမ်တွင် မေးခွန်း {n} ခု ဖြေပါ",daily:"နေ့စဉ်စိန်ခေါ်မှုကို ပြီးမြောက်ပါ",allSubjects:"ဘာသာရပ်တိုင်းတွင် တစ်ကြိမ်စီ လေ့လာပါ",subjects:{grammar:"N2 သဒ္ဒါ",vocabulary:"ဝေါဟာရ",kanji:"ကန်ဂျီ",theme:"テーマ別"},modes:{classic:"ပုံမှန်လေ့ကျင့်မှု","vocab-game":"ဝေါဟာရဂိမ်း"}},
+ be:{prefix:"Значок",answers:"Адказаць на {n} пытанняў",correct:"Атрымаць {n} правільных адказаў",sessions:"Завяршыць {n} сесій",subjectSessions:"Завяршыць {n} сесій па тэме {subject}",subjectAnswers:"Адказаць на {n} пытанняў па тэме {subject}",mode:"Завяршыць {n} гульняў {subject}",perfect:"Завяршыць {n} ідэальных сесій",days:"Вучыцца ў розныя дні: {n}",xp:"Атрымаць {n} XP",level:"Дасягнуць узроўню {n}",sessionQuestions:"Адказаць на {n} пытанняў за адну сесію",daily:"Выканаць штодзённае заданне",allSubjects:"Завяршыць па адной сесіі ў кожным прадмеце",subjects:{grammar:"граматыка N2",vocabulary:"лексіка",kanji:"канзі",theme:"テーマ別"},modes:{classic:"звычайнае паўтарэнне","vocab-game":"гульня ў словы"}}
+};
+const EXTRA_TITLE_DEFS=[
+ {name:"Étincelle",rule:{type:"answers",n:1}},
+ {name:"Échauffement",rule:{type:"answers",n:5}},
+ {name:"En rythme",rule:{type:"answers",n:10}},
+ {name:"Premier exploit",rule:{type:"correct",n:1}},
+ {name:"Bon départ",rule:{type:"correct",n:10}},
+ {name:"Carnet ouvert",rule:{type:"sessions",n:1}},
+ {name:"Visiteur régulier",rule:{type:"sessions",n:2}},
+ {name:"Routine en marche",rule:{type:"sessions",n:4}},
+ {name:"Petit marathon",rule:{type:"sessions",n:8}},
+ {name:"Poche d'XP",rule:{type:"xp",n:50}},
+ {name:"Réserve d'XP",rule:{type:"xp",n:100}},
+ {name:"Énergie bleue",rule:{type:"xp",n:250}},
+ {name:"Grimpeur",rule:{type:"level",n:4}},
+ {name:"À mi-chemin",rule:{type:"level",n:6}},
+ {name:"Étoile montante",rule:{type:"level",n:8}},
+ {name:"Presque expert",rule:{type:"level",n:12}},
+ {name:"Légende en devenir",rule:{type:"level",n:25}},
+ {name:"Un jour à la fois",rule:{type:"days",n:1}},
+ {name:"Deux jours lancés",rule:{type:"days",n:2}},
+ {name:"Petite habitude",rule:{type:"days",n:5}},
+ {name:"Ami des kanji",rule:{type:"subjectSessions",subject:"kanji",n:1}},
+ {name:"Chasseur de mots",rule:{type:"subjectSessions",subject:"vocabulary",n:1}},
+ {name:"Explorateur テーマ別",rule:{type:"subjectSessions",subject:"theme",n:1}},
+ {name:"Esprit grammaire",rule:{type:"subjectSessions",subject:"grammar",n:1}},
+ {name:"Joueur de Boss",rule:{type:"mode",mode:"boss",n:1}},
+ {name:"Survivant",rule:{type:"mode",mode:"survival",n:1}},
+ {name:"Stratège junior",rule:{type:"mode",mode:"smart",n:1}},
+ {name:"As du chrono",rule:{type:"mode",mode:"timed",n:1}},
+ {name:"Sans hésiter",rule:{type:"perfect",n:1}},
+ {name:"Réponse éclair",rule:{type:"sessionQuestions",n:25}},
+ {name:"Collectionneur",rule:{type:"xp",n:500}},
+ {name:"Club niveau 30",rule:{type:"level",n:30}}
+];
+const EXTRA_BADGE_DEFS=[
+ ["quick1",0,"✦",{type:"answers",n:1}],["quick5",1,"🔥",{type:"answers",n:5}],["quick10",2,"⚡",{type:"answers",n:10}],["quick25",3,"🌱",{type:"answers",n:25}],["quick50",4,"📘",{type:"answers",n:50}],
+ ["correct1",5,"✓",{type:"correct",n:1}],["correct5",6,"🎯",{type:"correct",n:5}],["correct10",7,"🏅",{type:"correct",n:10}],["correct25",8,"💠",{type:"correct",n:25}],
+ ["sessions2",9,"Ⅱ",{type:"sessions",n:2}],["sessions4",10,"Ⅳ",{type:"sessions",n:4}],["sessions8",11,"Ⅷ",{type:"sessions",n:8}],
+ ["grammar1",12,"文",{type:"subjectSessions",subject:"grammar",n:1}],["vocab1",13,"語",{type:"subjectSessions",subject:"vocabulary",n:1}],["kanji1",14,"漢",{type:"subjectSessions",subject:"kanji",n:1}],["theme1",15,"本",{type:"subjectSessions",subject:"theme",n:1}],
+ ["grammar5",16,"📚",{type:"subjectSessions",subject:"grammar",n:5}],["vocab5",17,"🗂️",{type:"subjectSessions",subject:"vocabulary",n:5}],["kanji5",18,"🈶",{type:"subjectSessions",subject:"kanji",n:5}],["theme5",19,"📖",{type:"subjectSessions",subject:"theme",n:5}],
+ ["theme10",20,"📙",{type:"subjectAnswers",subject:"theme",n:10}],["kanji10",21,"✍️",{type:"subjectAnswers",subject:"kanji",n:10}],["vocab10",22,"🔤",{type:"subjectAnswers",subject:"vocabulary",n:10}],["grammar50",23,"📝",{type:"subjectAnswers",subject:"grammar",n:50}],
+ ["classic1",24,"📖",{type:"mode",mode:"classic",n:1}],["vocabGame1",25,"🎴",{type:"mode",mode:"vocab-game",n:1}],["perfect3",26,"💎",{type:"perfect",n:3}],
+ ["days1",27,"☀️",{type:"days",n:1}],["days2",28,"🌤️",{type:"days",n:2}],["days5",29,"🌞",{type:"days",n:5}],
+ ["xp100",30,"✨",{type:"xp",n:100}],["xp250",31,"🔋",{type:"xp",n:250}],["xp1000",0,"💫",{type:"xp",n:1000}],
+ ["level4",1,"⬆️",{type:"level",n:4}],["level6",2,"🪜",{type:"level",n:6}],["level8",3,"⭐",{type:"level",n:8}],["level12",4,"👑",{type:"level",n:12}],["level25",5,"🏆",{type:"level",n:25}],
+ ["oneSession50",6,"🚀",{type:"sessionQuestions",n:50}],["oneSession100",7,"💯",{type:"sessionQuestions",n:100}],
+ ["dailyChallenge1",8,"🌅",{type:"daily",n:1}],["allSubjects1",9,"🧭",{type:"allSubjects",n:1}]
+];
+function extraRewardStats(){
+ const sessions=typeof allSessions==="function"?allSessions():completedSessions(),active=sessions.filter(s=>Object.keys(s.answers||{}).length>0),done=active.filter(s=>s.completed);
+ const answers=active.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0);
+ const correct=active.reduce((n,s)=>{
+  const bank=typeof sessionQuizBank==="function"?(sessionQuizBank(s).questions||[]):[];
+  const order=s.order||[];
+  return n+Object.entries(s.answers||{}).reduce((sum,[position,value])=>{const q=bank[order[Number(position)]];return sum+(q&&Number(value)>=0&&Number(value)===Number(q.answer)?1:0);},0);
+ },0);
+ const subjectMatch=(session,subject)=>{
+  const id=String(session.subjectId||"grammar-n2");
+  if(subject==="theme")return id.startsWith("theme-betsu-");
+  if(subject==="kanji")return id==="kanji"||id==="theme-betsu-kanji";
+  if(subject==="vocabulary")return id==="vocabulary"||id==="theme-betsu-vocab";
+  return id==="grammar-n2"||id==="grammar"||(!session.subjectId&&!isVocabularyQuestion((sessionQuizBank(session).questions||[])[0]||{}));
+ };
+ const subjectSessions={},subjectAnswers={};
+ ["grammar","vocabulary","kanji","theme"].forEach(subject=>{
+  const subset=active.filter(session=>subjectMatch(session,subject));
+  subjectSessions[subject]=subset.length;
+  subjectAnswers[subject]=subset.reduce((n,session)=>n+Object.keys(session.answers||{}).length,0);
+ });
+ const modeSessions={};
+ ["classic","boss","survival","smart","timed","vocab-game"].forEach(mode=>modeSessions[mode]=active.filter(session=>(session.mode||"classic")===mode).length);
+ const days=new Set(done.map(s=>localDateKey(new Date(s.createdAt||s.updatedAt||Date.now()))));
+ const perfect=done.filter(session=>{
+  const count=Object.keys(session.answers||{}).length;
+  return count>=10&&correctForSession(session)===count;
+ }).length;
+ const today=localDateKey(new Date());
+ let streak=0,date=new Date();
+ while(days.has(localDateKey(date))){streak++;date.setDate(date.getDate()-1);}
+ return {sessions:done.length,answers,correct,xp:Number(player.xp||0),level:playerLevel().level,subjectSessions,subjectAnswers,modeSessions,days:days.size,streak,perfect,maxSessionAnswers:active.reduce((m,s)=>Math.max(m,Object.keys(s.answers||{}).length),0),daily:player.dailyMissionRewardDate===today?1:0,allSubjects:["grammar","vocabulary","kanji","theme"].every(subject=>subjectSessions[subject]>0)?1:0};
+}
+function correctForSession(session){
+ const bank=typeof sessionQuizBank==="function"?(sessionQuizBank(session).questions||[]):[],order=session.order||[];
+ return Object.entries(session.answers||{}).reduce((n,[position,value])=>{const q=bank[order[Number(position)]];return n+(q&&Number(value)>=0&&Number(value)===Number(q.answer)?1:0);},0);
+}
+function extraRuleMet(stats,rule){
+ switch(rule.type){
+  case "answers":return stats.answers>=rule.n;
+  case "correct":return stats.correct>=rule.n;
+  case "sessions":return stats.sessions>=rule.n;
+  case "xp":return stats.xp>=rule.n;
+  case "level":return stats.level>=rule.n;
+  case "days":return stats.days>=rule.n;
+  case "subjectSessions":return stats.subjectSessions[rule.subject]>=rule.n;
+  case "subjectAnswers":return stats.subjectAnswers[rule.subject]>=rule.n;
+  case "mode":return stats.modeSessions[rule.mode]>=rule.n;
+  case "perfect":return stats.perfect>=rule.n;
+  case "sessionQuestions":return stats.maxSessionAnswers>=rule.n;
+  case "daily":return stats.daily>=1;
+  case "allSubjects":return stats.allSubjects>=1;
+  default:return false;
+ }
+}
+function extraRewardDescription(rule,lang){
+ const copy=EXTRA_REWARD_COPY[lang]||EXTRA_REWARD_COPY.en;
+ let template=copy[rule.type]||copy.answers;
+ const subject=rule.subject?copy.subjects[rule.subject]:(rule.mode?copy.modes[rule.mode]:"");
+ return template.replace("{n}",String(rule.n||"")).replace("{subject}",subject||"");
+}
+const baseAchievementList=achievementList;
+achievementList=function(){
+ const stats=extraRewardStats();
+ const extras=EXTRA_BADGE_DEFS.map(([id,nameIndex,icon,rule])=>({id:"extra-"+id,name:"Badge · "+EXTRA_TITLE_DEFS[nameIndex].name,desc:extraRewardDescription(rule,"fr"),ok:extraRuleMet(stats,rule),icon,extraNameIndex:nameIndex,extraRule:rule}));
+ return baseAchievementList().concat(extras);
+};
+window.getAchievementListV2=achievementList;
+const baseHonoraryTitles=honoraryTitles;
+honoraryTitles=function(){
+ const stats=extraRewardStats(),ornaments=["✧","火","水","木","金","土","風","雲","月","星","花","波","光","羽","鏡","宝"];
+ const base=baseHonoraryTitles();
+ const extras=EXTRA_TITLE_DEFS.map((item,index)=>({name:item.name,desc:extraRewardDescription(item.rule,"fr"),displayName:(EXTRA_TITLE_NAMES[state.lang]||EXTRA_TITLE_NAMES.en)[index]||item.name,displayDesc:extraRewardDescription(item.rule,state.lang),ok:extraRuleMet(stats,item.rule),style:"title-style-"+((base.length+index)%12),ornament:ornaments[index%ornaments.length],index:base.length+index}));
+ return base.concat(extras);
+};
+const baseLocalizedBadge=localizedBadge;
+localizedBadge=function(badge){
+ if(badge.extraNameIndex==null)return baseLocalizedBadge(badge);
+ const lang=state.lang||"en",copy=EXTRA_REWARD_COPY[lang]||EXTRA_REWARD_COPY.en,names=EXTRA_TITLE_NAMES[lang]||EXTRA_TITLE_NAMES.en;
+ const name=copy.prefix+" · "+(names[badge.extraNameIndex]||EXTRA_TITLE_NAMES.en[badge.extraNameIndex]);
+ const desc=extraRewardDescription(badge.extraRule,lang);
+ return {...badge,name,displayName:name,desc,displayDesc:desc};
+};
+
 function renderProfile(){
  const level=playerLevel();
  $("profile-heading").textContent="Fiche personnage";$("profile-intro").textContent="Ton personnage, tes récompenses et tes titres.";
