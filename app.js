@@ -793,7 +793,11 @@ function answer(choice){
   if(Object.prototype.hasOwnProperty.call(state.answers,state.index))return;
   const selected=Number(choice);
   if(!Number.isInteger(selected)||selected< -1||selected>3)return;
-  state.answers[state.index]=selected;saveSession();showAnswer(selected,false);
+  state.answers[state.index]=selected;
+  if(window.collectiveSync&&typeof window.collectiveSync.recordAnswer==="function"){
+    void window.collectiveSync.recordAnswer(current(),selected,state);
+  }
+  saveSession();showAnswer(selected,false);
 }
 
 const PANDA_EXTRA={
@@ -1496,6 +1500,9 @@ function finish(){
   if(state.completed)return;
   state.completed=true;state.paused=false;
   const result=calculateResults();state.result=result;
+  if(window.collectiveSync&&typeof window.collectiveSync.recordSession==="function"){
+    void window.collectiveSync.recordSession(state,result);
+  }
   saveSession();grantSessionRewards();renderResult(result);screen("result");
 }
 function showProgressResults(){
