@@ -66,7 +66,7 @@ out.push({type:"choice",prompt:source.sentence.replace(target,"（　）"),label
 });
 return shuffle(out);
 }
-return shuffle(D.kanji.filter(x=>x[0]===chapter).map(k=>({type:"text",prompt:k[1],answer:k[2],label:L().kanjiPrompt,group:k[3]})));
+return shuffle(D.kanji.filter(x=>x[0]===chapter).map(k=>({type:"text",prompt:k[1],answer:k[2],label:"",group:k[3]})));
 }
 function begin(){questions=makeQuestions();pos=0;correct=0;checked=false;$("theme-practice-panel").classList.remove("hidden");$("theme-chapter-panel").classList.add("hidden");render();}
 function render(){const q=questions[pos];if(!q){finish();return;}checked=false;$("theme-question-count").textContent=L().progress+" "+(pos+1)+" / "+questions.length;$("theme-question-type").textContent=category==="kanji"?(q.group==="A"?L().A:L().B):category==="vocab"?"新しい言葉":"使いましょう";$("theme-progress-fill").style.width=(pos/questions.length*100)+"%";$("theme-question-prompt").textContent=q.prompt;$("theme-question-extra").textContent=q.label;$("theme-feedback").className="feedback hidden";$("theme-feedback").textContent="";$("theme-next").classList.add("hidden");$("theme-check").classList.remove("hidden");$("theme-check").textContent=L().check;
