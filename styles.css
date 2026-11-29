@@ -1608,3 +1608,107 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .collective-weak-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3285ff,#e4c36e)}
 .collective-screen .sticky-actions{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:700px){.collective-launch-panel{align-items:flex-start;flex-direction:column;padding:17px}.collective-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.collective-stats article{padding:13px}.collective-panel{padding:16px}}
+
+
+/* Dark electric-blue character sheet, matching the home player card. */
+.personalized-mode #screen-profile>.section-heading .eyebrow{color:#83baff}
+.personalized-mode #screen-profile #profile-heading{color:#f2f6ff}
+.personalized-mode #screen-profile #profile-intro{color:#aebfda}
+.personalized-mode #screen-profile .character-hero{
+ border-color:rgba(112,174,255,.34);
+ background:
+  radial-gradient(circle at 8% 0%,rgba(50,133,255,.28),transparent 38%),
+  radial-gradient(circle at 92% 100%,rgba(48,117,220,.18),transparent 34%),
+  linear-gradient(135deg,#122344 0%,#0c1930 58%,#080f20 100%);
+ box-shadow:0 16px 38px rgba(8,20,42,.2),inset 0 1px 0 rgba(255,255,255,.09);
+}
+.personalized-mode #screen-profile .character-hero:before{
+ border-color:rgba(125,186,255,.2);
+ box-shadow:0 0 0 16px rgba(125,186,255,.035),0 0 0 34px rgba(125,186,255,.025);
+}
+.personalized-mode #screen-profile .character-hero-kicker{color:#83baff}
+.personalized-mode #screen-profile .profile-card{
+ border-color:rgba(112,174,255,.28);
+ background:linear-gradient(135deg,rgba(34,65,111,.72),rgba(13,28,52,.86));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 22px rgba(0,0,0,.16);
+}
+.personalized-mode #screen-profile .pixel-avatar{
+ border:1px solid rgba(126,184,255,.55);
+ background:linear-gradient(145deg,#244b86,#10213e);
+ box-shadow:0 0 0 5px rgba(89,155,255,.08),0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.personalized-mode #screen-profile .pixel-avatar .avatar-3d{
+ background:radial-gradient(circle at 32% 22%,#456da5 0,#244575 62%,#142a4b 100%);
+ box-shadow:inset 0 2px 8px rgba(255,255,255,.22),inset 0 -5px 12px rgba(4,13,29,.22);
+}
+.personalized-mode #screen-profile .profile-identity-kicker{color:#83baff}
+.personalized-mode #screen-profile .profile-identity h2{color:#f2f6ff}
+.personalized-mode #screen-profile .profile-identity p{
+ border-color:rgba(225,190,112,.58);
+ background:linear-gradient(110deg,rgba(255,238,190,.18),rgba(159,119,48,.24));
+ color:#f3d58f;
+}
+.personalized-mode #screen-profile .profile-identity>strong{color:#8fc4ff}
+.personalized-mode #screen-profile .profile-identity small{color:#aebfda}
+.personalized-mode #screen-profile .xp-track{background:rgba(255,255,255,.12)}
+.personalized-mode #screen-profile .xp-track i{background:linear-gradient(90deg,#2878f0,#65b4ff);box-shadow:0 0 12px rgba(66,151,255,.38)}
+.personalized-mode #screen-profile .featured-title-card{
+ border-color:#c9a85d;
+ background:linear-gradient(115deg,#fff4d2 0%,#f0d99f 45%,#fff9e9 100%);
+ box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 1px 0 #fff;
+}
+.personalized-mode #screen-profile .profile-collapsible{
+ border-color:rgba(112,174,255,.25);
+ background:linear-gradient(145deg,rgba(26,52,91,.84),rgba(10,22,42,.96));
+ box-shadow:0 10px 26px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.personalized-mode #screen-profile .profile-collapsible-summary h2{color:#f0f5ff}
+.personalized-mode #screen-profile .profile-reward-count{border-color:rgba(125,178,255,.3);background:rgba(54,100,161,.28);color:#b9d8ff}
+.personalized-mode #screen-profile .profile-collapse-icon{background:rgba(51,111,190,.25);color:#9ac9ff}
+.personalized-mode #screen-profile .badge-panel-hint,
+.personalized-mode #screen-profile .title-honors-intro{color:#aebfda}
+.personalized-mode #screen-profile .achievement{
+ border-color:rgba(120,169,235,.2);
+ background:linear-gradient(145deg,rgba(37,68,112,.72),rgba(15,29,52,.92));
+}
+.personalized-mode #screen-profile .achievement strong{color:#edf4ff}
+.personalized-mode #screen-profile .achievement small{color:#aebfda}
+.personalized-mode #screen-profile .achievement .achievement-icon{
+ border-color:rgba(125,178,255,.28);
+ background:linear-gradient(145deg,rgba(63,111,174,.5),rgba(22,43,75,.8));
+ color:#a9d0ff;
+}
+.personalized-mode #screen-profile .achievement.pinned{
+ border-color:#c9a85d;
+ background:linear-gradient(145deg,rgba(103,80,37,.48),rgba(29,37,54,.94));
+}
+.personalized-mode #screen-profile .achievement.pinned .achievement-pin-state{color:#f0d18a}
+.personalized-mode #screen-profile .title-honors-panel{
+ border-color:rgba(201,168,93,.55);
+ background:linear-gradient(145deg,rgba(37,57,87,.96),rgba(13,26,47,.98));
+}
+.personalized-mode #screen-profile .title-honors-panel:before{background:linear-gradient(#f3d995,#a47a2e,#f3d995)}
+.personalized-mode #screen-profile .title-honors-panel .profile-collapsible-summary h2{color:#f3d995}
+.personalized-mode #screen-profile .title-honors-panel .profile-collapse-icon{background:rgba(201,168,93,.18);color:#f3d995}
+.personalized-mode #screen-profile .title-chip{
+ border-color:rgba(201,168,93,.42);
+ background:linear-gradient(145deg,rgba(255,246,218,.12),rgba(20,37,62,.96));
+ color:#f0dcae;
+}
+.personalized-mode #screen-profile .title-chip-copy strong{color:#fff2ce}
+.personalized-mode #screen-profile .title-chip-copy small{color:#d2c29d}
+.personalized-mode #screen-profile .title-chip-state{color:#e8c875}
+.personalized-mode #screen-profile .title-chip .title-chip-mark{
+ border-color:rgba(201,168,93,.62);
+ background:linear-gradient(145deg,#fff4d1,#d7b66d);
+ color:#795a20;
+}
+.personalized-mode #screen-profile .title-chip.selected{
+ border-color:#f0d18a;
+ background:linear-gradient(145deg,rgba(118,91,42,.42),rgba(22,39,64,.98));
+ box-shadow:inset 0 0 0 1px rgba(255,241,202,.18),0 6px 18px rgba(0,0,0,.16);
+}
+@media(max-width:580px){
+ .personalized-mode #screen-profile .character-hero{padding:12px}
+ .personalized-mode #screen-profile .profile-card{padding:12px}
+}
