@@ -301,7 +301,7 @@ if(localStorage.getItem(LANGUAGE_PREF_KEY)&&LANGS.includes(localStorage.getItem(
 else state.lang="fr";
 translateUi();renderSettingsValues();updateAvatar();
 const firstScreen=!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language":(!player.setupComplete?"onboarding-intro":"dashboard");
-screen(firstScreen);
+// Initial screen selection is deferred until all onboarding constants are initialized.
 
 function achievementList(){
  const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0);
@@ -433,7 +433,8 @@ function renderProfile(){
  const floating=document.getElementById("floating-player-avatar");if(floating){const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];floating.textContent=avatar.emoji;}
 }
 window.renderProfileV2=renderProfile;
-applyOnboardingTranslations();
+// Safe to select the initial screen now: all translation constants are initialized.
+screen(firstScreen);
 
 
 /* V2 interactions: mode explainer, countdown, player avatar and stats shortcut */
