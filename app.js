@@ -12,6 +12,9 @@ function isVocabularyQuestion(question){
  return !!(question&&question.week!=null&&question.day!=null&&/^w[1-3]d\d+_/.test(String(question.id||"")));
 }
 const MIXED_SUBJECT_LABELS={fr:"Mix complet",en:"Full mix",vi:"Trộn toàn bộ","zh-CN":"全部混合","zh-TW":"全部混合",ko:"전체 혼합",es:"Mezcla completa",it:"Mix completo",ne:"सबै मिश्रण",my:"အားလုံးရောနှော",be:"Усе разам"};
+const MIXED_RESULT_LABELS={fr:"Bilan du Boss",en:"Boss results",vi:"Kết quả Boss","zh-CN":"Boss 测验结果","zh-TW":"Boss 測驗結果",ko:"Boss 결과",es:"Resultados del Boss",it:"Risultati Boss",ne:"Boss नतिजा",my:"Boss ရလဒ်များ",be:"Вынікі Boss"};
+const MIXED_RESTART_LABELS={fr:"Recommencer le Boss",en:"Retry Boss",vi:"Chơi lại Boss","zh-CN":"重新挑战 Boss","zh-TW":"重新挑戰 Boss",ko:"Boss 다시 도전",es:"Repetir Boss",it:"Riprova Boss",ne:"Boss फेरि खेल्नुहोस्",my:"Boss ပြန်ကစားရန်",be:"Прайсці Boss зноў"};
+const MIXED_CHAPTER_HEADINGS={fr:"Résultats par chapitre et semaine",en:"Results by chapter and week",vi:"Kết quả theo bài và tuần","zh-CN":"按章节和周统计","zh-TW":"依章節與週次統計",ko:"챕터 및 주차별 결과",es:"Resultados por capítulo y semana",it:"Risultati per capitolo e settimana",ne:"अध्याय र हप्ताअनुसार नतिजा",my:"အခန်းနှင့် အပတ်အလိုက် ရလဒ်များ",be:"Вынікі па раздзелах і тыднях"};
 
 const LANGS=["vi","zh-CN","zh-TW","ko","es","it","ne","my","fr","en","be"];
 const UI={
@@ -1393,9 +1396,10 @@ function calculateResults(){
 function renderResult(result){
   const partial=!state.completed;
   $("result-page-eyebrow").textContent=partial?t("progressReviewEyebrow"):t("finished");
-  $("result-page-title").textContent=state.subjectId==="mixed"?"Bilan du Boss":state.subjectId==="vocabulary"?(partial?"Bilan provisoire du vocabulaire":"Bilan du vocabulaire"):(partial?t("progressReviewTitle"):t("resultTitle"));
-  const chapterHeading=document.querySelector("#screen-result .result-panel h2");if(chapterHeading&&state.subjectId==="vocabulary")chapterHeading.textContent="Résultats par semaine";else if(chapterHeading&&state.subjectId==="mixed")chapterHeading.textContent="Résultats par chapitre et semaine";
+  $("result-page-title").textContent=state.subjectId==="mixed"?(MIXED_RESULT_LABELS[state.lang]||MIXED_RESULT_LABELS.fr):state.subjectId==="vocabulary"?(partial?"Bilan provisoire du vocabulaire":"Bilan du vocabulaire"):(partial?t("progressReviewTitle"):t("resultTitle"));
+  const chapterHeading=document.querySelector("#screen-result .result-panel h2");if(chapterHeading&&state.subjectId==="vocabulary")chapterHeading.textContent="Résultats par semaine";else if(chapterHeading&&state.subjectId==="mixed")chapterHeading.textContent=MIXED_CHAPTER_HEADINGS[state.lang]||MIXED_CHAPTER_HEADINGS.fr;
   if(state.subjectId==="vocabulary")$("result-restart").textContent=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].restart)||"Recommencer la session";
+  if(state.subjectId==="mixed")$("result-restart").textContent=MIXED_RESTART_LABELS[state.lang]||MIXED_RESTART_LABELS.fr;
   $("final-score").textContent=state.completed?result.score+"/"+result.answered:result.score+"/"+result.answered;
   $("fifty-total").textContent=result.fifties||0;
   $("completed-total").textContent=result.answered;
