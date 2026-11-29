@@ -444,6 +444,39 @@ window.themeBetsuBridge={
  }
 };
 
+
+const kanjiSyncedAnswers=new Set(),kanjiSyncedSessions=new Set();
+function syncKanjiStudyRecord(record){
+ const session=kanjiRecordAsSession(record);if(!session)return;
+ const sessions=loadSessions(),index=sessions.findIndex(item=>item.sessionId===session.sessionId);
+ if(index>=0)sessions[index]=session;else sessions.unshift(session);
+ try{localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.slice(0,40)));}catch(error){}
+ mistakeNotebookItemsCache=null;
+ renderSaves();
+ if($("screen-progress")?.classList.contains("active"))renderProgress();
+ if($("screen-mistakes")?.classList.contains("active"))renderMistakeNotebook(true);
+ if($("screen-dashboard")?.classList.contains("active"))renderDashboard();
+ const sync=window.collectiveSync;
+ if(sync&&sync.ready)Promise.resolve(sync.ready).then(async ready=>{
+  if(!ready)return;
+  for(const [position,selected] of Object.entries(session.answers||{})){
+   const syncKey=session.sessionId+":"+position;if(kanjiSyncedAnswers.has(syncKey))continue;
+   const question=session.kanjiQuestionBank[Number(position)];if(!question)continue;
+   kanjiSyncedAnswers.add(syncKey);
+   const saved=await sync.recordAnswer(question,selected,{sessionId:session.sessionId,subjectId:"kanji"});
+   if(!saved)kanjiSyncedAnswers.delete(syncKey);
+  }
+  if(session.completed&&!kanjiSyncedSessions.has(session.sessionId)){
+   kanjiSyncedSessions.add(session.sessionId);
+   const result=sessionSnapshot(session);
+   const saved=await sync.recordSession({sessionId:session.sessionId,subjectId:"kanji"},{answered:result.answered,score:result.score});
+   if(!saved)kanjiSyncedSessions.delete(session.sessionId);
+  }
+ }).catch(error=>console.warn("[Kanji collective sync]",error));
+}
+window.kanjiStudyBridge={save:syncKanjiStudyRecord};
+window.addEventListener("kanji-study-session-saved",event=>syncKanjiStudyRecord(event.detail));
+
 function completedSessions(){return allSessions().filter(s=>s.completed&&s.result&&s.experienceMode!=="classic");}
 function smartUnlocked(){return collectMistakeNotebook(false).filter(item=>item.count>=2).length>=3;}
 function smartTopicKey(session,question){
