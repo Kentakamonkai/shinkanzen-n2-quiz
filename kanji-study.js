@@ -46,7 +46,7 @@
   if(trailing&&reading.endsWith(trailing))reading=reading.slice(0,-trailing.length);
   return {start:match.index,end:match.index+match[0].length,surface:match[0],kana:reading+match[0].slice(core.length)};
  }
- function exampleContainsWord(x){const target=targetInExample(x);return !!(target&&target.surface===String(x.word||"").replace(/〜/g,"").replace(/\(お\)/g,""))}
+ function exampleContainsWord(x){if(!x.example)return true;const target=targetInExample(x);return !!(target&&target.surface===String(x.word||"").replace(/〜/g,"").replace(/\(お\)/g,""))}
  function put(x,r){const p=load();p[key(x)]=r;localStorage.setItem(STORE,JSON.stringify(p))}
  function range(i){return i===0?rows().filter(x=>x.step===1):rows().filter(x=>x.step===2&&x.number>=(i-1)*50+1&&x.number<=i*50)}
  function home(){
