@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261129-mobile-player-badges1">
+<link rel="stylesheet" href="styles.css?v=20261129-mistake-notebook1">
 </head>
 <body>
 <div class="grain"></div>
@@ -116,6 +116,7 @@
       <button id="dashboard-progress-btn" class="profile-detail-btn progress-prominent-btn" type="button">Progression et stats <b>↗</b></button>
       <button id="dashboard-sessions-btn" class="profile-detail-btn sessions-shortcut-btn" type="button">Sessions enregistrées <b>▤</b></button>
       <button id="dashboard-countdown-btn" class="profile-detail-btn countdown-shortcut-btn" type="button">Compte à rebours <b>◷</b></button>
+      <button id="dashboard-mistakes-btn" class="profile-detail-btn mistakes-shortcut-btn" type="button"><span>Erreurs</span><b>↗</b></button>
     </div>
   </section>
   <section class="revision-section"><div class="dashboard-section-heading"><div><p class="eyebrow" data-onboarding="studyLabel">STUDY ZONE</p><h2 data-onboarding="revisionTitle">Révisions</h2></div><span data-onboarding="revisionSub">期末テスト</span></div>
@@ -160,6 +161,28 @@
   <div id="sessions-list" class="save-list sessions-page-list"></div>
   <div class="sticky-actions"><button id="sessions-back" class="secondary-btn" type="button">Retour</button></div>
 </section>
+<section id="screen-mistakes" class="screen app-page mistake-notebook-screen">
+  <div class="section-heading mistake-notebook-heading">
+    <p class="eyebrow" id="mistake-notebook-eyebrow">TON CARNET DE RÉVISION</p>
+    <h1 id="mistake-notebook-title">Mes erreurs</h1>
+    <p class="muted" id="mistake-notebook-intro">Retrouve les notions, kanji et mots qui t’ont posé problème.</p>
+  </div>
+  <div class="mistake-notebook-overview">
+    <article><span data-mistake-topic-head>À revoir</span><strong id="mistake-notebook-topic-count">0</strong><small data-mistake-topic-label>notions à revoir</small></article>
+    <article><span data-mistake-error-head>Erreurs cumulées</span><strong id="mistake-notebook-error-count">0</strong><small data-mistake-error-label>erreurs</small></article>
+  </div>
+  <div class="mistake-notebook-toolbar">
+    <label class="mistake-notebook-search-wrap"><span aria-hidden="true">⌕</span><input id="mistake-notebook-search" type="search" placeholder="Rechercher une notion, un kanji ou un mot…" autocomplete="off"></label>
+    <div id="mistake-notebook-filters" class="mistake-notebook-filters" role="group" aria-label="Filtrer les erreurs">
+      <button type="button" data-mistake-filter="all" class="active" aria-pressed="true">Tout</button>
+      <button type="button" data-mistake-filter="grammar" aria-pressed="false">Grammaire</button>
+      <button type="button" data-mistake-filter="kanji" aria-pressed="false">Kanji</button>
+      <button type="button" data-mistake-filter="vocabulary" aria-pressed="false">Vocabulaire</button>
+    </div>
+  </div>
+  <div id="mistake-notebook-list" class="mistake-notebook-list" aria-live="polite"></div>
+  <div class="sticky-actions"><button id="mistakes-back" class="secondary-btn" type="button">Retour à l’accueil</button></div>
+</section>
 <section id="screen-countdown" class="screen app-page countdown-screen">
   <div class="countdown-orbit orbit-one"></div><div class="countdown-orbit orbit-two"></div>
   <div class="countdown-content">
@@ -197,6 +220,7 @@
   <button data-screen="training"><span>文</span><small>Training</small></button>
   <button data-screen="sessions"><span>▤</span><small>Sessions</small></button>
   <button data-screen="progress"><span>↗</span><small>Stats</small></button>
+  <button data-screen="mistakes"><span>✎</span><small data-mistake-nav>Erreurs</small></button>
   <button data-screen="profile"><span>◉</span><small>Personnage</small></button>
 </nav>
 <section id="screen-settings" class="screen settings-screen">
@@ -387,7 +411,7 @@
 <script src="vocabulary-week3-day6.js?v=20261129-vocab1"></script>
 <script src="question-translations.js?v=20261129-v7"></script>
 <script src="question-explanations.js?v=20261129-v7"></script>
-<script src="app.js?v=20261129-initfix2"></script>
+<script src="app.js?v=20261129-mistake-notebook1"></script>
 <script src="vocabulary-definitions.js?v=20261129-definitions1"></script>
 <script src="vocabulary-bridge.js?v=20261129-ui1"></script>
 <script src="onboarding.js?v=20261129-initfix2"></script>

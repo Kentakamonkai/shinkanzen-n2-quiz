@@ -342,7 +342,7 @@ function addExperience(amount){
 function allSessions(){return loadSessions();}
 function completedSessions(){return allSessions().filter(s=>s.completed&&s.result&&s.experienceMode!=="classic");}
 function smartUnlocked(){const sessions=completedSessions();return sessions.length>=3&&sessions.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0)>=30;}
-function getWeakGrammar(){const counts={};completedSessions().forEach(s=>(s.result?.errors||[]).forEach(e=>counts[e.id]=(counts[e.id]||0)+e.count));return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);}
+function getWeakGrammar(){return collectMistakeNotebook(true).filter(item=>item.type==="grammar").sort((a,b)=>b.count-a.count).slice(0,5).map(item=>item.id);}
 function localDateKey(date){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");}
 function renderDashboard(){
  const today=localDateKey(new Date()),sessions=allSessions().filter(s=>s.experienceMode!=="classic"&&s.createdAt&&localDateKey(new Date(s.createdAt))===today);
@@ -350,14 +350,95 @@ function renderDashboard(){
  // Récompense le défi des 10 réponses une seule fois par jour, dans la limite quotidienne.
  if(goal>=10&&player.dailyMissionRewardDate!==today){player.dailyMissionRewardAmount=addExperience(20);player.dailyMissionRewardDate=today;savePlayer();}
  
- const level=playerLevel();$("dashboard-greeting").textContent=player.name||"Player";const honor=$("dashboard-honorary-title");if(honor)honor.textContent=player.title||"Débutant";$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
+ const level=playerLevel();$("dashboard-greeting").textContent=player.name||"Player";const honor=$("dashboard-honorary-title");if(honor)honor.textContent=player.title||"Débutant";const notebookButton=$("dashboard-mistakes-btn"),notebookCopy=MISTAKE_NOTEBOOK_COPY[state.lang]||MISTAKE_NOTEBOOK_COPY.fr;if(notebookButton){const label=notebookButton.querySelector("span");if(label)label.textContent=notebookCopy.nav;}document.querySelectorAll("[data-mistake-nav]").forEach(node=>node.textContent=notebookCopy.nav);$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
  $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?(player.dailyMissionRewardAmount>0?"Défi terminé · +"+player.dailyMissionRewardAmount+" XP gagnés":"Défi terminé."):"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
 }
 function renderTraining(){const lock=$("smart-lock"),desc=$("smart-mode-description");if(lock)lock.textContent=smartUnlocked()?"›":"🔒";if(desc)desc.textContent=smartUnlocked()?"Tes notions les moins maîtrisées, sélectionnées à partir de tes sessions.":"Débloqué après 3 sessions terminées et 30 réponses.";}
+function sessionQuizBank(session){
+ if(session.subjectId==="boss-mix")return BOSS_QUIZ_DATA;
+ if(session.subjectId==="vocabulary")return window.VOCABULARY_QUIZ_DATA||DATA;
+ if(session.subjectId==="kanji"&&window.KANJI_QUIZ_DATA)return window.KANJI_QUIZ_DATA;
+ return window.GRAMMAR_QUIZ_DATA||DATA;
+}
 function sessionSnapshot(session){
  const previous=state,previousBank=window.ACTIVE_QUIZ_DATA;
- try{state={...session};window.ACTIVE_QUIZ_DATA=session.subjectId==="boss-mix"?BOSS_QUIZ_DATA:(session.subjectId==="vocabulary"?window.VOCABULARY_QUIZ_DATA:window.GRAMMAR_QUIZ_DATA);return calculateResults();}
+ try{state={...session};window.ACTIVE_QUIZ_DATA=sessionQuizBank(session);return calculateResults();}
  finally{state=previous;window.ACTIVE_QUIZ_DATA=previousBank;}
+}
+function collectMistakeNotebook(completedOnly=false){
+ const grouped=new Map();
+ allSessions().filter(session=>!completedOnly||(session.completed&&session.experienceMode!=="classic")).forEach(session=>{
+  const bank=sessionQuizBank(session),result=sessionSnapshot(session);
+  (result.missed||[]).forEach(missed=>{
+   const question=bank.questions[missed.questionIndex]||{};
+   const isKanji=session.subjectId==="kanji"||question._sourceSubject==="kanji"||question.kind==="kanji"||question.category==="kanji";
+   const isVocab=!isKanji&&(session.subjectId==="vocabulary"||isVocabularyQuestion(question));
+   const type=isKanji?"kanji":(isVocab?"vocabulary":"grammar");
+   const concept=type==="grammar"?(question.grammar||missed.grammar||question.term||question.id||"notion inconnue"):(type==="vocabulary"?(question.term||missed.grammar||question.id||"mot inconnu"):(question.kanji||question.character||question.term||question.id||"kanji inconnu"));
+   const key=type+":"+String(concept).normalize("NFKC").trim().toLocaleLowerCase();
+   let item=grouped.get(key);
+   if(!item){
+    const grammar=type==="grammar"?getGrammar(concept):null;
+    const detail=type==="grammar"?(grammar?.meaning||missed.why||""):(type==="vocabulary"?localizedVocabularyDefinition(question):(question.meaning||question.hint||""));
+    item={key,id:String(concept),type,title:type==="grammar"?(grammar?.name||String(concept)):String(concept),detail,form:grammar?.form||(type==="kanji"?(question.reading||question.kunyomi||question.onyomi||""):""),example:grammar?.example||"",count:0,sessions:new Set(),lastDate:"",lastWrong:null,lastCorrect:null,lastSentence:"",lastWhy:"",occurrences:[]};
+   }
+   item.count++;item.sessions.add(session.sessionId||session.createdAt||"session");
+   const date=session.createdAt||session.updatedAt||"";
+   if(!item.lastDate||new Date(date).getTime()>=new Date(item.lastDate).getTime()){
+    item.lastDate=date;item.lastWrong=missed.wrong;item.lastCorrect=missed.correct;item.lastSentence=missed.sentence||missed.prompt||"";item.lastWhy=missed.why||item.detail;
+   }
+   item.occurrences.push({sessionId:session.sessionId||"",date,wrong:missed.wrong,correct:missed.correct,sentence:missed.sentence||missed.prompt||"",skipped:!!missed.skipped});
+  });
+ });
+ return Array.from(grouped.values()).map(item=>({...item,sessions:item.sessions.size})).sort((a,b)=>b.count-a.count||new Date(b.lastDate||0)-new Date(a.lastDate||0));
+}
+window.getMistakeNotebookData=options=>collectMistakeNotebook(!!(options&&options.completedOnly));
+const MISTAKE_NOTEBOOK_COPY={
+ fr:{nav:"Erreurs",reviewLabel:"À revoir",totalLabel:"Erreurs cumulées",eyebrow:"TON CARNET DE RÉVISION",title:"Mes erreurs",intro:"Retrouve les notions, kanji et mots qui t’ont posé problème. Chaque erreur est conservée ici pour préparer les prochaines révisions.",all:"Tout",grammar:"Grammaire",kanji:"Kanji",vocabulary:"語彙 · Vocabulaire",search:"Rechercher une notion, un kanji ou un mot…",errors:"erreurs",topics:"notions à revoir",emptyTitle:"Aucune erreur pour le moment",emptyText:"Tes réponses incorrectes apparaîtront ici automatiquement après tes sessions.",noResults:"Aucun résultat pour ces filtres.",attempts:"erreurs",sessions:"sessions",meaning:"À retenir",form:"Construction",example:"Exemple",last:"Dernière erreur",wrong:"Ta réponse",correct:"Bonne réponse",skipped:"Question passée",unknown:"Explication non disponible.",back:"Retour à l’accueil",date:"Dernier essai"},
+ en:{nav:"Mistakes",reviewLabel:"To review",totalLabel:"Total mistakes",eyebrow:"YOUR REVIEW NOTEBOOK",title:"My mistakes",intro:"Review the grammar, kanji and vocabulary that gave you trouble. Every mistake is kept here to guide your next study sessions.",all:"All",grammar:"Grammar",kanji:"Kanji",vocabulary:"Vocabulary",search:"Search a topic, kanji or word…",errors:"mistakes",topics:"items to review",emptyTitle:"No mistakes yet",emptyText:"Incorrect answers will appear here automatically after your sessions.",noResults:"No results for these filters.",attempts:"mistakes",sessions:"sessions",meaning:"Key point",form:"Pattern",example:"Example",last:"Latest mistake",wrong:"Your answer",correct:"Correct answer",skipped:"Skipped question",unknown:"Explanation unavailable.",back:"Back to home",date:"Last attempt"},
+ vi:{nav:"Lỗi sai",reviewLabel:"Cần ôn tập",totalLabel:"Tổng số lỗi",eyebrow:"SỔ TAY ÔN TẬP",title:"Lỗi cần xem lại",intro:"Xem lại ngữ pháp, kanji và từ vựng bạn từng trả lời sai. Mọi lỗi đều được lưu để hỗ trợ các buổi ôn tập tiếp theo.",all:"Tất cả",grammar:"Ngữ pháp",kanji:"Kanji",vocabulary:"Từ vựng",search:"Tìm chủ điểm, kanji hoặc từ…",errors:"lỗi",topics:"mục cần ôn",emptyTitle:"Chưa có lỗi nào",emptyText:"Các câu trả lời sai sẽ tự động xuất hiện tại đây sau mỗi buổi học.",noResults:"Không có kết quả phù hợp.",attempts:"lỗi",sessions:"buổi học",meaning:"Điểm cần nhớ",form:"Cấu trúc",example:"Ví dụ",last:"Lỗi gần nhất",wrong:"Câu trả lời của bạn",correct:"Đáp án đúng",skipped:"Đã bỏ qua",unknown:"Chưa có giải thích.",back:"Về trang chủ",date:"Lần gần nhất"},
+ "zh-CN":{nav:"错题",reviewLabel:"待复习",totalLabel:"错误总数",eyebrow:"你的复习笔记",title:"错题整理",intro:"集中查看曾经答错的语法、汉字和词汇，为之后的针对性复习做好准备。",all:"全部",grammar:"语法",kanji:"汉字",vocabulary:"词汇",search:"搜索语法点、汉字或词语…",errors:"次错误",topics:"个待复习项目",emptyTitle:"目前没有错题",emptyText:"每次练习中的错误答案都会自动保存在这里。",noResults:"没有符合筛选条件的结果。",attempts:"次错误",sessions:"次练习",meaning:"重点",form:"接续形式",example:"例句",last:"最近一次错误",wrong:"你的答案",correct:"正确答案",skipped:"已跳过",unknown:"暂无说明。",back:"返回首页",date:"最近练习"},
+ "zh-TW":{nav:"錯題",reviewLabel:"待複習",totalLabel:"錯誤總數",eyebrow:"你的複習筆記",title:"錯題整理",intro:"集中查看曾經答錯的文法、漢字與詞彙，為之後的針對性複習做好準備。",all:"全部",grammar:"文法",kanji:"漢字",vocabulary:"詞彙",search:"搜尋文法項目、漢字或詞語…",errors:"次錯誤",topics:"個待複習項目",emptyTitle:"目前沒有錯題",emptyText:"每次練習中的錯誤答案都會自動保存在這裡。",noResults:"沒有符合篩選條件的結果。",attempts:"次錯誤",sessions:"次練習",meaning:"重點",form:"接續形式",example:"例句",last:"最近一次錯誤",wrong:"你的答案",correct:"正確答案",skipped:"已跳過",unknown:"暫無說明。",back:"返回首頁",date:"最近練習"},
+ ko:{nav:"오답",reviewLabel:"복습할 항목",totalLabel:"전체 오답",eyebrow:"나의 복습 노트",title:"오답 노트",intro:"틀렸던 문법, 한자, 어휘를 한곳에서 확인하고 다음 복습에 활용하세요.",all:"전체",grammar:"문법",kanji:"한자",vocabulary:"어휘",search:"문법 항목, 한자 또는 단어 검색…",errors:"회 오답",topics:"개 복습 항목",emptyTitle:"아직 오답이 없습니다",emptyText:"학습 중 틀린 답은 자동으로 여기에 저장됩니다.",noResults:"검색 결과가 없습니다.",attempts:"회 오답",sessions:"회 학습",meaning:"핵심 내용",form:"접속 형태",example:"예문",last:"최근 오답",wrong:"내 답",correct:"정답",skipped:"건너뜀",unknown:"설명이 없습니다.",back:"홈으로",date:"최근 학습"},
+ es:{nav:"Errores",reviewLabel:"Por repasar",totalLabel:"Errores totales",eyebrow:"TU CUADERNO DE REPASO",title:"Mis errores",intro:"Revisa la gramática, los kanji y el vocabulario que te han resultado difíciles. Cada error queda guardado para orientar tus próximos repasos.",all:"Todo",grammar:"Gramática",kanji:"Kanji",vocabulary:"Vocabulario",search:"Buscar tema, kanji o palabra…",errors:"errores",topics:"elementos por repasar",emptyTitle:"Todavía no hay errores",emptyText:"Tus respuestas incorrectas aparecerán aquí automáticamente después de cada sesión.",noResults:"No hay resultados para estos filtros.",attempts:"errores",sessions:"sesiones",meaning:"Idea clave",form:"Estructura",example:"Ejemplo",last:"Último error",wrong:"Tu respuesta",correct:"Respuesta correcta",skipped:"Pregunta omitida",unknown:"Explicación no disponible.",back:"Volver al inicio",date:"Último intento"},
+ it:{nav:"Errori",reviewLabel:"Da ripassare",totalLabel:"Errori totali",eyebrow:"IL TUO QUADERNO DI RIPASSO",title:"I miei errori",intro:"Rivedi grammatica, kanji e vocaboli che ti hanno messo in difficoltà. Ogni errore viene conservato per guidare i prossimi ripassi.",all:"Tutto",grammar:"Grammatica",kanji:"Kanji",vocabulary:"Vocabolario",search:"Cerca un argomento, un kanji o una parola…",errors:"errori",topics:"elementi da ripassare",emptyTitle:"Nessun errore per ora",emptyText:"Le risposte errate appariranno qui automaticamente dopo le sessioni.",noResults:"Nessun risultato con questi filtri.",attempts:"errori",sessions:"sessioni",meaning:"Punto chiave",form:"Struttura",example:"Esempio",last:"Ultimo errore",wrong:"La tua risposta",correct:"Risposta corretta",skipped:"Domanda saltata",unknown:"Spiegazione non disponibile.",back:"Torna alla home",date:"Ultimo tentativo"},
+ ne:{nav:"गल्ती",reviewLabel:"पुनरावलोकन गर्नुपर्ने",totalLabel:"जम्मा गल्ती",eyebrow:"तपाईंको पुनरावलोकन नोटबुक",title:"मेरा गल्तीहरू",intro:"गल्ती भएका व्याकरण, कान्जी र शब्दावली फेरि हेर्नुहोस्। आगामी अभ्यासलाई लक्षित बनाउन सबै गल्ती यहाँ सुरक्षित हुन्छन्।",all:"सबै",grammar:"व्याकरण",kanji:"कान्जी",vocabulary:"शब्दावली",search:"विषय, कान्जी वा शब्द खोज्नुहोस्…",errors:"गल्ती",topics:"पुनरावलोकनका विषय",emptyTitle:"अहिलेसम्म गल्ती छैन",emptyText:"अभ्यासपछि गलत उत्तरहरू यहाँ स्वतः देखिनेछन्।",noResults:"यी फिल्टरमा कुनै नतिजा छैन।",attempts:"गल्ती",sessions:"सत्र",meaning:"मुख्य कुरा",form:"बनोट",example:"उदाहरण",last:"पछिल्लो गल्ती",wrong:"तपाईंको उत्तर",correct:"सही उत्तर",skipped:"छोडिएको प्रश्न",unknown:"व्याख्या उपलब्ध छैन।",back:"गृहपृष्ठमा फर्कनुहोस्",date:"पछिल्लो प्रयास"},
+ my:{nav:"အမှားများ",reviewLabel:"ပြန်လေ့လာရန်",totalLabel:"အမှားစုစုပေါင်း",eyebrow:"ပြန်လည်လေ့လာရန် မှတ်စု",title:"ကျွန်ုပ်၏ အမှားများ",intro:"မှားခဲ့သော သဒ္ဒါ၊ ကန်ဂျီနှင့် ဝေါဟာရများကို ပြန်လည်ကြည့်ရှုပါ။ နောက်တစ်ကြိမ် လေ့လာမှုအတွက် အမှားတိုင်းကို သိမ်းဆည်းထားသည်။",all:"အားလုံး",grammar:"သဒ္ဒါ",kanji:"ကန်ဂျီ",vocabulary:"ဝေါဟာရ",search:"သဒ္ဒါ၊ ကန်ဂျီ သို့မဟုတ် စကားလုံး ရှာရန်…",errors:"ကြိမ် မှား",topics:"ပြန်လေ့လာရန်",emptyTitle:"အမှားမရှိသေးပါ",emptyText:"လေ့ကျင့်မှုအပြီး မှားသောအဖြေများကို ဤနေရာတွင် အလိုအလျောက် သိမ်းဆည်းမည်။",noResults:"ဤစစ်ထုတ်မှုအတွက် ရလဒ်မရှိပါ။",attempts:"ကြိမ် မှား",sessions:"ကြိမ် လေ့လာ",meaning:"အဓိကအချက်",form:"ပုံစံ",example:"ဥပမာ",last:"နောက်ဆုံးအမှား",wrong:"သင့်အဖြေ",correct:"အဖြေမှန်",skipped:"ကျော်သွားသောမေးခွန်း",unknown:"ရှင်းလင်းချက် မရှိပါ။",back:"ပင်မစာမျက်နှာသို့",date:"နောက်ဆုံးကြိုးစားမှု"},
+ be:{nav:"Памылкі",reviewLabel:"Для паўтарэння",totalLabel:"Усяго памылак",eyebrow:"ТВОЙ СЛОЎНІК ПАМЫЛАК",title:"Мае памылкі",intro:"Паўтарай граматыку, кандзі і лексіку, у якіх дапускаў памылкі. Усе памылкі захоўваюцца для наступных заняткаў.",all:"Усё",grammar:"Граматыка",kanji:"Кандзі",vocabulary:"Лексіка",search:"Пошук тэмы, кандзі або слова…",errors:"памылак",topics:"тэм для паўтарэння",emptyTitle:"Памылак пакуль няма",emptyText:"Няправільныя адказы будуць аўтаматычна з'яўляцца тут пасля заняткаў.",noResults:"Па гэтых фільтрах нічога не знойдзена.",attempts:"памылак",sessions:"заняткаў",meaning:"Галоўнае",form:"Канструкцыя",example:"Прыклад",last:"Апошняя памылка",wrong:"Твой адказ",correct:"Правільны адказ",skipped:"Пытанне прапушчана",unknown:"Тлумачэнне недаступнае.",back:"На галоўную",date:"Апошняя спроба"}
+};
+let mistakeNotebookFilter="all",mistakeNotebookSearch="",mistakeNotebookItemsCache=null;
+function renderMistakeNotebook(refresh=false){
+ const copy=MISTAKE_NOTEBOOK_COPY[state.lang]||MISTAKE_NOTEBOOK_COPY.fr;
+ if(refresh||!mistakeNotebookItemsCache)mistakeNotebookItemsCache=collectMistakeNotebook(false);
+ const items=mistakeNotebookItemsCache;
+ const host=$("mistake-notebook-list"),search=$("mistake-notebook-search");
+ if(!host)return;
+ const setText=(id,value)=>{const node=$(id);if(node)node.textContent=value;};
+ setText("mistake-notebook-eyebrow",copy.eyebrow);setText("mistake-notebook-title",copy.title);setText("mistake-notebook-intro",copy.intro);setText("mistakes-back",copy.back);
+ document.querySelectorAll("[data-mistake-nav]").forEach(node=>node.textContent=copy.nav);
+ const topicHead=document.querySelector("[data-mistake-topic-head]"),errorHead=document.querySelector("[data-mistake-error-head]"),topicLabel=document.querySelector("[data-mistake-topic-label]"),errorLabel=document.querySelector("[data-mistake-error-label]");
+ if(topicHead)topicHead.textContent=copy.reviewLabel;if(errorHead)errorHead.textContent=copy.totalLabel;if(topicLabel)topicLabel.textContent=copy.topics;if(errorLabel)errorLabel.textContent=copy.errors;
+ const filterLabels={all:copy.all,grammar:copy.grammar,kanji:copy.kanji,vocabulary:copy.vocabulary};
+ document.querySelectorAll("[data-mistake-filter]").forEach(button=>{const filter=button.dataset.mistakeFilter;button.textContent=filterLabels[filter]||filter;button.classList.toggle("active",filter===mistakeNotebookFilter);button.setAttribute("aria-pressed",String(filter===mistakeNotebookFilter));});
+ if(search){search.placeholder=copy.search;search.setAttribute("aria-label",copy.search);}
+ const totalErrors=items.reduce((sum,item)=>sum+item.count,0);
+ const topicCount=$("mistake-notebook-topic-count"),errorCount=$("mistake-notebook-error-count");
+ if(topicCount)topicCount.textContent=items.length;
+ if(errorCount)errorCount.textContent=totalErrors;
+ const query=mistakeNotebookSearch.trim().toLocaleLowerCase();
+ const filtered=items.filter(item=>(mistakeNotebookFilter==="all"||item.type===mistakeNotebookFilter)&&(!query||[item.title,item.detail,item.form,item.lastSentence,item.lastWrong,item.lastCorrect].join(" ").toLocaleLowerCase().includes(query)));
+ if(!filtered.length){
+  host.innerHTML=items.length?'<div class="mistake-notebook-empty"><strong>'+escapeHtml(copy.noResults)+'</strong></div>':'<div class="mistake-notebook-empty"><span class="mistake-empty-mark">✓</span><strong>'+escapeHtml(copy.emptyTitle)+'</strong><p>'+escapeHtml(copy.emptyText)+'</p></div>';
+  return;
+ }
+ host.innerHTML=filtered.map((item,index)=>{
+  const typeLabel=filterLabels[item.type]||item.type,wrong=item.lastWrong==null?copy.skipped:item.lastWrong;
+  const date=item.lastDate?new Date(item.lastDate).toLocaleDateString(state.lang==="zh-CN"||state.lang==="zh-TW"?"zh-CN":state.lang):"";
+  const detail=item.detail||copy.unknown;
+  const form=item.form?'<div class="mistake-notebook-form"><small>'+escapeHtml(copy.form)+'</small><code>'+escapeHtml(item.form)+'</code></div>':"";
+  const example=item.lastSentence||item.example;
+  return '<article class="mistake-notebook-card" style="--card-index:'+Math.min(index,12)+'"><div class="mistake-notebook-card-top"><span class="mistake-type-tag '+item.type+'">'+escapeHtml(typeLabel)+'</span><span class="mistake-count-tag">'+item.count+'× '+escapeHtml(copy.attempts)+'</span></div><h2>'+escapeHtml(item.title)+'</h2><p class="mistake-notebook-detail">'+escapeHtml(detail)+'</p>'+form+(example?'<div class="mistake-notebook-example"><small>'+escapeHtml(copy.example)+'</small><p>'+escapeHtml(example)+'</p></div>':"")+'<div class="mistake-notebook-answers">'+(item.lastWrong==null?'<p><small>'+escapeHtml(copy.wrong)+'</small><strong>'+escapeHtml(copy.skipped)+'</strong></p>':'<p><small>'+escapeHtml(copy.wrong)+'</small><strong>'+escapeHtml(item.lastWrong)+'</strong></p>')+'<p><small>'+escapeHtml(copy.correct)+'</small><strong>'+escapeHtml(item.lastCorrect||"—")+'</strong></p></div><footer><span>'+item.sessions+' '+escapeHtml(copy.sessions)+'</span><span>'+escapeHtml(copy.date)+' '+escapeHtml(date)+'</span></footer></article>';
+ }).join("");
 }
 function renderProgress(){
  const rows=allSessions().map(session=>({session,result:sessionSnapshot(session)})).filter(row=>row.result.answered>0);
@@ -469,10 +550,11 @@ function screen(name){
   if(name==="training")renderTraining();
   if(name==="progress")renderProgress();
   if(name==="sessions")renderSaves();
+  if(name==="mistakes")renderMistakeNotebook(true);
   if(name==="profile")renderProfile();
   if(typeof applyOnboardingTranslations==="function")applyOnboardingTranslations();
   document.querySelectorAll("#mobile-nav button").forEach(button=>button.classList.toggle("active",button.dataset.screen===name));
-  const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",getExperienceMode()==="personalized"&&["dashboard","training","sessions","progress","profile","countdown"].includes(name));
+  const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",getExperienceMode()==="personalized"&&["dashboard","training","sessions","progress","mistakes","profile","countdown"].includes(name));
 }
 function translateUi(){
   document.querySelectorAll("[data-feedback-i18n]").forEach(el=>{const key=el.dataset.feedbackI18n;const dict=FEEDBACK_I18N[state.lang]||FEEDBACK_I18N.fr;if(dict&&dict[key])el.textContent=dict[key];});
@@ -519,6 +601,7 @@ function loadSessions(){
 }
 function saveSession(){
   if(!state.sessionId)return;
+  mistakeNotebookItemsCache=null;
   state.updatedAt=new Date().toISOString();
   try{
     const sessions=loadSessions();
@@ -1460,6 +1543,9 @@ $("dashboard-start").addEventListener("click",()=>{
 $("dashboard-training").addEventListener("click",()=>screen("training"));
 $("daily-mission-start").addEventListener("click",()=>screen("training"));
 document.querySelectorAll("#mobile-nav button").forEach(button=>button.addEventListener("click",()=>screen(button.dataset.screen)));
+$("mistakes-back").addEventListener("click",()=>screen("dashboard"));
+$("mistake-notebook-filters").addEventListener("click",event=>{const button=event.target.closest("[data-mistake-filter]");if(!button)return;mistakeNotebookFilter=button.dataset.mistakeFilter;renderMistakeNotebook();});
+$("mistake-notebook-search").addEventListener("input",event=>{mistakeNotebookSearch=event.target.value||"";renderMistakeNotebook();});
 $("training-back").addEventListener("click",()=>screen("dashboard"));
 document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.mode;if(mode==="classic"){state.lang=$("dashboard-language-select").value||"fr";$("language-select").value=state.lang;translateUi();screen("subject");}else startSelectedMode(mode);}));
 $("title-gallery").addEventListener("click",event=>{const button=event.target.closest("[data-title]");if(!button||button.disabled)return;player.title=button.dataset.title;savePlayer();renderProfile();});

@@ -281,6 +281,7 @@ $("avatar-create-confirm").addEventListener("click",()=>{
  player.name=name;player.avatarId=window.selectedAvatarId;player.setupComplete=true;savePlayer();renderDashboard();screen("dashboard");
 });
 $("dashboard-profile-btn").addEventListener("click",()=>screen("profile"));
+$("dashboard-mistakes-btn").addEventListener("click",()=>screen("mistakes"));
 $("settings-language-select").addEventListener("change",event=>{
  const code=event.target.value;if(!LANGS.includes(code))return;
  updateLanguageFlag(code);

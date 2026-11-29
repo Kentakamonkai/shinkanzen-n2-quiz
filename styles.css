@@ -1155,3 +1155,319 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 @media(max-width:680px){
   .dashboard-avatar .avatar-3d .avatar-badge-pin{right:2px;top:2px;width:27px;height:27px;min-width:27px;font-size:15px!important}
 }
+
+
+/* Player identity polish */
+.player-summary-copy h1{
+  font-family:"Playfair Display","Noto Serif JP",serif;
+  font-size:clamp(23px,3.1vw,31px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-.045em;
+  color:#1a2d4b;
+  text-shadow:0 1px 0 rgba(255,255,255,.9);
+  margin:1px 0 8px;
+}
+.dashboard-honorary-title{
+  position:relative;
+  max-width:min(100%,360px);
+  min-height:27px;
+  padding:5px 12px 5px 27px;
+  border:1px solid #d8b96e;
+  border-radius:8px 3px 8px 3px;
+  background:linear-gradient(115deg,#fff9e9 0%,#f2dfb5 52%,#fff6df 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 3px 9px rgba(137,101,36,.12);
+  color:#76551d;
+  font-family:"Playfair Display","Noto Serif JP",serif;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.035em;
+}
+.dashboard-honorary-title:before{
+  content:"✦";
+  position:absolute;
+  left:9px;
+  top:50%;
+  transform:translateY(-52%);
+  color:#b58a3d;
+  font-family:serif;
+  font-size:12px;
+}
+
+/* Mistake notebook */
+.mistake-notebook-screen{padding-bottom:12px}
+.mistake-notebook-heading{margin-bottom:22px}
+.mistake-notebook-heading h1{
+  font-family:"Playfair Display","Noto Serif JP",serif;
+  font-size:clamp(30px,5vw,43px);
+  letter-spacing:-.035em;
+  color:#1d3150;
+}
+.mistake-notebook-overview{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:0 0 18px;
+}
+.mistake-notebook-overview article{
+  display:grid;
+  gap:4px;
+  padding:16px 18px;
+  border:1px solid #e2eaf4;
+  border-radius:16px;
+  background:linear-gradient(145deg,#fff,#f7faff);
+  box-shadow:0 6px 18px rgba(28,55,91,.045);
+}
+.mistake-notebook-overview article span{
+  color:#718199;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.mistake-notebook-overview article strong{
+  color:#203a5f;
+  font-family:"Playfair Display",serif;
+  font-size:30px;
+  line-height:1.05;
+  font-variant-numeric:tabular-nums;
+}
+.mistake-notebook-overview article small{color:#8290a4;font-size:10px}
+.mistake-notebook-toolbar{
+  display:grid;
+  grid-template-columns:minmax(220px,1fr) auto;
+  align-items:center;
+  gap:12px;
+  margin-bottom:15px;
+}
+.mistake-notebook-search-wrap{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-height:43px;
+  padding:0 13px;
+  border:1px solid #dfe7f1;
+  border-radius:12px;
+  background:#fff;
+  color:#8493a8;
+  box-shadow:0 3px 10px rgba(28,55,91,.025);
+}
+.mistake-notebook-search-wrap>span{font-size:23px;line-height:1}
+.mistake-notebook-search-wrap input{
+  width:100%;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#243752;
+  font:inherit;
+  font-size:12px;
+}
+.mistake-notebook-search-wrap input::placeholder{color:#9aa6b6}
+.mistake-notebook-filters{display:flex;flex-wrap:wrap;gap:6px}
+.mistake-notebook-filters button{
+  min-height:35px;
+  padding:0 12px;
+  border:1px solid #e0e7f0;
+  border-radius:999px;
+  background:#fff;
+  color:#66778f;
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+  transition:background .18s,border-color .18s,color .18s,transform .18s;
+}
+.mistake-notebook-filters button:hover{transform:translateY(-1px);border-color:#a9c1e1}
+.mistake-notebook-filters button.active{
+  border-color:#2d70c9;
+  background:#eaf2ff;
+  color:#205da9;
+}
+.mistake-notebook-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.mistake-notebook-card{
+  min-width:0;
+  padding:16px;
+  border:1px solid #e4eaf2;
+  border-radius:16px;
+  background:linear-gradient(150deg,#fff 0%,#fbfcff 100%);
+  box-shadow:0 6px 18px rgba(31,55,88,.045);
+  animation:mistakeCardIn .34s ease both;
+  animation-delay:calc(var(--card-index,0)*28ms);
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.mistake-notebook-card:hover{
+  transform:translateY(-2px);
+  border-color:#c6d7ec;
+  box-shadow:0 10px 23px rgba(31,55,88,.08);
+}
+.mistake-notebook-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:10px;
+}
+.mistake-type-tag,.mistake-count-tag{
+  display:inline-flex;
+  align-items:center;
+  min-height:23px;
+  padding:4px 8px;
+  border-radius:999px;
+  font-size:9px;
+  font-weight:800;
+}
+.mistake-type-tag{background:#edf3fb;color:#55708f}
+.mistake-type-tag.grammar{background:#edf3ff;color:#416ca7}
+.mistake-type-tag.vocabulary{background:#edf7f1;color:#438062}
+.mistake-type-tag.kanji{background:#fbf2e7;color:#a07136}
+.mistake-count-tag{background:#fff4e8;color:#a66b2d;font-variant-numeric:tabular-nums}
+.mistake-notebook-card h2{
+  margin:0 0 7px;
+  color:#203651;
+  font-family:"Noto Serif JP","Playfair Display",serif;
+  font-size:19px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.mistake-notebook-detail{
+  margin:0;
+  color:#66778d;
+  font-size:11px;
+  line-height:1.65;
+}
+.mistake-notebook-form,.mistake-notebook-example{
+  margin-top:12px;
+  padding:10px 11px;
+  border-radius:11px;
+  background:#f5f8fc;
+}
+.mistake-notebook-form small,.mistake-notebook-example small{
+  display:block;
+  margin-bottom:5px;
+  color:#8a98aa;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.mistake-notebook-form code{
+  color:#345779;
+  font-family:"Noto Serif JP",serif;
+  font-size:12px;
+  white-space:normal;
+}
+.mistake-notebook-example p{
+  margin:0;
+  color:#344761;
+  font-family:"Noto Serif JP",serif;
+  font-size:12px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+.mistake-notebook-answers{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:11px;
+}
+.mistake-notebook-answers p{
+  display:grid;
+  gap:4px;
+  min-width:0;
+  margin:0;
+  padding:9px;
+  border-radius:10px;
+  background:#fbf3f1;
+}
+.mistake-notebook-answers p+ p{background:#eef7f1}
+.mistake-notebook-answers small{
+  color:#8a7774;
+  font-size:9px;
+  font-weight:800;
+}
+.mistake-notebook-answers p+ p small{color:#64806f}
+.mistake-notebook-answers strong{
+  color:#92594f;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.mistake-notebook-answers p+ p strong{color:#3d7757}
+.mistake-notebook-card footer{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:5px 10px;
+  margin-top:11px;
+  padding-top:9px;
+  border-top:1px solid #edf0f5;
+  color:#8794a6;
+  font-size:9px;
+}
+.mistake-notebook-empty{
+  grid-column:1/-1;
+  display:grid;
+  justify-items:center;
+  gap:8px;
+  padding:38px 20px;
+  border:1px dashed #d8e2ef;
+  border-radius:16px;
+  background:#fbfcff;
+  color:#60718a;
+  text-align:center;
+}
+.mistake-empty-mark{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#eaf5ee;
+  color:#4d9368;
+  font-size:22px;
+}
+.mistake-notebook-empty strong{color:#304762;font-size:14px}
+.mistake-notebook-empty p{max-width:420px;margin:0;color:#8190a3;font-size:11px;line-height:1.6}
+@keyframes mistakeCardIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:850px){
+  .mistake-notebook-toolbar{grid-template-columns:1fr}
+  .mistake-notebook-filters{justify-content:flex-start}
+}
+@media(max-width:580px){
+  .player-summary-copy h1{font-size:clamp(22px,6vw,28px);letter-spacing:-.035em}
+  .dashboard-honorary-title{font-size:11px;max-width:100%}
+  .game-card[data-mode="smart"]{
+    filter:grayscale(1);
+    opacity:.48;
+    background:linear-gradient(150deg,#667080,#414b5c);
+    border-color:rgba(185,195,208,.28);
+  }
+  .game-card[data-mode="smart"] .game-icon{
+    background:rgba(210,216,224,.16);
+    border-color:rgba(210,216,224,.25);
+    color:#d2d8e0;
+  }
+  .mobile-nav{justify-content:space-between;gap:0;padding-left:5px;padding-right:5px}
+  .mobile-nav button{min-width:0;flex:1;padding:4px 1px}
+  .mobile-nav button small{font-size:8px;white-space:nowrap}
+  .mistake-notebook-overview{gap:8px}
+  .mistake-notebook-overview article{padding:13px 12px}
+  .mistake-notebook-toolbar{gap:9px}
+  .mistake-notebook-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  .mistake-notebook-filters button{padding:0 5px;font-size:9px;min-width:0}
+  .mistake-notebook-list{grid-template-columns:1fr;gap:10px}
+  .mistake-notebook-card{padding:14px}
+  .mistake-notebook-card h2{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mistake-notebook-card{animation:none;transition:none}
+  .mistake-notebook-filters button{transition:none}
+}
