@@ -15,7 +15,7 @@
  be:{ranges:["Крок 1","Крок 2 · 1–50","Крок 2 · 51–100","Крок 2 · 101–150","Крок 2 · 151–200","Крок 2 · 201–250"],blocks:"выбраныя блокі",start:"Пачаць паўтарэнне",ready:n=>"Вы паўторыце "+n+" слоў. Пачаць?",errors:"Паўтарыць памылкі",zero:"Пакуль няма слоў для паўтарэння",again:"Паўтарыць",hard:"Складана",easy:"Лёгка!",check:"Праверыць",show:"Паказаць адказ",next:"Далей",correct:"Правільна!",wrong:"Не зусім. Правільны адказ:",write:"Напішыце гэтае слова кандзі на паперы, затым праверце адказ.",read:"Прачытайце слова і ўвядзіце яго чытанне хіраганай.",done:"Сесію завершана",doneText:"Вы паўтарылі ўсе словы гэтай сесіі.",quit:"Выйсці з паўтарэння?",mastered:"Вывучаныя словы",reset:"Скінуць",empty:"Пакуль няма вывучаных слоў.",words:"слоў",noData:"Матэрыял загружаецца."}
  };
  let selected=new Set(),deck=[],delayed=[],current=null,seen=0,total=0,answered=false;
- const lang=()=>L[localStorage.getItem("n2-language-pref")||document.documentElement.lang]||L.fr, tr=()=>lang();
+ const lang=()=>L[localStorage.getItem("shinkanzenN2Language")||document.documentElement.lang]||L.fr, tr=()=>lang();
  function rows(){return Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[]}
  function key(x){return x.id||[x.step,x.number,x.word,x.example].join("|")}
  function load(){try{return JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){return {}}}
@@ -35,7 +35,7 @@
  function begin(items){if(!items.length){alert(tr().noData);return}deck=items.slice().sort(()=>Math.random()-.5);delayed=[];seen=0;total=items.length;view("quiz");next()}
  function next(){
   if(!deck.length&&delayed.length)deck=delayed.splice(0).sort(()=>Math.random()-.5);
-  if(!deck.length){$("kanji-quiz-view").innerHTML='<div class="kanji-panel"><p class="eyebrow">SESSION COMPLETE</p><h2>'+tr().done+'</h2><p>'+tr().doneText+'</p><strong>'+seen+' / '+total+'</strong><button id="kanji-finish-home" class="primary-btn" type="button">← '+tr().all+'</button></div>';$("kanji-finish-home").onclick=()=>location.reload();return}
+  if(!deck.length){$("kanji-quiz-view").innerHTML='<div class="kanji-panel"><p class="eyebrow">SESSION COMPLETE</p><h2>'+tr().done+'</h2><p>'+tr().doneText+'</p><strong>'+seen+' / '+total+'</strong><button id="kanji-finish-home" class="primary-btn" type="button">← '+tr().all+'</button></div>';$("kanji-finish-home").onclick=()=>{view("home");home()};return}
   current=deck.shift();seen++;answered=false;draw();
  }
  function draw(){
@@ -47,13 +47,14 @@
   if(contains){$("kanji-answer-area").innerHTML='<div class="kanji-answer-row"><input id="kanji-reading-input" type="text" placeholder="ひらがな"><button id="kanji-check-answer" class="primary-btn" type="button">'+d.check+'</button></div>';$("kanji-check-answer").onclick=check;$("kanji-reading-input").onkeydown=e=>{if(e.key==="Enter")check()};$("kanji-reading-input").focus()}
   else{$("kanji-answer-area").innerHTML='<button id="kanji-reveal-answer" class="primary-btn" type="button">'+d.show+'</button>';$("kanji-reveal-answer").onclick=()=>reveal(false)}
  }
- function reveal(ok){
+ function reveal(ok,wrongAttempt){
   if(answered)return;answered=true;const r=record(current),fb=$("kanji-feedback");fb.className="kanji-feedback"+(ok?"":" is-wrong");fb.innerHTML=(ok?tr().correct:tr().wrong)+'<span class="kanji-correct-answer">'+current.word+'</span><small>'+(current.reading||"")+'</small>';$("kanji-answer-area").innerHTML="";
+  if(wrongAttempt){$("kanji-next").classList.remove("hidden");return}
   if(ok&&r.mistakes===0&&r.stage==="new"){r.stage="easy1";r.easyCount=1;put(current,r);delayed.push(current);$("kanji-next").classList.remove("hidden");return}
   $("kanji-rating-area").className="kanji-rating-area";$("kanji-rating-area").innerHTML='<button data-rate="again">'+tr().again+'</button><button data-rate="hard">'+tr().hard+'</button><button data-rate="easy">'+tr().easy+'</button>';
   $("kanji-rating-area").querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>rate(b.dataset.rate));
  }
- function check(){const v=$("kanji-reading-input").value.replace(/\s/g,"");if(!v)return;const r=record(current);if(v===(current.reading||"").replace(/\s/g,""))reveal(true);else{r.mistakes++;r.stage="again";put(current,r);deck.push(current);reveal(false)}}
+ function check(){const v=$("kanji-reading-input").value.replace(/\s/g,"");if(!v)return;const r=record(current);if(v===(current.reading||"").replace(/\s/g,""))reveal(true);else{r.mistakes++;r.stage="again";put(current,r);deck.push(current);reveal(false,true)}}
  function rate(v){const r=record(current);if(v==="again"){r.stage="again";deck.push(current)}else if(v==="hard"){r.stage="hard";delayed.push(current)}else{r.easyCount=(r.easyCount||0)+1;if(r.easyCount>=2)r.stage="mastered";else{r.stage="easy1";delayed.push(current)}}put(current,r);$("kanji-rating-area").classList.add("hidden");$("kanji-next").classList.remove("hidden")}
  function mastered(){
   const list=rows().filter(x=>record(x).stage==="mastered");$("kanji-mastered-list").innerHTML=list.length?list.map(x=>'<div class="kanji-mastered-row"><div><strong>'+x.word+'</strong><small> · '+x.kanji+' · '+(x.example||"")+'</small></div><button data-reset="'+key(x)+'">'+tr().reset+'</button></div>').join(""):"<p>"+tr().empty+"</p>";
