@@ -161,7 +161,7 @@
   </section>
   <section class="game-zone"><div class="game-zone-heading"><div><p class="game-kicker">ARCADE // XP SYSTEM</p><h2 data-onboarding="gameTitle">MINI GAMES</h2><p data-onboarding="gameLead">Les mini-jeux sont le meilleur moyen de gagner de l'XP.</p></div><span class="game-zone-mark">✦</span></div>
     <div class="game-grid">
-      <button class="game-card" data-mode="boss" type="button"><span class="game-icon">♛</span><strong>Boss</strong><p data-onboarding="bossDesc">Un mélange aléatoire de grammaire N2 et de vocabulaire.</p><small data-onboarding="bossXp">Bonus de défi +15 XP</small></button>
+      <button class="game-card" data-mode="boss" type="button"><span class="game-icon">♛</span><strong>Boss</strong><p data-onboarding="bossDesc">20 questions mêlant grammaire, vocabulaire et 漢字. 3 cœurs pour vaincre le Boss.</p><small data-onboarding="bossXp">Bonus de défi +15 XP</small></button>
       <button class="game-card" data-mode="survival" type="button"><span class="game-icon">∞</span><strong>Survival</strong><p data-onboarding="survivalDesc">Continue jusqu'à ta première erreur.</p><small data-onboarding="survivalXp">Série de bonnes réponses récompensée</small></button>
       <button class="game-card" data-mode="smart" type="button"><span class="game-icon">◎</span><strong>Smart Review</strong><p data-onboarding="smartDesc">Travaille tes points faibles.</p><small id="dashboard-smart-status" data-onboarding="smartXp">Débloqué après 3 sessions et 30 réponses</small></button>
       <button class="game-card" data-mode="timed" type="button"><span class="game-icon">◷</span><strong>Time Attack</strong><p data-onboarding="timedDesc">5 minutes pour répondre au maximum de questions.</p><small data-onboarding="timedXp">Bonus de performance +15 XP</small></button>
@@ -389,6 +389,7 @@
     </div>
   </div>
   <div class="progress-track"><div id="progress-fill"></div></div>
+  <section id="boss-hud" class="boss-hud hidden" aria-live="polite"><div class="boss-hud-top"><strong>♛ BOSS</strong><span id="boss-phase">PHASE 1 · Sans limite</span><span id="boss-hearts" aria-label="Cœurs restants">♥♥♥</span></div><div class="boss-hp-track"><div class="boss-hp-fill"></div></div><div class="boss-hud-bottom"><span id="boss-hp-text">70 / 70 PV</span><strong id="boss-timer" class="hidden">30 s</strong></div></section>
   <div id="mascot-stage" class="mascot-stage" data-mood="neutral" aria-live="polite">
     <img id="panda-image" class="mascot-image" src="assets/panda-chibi.svg" alt="ピクセルアートのパンダ">
     <div id="mascot-bubble" class="mascot-bubble">Prêt pour la prochaine question ?</div>
@@ -450,6 +451,7 @@
 
 <section id="screen-result" class="screen">
   <div class="result-heading"><p id="result-page-eyebrow" class="eyebrow" data-i18n="finished">SESSION TERMINÉE</p><h1 id="result-page-title" data-i18n="resultTitle">Bilan de ta session</h1></div>
+  <div id="boss-result-summary" class="boss-result-summary hidden"></div>
   <div class="result-grid">
     <div class="score-card score-card-main">
       <div class="score-summary">
@@ -530,7 +532,7 @@
 <script src="vocabulary-week3-day6.js?v=20261129-vocab1"></script>
 <script src="question-translations.js?v=20261129-report1"></script>
 <script src="question-explanations.js?v=20261129-v7"></script>
-<script src="app.js?v=20261130-kanji-integration2"></script>
+<script src="app.js?v=20261130-boss-rework1"></script>
 <script src="kanji-study-data.js?v=20261129-kanji1"></script>
 <script src="kanji-study-data-1-90.js?v=20261129-kanji3"></script>
 <script src="kanji-study-data-91-190.js?v=20261129-kanji3"></script>
