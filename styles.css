@@ -1125,3 +1125,9 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
  .achievement-gallery,.title-gallery{grid-template-columns:1fr}
  .achievement{min-height:80px}
 }
+
+/* Clear disclosure affordances for the collapsible progression statistics. */
+.mode-stat-category>summary,.mode-stat-accordion>summary{position:relative;padding-right:34px}
+.mode-stat-category>summary::after,.mode-stat-accordion>summary::after{content:"⌄";position:absolute;right:14px;top:17px;font-size:17px;line-height:1;color:#7b8798;transition:transform .18s ease}
+.mode-stat-category[open]>summary::after,.mode-stat-accordion[open]>summary::after{transform:rotate(180deg)}
+.site-disclaimer{max-width:1040px;margin:26px auto 18px;padding:12px 16px;text-align:center;color:#7b8798;font-size:11px;line-height:1.5;border-top:1px solid #e7ebf0}
