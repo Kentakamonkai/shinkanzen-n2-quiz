@@ -195,6 +195,24 @@ function tr(key){return copy()[key]||D.en[key]||key;}
   flag.src="https://flagcdn.com/w40/"+(FLAG_CODES[code]||"fr")+".png";
   flag.alt=(NAMES[code]||code)+" flag";
  }
+const PLAYER_FEATURE_COPY={
+ fr:{title:"Ton espace d'étude",lead:"Un compagnon, plusieurs façons de progresser.",grammar:"Entraîne-toi avec les questions du Shin Kanzen Master.",vocab:"Enrichis ton vocabulaire avec des exercices ciblés.",kanji:"Mémorise les kanjis et révise tes erreurs.",theme:"Révise les mots, la grammaire et les kanjis par chapitre.",games:"Gagne de l'XP avec des défis et des modes de jeu.",note:"Ces espaces seront accessibles depuis ton tableau de bord après la création du personnage.",required:"Choisis un pseudo pour continuer."},
+ en:{title:"Your study world",lead:"One companion, many ways to make progress.",grammar:"Practise with questions from Shin Kanzen Master.",vocab:"Build your vocabulary with focused exercises.",kanji:"Memorise kanji and revisit your mistakes.",theme:"Study vocabulary, grammar and kanji by chapter.",games:"Earn XP through challenges and game modes.",note:"These study areas will be available from your dashboard once your character is created.",required:"Choose a nickname before continuing."},
+ vi:{title:"Thế giới học tập",lead:"Một người bạn đồng hành, nhiều cách tiến bộ.",grammar:"Luyện tập với câu hỏi từ Shin Kanzen Master.",vocab:"Mở rộng từ vựng qua các bài tập trọng tâm.",kanji:"Ghi nhớ kanji và ôn lại những lỗi sai.",theme:"Ôn từ vựng, ngữ pháp và kanji theo từng bài.",games:"Kiếm XP qua thử thách và các chế độ trò chơi.",note:"Các khu vực học tập sẽ có trong bảng điều khiển sau khi tạo nhân vật.",required:"Hãy chọn biệt danh trước khi tiếp tục."},
+ "zh-CN":{title:"你的学习世界",lead:"一个学习伙伴，多种进步方式。",grammar:"通过新完全掌握的题目练习语法。",vocab:"通过专项练习扩充词汇量。",kanji:"记忆汉字，并复习做错的内容。",theme:"按课复习词汇、语法和汉字。",games:"通过挑战和游戏模式获得 XP。",note:"创建角色后，可以从主页进入这些学习内容。",required:"请先设置昵称，再继续。"},
+ "zh-TW":{title:"你的學習世界",lead:"一位學習夥伴，多種進步方式。",grammar:"透過新完全掌握的題目練習文法。",vocab:"透過專項練習擴充詞彙量。",kanji:"記憶漢字，並複習答錯的內容。",theme:"按課複習詞彙、文法和漢字。",games:"透過挑戰和遊戲模式獲得 XP。",note:"建立角色後，可以從首頁進入這些學習內容。",required:"請先設定暱稱，再繼續。"},
+ ko:{title:"나만의 학습 세계",lead:"한 명의 학습 파트너와 다양한 성장 방법.",grammar:"신칸젠 마스터 문제로 문법을 연습하세요.",vocab:"집중 연습으로 어휘력을 키우세요.",kanji:"한자를 익히고 틀린 문제를 다시 복습하세요.",theme:"단원별로 어휘, 문법, 한자를 복습하세요.",games:"도전 과제와 게임 모드로 XP를 획득하세요.",note:"캐릭터를 만들면 대시보드에서 학습 공간을 이용할 수 있습니다.",required:"계속하려면 닉네임을 먼저 정하세요."},
+ es:{title:"Tu mundo de estudio",lead:"Un compañero y muchas formas de avanzar.",grammar:"Practica con preguntas de Shin Kanzen Master.",vocab:"Amplía tu vocabulario con ejercicios específicos.",kanji:"Memoriza kanji y repasa tus errores.",theme:"Repasa vocabulario, gramática y kanji por lección.",games:"Gana XP con retos y modos de juego.",note:"Podrás acceder a estas áreas desde el panel al crear tu personaje.",required:"Elige un apodo antes de continuar."},
+ it:{title:"Il tuo mondo di studio",lead:"Un compagno e tanti modi per migliorare.",grammar:"Allenati con le domande dello Shin Kanzen Master.",vocab:"Arricchisci il vocabolario con esercizi mirati.",kanji:"Memorizza i kanji e ripassa gli errori.",theme:"Ripassa vocaboli, grammatica e kanji per capitolo.",games:"Ottieni XP con sfide e modalità di gioco.",note:"Potrai accedere a queste aree dalla dashboard dopo aver creato il personaggio.",required:"Scegli un nickname prima di continuare."},
+ ne:{title:"तपाईंको अध्ययन संसार",lead:"एक साथी, प्रगति गर्ने धेरै तरिका।",grammar:"Shin Kanzen Master का प्रश्नहरूबाट व्याकरण अभ्यास गर्नुहोस्।",vocab:"लक्षित अभ्यासबाट शब्दभण्डार बढाउनुहोस्।",kanji:"कान्जी सम्झनुहोस् र गल्तीहरू दोहोर्‍याउनुहोस्।",theme:"पाठअनुसार शब्द, व्याकरण र कान्जी दोहोर्‍याउनुहोस्।",games:"चुनौती र खेल मोडबाट XP कमाउनुहोस्।",note:"पात्र बनाएपछि यी अध्ययन क्षेत्रहरू ड्यासबोर्डबाट उपलब्ध हुनेछन्।",required:"अगाडि बढ्नुअघि उपनाम छान्नुहोस्।"},
+ my:{title:"သင့်လေ့လာရေးကမ္ဘာ",lead:"မိတ်ဆွေတစ်ဦးနှင့် တိုးတက်ရန် နည်းလမ်းများစွာ။",grammar:"Shin Kanzen Master မေးခွန်းများဖြင့် သဒ္ဒါလေ့ကျင့်ပါ။",vocab:"ရည်ရွယ်ထားသော လေ့ကျင့်ခန်းများဖြင့် ဝေါဟာရတိုးချဲ့ပါ။",kanji:"ခန်းဂျိများကို မှတ်သားပြီး အမှားများကို ပြန်လည်လေ့ကျင့်ပါ။",theme:"သင်ခန်းစာအလိုက် ဝေါဟာရ၊ သဒ္ဒါနှင့် ခန်းဂျိကို လေ့လာပါ။",games:"စိန်ခေါ်မှုများနှင့် ဂိမ်းမုဒ်များမှ XP ရယူပါ။",note:"ဇာတ်ကောင်ဖန်တီးပြီးနောက် ဤလေ့လာရေးကဏ္ဍများကို ပင်မစာမျက်နှာမှ ဝင်ရောက်နိုင်သည်။",required:"ဆက်လက်ရန် အမည်ပြောင်ရွေးပါ။"},
+ be:{title:"Твая прастора для вучобы",lead:"Адзін кампаньён і шмат спосабаў прагрэсаваць.",grammar:"Трэніруйся на пытаннях Shin Kanzen Master.",vocab:"Пашырай слоўнікавы запас з дапамогай мэтанакіраваных практыкаванняў.",kanji:"Запамінай кандзі і паўтарай свае памылкі.",theme:"Паўтарай словы, граматыку і кандзі па ўроках.",games:"Зарабляй XP у выпрабаваннях і гульнявых рэжымах.",note:"Гэтыя раздзелы будуць даступныя на галоўнай панэлі пасля стварэння персанажа.",required:"Спачатку выберы мянушку, каб працягнуць."}
+};
+function applyPlayerFeatureCopy(){
+ const d=PLAYER_FEATURE_COPY[state.lang]||PLAYER_FEATURE_COPY.en;
+ document.querySelectorAll("[data-player-feature]").forEach(el=>{const key=el.dataset.playerFeature;if(d[key])el.textContent=d[key];});
+ const required=$("onboarding-name-required");if(required)required.textContent=d.required;
+}
 function applyOnboardingTranslations(){
  const dict=copy();
  const activeTitle=honoraryTitles().find(item=>item.name===player.title);
@@ -223,6 +241,7 @@ function applyOnboardingTranslations(){
  [tr("navHome"),pageText("navSessions"),pageText("navStats")].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});if(nav[4])nav[4].textContent=tr("navProfile");
  const gear=$("settings-open");if(gear){gear.setAttribute("aria-label",tr("settingsTitle"));gear.title=tr("settingsTitle");}
  document.documentElement.lang=state.lang==="es"?"es-CL":state.lang;
+ applyPlayerFeatureCopy();
  const active=document.querySelector(".screen.active");document.body.classList.toggle("onboarding-flow",!!active&&active.id.startsWith("screen-onboarding-"));
  const dashLevel=$("dashboard-level");if(dashLevel)dashLevel.textContent=tr("levelLabel")+" "+playerLevel().level;
  const profileLevel=$("profile-level");if(profileLevel)profileLevel.textContent=tr("levelLabel")+" "+playerLevel().level;
@@ -246,12 +265,16 @@ function renderAvatarCatalog(){
  const host=$("avatar-catalog");if(!host)return;
  host.innerHTML=AVATARS.map(item=>'<button type="button" class="avatar-choice" data-avatar-id="'+item.id+'" aria-pressed="false"><span class="avatar-choice-art tone-'+item.tone+'">'+item.emoji+'</span><small>'+item.name+'</small></button>').join("");
 }
+function updatePlayerCreateButton(){
+ const confirm=$("avatar-create-confirm"),name=$("onboarding-name");
+ if(confirm)confirm.disabled=!(Number.isInteger(window.selectedAvatarId)&&!!name?.value.trim());
+}
 function selectAvatar(id){
  const item=AVATARS.find(x=>x.id===Number(id));if(!item)return;
  document.querySelectorAll(".avatar-choice").forEach(el=>{const selected=Number(el.dataset.avatarId)===item.id;el.classList.toggle("selected",selected);el.setAttribute("aria-pressed",String(selected));});
  const preview=$("avatar-preview");if(preview)preview.innerHTML='<span class="avatar-emoji">'+item.emoji+'</span>';
  const name=$("avatar-preview-name");if(name)name.textContent=$("onboarding-name").value.trim()||tr("playerDefault");
- const confirm=$("avatar-create-confirm");if(confirm)confirm.disabled=false;
+ updatePlayerCreateButton();
  window.selectedAvatarId=item.id;
 }
 function renderSettingsValues(){
@@ -274,10 +297,12 @@ document.addEventListener("click",event=>{
 });
 $("language-open").addEventListener("click",()=>{$("onboarding-language-grid").classList.toggle("hidden");$("language-open").classList.toggle("opened");});
 $("onboarding-intro-next").addEventListener("click",()=>{renderAvatarCatalog();selectAvatar(window.selectedAvatarId??4);screen("onboarding-avatar");});
-$("onboarding-name").addEventListener("input",()=>{const name=$("onboarding-name").value.trim()||tr("playerDefault");$("avatar-preview-name").textContent=name;});
+$("onboarding-name").addEventListener("input",()=>{const input=$("onboarding-name"),name=input.value.trim();$("avatar-preview-name").textContent=name||tr("playerDefault");input.setCustomValidity("");updatePlayerCreateButton();});
 $("avatar-create-confirm").addEventListener("click",()=>{
+ const input=$("onboarding-name"),name=input.value.trim().slice(0,18);
+ if(!name){input.setCustomValidity((PLAYER_FEATURE_COPY[state.lang]||PLAYER_FEATURE_COPY.en).required);input.reportValidity();input.focus();updatePlayerCreateButton();return;}
  if(!Number.isInteger(window.selectedAvatarId))return;
- const name=$("onboarding-name").value.trim().slice(0,18)||tr("playerDefault");
+ input.setCustomValidity("");
  player.name=name;player.avatarId=window.selectedAvatarId;player.setupComplete=true;savePlayer();renderDashboard();screen("dashboard");
 });
 $("dashboard-profile-btn").addEventListener("click",()=>screen("profile"));
