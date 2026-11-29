@@ -328,7 +328,8 @@ function avatarMarkup(size="large"){
  const fallback=id===9?{emoji:"🤖",name:"Robot"}:{emoji:"🐼",name:"Panda"};
  const emoji=item?item.emoji:fallback.emoji;
  const label=item?item.name:fallback.name;
- const pinned=(typeof achievementList==="function"?achievementList():[]).find(b=>b.id===player.pinnedBadge&&b.ok);
+ const badgeSource=typeof window.getAchievementListV2==="function"?window.getAchievementListV2():(typeof achievementList==="function"?achievementList():[]);
+ const pinned=badgeSource.find(b=>b.id===player.pinnedBadge&&b.ok);
  const pin=pinned?'<span class="avatar-badge-pin" aria-hidden="true">'+pinned.icon+'</span>':"";
  return '<div class="avatar-3d avatar-3d-'+id+' '+size+'" role="img" aria-label="'+label+(pinned?' · badge '+pinned.name:"")+'"><span class="avatar-emoji">'+emoji+'</span>'+pin+'</div>';
 }
