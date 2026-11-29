@@ -1125,3 +1125,11 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
  .achievement-gallery,.title-gallery{grid-template-columns:1fr}
  .achievement{min-height:80px}
 }
+
+/* Clear disclosure affordances for progression statistics */
+.mode-stat-category>summary,.mode-stat-accordion>summary{position:relative;padding-right:40px}
+.mode-stat-category>summary:after,.mode-stat-accordion>summary:after{content:"";position:absolute;right:17px;top:17px;width:8px;height:8px;border-right:2px solid #8292a8;border-bottom:2px solid #8292a8;transform:rotate(45deg);transition:transform .18s ease}
+.mode-stat-category[open]>summary:after,.mode-stat-accordion[open]>summary:after{transform:rotate(225deg);top:21px;border-color:#3f6f9e}
+.site-global-footer{max-width:1100px;margin:28px auto 16px;padding:14px 18px;text-align:center;border-top:1px solid #e5eaf1;color:#7d8796;font-size:10px;line-height:1.6}
+.site-global-footer p{margin:0}
+@media(max-width:580px){.mode-stat-category>summary:after,.mode-stat-accordion>summary:after{right:13px}.site-global-footer{margin:20px 12px 12px;padding:12px 8px;font-size:9px}}
