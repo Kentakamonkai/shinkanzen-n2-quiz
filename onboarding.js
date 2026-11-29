@@ -404,8 +404,9 @@ window.renderProfile=renderProfile;
 
 /* V2 interactions: mode explainer, countdown, player avatar and stats shortcut */
 function showGameExplanation(mode){
+  if(mode==="smart")return;
   const names={classic:pageText("modeClassicTitle"),boss:pageText("modeBossTitle"),survival:pageText("modeSurvivalTitle"),smart:pageText("modeSmartTitle"),timed:pageText("modeTimedTitle")};
-  const details={classic:pageText("modeClassicDesc"),boss:pageText("modeBossDesc"),survival:pageText("modeSurvivalDesc"),smart:smartUnlocked()?pageText("modeSmartDesc"):pageText("modeSmartLocked"),timed:pageText("modeTimedDesc")};
+  const details={classic:pageText("modeClassicDesc"),boss:pageText("modeBossDesc"),survival:pageText("modeSurvivalDesc"),smart:pageText("modeSmartDesc"),timed:pageText("modeTimedDesc")};
   let backdrop=document.getElementById("game-explain-backdrop");
   if(!backdrop){backdrop=document.createElement("div");backdrop.id="game-explain-backdrop";backdrop.className="game-explain-backdrop";backdrop.innerHTML='<section class="game-explain-card" role="dialog" aria-modal="true" aria-labelledby="game-explain-title"><p class="eyebrow" id="game-explain-kicker"></p><h2 id="game-explain-title"></h2><p id="game-explain-desc"></p><div id="time-subject-wrap"></div><div class="game-xp-detail" id="game-explain-xp"></div><div class="game-explain-actions"><button type="button" class="secondary-btn" id="game-explain-cancel"></button><button type="button" class="primary-btn" id="game-explain-start"></button></div></section>';document.body.appendChild(backdrop);}
   backdrop.querySelector("#game-explain-kicker").textContent=pageText("gameExplainKicker");
@@ -415,16 +416,17 @@ function showGameExplanation(mode){
   backdrop.querySelector("#game-explain-cancel").textContent=pageText("gameBack");
   backdrop.querySelector("#game-explain-start").textContent=pageText("gameStart");
   const wrap=backdrop.querySelector("#time-subject-wrap");
-  wrap.innerHTML=mode==="timed"||mode==="boss"?'<label>'+pageText("gameChooseContent")+'<select id="time-subject"><option value="grammar-n2">'+pageText("gameGrammarN2")+'</option><option value="vocabulary">'+pageText("gameVocabComing")+'</option></select></label>':"";
+  wrap.innerHTML=mode==="timed"?'<label>'+pageText("gameChooseContent")+'<select id="time-subject"><option value="grammar-n2">'+pageText("gameGrammarN2")+'</option><option value="vocabulary">'+pageText("gameVocabComing")+'</option></select></label>':"";
   backdrop.classList.remove("hidden");
   backdrop.querySelector("#game-explain-cancel").onclick=()=>backdrop.classList.add("hidden");
   backdrop.querySelector("#game-explain-start").onclick=()=>{
    backdrop.classList.add("hidden");
-   if(mode==="smart"){
-    if(!smartUnlocked()){alert(pageText("smartLockedAlert"));return;}
-    const weak=getWeakGrammar(),subset=DATA.questions.map((q,i)=>weak.includes(q.grammar)?i:-1).filter(i=>i>=0);
-    if(!subset.length){alert(pageText("smartMoreSessionsAlert"));return;}startSession("smart",subset);
-   }else if(mode==="boss"||mode==="timed"){
+   if(mode==="boss"){
+    window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
+    window.ACTIVE_VOCABULARY_CATEGORY=null;
+    window.ACTIVE_VOCABULARY_LABEL="文法 N2";
+    startSession("boss",shuffle(DATA.questions.map((_,i)=>i)).slice(0,20));
+   }else if(mode==="timed"){
     const subject=backdrop.querySelector("#time-subject")?.value||"grammar-n2";
     const vocabulary=subject==="vocabulary",bank=vocabulary?window.VOCABULARY_QUIZ_DATA:window.GRAMMAR_QUIZ_DATA;
     if(!bank||!Array.isArray(bank.questions)||!bank.questions.length){alert("Aucune question disponible pour ce contenu.");return;}
@@ -433,7 +435,7 @@ function showGameExplanation(mode){
     window.ACTIVE_VOCABULARY_LABEL=vocabulary?((window.VOCABULARY_UI_LABELS?.[state.lang]?.subject)||"語彙"):"文法 N2";
     state.vocabularyCategory=vocabulary?"all":null;
     const order=shuffle(bank.questions.map((_,i)=>i));
-    startSession(mode,mode==="boss"?order.slice(0,20):order);
+    startSession("timed",order);
    }else if(mode==="classic"){window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;startSession("classic");}
    else startSession(mode,shuffle(DATA.questions.map((_,i)=>i)));
   };
@@ -464,17 +466,17 @@ syncFloatingAvatar();setInterval(syncFloatingAvatar,1200);
 
 function syncV2GameCopy(){
  const copy={
- fr:["Les mini-jeux sont le moyen de gagner de l'XP et de faire monter ton niveau.","Un mélange de plusieurs matières dans un seul test.","5 minutes pour répondre au maximum de questions."],
- en:["Play mini-games to earn XP and level up.","A mix of several subjects in one test.","5 minutes to answer as many questions as possible."],
- vi:["Chơi mini-game để kiếm XP và lên cấp.","Bài kiểm tra kết hợp nhiều môn học.","5 phút để trả lời nhiều câu hỏi nhất có thể."],
- "zh-CN":["通过迷你游戏获得 XP 并提升等级。","在一次测试中混合多门科目。","用 5 分钟尽可能多地回答问题。"],
- "zh-TW":["透過迷你遊戲獲得 XP 並提升等級。","在一次測驗中混合多個科目。","用 5 分鐘盡可能回答更多題目。"],
- ko:["미니 게임을 플레이해 XP를 얻고 레벨을 올리세요.","여러 과목을 한 번의 테스트에서 섞어 출제합니다.","5분 동안 최대한 많은 문제에 답하세요."],
- es:["Juega a los minijuegos para ganar XP y subir de nivel.","Una mezcla de varias asignaturas en una sola prueba.","Tienes 5 minutos para responder la mayor cantidad de preguntas posible."],
- it:["Gioca ai minigiochi per ottenere XP e salire di livello.","Un mix di più materie in un unico test.","5 minuti per rispondere al maggior numero possibile di domande."],
- ne:["XP कमाउन र स्तर बढाउन मिनी-गेम खेल्नुहोस्।","एउटै परीक्षामा विभिन्न विषयहरूको मिश्रण।","५ मिनेटमा सकेसम्म धेरै प्रश्नको उत्तर दिनुहोस्।"],
- my:["XP ရယူပြီး အဆင့်တက်ရန် မီနီဂိမ်းများ ကစားပါ။","စာမေးပွဲတစ်ခုထဲတွင် ဘာသာရပ်များစွာ ရောနှောထားသည်။","၅ မိနစ်အတွင်း မေးခွန်းများကို အများဆုံးဖြေပါ။"],
- be:["Гуляй у міні-гульні, каб зарабляць XP і павышаць узровень.","Спалучэнне некалькіх прадметаў у адным тэставанні.","5 хвілін, каб адказаць на як мага большую колькасць пытанняў."]
+ fr:["Les mini-jeux sont le moyen de gagner de l'XP et de faire monter ton niveau.","Un mélange aléatoire de toutes les notions de grammaire N2.","5 minutes pour répondre au maximum de questions."],
+ en:["Play mini-games to earn XP and level up.","A random mix of all N2 grammar topics.","5 minutes to answer as many questions as possible."],
+ vi:["Chơi mini-game để kiếm XP và lên cấp.","Kết hợp ngẫu nhiên tất cả các chủ điểm ngữ pháp N2.","5 phút để trả lời nhiều câu hỏi nhất có thể."],
+ "zh-CN":["通过迷你游戏获得 XP 并提升等级。","随机混合所有 N2 语法知识点。","用 5 分钟尽可能多地回答问题。"],
+ "zh-TW":["透過迷你遊戲獲得 XP 並提升等級。","隨機混合所有 N2 文法項目。","用 5 分鐘盡可能回答更多題目。"],
+ ko:["미니 게임을 플레이해 XP를 얻고 레벨을 올리세요.","모든 N2 문법 항목을 무작위로 섞어 출제합니다.","5분 동안 최대한 많은 문제에 답하세요."],
+ es:["Juega a los minijuegos para ganar XP y subir de nivel.","Una mezcla aleatoria de todos los temas de gramática N2.","Tienes 5 minutos para responder la mayor cantidad de preguntas posible."],
+ it:["Gioca ai minigiochi per ottenere XP e salire di livello.","Un mix casuale di tutti gli argomenti di grammatica N2.","5 minuti per rispondere al maggior numero possibile di domande."],
+ ne:["XP कमाउन र स्तर बढाउन मिनी-गेम खेल्नुहोस्।","N2 व्याकरणका सबै विषयहरूबाट अनियमित मिश्रण।","५ मिनेटमा सकेसम्म धेरै प्रश्नको उत्तर दिनुहोस्।"],
+ my:["XP ရယူပြီး အဆင့်တက်ရန် မီနီဂိမ်းများ ကစားပါ။","N2 သဒ္ဒါအကြောင်းအရာအားလုံးကို ကျပန်းရောနှောထားသည်။","၅ မိနစ်အတွင်း မေးခွန်းများကို အများဆုံးဖြေပါ။"],
+ be:["Гуляй у міні-гульні, каб зарабляць XP і павышаць узровень.","Выпадковая сумесь усіх тэм граматыкі N2.","5 хвілін, каб адказаць на як мага большую колькасць пытанняў."]
  };
  const values=copy[state.lang]||copy.fr;
  const lead=document.querySelector('[data-onboarding="gameLead"]'),boss=document.querySelector('[data-onboarding="bossDesc"]'),timed=document.querySelector('[data-onboarding="timedDesc"]');
