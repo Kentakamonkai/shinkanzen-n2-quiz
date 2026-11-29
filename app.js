@@ -770,7 +770,27 @@ const VOCABULARY_HINT_DEFINITIONS = {
   "ごみが少しずつ増えて、そこに残る。": {fr:"Se dit des déchets qui s’accumulent progressivement.", en:"Waste gradually accumulating in a place."},
   "資源として再利用できるよう回収に出す。": {fr:"Déposer un objet dans la filière de collecte afin qu’il soit recyclé.", en:"To put something out for collection so it can be recycled."},
   "必要のない物を捨てたり、手放したりする。": {fr:"Se débarrasser des objets dont on n’a plus besoin.", en:"To dispose of or get rid of things one no longer needs."},
-  "種類ごとにごみを分ける。": {fr:"Trier les déchets selon leur catégorie.", en:"To sort waste by type."}
+  "種類ごとにごみを分ける。": {fr:"Trier les déchets selon leur catégorie.", en:"To sort waste by type."},
+  "自治体が使用を定めているごみ袋。": {fr:"Sac poubelle dont l’utilisation est imposée par la municipalité.", en:"A rubbish bag whose use is required by the local authority."},
+  "ペットボトルの中を水で軽く洗う。": {fr:"Rincer légèrement l’intérieur d’une bouteille en plastique avec de l’eau.", en:"To lightly rinse the inside of a plastic bottle with water."},
+  "容器に付いた表示用の紙などを取り除く。": {fr:"Retirer l’étiquette ou le papier d’information fixé sur un contenant.", en:"To remove the label or information paper attached to a container."},
+  "粘着面のある小さな紙などを表面に付ける。": {fr:"Coller sur une surface une petite étiquette ou un papier adhésif.", en:"To attach a small adhesive label or piece of paper to a surface."},
+  "アルミニウム製の空き缶を押して平らにする。": {fr:"Aplatir une canette vide en aluminium en appuyant dessus.", en:"To crush an empty aluminium can flat."},
+  "使い終わった新聞を別の目的で再び使う。": {fr:"Réutiliser un journal déjà lu à un autre usage.", en:"To reuse a newspaper for another purpose after reading it."},
+  "水が容器や管の外へ漏れ出る。": {fr:"Se dit de l’eau qui s’échappe d’un récipient ou d’une canalisation.", en:"Water leaking out of a container or pipe."},
+  "水を外へ漏らしてしまう。": {fr:"Laisser échapper de l’eau hors d’un récipient ou d’une canalisation.", en:"To cause water to leak out of a container or pipe."},
+  "秘密の情報が他人に知られてしまう。": {fr:"Se dit d’une information confidentielle qui finit par être connue d’autres personnes.", en:"Confidential information becoming known to other people."},
+  "秘密を他人に話してしまう。": {fr:"Révéler une information confidentielle à quelqu’un.", en:"To let a secret slip to someone."},
+  "液体などが容器から外に出てしまう。": {fr:"Se dit d’un liquide qui déborde ou sort de son contenant.", en:"A liquid spilling or overflowing out of its container."},
+  "訪問してきた人を歓迎する表現。": {fr:"Expression utilisée pour souhaiter la bienvenue à une personne qui vient rendre visite.", en:"An expression used to welcome someone who has come to visit."},
+  "家に招いた人に、部屋へ入るよう勧める表現。": {fr:"Expression invitant poliment une personne reçue chez soi à entrer.", en:"A polite expression inviting a guest into one's home."},
+  "人の家を訪問するときに言う挨拶。": {fr:"Formule de politesse prononcée lorsqu’on entre chez quelqu’un.", en:"A greeting said when entering someone else's home."},
+  "長い間会っていなかった相手に使う丁寧な挨拶。": {fr:"Salutation polie adressée à une personne que l’on n’a pas vue depuis longtemps.", en:"A polite greeting for someone one has not seen for a long time."},
+  "久しぶりに会った相手の健康や近況を尋ねる表現。": {fr:"Expression servant à demander à une personne que l’on retrouve après longtemps comment elle va.", en:"An expression used to ask how someone has been after a long time apart."},
+  "相手の気遣いに対し、元気であると丁寧に答える表現。": {fr:"Réponse polie indiquant que l’on va bien, en remerciant l’autre de son attention.", en:"A polite reply saying one is well and thanking the other person for asking."},
+  "贈り物を渡すときに、へりくだって添える表現。": {fr:"Formule humble que l’on ajoute en offrant un cadeau.", en:"A humble expression used when presenting a gift."},
+  "感謝を伝える基本的な表現。": {fr:"Expression courante permettant d’exprimer sa gratitude.", en:"A basic expression used to show gratitude."},
+  "相手の好意を受けて、気兼ねせずに食べると伝える表現。": {fr:"Expression indiquant que l’on accepte volontiers de manger ce que l’on nous offre.", en:"An expression indicating that one will gladly accept and eat what is offered."}
 };
 
 function localizedVocabularyDefinition(question){
