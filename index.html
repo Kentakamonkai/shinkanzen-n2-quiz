@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130-progress-accordion2">
+<link rel="stylesheet" href="styles.css?v=20261130-localizationfix1">
 </head>
 <body>
 <div class="grain"></div>
@@ -236,12 +236,12 @@
  <div class="sticky-actions"><button id="theme-back" class="secondary-btn" type="button"></button></div>
 </section>
 <section id="screen-progress" class="screen app-page">
-  <div class="section-heading"><p class="eyebrow">TON PARCOURS</p><h1 id="progress-heading">Progression et stats</h1><p class="muted">Une vue claire de tes résultats par matière et de tes habitudes de révision.</p></div>
+  <div class="section-heading"><p class="eyebrow" id="progress-eyebrow">TON PARCOURS</p><h1 id="progress-heading">Progression et stats</h1><p class="muted" id="progress-intro">Une vue claire de tes résultats par matière et de tes habitudes de révision.</p></div>
   <div id="progress-overview" class="progress-overview"></div>
   <section class="progress-chart-panel"><div class="progress-chart-heading"><h2 id="progress-accuracy-title">Évolution du taux de réussite</h2><p id="progress-accuracy-lead"></p></div><div id="progress-accuracy-chart" class="progress-chart-host"></div></section>
   <section class="progress-chart-panel"><div class="progress-chart-heading"><h2 id="progress-session-title">Résultats session par session</h2><p id="progress-session-lead"></p></div><div id="progress-session-chart" class="progress-chart-host"></div><div id="progress-recent-sessions" class="progress-recent-sessions"></div></section>
-  <details class="progress-panel progress-subject-accordion"><summary><h2>Résultats par matière</h2></summary><div id="subject-stat-list" class="subject-stat-list"></div></details>
-  <section class="progress-panel"><h2>Répartition par mode de jeu</h2><div id="mode-stat-list" class="mode-stat-list"></div></section>
+  <details class="progress-panel progress-subject-accordion"><summary><h2 id="progress-subjects-heading">Résultats par matière</h2></summary><div id="subject-stat-list" class="subject-stat-list"></div></details>
+  <section class="progress-panel"><h2 id="progress-modes-heading">Répartition par mode de jeu</h2><div id="mode-stat-list" class="mode-stat-list"></div></section>
 </section>
 <section id="screen-sessions" class="screen app-page">
   <div class="section-heading"><p class="eyebrow">TON HISTORIQUE</p><h1>Sessions enregistrées</h1><p class="muted">Toutes tes sessions, terminées ou en cours, avec les scores et le détail de chaque erreur.</p></div>
@@ -429,7 +429,7 @@
 
 <section id="screen-review" class="screen">
   <div class="section-heading">
-    <p class="eyebrow" data-i18n="step2">STEP 02</p>
+    <p class="eyebrow" data-i18n="step2">ステップ 02</p>
     <h1 data-i18n="reviewTitle">文法の復習 · 第1課〜第8課</h1>
     <p class="muted" data-i18n="reviewIntro">各課の文法形式と使い方を確認してから、クイズを始めましょう。</p>
   </div>
@@ -598,21 +598,21 @@
 <script src="question-explanations.js?v=20261129-v7"></script>
 <script src="n3-manual-data.js?v=20261130-n3-manual3"></script>
 <script src="n3-data.js?v=20261130-n3-bank11"></script>
-<script src="app.js?v=20261130-progress-accordion2"></script>
+<script src="app.js?v=20261130-localizationfix1"></script>
 <script src="n3.js?v=20261130-adaptive-repetition1"></script>
 <script src="n2.js?v=20261130-ui-localization3"></script>
 <script src="kanji-study-data.js?v=20261129-kanji1"></script>
 <script src="kanji-study-data-1-90.js?v=20261129-kanji3"></script>
 <script src="kanji-study-data-91-190.js?v=20261129-kanji3"></script>
 <script src="kanji-study-data-191-250.js?v=20261129-kanji2"></script>
-<script src="kanji-study.js?v=20261130-ui-localization3"></script>
+<script src="kanji-study.js?v=20261130-localizationfix1"></script>
 <script src="vocabulary-definitions.js?v=20261129-definitions1"></script>
 <script src="vocabulary-definitions-i18n.js?v=20261129-i18n1"></script>
 <script src="vocabulary-bridge.js?v=20261130-day-selector1"></script>
 <script src="onboarding.js?v=20261130-ui-localization3"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="collective-sync.js?v=20261130-subject-attribution2"></script>
-<script src="collective-dashboard.js?v=20261130-ui-localization3"></script>
+<script src="collective-dashboard.js?v=20261130-localizationfix1"></script>
 <script src="theme-betsu-data.js?v=20261129-v1"></script>
 <script src="theme-betsu.js?v=20261130-chapter-selector1"></script>
 <script src="admin.js?v=20261130-avataradmin1"></script>
