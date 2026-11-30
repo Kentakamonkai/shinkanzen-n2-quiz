@@ -1,4 +1,4 @@
-const CACHE_NAME = "akamonkai-study-pwa-v1";
+const CACHE_NAME = "akamonkai-study-pwa-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -47,7 +47,8 @@ const APP_SHELL = [
   "./assets/panda-chibi.svg",
   "./assets/panda-chibi-happy.svg",
   "./assets/panda-chibi-worried.svg",
-  "./assets/app-icon.svg"
+  "./assets/app-icon.svg",
+  "./assets/boss-teacher.webp"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
