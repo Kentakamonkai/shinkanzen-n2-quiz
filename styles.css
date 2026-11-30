@@ -2272,3 +2272,14 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
 .collective-reward-claimed{display:block;margin-top:12px;color:#a8d8bd;font-size:11px;font-weight:700}
 .collective-reward-contribute{line-height:1.5}
 @media(max-width:600px){.collective-reward-list{grid-template-columns:1fr}.collective-reward-card{padding:13px}}
+
+
+/* Keep highlighted Japanese words intact and leave room for the N2 hero kanji. */
+.kanji-example{word-break:keep-all;overflow-wrap:normal;}
+.kanji-target-word{white-space:nowrap;}
+.n2-world-hero h1,.n2-world-lead{max-width:calc(100% - 240px);}
+.n2-world-stats{max-width:calc(100% - 220px);}
+.profile-reward-tools{display:flex;justify-content:flex-end;margin:0 0 12px;}
+.profile-reward-toggle{border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);padding:7px 12px;font:inherit;font-size:11px;font-weight:650;cursor:pointer;}
+.profile-reward-toggle:hover{border-color:var(--orange-dark);color:var(--ink);}
+@media(max-width:760px){.n2-world-hero h1,.n2-world-lead,.n2-world-stats{max-width:100%;}.n2-hero-orbit{right:20px;top:20px;width:88px;height:88px;transform:none;opacity:.24}.n2-hero-orbit span{width:50px;height:50px;font-size:26px}.n2-hero-stamp{display:none;}}
