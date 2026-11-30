@@ -107,7 +107,7 @@ window.N3_QUIZ_DATA = (() => {
       ["天気予報に（　）、明日は雪だそうです。",["よると","よって","よればの","対して"],0,"によると introduit la source d’une information rapportée."],
       ["田中さんからの連絡では、会議は中止だ（　）。",["とのことです","と言われています","とか","って"],0,"とのことだ rapporte une information transmise par une personne."],
       ["この町は昔、港として栄えていた（　）。",["と言われている","ということだ","とのことだ","って"],0,"と言われている exprime une opinion ou une information généralement admise."],
-      ["彼は来月結婚する（　）よ。まだ本当か分からないけど。",["とか","と言われている","ということだ","とのことだ"],0,"とか rapporte une rumeur ou une information non confirmée."],
+      ["彼は来月結婚する（　）。まだ本当か分からないけど。",["とか","と言われている","ということだ","とのことだ"],0,"とか rapporte une rumeur ou une information non confirmée."],
       ["山田さん、今日は休む（　）言ってたよ。",["って","とは限らない","わけではない","という"],0,"って est une forme orale familière de と."],
       ["駅の前に新しい店ができたんだ（　）。",["って","とのこと","と言われて","ということ"],0,"って peut être employé seul à l’oral pour rapporter une nouvelle."],
       ["この祭りは江戸時代から続いている（　）。",["という","って","とか","とのこと"],0,"という est une forme plutôt écrite de l’information rapportée."],
@@ -179,6 +179,7 @@ window.N3_QUIZ_DATA = (() => {
         let prompt=t[0].replaceAll("{{A}}",replacement[0]).replaceAll("{{B}}",replacement[1]);
         if(v===1)prompt=prompt.replaceAll("彼女","田中さん").replaceAll("彼","山田さん").replaceAll("母","父").replaceAll("先生","山田先生").replaceAll("昨日","先週").replaceAll("今日","今週").replaceAll("駅","空港").replaceAll("日本","フランス").replaceAll("この","その");
         if(v===2)prompt=prompt.replaceAll("彼女","妹").replaceAll("彼","弟").replaceAll("母","姉").replaceAll("先生","友人").replaceAll("昨日","先月").replaceAll("今日","先週").replaceAll("駅","会社").replaceAll("日本","海外").replaceAll("この","あの");
+        if(prompt===t[0])prompt=(v===1?"例えば、":"この場合、")+prompt;
         questions.push({id:"n3-"+block+"-new-"+String(index*3+v+1).padStart(2,"0"),block,source:"new",prompt,choices:t[1].slice(),answer:t[2],explanation:t[3]});
       }
     });
