@@ -381,24 +381,33 @@ function questionReviewKey(question,subjectId){
 function recordQuestionAttempt(question,subjectId,wasCorrect){
  if(!question)return;
  if(!player.questionHistory||typeof player.questionHistory!=="object")player.questionHistory={};
- const key=questionReviewKey(question,subjectId),previous=player.questionHistory[key]||{seen:0,correct:0,incorrect:0};
+ const key=questionReviewKey(question,subjectId),previous=player.questionHistory[key]||{seen:0,correct:0,incorrect:0,wrongStreak:0};
  previous.seen=(Number(previous.seen)||0)+1;
- if(wasCorrect){previous.correct=(Number(previous.correct)||0)+1;previous.lastCorrect=true;}
- else{previous.incorrect=(Number(previous.incorrect)||0)+1;previous.lastCorrect=false;}
+ previous.correct=Number(previous.correct)||0;previous.incorrect=Number(previous.incorrect)||0;
+ previous.wrongStreak=Number.isFinite(Number(previous.wrongStreak))?Number(previous.wrongStreak):(previous.lastCorrect===false?1:0);
+ if(wasCorrect){previous.correct++;previous.lastCorrect=true;previous.wrongStreak=0;}
+ else{previous.incorrect++;previous.lastCorrect=false;previous.wrongStreak++;}
  previous.updatedAt=Date.now();player.questionHistory[key]=previous;savePlayer();
+}
+function questionReviewRank(history){
+ if(!history)return 0;
+ const incorrect=Number(history.incorrect)||0,correct=Number(history.correct)||0;
+ const streak=Number.isFinite(Number(history.wrongStreak))?Number(history.wrongStreak):(history.lastCorrect===false?1:0);
+ if(history.lastCorrect===false)return -1000-(streak*100)-(incorrect*10);
+ if(incorrect===0&&correct>0)return 100000+correct;
+ return 100+(incorrect*10);
 }
 function prioritizeQuestionIndices(indices,questions,subjectId,limit){
  const history=player.questionHistory||{};
  return shuffle(indices).sort((a,b)=>{
-  const qa=questions[a],qb=questions[b],ha=history[questionReviewKey(qa,subjectId)],hb=history[questionReviewKey(qb,subjectId)];
-  const rank=h=>!h?0:(h.lastCorrect===false?0:2);
-  return rank(ha)-rank(hb);
+  const ha=history[questionReviewKey(questions[a],subjectId)],hb=history[questionReviewKey(questions[b],subjectId)];
+  return questionReviewRank(ha)-questionReviewRank(hb);
  }).slice(0,limit);
 }
 window.studyQuestionSelection={
  selectQuestions(pool,subjectId,limit){const indexed=pool.map((question,index)=>({question,index}));return shuffle(indexed).sort((a,b)=>{
   const history=player.questionHistory||{},ha=history[questionReviewKey(a.question,subjectId)],hb=history[questionReviewKey(b.question,subjectId)];
-  const rank=h=>!h?0:(h.lastCorrect===false?0:2);return rank(ha)-rank(hb);
+  return questionReviewRank(ha)-questionReviewRank(hb);
  }).slice(0,limit).map(item=>item.question);},
  recordAttempt:recordQuestionAttempt
 };
@@ -411,11 +420,11 @@ function initializeQuestionHistory(){
  const sessions=loadSessions().slice().sort((a,b)=>new Date(a.createdAt||0)-new Date(b.createdAt||0));
  sessions.forEach(session=>{
   const bank=sessionQuizBank(session),questions=bank.questions||[],order=session.order||[];
-  Object.entries(session.answers||{}).forEach(([position,value])=>{
+  Object.entries(session.answers||{}).sort((a,b)=>Number(a[0])-Number(b[0])).forEach(([position,value])=>{
    const q=questions[order[Number(position)]];if(!q)return;
-   const key=questionReviewKey(q,session.subjectId),entry=history[key]||{seen:0,correct:0,incorrect:0,lastCorrect:false};
+   const key=questionReviewKey(q,session.subjectId),entry=history[key]||{seen:0,correct:0,incorrect:0,lastCorrect:false,wrongStreak:0};
    const correct=Number(value)>=0&&Number(value)===Number(q.answer);
-   entry.seen++;if(correct)entry.correct++;else entry.incorrect++;entry.lastCorrect=correct;history[key]=entry;
+   entry.seen++;if(correct){entry.correct++;entry.wrongStreak=0;}else{entry.incorrect++;entry.wrongStreak=(Number(entry.wrongStreak)||0)+1;}entry.lastCorrect=correct;history[key]=entry;
   });
  });
  player.questionHistory=history;player.questionHistoryInitialized=true;savePlayer();
