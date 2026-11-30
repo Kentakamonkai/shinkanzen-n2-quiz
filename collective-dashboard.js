@@ -16,6 +16,17 @@
  be:{eyebrowProgress:"ПРАГРЭС КЛАСА",eyebrowMilestones:"АГУЛЬНЫЯ МЭТЫ",eyebrowFocus:"ПРЫЯРЫТЭТНАЕ ПАЎТАРЭННЕ",launchTitle:"Прагрэс класа",launchLead:"Кожны адказ дапамагае ўсяму класу рухацца наперад.",open:"Паглядзець статыстыку",title:"Агульны прагрэс",intro:"Статыстыка даступная ўсяму класу і не раскрывае асабістыя вынікі.",loading:"Падключэнне да статыстыкі…",participants:"Удзельнікі",answers:"Дадзеныя адказы",accuracy:"Дакладнасць усяго класа",sessions:"Завершаныя сесіі",milestones:"Мэты класа",weakTitle:"Тэмы для паўтарэння",weakLead:"Пытанні, якія выклікалі найбольшыя цяжкасці ў класа.",refresh:"Абнавіць",back:"Вярнуцца да панэлі",empty:"Пакуль недастаткова адказаў, каб вызначыць слабыя месцы.",failed:"Не ўдалося загрузіць статыстыку. Адказы захаваны на гэтай прыладзе.",attempts:"спроб",errors:"памылак",m0:"Каб адкрыць першую мэту, трэба даць 100 правільных адказаў.",m1:"Першая мэта дасягнута: 100 правільных адказаў!",m2:"Мэта дасягнута: 500 правільных адказаў!",m3:"Мэта дасягнута: 1 000 правільных адказаў!"}
  };
 
+ // Localize subject breakdown labels in every supported language.
+ Object.assign(T.vi,{eyebrowSubjects:"PHÂN BỔ ÔN TẬP",subjectStats:"Tiến độ theo môn",subjectAnswers:"câu trả lời",subjectSessions:"buổi học"});
+ Object.assign(T["zh-CN"],{eyebrowSubjects:"复习内容分布",subjectStats:"按科目查看进度",subjectAnswers:"答题次数",subjectSessions:"学习次数"});
+ Object.assign(T["zh-TW"],{eyebrowSubjects:"複習內容分布",subjectStats:"依科目查看進度",subjectAnswers:"作答次數",subjectSessions:"學習次數"});
+ Object.assign(T.ko,{eyebrowSubjects:"복습 과목 분포",subjectStats:"과목별 진행 상황",subjectAnswers:"답변 수",subjectSessions:"학습 횟수"});
+ Object.assign(T.es,{eyebrowSubjects:"DISTRIBUCIÓN DEL ESTUDIO",subjectStats:"Progreso por materia",subjectAnswers:"respuestas",subjectSessions:"sesiones"});
+ Object.assign(T.it,{eyebrowSubjects:"RIEPILOGO DELLO STUDIO",subjectStats:"Progressi per materia",subjectAnswers:"risposte",subjectSessions:"sessioni"});
+ Object.assign(T.ne,{eyebrowSubjects:"अध्ययनको विवरण",subjectStats:"विषयअनुसार प्रगति",subjectAnswers:"उत्तरहरू",subjectSessions:"सत्रहरू"});
+ Object.assign(T.my,{eyebrowSubjects:"ဘာသာရပ်အလိုက် လေ့လာမှု",subjectStats:"ဘာသာရပ်အလိုက် တိုးတက်မှု",subjectAnswers:"အဖြေများ",subjectSessions:"လေ့လာမှုအကြိမ်များ"});
+ Object.assign(T.be,{eyebrowSubjects:"РАЗМЕРКА ПАЎТАРЭННЯ",subjectStats:"Прагрэс па прадметах",subjectAnswers:"адказы",subjectSessions:"сесіі"});
+
  const SUBJECT_NAMES={
  fr:{"grammar-n2":"Grammaire N2","n3-grammar":"Grammaire N3",vocabulary:"Vocabulaire",kanji:"Kanji","theme-betsu-vocab":"テーマ別 · Vocabulaire","theme-betsu-grammar":"テーマ別 · Grammaire","theme-betsu-kanji":"テーマ別 · Kanji","boss-mix":"Boss · matières mixtes","smart-review":"Smart Review · matières mixtes"},
  en:{"grammar-n2":"N2 grammar","n3-grammar":"N3 grammar",vocabulary:"Vocabulary",kanji:"Kanji","theme-betsu-vocab":"テーマ別 · Vocabulary","theme-betsu-grammar":"テーマ別 · Grammar","theme-betsu-kanji":"テーマ別 · Kanji","boss-mix":"Boss · mixed subjects","smart-review":"Smart Review · mixed subjects"},
