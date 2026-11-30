@@ -154,7 +154,7 @@
   <section class="revision-section"><div class="dashboard-section-heading"><div><p class="eyebrow" data-onboarding="studyLabel">STUDY ZONE</p><h2 data-onboarding="revisionTitle">Révisions</h2></div><span data-onboarding="revisionSub">期末テスト</span></div>
     <div class="revision-grid">
       <button id="dashboard-start" class="revision-tile available revision-grammar" type="button"><span class="revision-icon">📘</span><strong>文法 N2</strong><small>新完全マスター</small><span class="availability" data-onboarding="available">Disponible →</span></button>
-      <article class="revision-tile coming revision-n3"><span class="revision-icon">📝</span><strong>文法 N3</strong><small data-onboarding="classReview">授業の復習</small><span class="availability" data-onboarding="comingSoon">Bientôt</span></article>
+      <button id="dashboard-n3-open" class="revision-tile available revision-n3 n3-launch-tile" type="button"><span class="revision-icon">✧</span><strong>文法 N3</strong><small>Nouvelle aventure grammaticale</small><span class="availability">Explorer →</span></button>
       <button id="dashboard-vocabulary" class="revision-tile available revision-vocabulary" type="button"><span class="revision-icon">📚</span><strong>語彙</strong><small>まとめ 語彙 · 50問ランダム</small><span class="availability" data-onboarding="available">Disponible →</span></button>
       <button id="dashboard-kanji" class="revision-tile available revision-kanji" type="button"><span class="revision-icon">漢</span><strong>漢字</strong><small data-onboarding="testKanji">漢字を選んで練習</small><span class="availability" data-onboarding="available">Disponible →</span></button>
       <button id="dashboard-theme-betsu" class="revision-tile available revision-wide revision-theme" type="button"><span class="revision-icon">🗂️</span><strong>テーマ別</strong><small>第1課〜第5課 · 言葉・文法・漢字</small><span class="availability" data-onboarding="available">Disponible →</span></button>
@@ -342,7 +342,21 @@
   </div>
 </section>
 
-<section id="screen-subject" class="screen">
+<section id="screen-n3-world" class="screen n3-world-screen">
+<div class="n3-world-hero"><div class="n3-world-stars" aria-hidden="true">✦　·　✧　　　✦　　·　✧</div><p class="n3-world-kicker">新完全マスター // GRAMMAIRE N3</p><h1>Le jardin des connaissances</h1><p class="n3-world-lead">Neuf portes, neuf chemins. Choisis les chapitres que tu souhaites explorer et laisse-toi guider par les phrases.</p><div class="n3-world-orbit" aria-hidden="true"><span>文</span><i></i><b></b></div><div class="n3-world-stats"><span><strong>09</strong> BLOCS</span><span><strong>25</strong> QUESTIONS PAR SESSION</span><span><strong>∞</strong> COMBINAISONS</span></div></div>
+<div class="n3-selection-heading"><div><p class="eyebrow">TON PARCOURS</p><h2>Choisis tes chapitres</h2><p>Sélectionne de 1 à 9 blocs. Les questions seront mélangées pour créer un test unique de 25 questions.</p></div><div class="n3-selection-counter"><strong id="n3-selected-count">0</strong><span>/ 9 sélectionnés</span></div></div>
+<div class="n3-chapter-grid" id="n3-chapter-grid"><button class="n3-chapter-card" type="button" data-n3-block="1" aria-pressed="false"><span class="n3-card-number">01</span><span class="n3-card-symbol">月</span><strong>Chapitre 1</strong><small>Première porte</small><span class="n3-card-check">＋</span></button>
+<button class="n3-chapter-card" type="button" data-n3-block="2" aria-pressed="false"><span class="n3-card-number">02</span><span class="n3-card-symbol">花</span><strong>Chapitre 2</strong><small>Deuxième porte</small><span class="n3-card-check">＋</span></button>
+<button class="n3-chapter-card" type="button" data-n3-block="3" aria-pressed="false"><span class="n3-card-number">03</span><span class="n3-card-symbol">森</span><strong>Chapitre 3</strong><small>Troisième porte</small><span class="n3-card-check">＋</span></button>
+<button class="n3-chapter-card" type="button" data-n3-block="4" aria-pressed="false"><span class="n3-card-number">04</span><span class="n3-card-symbol">星</span><strong>Chapitre 4</strong><small>Quatrième porte</small><span class="n3-card-check">＋</span></button>
+<button class="n3-chapter-card" type="button" data-n3-block="5" aria-pressed="false"><span class="n3-card-number">05</span><span class="n3-card-symbol">雲</span><strong>Chapitre 5</strong><small>Cinquième porte</small><span class="n3-card-check">＋</span></button>
+<button class="n3-chapter-card" type="button" data-n3-block="6" aria-pressed="false"><span class="n3-card-number">06</span><span class="n3-card-symbol">海</span><strong>Chapitre 6</strong><small>Sixième porte</small><span class="n3-card-check">＋</span></button>
+<button class="n3-chapter-card" type="button" data-n3-block="7" aria-pressed="false"><span class="n3-card-number">07</span><span class="n3-card-symbol">風</span><strong>Chapitre 7</strong><small>Septième porte</small><span class="n3-card-check">＋</span></button>
+<button class="n3-chapter-card" type="button" data-n3-block="8" aria-pressed="false"><span class="n3-card-number">08</span><span class="n3-card-symbol">光</span><strong>Chapitre 8</strong><small>Huitième porte</small><span class="n3-card-check">＋</span></button>
+<button class="n3-chapter-card n3-supplement-card" type="button" data-n3-block="J" aria-pressed="false"><span class="n3-card-number">EX</span><span class="n3-card-symbol">鍵</span><strong>Supplément J</strong><small>Secrète porte</small><span class="n3-card-check">＋</span></button></div>
+<div class="n3-selection-footer"><p id="n3-selection-hint" aria-live="polite">Choisis au moins un bloc pour préparer ton parcours.</p><button id="n3-start-test" class="n3-start-btn" type="button" disabled>Le test arrive bientôt <span>→</span></button></div>
+<div class="n3-world-note"><span>✧</span><p>Chaque session proposera 25 phrases à compléter, choisies au hasard dans les chapitres sélectionnés. Le contenu du manuel et les exercices supplémentaires seront intégrés à la réception de tes documents.</p></div>
+<div class="sticky-actions"><button id="n3-world-back" class="secondary-btn" type="button">Retour</button></div></section><section id="screen-subject" class="screen">
   <div class="section-heading">
     <p class="eyebrow" data-i18n="subjectStep">ステップ 2</p>
     <h1 data-i18n="subjectHeading">科目を選んでください</h1>
