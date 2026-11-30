@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "赤門会 期末テスト対策",
+  "short_name": "期末テスト",
+  "description": "赤門会クラス向け日本語学習・期末テスト対策サイト",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101f3d",
+  "theme_color": "#101f3d",
+  "icons": [
+    {"src": "./assets/app-icon.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "./assets/app-icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable"}
+  ]
+}
