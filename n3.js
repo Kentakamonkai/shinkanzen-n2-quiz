@@ -120,6 +120,42 @@
     index=answers.findIndex(entry=>!entry);if(index<0){finishSession();return true;}
     selected=false;renderQuestion();screen("n3-quiz");return true;
   }
+  const REPORT_COPY={
+    fr:{label:"Signaler un problème",prompt:"Décris le problème rencontré dans cette question :",ok:"Signalement envoyé. Merci !",fail:"Impossible d’envoyer le signalement. Réessaie plus tard."},
+    en:{label:"Report a problem",prompt:"Describe the problem with this question:",ok:"Report sent. Thank you!",fail:"Could not send the report. Please try again later."},
+    vi:{label:"Báo lỗi câu hỏi",prompt:"Hãy mô tả vấn đề bạn gặp phải trong câu hỏi này:",ok:"Đã gửi báo cáo. Cảm ơn bạn!",fail:"Không thể gửi báo cáo. Vui lòng thử lại sau."},
+    "zh-CN":{label:"报告题目问题",prompt:"请描述这道题存在的问题：",ok:"问题已提交，感谢反馈！",fail:"提交失败，请稍后重试。"},
+    "zh-TW":{label:"回報題目問題",prompt:"請描述這道題目的問題：",ok:"問題已送出，感謝回報！",fail:"無法送出，請稍後再試。"},
+    ko:{label:"문항 오류 신고",prompt:"이 문항의 문제를 설명해 주세요:",ok:"신고가 접수되었습니다. 감사합니다!",fail:"신고를 전송하지 못했습니다. 나중에 다시 시도해 주세요."},
+    es:{label:"Informar de un problema",prompt:"Describe el problema de esta pregunta:",ok:"Informe enviado. ¡Gracias!",fail:"No se pudo enviar. Inténtalo más tarde."},
+    it:{label:"Segnala un problema",prompt:"Descrivi il problema di questa domanda:",ok:"Segnalazione inviata. Grazie!",fail:"Invio non riuscito. Riprova più tardi."},
+    ne:{label:"प्रश्नको समस्या रिपोर्ट गर्नुहोस्",prompt:"यस प्रश्नमा भएको समस्या वर्णन गर्नुहोस्:",ok:"रिपोर्ट पठाइयो। धन्यवाद!",fail:"रिपोर्ट पठाउन सकिएन। पछि फेरि प्रयास गर्नुहोस्।"},
+    my:{label:"မေးခွန်းပြဿနာကို တိုင်ကြားရန်",prompt:"ဤမေးခွန်းတွင် တွေ့ရသော ပြဿနာကို ဖော်ပြပါ။",ok:"တိုင်ကြားချက် ပေးပို့ပြီးပါပြီ။ ကျေးဇူးတင်ပါသည်။",fail:"မပို့နိုင်ပါ။ နောက်မှ ထပ်ကြိုးစားပါ။"},
+    be:{label:"Паведаміць пра праблему",prompt:"Апішы праблему ў гэтым пытанні:",ok:"Паведамленне адпраўлена. Дзякуй!",fail:"Не ўдалося адправіць. Паспрабуй пазней."}
+  };
+  function reportN3Question(){
+    const q=sessionQuestions[index];if(!q)return;
+    const copy=REPORT_COPY[lang()]||REPORT_COPY.en;
+    const details=window.prompt(copy.prompt);if(details===null)return;
+    if(!details.trim()){window.alert(copy.prompt);return;}
+    const button=$("n3-report-question-btn");if(button)button.disabled=true;
+    const selectedAnswer=answers[index];
+    const payload={
+      subject_id:"n3-grammar",
+      question_key:q.id||("n3:"+String(q.block||"")+":"+index+":"+String(q.prompt||"").slice(0,80)),
+      question_prompt:q.prompt||"",
+      question_choices:q.choices||[],
+      correct_answer:q.choices?.[q.answer]??"",
+      selected_answer:!selectedAnswer?"":(selectedAnswer.choice===undefined?"":(q.choices?.[selectedAnswer.choice]??"")),
+      translation:q.translation||"",
+      language:lang(),
+      question_number:index+1,
+      session_id:sessionId||"",
+      issue_details:details.trim(),
+      browser_info:navigator.userAgent||""
+    };
+    Promise.resolve(window.collectiveSync?.reportQuestion?.(payload)).then(ok=>window.alert(ok?copy.ok:copy.fail)).catch(()=>window.alert(copy.fail)).finally(()=>{if(button)button.disabled=false;});
+  }
   function localizedExplanation(q){return lang()==="fr"?q.explanation:(tr().chapterExplanations[q.block]||tr().genericExplanation);}
   function renderQuestion(){
     const q=sessionQuestions[index],total=sessionQuestions.length,t=tr();
@@ -127,6 +163,7 @@
     $("n3-quiz-progress-fill").style.width=((index/total)*100)+"%";
     $("n3-question-block").textContent=blockLabel(q.block);
     $("n3-question-origin").textContent=q.source==="manual"?t.manual:t.new;
+    const reportButton=$("n3-report-question-btn");if(reportButton){const reportCopy=REPORT_COPY[lang()]||REPORT_COPY.en;reportButton.title=reportCopy.label;reportButton.setAttribute("aria-label",reportCopy.label);reportButton.disabled=false;}
     $("n3-question-prompt").textContent=q.prompt;
     $("n3-question-feedback").classList.add("hidden");
     const next=$("n3-question-next");next.disabled=true;next.textContent=index===total-1?t.results:t.next;
