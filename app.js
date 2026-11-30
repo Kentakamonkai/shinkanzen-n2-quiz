@@ -691,9 +691,9 @@ function renderProgress(){
   }else if(subjectId==="n3-grammar"){
    if(!parent.children.n3)parent.children.n3={label:"N3",rows:[],chapters:{}};
    const child=parent.children.n3;child.rows.push(row);
-   const questions=sessionQuizBank(session).questions||[],firstQuestion=questions[session.order?.[0]]||{},block=String(firstQuestion.block||"1"),chapterLabel=block==="J"?"Supplément J":"Chapitre "+block;
-   if(!child.chapters[block])child.chapters[block]={label:chapterLabel,rows:[]};
-   child.chapters[block].rows.push(row);
+   const questions=sessionQuizBank(session).questions||[],order=session.order||[],answers=session.answers||{},byBlock=new Map();
+   order.forEach((questionIndex,position)=>{const q=questions[questionIndex]||{},block=String(q.block||"1");if(!byBlock.has(block))byBlock.set(block,{answered:0,correct:0});if(Object.prototype.hasOwnProperty.call(answers,String(position))){const item=byBlock.get(block);item.answered++;if(Number(answers[position])===Number(q.answer))item.correct++;}});
+   byBlock.forEach((counts,block)=>{const chapterLabel=block==="J"?"Supplément J":"Chapitre "+block;if(!child.chapters[block])child.chapters[block]={label:chapterLabel,rows:[]};const result={answered:counts.answered,score:counts.correct,accuracy:counts.answered?Math.round(counts.correct/counts.answered*100):0};child.chapters[block].rows.push({session,result});});
   }else if(isTheme){
    const category=session.themeCategory||subjectId.replace("theme-betsu-",""),chapter=session.themeChapter==null?1:Number(session.themeChapter);
    const categoryNames={vocab:"言葉",grammar:"文法",kanji:"漢字"};
