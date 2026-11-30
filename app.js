@@ -840,7 +840,7 @@ function renderProgress(){
    const subjects=[...new Set(modeRows.map(row=>row.session.subjectId||"grammar-n2"))];
    const subjectBreakdown=subjects.map(subjectId=>{
     const subjectRows=modeRows.filter(row=>(row.session.subjectId||"grammar-n2")===subjectId);
-    const subjectLabel=subjectId==="vocabulary"?("語彙"):(subjectRows[0]?.session.subjectLabel||t("subjectName"));
+    const subjectLabel=subjectId==="vocabulary"?progressCopy().vocabulary:(subjectId==="n3-grammar"?progressCopy().grammar+" N3":(subjectId==="grammar-n2"||subjectId==="n2-grammar"?progressCopy().grammar+" N2":(subjectId==="kanji"?"漢字":(subjectRows[0]?.session.subjectLabel||t("subjectName")))));
     if(subjectId!=="vocabulary")return statsLine(subjectLabel,makeStats(subjectRows),"nested");
     const categories=[...new Set(subjectRows.map(row=>row.session.vocabularyCategory||"all"))];
     return '<div class="progress-stat-nested-group">'+statsLine(subjectLabel,makeStats(subjectRows),"nested")+'<div class="progress-stat-subnested">'+categories.map(category=>{const subset=subjectRows.filter(row=>(row.session.vocabularyCategory||"all")===category);return statsLine(categoryLabel(subset[0].session),makeStats(subset),"nested");}).join("")+'</div></div>';
