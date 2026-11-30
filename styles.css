@@ -2390,3 +2390,18 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
     height:22px!important;
   }
 }
+
+
+/* Admin: individual player statistic cards */
+.admin-usernames-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;}
+.admin-player-card{min-width:0;padding:14px;border:1px solid var(--line,#ddd);border-radius:13px;background:var(--panel,rgba(255,255,255,.04));}
+.admin-player-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.admin-player-heading strong{font-size:1rem;overflow-wrap:anywhere;}
+.admin-player-heading>span{flex:none;font-size:.78rem;font-weight:700;color:var(--accent,#c99a42);}
+.admin-player-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+.admin-player-stats>span{display:flex;flex-direction:column;gap:3px;padding:9px;border-radius:9px;background:rgba(120,140,170,.08);min-width:0;}
+.admin-player-stats b{font-size:1.12rem;font-variant-numeric:tabular-nums;}
+.admin-player-stats small{font-size:.72rem;color:var(--muted,#888);}
+.admin-player-footer{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line,#ddd);font-size:.76rem;color:var(--muted,#888);}
+.admin-player-footer time{text-align:right;overflow-wrap:anywhere;}
+.admin-player-note{margin:8px 0 0;font-size:.68rem;color:var(--muted,#888);}
