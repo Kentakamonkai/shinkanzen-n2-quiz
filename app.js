@@ -762,7 +762,7 @@ function renderProgress(){
    if(!parent.children[key])parent.children[key]={label:categoryLabel(session),rows:[]};
    parent.children[key].rows.push(row);
   }else if(subjectId==="grammar-n2"||subjectId==="n2-grammar"){
-   if(!parent.children.n2)parent.children.n2={label:progressCopy().n2,rows:[],chapters:{}};
+   if(!parent.children.n2)parent.children.n2={label:({fr:"Répartition par chapitre",en:"Chapter breakdown",vi:"Theo từng bài","zh-CN":"按章节统计","zh-TW":"依章節統計",ko:"챕터별 분석",es:"Por capítulo",it:"Per capitolo",ne:"अध्यायअनुसार",my:"အခန်းအလိုက်",be:"Па раздзелах"}[state.lang]||"Chapter breakdown"),rows:[],chapters:{}};
    const child=parent.children.n2;child.rows.push(row);
    const questions=sessionQuizBank(session).questions||[],order=session.order||[],answers=session.answers||{},byChapter=new Map();
    order.forEach((questionIndex,position)=>{const q=questions[questionIndex]||{},chapter=String(q.ch||q.chapter||"1");if(!byChapter.has(chapter))byChapter.set(chapter,{answered:0,correct:0});if(Object.prototype.hasOwnProperty.call(answers,String(position))){const item=byChapter.get(chapter);item.answered++;if(Number(answers[position])===Number(q.answer))item.correct++;}});
@@ -777,7 +777,7 @@ function renderProgress(){
     child.chapters[key].rows.push({session,result:{answered:Number(chapter.answered)||0,score:Number(chapter.correct)||0,accuracy:chapter.answered?Math.round(Number(chapter.correct||0)/Number(chapter.answered)*100):0}});
    });
   }else if(subjectId==="n3-grammar"){
-   if(!parent.children.n3)parent.children.n3={label:"N3",rows:[],chapters:{}};
+   if(!parent.children.n3)parent.children.n3={label:({fr:"Répartition par chapitre",en:"Chapter breakdown",vi:"Theo từng bài","zh-CN":"按章节统计","zh-TW":"依章節統計",ko:"챕터별 분석",es:"Por capítulo",it:"Per capitolo",ne:"अध्यायअनुसार",my:"အခန်းအလိုက်",be:"Па раздзелах"}[state.lang]||"Chapter breakdown"),rows:[],chapters:{}};
    const child=parent.children.n3;child.rows.push(row);
    const questions=sessionQuizBank(session).questions||[],order=session.order||[],answers=session.answers||{},byBlock=new Map();
    order.forEach((questionIndex,position)=>{const q=questions[questionIndex]||{},block=String(q.block||"1");if(!byBlock.has(block))byBlock.set(block,{answered:0,correct:0});if(Object.prototype.hasOwnProperty.call(answers,String(position))){const item=byBlock.get(block);item.answered++;if(Number(answers[position])===Number(q.answer))item.correct++;}});
