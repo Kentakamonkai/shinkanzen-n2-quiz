@@ -2275,7 +2275,6 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
 
 
 /* Keep highlighted Japanese words intact and leave room for the N2 hero kanji. */
-.kanji-example{word-break:keep-all;overflow-wrap:normal;}
 .kanji-target-word{white-space:nowrap;}
 .n2-world-hero h1,.n2-world-lead{max-width:calc(100% - 240px);}
 .n2-world-stats{max-width:calc(100% - 220px);}
