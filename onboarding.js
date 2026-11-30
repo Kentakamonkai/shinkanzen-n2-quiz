@@ -244,6 +244,7 @@ function applyOnboardingTranslations(){
  const extra=SITE_UI_COPY[state.lang]||SITE_UI_COPY.en;
  const set=(selector,value)=>{const el=document.querySelector(selector);if(el)el.textContent=value;};
  set("#settings-open .topbar-button-label",extra.settings);
+ const nicknameInput=$("onboarding-name");if(nicknameInput)nicknameInput.placeholder=tr("nickname");
  set("#badge-locked-toggle",extra.badgeToggle);
  set("#title-locked-toggle",extra.titleToggle);
  set(".revision-n3 small",extra.n3Desc);
