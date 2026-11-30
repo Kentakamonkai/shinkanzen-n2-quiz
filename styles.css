@@ -1857,7 +1857,7 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .kanji-card-meta{display:flex;align-items:center;justify-content:space-between;color:#9a9c8e;font-size:.78rem;letter-spacing:.12em}
 .kanji-card-meta span:first-child{font-family:"Noto Serif JP",serif;font-size:1.3rem;color:var(--orange-dark)}
 .kanji-card-prompt{text-align:center;color:var(--muted);font-size:.9rem;margin:1.8rem 0 1rem}
-.kanji-example{font-family:"Noto Serif JP",serif;font-size:clamp(1.35rem,4vw,2rem);line-height:1.8;text-align:center;min-height:100px;display:grid;place-items:center;padding:.6rem 0 1.2rem}
+.kanji-example{font-family:"Noto Serif JP",serif;font-size:clamp(1.35rem,4vw,2rem);line-height:1.8;text-align:center;min-height:100px;display:block;width:100%;padding:.6rem 0 1.2rem}
 .kanji-answer-area{max-width:480px;margin:0 auto}
 .kanji-answer-row{display:flex;gap:.6rem}
 .kanji-answer-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:.85rem 1rem;font-size:1.1rem}
@@ -1882,7 +1882,7 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 
 
 /* Kanji prompt clarity and centered reveal action */
-.kanji-target-word{color:#a34d2e;text-decoration:underline;text-decoration-color:#c98b55;text-decoration-thickness:2px;text-underline-offset:.16em;background:rgba(224,169,111,.16);border-radius:5px;padding:0 .08em;font-weight:700;}
+.kanji-target-word{display:inline;color:#a34d2e;text-decoration:underline;text-decoration-color:#c98b55;text-decoration-thickness:2px;text-underline-offset:.16em;background:transparent;border-radius:0;padding:0;font-weight:700;}
 #kanji-reveal-answer{display:block;width:auto;margin:0 auto;}
 
 
@@ -2090,3 +2090,5 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
 .boss-hud{max-width:900px;margin:14px auto 22px;padding:16px 20px;border:1px solid rgba(196,107,69,.3);border-radius:18px;background:linear-gradient(135deg,#fffaf0,#f3e6d9);box-shadow:0 10px 28px rgba(70,45,30,.08)}
 .boss-hud-top,.boss-hud-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}.boss-hud-top strong{letter-spacing:.12em;color:#9d4f32}.boss-hud-top span:nth-child(2){font-size:.78rem;color:#7d6556}.boss-hud-top span:last-child{font-size:1.25rem;letter-spacing:.12em;color:#b34d43}.boss-hp-track{height:13px;margin:12px 0 8px;overflow:hidden;border-radius:99px;background:#e5d5cc}.boss-hp-fill{height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#a84d42,#d47a4f);transition:width .35s ease}.boss-hud-bottom{font-size:.84rem;color:#6f625a}.boss-hud-bottom strong{color:#a84d42;font-size:1rem}.boss-result-summary{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:0 0 20px;padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.boss-result-summary strong{font-size:1.15rem;color:var(--green)}.boss-result-summary span{font-size:.9rem;color:var(--muted)}
 @media(max-width:600px){.boss-hud{margin:12px 0 18px;padding:14px}.boss-hud-top{flex-wrap:wrap}.boss-hud-top span:nth-child(2){order:3;width:100%}.boss-result-summary{gap:8px 14px}}
+
+.kanji-report-btn{flex:0 0 auto;margin-left:auto}
