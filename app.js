@@ -339,6 +339,17 @@ function updateAvatar(){
  const motion=AVATAR_MOTIONS[avatarMotionIndex%AVATAR_MOTIONS.length];avatarMotionIndex++;
  ["profile-avatar","dashboard-avatar"].forEach(id=>{const el=$(id);if(el){el.innerHTML=avatarMarkup();const avatar=el.querySelector(".avatar-3d");if(avatar)avatar.classList.add("avatar-motion-"+motion);}});
 }
+function playAvatarClickMotion(container){
+ if(!container)return;
+ const avatar=container.querySelector(".avatar-3d");
+ if(!avatar)return;
+ const motion=AVATAR_MOTIONS[avatarMotionIndex%AVATAR_MOTIONS.length];avatarMotionIndex++;
+ avatar.classList.remove("avatar-click-replay",...AVATAR_MOTIONS.map(name=>"avatar-motion-"+name));
+ void avatar.offsetWidth;
+ avatar.classList.add("avatar-motion-"+motion,"avatar-click-replay");
+ const finish=()=>{avatar.classList.remove("avatar-click-replay","avatar-motion-"+motion);};
+ avatar.addEventListener("animationend",finish,{once:true});
+}
 function showPerfectPetals(){
  const layer=document.createElement("div");layer.className="perfect-petal-rain";layer.setAttribute("aria-hidden","true");
  const petals=["✿","❀","✾","❁"];
@@ -1910,6 +1921,18 @@ function resumeSession(id){
   renderQuestion();screen(state.paused?"pause":"quiz");
 }
 
+["dashboard-avatar","profile-avatar"].forEach(id=>{
+ const container=$(id);if(!container)return;
+ container.classList.add("avatar-interactive");
+ container.setAttribute("role","button");
+ container.setAttribute("tabindex","0");
+ container.setAttribute("aria-label","Animer l’avatar du joueur");
+ container.setAttribute("title","Clique pour animer ton avatar");
+ container.addEventListener("click",()=>playAvatarClickMotion(container));
+ container.addEventListener("keydown",event=>{
+  if(event.key==="Enter"||event.key===" "){event.preventDefault();playAvatarClickMotion(container);}
+ });
+});
 $("settings-open").addEventListener("click",openSettings);
 $("settings-back").addEventListener("click",()=>screen(currentHomeScreen()));
 $("dashboard-start").addEventListener("click",()=>{
