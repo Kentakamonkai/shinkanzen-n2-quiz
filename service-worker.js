@@ -47,8 +47,7 @@ const APP_SHELL = [
   "./assets/panda-chibi.svg",
   "./assets/panda-chibi-happy.svg",
   "./assets/panda-chibi-worried.svg",
-  "./assets/app-icon.svg",
-  "./assets/boss-teacher.webp"
+  "./assets/app-icon.svg"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
