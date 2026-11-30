@@ -46,6 +46,8 @@
     const h2=$("screen-n3-world")?.querySelector(".n3-selection-heading h2");if(h2)h2.textContent=t.choose;
     const desc=$("screen-n3-world")?.querySelector(".n3-selection-heading p:not(.eyebrow)");if(desc)desc.textContent=t.selectHelp;
     const counter=$("n3-selected-count")?.nextElementSibling;if(counter)counter.textContent="/ 9 "+t.selected;
+    const kicker=$("screen-n3-world")?.querySelector(".n3-world-kicker");if(kicker)kicker.textContent=({fr:"新完全マスター // GRAMMAIRE N3",en:"新完全マスター // N3 GRAMMAR",vi:"新完全マスター // NGỮ PHÁP N3","zh-CN":"新完全マスター // N3语法","zh-TW":"新完全マスター // N3文法",ko:"新完全マスター // N3 문법",es:"新完全マスター // GRAMÁTICA N3",it:"新完全マスター // GRAMMATICA N3",ne:"新完全マスター // N3 व्याकरण",my:"新完全マスター // N3 သဒ္ဒါ",be:"新完全マスター // ГРАМАТЫКА N3"})[lang()];
+    const quizSource=$("n3-quiz-source");if(quizSource)quizSource.textContent=t.source;
     const foot=$("n3-quiz-footnote");if(foot)foot.textContent=t.footnote;
     const quizBack=$("n3-quiz-back");if(quizBack)quizBack.textContent=t.backChapters;
     const next=$("n3-question-next");if(next&&!selected)next.textContent=index===24?t.results:t.next;
