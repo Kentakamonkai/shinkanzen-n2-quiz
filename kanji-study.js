@@ -45,7 +45,7 @@
   $("kanji-start-selected").disabled=!selected.size||!rows().length;
   const errors=rows().filter(x=>record(x).mistakes>0&&record(x).stage!=="mastered"),mastered=rows().filter(x=>record(x).stage==="mastered");
   $("kanji-error-count").textContent=errors.length;$("kanji-mastered-count").textContent=mastered.length;
-  $("kanji-start-errors").disabled=!errors.length;$("kanji-start-errors").textContent=errors.length?d.errors:d.zero;
+  $("kanji-start-errors").disabled=!errors.length;$("kanji-start-errors").textContent="間違えた漢字を復習 →";
  }
  function view(v){$("kanji-home-view").classList.toggle("hidden",v!=="home");$("kanji-quiz-view").classList.toggle("hidden",v!=="quiz");$("kanji-mastered-view").classList.toggle("hidden",v!=="mastered")}
  function begin(items,type){
