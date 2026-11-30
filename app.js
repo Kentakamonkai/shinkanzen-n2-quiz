@@ -501,7 +501,7 @@ function smartTopicKey(session,question){
  const isVocab=!isKanji&&(session.subjectId==="vocabulary"||session.subjectId==="theme-betsu-vocab"||isVocabularyQuestion(question)||question._sourceSubject==="vocabulary"||question._sourceSubject==="theme-betsu-vocab");
  const type=isKanji?"kanji":(isVocab?"vocabulary":"grammar");
  const concept=type==="grammar"?(question.grammarName||question.grammar||question.term||question.id||"notion inconnue"):(type==="vocabulary"?(question.term||question.id||"mot inconnu"):(session.subjectId==="kanji"?(question.term||question.word||question.kanji||question.character||question.prompt||question.id||"kanji inconnu"):(question.kanji||question.character||question.term||question.prompt||question.id||"kanji inconnu")));
- const sourceLabel=(String(session.subjectId||"").startsWith("theme-betsu-")||String(question._sourceSubject||"").startsWith("theme-betsu-"))?"テーマ別":((session.subjectId==="vocabulary"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="vocabulary"))?"語彙":((session.subjectId==="kanji"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="kanji"))?"漢字":"N2"));
+ const sourceLabel=session.subjectId==="n3-grammar"||question._sourceSubject==="n3-grammar"?"N3":((String(session.subjectId||"").startsWith("theme-betsu-")||String(question._sourceSubject||"").startsWith("theme-betsu-"))?"テーマ別":((session.subjectId==="vocabulary"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="vocabulary"))?"語彙":((session.subjectId==="kanji"||((session.subjectId==="smart-review"||session.subjectId==="boss-mix")&&type==="kanji"))?"漢字":"N2"));
  return sourceLabel+":"+type+":"+String(concept).normalize("NFKC").trim().toLocaleLowerCase();
 }
 function createSmartReviewBank(){
@@ -554,11 +554,17 @@ function sessionQuizBank(session){
  if(session.subjectId==="boss-mix"&&Array.isArray(session.bossQuestionBank))return {questions:session.bossQuestionBank};
  if(session.subjectId==="boss-mix")return BOSS_QUIZ_DATA;
  if(session.subjectId==="vocabulary")return window.VOCABULARY_QUIZ_DATA||DATA;
+ if(session.subjectId==="n3-grammar"&&Array.isArray(session.n3QuestionBank))return {questions:session.n3QuestionBank};
  if(session.subjectId==="kanji"&&Array.isArray(session.kanjiQuestionBank))return {questions:session.kanjiQuestionBank};
  if(session.subjectId==="kanji"&&window.KANJI_QUIZ_DATA)return window.KANJI_QUIZ_DATA;
  return window.GRAMMAR_QUIZ_DATA||DATA;
 }
 function sessionSnapshot(session){
+ if(session.subjectId==="n3-grammar"){
+  const questions=sessionQuizBank(session).questions||[],order=session.order||questions.map((_,i)=>i),answers=session.answers||{},chapters=new Map(),errors={},missed=[];let score=0,answered=0;
+  order.forEach((questionIndex,position)=>{const q=questions[questionIndex]||{},block=String(q.block||"1"),label=block==="J"?"Supplément J":"Chapitre "+block;if(!chapters.has(block))chapters.set(block,{ch:block,label,total:0,answered:0,correct:0});const chapter=chapters.get(block);chapter.total++;if(!Object.prototype.hasOwnProperty.call(answers,String(position)))return;const selected=Number(answers[position]);answered++;chapter.answered++;if(selected===Number(q.answer)){score++;chapter.correct++;return;}const key=String(q.id||q.prompt||"Question N3");errors[key]=(errors[key]||0)+1;missed.push({position:position+1,questionIndex,prompt:q.prompt||"",sentence:q.prompt||"",wrong:q.choices?.[selected]??null,correct:q.choices?.[q.answer]??null,grammar:q.prompt||q.id||"N3",skipped:false,subject:"n3-grammar",why:q.explanation||"",translation:""});});
+  return {score,accuracy:answered?Math.round(score/answered*100):0,answered,unanswered:order.length-answered,fifties:0,chapters:Array.from(chapters.values()),errors:Object.entries(errors).map(([id,count])=>({id,count})).sort((a,b)=>b.count-a.count),missed,subjects:[]};
+ }
  const previous=state,previousBank=window.ACTIVE_QUIZ_DATA;
  try{state={...session};window.ACTIVE_QUIZ_DATA=sessionQuizBank(session);const result=calculateResults();
   if(session.subjectId==="kanji"&&session.kanjiStudyData){result.missed=(session.kanjiStudyData.errors||[]).map(item=>{const question=window.ACTIVE_QUIZ_DATA.questions[Number(item.questionIndex)||0]||{};return {...item,questionIndex:Number(item.questionIndex)||0,position:Number(item.position)||((Number(item.questionIndex)||0)+1),grammar:item.grammar||question.kanji||question.word||question.term,correct:item.correct||question.word||question.term,sentence:item.sentence||question.example||"",prompt:item.prompt||question.word||question.term,why:item.why||question.reading||""};});const counts={};result.missed.forEach(item=>{const question=window.ACTIVE_QUIZ_DATA.questions[item.questionIndex]||{},key=String(question.term||question.word||question.kanji||"kanji");counts[key]=(counts[key]||0)+1;});result.errors=Object.entries(counts).map(([id,count])=>({id,count})).sort((a,b)=>b.count-a.count);
@@ -584,7 +590,7 @@ function collectMistakeNotebook(completedOnly=false){
    if(!item){
     const grammar=type==="grammar"?getGrammar(concept):null;
     const grammarExplanation=grammar?(window.N2_QUESTION_EXPLANATIONS?.[state.lang]?.[grammar.id]||window.N2_QUESTION_EXPLANATIONS?.fr?.[grammar.id]||grammar.meaning||missed.why||""):"";
-    const detail=type==="grammar"?(question.meaning||grammarExplanation):(type==="vocabulary"?(question.meaning||localizedVocabularyDefinition(question)):(question.meaning||question.hint||""));
+    const detail=type==="grammar"?(question.meaning||question.explanation||grammarExplanation):(type==="vocabulary"?(question.meaning||localizedVocabularyDefinition(question)):(question.meaning||question.hint||""));
     item={key,id:String(concept),type,sourceLabel,title:type==="grammar"?(question.grammarName||grammar?.name||String(concept)):String(concept),detail,form:question.form||grammar?.form||(type==="kanji"?(question.reading||question.kunyomi||question.onyomi||""):""),example:question.example||grammar?.example||"",count:0,sessions:new Set(),lastDate:"",lastWrong:null,lastCorrect:null,lastSentence:"",lastWhy:"",occurrences:[]};
     grouped.set(key,item);
    }
@@ -845,6 +851,23 @@ function dateLabel(value){
   if(Number.isNaN(date.getTime()))return labels.unknownDate;
   return date.toLocaleString(labels.locale,{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
 }
+function n3RecordAsSession(record){
+ if(!record||!record.id||!Array.isArray(record.questions))return null;
+ const questions=record.questions.map((question,index)=>({...question,id:String(question.id||"n3-"+index),_sourceSubject:"n3-grammar"}));
+ const answers=record.answers&&typeof record.answers==="object"?{...record.answers}:{},completed=!!(record.completed||record.completedAt);
+ return {sessionId:String(record.id),subjectId:"n3-grammar",subjectLabel:"Grammaire N3",createdAt:record.startedAt||record.updatedAt||new Date().toISOString(),updatedAt:record.updatedAt||record.completedAt||record.startedAt||new Date().toISOString(),completed,mode:"classic",modeLabel:"Grammaire N3",experienceMode:"n3",n3Blocks:Array.isArray(record.blocks)?record.blocks:[],order:questions.map((_,index)=>index),answers,n3QuestionBank:questions,fifties:0,usedFifty:{}};
+}
+function syncN3StudyRecord(record){
+ const session=n3RecordAsSession(record);if(!session)return;
+ const sessions=loadSessions(),index=sessions.findIndex(item=>item.sessionId===session.sessionId);
+ if(index>=0)sessions[index]=session;else sessions.unshift(session);
+ sessions.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
+ try{localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji").slice(0,40)));}catch(error){}
+ mistakeNotebookItemsCache=null;renderSaves();
+ if($("screen-progress")?.classList.contains("active"))renderProgress();
+ if($("screen-mistakes")?.classList.contains("active"))renderMistakeNotebook(true);
+}
+window.addEventListener("n3-study-session-saved",event=>syncN3StudyRecord(event.detail));
 function kanjiRecordAsSession(record){
  if(!record||!record.id)return null;
  const sourceRows=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[];
@@ -863,7 +886,8 @@ function kanjiRecordAsSession(record){
 }
 function loadSessions(){
  let sessions=[];try{const value=JSON.parse(localStorage.getItem(SESSIONS_KEY)||"[]");sessions=Array.isArray(value)?value:[];}catch(error){}
- try{const history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");if(Array.isArray(history))history.forEach(record=>{
+ try{const history=JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1")||"{}").sessions||[];if(Array.isArray(history))history.forEach(record=>{const converted=n3RecordAsSession(record);if(!converted)return;const index=sessions.findIndex(item=>item.sessionId===converted.sessionId);if(index>=0){if(new Date(converted.updatedAt)>new Date(sessions[index].updatedAt||0))sessions[index]=converted;}else sessions.push(converted);});}catch(error){}
+  try{const history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");if(Array.isArray(history))history.forEach(record=>{
   const converted=kanjiRecordAsSession(record);if(!converted)return;
   const index=sessions.findIndex(item=>item.sessionId===converted.sessionId);
   if(index>=0){if(new Date(converted.updatedAt)>new Date(sessions[index].updatedAt||0))sessions[index]=converted;}else sessions.push(converted);
