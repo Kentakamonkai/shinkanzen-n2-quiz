@@ -2327,3 +2327,12 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
 .pwa-install-help{position:relative;z-index:20;max-width:760px;margin:8px auto 12px;padding:12px 16px;border:1px solid rgba(92,142,232,.35);border-radius:12px;background:rgba(16,35,67,.96);color:#f2f6ff;font-size:13px;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .pwa-install-help[hidden]{display:none}
 @media(max-width:600px){.pwa-install-btn{padding:0 8px!important;gap:4px;font-size:11px!important}.pwa-install-help{margin:8px 10px 12px}}
+
+
+/* Compact install shortcut and clear post-install confirmation dialog. */
+.pwa-install-btn{min-height:27px!important;height:27px;padding:0 7px!important;gap:4px;font-size:10px!important;line-height:1}
+.pwa-install-btn>span:first-child{font-size:15px;line-height:1}
+.pwa-install-help.is-modal{position:fixed;z-index:99999;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 36px));max-width:none;margin:0;padding:22px 20px 16px;border:1px solid rgba(116,164,245,.55);border-radius:16px;background:#102343;color:#f2f6ff;box-shadow:0 0 0 100vmax rgba(4,10,22,.68),0 18px 55px rgba(0,0,0,.42);font-size:14px;line-height:1.65;text-align:center}
+.pwa-install-help.is-modal p{margin:0 0 18px}
+.pwa-install-close{min-width:92px;min-height:36px;padding:7px 18px;border:1px solid rgba(220,190,112,.65);border-radius:8px;background:#d5b45e;color:#18233a;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:600px){.pwa-install-btn{min-height:25px!important;height:25px;padding:0 6px!important;font-size:9px!important}.pwa-install-btn>span:first-child{font-size:14px}.pwa-install-help.is-modal{padding:20px 16px 14px}}
