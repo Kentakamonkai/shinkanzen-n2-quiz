@@ -1875,8 +1875,8 @@ function renderResult(result){
   $("unanswered-total").textContent=result.unanswered;
   $("score-caption").textContent=(result.accuracy||0)+"%";
   $("score-progress-fill").style.width=(result.accuracy||0)+"%";
-  $("result-continue").classList.toggle("hidden",!partial);
-  $("result-restart").classList.toggle("hidden",partial);
+  $("result-continue").classList.toggle("hidden",!partial||state.subjectId==="n3-grammar");
+  $("result-restart").classList.toggle("hidden",partial||state.subjectId==="n3-grammar");
   $("chapter-stats").innerHTML=state.mode==="boss"?(result.subjects||[]).map(row=>{const percent=row.total?Math.round(row.correct/row.total*100):0;return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(row.label)+'</strong><span>'+row.correct+'/'+row.total+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div></div>';}).join(""):result.chapters.map(row=>{
     const percent=row.answered?Math.round(row.correct/row.answered*100):0;
     const chapterName=state.subjectId==="n3-grammar"?(row.label||"Chapitre "+row.ch):(state.subjectId==="kanji"?(state.lang==="fr"?"Étape":"Step"):(state.subjectId==="vocabulary"?"Semaine":t("chapterShort"))+" "+(row.label||row.ch));return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(chapterName)+'</strong><span>'+row.correct+'/'+row.answered+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div><small>'+escapeHtml(t("chapterAnswered"))+' '+row.answered+'/'+row.total+'</small></div>';
