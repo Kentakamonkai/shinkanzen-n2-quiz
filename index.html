@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130-n3-quiz1">
+<link rel="stylesheet" href="styles.css?v=20261130-n2-world1">
 </head>
 <body>
 <div class="grain"></div>
@@ -342,6 +342,33 @@
   </div>
 </section>
 
+<section id="screen-n2-world" class="screen n2-world-screen">
+  <div class="n2-world-hero">
+    <div class="n2-hero-orbit" aria-hidden="true"><span>文</span><i></i><b></b></div>
+    <p class="n2-world-kicker" data-n2-text="kicker">新完全マスター // GRAMMAIRE N2</p>
+    <h1 data-n2-text="title">L’archive des structures</h1>
+    <p class="n2-world-lead" data-n2-text="lead">Huit chapitres, une infinité de combinaisons. Compose ton parcours et laisse les questions se mélanger.</p>
+    <div class="n2-world-stats"><span><strong>08</strong><i data-n2-text="blocks">CHAPITRES</i></span><span><strong>25–100</strong><i data-n2-text="perSession">QUESTIONS PAR SESSION</i></span><span><strong>∞</strong><i data-n2-text="combinations">COMBINAISONS</i></span></div>
+    <span class="n2-hero-stamp" aria-hidden="true">N2<br>文法</span>
+  </div>
+  <div class="n2-selection-heading">
+    <div><p class="n2-section-kicker" data-n2-text="path">TON PARCOURS</p><h2 data-n2-text="choose">Compose ton test</h2><p data-n2-text="help">Sélectionne les chapitres à réviser. Les questions seront mélangées aléatoirement.</p></div>
+    <div class="n2-selection-counter"><strong id="n2-selected-count">0</strong><span data-n2-text="selected">/ 8 sélectionnés</span></div>
+  </div>
+  <div class="n2-chapter-grid" id="n2-chapter-grid"></div>
+  <div class="n2-session-panel">
+    <div class="n2-session-copy"><p class="n2-section-kicker" data-n2-text="session">FORMAT DE SESSION</p><h2 data-n2-text="questionCount">Combien de questions ?</h2><p data-n2-text="sessionHelp">Choisis la longueur de ton entraînement.</p></div>
+    <div class="n2-size-options" role="group" aria-label="Nombre de questions">
+      <button type="button" data-n2-size="25" class="selected" aria-pressed="true"><strong>25</strong><small data-n2-text="short">Rapide</small></button>
+      <button type="button" data-n2-size="50" aria-pressed="false"><strong>50</strong><small data-n2-text="standard">Classique</small></button>
+      <button type="button" data-n2-size="75" aria-pressed="false"><strong>75</strong><small data-n2-text="long">Intensif</small></button>
+      <button type="button" data-n2-size="100" aria-pressed="false"><strong>100</strong><small data-n2-text="full">Complet</small></button>
+    </div>
+  </div>
+  <div class="n2-selection-footer"><p id="n2-selection-hint" aria-live="polite">Sélectionne au moins un chapitre pour commencer.</p><button id="n2-start-test" class="n2-start-btn" type="button" disabled>Commencer · 25 questions <span>→</span></button></div>
+  <div class="n2-world-note"><span>✦</span><p data-n2-text="note">Chaque session pioche des questions au hasard dans les chapitres sélectionnés, sans répétition au cours d’un même test.</p></div>
+  <div class="sticky-actions"><button id="n2-world-back" class="secondary-btn" type="button" data-n2-text="back">Retour au tableau de bord</button></div>
+</section>
 <section id="screen-n3-world" class="screen n3-world-screen">
 <div class="n3-world-hero"><div class="n3-world-stars" aria-hidden="true">✦　·　✧　　　✦　　·　✧</div><p class="n3-world-kicker">新完全マスター // GRAMMAIRE N3</p><h1>Le jardin des connaissances</h1><p class="n3-world-lead">Neuf portes, neuf chemins. Choisis les chapitres que tu souhaites explorer et laisse-toi guider par les phrases.</p><div class="n3-world-orbit" aria-hidden="true"><span>文</span><i></i><b></b></div><div class="n3-world-stats"><span><strong>09</strong> BLOCS</span><span><strong>25</strong> QUESTIONS PAR SESSION</span><span><strong>∞</strong> COMBINAISONS</span></div></div>
 <div class="n3-selection-heading"><div><p class="eyebrow">TON PARCOURS</p><h2>Choisis tes chapitres</h2><p>Sélectionne de 1 à 9 blocs. Les questions seront mélangées pour créer un test unique de 25 questions.</p></div><div class="n3-selection-counter"><strong id="n3-selected-count">0</strong><span>/ 9 sélectionnés</span></div></div>
@@ -571,6 +598,7 @@
 <script src="n3-data.js?v=20261130-n3-bank11"></script>
 <script src="app.js?v=20261130-n3-integration1"></script>
 <script src="n3.js?v=20261130-n3-integration1"></script>
+<script src="n2.js?v=20261130-n2-world1"></script>
 <script src="kanji-study-data.js?v=20261129-kanji1"></script>
 <script src="kanji-study-data-1-90.js?v=20261129-kanji3"></script>
 <script src="kanji-study-data-91-190.js?v=20261129-kanji3"></script>
