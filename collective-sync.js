@@ -46,13 +46,22 @@
   function questionKey(question, subjectId) {
     const source = question && question._sourceSubject
       ? question._sourceSubject
-      : (question && (/^w[1-3]d[1-6]_/.test(question.id || "") || Number.isInteger(question.week))
-          ? "vocabulary"
-          : "grammar");
+      : (String(subjectId || "").startsWith("theme-betsu-")
+          ? String(subjectId)
+          : (question && (/^w[1-3]d[1-6]_/.test(question.id || "") || Number.isInteger(question.week))
+              ? "vocabulary"
+              : "grammar"));
     const id = question && question._sourceSubject && String(question._sourceSubject).startsWith("theme-betsu-")
       ? String(question.term || question.grammar || question.kanji || question.prompt || question.id || "unknown")
       : (question && question.id ? String(question.id) : String((question && (question.grammar || question.term)) || "unknown"));
     return source + ":" + id.slice(0, 180);
+  }
+
+  function answerSubjectId(question, sessionSubjectId) {
+    const source = String(question && question._sourceSubject || "");
+    if (source === "grammar") return "grammar-n2";
+    if (["n3-grammar", "vocabulary", "kanji"].includes(source) || source.startsWith("theme-betsu-")) return source;
+    return String(sessionSubjectId || "grammar-n2");
   }
 
   async function recordAnswer(question, selected, quizState) {
@@ -60,12 +69,13 @@
       if (!question || !quizState || !quizState.sessionId || !quizState.subjectId) return;
       const session = await ensureIdentity();
       const correctIndex = Number(question.answer);
+      const subjectId = answerSubjectId(question, quizState.subjectId);
       const selectedIndex = Number(selected);
       const isCorrect = selectedIndex >= 0 && selectedIndex === correctIndex;
       const result = await getClient().rpc("record_group_answer", {
         p_session_id: String(quizState.sessionId),
         p_question_key: questionKey(question, quizState.subjectId),
-        p_subject_id: String(quizState.subjectId),
+        p_subject_id: subjectId,
         p_is_correct: isCorrect
       });
       if (result.error) throw result.error;
