@@ -818,7 +818,7 @@ function renderProgress(){
    categoryGroup.chapters[chapter].rows.push(row);
   }
  });
- const subjectNames={"grammar-n2":progressCopy().grammar+" N2","n3-grammar":progressCopy().grammar+" N3",vocabulary:progressCopy().vocabulary,kanji:"漢字","theme-betsu":"テーマ別"};
+ const subjectNames={"grammar-n2":progressCopy().grammar+" N2","n3-grammar":progressCopy().grammar+" N3",vocabulary:progressCopy().vocabulary,kanji:"漢字","theme-betsu":"テーマ別","mixed-practice":({fr:"Mini-jeux mixtes",en:"Mixed practice",vi:"Luyện tập kết hợp","zh-CN":"混合练习","zh-TW":"混合練習",ko:"혼합 학습",es:"Práctica mixta",it:"Esercizi misti",ne:"मिश्रित अभ्यास",my:"ရောနှောလေ့ကျင့်မှု",be:"Змешаная практыка"}[state.lang]||"Mixed practice")};
  Object.entries(subjectNames).forEach(([id,label])=>{if(!subjectGroups[id])subjectGroups[id]={id,label,rows:[],children:{}};});
  if(!subjectGroups["theme-betsu"].children.vocab)subjectGroups["theme-betsu"].children.vocab={label:"テーマ別 · 言葉",rows:[]};
  if(!subjectGroups["theme-betsu"].children.grammar)subjectGroups["theme-betsu"].children.grammar={label:"テーマ別 · 文法",rows:[]};
