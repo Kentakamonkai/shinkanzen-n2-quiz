@@ -2044,7 +2044,7 @@ $("sessions-list").addEventListener("click",event=>{
   const button=event.target.closest("button[data-action]");
   if(!button)return;
   const id=button.dataset.id,action=button.dataset.action;
-  if(action==="resume"){resumeSession(id);return;}
+  if(action==="resume"){const saved=loadSessions().find(item=>item.sessionId===id);if(saved?.subjectId==="n3-grammar"){window.N3Study?.resumeSession?.(id);return;}resumeSession(id);return;}
   if(action==="view"||action==="view-details"){viewSessionResults(id);return;}
   if(action==="delete"){
     if(!confirm(saveText().deleteConfirm))return;
