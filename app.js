@@ -1300,6 +1300,7 @@ function bossCopy(){return BOSS_UI[state.lang]||BOSS_UI.fr;}
 function updateBossStaticText(){
  const x=bossCopy(),put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
  put("boss-player-label",x.player);put("boss-player-caption",x.caption);put("boss-name",x.name);
+ const hpTrack=document.querySelector("#boss-hud .boss-hp-track");if(hpTrack)hpTrack.setAttribute("aria-label",x.name+" · "+x.hp);
  const hearts=document.getElementById("boss-hearts");if(hearts)hearts.setAttribute("aria-label",hearts.textContent.replace(/[♥♡]/g,"").trim()+" "+x.hearts);
 }
 function playBossAnimation(kind){}
