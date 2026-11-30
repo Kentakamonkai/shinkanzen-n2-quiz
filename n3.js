@@ -13,7 +13,7 @@
       const id=card.dataset.n3Block,active=n3SelectedBlocks.has(id);
       card.classList.toggle("selected",active);card.setAttribute("aria-pressed",String(active));
       const mark=card.querySelector(".n3-card-check");if(mark)mark.textContent=active?"✓":"＋";
-      const count=data.questions.filter(q=>q.block===id).length;
+      const count=data.questions.filter(q=>(q.blocks||[q.block]).includes(id)).length;
       const small=card.querySelector("small");if(small)small.textContent=active?count+" questions disponibles":(id==="J"?"Supplément · "+count+" questions":"Bloc · "+count+" questions");
     });
     const count=n3SelectedBlocks.size;
@@ -28,7 +28,7 @@
   function startSession(){
     if(!n3SelectedBlocks.size)return;
     lastBlocks=Array.from(n3SelectedBlocks);
-    const pool=data.questions.filter(q=>n3SelectedBlocks.has(q.block));
+    const pool=data.questions.filter(q=>(q.blocks||[q.block]).some(id=>n3SelectedBlocks.has(id)));
     if(pool.length<25){$("n3-selection-hint").textContent="Il faut au moins 25 questions disponibles pour lancer une session.";return;}
     sessionQuestions=shuffle(pool).slice(0,25);index=0;answers=[];selected=false;
     renderQuestion();screen("n3-quiz");
