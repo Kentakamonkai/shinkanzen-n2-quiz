@@ -1299,19 +1299,13 @@ ja:{player:"あなたのハート",caption:"3つのライフを守り、勝利�
 function bossCopy(){return BOSS_UI[state.lang]||BOSS_UI.fr;}
 function updateBossStaticText(){
  const x=bossCopy(),put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
- put("boss-player-label",x.player);put("boss-player-caption",x.caption);put("boss-name",x.name);put("boss-arena-caption",x.tagline);
- const arena=document.getElementById("boss-arena");if(arena)arena.setAttribute("aria-label",x.arena);
- const img=document.querySelector(".boss-character");if(img)img.alt=x.alt;
+ put("boss-player-label",x.player);put("boss-player-caption",x.caption);put("boss-name",x.name);
  const hearts=document.getElementById("boss-hearts");if(hearts)hearts.setAttribute("aria-label",hearts.textContent.replace(/[♥♡]/g,"").trim()+" "+x.hearts);
 }
-function playBossAnimation(kind){
- const arena=document.getElementById("boss-arena");if(!arena)return;
- arena.classList.remove("boss-intro","boss-hit","boss-attack","boss-defeat","boss-victory");void arena.offsetWidth;arena.classList.add("boss-"+kind);
- const speech=document.getElementById("boss-speech"),x=bossCopy();if(speech)speech.textContent=x[kind]||x.intro;
-}
+function playBossAnimation(kind){}
 function updateBossHud(){
- const hud=document.getElementById("boss-hud"),playerHud=document.getElementById("boss-player-hud"),arena=document.getElementById("boss-arena");if(!hud)return;const b=state.boss||{hp:70,hearts:3};
- hud.classList.toggle("hidden",state.mode!=="boss");if(playerHud)playerHud.classList.toggle("hidden",state.mode!=="boss");if(arena)arena.classList.toggle("hidden",state.mode!=="boss");if(state.mode!=="boss")return;
+ const hud=document.getElementById("boss-hud"),playerHud=document.getElementById("boss-player-hud");if(!hud)return;const b=state.boss||{hp:70,hearts:3};
+ hud.classList.toggle("hidden",state.mode!=="boss");if(playerHud)playerHud.classList.toggle("hidden",state.mode!=="boss");if(state.mode!=="boss")return;
  updateBossStaticText();
  const x=bossCopy(),hp=Math.max(0,Number(b.hp)||0),hearts=Math.max(0,Number(b.hearts)||0),phase=hp<=50?2:1;const fill=hud.querySelector(".boss-hp-fill");if(fill)fill.style.width=(hp/70*100)+"%";
  const hpText=document.getElementById("boss-hp-text");if(hpText)hpText.textContent=hp+" / 70 "+x.hp;const heartText=document.getElementById("boss-hearts");if(heartText){heartText.textContent="♥".repeat(hearts)+"♡".repeat(3-hearts);heartText.setAttribute("aria-label",hearts+" "+x.hearts);}
