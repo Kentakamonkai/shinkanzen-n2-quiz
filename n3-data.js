@@ -167,8 +167,8 @@ window.N3_QUIZ_DATA = (() => {
       ["夢の（　）景色を見た。",["ような","みたい","らしい","っぽい"],0,"名詞 + のような + nom."],
       ["この壁は傷（　）だ。",["だらけ","っぽい","らしい","がち"],0,"Couvert de défauts ou d’éléments indésirables."],
       ["彼は一度始めた仕事を最後までやり（　）。",["きった","かけた","出した","やすかった"],0,"～きる marque l’achèvement complet."],
-      ["子どもたちは突然笑い（　）。",["出した","通した","きった","かけた"],0,"Début soudain de l’action."]
-      ["この子は大人（　）話す。",["みたいに","らしい","っぽい","だらけ"],0,"みたいに exprime une ressemblance dans la manière d’agir ou de parler."] ,
+      ["子どもたちは突然笑い（　）。",["出した","通した","きった","かけた"],0,"Début soudain de l’action."],
+      ["この子は大人（　）話す。",["みたいに","らしい","っぽい","だらけ"],0,"みたいに exprime une ressemblance dans la manière d’agir ou de parler."]
     ],variants:[["本","宿題"],["仕事","料理"],["子ども","友だち"]]}
   };
   const questions=[];
