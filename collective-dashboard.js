@@ -16,6 +16,11 @@
  be:{eyebrowProgress:"ПРАГРЭС КЛАСА",eyebrowMilestones:"АГУЛЬНЫЯ МЭТЫ",eyebrowFocus:"ПРЫЯРЫТЭТНАЕ ПАЎТАРЭННЕ",launchTitle:"Прагрэс класа",launchLead:"Кожны адказ дапамагае ўсяму класу рухацца наперад.",open:"Паглядзець статыстыку",title:"Агульны прагрэс",intro:"Статыстыка даступная ўсяму класу і не раскрывае асабістыя вынікі.",loading:"Падключэнне да статыстыкі…",participants:"Удзельнікі",answers:"Дадзеныя адказы",accuracy:"Дакладнасць усяго класа",sessions:"Завершаныя сесіі",milestones:"Мэты класа",weakTitle:"Тэмы для паўтарэння",weakLead:"Пытанні, якія выклікалі найбольшыя цяжкасці ў класа.",refresh:"Абнавіць",back:"Вярнуцца да панэлі",empty:"Пакуль недастаткова адказаў, каб вызначыць слабыя месцы.",failed:"Не ўдалося загрузіць статыстыку. Адказы захаваны на гэтай прыладзе.",attempts:"спроб",errors:"памылак",m0:"Каб адкрыць першую мэту, трэба даць 100 правільных адказаў.",m1:"Першая мэта дасягнута: 100 правільных адказаў!",m2:"Мэта дасягнута: 500 правільных адказаў!",m3:"Мэта дасягнута: 1 000 правільных адказаў!"}
  };
 
+
+ // Explicitly complete the subject-breakdown labels for every supported interface language.
+ Object.assign(T.fr,{eyebrowSubjects:"RÉPARTITION DES RÉVISIONS",subjectStats:"Progression par matière",subjectAnswers:"réponses",subjectSessions:"sessions"});
+ Object.assign(T.en,{eyebrowSubjects:"STUDY BREAKDOWN",subjectStats:"Progress by subject",subjectAnswers:"answers",subjectSessions:"sessions"});
+ Object.assign(T.ja,{eyebrowSubjects:"学習内容の内訳",subjectStats:"科目別の進捗",subjectAnswers:"回答数",subjectSessions:"学習回数"});
  // Localize subject breakdown labels in every supported language.
  Object.assign(T.vi,{eyebrowSubjects:"PHÂN BỔ ÔN TẬP",subjectStats:"Tiến độ theo môn",subjectAnswers:"câu trả lời",subjectSessions:"buổi học"});
  Object.assign(T["zh-CN"],{eyebrowSubjects:"复习内容分布",subjectStats:"按科目查看进度",subjectAnswers:"答题次数",subjectSessions:"学习次数"});
@@ -61,9 +66,9 @@
  }
 
  function language(){
+  const selected=$("language-select")&&$("language-select").value;if(T[selected])return selected;
   try{const saved=localStorage.getItem("shinkanzenN2Language");if(saved&&T[saved])return saved;}catch(error){}
-  const selected=$("language-select")&&$("language-select").value;
-  return T[selected]?selected:"fr";
+  return "fr";
  }
  function tr(k){const dict=T[language()]||T.fr;return dict[k]||T.en[k]||T.fr[k]||k}
  function labels(){document.querySelectorAll("[data-collective]").forEach(el=>el.textContent=tr(el.dataset.collective))}
