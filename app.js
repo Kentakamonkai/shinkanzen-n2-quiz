@@ -1264,7 +1264,21 @@ function renderQuestion(){
   $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
   if(state.mode==="boss"){$("question-count").textContent="BOSS · "+String(state.index+1).padStart(2,"0")+" / "+state.order.length;const source=current()._sourceSubject;const names={grammar:progressCopy().grammar,vocabulary:progressCopy().vocabulary,kanji:"漢字"};document.querySelectorAll("#screen-quiz .question-meta [data-i18n=\"subjectName\"],#screen-quiz .quiz-top [data-i18n=\"subjectName\"]").forEach(el=>el.textContent=names[source]||"Boss");}
   const reportButton=$("report-question-btn");if(reportButton){const reportCopy=QUESTION_REPORT_UI[state.lang]||QUESTION_REPORT_UI.en;reportButton.title=reportCopy.label;reportButton.setAttribute("aria-label",reportCopy.label);reportButton.disabled=false;}
-  $("question-kind").textContent=question._sourceSubject==="kanji"?"Choisis la lecture correcte":(isVocabularyQuestion(question)?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].choose)||"Choisis le mot ou l’expression"):(question.kind==="blank"?t("chooseGrammar"):t("chooseContinuation")));
+  const QUESTION_KIND_COPY={
+fr:{reading:"Choisis la lecture correcte",word:"Choisis le mot ou l’expression",grammar:"Choisis la bonne notion grammaticale",continuation:"Choisis la bonne suite"},
+en:{reading:"Choose the correct reading",word:"Choose the word or expression",grammar:"Choose the correct grammar point",continuation:"Choose the correct continuation"},
+vi:{reading:"Chọn cách đọc đúng",word:"Chọn từ hoặc cụm từ",grammar:"Chọn điểm ngữ pháp đúng",continuation:"Chọn phần tiếp theo phù hợp"},
+"zh-CN":{reading:"选择正确的读音",word:"选择正确的单词或表达",grammar:"选择正确的语法点",continuation:"选择正确的后续内容"},
+"zh-TW":{reading:"選擇正確的讀音",word:"選擇正確的單字或表達",grammar:"選擇正確的文法項目",continuation:"選擇正確的後續內容"},
+ko:{reading:"올바른 읽기를 고르세요",word:"알맞은 단어나 표현을 고르세요",grammar:"올바른 문법 항목을 고르세요",continuation:"알맞은 뒷부분을 고르세요"},
+es:{reading:"Elige la lectura correcta",word:"Elige la palabra o expresión",grammar:"Elige el punto gramatical correcto",continuation:"Elige la continuación correcta"},
+it:{reading:"Scegli la lettura corretta",word:"Scegli la parola o l’espressione",grammar:"Scegli il punto grammaticale corretto",continuation:"Scegli la continuazione corretta"},
+ne:{reading:"सही पढाइ छान्नुहोस्",word:"सही शब्द वा अभिव्यक्ति छान्नुहोस्",grammar:"सही व्याकरण बुँदा छान्नुहोस्",continuation:"सही अर्को भाग छान्नुहोस्"},
+my:{reading:"မှန်ကန်သော ဖတ်ပုံကို ရွေးပါ",word:"မှန်ကန်သော စကားလုံး သို့မဟုတ် အသုံးအနှုန်းကို ရွေးပါ",grammar:"မှန်ကန်သော သဒ္ဒါအချက်ကို ရွေးပါ",continuation:"မှန်ကန်သော နောက်ဆက်တွဲကို ရွေးပါ"},
+be:{reading:"Выберы правільнае чытанне",word:"Выберы правільнае слова або выраз",grammar:"Выберы правільную граматычную тэму",continuation:"Выберы правільны працяг"}
+};
+  const qk=QUESTION_KIND_COPY[state.lang]||QUESTION_KIND_COPY.en;
+  $("question-kind").textContent=question._sourceSubject==="kanji"?qk.reading:(isVocabularyQuestion(question)?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].choose)||qk.word):(question.kind==="blank"?qk.grammar:qk.continuation));
   document.querySelectorAll('#screen-quiz [data-i18n="subjectName"]').forEach(el=>el.textContent=state.subjectId==="boss-mix"?"文法・語彙":(state.subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"語彙"):t("subjectName")));
   const jumpInput=$("jump-input");if(jumpInput)jumpInput.max=String(state.order.length);
   $("progress-fill").style.width=((state.index+1)/state.order.length*100)+"%";
