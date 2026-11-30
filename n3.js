@@ -212,6 +212,7 @@
     screen("n3-result");
   }
   function backToWorld(){screen("n3-world");renderSelection();}
+  $("n3-report-question-btn")?.addEventListener("click",reportN3Question);
   $("n3-start-test")?.addEventListener("click",startSession);
   $("n3-question-next")?.addEventListener("click",nextQuestion);
   $("n3-quiz-back")?.addEventListener("click",backToWorld);
