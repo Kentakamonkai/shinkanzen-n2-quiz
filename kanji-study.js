@@ -92,7 +92,7 @@
  }
  function draw(){
   const x=current,target=targetInExample(x),contains=exampleContainsWord(x),d=tr(),example=String(x.example||x.word||"");
-  const reportButton=$("kanji-report-question-btn");if(reportButton)reportButton.disabled=false;
+  const reportButton=$("kanji-report-question-btn");if(reportButton){const copy=KANJI_REPORT_COPY[localStorage.getItem("shinkanzenN2Language")||document.documentElement.lang||"fr"]||KANJI_REPORT_COPY.en;reportButton.disabled=false;reportButton.title=copy.label;reportButton.setAttribute("aria-label",copy.label);}
   $("kanji-card-kanji").textContent=x.kanji;$("kanji-card-kanji").hidden=!contains;$("kanji-card-index").textContent=String(seen).padStart(2,"0");
   $("kanji-card-prompt").textContent=contains?d.read:d.write;
   if(target){
