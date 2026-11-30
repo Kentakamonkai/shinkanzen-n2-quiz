@@ -27,6 +27,7 @@
  function questionName(key){
   const match=String(key||"").match(/^([^:]+):(.*)$/),source=match?match[1]:"",raw=match?match[2]:String(key||"");
   let name=raw;
+  if(source==="n3-grammar"){const bank=window.N3_QUIZ_DATA,q=bank&&bank.questions&&bank.questions.find(item=>String(item.id||"")===raw);if(q)name=q.prompt||raw;}
   if(source==="grammar"||!source){
    const bank=window.GRAMMAR_QUIZ_DATA,grammar=bank&&bank.grammar&&bank.grammar.find(item=>String(item.id||"")===raw);
    if(grammar&&grammar.name)name=grammar.name;
@@ -34,7 +35,7 @@
   }
   if(source==="vocabulary"||!source){const bank=window.VOCABULARY_QUIZ_DATA,q=bank&&bank.questions&&bank.questions.find(item=>String(item.id||"")===raw);if(q)name=q.term||q.word||q.name||raw;}
   if(source==="kanji"){const rows=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[],item=rows.find(entry=>String(entry.id||entry.__studyId||[entry.step,entry.number,entry.word,entry.example].join("|"))===raw);if(item)name=(item.word||raw)+(item.kanji?" · "+item.kanji:"");}
-  const labels={"grammar":"N2 · 文法","vocabulary":"語彙","theme-betsu-vocab":"テーマ別 · 言葉","theme-betsu-grammar":"テーマ別 · 文法","theme-betsu-kanji":"テーマ別 · 漢字","kanji":"漢字"};
+  const labels={"n3-grammar":"N3 · 文法","grammar":"N2 · 文法","vocabulary":"語彙","theme-betsu-vocab":"テーマ別 · 言葉","theme-betsu-grammar":"テーマ別 · 文法","theme-betsu-kanji":"テーマ別 · 漢字","kanji":"漢字"};
   return labels[source]?labels[source]+" · "+name:name;
  }
  async function load(){
@@ -47,7 +48,7 @@
    $("collective-participants").textContent=number(o.participants);$("collective-answers").textContent=number(total);$("collective-accuracy").textContent=(total?Math.round(correct/total*100):0)+" %";$("collective-sessions").textContent=number(o.completed_sessions);
    const level=correct>=1000?3:correct>=500?2:correct>=100?1:0;$("collective-milestone").textContent=tr("m"+level);
    weak.innerHTML=p.length?p.map(x=>{const rate=Math.max(0,Math.min(100,Number(x.error_rate)||0));return '<article class="collective-weak-item"><strong>'+escapeHtml(questionName(x.question_key))+'</strong><small>'+number(x.wrong_answers)+' '+tr("errors")+' / '+number(x.attempts)+' '+tr("attempts")+' · '+rate.toLocaleString(({"zh-CN":"zh-CN","zh-TW":"zh-TW",ja:"ja-JP",en:"en-US",vi:"vi-VN",ko:"ko-KR",es:"es-ES",it:"it-IT",ne:"ne-NP",my:"my-MM",be:"be-BY",fr:"fr-FR"})[language()]||"en-US")+' %</small><span class="collective-weak-track"><i style="width:'+rate+'%"></i></span></article>'}).join(""):'<p class="muted">'+tr("empty")+'</p>';
-   const subjectNames={"grammar-n2":"N2 · 文法",grammar:"N2 · 文法",vocabulary:"語彙",kanji:"漢字","theme-betsu-vocab":"テーマ別 · 言葉","theme-betsu-grammar":"テーマ別 · 文法","theme-betsu-kanji":"テーマ別 · 漢字","boss-mix":"N2 + 語彙"};
+   const subjectNames={"grammar-n2":"N2 · 文法","n3-grammar":"N3 · 文法",grammar:"N2 · 文法",vocabulary:"語彙",kanji:"漢字","theme-betsu-vocab":"テーマ別 · 言葉","theme-betsu-grammar":"テーマ別 · 文法","theme-betsu-kanji":"テーマ別 · 漢字","boss-mix":"N2 + 語彙"};
    const subjectHost=$("collective-subject-stats");
    if(subjectHost)subjectHost.innerHTML=subjectRows.length?subjectRows.map(row=>{const id=String(row.subject_id||row.subjectId||row.subject||"unknown"),answers=Number(row.total_answers??row.answers??row.attempts??row.total_questions)||0,correct=Number(row.correct_answers??row.correct??row.correct_count)||0,sessions=Number(row.completed_sessions??row.sessions??row.session_count)||0,accuracy=answers?Math.round(correct/answers*100):0;return '<article class="collective-subject-item"><strong>'+escapeHtml(subjectNames[id]||id)+'</strong><span>'+number(accuracy)+' %</span><small>'+number(correct)+' / '+number(answers)+' '+tr("subjectAnswers")+' · '+number(sessions)+' '+tr("subjectSessions")+'</small><i><b style="width:'+accuracy+'%"></b></i></article>'}).join(""):'<p class="muted">'+tr("empty")+'</p>';
    stats.hidden=false;status.hidden=true;

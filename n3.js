@@ -29,7 +29,8 @@
   };
   const lang=()=>{const code=typeof window.getAppLanguage==="function"?window.getAppLanguage():"fr";return LANG[code]?code:"fr";};
   const tr=()=>LANG[lang()];
-  let sessionQuestions=[],index=0,answers=[],selected=false,lastBlocks=[];
+  let sessionQuestions=[],index=0,answers=[],selected=false,lastBlocks=[],sessionId=null,sessionStartedAt=null;
+  const syncedAnswers=new Set(),syncedSessions=new Set();
   const shuffle=items=>{const copy=items.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;};
   const blockLabel=id=>id==="J"?tr().supplement:tr().chapter+" "+id;
   function translate(){
@@ -80,14 +81,44 @@
     const noteBadge=document.querySelector(".n3-world-note > span");if(noteBadge)noteBadge.setAttribute("aria-label",t.heldNote);
   }
   function toggleBlock(id){if(n3SelectedBlocks.has(id))n3SelectedBlocks.delete(id);else n3SelectedBlocks.add(id);renderSelection();}
+  function saveSession(completed){
+    if(!sessionId||!sessionStartedAt)return;
+    let stats={};try{stats=JSON.parse(localStorage.getItem(STORE)||"{}");}catch(error){}
+    const answered={};answers.forEach((entry,position)=>{if(entry)answered[position]=entry.choice;});
+    const score=answers.filter(entry=>entry&&entry.correct).length;
+    const record={id:sessionId,startedAt:sessionStartedAt,updatedAt:new Date().toISOString(),completedAt:completed?new Date().toISOString():null,completed:!!completed,blocks:lastBlocks.slice(),score,total:sessionQuestions.length,errors:sessionQuestions.filter((q,i)=>answers[i]&&!answers[i].correct).length,questions:sessionQuestions.map(q=>({...q,_sourceSubject:"n3-grammar"})),answers:answered};
+    stats.sessions=Array.isArray(stats.sessions)?stats.sessions:[];
+    const oldIndex=stats.sessions.findIndex(item=>item.id===sessionId);
+    if(oldIndex>=0)stats.sessions[oldIndex]=record;else stats.sessions.unshift(record);
+    stats.sessions=stats.sessions.slice(0,50);
+    try{localStorage.setItem(STORE,JSON.stringify(stats));}catch(error){console.warn("[N3 session history]",error);}
+    window.dispatchEvent(new CustomEvent("n3-study-session-saved",{detail:record}));
+    const sync=window.collectiveSync;
+    if(sync&&sync.ready)Promise.resolve(sync.ready).then(async ready=>{
+      if(!ready)return;
+      for(const [position,choice] of Object.entries(answered)){const syncKey=sessionId+":"+position;if(syncedAnswers.has(syncKey))continue;const q=sessionQuestions[Number(position)];if(q&&await sync.recordAnswer(q,choice,{sessionId,subjectId:"n3-grammar"}))syncedAnswers.add(syncKey);}
+      if(completed&&!syncedSessions.has(sessionId)&&await sync.recordSession({sessionId,subjectId:"n3-grammar"},{answered:Object.keys(answered).length,score}))syncedSessions.add(sessionId);
+    }).catch(error=>console.warn("[N3 collective sync]",error));
+    return record;
+  }
   function startSession(){
     if(!n3SelectedBlocks.size)return;
     lastBlocks=Array.from(n3SelectedBlocks);
     const pool=data.questions.filter(q=>!q.reviewRequired&&(q.blocks||[q.block]).some(id=>n3SelectedBlocks.has(id)));
     if(pool.length<25){$("n3-selection-hint").textContent=tr().tooFew;return;}
-    const balancedPool=pool.map(q=>{if(q.source!=="new")return q;const order=shuffle(q.choices.map((_,i)=>i));return {...q,choices:order.map(i=>q.choices[i]),answer:order.indexOf(q.answer)};});
+    const balancedPool=pool.map(q=>{const copy={...q,_sourceSubject:"n3-grammar"};if(copy.source!=="new")return copy;const order=shuffle(copy.choices.map((_,i)=>i));return {...copy,choices:order.map(i=>copy.choices[i]),answer:order.indexOf(copy.answer)};});
     sessionQuestions=shuffle(balancedPool).slice(0,25);index=0;answers=[];selected=false;
-    renderQuestion();screen("n3-quiz");
+    sessionId="n3-session-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);sessionStartedAt=new Date().toISOString();
+    saveSession(false);renderQuestion();screen("n3-quiz");
+  }
+  function resumeSession(id){
+    let history=[];try{history=JSON.parse(localStorage.getItem(STORE)||"{}").sessions||[];}catch(error){}
+    const record=history.find(item=>item.id===id);if(!record||!Array.isArray(record.questions))return false;
+    sessionId=record.id;sessionStartedAt=record.startedAt;lastBlocks=record.blocks||[];
+    sessionQuestions=record.questions.map(q=>({...q,_sourceSubject:"n3-grammar"}));
+    answers=sessionQuestions.map((_,position)=>Object.prototype.hasOwnProperty.call(record.answers||{},position)?{choice:Number(record.answers[position]),correct:Number(record.answers[position])===Number(sessionQuestions[position].answer)}:null);
+    index=answers.findIndex(entry=>!entry);if(index<0){finishSession();return true;}
+    selected=false;renderQuestion();screen("n3-quiz");return true;
   }
   function localizedExplanation(q){return lang()==="fr"?q.explanation:(tr().chapterExplanations[q.block]||tr().genericExplanation);}
   function renderQuestion(){
@@ -111,6 +142,8 @@
     if(selected)return;selected=true;
     const q=sessionQuestions[index],correct=choiceIndex===q.answer,t=tr();
     answers[index]={choice:choiceIndex,correct};
+    saveSession(false);
+    if(window.studyQuestionSelection?.recordAttempt)window.studyQuestionSelection.recordAttempt(q,"n3-grammar",correct);
     const options=$("n3-question-choices").querySelectorAll("button");
     options.forEach((button,i)=>{button.disabled=true;if(i===q.answer)button.classList.add("is-correct");else if(i===choiceIndex)button.classList.add("is-wrong");});
     const feedback=$("n3-question-feedback");feedback.className="n3-question-feedback "+(correct?"feedback-correct":"feedback-wrong");
@@ -138,7 +171,7 @@
       const why=document.createElement("small");why.textContent=localizedExplanation(q);
       card.append(prompt,chosen,correct,why);list.appendChild(card);
     });
-    try{const stats=JSON.parse(localStorage.getItem(STORE)||"{}");stats.sessions=stats.sessions||[];stats.sessions.unshift({date:new Date().toISOString(),blocks:lastBlocks,score,total:sessionQuestions.length,errors:mistakes.length});stats.sessions=stats.sessions.slice(0,50);localStorage.setItem(STORE,JSON.stringify(stats));}catch(error){console.warn("[N3 session history]",error);}
+    saveSession(true);
     screen("n3-result");
   }
   function backToWorld(){screen("n3-world");renderSelection();}
@@ -147,6 +180,6 @@
   $("n3-quiz-back")?.addEventListener("click",backToWorld);
   $("n3-result-back")?.addEventListener("click",backToWorld);
   $("n3-result-retry")?.addEventListener("click",startSession);
-  window.N3Study={renderSelection,toggleBlock,startSession,translate};
+  window.N3Study={renderSelection,toggleBlock,startSession,resumeSession,translate};
   translate();
 })();
