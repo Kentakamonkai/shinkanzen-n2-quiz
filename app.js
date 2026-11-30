@@ -1933,6 +1933,21 @@ function resumeSession(id){
   if(event.key==="Enter"||event.key===" "){event.preventDefault();playAvatarClickMotion(container);}
  });
 });
+/* N3 chapter selection; the question bank will be attached after the manual is provided. */
+const n3SelectedBlocks=new Set();
+function renderN3Selection(){
+ const grid=$("n3-chapter-grid");if(!grid)return;
+ grid.querySelectorAll("[data-n3-block]").forEach(card=>{const selected=n3SelectedBlocks.has(card.dataset.n3Block);card.classList.toggle("selected",selected);card.setAttribute("aria-pressed",String(selected));const mark=card.querySelector(".n3-card-check");if(mark)mark.textContent=selected?"✓":"＋";});
+ const count=n3SelectedBlocks.size;$("n3-selected-count").textContent=String(count);
+ $("n3-selection-hint").textContent=count?count+" bloc"+(count>1?"s":"")+" sélectionné"+(count>1?"s":"")+" · "+Array.from(n3SelectedBlocks).join(", "):"Choisis au moins un bloc pour préparer ton parcours.";
+ const start=$("n3-start-test");if(start){start.disabled=true;start.innerHTML='Le test arrive bientôt <span>→</span>';}
+}
+function openN3World(){renderN3Selection();screen("n3-world");}
+$("dashboard-n3-open")?.addEventListener("click",openN3World);
+$("n3-world-back")?.addEventListener("click",()=>screen("dashboard"));
+$("n3-chapter-grid")?.addEventListener("click",event=>{const card=event.target.closest("[data-n3-block]");if(!card)return;const id=card.dataset.n3Block;if(n3SelectedBlocks.has(id))n3SelectedBlocks.delete(id);else n3SelectedBlocks.add(id);renderN3Selection();});
+$("n3-start-test")?.addEventListener("click",()=>{if(n3SelectedBlocks.size)$("n3-selection-hint").textContent="Les exercices N3 seront activés dès que le contenu du manuel et les questions supplémentaires seront intégrés.";});
+
 $("settings-open").addEventListener("click",openSettings);
 $("settings-back").addEventListener("click",()=>screen(currentHomeScreen()));
 $("dashboard-start").addEventListener("click",()=>{
