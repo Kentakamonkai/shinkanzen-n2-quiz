@@ -2314,3 +2314,5 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
 .avatar-3d.avatar-click-replay .avatar-emoji{animation-duration:.85s!important;animation-iteration-count:1!important;animation-fill-mode:both!important;}
 .avatar-interactive{cursor:pointer;touch-action:manipulation;}
 .avatar-interactive:focus-visible{outline:3px solid #4b91e8;outline-offset:5px;border-radius:18px;}
+
+@media(prefers-reduced-motion:reduce){.avatar-3d.avatar-click-replay .avatar-emoji{animation-name:avatarHop!important;animation-duration:.35s!important;animation-iteration-count:1!important;}}
