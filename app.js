@@ -918,6 +918,7 @@ function screen(name){
   window.scrollTo({top:0,behavior:"smooth"});
   document.body.classList.remove("show-mascot-prank");
   document.body.classList.toggle("personalized-mode",getExperienceMode()==="personalized");
+  document.body.classList.toggle("n2-quiz-clean",state.subjectId==="grammar-n2"&&(name==="quiz"||name==="result"));
   if(name==="home"){}
   if(name==="pause"){renderPauseSummary();if(modeTimer){clearInterval(modeTimer);modeTimer=null;}if(state.mode==="timed"&&state.timeDeadline)state.timeRemainingMs=Math.max(0,state.timeDeadline-Date.now());if(state.mode==="boss"&&state.boss?.deadline){if(state.boss.timeRemainingMs==null)state.boss.timeRemainingMs=Math.max(0,state.boss.deadline-Date.now());stopBossClock();}}
   if(name==="quiz"&&state.mode==="timed")startTimeAttackClock();
