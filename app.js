@@ -901,6 +901,8 @@ function setAppLanguage(code){
   if(typeof window.applyOnboardingTranslations==="function")window.applyOnboardingTranslations();
   updateHomePandaLine();
   renderSaves();
+  if($("screen-mistakes")?.classList.contains("active"))renderMistakeNotebook(true);
+  if($("screen-progress")?.classList.contains("active"))renderProgress();
   trackAnalytics("language_select",{language:code});
   return true;
 }
@@ -939,7 +941,7 @@ function kanjiRecordAsSession(record){
   const base=sourceRows.find((item,rowIndex)=>String(item.id||item.__studyId||("kanji-row-"+rowIndex))===id)||{};
   const question={...base,...(typeof stored==="object"?stored:{}),id,__studyId:id,_sourceSubject:"kanji",answer:0};
   const errors=(record.errors||[]).filter(item=>Number(item.questionIndex)===index);
-  question.choices=[question.term||question.word||question.kanji||"漢字",errors[0]?.wrong||"À revoir"];
+  question.choices=[question.term||question.word||question.kanji||"漢字",errors[0]?.wrong||pt("reviewMistakes")];
   return question;
  });
  const answers=record.answers&&typeof record.answers==="object"?{...record.answers}:{};
