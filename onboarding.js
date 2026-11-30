@@ -226,8 +226,35 @@ function applyPlayerFeatureCopy(){
  document.querySelectorAll("[data-player-feature]").forEach(el=>{const key=el.dataset.playerFeature;if(d[key])el.textContent=d[key];});
  const required=$("onboarding-name-required");if(required)required.textContent=d.required;
 }
+const SITE_UI_COPY={
+fr:{settings:"Paramètres",badgeToggle:"Masquer les badges non débloqués",titleToggle:"Masquer les titres non débloqués",n3Desc:"Nouvelle aventure grammaticale",n3Action:"Explorer →",disclaimer:"Site amateur : des erreurs peuvent subsister.",profileKicker:"ARCHIVES DU JOUEUR",equipped:"TITRE ÉQUIPÉ",partner:"MON COMPAGNON D’ÉTUDE",catalog:"CHOISIS TON PERSONNAGE",count:"20 personnages",home:"Accueil"},
+en:{settings:"Settings",badgeToggle:"Hide locked badges",titleToggle:"Hide locked titles",n3Desc:"A new grammar adventure",n3Action:"Explore →",disclaimer:"Unofficial study site: some errors may remain.",profileKicker:"PLAYER ARCHIVE",equipped:"EQUIPPED TITLE",partner:"MY STUDY PARTNER",catalog:"CHOOSE YOUR CHARACTER",count:"20 characters",home:"Home"},
+vi:{settings:"Cài đặt",badgeToggle:"Ẩn huy hiệu chưa mở khóa",titleToggle:"Ẩn danh hiệu chưa mở khóa",n3Desc:"Hành trình ngữ pháp mới",n3Action:"Khám phá →",disclaimer:"Trang ôn tập không chính thức: có thể vẫn còn lỗi.",profileKicker:"HỒ SƠ NGƯỜI CHƠI",equipped:"DANH HIỆU ĐANG DÙNG",partner:"BẠN ĐỒNG HÀNH HỌC TẬP",catalog:"CHỌN NHÂN VẬT",count:"20 nhân vật",home:"Trang chủ"},
+"zh-CN":{settings:"设置",badgeToggle:"隐藏未解锁的徽章",titleToggle:"隐藏未解锁的称号",n3Desc:"全新的语法挑战",n3Action:"探索 →",disclaimer:"非官方复习网站：内容可能仍有错误。",profileKicker:"玩家档案",equipped:"当前佩戴称号",partner:"我的学习伙伴",catalog:"选择你的角色",count:"20 个角色",home:"首页"},
+"zh-TW":{settings:"設定",badgeToggle:"隱藏尚未解鎖的徽章",titleToggle:"隱藏尚未解鎖的稱號",n3Desc:"全新的文法挑戰",n3Action:"探索 →",disclaimer:"非官方複習網站：內容可能仍有錯誤。",profileKicker:"玩家檔案",equipped:"目前佩戴稱號",partner:"我的學習夥伴",catalog:"選擇你的角色",count:"20 個角色",home:"首頁"},
+ko:{settings:"설정",badgeToggle:"잠긴 배지 숨기기",titleToggle:"잠긴 칭호 숨기기",n3Desc:"새로운 문법 모험",n3Action:"탐색 →",disclaimer:"비공식 학습 사이트입니다. 일부 오류가 남아 있을 수 있습니다.",profileKicker:"플레이어 기록",equipped:"장착한 칭호",partner:"나의 학습 파트너",catalog:"캐릭터 선택",count:"캐릭터 20개",home:"홈"},
+es:{settings:"Ajustes",badgeToggle:"Ocultar medallas bloqueadas",titleToggle:"Ocultar títulos bloqueados",n3Desc:"Una nueva aventura gramatical",n3Action:"Explorar →",disclaimer:"Sitio de estudio no oficial: todavía puede contener errores.",profileKicker:"ARCHIVO DEL JUGADOR",equipped:"TÍTULO EQUIPADO",partner:"MI COMPAÑERO DE ESTUDIO",catalog:"ELIGE TU PERSONAJE",count:"20 personajes",home:"Inicio"},
+it:{settings:"Impostazioni",badgeToggle:"Nascondi medaglie bloccate",titleToggle:"Nascondi titoli bloccati",n3Desc:"Una nuova avventura grammaticale",n3Action:"Esplora →",disclaimer:"Sito di studio non ufficiale: potrebbero esserci ancora errori.",profileKicker:"ARCHIVIO GIOCATORE",equipped:"TITOLO EQUIPAGGIATO",partner:"IL MIO COMPAGNO DI STUDIO",catalog:"SCEGLI IL TUO PERSONAGGIO",count:"20 personaggi",home:"Home"},
+ne:{settings:"सेटिङ",badgeToggle:"नखोलिएका ब्याज लुकाउनुहोस्",titleToggle:"नखोलिएका उपाधि लुकाउनुहोस्",n3Desc:"नयाँ व्याकरण यात्रा",n3Action:"अन्वेषण गर्नुहोस् →",disclaimer:"अनौपचारिक अध्ययन साइट: केही त्रुटि बाँकी हुन सक्छन्।",profileKicker:"खेलाडी अभिलेख",equipped:"लगाइएको उपाधि",partner:"मेरो अध्ययन साथी",catalog:"आफ्नो पात्र छान्नुहोस्",count:"२० पात्र",home:"गृहपृष्ठ"},
+my:{settings:"ဆက်တင်များ",badgeToggle:"မဖွင့်ရသေးသော တံဆိပ်များကို ဖျောက်ရန်",titleToggle:"မဖွင့်ရသေးသော ခေါင်းစဉ်များကို ဖျောက်ရန်",n3Desc:"သဒ္ဒါစွန့်စားခန်းအသစ်",n3Action:"လေ့လာရန် →",disclaimer:"တရားဝင်မဟုတ်သော လေ့လာရေးဆိုက်ဖြစ်ပြီး အမှားအချို့ ကျန်ရှိနိုင်သည်။",profileKicker:"ကစားသမားမှတ်တမ်း",equipped:"တပ်ဆင်ထားသော ခေါင်းစဉ်",partner:"ကျွန်ုပ်၏လေ့လာရေးအဖော်",catalog:"ဇာတ်ကောင်ရွေးပါ",count:"ဇာတ်ကောင် ၂၀",home:"ပင်မစာမျက်နှာ"},
+be:{settings:"Налады",badgeToggle:"Схаваць закрытыя значкі",titleToggle:"Схаваць закрытыя тытулы",n3Desc:"Новая прыгода з граматыкай",n3Action:"Даследаваць →",disclaimer:"Неафіцыйны навучальны сайт: некаторыя памылкі яшчэ могуць заставацца.",profileKicker:"АРХІЎ ГУЛЬЦА",equipped:"АБРАНЫ ТЫТУЛ",partner:"МОЙ НАВУЧАЛЬНЫ ПАРТНЁР",catalog:"ВЫБЕРЫ ПЕРСАНАЖА",count:"20 персанажаў",home:"Галоўная"}
+};
 function applyOnboardingTranslations(){
  const dict=copy();
+ const extra=SITE_UI_COPY[state.lang]||SITE_UI_COPY.en;
+ const set=(selector,value)=>{const el=document.querySelector(selector);if(el)el.textContent=value;};
+ set("#settings-open .topbar-button-label",extra.settings);
+ set("#badge-locked-toggle",extra.badgeToggle);
+ set("#title-locked-toggle",extra.titleToggle);
+ set(".revision-n3 small",extra.n3Desc);
+ set(".revision-n3 .availability",extra.n3Action);
+ set(".site-disclaimer",extra.disclaimer);
+ set(".player-preview-kicker",extra.partner);
+ set(".character-hero-kicker span:first-child",extra.profileKicker);
+ set(".featured-title-copy small",extra.equipped);
+ set(".avatar-catalog-heading strong",extra.catalog);
+ set(".avatar-catalog-heading span",extra.count);
+ const homeButton=$("global-home-btn");if(homeButton)homeButton.setAttribute("aria-label",extra.home);
  renderThemeSettingCopy();
  const activeTitle=honoraryTitles().find(item=>item.name===player.title);
  const dashboardTitle=$("dashboard-honorary-title");if(activeTitle&&dashboardTitle)dashboardTitle.textContent=activeTitle.displayName||activeTitle.name;
