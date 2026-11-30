@@ -48,7 +48,7 @@ window.N3_QUIZ_DATA = (() => {
       ["日本の春（　）美しい季節はない。",["ほど","くらいなら","に限る","たびに"],0,"～ほど…はない : superlatif subjectif."],
       ["高い物を買う（　）、必要な物だけ買いたい。",["くらいなら","ほど","に限る","たびに"],0,"くらいなら compare une option indésirable à une meilleure alternative."],
       ["旅行先で困ったときは、地元の人に聞く（　）。",["に限る","くらいなら","ほど","たびに"],0,"～に限る exprime la meilleure solution selon le locuteur."],
-      ["家族と過ごす時間（　）、大切なものはない。",["ほど","くらいなら","に限る","たびに"],0,"～ほど…はない exprime un jugement subjectif de supériorité."],
+      ["日本語の勉強（　）面白いものはない。",["ほど","くらいなら","に限る","たびに"],0,"～ほど…はない exprime un jugement subjectif de supériorité."],
       ["彼の演奏はプロかと思う（　）すばらしい。",["くらい","に限る","ほどはない","くらいなら"],0,"くらい peut suivre une proposition pour exprimer l’intensité."],
       ["遠くまで歩く（　）、近くの店で買い物をしよう。",["くらいなら","ほど","に限る","たびに"],0,"～くらいなら : mieux vaut choisir l’alternative."],
     ],variants:[["一人で全部食べる","少し残す"],["毎日徹夜する","早く寝る"],["高い物を買う","必要な物だけ買う"]]},
