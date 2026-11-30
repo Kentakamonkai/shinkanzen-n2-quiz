@@ -2316,3 +2316,7 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
 .avatar-interactive:focus-visible{outline:3px solid #4b91e8;outline-offset:5px;border-radius:18px;}
 
 @media(prefers-reduced-motion:reduce){.avatar-3d.avatar-click-replay .avatar-emoji{animation-name:avatarHop!important;animation-duration:.35s!important;animation-iteration-count:1!important;}}
+
+/* Keep the highlighted target as one unbreakable inline unit on desktop and mobile. */
+.kanji-target-word{display:inline-block;white-space:nowrap;word-break:keep-all;}
+@media(min-width:761px){.n2-world-hero h1,.n2-world-lead{max-width:min(620px,calc(100% - 250px));}.n2-world-stats{max-width:calc(100% - 250px);}}
