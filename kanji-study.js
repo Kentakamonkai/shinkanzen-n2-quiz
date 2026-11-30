@@ -92,6 +92,7 @@
  }
  function draw(){
   const x=current,target=targetInExample(x),contains=exampleContainsWord(x),d=tr(),example=String(x.example||x.word||"");
+  const reportButton=$("kanji-report-question-btn");if(reportButton)reportButton.disabled=false;
   $("kanji-card-kanji").textContent=x.kanji;$("kanji-card-kanji").hidden=!contains;$("kanji-card-index").textContent=String(seen).padStart(2,"0");
   $("kanji-card-prompt").textContent=contains?d.read:d.write;
   if(target){
@@ -115,8 +116,18 @@
   $("kanji-rating-area").className="kanji-rating-area";$("kanji-rating-area").innerHTML='<button data-rate="again">'+tr().again+'</button><button data-rate="hard">'+tr().hard+'</button><button data-rate="easy">'+tr().easy+'</button>';
   $("kanji-rating-area").querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>rate(b.dataset.rate));
  }
+ const KANJI_REPORT_COPY={fr:{label:"Signaler un problème",prompt:"Décris le problème rencontré dans ce mot :",ok:"Signalement envoyé. Merci !",fail:"Impossible d’envoyer le signalement. Réessaie plus tard."},en:{label:"Report a problem",prompt:"Describe the problem with this kanji question:",ok:"Report sent. Thank you!",fail:"Could not send the report. Please try again later."}};
+ function reportCurrentKanjiQuestion(){
+  if(!current)return;
+  const language=localStorage.getItem("shinkanzenN2Language")||document.documentElement.lang||"fr",copy=KANJI_REPORT_COPY[language]||KANJI_REPORT_COPY.en;
+  const details=window.prompt(copy.prompt);if(details===null)return;if(!details.trim()){window.alert(copy.prompt);return}
+  const button=$("kanji-report-question-btn");if(button)button.disabled=true;
+  const mistake=sessionMistakes.slice().reverse().find(item=>item.grammar===(current.kanji||current.word));
+  const payload={subject_id:"kanji",question_key:"kanji:"+key(current),question_prompt:current.example||current.word||"",question_choices:[current.word||"",current.reading||""],correct_answer:(current.word||"")+" ("+(current.reading||"")+")",selected_answer:mistake?.wrong||"",translation:current.meaning||"",language,question_number:seen,session_id:sessionId||"",issue_details:details.trim(),browser_info:navigator.userAgent||""};
+  Promise.resolve(window.collectiveSync?.reportQuestion?.(payload)).then(ok=>window.alert(ok?copy.ok:copy.fail)).catch(()=>window.alert(copy.fail)).finally(()=>{if(button)button.disabled=false});
+ }
  function normalizeReading(value){return String(value||"").normalize("NFKC").replace(/\s/g,"").replace(/[ァ-ン]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60))}
- function check(){const v=normalizeReading($("kanji-reading-input").value);if(!v)return;const r=record(current);if(v===normalizeReading(current.reading))reveal(true);else{r.mistakes++;r.stage="again";put(current,r);againQueue.push({item:current,wait:10});reveal(false,true)}}
+ function check(){const v=normalizeReading($("kanji-reading-input").value);if(!v)return;if(v===normalizeReading(current.reading)){reveal(true);return}const r=record(current);r.mistakes=(Number(r.mistakes)||0)+1;r.stage="again";put(current,r);if(!againQueue.some(entry=>key(entry.item)===key(current)))againQueue.push({item:current,wait:10});reveal(false,true);home()}
  function rate(v){const r=record(current),writingMode=!exampleContainsWord(current);if(writingMode)recordSessionAnswer(current,v!=="again",v==="again"?"À revoir":"");if(v==="again"){r.stage="again";againQueue.push({item:current,wait:10})}else if(v==="hard"){r.stage="hard";delayed.push(current)}else{r.easyCount=(r.easyCount||0)+1;if(r.easyCount>=2)r.stage="mastered";else{r.stage="easy1";delayed.push(current)}}put(current,r);$("kanji-rating-area").classList.add("hidden");next()}
  function mastered(){
   const list=rows().filter(x=>record(x).stage==="mastered");$("kanji-mastered-list").innerHTML=list.length?list.map(x=>'<div class="kanji-mastered-row"><div><strong>'+x.word+'</strong><small> · '+x.kanji+' · '+(x.example||"")+'</small></div><button data-reset="'+key(x)+'">'+tr().reset+'</button></div>').join(""):"<p>"+tr().empty+"</p>";
@@ -130,6 +141,7 @@
   $("kanji-open-mastered").onclick=()=>{mastered();view("mastered")};$("kanji-mastered-back").onclick=()=>view("home");
   $("kanji-quit").onclick=()=>{if(confirm(tr().quit)){saveStudySession(false);view("home");home()}};
   $("kanji-next").onclick=()=>{$("kanji-next").classList.add("hidden");next()};
+  $("kanji-report-question-btn").onclick=reportCurrentKanjiQuestion;
   home();
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
