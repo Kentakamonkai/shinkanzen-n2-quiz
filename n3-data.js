@@ -87,7 +87,7 @@ window.N3_QUIZ_DATA = (() => {
       ["{{A}}の（　）で、{{B}}ができなかった。",["せい","かげ","ための","こと"],0,"Résultat défavorable : せい."]
     ],variants:[["事故","会議"],["努力","試験"],["雨","試合"]]},
     "6": {title:"Chapitre 6 · もし、…",points:["～(の)なら","～ては・～のでは","～さえ～ば","たとえ～ても","～ば・～たら"],templates:[
-      ["日本へ行く（　）、京都にも行ってみたい。",["のなら","ので","のに","のが"],0,"のなら reprend une information ou une situation connue pour formuler une réaction."],
+      ["旅行に行く（　）、京都にも行ってみたい。",["のなら","ので","のに","のが"],0,"のなら reprend une information ou une situation connue pour formuler une réaction."],
       ["時間がない（　）、タクシーで行きましょう。",["のなら","ので","のに","のが"],0,"On réagit à l’information selon laquelle il n’y a pas de temps."],
       ["そんなに高く（　）、誰も買わないでしょう。",["ては","ても","たら","なら"],0,"ては présente une condition qui entraîne un résultat négatif."],
       ["今から出発する（　）、間に合わない。",["のでは","のなら","のに","のが"],0,"のでは exprime une hypothèse avec conséquence négative."],
