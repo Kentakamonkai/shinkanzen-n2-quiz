@@ -227,7 +227,7 @@ function applyPlayerFeatureCopy(){
  const required=$("onboarding-name-required");if(required)required.textContent=d.required;
 }
 const SITE_UI_COPY={
-fr:{settings:"Paramètres",badgeToggle:"Masquer les badges non débloqués",titleToggle:"Masquer les titres non débloqués",n3Desc:"Nouvelle aventure grammaticale",n3Action:"Explorer →",disclaimer:"Site amateur : des erreurs peuvent subsister.",profileKicker:"ARCHIVES DU JOUEUR",equipped:"TITRE ÉQUIPÉ",partner:"MON COMPAGNON D’ÉTUDE",catalog:"CHOISIS TON PERSONNAGE",count:"20 personnages",home:"Accueil"},
+fr:{settings:"Paramètres",badgeToggle:"Masquer les badges non débloqués",titleToggle:"Masquer les titres non débloqués",n3Desc:"Nouvelle aventure grammaticale",n3Action:"Explorer →",disclaimer:"Site amateur : des erreurs peuvent subsister.",profileKicker:"ARCHIVES DU JOUEUR",equipped:"TITRE ÉQUIPÉ",partner:"MON COMPAGNON D’ÉTUDE",studyWorld:"MONDE D’ÉTUDE",studyWorld:"STUDY WORLD",studyWorld:"THẾ GIỚI HỌC TẬP",studyWorld:"学习世界",studyWorld:"學習世界",studyWorld:"학습 세계",studyWorld:"MUNDO DE ESTUDIO",studyWorld:"MONDO DI STUDIO",studyWorld:"अध्ययन संसार",studyWorld:"လေ့လာရေးကမ္ဘာ",studyWorld:"ПРАСТОРА ДЛЯ ВУЧОБЫ",catalog:"CHOISIS TON PERSONNAGE",count:"20 personnages",home:"Accueil"},
 en:{settings:"Settings",badgeToggle:"Hide locked badges",titleToggle:"Hide locked titles",n3Desc:"A new grammar adventure",n3Action:"Explore →",disclaimer:"Unofficial study site: some errors may remain.",profileKicker:"PLAYER ARCHIVE",equipped:"EQUIPPED TITLE",partner:"MY STUDY PARTNER",catalog:"CHOOSE YOUR CHARACTER",count:"20 characters",home:"Home"},
 vi:{settings:"Cài đặt",badgeToggle:"Ẩn huy hiệu chưa mở khóa",titleToggle:"Ẩn danh hiệu chưa mở khóa",n3Desc:"Hành trình ngữ pháp mới",n3Action:"Khám phá →",disclaimer:"Trang ôn tập không chính thức: có thể vẫn còn lỗi.",profileKicker:"HỒ SƠ NGƯỜI CHƠI",equipped:"DANH HIỆU ĐANG DÙNG",partner:"BẠN ĐỒNG HÀNH HỌC TẬP",catalog:"CHỌN NHÂN VẬT",count:"20 nhân vật",home:"Trang chủ"},
 "zh-CN":{settings:"设置",badgeToggle:"隐藏未解锁的徽章",titleToggle:"隐藏未解锁的称号",n3Desc:"全新的语法挑战",n3Action:"探索 →",disclaimer:"非官方复习网站：内容可能仍有错误。",profileKicker:"玩家档案",equipped:"当前佩戴称号",partner:"我的学习伙伴",catalog:"选择你的角色",count:"20 个角色",home:"首页"},
@@ -251,6 +251,9 @@ function applyOnboardingTranslations(){
  set(".revision-n3 .availability",extra.n3Action);
  set(".site-disclaimer",extra.disclaimer);
  set(".player-preview-kicker",extra.partner);
+ set(".player-study-preview-heading .player-preview-kicker",extra.studyWorld);
+ const avatarCatalog=$("avatar-catalog");if(avatarCatalog)avatarCatalog.setAttribute("aria-label",extra.catalog);
+ const dashboardAvatar=$("dashboard-avatar");if(dashboardAvatar)dashboardAvatar.setAttribute("aria-label",extra.profileKicker);
  set(".character-hero-kicker span:first-child",extra.profileKicker);
  set(".featured-title-copy small",extra.equipped);
  set(".avatar-catalog-heading strong",extra.catalog);
