@@ -30,7 +30,8 @@
     lastBlocks=Array.from(n3SelectedBlocks);
     const pool=data.questions.filter(q=>!q.reviewRequired&&(q.blocks||[q.block]).some(id=>n3SelectedBlocks.has(id)));
     if(pool.length<25){$("n3-selection-hint").textContent="Il faut au moins 25 questions disponibles pour lancer une session.";return;}
-    sessionQuestions=shuffle(pool).slice(0,25);index=0;answers=[];selected=false;
+    const balancedPool=pool.map(q=>{if(q.source!=="new")return q;const order=shuffle(q.choices.map((_,i)=>i));return {...q,choices:order.map(i=>q.choices[i]),answer:order.indexOf(q.answer)};});
+    sessionQuestions=shuffle(balancedPool).slice(0,25);index=0;answers=[];selected=false;
     renderQuestion();screen("n3-quiz");
   }
   function renderQuestion(){
