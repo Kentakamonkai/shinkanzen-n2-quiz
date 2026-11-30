@@ -2219,3 +2219,32 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
 .n2-world-note span{color:#ad694b}.n2-world-note p{margin:0;font-size:10px;line-height:1.7}
 @media(max-width:760px){.n2-hero-orbit{right:8%;width:104px;height:104px}.n2-hero-orbit span{width:58px;height:58px;font-size:29px}.n2-hero-stamp{display:none}.n2-chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.n2-session-panel{align-items:stretch;flex-direction:column}.n2-size-options{grid-template-columns:repeat(4,minmax(0,1fr))}.n2-size-options button{min-width:0}.n2-selection-footer{align-items:stretch;flex-direction:column}.n2-start-btn{width:100%}}
 @media(max-width:420px){.n2-world-hero{padding-top:30px}.n2-world-stats{gap:12px}.n2-world-stats span{font-size:8px}.n2-selection-heading{align-items:flex-start}.n2-selection-counter{font-size:9px}.n2-size-options button{padding:8px 4px}.n2-size-options button strong{font-size:20px}}
+
+@media(max-width:580px){
+ .game-card[data-mode="smart"]:not(.is-locked){filter:none;opacity:1;background:linear-gradient(145deg,#f7fbff,#e9f3ff);border-color:#9fc5f4;color:#203d63}
+ .game-card[data-mode="smart"]:not(.is-locked) .game-icon{background:#dcecff;border-color:#b8d5f5;color:#2868ad}
+ .game-card[data-mode="smart"].is-locked{filter:grayscale(1);opacity:.48}
+}
+.progress-chart-panel{margin-top:15px;padding:18px;background:#fff;border:1px solid #e5eaf1;border-radius:17px;min-width:0}
+.progress-chart-heading h2{font-size:16px;margin:0 0 5px;color:#263b57}
+.progress-chart-heading p{font-size:11px;line-height:1.55;color:#7c899a;margin:0}
+.progress-chart-host{margin-top:12px;min-width:0;overflow:hidden}
+.progress-chart-host svg{display:block;width:100%;height:auto;max-height:270px;overflow:visible}
+.progress-chart-gridline{stroke:#e8edf4;stroke-width:1;stroke-dasharray:4 5}
+.progress-chart-axis{fill:#8995a5;font-size:10px}
+.progress-chart-line{fill:none;stroke:#397ed0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.progress-chart-dot{fill:#fff;stroke:#397ed0;stroke-width:3}
+.progress-chart-empty{padding:22px 10px;text-align:center;color:#8290a2;font-size:12px}
+.progress-bar-correct{fill:#4aab88}.progress-bar-wrong{fill:#e5a39a}
+.progress-chart-legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:4px 0 0;font-size:10px;color:#718096}
+.progress-chart-legend span{display:flex;align-items:center;gap:6px}
+.progress-chart-legend i{display:inline-block;width:9px;height:9px;border-radius:3px}
+.progress-chart-legend i.correct{background:#4aab88}.progress-chart-legend i.wrong{background:#e5a39a}
+.progress-recent-sessions{display:grid;gap:0;margin-top:13px;border-top:1px solid #edf0f4}
+.progress-recent-sessions h3{font-size:12px;margin:13px 0 5px;color:#51627a}
+.progress-recent-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid #edf0f4}
+.progress-recent-row>div{display:grid;gap:3px;min-width:0}
+.progress-recent-row strong{font-size:11px;color:#30445e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.progress-recent-row small,.progress-recent-row>span{font-size:10px;color:#8793a3}
+.progress-recent-row>b{font-size:14px;color:#2f77bb;font-variant-numeric:tabular-nums}
+@media(max-width:580px){.progress-chart-panel{padding:14px 12px}.progress-chart-heading h2{font-size:14px}.progress-recent-row{gap:7px}.progress-recent-row strong{font-size:10px}}
