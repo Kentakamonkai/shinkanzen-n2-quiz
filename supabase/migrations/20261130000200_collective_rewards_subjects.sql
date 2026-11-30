@@ -22,14 +22,9 @@ where subject_id in ('boss-mix', 'smart-review')
     'theme-betsu-vocab','theme-betsu-grammar','theme-betsu-kanji'
   );
 
--- Rebuild per-question aggregates from the canonical answer events after repair.
-delete from public.group_question_stats;
-insert into public.group_question_stats
-  (question_key, subject_id, attempts, wrong_answers, updated_at)
-select question_key, subject_id, count(*)::bigint,
-       count(*) filter (where not is_correct)::bigint, now()
-from public.group_answer_events
-group by question_key, subject_id;
+-- Do not delete or rebuild group_question_stats here.
+-- The subject breakdown below reads canonical answer events directly,
+-- leaving existing aggregate rows and weak-point data untouched.
 
 create or replace function public.get_group_overview()
 returns jsonb
@@ -58,9 +53,7 @@ as $$
   );
 $$;
 
-drop function if exists public.get_group_subject_stats();
-
-create function public.get_group_subject_stats()
+create or replace function public.get_group_subject_stats()
 returns table(
   subject_id text,
   attempts bigint,
@@ -77,10 +70,10 @@ set search_path = ''
 as $$
   with answers as (
     select subject_id,
-           sum(attempts)::bigint as attempts,
-           (sum(attempts) - sum(wrong_answers))::bigint as correct_answers,
-           sum(wrong_answers)::bigint as wrong_answers
-    from public.group_question_stats
+           count(*)::bigint as attempts,
+           count(*) filter (where is_correct)::bigint as correct_answers,
+           count(*) filter (where not is_correct)::bigint as wrong_answers
+    from public.group_answer_events
     group by subject_id
   ),
   people as (
