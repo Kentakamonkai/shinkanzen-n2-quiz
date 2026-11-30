@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261130-avatar-click1">
+<link rel="stylesheet" href="styles.css?v=20261130-n3-quiz1">
 </head>
 <body>
 <div class="grain"></div>
@@ -356,7 +356,25 @@
 <button class="n3-chapter-card n3-supplement-card" type="button" data-n3-block="J" aria-pressed="false"><span class="n3-card-number">EX</span><span class="n3-card-symbol">鍵</span><strong>Supplément J</strong><small>Secrète porte</small><span class="n3-card-check">＋</span></button></div>
 <div class="n3-selection-footer"><p id="n3-selection-hint" aria-live="polite">Choisis au moins un bloc pour préparer ton parcours.</p><button id="n3-start-test" class="n3-start-btn" type="button" disabled>Le test arrive bientôt <span>→</span></button></div>
 <div class="n3-world-note"><span>✧</span><p>Chaque session proposera 25 phrases à compléter, choisies au hasard dans les chapitres sélectionnés. Le contenu du manuel et les exercices supplémentaires seront intégrés à la réception de tes documents.</p></div>
-<div class="sticky-actions"><button id="n3-world-back" class="secondary-btn" type="button">Retour</button></div></section><section id="screen-subject" class="screen">
+<div class="sticky-actions"><button id="n3-world-back" class="secondary-btn" type="button">Retour</button></div></section>
+<section id="screen-n3-quiz" class="screen n3-quiz-screen">
+  <div class="n3-quiz-top"><button id="n3-quiz-back" class="secondary-btn" type="button">← Chapitres</button><span id="n3-quiz-source">GRAMMAIRE N3</span><span id="n3-quiz-progress">01 / 25</span></div>
+  <div class="n3-quiz-progress"><i id="n3-quiz-progress-fill"></i></div>
+  <article class="n3-question-card">
+    <div class="n3-question-meta"><span id="n3-question-block">CHAPITRE 1</span><span id="n3-question-origin">QUESTION INÉDITE</span></div>
+    <h2 id="n3-question-prompt"></h2>
+    <div id="n3-question-choices" class="n3-question-choices"></div>
+    <div id="n3-question-feedback" class="n3-question-feedback hidden" aria-live="polite"></div>
+    <div class="n3-question-actions"><button id="n3-question-next" class="n3-start-btn" type="button" disabled>Question suivante →</button></div>
+  </article>
+  <p class="n3-quiz-footnote">25 questions · 4 propositions · une seule bonne réponse</p>
+</section>
+<section id="screen-n3-result" class="screen n3-result-screen">
+  <div class="n3-result-hero"><p class="n3-world-kicker">N3 // SESSION TERMINÉE</p><h1>Ton parcours est terminé</h1><strong id="n3-result-score">0 / 25</strong><p id="n3-result-message"></p></div>
+  <section class="n3-result-panel"><h2>Réponses à revoir</h2><div id="n3-result-mistakes"></div></section>
+  <div class="sticky-actions"><button id="n3-result-retry" class="primary-btn" type="button">Recommencer</button><button id="n3-result-back" class="secondary-btn" type="button">Retour aux chapitres</button></div>
+</section>
+<section id="screen-subject" class="screen">
   <div class="section-heading">
     <p class="eyebrow" data-i18n="subjectStep">ステップ 2</p>
     <h1 data-i18n="subjectHeading">科目を選んでください</h1>
@@ -549,7 +567,9 @@
 <script src="vocabulary-week3-day6.js?v=20261129-vocab1"></script>
 <script src="question-translations.js?v=20261129-report1"></script>
 <script src="question-explanations.js?v=20261129-v7"></script>
-<script src="app.js?v=20261130-avatar-click1"></script>
+<script src="n3-data.js?v=20261130-n3-bank1"></script>
+<script src="app.js?v=20261130-n3-quiz1"></script>
+<script src="n3.js?v=20261130-n3-quiz1"></script>
 <script src="kanji-study-data.js?v=20261129-kanji1"></script>
 <script src="kanji-study-data-1-90.js?v=20261129-kanji3"></script>
 <script src="kanji-study-data-91-190.js?v=20261129-kanji3"></script>
