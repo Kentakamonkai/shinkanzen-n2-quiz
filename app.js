@@ -2049,7 +2049,7 @@ $("sessions-list").addEventListener("click",event=>{
   if(action==="delete"){
     if(!confirm(saveText().deleteConfirm))return;
     const deleted=loadSessions().find(item=>item.sessionId===id),sessions=loadSessions().filter(item=>item.sessionId!==id);
-    localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji")));if(deleted?.subjectId==="kanji"){try{const history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");localStorage.setItem("kanji-study-sessions-v1",JSON.stringify(history.filter(item=>item.id!==id)));}catch(error){}}renderSaves();renderProgress();renderMistakeNotebook(true);
+    localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji")));if(deleted?.subjectId==="n3-grammar"){try{const history=JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1")||"{}");history.sessions=(history.sessions||[]).filter(item=>item.id!==id);localStorage.setItem("shinkanzen-n3-study-v1",JSON.stringify(history));}catch(error){}}if(deleted?.subjectId==="kanji"){try{const history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");localStorage.setItem("kanji-study-sessions-v1",JSON.stringify(history.filter(item=>item.id!==id)));}catch(error){}}renderSaves();renderProgress();renderMistakeNotebook(true);
   }
 });
 
