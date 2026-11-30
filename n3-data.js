@@ -183,5 +183,6 @@ window.N3_QUIZ_DATA = (() => {
       }
     });
   }
+  questions.push(...(window.N3_MANUAL_QUESTIONS||[]));
   return {blocks,questions};
 })();
