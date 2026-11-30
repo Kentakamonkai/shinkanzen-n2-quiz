@@ -107,7 +107,7 @@
     const pool=data.questions.filter(q=>!q.reviewRequired&&(q.blocks||[q.block]).some(id=>n3SelectedBlocks.has(id)));
     if(pool.length<25){$("n3-selection-hint").textContent=tr().tooFew;return;}
     const balancedPool=pool.map(q=>{const copy={...q,_sourceSubject:"n3-grammar"};if(copy.source!=="new")return copy;const order=shuffle(copy.choices.map((_,i)=>i));return {...copy,choices:order.map(i=>copy.choices[i]),answer:order.indexOf(copy.answer)};});
-    sessionQuestions=shuffle(balancedPool).slice(0,25);index=0;answers=[];selected=false;
+    sessionQuestions=window.studyQuestionSelection?.selectQuestions(balancedPool,"n3-grammar",25)||shuffle(balancedPool).slice(0,25);index=0;answers=[];selected=false;
     sessionId="n3-session-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);sessionStartedAt=new Date().toISOString();
     saveSession(false);renderQuestion();screen("n3-quiz");
   }
