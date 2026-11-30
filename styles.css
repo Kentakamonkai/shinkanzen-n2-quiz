@@ -2357,3 +2357,9 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
 @media(prefers-reduced-motion:reduce){.boss-hp-fill{transition:none}}
 
 .boss-hp-fill:before{content:"";position:absolute;inset:0;width:34%;transform:translateX(-130%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);animation:boss-hp-shine 3.8s ease-in-out infinite;pointer-events:none}@keyframes boss-hp-shine{0%,45%{transform:translateX(-130%)}85%,100%{transform:translateX(340%)}}@media(prefers-reduced-motion:reduce){.boss-hp-fill:before{animation:none}}
+
+
+/* Extra-compact direct-access shortcut */
+.pwa-install-btn{min-height:18px!important;height:18px!important;padding:0 4px!important;gap:2px!important;font-size:7px!important;line-height:1!important;border-radius:5px!important}
+.pwa-install-btn>span:first-child{font-size:10px!important;line-height:1!important}
+@media(max-width:600px){.pwa-install-btn{min-height:18px!important;height:18px!important;padding:0 4px!important;font-size:7px!important;gap:2px!important}.pwa-install-btn>span:first-child{font-size:10px!important}}
