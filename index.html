@@ -18,6 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=20261130-localizationfix1">
 </head>
 <body>
@@ -31,10 +33,12 @@
   <div class="topbar-spacer" aria-hidden="true"></div>
   <button id="global-home-btn" class="home-nav-btn home-center-btn" type="button" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"/></svg></button>
   <div class="topbar-actions">
+    <button id="pwa-install-btn" class="home-nav-btn pwa-install-btn" type="button" aria-label="Ajouter aux favoris et installer" title="Favoris et accès direct"><span aria-hidden="true">☆</span><span class="pwa-install-label">Accès direct</span></button>
     <button id="settings-open" class="home-nav-btn settings-icon-btn" type="button" aria-label="Paramètres" title="Paramètres"><span aria-hidden="true">⚙</span><span class="topbar-button-label">Paramètres</span></button>
     <button id="feedback-nav-btn" class="home-nav-btn feedback-compact-btn" type="button" data-feedback-i18n="link">Avis</button>
   </div>
 </header>
+<div id="pwa-install-help" class="pwa-install-help" role="status" aria-live="polite" hidden></div>
 
 <section id="screen-onboarding-language" class="screen onboarding-screen">
   <div class="welcome-stage">
@@ -616,5 +620,6 @@
 <script src="theme-betsu-data.js?v=20261129-v1"></script>
 <script src="theme-betsu.js?v=20261130-chapter-selector1"></script>
 <script src="admin.js?v=20261130-avataradmin1"></script>
+<script src="pwa.js?v=20261130-install1"></script>
 </body>
 </html>
