@@ -54,7 +54,8 @@ function renderQuestionReports(rows){
 function renderUsers(rows){
  const el=$("admin-usernames");if(!el)return;
  if(!rows?.length){el.textContent="Aucun pseudo synchronisé pour le moment.";return;}
- el.innerHTML='<div class="admin-usernames-list">'+rows.map(x=>{
+ const sortedRows=[...rows].sort((a,b)=>Number(b?.total_answers||0)-Number(a?.total_answers||0));
+ el.innerHTML='<div class="admin-usernames-list">'+sortedRows.map(x=>{
   const nickname=typeof x==="string"?x:(x.nickname||"Joueur");
   const total=Number(x.total_answers||0),correct=Number(x.correct_answers||0),wrong=Number(x.incorrect_answers||0);
   const rate=total?Math.round(correct/total*100):0;
