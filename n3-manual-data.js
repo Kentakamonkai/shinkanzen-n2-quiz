@@ -106,4 +106,17 @@ window.N3_MANUAL_QUESTIONS = [
 ["7","練習すればだれでもピアノが上手に( )。",["なるわけがない","なるとは限らない","ならないということだ","どれも適切ではない"],1,["7","8"]],
 ["7","プロでもうまくできないのだから、わたしに( )よ。",["できるわけがない","できるわけだという","できないとは限らない","どれも適切ではない"],0,["7","8"]],
 ["7","明美さんが今年( )ない。10年前、もう中学生だったのだ。",["二十歳のはずが","二十歳でないことは","二十歳のわけでは","どれも適切ではない"],0,["7","8"]]
-].map((q,i)=>({id:"n3-manual-"+String(i+1).padStart(3,"0"),block:q[0],blocks:q[4]||[q[0]],source:"manual",prompt:q[1],choices:q[2],answer:q[3],explanation:"Exercice original du manuel : la bonne réponse est déterminée par la structure grammaticale et le contexte de la phrase."}));
+].map((q,i)=>{
+const notes={
+"1":"Le chapitre 1 distingue les repères temporels : うちに, 間, てからでないと et ところ.",
+"2":"Le chapitre 2 travaille les relations et les variations : とおり, によって, たびに, ほど et ついでに.",
+"3":"Le chapitre 3 exprime le degré, la comparaison et le choix préférable.",
+"4":"Le chapitre 4 met en contraste deux situations ou deux aspects.",
+"5":"Le chapitre 5 exprime les causes, les moyens et leurs conséquences.",
+"6":"Le chapitre 6 travaille les conditions, les hypothèses et leurs conséquences.",
+"7":"Le chapitre 7 rapporte une information, une rumeur ou les paroles d'une personne.",
+"8":"Le chapitre 8 exprime une négation forte, une réserve ou une affirmation atténuée."
+};
+const blocks=q[4]||[q[0]];
+return {id:"n3-manual-"+String(i+1).padStart(3,"0"),block:q[0],blocks,source:"manual",prompt:q[1],choices:q[2],answer:q[3],explanation:"Exercice original du manuel. "+blocks.map(id=>notes[id]).join(" ")};
+});
