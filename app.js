@@ -1307,7 +1307,7 @@ function updateBossHud(){
  const hud=document.getElementById("boss-hud"),playerHud=document.getElementById("boss-player-hud");if(!hud)return;const b=state.boss||{hp:70,hearts:3};
  hud.classList.toggle("hidden",state.mode!=="boss");if(playerHud)playerHud.classList.toggle("hidden",state.mode!=="boss");if(state.mode!=="boss")return;
  updateBossStaticText();
- const x=bossCopy(),hp=Math.max(0,Number(b.hp)||0),hearts=Math.max(0,Number(b.hearts)||0),phase=hp<=50?2:1;const fill=hud.querySelector(".boss-hp-fill");if(fill)fill.style.width=(hp/70*100)+"%";
+ const x=bossCopy(),hp=Math.max(0,Number(b.hp)||0),hearts=Math.max(0,Number(b.hearts)||0),phase=hp<=50?2:1;const track=hud.querySelector(".boss-hp-track"),fill=hud.querySelector(".boss-hp-fill");if(fill)fill.style.width=(hp/70*100)+"%";if(track){track.setAttribute("aria-valuenow",String(hp));track.setAttribute("aria-valuetext",hp+" / 70 "+bossCopy().hp);}
  const hpText=document.getElementById("boss-hp-text");if(hpText)hpText.textContent=hp+" / 70 "+x.hp;const heartText=document.getElementById("boss-hearts");if(heartText){heartText.textContent="♥".repeat(hearts)+"♡".repeat(3-hearts);heartText.setAttribute("aria-label",hearts+" "+x.hearts);}
  const phaseText=document.getElementById("boss-phase");if(phaseText)phaseText.textContent=phase===2?x.phase2:x.phase1;const timer=document.getElementById("boss-timer");if(timer){timer.classList.toggle("hidden",phase!==2||Object.prototype.hasOwnProperty.call(state.answers,state.index));if(b.deadline)timer.textContent="⏱ "+Math.ceil(Math.max(0,b.deadline-Date.now())/1000)+" s";}
  if(!b.introPlayed){b.introPlayed=true;playBossAnimation("intro");}
