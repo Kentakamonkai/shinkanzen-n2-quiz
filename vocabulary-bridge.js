@@ -26,26 +26,8 @@
   };
   const lang=()=>document.getElementById("language-select")?.value||"fr";
   const L=()=>labels[lang()]||labels.fr;
-  const categories=[
-    {id:"w1",label:"w1",weeks:[1]},{id:"w2",label:"w2",weeks:[2]},{id:"w3",label:"w3",weeks:[3]},
-    {id:"w12",label:"w12",weeks:[1,2]},{id:"w23",label:"w23",weeks:[2,3]},{id:"all",label:"all",weeks:[1,2,3]}
-  ];
-  const applyLabels=()=>{
-    const l=L(),set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
-    set("vocabulary-kicker","語彙 · "+l.subject);set("vocabulary-heading",l.title);set("vocabulary-intro",l.intro);set("vocabulary-back",l.back);
-    const grid=document.getElementById("vocabulary-categories");if(!grid)return;
-    grid.innerHTML=categories.map(c=>{
-      const count=data.questions.filter(q=>c.weeks.includes(q.week)).length;
-      return '<button class="subject-card vocabulary-category-card" type="button" data-vocab-category="'+c.id+'"><span class="subject-icon"><b>50</b><span>問</span></span><span class="subject-copy"><strong>'+l[c.label]+'</strong><small>'+count+' '+l.count+'</small></span><span class="subject-arrow">→</span></button>';
-    }).join("");
-    grid.querySelectorAll("[data-vocab-category]").forEach(button=>button.addEventListener("click",()=>{
-      const category=categories.find(c=>c.id===button.dataset.vocabCategory);
-      const pool=data.questions.map((q,index)=>({q,index})).filter(item=>category.weeks.includes(item.q.week)).map(item=>item.index);
-      window.ACTIVE_QUIZ_DATA=data;window.ACTIVE_VOCABULARY_LABEL=l.subject;window.ACTIVE_VOCABULARY_CATEGORY=category.id;
-      const selector=document.getElementById("language-select");if(selector)window.ACTIVE_VOCABULARY_LANGUAGE=selector.value||"fr";
-      startSession("classic",pool);
-    }));
-  };
+  const dayKeys=[...new Set(data.questions.map(q=>q.week+"-"+q.day))].sort((a,b)=>{const [aw,ad]=a.split("-").map(Number),[bw,bd]=b.split("-").map(Number);return aw-bw||ad-bd;});const selectedDays=new Set();let questionCount=25;
+  const applyLabels=()=>{const l=L(),set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};set("vocabulary-kicker","語彙 · "+l.subject);set("vocabulary-heading",l.title);set("vocabulary-intro","Choisis précisément les jours à réviser et compose ta session.");set("vocabulary-back",l.back);const grid=document.getElementById("vocabulary-categories"),host=document.getElementById("vocabulary-day-selector");if(!grid||!host)return;grid.innerHTML="";host.innerHTML='<div class="vocab-selection-tools"><button type="button" id="vocab-select-all">Tout sélectionner</button><button type="button" id="vocab-clear-all">Tout désélectionner</button></div>'+[1,2,3].map(week=>{const days=dayKeys.filter(k=>Number(k.split("-")[0])===week);return '<section class="vocab-week-panel"><h2>Semaine '+week+'</h2><div class="vocab-day-grid">'+days.map(key=>{const [w,d]=key.split("-").map(Number),count=data.questions.filter(q=>q.week===w&&q.day===d).length,active=selectedDays.has(key);return '<button type="button" class="vocab-day-card'+(active?' selected':'')+'" data-vocab-day="'+key+'" aria-pressed="'+active+'"><strong>Day '+d+'</strong><small>'+count+' questions</small></button>';}).join("")+'</div></section>';}).join("")+'<div class="n2-session-panel"><div class="n2-session-copy"><p class="n2-section-kicker">FORMAT DE SESSION</p><h2>Nombre de questions</h2><p>Choisis la longueur de ton entraînement.</p></div><div class="n2-size-options">'+[25,50,75,100].map(n=>'<button type="button" data-vocab-size="'+n+'" class="'+(questionCount===n?'selected':'')+'"><strong>'+n+'</strong></button>').join("")+'</div><div class="vocab-selection-footer"><p>'+selectedDays.size+' jours sélectionnés</p><button id="vocab-start" class="n2-start-btn" type="button" '+(selectedDays.size?'':'disabled')+'>Commencer · '+questionCount+' questions →</button></div></div>';host.querySelectorAll("[data-vocab-day]").forEach(btn=>btn.addEventListener("click",()=>{const k=btn.dataset.vocabDay;selectedDays.has(k)?selectedDays.delete(k):selectedDays.add(k);applyLabels();}));host.querySelector("#vocab-select-all")?.addEventListener("click",()=>{dayKeys.forEach(k=>selectedDays.add(k));applyLabels();});host.querySelector("#vocab-clear-all")?.addEventListener("click",()=>{selectedDays.clear();applyLabels();});host.querySelectorAll("[data-vocab-size]").forEach(btn=>btn.addEventListener("click",()=>{questionCount=Number(btn.dataset.vocabSize);applyLabels();}));host.querySelector("#vocab-start")?.addEventListener("click",()=>{const pool=data.questions.map((q,i)=>({q,index:i})).filter(x=>selectedDays.has(x.q.week+"-"+x.q.day)).map(x=>x.index);if(!pool.length)return;window.ACTIVE_QUIZ_DATA=data;window.ACTIVE_VOCABULARY_LABEL=l.subject;window.ACTIVE_VOCABULARY_CATEGORY=[...selectedDays].join(",");const selector=document.getElementById("language-select");if(selector)window.ACTIVE_VOCABULARY_LANGUAGE=selector.value||"fr";startSession("classic",pool,Math.min(questionCount,pool.length));});};
   const restartLabels={vi:"Bắt đầu lại phiên","zh-CN":"重新开始本次练习","zh-TW":"重新開始本次練習",ko:"세션 다시 시작",es:"Reiniciar la sesión",it:"Ricomincia la sessione",ne:"सत्र फेरि सुरु गर्नुहोस्",my:"လေ့ကျင့်မှုကို ပြန်စပါ",fr:"Recommencer la session",en:"Restart session",be:"Пачаць сесію нанова"};
   window.VOCABULARY_UI_LABELS=Object.fromEntries(Object.entries(labels).map(([language,l])=>[language,{subject:l.subject,choose:l.choose,restart:restartLabels[language],categories:Object.fromEntries(categories.map(category=>[category.id,l[category.label]]))}]));
   document.getElementById("dashboard-vocabulary")?.addEventListener("click",()=>{
