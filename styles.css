@@ -2336,3 +2336,34 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
 .pwa-install-help.is-modal p{margin:0 0 18px}
 .pwa-install-close{min-width:92px;min-height:36px;padding:7px 18px;border:1px solid rgba(220,190,112,.65);border-radius:8px;background:#d5b45e;color:#18233a;font:inherit;font-weight:700;cursor:pointer}
 @media(max-width:600px){.pwa-install-btn{min-height:22px!important;height:22px;padding:0 5px!important;font-size:8px!important;gap:2px}.pwa-install-btn>span:first-child{font-size:12px}.pwa-install-help.is-modal{padding:20px 16px 14px}}
+
+/* Boss battle arena and distinct player life counter */
+.boss-player-hud{max-width:900px;margin:12px auto 10px;padding:10px 16px;display:flex;align-items:center;gap:14px;border:1px solid rgba(104,151,222,.35);border-radius:14px;background:linear-gradient(110deg,#101f3d,#1c3154);color:#f7f2df;box-shadow:0 8px 22px rgba(5,14,31,.16)}
+.boss-player-label{font-size:11px;font-weight:900;letter-spacing:.12em;color:#c9d8f2}
+#boss-hearts{font-size:23px;letter-spacing:5px;color:#ff6575;text-shadow:0 0 12px rgba(255,75,100,.35)}
+.boss-player-caption{margin-left:auto;color:#b8c8df;font-size:11px}
+.boss-hud{margin-bottom:8px}.boss-hud-top strong{letter-spacing:.08em}
+.boss-arena{position:relative;isolation:isolate;overflow:hidden;max-width:900px;min-height:260px;margin:8px auto 22px;border:1px solid rgba(173,135,83,.45);border-radius:20px;background:radial-gradient(ellipse at 50% 82%,#34466d 0,#172744 42%,#0c172d 100%);box-shadow:inset 0 0 55px rgba(0,0,0,.35),0 12px 30px rgba(10,20,40,.15);display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.boss-arena-backdrop{position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(125deg,transparent 0 34px,rgba(255,255,255,.025) 35px 36px);overflow:hidden}
+.boss-rune{position:absolute;color:rgba(219,184,108,.12);font-family:serif;font-weight:900}.rune-one{left:9%;top:22%;font-size:62px}.rune-two{right:12%;top:13%;font-size:76px}.rune-three{right:28%;bottom:7%;font-size:44px}
+.boss-speech{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 30px);padding:9px 16px;border:1px solid rgba(226,195,125,.5);border-radius:12px;background:rgba(7,15,31,.82);color:#f6e8c4;text-align:center;font-size:13px;font-weight:750;box-shadow:0 5px 18px rgba(0,0,0,.2)}
+.boss-speech:after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#101c34;border-right:1px solid rgba(226,195,125,.5);border-bottom:1px solid rgba(226,195,125,.5);transform:translateX(-50%) rotate(45deg)}
+.boss-character-wrap{position:relative;width:min(230px,58vw);height:218px;margin-top:45px;transform-origin:50% 90%}
+.boss-character{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 8px rgba(0,0,0,.28))}
+.boss-impact{position:absolute;top:30%;left:50%;font-size:66px;color:#ffe38a;opacity:0;transform:translate(-50%,-50%) scale(.2)}
+.boss-arena-caption{padding:5px 12px 12px;color:#c6d3e7;font-size:10px;letter-spacing:.12em;font-weight:800}
+.boss-intro .boss-character-wrap{animation:bossEntrance .9s cubic-bezier(.2,.8,.2,1) both}
+.boss-hit .boss-character-wrap{animation:bossDamage .48s ease both}.boss-hit .boss-impact{animation:bossImpact .48s ease both}
+.boss-attack .boss-character-wrap{animation:bossCounter .55s ease both}.boss-attack .boss-speech{animation:bossSpeechFlash .55s ease both}
+.boss-defeat .boss-character-wrap,.boss-victory .boss-character-wrap{animation:bossFall 1.25s cubic-bezier(.3,.7,.2,1) forwards}
+.boss-defeat .boss-arena-backdrop,.boss-victory .boss-arena-backdrop{animation:bossFade .9s ease forwards}
+.boss-victory .boss-speech{border-color:#e4c879;color:#ffe7a5}
+@keyframes bossEntrance{0%{opacity:0;transform:translateY(95px) scale(.65)}65%{opacity:1;transform:translateY(-12px) scale(1.05)}100%{transform:translateY(0) scale(1)}}
+@keyframes bossDamage{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-18px) rotate(-8deg);filter:brightness(2) saturate(.4)}45%{transform:translateX(15px) rotate(7deg)}70%{transform:translateX(-7px) rotate(-3deg)}}
+@keyframes bossImpact{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-35deg)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.35) rotate(15deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8) rotate(40deg)}}
+@keyframes bossCounter{0%,100%{transform:translateX(0)}25%{transform:translateX(18px) scale(1.04)}55%{transform:translateX(-9px)}}
+@keyframes bossSpeechFlash{0%,100%{filter:none}40%{filter:brightness(1.8);transform:translateX(-50%) scale(1.06)}}
+@keyframes bossFall{0%{transform:rotate(0) translateY(0)}35%{transform:rotate(-13deg) translateY(4px)}100%{transform:rotate(82deg) translateY(38px);opacity:.28;filter:grayscale(1)}}
+@keyframes bossFade{to{opacity:.35}}
+@media(max-width:600px){.boss-player-hud{gap:8px;padding:9px 11px;flex-wrap:wrap}.boss-player-caption{width:100%;margin:0;font-size:10px}.boss-speech{font-size:11px;padding:8px 10px}.boss-arena{min-height:245px}.boss-character-wrap{height:205px;margin-top:50px}}
+@media(prefers-reduced-motion:reduce){.boss-arena *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
