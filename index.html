@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261130-n2-clean-controls1">
+<link rel="stylesheet" href="styles.css?v=20261201-admin-panda1">
 </head>
 <body>
 <div class="grain"></div>
@@ -180,7 +180,7 @@
 </section>
 <section id="screen-admin" class="screen app-page admin-screen">
 <div class="section-heading"><p class="eyebrow">ADMINISTRATION</p><h1>Admin</h1><p class="muted">Centre de pilotage du site : activité pédagogique, retours des utilisateurs et audience.</p></div>
-<div id="admin-login-panel" class="admin-login-panel"><form id="admin-login-form" class="admin-login-form"><label for="admin-password">Mot de passe</label><input id="admin-password" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="Mot de passe" required><button class="primary-btn" type="submit">Accéder à l'administration</button><p id="admin-login-error" class="admin-login-error" aria-live="polite"></p></form><p class="admin-security-note">Ce code masque simplement l'interface : il est intégré au JavaScript public et ne constitue pas une authentification sécurisée. Aucune donnée personnelle individuelle n'est affichée ici.</p></div>
+<div id="admin-login-panel" class="admin-login-panel"><form id="admin-login-form" class="admin-login-form"><label for="admin-password">Mot de passe</label><input id="admin-password" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="Mot de passe" required><button class="primary-btn" type="submit">Accéder à l'administration</button><p id="admin-login-error" class="admin-login-error" aria-live="polite"></p></form><div id="admin-panda-surprise" class="admin-panda-surprise" hidden role="status" aria-live="polite"><img src="assets/panda-chibi.svg" alt="" loading="lazy"><span>Bien essayé !</span></div><p class="admin-security-note">Ce code masque simplement l'interface : il est intégré au JavaScript public et ne constitue pas une authentification sécurisée. Aucune donnée personnelle individuelle n'est affichée ici.</p></div>
 <div id="admin-dashboard" class="admin-dashboard hidden">
   <div class="admin-toolbar"><span id="admin-last-updated">En attente des données…</span><div><button id="admin-refresh" class="secondary-btn" type="button">Actualiser</button><button id="admin-lock" class="secondary-btn" type="button">Verrouiller</button></div></div>
   <nav class="admin-menu" aria-label="Navigation de l'administration">
@@ -621,7 +621,7 @@
 <script src="collective-dashboard.js?v=20261130-localizationfix1"></script>
 <script src="theme-betsu-data.js?v=20261129-v1"></script>
 <script src="theme-betsu.js?v=20261130-japanese-chapter-labels1"></script>
-<script src="admin.js?v=20261130-playerstats1"></script>
+<script src="admin.js?v=20261201-admin-panda1"></script>
 <script src="pwa.js?v=20261130-quickaccess2"></script>
 </body>
 </html>
