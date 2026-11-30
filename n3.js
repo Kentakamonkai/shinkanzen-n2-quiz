@@ -116,8 +116,8 @@
     sessionId=record.id;sessionStartedAt=record.startedAt;lastBlocks=record.blocks||[];
     sessionQuestions=record.questions.map(q=>({...q,_sourceSubject:"n3-grammar"}));
     answers=sessionQuestions.map((_,position)=>Object.prototype.hasOwnProperty.call(record.answers||{},position)?{choice:Number(record.answers[position]),correct:Number(record.answers[position])===Number(sessionQuestions[position].answer)}:null);
-    index=answers.findIndex(entry=>!entry);if(index<0)index=sessionQuestions.length-1;
-    selected=!!answers[index];renderQuestion();screen("n3-quiz");return true;
+    index=answers.findIndex(entry=>!entry);if(index<0){finishSession();return true;}
+    selected=false;renderQuestion();screen("n3-quiz");return true;
   }
   function localizedExplanation(q){return lang()==="fr"?q.explanation:(tr().chapterExplanations[q.block]||tr().genericExplanation);}
   function renderQuestion(){
