@@ -13,7 +13,7 @@
       const id=card.dataset.n3Block,active=n3SelectedBlocks.has(id);
       card.classList.toggle("selected",active);card.setAttribute("aria-pressed",String(active));
       const mark=card.querySelector(".n3-card-check");if(mark)mark.textContent=active?"✓":"＋";
-      const count=data.questions.filter(q=>(q.blocks||[q.block]).includes(id)).length;
+      const count=data.questions.filter(q=>!q.reviewRequired&&(q.blocks||[q.block]).includes(id)).length;
       const small=card.querySelector("small");if(small)small.textContent=active?count+" questions disponibles":(id==="J"?"Supplément · "+count+" questions":"Bloc · "+count+" questions");
     });
     const count=n3SelectedBlocks.size;
@@ -22,13 +22,13 @@
     const start=$("n3-start-test");start.disabled=count===0;
     start.innerHTML=count?'Commencer · 25 questions <span>→</span>':'Choisis un bloc <span>→</span>';
     const note=document.querySelector(".n3-world-note p");
-    if(note)note.textContent="Chaque session contient 25 phrases à compléter, tirées au hasard sans répétition parmi les blocs sélectionnés. Les questions inédites sont identifiées séparément des exercices du manuel.";
+    if(note){const pending=data.questions.filter(q=>q.reviewRequired).length;note.textContent="Chaque session contient 25 phrases à compléter, tirées au hasard sans répétition parmi les blocs sélectionnés. Les questions inédites sont identifiées séparément des exercices du manuel."+(pending?" "+pending+" questions originales sont conservées dans la banque mais temporairement exclues du tirage, car plusieurs réponses semblent possibles.":"");}
   }
   function toggleBlock(id){if(n3SelectedBlocks.has(id))n3SelectedBlocks.delete(id);else n3SelectedBlocks.add(id);renderSelection();}
   function startSession(){
     if(!n3SelectedBlocks.size)return;
     lastBlocks=Array.from(n3SelectedBlocks);
-    const pool=data.questions.filter(q=>(q.blocks||[q.block]).some(id=>n3SelectedBlocks.has(id)));
+    const pool=data.questions.filter(q=>!q.reviewRequired&&(q.blocks||[q.block]).some(id=>n3SelectedBlocks.has(id)));
     if(pool.length<25){$("n3-selection-hint").textContent="Il faut au moins 25 questions disponibles pour lancer une session.";return;}
     sessionQuestions=shuffle(pool).slice(0,25);index=0;answers=[];selected=false;
     renderQuestion();screen("n3-quiz");
