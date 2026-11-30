@@ -30,6 +30,7 @@
   const lang=()=>{const code=typeof window.getAppLanguage==="function"?window.getAppLanguage():"fr";return LANG[code]?code:"fr";};
   const tr=()=>LANG[lang()];
   let sessionQuestions=[],index=0,answers=[],selected=false,lastBlocks=[],sessionId=null,sessionStartedAt=null;
+  const syncedAnswers=new Set(),syncedSessions=new Set();
   const shuffle=items=>{const copy=items.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;};
   const blockLabel=id=>id==="J"?tr().supplement:tr().chapter+" "+id;
   function translate(){
@@ -95,8 +96,8 @@
     const sync=window.collectiveSync;
     if(sync&&sync.ready)Promise.resolve(sync.ready).then(async ready=>{
       if(!ready)return;
-      for(const [position,choice] of Object.entries(answered)){const q=sessionQuestions[Number(position)];if(q)await sync.recordAnswer(q,choice,{sessionId,subjectId:"n3-grammar"});}
-      if(completed)await sync.recordSession({sessionId,subjectId:"n3-grammar"},{answered:Object.keys(answered).length,score});
+      for(const [position,choice] of Object.entries(answered)){const syncKey=sessionId+":"+position;if(syncedAnswers.has(syncKey))continue;const q=sessionQuestions[Number(position)];if(q&&await sync.recordAnswer(q,choice,{sessionId,subjectId:"n3-grammar"}))syncedAnswers.add(syncKey);}
+      if(completed&&!syncedSessions.has(sessionId)&&await sync.recordSession({sessionId,subjectId:"n3-grammar"},{answered:Object.keys(answered).length,score}))syncedSessions.add(sessionId);
     }).catch(error=>console.warn("[N3 collective sync]",error));
     return record;
   }
