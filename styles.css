@@ -1979,7 +1979,14 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .admin-integration-card .muted{font-size:11px}
 .admin-external-link{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:11px 13px;border-radius:11px;background:#263d39;color:#fff3d9;text-decoration:none;font-size:11px;font-weight:700}
 .admin-integration-note{margin:12px 2px 0;padding:12px 14px;border-left:3px solid #c58a58;background:#f6f1e7;color:#737b70;font-size:11px;line-height:1.65}
-@media(max-width:600px){.admin-menu{position:static}.admin-menu a{flex:1 1 calc(50% - 8px);justify-content:center}.admin-accordion>summary{padding:15px}.admin-accordion-content{padding:2px 14px 15px}.admin-integration-card{align-items:stretch;flex-direction:column}.admin-external-link{justify-content:center}}
+.admin-integration-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.admin-integration-metadata{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0;padding:16px 18px;border:1px solid var(--line,#ddd);border-radius:14px;background:#fffdf7}
+.admin-integration-metadata>div{min-width:0}
+.admin-integration-metadata dt{margin-bottom:5px;color:var(--muted,#72807a);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.admin-integration-metadata dd{margin:0;font-size:12px;overflow-wrap:anywhere}
+.admin-integration-metadata a{color:var(--green,#486b58);text-decoration:underline}
+.admin-integration-metadata code{font-size:12px;font-weight:700}
+@media(max-width:600px){.admin-menu{position:static}.admin-menu a{flex:1 1 calc(50% - 8px);justify-content:center}.admin-accordion>summary{padding:15px}.admin-accordion-content{padding:2px 14px 15px}.admin-integration-card{align-items:stretch;flex-direction:column}.admin-integration-links{display:grid;grid-template-columns:1fr}.admin-external-link{justify-content:center}.admin-integration-metadata{grid-template-columns:1fr}}
 
 /* Theme chapter tiles and inline hiragana entry */
 .theme-chapter-grid{gap:16px}
