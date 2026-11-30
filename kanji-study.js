@@ -77,7 +77,7 @@
   if(!item||!sessionId)return;
   const index=sessionItems.findIndex(x=>key(x)===key(item));if(index<0)return;
   sessionReviewedKeys.add(key(item));sessionAnswers[index]=isCorrect?0:1;
-  if(!isCorrect)sessionMistakes.push({questionIndex:index,position:index+1,grammar:item.kanji||item.word,wrong:wrongAnswer||"À revoir",correct:item.word,sentence:item.example||"",prompt:item.word,why:item.reading||"",skipped:false});
+  if(!isCorrect)sessionMistakes.push({questionIndex:index,position:index+1,grammar:item.kanji||item.word,wrong:wrongAnswer||tr().again,correct:item.word,sentence:item.example||"",prompt:item.word,why:item.reading||"",skipped:false});
   if(window.studyQuestionSelection?.recordAttempt)window.studyQuestionSelection.recordAttempt({id:key(item),_sourceSubject:"kanji",kanji:item.kanji,term:item.word}, "kanji", !!isCorrect);
   saveStudySession(false);
  }
@@ -128,7 +128,7 @@
  }
  function normalizeReading(value){return String(value||"").normalize("NFKC").replace(/\s/g,"").replace(/[ァ-ン]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60))}
  function check(){const v=normalizeReading($("kanji-reading-input").value);if(!v)return;if(v===normalizeReading(current.reading)){reveal(true);return}const r=record(current);r.mistakes=(Number(r.mistakes)||0)+1;r.stage="again";put(current,r);if(!againQueue.some(entry=>key(entry.item)===key(current)))againQueue.push({item:current,wait:Math.max(2,10-r.mistakes*2)});reveal(false,true);home()}
- function rate(v){const r=record(current),writingMode=!exampleContainsWord(current);if(writingMode)recordSessionAnswer(current,v!=="again",v==="again"?"À revoir":"");if(v==="again"){r.mistakes=(Number(r.mistakes)||0)+1;r.stage="again";againQueue.push({item:current,wait:Math.max(2,10-r.mistakes*2)})}else if(v==="hard"){r.stage="hard";delayed.push(current)}else{r.easyCount=(r.easyCount||0)+1;if(r.easyCount>=2)r.stage="mastered";else{r.stage="easy1";delayed.push(current)}}put(current,r);$("kanji-rating-area").classList.add("hidden");next()}
+ function rate(v){const r=record(current),writingMode=!exampleContainsWord(current);if(writingMode)recordSessionAnswer(current,v!=="again",v==="again"?tr().again:"");if(v==="again"){r.mistakes=(Number(r.mistakes)||0)+1;r.stage="again";againQueue.push({item:current,wait:Math.max(2,10-r.mistakes*2)})}else if(v==="hard"){r.stage="hard";delayed.push(current)}else{r.easyCount=(r.easyCount||0)+1;if(r.easyCount>=2)r.stage="mastered";else{r.stage="easy1";delayed.push(current)}}put(current,r);$("kanji-rating-area").classList.add("hidden");next()}
  function mastered(){
   const list=rows().filter(x=>record(x).stage==="mastered");$("kanji-mastered-list").innerHTML=list.length?list.map(x=>'<div class="kanji-mastered-row"><div><strong>'+x.word+'</strong><small> · '+x.kanji+' · '+(x.example||"")+'</small></div><button data-reset="'+key(x)+'">'+tr().reset+'</button></div>').join(""):"<p>"+tr().empty+"</p>";
   $("kanji-mastered-list").querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{const x=list.find(y=>key(y)===b.dataset.reset);put(x,{mistakes:0,stage:"new",easyCount:0});mastered();home()});
