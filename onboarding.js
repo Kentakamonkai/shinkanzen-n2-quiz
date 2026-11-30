@@ -393,7 +393,11 @@ function achievementList(){
  ["chapters100","Chapitre maîtrisé","Atteindre 100 % sur un chapitre",done.some(s=>(s.result?.chapters||[]).some(c=>c.answered>0&&c.correct===c.answered)),"📗"],
  ["sessions50","Grand parcours","Terminer 50 sessions",done.length>=50,"🏵️"]
  ];
- return specs.map(([id,name,desc,ok,icon])=>({id,name,desc,ok,icon}));
+ const classRewardBadges=[
+  ["class-100","協力の第一歩","collective-100","✦"],["class-500","団結の証","collective-500","盾"],["class-1000","千の正解","collective-1000","千"],["class-2500","精鋭チーム","collective-2500","王"],["class-5000","クラスの伝説","collective-5000","冠"]
+ ];
+ classRewardBadges.forEach(([id,name,rewardId,icon])=>specs.push([id,name,"Récompense débloquée grâce aux bonnes réponses de la classe.",(player.collectiveRewards||[]).includes(rewardId),icon]));
+ return specs.map(([id,name,desc,ok,icon])=>({id,name,desc,ok,icon,collective:id.startsWith("class-")}));
 }
 window.getAchievementListV2=achievementList;
 function honoraryTitles(){
@@ -428,6 +432,7 @@ function honoraryTitles(){
   fr:["Fan de crêpes","Clin d'œil bonus associé à l'interface française"]
  };
  const bonus=cultural[state.lang]||cultural.fr;titles.push([bonus[0],bonus[1]+" · bonus de langue",true]);
+ const classRewardTitles=[["共学の仲間","collective-100"],["クラスの柱","collective-500"],["知識の伝道者","collective-1000"],["協力の達人","collective-2500"],["クラスの伝説","collective-5000"]];classRewardTitles.forEach(([name,rewardId])=>titles.push([name,"Débloqué en contribuant aux objectifs collectifs de la classe.",(player.collectiveRewards||[]).includes(rewardId)]));
  const titleOrnaments=["✦","王","文","♛","月","盾","蓮","龍","星","冠","⚔","∞","桜","☼","◆","羽","鏡","⚜","鳥","花","稲","波","宝","☯","剣","翼","珠","光","炎","紋","扇"];
  const titleStyles=["title-style-0","title-style-1","title-style-2","title-style-3","title-style-4","title-style-5","title-style-6","title-style-7","title-style-8","title-style-9","title-style-10","title-style-11"];
  return titles.map(([name,desc,ok],index)=>{
@@ -435,7 +440,8 @@ function honoraryTitles(){
   const displayName=state.lang==="vi"&&index===31?"Người mê phở":(localeNames[index]||name);
   const types={0:["start"],1:["level",2],2:["level",3],3:["level",5],4:["level",7],5:["level",15],6:["level",20],7:["sessions",3],8:["answers",100],9:["sessions",5],10:["chapters"],11:["boss",5],12:["survival",5],13:["smart",5],14:["timed",5],15:["poly"],16:["xp",500],17:["level",10],18:["perfect"],19:["sessions",10],20:["level",20],21:["sessions",25],22:["boss",10],23:["survival",10],24:["timed",10],25:["smart",10],26:["perfect5"],27:["answers",1000],28:["chapters"],29:["level",15],30:["xp",2500],31:["culture"]};
   const rule=types[index]||["start"];
-  const displayDesc=rewardDescription(rule[0],rule[1],state.lang);
+  const classDesc={fr:"Débloqué en contribuant aux objectifs collectifs de la classe.",en:"Unlocked by contributing to class-wide goals.",ja:"クラス共通の目標に貢献すると獲得できます。",vi:"Mở khóa khi đóng góp vào mục tiêu chung của lớp.","zh-CN":"通过参与班级共同目标解锁。","zh-TW":"透過參與班級共同目標解鎖。",ko:"학급 공동 목표에 기여하면 해금됩니다.",es:"Se desbloquea al contribuir a los objetivos de la clase.",it:"Si sblocca contribuendo agli obiettivi della classe.",ne:"कक्षाको साझा लक्ष्यमा योगदान दिएर खुल्छ।",my:"အတန်း၏ စုပေါင်းရည်မှန်းချက်တွင် ပါဝင်ခြင်းဖြင့် ရရှိသည်။",be:"Адкрываецца за ўклад у агульныя мэты класа."};
+  const displayDesc=index>=32?(classDesc[state.lang]||classDesc.en):rewardDescription(rule[0],rule[1],state.lang);
   return {name,desc,displayName,displayDesc,ok,style:titleStyles[index%titleStyles.length],ornament:titleOrnaments[index%titleOrnaments.length],index};
  });
 }
@@ -464,7 +470,7 @@ my:{sessions:"လေ့လာမှုအကြိမ် {n} ကြိမ် ပ
 be:{sessions:"Завяршыць {n} заняткаў",answers:"Адказаць на {n} пытанняў",correct:"Атрымаць {n} правільных адказаў",perfect:"Завяршыць {n} ідэальных заняткаў (не менш за 10 пытанняў)",chapters:"Вывучыць {n} розных раздзелаў",mode:"Завяршыць {n} гульняў у рэжыме {mode}",allModes:"Завяршыць усе чатыры міні-гульні",streak:"Вучыцца {n} дзён запар",xp:"Атрымаць {n} XP",level:"Дасягнуць узроўню {n}",sessionQuestions:"Адказаць на {n} пытанняў за адно занятак",chapterPerfect:"Дасягнуць 100% правільных адказаў у адным раздзеле",modes:{boss:"Boss",survival:"Survival",smart:"Smart Review",timed:"Time Attack"}}
 };
 function localizedBadgeDescription(id,lang,fallback){const rule=BADGE_DESCRIPTION_RULES[id];if(!rule)return fallback;const d=BADGE_DESCRIPTION_TEMPLATES[lang]||BADGE_DESCRIPTION_TEMPLATES.en;let out=d[rule[0]]||fallback;if(rule[0]==="mode")out=out.replace("{mode}",d.modes[rule[1]]||rule[1]);return out.replace("{n}",String(rule[rule.length-1]));}
-function localizedBadge(badge){const dict=REWARD_BADGE_NAMES[state.lang]||REWARD_BADGE_NAMES.en;const descriptions=BADGE_DESCRIPTION_LOCALIZED[state.lang]||BADGE_DESCRIPTION_LOCALIZED.en;const titleNames=TITLE_NAME_LOCALIZED[state.lang]||TITLE_NAME_LOCALIZED.en;const fallback=titleNames[BADGE_TITLE_FALLBACK_INDEX[badge.id]]||titleNames[0]||badge.name;const name=dict[badge.id]||fallback;return {...badge,name,displayName:name,desc:localizedBadgeDescription(badge.id,state.lang,descriptions[badge.id]||badge.desc)};}
+function localizedBadge(badge){if(badge.collective){const copy={fr:"Débloqué grâce aux bonnes réponses de toute la classe.",en:"Unlocked through the whole class's correct answers.",ja:"クラス全員の正解によって解放",vi:"Được mở khóa nhờ câu trả lời đúng của cả lớp.","zh-CN":"通过全班的正确答案解锁。","zh-TW":"透過全班的正確答案解鎖。",ko:"학급 전체의 정답으로 해금됩니다.",es:"Se desbloquea con las respuestas correctas de toda la clase.",it:"Si sblocca con le risposte corrette di tutta la classe.",ne:"सम्पूर्ण कक्षाका सही उत्तरबाट खुल्छ।",my:"အတန်းတစ်တန်းလုံး၏ အဖြေမှန်များဖြင့် ဖွင့်လှစ်သည်။",be:"Адкрываецца дзякуючы правільным адказам усяго класа."};return {...badge,displayName:badge.name,desc:copy[state.lang]||copy.en,displayDesc:copy[state.lang]||copy.en};}const dict=REWARD_BADGE_NAMES[state.lang]||REWARD_BADGE_NAMES.en;const descriptions=BADGE_DESCRIPTION_LOCALIZED[state.lang]||BADGE_DESCRIPTION_LOCALIZED.en;const titleNames=TITLE_NAME_LOCALIZED[state.lang]||TITLE_NAME_LOCALIZED.en;const fallback=titleNames[BADGE_TITLE_FALLBACK_INDEX[badge.id]]||titleNames[0]||badge.name;const name=dict[badge.id]||fallback;return {...badge,name,displayName:name,desc:localizedBadgeDescription(badge.id,state.lang,descriptions[badge.id]||badge.desc)};}
 
 /* Expanded rewards for the newer revision formats. All rewards use the same
    localized profile gallery and the same avatar-pin mechanism as existing badges. */
