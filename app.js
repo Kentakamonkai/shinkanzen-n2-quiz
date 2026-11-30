@@ -586,7 +586,7 @@ function sessionSnapshot(session){
  const previous=state,previousBank=window.ACTIVE_QUIZ_DATA;
  try{state={...session};window.ACTIVE_QUIZ_DATA=sessionQuizBank(session);const result=calculateResults();
   if(session.subjectId==="kanji"&&session.kanjiStudyData){result.missed=(session.kanjiStudyData.errors||[]).map(item=>{const question=window.ACTIVE_QUIZ_DATA.questions[Number(item.questionIndex)||0]||{};return {...item,questionIndex:Number(item.questionIndex)||0,position:Number(item.position)||((Number(item.questionIndex)||0)+1),grammar:item.grammar||question.kanji||question.word||question.term,correct:item.correct||question.word||question.term,sentence:item.sentence||question.example||"",prompt:item.prompt||question.word||question.term,why:item.why||question.reading||""};});const counts={};result.missed.forEach(item=>{const question=window.ACTIVE_QUIZ_DATA.questions[item.questionIndex]||{},key=String(question.term||question.word||question.kanji||"kanji");counts[key]=(counts[key]||0)+1;});result.errors=Object.entries(counts).map(([id,count])=>({id,count})).sort((a,b)=>b.count-a.count);
-   const steps=new Map();(session.order||[]).forEach((questionIndex,position)=>{const question=window.ACTIVE_QUIZ_DATA.questions[questionIndex]||{},step=Number(question.step)||1,number=Number(question.number)||0,label=step===1?"Step 1":("Step 2 · "+(number<=50?"1–50":number<=100?"51–100":number<=150?"101–150":number<=200?"151–200":"201–250"));if(!steps.has(label))steps.set(label,{label,total:0,answered:0,correct:0});const row=steps.get(label);row.total++;if(Object.prototype.hasOwnProperty.call(session.answers||{},String(position))){row.answered++;if(Number(session.answers[position])===0)row.correct++;}});result.chapters=Array.from(steps.values()).map((row,index)=>({...row,ch:index+1}));}
+   const steps=new Map();(session.order||[]).forEach((questionIndex,position)=>{const question=window.ACTIVE_QUIZ_DATA.questions[questionIndex]||{},step=Number(question.step)||1,number=Number(question.number)||0,label=step===1?"ステップ 1":("ステップ 2 · "+(number<=50?"1–50":number<=100?"51–100":number<=150?"101–150":number<=200?"151–200":"201–250"));if(!steps.has(label))steps.set(label,{label,total:0,answered:0,correct:0});const row=steps.get(label);row.total++;if(Object.prototype.hasOwnProperty.call(session.answers||{},String(position))){row.answered++;if(Number(session.answers[position])===0)row.correct++;}});result.chapters=Array.from(steps.values()).map((row,index)=>({...row,ch:index+1}));}
   return result;
  }finally{state=previous;window.ACTIVE_QUIZ_DATA=previousBank;}
 }
@@ -699,6 +699,20 @@ ne:{accuracyTitle:"सही उत्तरको दरमा परिवर�
 my:{accuracyTitle:"အဖြေမှန်နှုန်း ပြောင်းလဲမှု",accuracyLead:"အမှတ်တစ်ခုစီသည် လေ့လာမှုတစ်ကြိမ်ကို ကိုယ်စားပြုသည်။",sessionsTitle:"လေ့လာမှုတစ်ကြိမ်ချင်း ရလဒ်",sessionsLead:"အချိန်အစဉ်အတိုင်း အဖြေမှန်နှင့် အမှားများ။",chapter:"အခန်း",correct:"အဖြေမှန်",wrong:"အမှား",session:"အကြိမ်",noChart:"လမ်းကြောင်းပြရန် မှတ်တမ်းအဖြေ မလုံလောက်သေးပါ။",recent:"နောက်ဆုံးလေ့လာမှုများ",noSession:"အဖြေမှတ်တမ်းရှိသော လေ့လာမှု မရှိသေးပါ။",totalQuestions:"ဖြေဆိုပြီးမေးခွန်း",totalCorrect:"အဖြေမှန်",totalWrong:"အမှား",n2:"N2 သဒ္ဒါ"},
 be:{accuracyTitle:"Змяненне долі правільных адказаў",accuracyLead:"Кожны пункт паказвае адну вучэбную сесію. Глядзі на агульную тэндэнцыю.",sessionsTitle:"Вынікі кожнай сесіі",sessionsLead:"Правільныя адказы і памылкі ў храналагічным парадку.",chapter:"Раздзел",correct:"Правільныя адказы",wrong:"Памылкі",session:"Сесія",noChart:"Пакуль недастаткова адказаў для адлюстравання тэндэнцыі.",recent:"Апошнія сесіі",noSession:"Няма сесій з захаванымі адказамі.",totalQuestions:"Адказана пытанняў",totalCorrect:"Правільныя адказы",totalWrong:"Памылкі",n2:"Граматыка N2"}
 };
+const PROGRESS_COPY_EXTRA={
+ fr:{grammar:"Grammaire",vocabulary:"Vocabulaire",chapterBreakdown:"Répartition par chapitre",stepBreakdown:"Progression par ステップ",week:"Semaine",supplement:"Supplément"},
+ en:{grammar:"Grammar",vocabulary:"Vocabulary",chapterBreakdown:"Chapter breakdown",stepBreakdown:"Progress by ステップ",week:"Week",supplement:"Supplement"},
+ vi:{grammar:"Ngữ pháp",vocabulary:"Từ vựng",chapterBreakdown:"Phân tích theo bài",stepBreakdown:"Tiến độ theo ステップ",week:"Tuần",supplement:"Bổ sung"},
+ "zh-CN":{grammar:"语法",vocabulary:"词汇",chapterBreakdown:"按章节统计",stepBreakdown:"按ステップ查看进度",week:"周",supplement:"补充"},
+ "zh-TW":{grammar:"文法",vocabulary:"詞彙",chapterBreakdown:"依章節統計",stepBreakdown:"依ステップ查看進度",week:"週",supplement:"補充"},
+ ko:{grammar:"문법",vocabulary:"어휘",chapterBreakdown:"단원별 분석",stepBreakdown:"ステップ별 진행 상황",week:"주차",supplement:"보충"},
+ es:{grammar:"Gramática",vocabulary:"Vocabulario",chapterBreakdown:"Desglose por capítulo",stepBreakdown:"Progreso por ステップ",week:"Semana",supplement:"Suplemento"},
+ it:{grammar:"Grammatica",vocabulary:"Vocabolario",chapterBreakdown:"Ripartizione per capitolo",stepBreakdown:"Progressi per ステップ",week:"Settimana",supplement:"Supplemento"},
+ ne:{grammar:"व्याकरण",vocabulary:"शब्दावली",chapterBreakdown:"अध्यायअनुसार विवरण",stepBreakdown:"स्टेपअनुसार प्रगति",week:"हप्ता",supplement:"पूरक"},
+ my:{grammar:"သဒ္ဒါ",vocabulary:"ဝေါဟာရ",chapterBreakdown:"အခန်းအလိုက် ခွဲခြမ်းစိတ်ဖြာမှု",stepBreakdown:"ステップအလိုက် တိုးတက်မှု",week:"ပတ်",supplement:"ဖြည့်စွက်"},
+ be:{grammar:"Граматыка",vocabulary:"Лексіка",chapterBreakdown:"Разбіўка па раздзелах",stepBreakdown:"Прагрэс па ステップ",week:"Тыдзень",supplement:"Дадатак"}
+};
+Object.keys(PROGRESS_COPY_EXTRA).forEach(lang=>Object.assign(PROGRESS_COPY[lang],PROGRESS_COPY_EXTRA[lang]));
 const progressCopy=()=>PROGRESS_COPY[state.lang]||PROGRESS_COPY.en;
 function renderProgress(){
  const rows=allSessions().map(session=>({session,result:sessionSnapshot(session)})).filter(row=>row.result.answered>0||row.session.subjectId==="kanji").sort((a,b)=>new Date(a.session.createdAt||0)-new Date(b.session.createdAt||0));
@@ -742,7 +756,7 @@ function renderProgress(){
  const subjectGroups={};
  rows.forEach(row=>{
   const session=row.session,subjectId=session.subjectId||"grammar-n2",isTheme=subjectId.startsWith("theme-betsu-"),isMixed=subjectId==="boss-mix"||subjectId==="smart-review",id=isTheme?"theme-betsu":(isMixed?"mixed-practice":subjectId);
-  if(!subjectGroups[id])subjectGroups[id]={id,label:id==="vocabulary"?("語彙"):(id==="n3-grammar"?"Grammaire N3":(id==="theme-betsu"?"テーマ別":(id==="mixed-practice"?(state.lang==="fr"?"Mini-jeux mixtes":state.lang==="en"?"Mixed practice":"Mixed practice"):(session.subjectLabel||t("subjectName"))))),rows:[],children:{}};
+  if(!subjectGroups[id])subjectGroups[id]={id,label:id==="vocabulary"?progressCopy().vocabulary:(id==="n3-grammar"?progressCopy().grammar+" N3":(id==="theme-betsu"?"テーマ別":(id==="mixed-practice"?(state.lang==="fr"?"Mini-jeux mixtes":state.lang==="en"?"Mixed practice":({vi:"Luyện tập kết hợp","zh-CN":"混合练习","zh-TW":"混合練習",ko:"혼합 학습",es:"Práctica mixta",it:"Esercizi misti",ne:"मिश्रित अभ्यास",my:"ရောနှောလေ့ကျင့်မှု",be:"Змешаная практыка"}[state.lang]||"Mixed practice")):(session.subjectLabel||t("subjectName"))))),rows:[],children:{}};
   const parent=subjectGroups[id];parent.rows.push(row);
   if(isMixed){
    const questions=sessionQuizBank(session).questions||[],order=session.order||[],answers=session.answers||{},buckets=new Map();
@@ -755,13 +769,13 @@ function renderProgress(){
     if(!bucket.chapters.has(sub))bucket.chapters.set(sub,{answered:0,correct:0});
     const detail=bucket.chapters.get(sub);detail.answered++;if(Number(answers[position])===Number(q.answer))detail.correct++;
    });
-   const labels={grammar:state.lang==="fr"?"Grammaire N2":"N2 grammar",vocabulary:"語彙",kanji:"漢字"};
+   const labels={grammar:progressCopy().grammar+" N2",vocabulary:progressCopy().vocabulary,kanji:"漢字"};
    buckets.forEach((bucket,category)=>{
     if(!parent.children[category])parent.children[category]={label:labels[category],rows:[],chapters:{}};
     const child=parent.children[category],result={answered:bucket.answered,score:bucket.correct,accuracy:Math.round(bucket.correct/bucket.answered*100)};
     child.rows.push({session,result});
     bucket.chapters.forEach((counts,sub)=>{
-     const subLabel=category==="grammar"?progressCopy().chapter+" "+sub:(category==="vocabulary"?"Week "+sub:progressCopy().kanjiStep+" "+sub);
+     const subLabel=category==="grammar"?progressCopy().chapter+" "+sub:(category==="vocabulary"?progressCopy().week+" "+sub:"ステップ "+sub);
      if(!child.chapters[sub])child.chapters[sub]={label:subLabel,rows:[]};
      child.chapters[sub].rows.push({session,result:{answered:counts.answered,score:counts.correct,accuracy:Math.round(counts.correct/counts.answered*100)}});
     });
@@ -771,13 +785,13 @@ function renderProgress(){
    if(!parent.children[key])parent.children[key]={label:categoryLabel(session),rows:[]};
    parent.children[key].rows.push(row);
   }else if(subjectId==="grammar-n2"||subjectId==="n2-grammar"){
-   if(!parent.children.n2)parent.children.n2={label:({fr:"Répartition par chapitre",en:"Chapter breakdown",vi:"Theo từng bài","zh-CN":"按章节统计","zh-TW":"依章節統計",ko:"챕터별 분석",es:"Por capítulo",it:"Per capitolo",ne:"अध्यायअनुसार",my:"အခန်းအလိုက်",be:"Па раздзелах"}[state.lang]||"Chapter breakdown"),rows:[],chapters:{}};
+   if(!parent.children.n2)parent.children.n2={label:progressCopy().chapterBreakdown,rows:[],chapters:{}};
    const child=parent.children.n2;child.rows.push(row);
    const questions=sessionQuizBank(session).questions||[],order=session.order||[],answers=session.answers||{},byChapter=new Map();
    order.forEach((questionIndex,position)=>{const q=questions[questionIndex]||{},chapter=String(q.ch||q.chapter||"1");if(!byChapter.has(chapter))byChapter.set(chapter,{answered:0,correct:0});if(Object.prototype.hasOwnProperty.call(answers,String(position))){const item=byChapter.get(chapter);item.answered++;if(Number(answers[position])===Number(q.answer))item.correct++;}});
    byChapter.forEach((counts,chapter)=>{const label=progressCopy().chapter+" "+chapter;if(!child.chapters[chapter])child.chapters[chapter]={label,rows:[]};child.chapters[chapter].rows.push({session,result:{answered:counts.answered,score:counts.correct,accuracy:counts.answered?Math.round(counts.correct/counts.answered*100):0}});});
   }else if(subjectId==="kanji"){
-   if(!parent.children.steps)parent.children.steps={label:state.lang==="fr"?"Progression par étape":"Progress by step",rows:[],chapters:{}};
+   if(!parent.children.steps)parent.children.steps={label:progressCopy().stepBreakdown,rows:[],chapters:{}};
    const child=parent.children.steps;child.rows.push(row);
    (row.result.chapters||[]).forEach(chapter=>{
     const label=chapter.label||chapter.name||String(chapter.ch||"");
@@ -786,11 +800,11 @@ function renderProgress(){
     child.chapters[key].rows.push({session,result:{answered:Number(chapter.answered)||0,score:Number(chapter.correct)||0,accuracy:chapter.answered?Math.round(Number(chapter.correct||0)/Number(chapter.answered)*100):0}});
    });
   }else if(subjectId==="n3-grammar"){
-   if(!parent.children.n3)parent.children.n3={label:({fr:"Répartition par chapitre",en:"Chapter breakdown",vi:"Theo từng bài","zh-CN":"按章节统计","zh-TW":"依章節統計",ko:"챕터별 분석",es:"Por capítulo",it:"Per capitolo",ne:"अध्यायअनुसार",my:"အခန်းအလိုက်",be:"Па раздзелах"}[state.lang]||"Chapter breakdown"),rows:[],chapters:{}};
+   if(!parent.children.n3)parent.children.n3={label:progressCopy().chapterBreakdown,rows:[],chapters:{}};
    const child=parent.children.n3;child.rows.push(row);
    const questions=sessionQuizBank(session).questions||[],order=session.order||[],answers=session.answers||{},byBlock=new Map();
    order.forEach((questionIndex,position)=>{const q=questions[questionIndex]||{},block=String(q.block||"1");if(!byBlock.has(block))byBlock.set(block,{answered:0,correct:0});if(Object.prototype.hasOwnProperty.call(answers,String(position))){const item=byBlock.get(block);item.answered++;if(Number(answers[position])===Number(q.answer))item.correct++;}});
-   byBlock.forEach((counts,block)=>{const chapterLabel=block==="J"?"Supplément J":"Chapitre "+block;if(!child.chapters[block])child.chapters[block]={label:chapterLabel,rows:[]};const result={answered:counts.answered,score:counts.correct,accuracy:counts.answered?Math.round(counts.correct/counts.answered*100):0};child.chapters[block].rows.push({session,result});});
+   byBlock.forEach((counts,block)=>{const chapterLabel=block==="J"?progressCopy().supplement+" J":progressCopy().chapter+" "+block;if(!child.chapters[block])child.chapters[block]={label:chapterLabel,rows:[]};const result={answered:counts.answered,score:counts.correct,accuracy:counts.answered?Math.round(counts.correct/counts.answered*100):0};child.chapters[block].rows.push({session,result});});
   }else if(isTheme){
    const category=session.themeCategory||subjectId.replace("theme-betsu-",""),chapter=session.themeChapter==null?1:Number(session.themeChapter);
    const categoryNames={vocab:"言葉",grammar:"文法",kanji:"漢字"};
@@ -1101,7 +1115,7 @@ function renderSaves(){
         const week=Number(q.week)||0;
         sub=week?("Semaine "+week):(categoryNames.categories?.[session.vocabularyCategory||"all"]||fallback[session.vocabularyCategory||"all"]||"語彙");
       }else if(groupKey==="kanji"){
-        const step=Number(q.step)||1,number=Number(q.number)||0;sub=step===1?"Step 1":("Step 2 · "+(number<=50?"1–50":number<=100?"51–100":number<=150?"101–150":number<=200?"151–200":"201–250"));
+        const step=Number(q.step)||1,number=Number(q.number)||0;sub=step===1?"ステップ 1":("ステップ 2 · "+(number<=50?"1–50":number<=100?"51–100":number<=150?"101–150":number<=200?"151–200":"201–250"));
       }else if(groupKey==="theme"){
         const cat=({vocab:"言葉",grammar:"文法",kanji:"漢字"})[session.themeCategory||String(session.subjectId).replace("theme-betsu-","")]||"";
         const chapter=Number(session.themeChapter);
