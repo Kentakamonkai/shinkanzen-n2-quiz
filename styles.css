@@ -2250,3 +2250,25 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
 @media(max-width:580px){.progress-chart-panel{padding:14px 12px}.progress-chart-heading h2{font-size:14px}.progress-recent-row{gap:7px}.progress-recent-row strong{font-size:10px}}
 
 @media(min-width:581px){.progress-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Shared class milestones and personal claimable rewards. */
+.collective-rewards{margin-top:14px}
+.collective-reward-lead{margin:0 0 12px;color:#b9c9df;font-size:13px;line-height:1.6}
+.collective-reward-next{margin-bottom:12px;color:#9fb6d7;font-size:12px}
+.collective-reward-next strong{color:#f4d895;font-size:15px}
+.collective-reward-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.collective-reward-card{min-width:0;padding:14px;border:1px solid rgba(126,164,216,.16);border-radius:14px;background:linear-gradient(145deg,rgba(18,34,58,.82),rgba(10,20,36,.9));opacity:.78}
+.collective-reward-card.is-unlocked{opacity:1;border-color:rgba(225,190,112,.38);background:linear-gradient(145deg,rgba(72,58,34,.28),rgba(14,27,47,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.collective-reward-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.collective-reward-icon{font-size:20px;color:#e9ca82}
+.collective-reward-status{font-size:10px;color:#9eb2ce;text-transform:uppercase;letter-spacing:.08em}
+.collective-reward-name{display:block;margin:7px 0 9px;color:#eef4ff;font-size:14px}
+.collective-reward-meter{height:6px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09)}
+.collective-reward-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3988ef,#e8c978)}
+.collective-reward-card>small{display:block;margin-top:6px;color:#9eb2ce;font-size:10px}
+.collective-reward-prizes{display:grid;gap:5px;margin-top:12px;color:#aebfd7;font-size:11px}
+.collective-reward-prizes b{color:#f3e2b7;font-weight:650}
+.collective-reward-claim{width:100%;margin-top:12px;padding:9px 12px;border:1px solid rgba(230,195,119,.48);border-radius:9px;background:linear-gradient(110deg,rgba(177,132,55,.28),rgba(80,66,37,.38));color:#ffe8b4;font-weight:750;cursor:pointer}
+.collective-reward-claimed{display:block;margin-top:12px;color:#a8d8bd;font-size:11px;font-weight:700}
+.collective-reward-contribute{line-height:1.5}
+@media(max-width:600px){.collective-reward-list{grid-template-columns:1fr}.collective-reward-card{padding:13px}}
