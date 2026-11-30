@@ -284,7 +284,7 @@ function applyOnboardingTranslations(){
  set(".revision-n3 .availability",extra.n3Action);
  set(".site-disclaimer",extra.disclaimer);
  set(".player-preview-kicker",extra.partner);
- set(".player-study-preview-heading .player-preview-kicker",extra.studyWorld);
+
  const avatarCatalog=$("avatar-catalog");if(avatarCatalog)avatarCatalog.setAttribute("aria-label",extra.catalog);
  const dashboardAvatar=$("dashboard-avatar");if(dashboardAvatar)dashboardAvatar.setAttribute("aria-label",extra.profileKicker);
  set(".character-hero-kicker span:first-child",extra.profileKicker);
