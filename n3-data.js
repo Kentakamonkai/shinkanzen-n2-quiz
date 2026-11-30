@@ -2,7 +2,7 @@
 window.N3_QUIZ_DATA = (() => {
   const blocks = {
     "1": {title:"Chapitre 1 · ～とき", points:["～うちに","～間・～間に","～てからでないと","～ところだ"], templates:[
-      ["日本にいる（　）、いろいろな町を旅行したい。",["うちに","間に","たびに","ところに"],0,"うちに exprime une occasion limitée : profiter du séjour avant qu’il ne se termine."],
+      ["日本にいる（　）、いろいろな町を旅行したい。",["うちに","ところに","たびに","ついでに"],0,"うちに indique une occasion limitée : profiter du séjour avant qu’il ne se termine."],
       ["若い（　）、外国で働いてみたい。",["うちに","ところ","たびに","ために"],0,"うちに indique qu’il faut agir avant que l’état « être jeune » ne change."],
       ["母が料理をしている（　）、子どもたちは宿題をした。",["間","ところ","たび","ついで"],0,"間 décrit deux actions qui durent pendant la même période."],
       ["留守の（　）、友だちから電話があった。",["間に","ところで","たびに","とおり"],0,"間に indique qu’un événement ponctuel survient pendant une période."],
@@ -30,7 +30,7 @@ window.N3_QUIZ_DATA = (() => {
       ["銀行へ行った（　）、郵便局にも寄った。",["ついでに","たびに","ほど","によって"],0,"ついでに : profiter d’une occasion pour faire une action secondaire."],
       ["買い物の（　）、図書館で本を返した。",["ついでに","たびに","とおり","ほど"],0,"名詞 + のついでに."],
       ["先生が書いた（　）に、ノートにまとめてください。",["とおり","どおり","たびに","ほど"],0,"動詞のた形 + とおりに : suivre exactement ce qui a été écrit."],
-      ["人（　）考え方が違う。",["によって","によっては","たびに","ついでに"],0,"によって exprime une variation selon un facteur."],
+      ["人（　）考え方が違う。",["によって","とおり","たびに","ついでに"],0,"によって exprime une variation selon un facteur."],
       ["この曲を聞く（　）、故郷を思い出す。",["たびに","ほど","とおり","ついでに"],0,"たびに indique que le même souvenir revient à chaque écoute."],
       ["考えれば考える（　）、分からなくなった。",["ほど","たびに","とおり","ついで"],0,"Construction corrélative ～ば～ほど."],
       ["病院へ行った（　）、薬を受け取ってきた。",["ついでに","たびに","ほど","によって"],0,"ついでに : profiter d’une occasion pour faire une action secondaire."],
@@ -62,8 +62,8 @@ window.N3_QUIZ_DATA = (() => {
       ["この町は観光地というより、静かな住宅街だ。",["というより","に対して","反面","かわりに"],0,"というより corrige la formulation précédente."],
       ["この店はレストラン（　）、カフェに近い。",["というより","反面","かわりに","に対して"],0,"On propose une formulation plus appropriée."],
       ["私は家で料理をする（　）、友人は外食することが多い。",["一方で","反面","というより","くらいなら"],0,"一方で présente deux situations ou activités en parallèle."],
-      ["彼は料理を作る（　）、私は皿を洗った。",["かわりに","というより","反面","に対して"],0,"Une personne fait une action en échange de l’autre."],
-      ["父は外で働く（　）、母は家で働いている。",["に対して","反面","一方で","かわりに"],0,"に対して oppose clairement deux situations."],
+      ["彼が料理を作る（　）、私は皿を洗った。",["かわりに","というより","反面","に対して"],0,"かわりに indique ici un échange ou une répartition des tâches."],
+      ["父は外で働く（　）、母は家で働いている。",["のに対して","反面","一方で","かわりに"],0,"のに対して oppose clairement deux situations."],
       ["都会の生活は便利な（　）、生活費が高い。",["反面","に対して","というより","ついでに"],0,"反面 présente deux aspects opposés d’une même chose."],
       ["彼は会社で働く（　）、大学院で研究もしている。",["一方で","反面","に対して","くらいなら"],0,"一方で présente deux activités ou facettes coexistantes."],
       ["彼は怒っている（　）、悲しんでいるようだ。",["というより","反面","一方で","かわりに"],0,"というより corrige la formulation précédente."],
@@ -96,7 +96,7 @@ window.N3_QUIZ_DATA = (() => {
       ["たとえ雨が降っ（　）、試合は行います。",["ても","たら","なら","ので"],0,"たとえ～ても : même si, indépendamment de l’hypothèse."],
       ["たとえ反対され（　）、計画を続けます。",["ても","たら","なら","ので"],0,"La décision reste valable même si l’opposition survient."],
       ["もっと勉強してい（　）、合格できたのに。",["たら","なら","ば","ても"],0,"たら peut exprimer une condition irréelle passée avec regret."],
-      ["早く起きれ（　）、朝ご飯を食べられたのに。",["ば","たら","なら","ても"],1,"La phrase exprime un résultat irréel passé ; ～たら est naturel ici."],
+      ["早く起きてい（　）、朝ご飯を食べられたのに。",["たら","ても","なら","ので"],0,"たら exprime ici une condition irréelle passée."],
       ["明日出発する（　）、早く寝たほうがいい。",["のなら","ので","のに","のが"],0,"のなら reprend une situation envisagée pour formuler un conseil."],
       ["値段が高く（　）、この商品は買えない。",["ては","ても","なら","ので"],0,"ては présente une condition qui entraîne un résultat négatif."],
       ["名前さえ書け（　）、申し込めます。",["ば","ても","なら","たら"],0,"さえ～ば indique la condition minimale nécessaire."],
