@@ -370,6 +370,15 @@ function addExperience(amount){
  if(awarded>0)player.xp=(Number(player.xp)||0)+awarded;
  return awarded;
 }
+window.hasCollectiveRewardClaim=id=>Array.isArray(player.collectiveRewards)&&player.collectiveRewards.includes(String(id||""));
+window.claimCollectiveReward=(id,amount)=>{
+ const rewardId=String(id||"").trim(),xp=Math.max(0,Math.floor(Number(amount)||0));
+ if(!rewardId||!xp||window.hasCollectiveRewardClaim(rewardId))return false;
+ if(!Array.isArray(player.collectiveRewards))player.collectiveRewards=[];
+ player.collectiveRewards.push(rewardId);addExperience(xp);savePlayer();renderDashboard();
+ if(typeof window.renderProfile==="function"&&$("screen-profile")?.classList.contains("active"))window.renderProfile();
+ return true;
+};
 function awardThemeAnswerXP(){addExperience(1);savePlayer();renderDashboard();}
 function questionReviewKey(question,subjectId){
  let source=String(question&&question._sourceSubject||"");
