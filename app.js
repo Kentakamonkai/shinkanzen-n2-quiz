@@ -817,6 +817,7 @@ function translateUi(){
   if(homePanda)homePanda.alt=t("homePandaAlt");
   if(quizPanda)quizPanda.alt=t("pandaAlt");
   if(pausePanda)pausePanda.alt=t("pandaAlt");
+  window.N3Study?.translate?.();
 }
 function setAppLanguage(code){
   if(!LANGS.includes(code))return false;
@@ -835,6 +836,7 @@ function setAppLanguage(code){
   return true;
 }
 window.setAppLanguage=setAppLanguage;
+window.getAppLanguage=()=>state.lang;
 
 function dateLabel(value){
   const labels=saveText();
