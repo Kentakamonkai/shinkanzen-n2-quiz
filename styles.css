@@ -2248,3 +2248,5 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
 .progress-recent-row small,.progress-recent-row>span{font-size:10px;color:#8793a3}
 .progress-recent-row>b{font-size:14px;color:#2f77bb;font-variant-numeric:tabular-nums}
 @media(max-width:580px){.progress-chart-panel{padding:14px 12px}.progress-chart-heading h2{font-size:14px}.progress-recent-row{gap:7px}.progress-recent-row strong{font-size:10px}}
+
+@media(min-width:581px){.progress-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
