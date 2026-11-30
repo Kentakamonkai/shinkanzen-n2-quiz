@@ -1282,9 +1282,18 @@ function renderQuestion(){
   renderQuick(question);renderScoreAccess();saveSession();
   if(state.mode==="boss"&&!answered)startBossClock();
 }
+function playBossAnimation(kind){
+ const arena=document.getElementById("boss-arena");if(!arena)return;
+ arena.classList.remove("boss-intro","boss-hit","boss-attack","boss-defeat","boss-victory");void arena.offsetWidth;arena.classList.add("boss-"+kind);
+ const speech=document.getElementById("boss-speech");if(speech){const lines={intro:"フフフ…日本語の力を見せてもらおう。",hit:"ぐっ…！この私に一撃を？",attack:"まだまだだ！出直してこい！",defeat:"ば、馬鹿な…この私が…！",victory:"見事だ…君の勝ちだ。"};speech.textContent=lines[kind]||lines.intro;}
+}
 function updateBossHud(){
- const hud=document.getElementById("boss-hud");if(!hud)return;const b=state.boss||{hp:70,hearts:3};hud.classList.toggle("hidden",state.mode!=="boss");if(state.mode!=="boss")return;
- const hp=Math.max(0,Number(b.hp)||0),hearts=Math.max(0,Number(b.hearts)||0),phase=hp<=50?2:1;const fill=hud.querySelector(".boss-hp-fill");if(fill)fill.style.width=(hp/70*100)+"%";const hpText=document.getElementById("boss-hp-text");if(hpText)hpText.textContent=hp+" / 70 PV";const heartText=document.getElementById("boss-hearts");if(heartText)heartText.textContent="♥".repeat(hearts)+"♡".repeat(3-hearts);const phaseText=document.getElementById("boss-phase");if(phaseText)phaseText.textContent=phase===2?"PHASE 2 · 30 s":"PHASE 1 · Sans limite";const timer=document.getElementById("boss-timer");if(timer){timer.classList.toggle("hidden",phase!==2||Object.prototype.hasOwnProperty.call(state.answers,state.index));if(b.deadline)timer.textContent="⏱ "+Math.ceil(Math.max(0,b.deadline-Date.now())/1000)+" s";}
+ const hud=document.getElementById("boss-hud"),playerHud=document.getElementById("boss-player-hud"),arena=document.getElementById("boss-arena");if(!hud)return;const b=state.boss||{hp:70,hearts:3};
+ hud.classList.toggle("hidden",state.mode!=="boss");if(playerHud)playerHud.classList.toggle("hidden",state.mode!=="boss");if(arena)arena.classList.toggle("hidden",state.mode!=="boss");if(state.mode!=="boss")return;
+ const hp=Math.max(0,Number(b.hp)||0),hearts=Math.max(0,Number(b.hearts)||0),phase=hp<=50?2:1;const fill=hud.querySelector(".boss-hp-fill");if(fill)fill.style.width=(hp/70*100)+"%";
+ const hpText=document.getElementById("boss-hp-text");if(hpText)hpText.textContent=hp+" / 70 PV";const heartText=document.getElementById("boss-hearts");if(heartText){heartText.textContent="♥".repeat(hearts)+"♡".repeat(3-hearts);heartText.setAttribute("aria-label",hearts+" cœurs restants");}
+ const phaseText=document.getElementById("boss-phase");if(phaseText)phaseText.textContent=phase===2?"PHASE 2 · 30 s":"PHASE 1 · Sans limite";const timer=document.getElementById("boss-timer");if(timer){timer.classList.toggle("hidden",phase!==2||Object.prototype.hasOwnProperty.call(state.answers,state.index));if(b.deadline)timer.textContent="⏱ "+Math.ceil(Math.max(0,b.deadline-Date.now())/1000)+" s";}
+ if(!b.introPlayed){b.introPlayed=true;playBossAnimation("intro");}
 }
 function stopBossClock(){if(bossTimer){clearInterval(bossTimer);bossTimer=null;}}
 function bossTimeout(){if(state.mode!=="boss"||Object.prototype.hasOwnProperty.call(state.answers,state.index))return;stopBossClock();answer(-2);}
@@ -1305,6 +1314,7 @@ function answer(choice){
     if(skipped&&!state.boss.skipped.includes(state.index))state.boss.skipped.push(state.index);
     if(expired&&!state.boss.expired.includes(state.index))state.boss.expired.push(state.index);
     state.boss.won=state.boss.hp<=0;state.boss.lost=state.boss.hearts<=0;
+    playBossAnimation(state.boss.won?"victory":(state.boss.lost?"defeat":(correct?"hit":(skipped?"":"attack"))));
     const source=current()._sourceSubject||"grammar";state.boss.subjects=state.boss.subjects||{grammar:{correct:0,total:0},vocabulary:{correct:0,total:0},kanji:{correct:0,total:0}};state.boss.subjects[source]=state.boss.subjects[source]||{correct:0,total:0};state.boss.subjects[source].total++;if(correct)state.boss.subjects[source].correct++;
     updateBossHud();
   }
