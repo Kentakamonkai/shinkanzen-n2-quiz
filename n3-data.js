@@ -179,7 +179,7 @@ window.N3_QUIZ_DATA = (() => {
         const replacement=variants[v%variants.length];
         let prompt=t[0].replaceAll("{{A}}",replacement[0]).replaceAll("{{B}}",replacement[1]);
         if(v===1)prompt=prompt.replaceAll("彼女","田中さん").replaceAll("彼","山田さん").replaceAll("母","父").replaceAll("先生","山田先生").replaceAll("昨日","先週").replaceAll("今日","今週").replaceAll("駅","空港").replaceAll("日本","フランス").replaceAll("この","その");
-        if(v===2)prompt=prompt.replaceAll("彼女","妹").replaceAll("彼","弟").replaceAll("母","姉").replaceAll("先生","友人").replaceAll("昨日","先月").replaceAll("今日","先週").replaceAll("駅","会社").replaceAll("日本","海外").replaceAll("この","あの");
+        if(v===2)prompt=prompt.replaceAll("彼女","妹").replaceAll("彼","弟").replaceAll("母","姉").replaceAll("先生","友人").replaceAll("昨日","先月").replaceAll("今日","先週").replaceAll("駅","会社").replaceAll("日本","イタリア").replaceAll("この","あの");
         if(v>0&&prompt===t[0])prompt=(v===1?"例えば、":"この場合、")+prompt;
         questions.push({id:"n3-"+block+"-new-"+String(index*3+v+1).padStart(2,"0"),block,source:"new",prompt,choices:t[1].slice(),answer:t[2],explanation:t[3]});
       }
