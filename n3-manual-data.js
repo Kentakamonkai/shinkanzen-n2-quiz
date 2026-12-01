@@ -2602,16 +2602,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "知らないわけがない est une double négation qui signifie « il est impossible qu’il ne le sache pas ». Puisque le locuteur lui a expliqué la chose la semaine précédente, Tanaka ne peut pas l’ignorer.",
     "explanations": {
-      "en": "はずがない expresses a strong conclusion of impossibility based on evidence.",
-      "vi": "はずがない đưa ra kết luận mạnh rằng điều gì đó không thể xảy ra dựa trên bằng chứng.",
-      "zh-CN": "はずがない根据证据作出强烈的不可能判断。",
-      "zh-TW": "はずがない根據證據做出強烈的不可能判斷。",
-      "ko": "はずがない는 근거를 바탕으로 불가능하다고 강하게 판단합니다.",
-      "es": "はずがない expresa una conclusión firme de imposibilidad basada en indicios.",
-      "it": "はずがない esprime una conclusione forte di impossibilità basata su indizi.",
-      "ne": "はずがない ले प्रमाणका आधारमा असम्भव निष्कर्ष जनाउँछ।",
-      "my": "はずがない သည် အထောက်အထားအပေါ် အခြေခံ၍ မဖြစ်နိုင်ကြောင်း ပြင်းပြင်းထန်ထန် ကောက်ချက်ချသည်။",
-      "be": "はずがない выражае моцную выснову пра немагчымасць на падставе фактаў."
+      "en": "知らないわけがない is a double negative meaning “there is no way he does not know”; Tanaka was told last week.",
+      "vi": "知らないわけがない là phủ định kép, nghĩa là “không thể nào không biết”; Tanaka đã được nói cho biết từ tuần trước.",
+      "zh-CN": "知らないわけがない是双重否定，意为“不可能不知道”；说话人上周已经告诉田中。",
+      "zh-TW": "知らないわけがない是雙重否定，意思是「不可能不知道」；說話者上週已經告訴田中。",
+      "ko": "知らないわけがない는 ‘모를 리가 없다’라는 이중 부정입니다. 지난주에 다나카에게 이미 말했습니다.",
+      "es": "知らないわけがない es una doble negación: no hay manera de que no lo sepa; Tanaka recibió la información la semana pasada.",
+      "it": "知らないわけがない è una doppia negazione: è impossibile che non lo sappia; Tanaka era stato informato la settimana scorsa.",
+      "ne": "知らないわけがない दोहोरो नकार हो: थाहा नहुने कुरै छैन; तनाकालाई गत हप्ता भनिएको थियो।",
+      "my": "知らないわけがない သည် နှစ်ထပ်ငြင်းဆိုမှုဖြစ်ပြီး “မသိဘဲမဖြစ်နိုင်” ဟု ဆိုလိုသည်။ တနာကာကို ပြီးခဲ့သည့်အပတ်က ပြောထားသည်။",
+      "be": "知らないわけがない — падвойнае адмаўленне: не можа быць, каб ён не ведаў; Танаку праінфармавалі на мінулым тыдні."
     }
   },
   {
@@ -2692,16 +2692,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "ことはない dans 仲がよくないことはない atténue la négation : les frères ne sont pas vraiment en mauvais termes. La suite précise toutefois qu’ils passent rarement du temps ensemble.",
     "explanations": {
-      "en": "知らないわけがない is a double negative: there is no way he does not know.",
-      "vi": "知らないわけがない là phủ định kép: không thể nào là không biết.",
-      "zh-CN": "知らないわけがない是双重否定，意为“不可能不知道”。",
-      "zh-TW": "知らないわけがない是雙重否定，意思是「不可能不知道」。",
-      "ko": "知らないわけがない는 ‘모를 리가 없다’라는 이중 부정입니다.",
-      "es": "知らないわけがない es una doble negación: no hay manera de que no lo sepa.",
-      "it": "知らないわけがない è una doppia negazione: è impossibile che non lo sappia.",
-      "ne": "知らないわけがない दोहोरो नकार हो: थाहा नहुने कुरै छैन।",
-      "my": "知らないわけがない သည် နှစ်ထပ်ငြင်းဆိုမှုဖြစ်ပြီး “မသိဘဲမဖြစ်နိုင်” ဟု ဆိုလိုသည်။",
-      "be": "知らないわけがない — падвойнае адмаўленне: не можа быць, каб ён не ведаў."
+      "en": "ことはない softens the negative: the siblings are not on bad terms, although they rarely spend time together.",
+      "vi": "ことはない làm nhẹ lời phủ định: anh em không hẳn bất hòa, dù hiếm khi ở bên nhau.",
+      "zh-CN": "ことはない缓和否定：兄弟关系并不算差，只是很少一起相处。",
+      "zh-TW": "ことはない緩和否定：兄弟關係並不算差，只是很少一起相處。",
+      "ko": "ことはない는 부정을 완화합니다. 형제 사이가 나쁜 것은 아니지만 함께 있는 일은 드뭅니다.",
+      "es": "ことはない suaviza la negación: los hermanos no se llevan mal, aunque pasan poco tiempo juntos.",
+      "it": "ことはない attenua la negazione: i fratelli non hanno un cattivo rapporto, anche se passano poco tempo insieme.",
+      "ne": "ことはない ले नकारात्मकतालाई नरम बनाउँछ: दाजुभाइको सम्बन्ध खराब होइन, तर सँगै कम समय बिताउँछन्।",
+      "my": "ことはない သည် ငြင်းဆိုမှုကို ပျော့ပျောင်းစေသည်။ မောင်နှမများကြား ဆက်ဆံရေးမဆိုးသော်လည်း အတူတူနေချိန်နည်းသည်။",
+      "be": "ことはない змякчае адмаўленне: браты не ў дрэнных адносінах, хоць рэдка праводзяць час разам."
     }
   },
   {
@@ -2722,16 +2722,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "書いてある décrit une information qui a été écrite et qui se trouve toujours à cet endroit. ことは～が reconnaît le fait — l’adresse est bien indiquée — avant d’apporter une réserve : elle date de dix ans.",
     "explanations": {
-      "en": "ことはない softens the negative: they are not on bad terms, though they rarely spend time together.",
-      "vi": "ことはない làm nhẹ lời phủ định: họ không hẳn bất hòa, dù hiếm khi ở bên nhau.",
-      "zh-CN": "ことはない缓和否定：关系并不差，只是很少相处。",
-      "zh-TW": "ことはない緩和否定：關係並不差，只是很少相處。",
-      "ko": "ことはない는 부정을 완화합니다. 사이가 나쁜 것은 아니지만 함께 있는 일은 드뭅니다.",
-      "es": "ことはない suaviza la negación: no se llevan mal, aunque pasan poco tiempo juntos.",
-      "it": "ことはない attenua la negazione: non hanno un cattivo rapporto, ma passano poco tempo insieme.",
-      "ne": "ことはない ले नकारात्मकतालाई नरम बनाउँछ: सम्बन्ध खराब होइन, तर सँगै कम समय बिताउँछन्।",
-      "my": "ことはない သည် ငြင်းဆိုမှုကို ပျော့ပျောင်းစေသည်။ ဆက်ဆံရေးမဆိုးသော်လည်း အတူတူနေချိန်နည်းသည်။",
-      "be": "ことはない змякчае адмаўленне: адносіны не дрэнныя, але разам яны бываюць рэдка."
+      "en": "～てある describes a resulting state: the address has been written there and remains recorded; the information is ten years old.",
+      "vi": "～てある mô tả trạng thái còn lại: địa chỉ đã được viết ở đó, nhưng thông tin đã cũ mười năm.",
+      "zh-CN": "～てある描述动作完成后留下的状态：地址已经写在那里，但资料是十年前的。",
+      "zh-TW": "～てある描述動作完成後留下的狀態：地址已經寫在那裡，但資料是十年前的。",
+      "ko": "～てある는 동작 후 남아 있는 상태를 나타냅니다. 주소가 적혀 있지만 정보는 10년 전 것입니다.",
+      "es": "～てある describe el estado resultante: la dirección está escrita allí, pero los datos son de hace diez años.",
+      "it": "～てある descrive lo stato risultante: l'indirizzo è scritto lì, ma i dati risalgono a dieci anni fa.",
+      "ne": "～てある ले कामपछि बाँकी रहेको अवस्था जनाउँछ: ठेगाना लेखिएको छ, तर जानकारी दस वर्ष पुरानो हो।",
+      "my": "～てある သည် လုပ်ဆောင်ချက်ပြီးနောက် ကျန်ရှိနေသည့်အခြေအနေကို ဖော်ပြသည်။ လိပ်စာရေးထားသော်လည်း အချက်အလက်မှာ ဆယ်နှစ်ဟောင်းဖြစ်သည်။",
+      "be": "～てある апісвае выніковы стан: адрас запісаны, але звесткі дзесяцігадовай даўнасці."
     }
   },
   {
@@ -2752,16 +2752,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "ことは～が sert à reconnaître un fait avant d’ajouter une réserve. Il fait effectivement un peu froid, mais ce n’est pas au point d’avoir besoin de mettre le chauffage.",
     "explanations": {
-      "en": "そうだ reports the teacher's words: passing is possible with effort, even at the current level.",
-      "vi": "そうだ thuật lại lời giáo viên: dù trình độ hiện tại, cố gắng vẫn có thể đỗ.",
-      "zh-CN": "そうだ转述老师的话：即使以目前水平，只要努力也有可能合格。",
-      "zh-TW": "そうだ轉述老師的話：即使以目前程度，只要努力也有可能及格。",
-      "ko": "そうだ는 선생님의 말을 전달합니다. 현재 실력이라도 노력하면 합격할 수 있다는 뜻입니다.",
-      "es": "そうだ transmite lo que dijo el profesor: aprobar es posible con esfuerzo, incluso con el nivel actual.",
-      "it": "そうだ riporta le parole dell'insegnante: con impegno si può superare l'esame anche con il livello attuale.",
-      "ne": "そうだ ले शिक्षकको भनाइ सुनाउँछ: मेहनत गरे अहिलेको स्तरबाट पनि उत्तीर्ण हुन सकिन्छ।",
-      "my": "そうだ သည် ဆရာပြောသည့်အကြောင်းကို ပြန်ပြောသည်။ ကြိုးစားလျှင် လက်ရှိအဆင့်ဖြင့်လည်း အောင်နိုင်သည်။",
-      "be": "そうだ перадае словы настаўніка: пры старанні можна здаць экзамен і з цяперашнім узроўнем."
+      "en": "ことは～が acknowledges a fact before adding a qualification: it is a little cold, but heating is unnecessary; the speaker does watch TV, but only the news.",
+      "vi": "ことは～が thừa nhận một sự thật rồi thêm điều kiện hạn chế: đúng là hơi lạnh nhưng không cần bật máy sưởi; người nói có xem TV nhưng chỉ xem tin tức.",
+      "zh-CN": "ことは～が先承认事实再补充限制：确实有点冷，但不需要暖气；说话人确实看电视，不过只看新闻。",
+      "zh-TW": "ことは～が先承認事實再補充限制：確實有點冷，但不需要暖氣；說話者確實看電視，不過只看新聞。",
+      "ko": "ことは～が는 사실을 인정한 뒤 단서를 덧붙입니다. 조금 춥긴 하지만 난방은 필요 없고, TV를 보긴 해도 뉴스만 봅니다.",
+      "es": "ことは～が reconoce un hecho y luego lo matiza: hace algo de frío, pero no hace falta calefacción; sí ve la televisión, pero solo noticias.",
+      "it": "ことは～が ammette un fatto e poi lo limita: fa un po' freddo, ma non serve il riscaldamento; guarda la TV, ma solo i notiziari.",
+      "ne": "ことは～が ले तथ्य स्वीकारेर सीमा थप्छ: अलि चिसो भए पनि हिटर चाहिँदैन; टिभी हेर्छ तर समाचार मात्र।",
+      "my": "ことは～が သည် အချက်တစ်ခုကို လက်ခံပြီးနောက် ကန့်သတ်ချက်ထည့်သည်။ အနည်းငယ်အေးသော်လည်း အပူပေးစက်မလို၊ တီဗီကြည့်သော်လည်း သတင်းသာကြည့်သည်။",
+      "be": "ことは～が прызнае факт, а потым дадае ўдакладненне: крыху холадна, але ацяпленне не патрэбнае; тэлевізар глядзіць, але толькі навіны。"
     }
   },
   {
@@ -2937,16 +2937,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "La bonne réponse est ことはないそうだ : avec le segment précédent, 合格できないことはない signifie « il n’est pas impossible de réussir ». そうだ rapporte ce que le professeur a dit : même avec le niveau actuel, réussir reste possible à condition de faire des efforts.",
     "explanations": {
-      "en": "そうだ reports hearsay: the speaker passes on a weather forecast seen on television.",
-      "vi": "そうだ thuật lại thông tin nghe được: dự báo thời tiết vừa xem trên TV.",
-      "zh-CN": "そうだ转述听来的信息：说话人转达电视天气预报。",
-      "zh-TW": "そうだ轉述聽來的資訊：說話者轉達電視天氣預報。",
-      "ko": "そうだ는 전해 들은 정보를 전달합니다. TV에서 본 일기예보를 전합니다.",
-      "es": "そうだ transmite información oída: el pronóstico visto en televisión.",
-      "it": "そうだ riporta un'informazione sentita: le previsioni viste in televisione.",
-      "ne": "そうだ ले सुनेको जानकारी सुनाउँछ: टिभीमा देखेको मौसम पूर्वानुमान।",
-      "my": "そうだ သည် ကြားသိရသောသတင်းကို ပြန်ပြောသည်။ တီဗီတွင်မြင်ခဲ့သည့် မိုးလေဝသခန့်မှန်းချက်ဖြစ်သည်။",
-      "be": "そうだ перадае пачутую інфармацыю: прагноз надвор'я з тэлебачання."
+      "en": "そうだ reports what the teacher said: with effort, passing is not impossible even at the student's current level.",
+      "vi": "そうだ thuật lại lời giáo viên: dù ở trình độ hiện tại, nếu cố gắng thì vẫn có thể đỗ.",
+      "zh-CN": "そうだ转述老师的话：即使以目前的水平，只要努力也并非不可能合格。",
+      "zh-TW": "そうだ轉述老師的話：即使以目前程度，只要努力也不是不可能及格。",
+      "ko": "そうだ는 선생님의 말을 전달합니다. 현재 실력이라도 노력하면 합격할 수 있다는 뜻입니다.",
+      "es": "そうだ transmite lo que dijo el profesor: con esfuerzo, aprobar no es imposible incluso con el nivel actual.",
+      "it": "そうだ riporta le parole dell'insegnante: con impegno, superare l'esame non è impossibile anche con il livello attuale.",
+      "ne": "そうだ ले शिक्षकको भनाइ सुनाउँछ: अहिलेको स्तरबाट पनि मेहनत गरे उत्तीर्ण हुन असम्भव छैन।",
+      "my": "そうだ သည် ဆရာပြောသည့်အကြောင်းကို ပြန်ပြောသည်။ လက်ရှိအဆင့်ဖြင့်ပင် ကြိုးစားလျှင် အောင်နိုင်သည်။",
+      "be": "そうだ перадае словы настаўніка: пры старанні здаць экзамен магчыма нават з цяперашнім узроўнем."
     }
   },
   {
@@ -2968,16 +2968,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "できることはできる reconnaît qu’une chose est effectivement possible, tout en laissant entendre une réserve. Le locuteur pense pouvoir terminer le travail pour le lendemain, mais il s’inquiète de la possibilité de faire des erreurs.",
     "explanations": {
-      "en": "そうだ reports the teacher's words: passing is possible with effort, even at the current level.",
-      "vi": "そうだ thuật lại lời giáo viên: dù trình độ hiện tại, cố gắng vẫn có thể đỗ.",
-      "zh-CN": "そうだ转述老师的话：即使以目前水平，只要努力也有可能合格。",
-      "zh-TW": "そうだ轉述老師的話：即使以目前程度，只要努力也有可能及格。",
-      "ko": "そうだ는 선생님의 말을 전달합니다. 현재 실력이라도 노력하면 합격할 수 있다는 뜻입니다.",
-      "es": "そうだ transmite lo que dijo el profesor: aprobar es posible con esfuerzo, incluso con el nivel actual.",
-      "it": "そうだ riporta le parole dell'insegnante: con impegno si può superare l'esame anche con il livello attuale.",
-      "ne": "そうだ ले शिक्षकको भनाइ सुनाउँछ: मेहनत गरे अहिलेको स्तरबाट पनि उत्तीर्ण हुन सकिन्छ।",
-      "my": "そうだ သည် ဆရာပြောသည့်အကြောင်းကို ပြန်ပြောသည်။ ကြိုးစားလျှင် လက်ရှိအဆင့်ဖြင့်လည်း အောင်နိုင်သည်။",
-      "be": "そうだ перадае словы настаўніка: пры старанні можна здаць экзамен і з цяперашнім узроўнем."
+      "en": "ことはできる acknowledges that the task can be done, while the repeated form suggests reservations: it is possible, but the speaker worries about mistakes.",
+      "vi": "ことはできる thừa nhận rằng việc đó có thể làm được, nhưng cách lặp động từ cho thấy còn dè dặt: có thể hoàn thành nhưng lo mắc lỗi.",
+      "zh-CN": "ことはできる先承认事情做得到，但重复动词带有保留：虽然能完成工作，却担心出错。",
+      "zh-TW": "ことはできる先承認事情做得到，但重複動詞帶有保留：雖然能完成工作，卻擔心出錯。",
+      "ko": "ことはできる는 할 수 있다는 사실을 인정하지만 반복형은 단서를 남깁니다. 일을 끝낼 수는 있어도 실수가 걱정됩니다.",
+      "es": "ことはできる reconoce que la tarea puede hacerse, pero la repetición deja una reserva: puede terminarla, aunque teme cometer errores.",
+      "it": "ことはできる ammette che il compito si può svolgere, ma la ripetizione lascia una riserva: può finire il lavoro, però teme gli errori.",
+      "ne": "ことはできる ले काम गर्न सकिने कुरा स्वीकार्छ तर दोहोरिएको रूपले केही शंका जनाउँछ: काम सक्न सक्छ, तर गल्तीको चिन्ता छ।",
+      "my": "ことはできる သည် လုပ်နိုင်ကြောင်း လက်ခံသော်လည်း ထပ်ခါတလဲလဲသုံးခြင်းက ကန့်သတ်ချက်ရှိကြောင်း ပြသည်။ အလုပ်ပြီးနိုင်သော်လည်း အမှားကို စိုးရိမ်သည်။",
+      "be": "ことはできる прызнае, што заданне можна выканаць, але паўтор падкрэслівае агаворку: працу можна скончыць, аднак ёсць страх памылак."
     }
   },
   {
@@ -2999,16 +2999,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "わけではない sert à nier une interprétation ou une généralisation, sans affirmer le contraire absolu. Acheter souvent du pain dans ce magasin ne veut pas dire que le locuteur l’aime particulièrement.",
     "explanations": {
-      "en": "ことはできる / ことは～が acknowledges a fact before qualifying it: possible, but with reservations.",
-      "vi": "ことはできる／ことは～が thừa nhận một sự thật rồi bổ sung giới hạn hoặc dè dặt.",
-      "zh-CN": "ことはできる／ことは～が先承认事实，再补充限制或保留。",
-      "zh-TW": "ことはできる／ことは～が先承認事實，再補充限制或保留。",
-      "ko": "ことはできる／ことは～が는 사실을 인정한 뒤 단서나 제한을 덧붙입니다.",
-      "es": "ことはできる／ことは～が reconoce un hecho y luego lo matiza o limita.",
-      "it": "ことはできる／ことは～が ammette un fatto e poi lo limita o lo precisa.",
-      "ne": "ことはできる／ことは～が ले तथ्य स्वीकारेर त्यसपछि सीमा वा अपवाद थप्छ।",
-      "my": "ことはできる／ことは～が သည် အချက်တစ်ခုကို လက်ခံပြီးနောက် ကန့်သတ်ချက်ကို ထည့်ပြောသည်။",
-      "be": "ことはできる／ことは～が спачатку прызнае факт, а потым удакладняе або абмяжоўвае яго."
+      "en": "わけではない denies an overly broad interpretation: often buying bread there does not mean the speaker particularly likes the shop.",
+      "vi": "わけではない phủ nhận cách hiểu quá rộng: thường mua bánh ở cửa hàng đó không có nghĩa là đặc biệt yêu thích cửa hàng.",
+      "zh-CN": "わけではない否定过度概括：经常在这家店买面包，并不代表特别喜欢这家店。",
+      "zh-TW": "わけではない否定過度概括：常在這家店買麵包，不代表特別喜歡這家店。",
+      "ko": "わけではない는 지나친 일반화를 부정합니다. 그 가게에서 자주 빵을 산다고 특별히 좋아한다는 뜻은 아닙니다.",
+      "es": "わけではない niega una interpretación demasiado general: comprar pan a menudo allí no significa que le guste especialmente la tienda.",
+      "it": "わけではない nega un'interpretazione troppo generale: comprare spesso il pane lì non significa apprezzare particolarmente il negozio.",
+      "ne": "わけではない ले अत्यधिक सामान्यीकरण अस्वीकार गर्छ: त्यहाँ बारम्बार रोटी किन्नु पसल विशेष मन पर्छ भन्ने होइन।",
+      "my": "わけではない သည် အလွန်အကျွံ အဓိပ္ပာယ်ကောက်ခြင်းကို ငြင်းပယ်သည်။ ထိုဆိုင်တွင် မကြာခဏ ပေါင်မုန့်ဝယ်သော်လည်း ဆိုင်ကို အထူးကြိုက်သည်ဟု မဆိုလိုပါ။",
+      "be": "わけではない адмаўляе занадта шырокае тлумачэнне: частыя пакупкі хлеба не азначаюць асаблівай любові да крамы."
     }
   },
   {
@@ -3030,16 +3030,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "とは限らない signifie « ce n’est pas nécessairement le cas ». Même en s’entraînant, tout le monde ne devient pas forcément bon au piano.",
     "explanations": {
-      "en": "わけではない denies an overly broad interpretation rather than stating the opposite.",
-      "vi": "わけではない phủ nhận cách hiểu quá rộng, chứ không khẳng định điều ngược lại.",
-      "zh-CN": "わけではない否定过度概括的理解，并非完全否定。",
-      "zh-TW": "わけではない否定過度概括的理解，並非完全否定。",
-      "ko": "わけではない는 지나친 일반화를 부정하며 반대 사실을 단정하지 않습니다.",
-      "es": "わけではない niega una interpretación demasiado general, no afirma lo contrario absoluto.",
-      "it": "わけではない nega un'interpretazione troppo generale, senza affermare il contrario assoluto.",
-      "ne": "わけではない ले अत्यधिक सामान्यीकरणलाई अस्वीकार गर्छ, उल्टो कुरा पूर्ण रूपमा भन्दैन।",
-      "my": "わけではない သည် အလွန်အကျွံ အဓိပ္ပာယ်ကောက်ခြင်းကို ငြင်းပယ်သည်။",
-      "be": "わけではない адмаўляе занадта шырокае тлумачэнне, але не сцвярджае поўную супрацьлегласць."
+      "en": "とは限らない means “not necessarily”: practice does not guarantee that everyone becomes good at piano.",
+      "vi": "とは限らない nghĩa là “không nhất thiết”: luyện tập không đảm bảo ai cũng chơi piano giỏi.",
+      "zh-CN": "とは限らない表示“不一定”：练习并不保证每个人都能弹好钢琴。",
+      "zh-TW": "とは限らない表示「不一定」：練習並不保證每個人都能把鋼琴彈好。",
+      "ko": "とは限らない는 ‘반드시 그런 것은 아니다’라는 뜻입니다. 연습한다고 누구나 피아노를 잘 치는 것은 아닙니다.",
+      "es": "とは限らない significa «no necesariamente»: practicar no garantiza que todos toquen bien el piano.",
+      "it": "とは限らない significa «non necessariamente»: esercitarsi non garantisce che tutti diventino bravi al pianoforte.",
+      "ne": "とは限らない को अर्थ “अनिवार्य रूपमा होइन” हो: अभ्यास गर्दैमा सबै पियानोमा राम्रो हुन्छन् भन्ने छैन।",
+      "my": "とは限らない သည် “မဖြစ်မနေ ထိုသို့မဟုတ်” ဟု ဆိုလိုသည်။ လေ့ကျင့်ရုံဖြင့် လူတိုင်း စန္ဒရားကျွမ်းကျင်မည်မဟုတ်ပါ။",
+      "be": "とは限らない азначае «не абавязкова»: практыка не гарантуе, што кожны будзе добра граць на піяніна."
     }
   },
   {
@@ -3061,16 +3061,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "わけがない exprime une négation très forte : si même un professionnel n’y arrive pas bien, le locuteur estime qu’il lui est impossible d’y parvenir.",
     "explanations": {
-      "en": "とは限らない means “not necessarily”; a weak team is not necessarily unable to win.",
-      "vi": "とは限らない nghĩa là “không nhất thiết”; đội yếu không có nghĩa chắc chắn không thể thắng.",
-      "zh-CN": "とは限らない表示“不一定”；弱队也不一定无法获胜。",
-      "zh-TW": "とは限らない表示「不一定」；弱隊也不一定無法獲勝。",
-      "ko": "とは限らない는 ‘반드시 그런 것은 아니다’라는 뜻입니다. 약팀이라고 꼭 이길 수 없는 것은 아닙니다.",
-      "es": "とは限らない significa «no necesariamente»; un equipo débil no es incapaz de ganar por definición.",
-      "it": "とは限らない significa «non necessariamente»; una squadra debole non è per forza incapace di vincere.",
-      "ne": "とは限らない को अर्थ “अनिवार्य रूपमा होइन” हो; कमजोर टोलीले जित्नै सक्दैन भन्ने छैन।",
-      "my": "とは限らない သည် “မဖြစ်မနေ ထိုသို့မဟုတ်” ဟု ဆိုလိုသည်။ အားနည်းသောအသင်းသည် မဖြစ်မနေ မနိုင်ဟု မဆိုလိုပါ။",
-      "be": "とは限らない азначае «не абавязкова»: слабая каманда не абавязкова не здольная перамагчы."
+      "en": "わけがない expresses strong logical impossibility: if even a professional struggles, the speaker cannot possibly do it.",
+      "vi": "わけがない diễn tả điều bất khả thi theo logic: nếu chuyên gia còn làm không tốt thì người nói càng không thể làm được.",
+      "zh-CN": "わけがない表示强烈的逻辑否定：连专业人士都做不好，说话人更不可能做到。",
+      "zh-TW": "わけがない表示強烈的邏輯否定：連專業人士都做不好，說話者更不可能做到。",
+      "ko": "わけがない는 강한 논리적 불가능성을 나타냅니다. 전문가도 어려워한다면 자신은 해낼 리 없다는 뜻입니다.",
+      "es": "わけがない expresa una imposibilidad lógica tajante: si ni un profesional puede hacerlo bien, el hablante tampoco puede.",
+      "it": "わけがない esprime una netta impossibilità logica: se neppure un professionista ci riesce bene, il parlante non può riuscirci.",
+      "ne": "わけがない ले तार्किक असम्भवता जनाउँछ: विशेषज्ञले पनि राम्रो गर्न नसके वक्ताले गर्न सक्ने कुरै भएन।",
+      "my": "わけがない သည် ယုတ္တိအရ မဖြစ်နိုင်ကြောင်း ပြင်းထန်စွာ ဖော်ပြသည်။ ပညာရှင်တောင် မလုပ်နိုင်လျှင် မိမိလုပ်နိုင်မည်မဟုတ်ပါ။",
+      "be": "わけがない выражае моцную лагічную немагчымасць: калі нават прафесіяналу цяжка, суразмоўца тым больш не зможа."
     }
   },
   {
@@ -3092,16 +3092,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "はずがない exprime une conclusion négative fondée sur un indice. Si Akemi était déjà au collège il y a dix ans, elle ne peut logiquement pas avoir vingt ans cette année.",
     "explanations": {
-      "en": "わけがない expresses strong logical impossibility.",
-      "vi": "わけがない diễn tả sự bất khả thi theo logic một cách mạnh mẽ.",
-      "zh-CN": "わけがない表示强烈的逻辑否定，认为绝无可能。",
-      "zh-TW": "わけがない表示強烈的邏輯否定，認為絕無可能。",
-      "ko": "わけがない는 강한 논리적 불가능성을 나타냅니다.",
-      "es": "わけがない expresa una imposibilidad lógica tajante.",
-      "it": "わけがない esprime una netta impossibilità logica.",
-      "ne": "わけがない ले तार्किक रूपमा असम्भव भएको कुरा जोड दिएर जनाउँछ।",
-      "my": "わけがない သည် ယုတ္တိအရ လုံးဝမဖြစ်နိုင်ကြောင်း ဖော်ပြသည်။",
-      "be": "わけがない выражае моцную лагічную немагчымасць."
+      "en": "はずがない expresses a strong conclusion based on evidence: someone who was already in middle school ten years ago cannot be twenty now.",
+      "vi": "はずがない đưa ra kết luận mạnh dựa trên bằng chứng: người đã học cấp hai từ mười năm trước không thể mới hai mươi tuổi.",
+      "zh-CN": "はずがない根据线索作出强烈判断：十年前已经上中学的人，今年不可能只有二十岁。",
+      "zh-TW": "はずがない根據線索做出強烈判斷：十年前已經上國中/中學的人，今年不可能只有二十歲。",
+      "ko": "はずがない는 근거에 따른 강한 부정 판단입니다. 10년 전 이미 중학생이었다면 올해 스무 살일 리 없습니다.",
+      "es": "はずがない expresa una conclusión firme basada en indicios: alguien que ya iba a secundaria hace diez años no puede tener veinte ahora.",
+      "it": "はずがない esprime una conclusione forte basata su indizi: chi era già alle medie dieci anni fa non può avere vent'anni ora.",
+      "ne": "はずがない ले प्रमाणका आधारमा बलियो निष्कर्ष जनाउँछ: दस वर्षअघि नै माध्यमिक विद्यालयमा पढ्ने व्यक्ति अहिले बीस वर्षको हुन सक्दैन।",
+      "my": "はずがない သည် အထောက်အထားအပေါ် အခြေခံသည့် ပြင်းထန်သော ကောက်ချက်ဖြစ်သည်။ လွန်ခဲ့သော ၁၀ နှစ်က အလယ်တန်းကျောင်းသားဖြစ်ခဲ့သူသည် ယခု အသက် ၂၀ မဖြစ်နိုင်ပါ။",
+      "be": "はずがない выражае моцную выснову на падставе фактаў: той, хто ўжо вучыўся ў сярэдняй школе дзесяць гадоў таму, цяпер не можа мець дваццаць гадоў."
     }
   }
 ];
