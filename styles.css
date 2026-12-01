@@ -2492,3 +2492,11 @@ body[data-theme="night"] .settings-notifications-field{background:#111a2a;border
 .admin-push-form .primary-btn{justify-self:start;margin-top:8px}
 .admin-push-form button:disabled{opacity:.6;cursor:wait}
 body[data-theme="night"] .admin-push-form input,body[data-theme="night"] .admin-push-form textarea{background:#111a2a;border-color:#46536b;color:#f1f4fa}
+
+.admin-push-preview{display:grid;gap:8px;max-width:620px;margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.28)}
+.admin-push-preview>small{font-size:10px;letter-spacing:.1em;font-weight:700;color:var(--muted)}
+.admin-push-preview article{max-width:390px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 5px 16px rgba(0,0,0,.07)}
+.admin-push-preview article span{display:block;font-size:10px;color:var(--muted);margin-bottom:7px}
+.admin-push-preview article strong{display:block;font-size:14px;line-height:1.4}
+.admin-push-preview article p{font-size:12px;line-height:1.5;margin:5px 0 0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+body[data-theme="night"] .admin-push-preview{background:#111a2a;border-color:#46536b}
