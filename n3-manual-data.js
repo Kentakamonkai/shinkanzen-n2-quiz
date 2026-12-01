@@ -955,7 +955,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "「富士山ぐらい高い山はない」は「富士山と同じくらい高い山はほかにない」という意味です。空欄の後ろは名詞「山」なので、形容詞「高い」が自然に接続します。「きれいに」は副詞形で名詞を直接修飾できません。"
+    "explanation": "「富士山ぐらい高い山はない」は「富士山と同じくらい高い山はほかにない」という意味です。空欄の後ろは名詞「山」なので、形容詞「高い」が自然に接続します。「きれいに」は副詞形で名詞を直接修飾できません。",
+    "explanations": {
+      "en": "高い means “high” and directly modifies 山. The sentence says that, in Japan, there is no mountain as high as Mount Fuji. きれいに is an adverbial form and cannot modify 山 here.",
+      "vi": "高い nghĩa là “cao” và trực tiếp bổ nghĩa cho 山. Câu nói rằng ở Nhật không có ngọn núi nào cao bằng núi Phú Sĩ. きれいに là dạng trạng từ nên không thể bổ nghĩa trực tiếp cho 山 trong câu này.",
+      "zh-CN": "高い意为“高”，可以直接修饰名词山。句子表示在日本没有哪座山像富士山一样高。きれいに是副词形式，不能在这里直接修饰山。",
+      "zh-TW": "高い意為「高」，可以直接修飾名詞山。句子表示在日本沒有哪座山像富士山一樣高。きれいに是副詞形式，不能在這裡直接修飾山。",
+      "ko": "高い는 ‘높다’라는 뜻으로 명사 山을 직접 수식합니다. 일본에는 후지산만큼 높은 산이 없다는 뜻입니다. きれいに는 부사형이므로 여기서 山을 직접 수식할 수 없습니다.",
+      "es": "高い significa «alto» y modifica directamente a 山. La frase dice que en Japón no hay ninguna montaña tan alta como el monte Fuji. きれいに es una forma adverbial y no puede modificar 山 en esta construcción.",
+      "it": "高い significa «alto» e modifica direttamente 山. La frase afferma che in Giappone non c'è una montagna alta quanto il Fuji. きれいに è una forma avverbiale e qui non può modificare direttamente 山.",
+      "ne": "高い को अर्थ “अग्लो” हो र यसले 山 नामलाई सीधै विशेषण गर्छ। जापानमा फुजी पर्वतजत्तिकै अग्लो अर्को पर्वत छैन भन्ने वाक्यको अर्थ हो। きれいに क्रियाविशेषण रूप भएकाले यहाँ 山 लाई सीधै विशेषण गर्न सक्दैन।",
+      "my": "高い သည် “မြင့်သော” ဟု အဓိပ္ပာယ်ရပြီး 山 နာမ်ကို တိုက်ရိုက် အထူးပြုသည်။ ဂျပန်တွင် ဖူဂျီတောင်လောက် မြင့်သောတောင် မရှိဟု ဆိုလိုသည်။ きれいに သည် ကြိယာဝိသေသနပုံစံဖြစ်သောကြောင့် ဤနေရာတွင် 山 ကို တိုက်ရိုက် မပြုပြင်နိုင်ပါ။",
+      "be": "高い азначае «высокі» і непасрэдна азначае назоўнік 山. Сказ азначае, што ў Японіі няма гары такой жа высокай, як Фудзі. きれいに — прыслоўная форма, яна не можа тут непасрэдна азначаць 山."
+    }
   },
   {
     "id": "n3-manual-033",
@@ -1852,7 +1864,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "「今度は」が次にしたいことを示し、「車を買いたい」が自然につながります。運転免許をやっと取得したので、次は車を買いたいという希望を表しています。他の選択肢は時制または文脈が合いません。"
+    "explanation": "「今度は」が次にしたいことを示し、「車を買いたい」が自然につながります。運転免許をやっと取得したので、次は車を買いたいという希望を表しています。他の選択肢は時制または文脈が合いません。",
+    "explanations": {
+      "en": "今度は means “next” or “this time,” setting up the next intended step. After finally obtaining a driving licence, the speaker wants to buy a car. The other options conflict with this forward-looking context.",
+      "vi": "今度は có nghĩa là “lần này/tiếp theo”, chỉ bước dự định tiếp theo. Sau khi cuối cùng cũng lấy được bằng lái, người nói muốn mua xe. Các lựa chọn khác không phù hợp với ngữ cảnh hướng tới tương lai này.",
+      "zh-CN": "今度は表示“接下来／这次”，引出下一步打算。好不容易拿到驾照后，说话人想买一辆车。其他选项与这一面向未来的语境不符。",
+      "zh-TW": "今度は表示「接下來／這次」，引出下一步打算。好不容易拿到駕照後，說話者想買一輛車。其他選項與這個面向未來的語境不符。",
+      "ko": "今度は는 ‘이번에는/다음으로’라는 뜻으로 다음 계획을 나타냅니다. 어렵게 운전면허를 땄으니 이제 차를 사고 싶다는 의미입니다. 다른 선택지는 앞으로의 계획이라는 문맥과 맞지 않습니다.",
+      "es": "今度は significa «ahora, como siguiente paso» y presenta el plan posterior. Después de conseguir por fin el permiso de conducir, el hablante quiere comprar un coche. Las otras opciones no encajan con este contexto orientado al futuro.",
+      "it": "今度は significa «questa volta / come prossimo passo» e introduce il piano successivo. Dopo aver finalmente ottenuto la patente, il parlante vuole comprare un'auto. Le altre opzioni non si accordano con questo contesto rivolto al futuro.",
+      "ne": "今度は को अर्थ “अबको पालि/अर्को चरणमा” हो र यसले अर्को योजनालाई जनाउँछ। बल्ल सवारी चालक अनुमतिपत्र पाएपछि वक्ता अब गाडी किन्न चाहन्छ। अन्य विकल्पहरू भविष्यको योजनासँग मेल खाँदैनन्।",
+      "my": "今度は သည် “နောက်တစ်ဆင့်/ဒီတစ်ခါ” ဟု အဓိပ္ပာယ်ရပြီး နောက်ထပ်အစီအစဉ်ကို ဖော်ပြသည်။ ယာဉ်မောင်းလိုင်စင်ကို နောက်ဆုံးရရှိပြီးနောက် ကားဝယ်ချင်ကြောင်း ဆိုလိုသည်။ အခြားရွေးချယ်စရာများသည် အနာဂတ်အစီအစဉ်နှင့် မကိုက်ညီပါ။",
+      "be": "今度は азначае «цяпер / наступным крокам» і ўводзіць наступны план. Нарэшце атрымаўшы правы кіроўцы, чалавек хоча купіць машыну. Астатнія варыянты не адпавядаюць кантэксту будучага намеру."
+    }
   },
   {
     "id": "n3-manual-063",
@@ -2504,13 +2528,25 @@ window.N3_MANUAL_QUESTIONS = [
     "prompt": "山川さんの話では、この家は300年ぐらい前に建てられた( )。",
     "choices": [
       "そうだ",
-      "そうではない",
-      "そうだった",
+      "そうな",
+      "そうに",
       "どれも適切ではない"
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "「山川さんの話では」と情報源を示したうえで、「建てられたそうだ」と伝聞の「そうだ」を使います。話し手が直接確認した事実ではなく、山川さんから聞いた情報を伝えています。"
+    "explanation": "「山川さんの話では」と情報源を示したうえで、「建てられたそうだ」と伝聞の「そうだ」を使います。話し手が直接確認した事実ではなく、山川さんから聞いた情報を伝えています。",
+    "explanations": {
+      "en": "山川さんの話では identifies the source of the information. そうだ after the past passive verb 建てられた marks hearsay: according to Mr Yamakawa, the house was built about 300 years ago.",
+      "vi": "山川さんの話では nêu nguồn thông tin. そうだ sau động từ bị động quá khứ 建てられた diễn tả thông tin nghe được: theo lời ông Yamakawa, ngôi nhà được xây khoảng 300 năm trước.",
+      "zh-CN": "山川さんの話では指出信息来源。过去被动态动词建てられた后接そうだ，表示传闻：据山川先生说，这栋房子大约建于300年前。",
+      "zh-TW": "山川さんの話では指出資訊來源。過去被動式動詞建てられた後接そうだ，表示傳聞：據山川先生說，這棟房子大約建於300年前。",
+      "ko": "山川さんの話では는 정보의 출처를 나타냅니다. 과거 수동형 建てられた 뒤의 そうだ는 전해 들은 내용을 표현합니다. 야마카와 씨의 말에 따르면 이 집은 약 300년 전에 지어졌습니다.",
+      "es": "山川さんの話では indica la fuente de la información. そうだ después del pasivo pasado 建てられた expresa información transmitida: según el señor Yamakawa, la casa se construyó hace unos 300 años.",
+      "it": "山川さんの話では indica la fonte dell'informazione. そうだ dopo il passivo al passato 建てられた esprime una notizia riferita: secondo il signor Yamakawa, la casa fu costruita circa 300 anni fa.",
+      "ne": "山川さんの話では ले जानकारीको स्रोत जनाउँछ। भूतकालको कर्मवाच्य 建てられた पछि आउने そうだ ले सुनेको कुरा सुनाउँछ: यामाकावा-सानका अनुसार यो घर करिब ३०० वर्षअघि बनेको हो।",
+      "my": "山川さんの話では သည် အချက်အလက်၏ ရင်းမြစ်ကို ဖော်ပြသည်။ အတိတ်ကာလ အပြုခံပုံစံ 建てられた နောက်တွင် そうだ သုံးခြင်းသည် ကြားသိရသည့် သတင်းကို ပြန်လည်ဖော်ပြခြင်းဖြစ်သည်။ ယာမကာဝါ၏ ပြောစကားအရ ဤအိမ်ကို လွန်ခဲ့သော နှစ် ၃၀၀ ခန့်က ဆောက်လုပ်ခဲ့သည်။",
+      "be": "山川さんの話では паказвае крыніцу звестак. そうだ пасля дзеяслова 建てられた ў мінулым пасіўным стане перадае пачутую інфармацыю: паводле спадара Ямакавы, дом быў пабудаваны каля 300 гадоў таму."
+    }
   },
   {
     "id": "n3-manual-085",
