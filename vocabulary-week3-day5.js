@@ -326,9 +326,9 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "day": 5,
     "term": "仕事を任せる",
     "kind": "blank",
-    "prompt": "部長は経験豊富な社員に、新しい企画の責任を（　　　）。",
+    "prompt": "部長は経験豊富な社員に、新しい企画の仕事を（　　　）。",
     "choices": [
-      "仕事を任せた",
+      "任せた",
       "仕事を疑った",
       "仕事をからかった",
       "仕事を避けた"
