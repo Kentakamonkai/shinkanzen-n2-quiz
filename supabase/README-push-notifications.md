@@ -58,7 +58,9 @@ The settings checkbox immediately unsubscribes the current browser/device and re
 
 On iPhone/iPad, Web Push generally requires the site to be added to the Home Screen and opened as a web app. Browser and operating-system notification settings can still suppress delivery.
 
-## 6. Send an announcement
+## 6. Test, then send an announcement
+
+For the first test, enable notifications on only your own device. Send a short test announcement from Admin and confirm that it arrives before asking classmates to enable notifications.
 
 Open Admin, unlock the existing dashboard, then open **Notifications**. Enter the title, message, and the separate `PUSH_ADMIN_TOKEN` configured in Supabase. Press **Send announcement now**. The result reports successful deliveries, failures, and expired subscriptions removed.
 
