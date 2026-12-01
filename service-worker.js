@@ -1,4 +1,4 @@
-const CACHE_NAME = "akamonkai-study-pwa-v2";
+const CACHE_NAME = "akamonkai-study-pwa-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -44,6 +44,7 @@ const APP_SHELL = [
   "./theme-betsu.js",
   "./admin.js",
   "./pwa.js",
+  "./push-notifications.js",
   "./assets/panda-chibi.svg",
   "./assets/panda-chibi-happy.svg",
   "./assets/panda-chibi-worried.svg",
@@ -74,5 +75,39 @@ self.addEventListener("fetch", event => {
       if (request.mode === "navigate") return caches.match("./index.html");
       throw error;
     }
+  })());
+});
+
+self.addEventListener("push", event => {
+  event.waitUntil((async () => {
+    let data = {};
+    try { data = event.data ? event.data.json() : {}; }
+    catch (_) { data = { body: event.data ? event.data.text() : "" }; }
+    const title = String(data.title || "Akamonkai · Révisions").slice(0, 80);
+    const options = {
+      body: String(data.body || "").slice(0, 240),
+      icon: new URL("./assets/app-icon.svg", self.registration.scope).href,
+      badge: new URL("./assets/app-icon.svg", self.registration.scope).href,
+      data: { url: data.url || "./" },
+      tag: data.tag || "akamonkai-announcement",
+      renotify: false
+    };
+    await self.registration.showNotification(title, options);
+  })());
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const target = new URL(event.notification.data?.url || "./", self.registration.scope).href;
+    const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of windows) {
+      if (client.url.startsWith(self.registration.scope) && "focus" in client) {
+        await client.focus();
+        if ("navigate" in client && client.url !== target) await client.navigate(target);
+        return;
+      }
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(target);
   })());
 });
