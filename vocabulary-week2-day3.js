@@ -280,7 +280,7 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "kind": "blank",
     "prompt": "彼女は経験が豊富なので、たくさんの仕事を（　　　）。",
     "choices": [
-      "仕事を順調にこなす",
+      "順調にこなす",
       "仕事でミスをする",
       "仕事を怠ける",
       "仕事を長引かせる"
