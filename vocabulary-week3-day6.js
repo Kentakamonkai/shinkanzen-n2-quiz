@@ -30,7 +30,7 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
       "薬指"
     ],
     "answer": 0,
-    "hint": "体調や健康に関する表現を選ぶ。"
+    "hint": "つらい感情を表に出さないようにする表現を選ぶ。"
   },
   {
     "id": "w3d6_003",
@@ -666,7 +666,7 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "choices": [
       "悲しみをこらえた",
       "悲しみをかいた",
-      "悲しみをもんだ",
+      "悲しみを焼いた",
       "悲しみをかいた"
     ],
     "answer": 0,
