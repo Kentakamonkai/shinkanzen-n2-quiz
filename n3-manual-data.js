@@ -16,7 +16,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "忘れないうちに は「忘れる前に」という意味です。忘れてしまう前にメモを取る、という流れになります。"
+    "explanation": "忘れないうちに signifie « avant d’oublier ». La phrase conseille de noter immédiatement ce que l’on vient d’entendre, tant que l’information est encore en mémoire."
   },
   {
     "id": "n3-manual-002",
@@ -34,7 +34,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ."
+    "explanation": "Dans 気を取られる, l’attention est détournée par autre chose. 取られているうちに décrit la période pendant laquelle on est distrait ; avant de s’en rendre compte, le temps disponible pour manger est passé."
   },
   {
     "id": "n3-manual-003",
@@ -52,7 +52,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ."
+    "explanation": "入っている間に présente le bain comme une activité en cours et 間に situe l’arrivée du livreur à l’intérieur de cette période. L’événement de livraison est ponctuel, d’où 間に plutôt que 間."
   },
   {
     "id": "n3-manual-004",
@@ -70,7 +70,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ."
+    "explanation": "夏休みの間 désigne toute la durée des vacances d’été. 間 s’emploie ici pour indiquer qu’il est resté chez son ami pendant cette période, sans mettre l’accent sur un événement ponctuel."
   },
   {
     "id": "n3-manual-005",
@@ -88,7 +88,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ."
+    "explanation": "La phrase signifie « si je ne me lève pas à 4 heures, je n’arriverai pas à temps pour l’avion ». 起きなければ exprime la condition négative nécessaire ; 起きてからでなければ signifierait « pas avant m’être levé », ce qui ne convient pas à cette construction."
   },
   {
     "id": "n3-manual-006",
@@ -106,7 +106,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ."
+    "explanation": "～てからでないと exprime une condition préalable : tant qu’il ne fera pas plus chaud, on ne pourra pas se baigner dans la mer. La proposition 海では泳げない donne précisément le résultat impossible avant que cette condition soit remplie."
   },
   {
     "id": "n3-manual-007",
@@ -124,7 +124,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ."
+    "explanation": "なるところです suit le verbe au dictionnaire et indique qu’une action est sur le point de se produire. 間もなく précise que deux heures vont bientôt sonner."
   },
   {
     "id": "n3-manual-008",
@@ -142,7 +142,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ."
+    "explanation": "Dans 遊んでいるところを見られた, ところを désigne la scène au moment où elle est observée. La personne a été surprise en train de jouer alors qu’elle aurait dû être à l’école."
   },
   {
     "id": "n3-manual-009",
@@ -160,7 +160,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ."
+    "explanation": "しているところだから indique que la préparation du départ est justement en cours. だから donne la raison de la demande d’attendre : « je suis en train de me préparer à sortir, alors attends un instant »."
   },
   {
     "id": "n3-manual-010",
@@ -178,7 +178,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "思うとおり est une expression figée qui signifie « comme on le souhaite / comme on le pense ». La phrase dit que la vie ne se déroule pas nécessairement comme on l’avait imaginé."
   },
   {
     "id": "n3-manual-011",
@@ -196,7 +196,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "とおり signifie « conformément à / comme le montre ». この絵のとおり introduit ce que représente le dessin : il y a trente ans, cette partie du quartier était constituée de champs."
   },
   {
     "id": "n3-manual-012",
@@ -214,7 +214,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "によって indique ici que quelque chose varie selon un facteur. Le nom de cet insecte n’est pas le même dans toutes les régions : il diffère d’une région à l’autre."
   },
   {
     "id": "n3-manual-013",
@@ -232,7 +232,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "所によっては signifie « dans certains endroits ». La phrase ne prédit donc pas de la pluie partout : elle indique qu’il pourrait pleuvoir dans certaines localités."
   },
   {
     "id": "n3-manual-014",
@@ -250,7 +250,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "名詞のたびに signifie « chaque fois que… ». 遅れてくる décrit le comportement qui se répète à chaque rendez-vous : elle arrive en retard à chaque date."
   },
   {
     "id": "n3-manual-015",
@@ -268,7 +268,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "La construction 見れば見るほど signifie « plus on regarde, plus… ». Ici, plus on observe cette peinture, plus elle semble être une œuvre authentique, même si elle ne l’est pas."
   },
   {
     "id": "n3-manual-016",
@@ -286,7 +286,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "La structure ～なら～ほど exprime une proportion : plus le sashimi est frais, meilleur il est. 新鮮なら reprend le même adjectif avant 新鮮なほど."
   },
   {
     "id": "n3-manual-017",
@@ -304,7 +304,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "ながら relie deux actions simultanées accomplies par le même sujet. Kān joue du piano tout en chantant ; たびに évoquerait des répétitions successives et ついでに une action secondaire."
   },
   {
     "id": "n3-manual-018",
@@ -322,7 +322,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "ついでに signifie qu’on profite d’un déplacement ou d’une activité principale pour faire autre chose. Après être allé à la banque, il profite donc de l’occasion pour passer chez le fleuriste."
   },
   {
     "id": "n3-manual-019",
@@ -341,7 +341,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "ところに marque l’arrivée d’un événement au moment où une action est en cours. La personne arrive précisément pendant que l’auteur est en train d’écrire son courriel."
   },
   {
     "id": "n3-manual-020",
@@ -360,7 +360,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "うちに peut exprimer un changement progressif qui se produit pendant une activité. À force d’écouter les explications du professeur, l’élève commence peu à peu à comprendre."
   },
   {
     "id": "n3-manual-021",
@@ -379,7 +379,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "起きたとき situe simplement la douleur au moment du réveil : « ce matin, j’avais mal à la gorge quand je me suis réveillé ». ついでに évoquerait une action faite à l’occasion d’une autre, et non un repère temporel."
   },
   {
     "id": "n3-manual-022",
@@ -398,7 +398,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "てからでないと exprime une étape indispensable avant la suite. Tant que la personne n’a pas vérifié elle-même de ses propres yeux, elle ne peut pas donner de réponse fiable."
   },
   {
     "id": "n3-manual-023",
@@ -417,7 +417,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "予定どおり signifie « comme prévu / conformément au programme ». La phrase annonce que la rencontre sportive se déroulera selon le planning établi."
   },
   {
     "id": "n3-manual-024",
@@ -436,7 +436,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "たびに indique qu’un même phénomène se répète à chaque occurrence. À chaque déménagement, les affaires de la personne augmentent."
   },
   {
     "id": "n3-manual-025",
@@ -455,7 +455,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "置いたまま signifie que l’on laisse quelque chose dans l’état où il se trouve. L’enfant laisse son sac à cet endroit, puis s’en va sans le reprendre."
   },
   {
     "id": "n3-manual-026",
@@ -474,7 +474,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "登れば登るほど est la structure corrélative « plus on monte, plus… ». À mesure que l’on gravit le chemin de montagne, le paysage visible s’élargit."
   },
   {
     "id": "n3-manual-027",
@@ -493,7 +493,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ. Point(s) du chapitre : とおり・どおり, によって, たびに, ほど, ついでに."
+    "explanation": "によっては signifie « selon la manière dont… / dans certains cas ». Même des paroles de gratitude peuvent être comprises négativement selon la façon dont elles sont formulées."
   },
   {
     "id": "n3-manual-028",
@@ -511,7 +511,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る."
+    "explanation": "全部は食べられないほど exprime un degré si élevé qu’il dépasse la possibilité de tout manger. Il y avait tellement de plats à la fête qu’il était impossible de tous les finir."
   },
   {
     "id": "n3-manual-029",
@@ -529,7 +529,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る."
+    "explanation": "ほど indique ici un degré extrême : la personne est si occupée qu’elle n’a même pas le temps de prendre ses repas. 忙しい est le seul choix qui rend cette relation logique."
   },
   {
     "id": "n3-manual-030",
@@ -547,7 +547,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る."
+    "explanation": "凍るかと思うくらい signifie « au point de croire que son corps allait geler ». かと思うくらい décrit une impression très forte, pas un gel réellement survenu."
   },
   {
     "id": "n3-manual-031",
@@ -565,7 +565,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る."
+    "explanation": "ほど～はない sert à exprimer un superlatif subjectif : rien n’est aussi beau que les feuillages d’automne de Kyoto. ほかにない complète naturellement cette comparaison."
   },
   {
     "id": "n3-manual-032",
@@ -601,7 +601,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る."
+    "explanation": "～くらいなら compare une situation jugée indésirable à une autre option préférable. La phrase signifie : plutôt que d’accepter un travail pénible, mieux vaut se contenter de son niveau de vie actuel."
   },
   {
     "id": "n3-manual-034",
@@ -619,7 +619,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "～くらいなら は望ましくない選択肢と別の選択肢を比べます。「後で後悔するくらいなら、失敗しても今やってみるほうがいい」という意味です。"
+    "explanation": "～くらいなら compare une possibilité indésirable à une autre option. Il vaut mieux essayer, même au risque d’échouer, plutôt que de ne rien faire et de le regretter ensuite."
   },
   {
     "id": "n3-manual-035",
@@ -637,7 +637,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る."
+    "explanation": "～に限る sert à donner le conseil que l’on considère comme le meilleur. Pour trouver un bon restaurant lors d’un voyage, le plus sûr est de demander aux habitants du lieu."
   },
   {
     "id": "n3-manual-036",
@@ -655,7 +655,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る."
+    "explanation": "～に限る exprime ici une recommandation personnelle : quand on n’arrive pas à dormir, le choix proposé comme le meilleur est le lait chaud. La phrase illustre la tournure de conseil, sans établir à elle seule un fait médical."
   },
   {
     "id": "n3-manual-037",
@@ -673,7 +673,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "に対して met deux situations en contraste. L’ancien appartement était chaud même en hiver, tandis que l’appartement actuel est très froid."
   },
   {
     "id": "n3-manual-038",
@@ -691,7 +691,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "に対して oppose les résultats de deux produits : l’ancien se vendait bien depuis longtemps, contrairement au nouveau qui n’a pas beaucoup de succès."
   },
   {
     "id": "n3-manual-039",
@@ -709,7 +709,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "反面 présente deux aspects contrastés d’une même réalité. La ville est animée par les touristes en été ; en contrepartie, elle compte peu de monde en hiver."
   },
   {
     "id": "n3-manual-040",
@@ -727,7 +727,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "一方で introduit l’autre face d’une situation. L’automatisation réduit le travail humain, mais elle peut aussi diminuer la capacité des personnes à faire preuve d’initiative."
   },
   {
     "id": "n3-manual-041",
@@ -745,7 +745,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "一方で met en regard deux facettes d’une même personne. Yamaguchi est passionné de football, mais il aime aussi passer du temps à lire tranquillement."
   },
   {
     "id": "n3-manual-042",
@@ -763,7 +763,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "というより sert à rectifier ou à reformuler une première description. La température a baissé : ce n’était pas simplement frais, c’était plutôt froid."
   },
   {
     "id": "n3-manual-043",
@@ -781,7 +781,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "というより signifie « plutôt que… ». Le locuteur estime que Chiro n’est pas simplement un animal de compagnie : dans leur foyer, c’est un membre de la famille."
   },
   {
     "id": "n3-manual-044",
@@ -799,7 +799,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "かわりに marque ici une compensation entre deux caractéristiques. Ce travail à temps partiel est pénible, mais en contrepartie le salaire est bon."
   },
   {
     "id": "n3-manual-045",
@@ -817,7 +817,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "かわりに indique une action qui en remplace une autre. La personne se couche tôt le soir et compense en se levant tôt le matin pour étudier, plutôt que de faire ses études tard le soir."
   },
   {
     "id": "n3-manual-046",
@@ -836,7 +836,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "より introduit le deuxième terme d’une comparaison. La semaine prochaine sera encore plus chargée que cette semaine."
   },
   {
     "id": "n3-manual-047",
@@ -855,7 +855,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "くらい～はない sert à dire qu’il n’existe rien de plus… que l’élément cité. La perte de son emploi est présentée comme l’une des choses les plus douloureuses, voire la pire."
   },
   {
     "id": "n3-manual-048",
@@ -874,7 +874,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "ほど exprime ici le degré : cette personne a des traits si distinctifs qu’on peut se la rappeler immédiatement, même après ne l’avoir rencontrée qu’une fois."
   },
   {
     "id": "n3-manual-049",
@@ -893,7 +893,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "～に限る présente ce que le locuteur considère comme la meilleure solution. Quand on est fatigué, dormir est le meilleur choix."
   },
   {
     "id": "n3-manual-050",
@@ -912,7 +912,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "～くらいなら compare deux possibilités et recommande la moins mauvaise. Plutôt que de demander de l’aide avec gêne, le locuteur préfère faire la tâche lui-même."
   },
   {
     "id": "n3-manual-051",
@@ -931,7 +931,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "～のに対して は二つの人や物事を対比します。母はパンが好きである一方、父はほとんど食べない、という対照です。"
+    "explanation": "～のに対して oppose deux personnes ou deux situations. La mère aime le pain, tandis que le père en mange très rarement : la phrase met leurs habitudes en contraste."
   },
   {
     "id": "n3-manual-052",
@@ -950,7 +950,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "かわりに indique une substitution : au lieu de répondre verbalement quand on salue son enfant, celui-ci sourit toujours. Le sourire tient ici lieu de réponse."
   },
   {
     "id": "n3-manual-053",
@@ -969,7 +969,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "反面 présente deux aspects opposés d’une même évolution. Avec l’âge, la capacité de mémorisation faiblit, mais la capacité à réfléchir en profondeur peut se développer."
   },
   {
     "id": "n3-manual-054",
@@ -988,7 +988,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "というより corrige la première caractérisation : cette façon de gagner de l’argent relève moins de l’intelligence que de la ruse, voire de la malhonnêteté."
   },
   {
     "id": "n3-manual-055",
@@ -1006,7 +1006,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから."
+    "explanation": "ために exprime la cause d’un résultat. L’ordinateur est tombé en panne ; c’est pour cette raison que les documents n’ont pas pu être préparés."
   },
   {
     "id": "n3-manual-056",
@@ -1024,7 +1024,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから."
+    "explanation": "によって indique ici la cause dans une phrase passive. Le typhon numéro 15 est l’agent de l’événement : le pont a été emporté par la tempête."
   },
   {
     "id": "n3-manual-057",
@@ -1042,7 +1042,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから."
+    "explanation": "によって exprime le moyen ou la méthode utilisée. Grâce à une technologie avancée, il est devenu possible d’effectuer des contrôles de santé détaillés."
   },
   {
     "id": "n3-manual-058",
@@ -1060,7 +1060,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから."
+    "explanation": "から présente le point de départ ou la cause d’une conséquence. Même une petite négligence peut être à l’origine d’un problème très grave."
   },
   {
     "id": "n3-manual-059",
@@ -1078,7 +1078,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "～ことから は、ある事実を根拠にして結果や判断を述べます。自転車事故の増加を受けて、警察の取り締まりが厳しくなったという関係です。"
+    "explanation": "ことから présente un fait comme le point de départ d’une conclusion ou d’une mesure. L’augmentation des accidents de vélo a entraîné un renforcement des contrôles de police."
   },
   {
     "id": "n3-manual-060",
@@ -1096,7 +1096,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから."
+    "explanation": "せいで attribue une conséquence négative à une cause. Le locuteur reproche à son petit frère d’avoir provoqué la situation dans laquelle leur mère l’a grondé."
   },
   {
     "id": "n3-manual-061",
@@ -1114,7 +1114,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから."
+    "explanation": "おかげで présente une cause bénéfique, avec une nuance de gratitude. C’est grâce à ce médicament que la maladie a pu être soignée."
   },
   {
     "id": "n3-manual-062",
@@ -1150,7 +1150,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから."
+    "explanation": "ので donne une raison de manière relativement douce et explicative. しまった ajoute le sentiment de regret ou de contrariété : « j’ai malheureusement attrapé un rhume, alors… »"
   },
   {
     "id": "n3-manual-064",
@@ -1168,7 +1168,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "なら reprend une information ou une situation évoquée juste avant pour formuler une réaction. Si le collègue manque de temps pour prendre son train, l’autre propose de s’occuper du rangement à sa place."
   },
   {
     "id": "n3-manual-065",
@@ -1186,7 +1186,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "～ては présente une condition qui entraîne un résultat négatif. Si l’état de santé est mauvais, le travail risque de ne pas avancer."
   },
   {
     "id": "n3-manual-066",
@@ -1204,7 +1204,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "さえ～ば indique la condition minimale suffisante. Pour ne pas avoir de problèmes en vivant seul, il suffit ici d’avoir de l’argent."
   },
   {
     "id": "n3-manual-067",
@@ -1222,7 +1222,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "さえ～ば met en avant le strict minimum nécessaire : si l’on répare seulement le guidon, le vélo pourra encore servir."
   },
   {
     "id": "n3-manual-068",
@@ -1240,7 +1240,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "たとえ～ても signifie « même si… ». Même si le projet est excellent, il ne pourra pas être réalisé si trop peu de personnes le soutiennent."
   },
   {
     "id": "n3-manual-069",
@@ -1258,7 +1258,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "たとえ～ても exprime une concession : quelle que soit la circonstance, la promesse reste valable. Même en quittant le pays, le locuteur n’oubliera pas la personne à qui il s’adresse."
   },
   {
     "id": "n3-manual-070",
@@ -1276,7 +1276,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "遅かったら pose une condition hypothétique au passé. Le locuteur vient de comprendre qu’une prise de conscience plus tardive aurait pu entraîner une situation grave."
   },
   {
     "id": "n3-manual-071",
@@ -1294,7 +1294,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "～ばよかった exprime un regret à propos d’une action qui n’a pas été faite. Le locuteur regrette aujourd’hui de ne pas avoir davantage étudié pendant ses années d’études."
   },
   {
     "id": "n3-manual-072",
@@ -1313,7 +1313,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "ために relie une cause à un résultat défavorable. Comme les pluies de la saison humide ont été insuffisantes, le riz et les légumes n’ont pas bien poussé."
   },
   {
     "id": "n3-manual-073",
@@ -1332,7 +1332,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "から présente directement la raison du souhait exprimé. La personne veut rentrer tôt parce qu’elle est fatiguée aujourd’hui."
   },
   {
     "id": "n3-manual-074",
@@ -1351,7 +1351,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "さえ～ば exprime une condition minimale. La question demande si la personne accepterait n’importe quel travail à condition que le salaire soit suffisamment élevé."
   },
   {
     "id": "n3-manual-075",
@@ -1370,7 +1370,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "んだから reprend un fait présenté comme acquis pour justifier une proposition. Puisqu’ils sont venus jusqu’à Kyoto, le locuteur suggère de goûter quelque chose qu’on ne trouve que là-bas."
   },
   {
     "id": "n3-manual-076",
@@ -1389,7 +1389,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "ことから permet de tirer une évolution ou un jugement à partir d’un fait. Le fait que Hiroshi ait été félicité pour son dessin semble être le point de départ de son intérêt pour le design."
   },
   {
     "id": "n3-manual-077",
@@ -1408,7 +1408,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "による relie ici un nom à un autre et indique la source ou le moyen : il s’agit de production d’électricité par énergie solaire thermique. La forme verbale serait によって ; devant 発電, on emploie による."
   },
   {
     "id": "n3-manual-078",
@@ -1427,7 +1427,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "ので indique la raison de l’épargne. La personne met de l’argent de côté parce qu’elle souhaite acheter une moto."
   },
   {
     "id": "n3-manual-079",
@@ -1446,7 +1446,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "なら reprend un projet envisagé pour formuler un conseil. Si tu comptes participer à un séjour chez l’habitant, il vaut mieux t’inscrire rapidement."
   },
   {
     "id": "n3-manual-080",
@@ -1465,7 +1465,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "～ては présente une situation qui entraîne un résultat gênant ou négatif. Être autant complimenté met le locuteur mal à l’aise, au lieu de lui faire simplement plaisir."
   },
   {
     "id": "n3-manual-081",
@@ -1484,7 +1484,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから. Point(s) du chapitre : (の)なら, ては・のでは, さえ～ば, たとえ～ても, ば・たら."
+    "explanation": "たとえ～ても signifie « même si… ». Même si l’on achète de très beaux vêtements, cela ne sert à rien si l’on n’a aucune occasion de les porter."
   },
   {
     "id": "n3-manual-082",
@@ -1502,7 +1502,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という."
+    "explanation": "では introduit la source de l’information : selon les explications du professeur, le mot ズボン vient du français. La proposition qui suit rapporte le contenu de cette explication."
   },
   {
     "id": "n3-manual-083",
@@ -1520,7 +1520,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という."
+    "explanation": "によると sert à citer la source d’une information. Le locuteur rapporte ce qu’il a lu dans le journal du matin au sujet de la mise en vente d’un nouveau médicament contre la douleur."
   },
   {
     "id": "n3-manual-084",
@@ -1556,7 +1556,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という."
+    "explanation": "そうだ est ici une forme de discours rapporté : le locuteur transmet la prévision météo qu’il vient de voir à la télévision. Il ne présente pas directement sa propre prédiction."
   },
   {
     "id": "n3-manual-086",
@@ -1574,7 +1574,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という."
+    "explanation": "とか permet de rapporter une information de façon non catégorique, comme une rumeur ou une chose entendue. La question 本当だろうか montre que le locuteur met justement en doute l’affirmation selon laquelle exposer la plante des pieds au soleil serait bon pour la santé."
   },
   {
     "id": "n3-manual-087",
@@ -1592,7 +1592,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という."
+    "explanation": "って est la forme orale familière de と pour rapporter des paroles ou une information. A annonce familièrement qu’il fera chaud demain ; B réagit à cette nouvelle."
   },
   {
     "id": "n3-manual-088",
@@ -1610,7 +1610,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という."
+    "explanation": "という, après une proposition au passé, rapporte une information dans un style relativement écrit. La phrase transmet l’idée qu’une coutume inhabituelle existait autrefois dans cette région."
   },
   {
     "id": "n3-manual-089",
@@ -1628,7 +1628,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という."
+    "explanation": "だろう exprime une prévision ou une supposition. という rapporte cette prévision : on dit que le prix des terrains dans la région ne devrait pas beaucoup augmenter à l’avenir."
   },
   {
     "id": "n3-manual-090",
@@ -1646,7 +1646,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "はずがない exprime une forte conviction que quelque chose est impossible. La personne fait attention à sa santé et en déduit qu’elle ne peut pas tomber malade."
   },
   {
     "id": "n3-manual-091",
@@ -1664,7 +1664,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "知らないわけがない est une double négation qui signifie « il est impossible qu’il ne le sache pas ». Puisque le locuteur lui a expliqué la chose la semaine précédente, Tanaka ne peut pas l’ignorer."
   },
   {
     "id": "n3-manual-092",
@@ -1682,7 +1682,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "とは限らない refuse une conclusion catégorique. Ne pas être une équipe forte ne signifie pas nécessairement qu’elle est absolument incapable de gagner."
   },
   {
     "id": "n3-manual-093",
@@ -1700,7 +1700,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "わけではない nie une interprétation trop absolue. Le locuteur ne dit pas qu’il ne part pas en voyage : il précise simplement qu’il rejoindra le groupe à partir du deuxième jour."
   },
   {
     "id": "n3-manual-094",
@@ -1718,7 +1718,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "ことはない dans 仲がよくないことはない atténue la négation : les frères ne sont pas vraiment en mauvais termes. La suite précise toutefois qu’ils passent rarement du temps ensemble."
   },
   {
     "id": "n3-manual-095",
@@ -1736,7 +1736,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "書いてある décrit une information qui a été écrite et qui se trouve toujours à cet endroit. ことは～が reconnaît le fait — l’adresse est bien indiquée — avant d’apporter une réserve : elle date de dix ans."
   },
   {
     "id": "n3-manual-096",
@@ -1754,7 +1754,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "ことは～が sert à reconnaître un fait avant d’ajouter une réserve. Il fait effectivement un peu froid, mais ce n’est pas au point d’avoir besoin de mettre le chauffage."
   },
   {
     "id": "n3-manual-097",
@@ -1772,7 +1772,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "見ることは見る répète le verbe pour concéder que l’action est bien réalisée, avant d’en limiter la portée. La personne regarde la télévision, mais uniquement les émissions d’information."
   },
   {
     "id": "n3-manual-098",
@@ -1791,7 +1791,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "という rapporte ici le contenu de l’article dans un style plutôt écrit : l’article indique que le patineur Aoki a remporté la compétition. んだって serait plus conversationnel et とか plus vague."
   },
   {
     "id": "n3-manual-099",
@@ -1810,7 +1810,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "とのことです rapporte poliment une information transmise par une personne précise, ici l’épouse de M. Ishida. Cette formule convient à une information indirecte reçue d’un tiers."
   },
   {
     "id": "n3-manual-100",
@@ -1829,7 +1829,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "ことがわかる exprime une conclusion tirée d’éléments observés. Les résultats du questionnaire permettent de constater que presque tous les répondants sont satisfaits du produit."
   },
   {
     "id": "n3-manual-101",
@@ -1848,7 +1848,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "出発します est une annonce directe et polie faite par l’enseignant aux personnes qui vont prendre le bus. Les autres choix rapporteraient une information entendue ou une rumeur, alors que le professeur communique ici l’horaire."
   },
   {
     "id": "n3-manual-102",
@@ -1865,9 +1865,9 @@ window.N3_MANUAL_QUESTIONS = [
       "ことはないそうだ",
       "どれも適切ではない"
     ],
-    "answer": 0,
+    "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "La bonne réponse est ことはないそうだ : avec le segment précédent, 合格できないことはない signifie « il n’est pas impossible de réussir ». そうだ rapporte ce que le professeur a dit : même avec le niveau actuel, réussir reste possible à condition de faire des efforts."
   },
   {
     "id": "n3-manual-103",
@@ -1886,7 +1886,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "できることはできる reconnaît qu’une chose est effectivement possible, tout en laissant entendre une réserve. Le locuteur pense pouvoir terminer le travail pour le lendemain, mais il s’inquiète de la possibilité de faire des erreurs."
   },
   {
     "id": "n3-manual-104",
@@ -1905,7 +1905,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "わけではない sert à nier une interprétation ou une généralisation, sans affirmer le contraire absolu. Acheter souvent du pain dans ce magasin ne veut pas dire que le locuteur l’aime particulièrement."
   },
   {
     "id": "n3-manual-105",
@@ -1924,7 +1924,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "とは限らない signifie « ce n’est pas nécessairement le cas ». Même en s’entraînant, tout le monde ne devient pas forcément bon au piano."
   },
   {
     "id": "n3-manual-106",
@@ -1943,7 +1943,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "わけがない exprime une négation très forte : si même un professionnel n’y arrive pas bien, le locuteur estime qu’il lui est impossible d’y parvenir."
   },
   {
     "id": "n3-manual-107",
@@ -1962,6 +1962,6 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
+    "explanation": "はずがない exprime une conclusion négative fondée sur un indice. Si Akemi était déjà au collège il y a dix ans, elle ne peut logiquement pas avoir vingt ans cette année."
   }
 ];
