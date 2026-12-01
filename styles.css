@@ -2522,3 +2522,8 @@ body[data-theme="night"] .admin-push-preview{background:#111a2a;border-color:#46
 .music-challenge-feedback.is-correct{color:#8ee0b5}
 .music-challenge-feedback.is-wrong{color:#ffb0a9}
 @media(max-width:520px){.music-challenge-summary{align-items:flex-start;flex-wrap:wrap}.music-challenge-summary small{width:100%;margin-left:23px;text-align:left}.music-challenge-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Keep the music challenge invisible until its Easter egg is discovered. */
+.music-block-wrap{gap:0}
+.music-mini-challenge{display:none}
+.music-block-wrap.is-music-revealed .music-mini-challenge{display:block}
