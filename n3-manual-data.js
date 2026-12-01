@@ -286,7 +286,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "思うとおり est une expression figée qui signifie « comme on le souhaite / comme on le pense ». La phrase dit que la vie ne se déroule pas nécessairement comme on l’avait imaginé."
+    "explanation": "思うとおり est une expression figée qui signifie « comme on le souhaite / comme on le pense ». La phrase dit que la vie ne se déroule pas nécessairement comme on l’avait imaginé.",
+    "explanations": {
+      "vi": "思うとおり là “theo ý muốn”. Cuộc sống không phải lúc nào cũng diễn ra như ta tưởng tượng.",
+      "zh-CN": "思うとおり意为“按照自己的想法”。人生并不总会像自己想象的那样发展。",
+      "zh-TW": "思うとおり就是「照自己的想法」。人生不一定會照自己想像的方式發展。",
+      "ko": "思うとおり는 ‘생각한 대로’라는 뜻입니다. 인생은 언제나 상상한 대로 흘러가지는 않습니다.",
+      "es": "思うとおり significa «como uno desea». La vida no siempre sale como la habíamos imaginado.",
+      "it": "思うとおり significa «come si desidera». La vita non va sempre come l’avevamo immaginata.",
+      "ne": "思うとおり को अर्थ “आफूले चाहेअनुसार” हो। जीवन सधैँ कल्पना गरेजस्तै हुँदैन।",
+      "my": "思うとおり သည် “မိမိဆန္ဒအတိုင်း” ဟု အဓိပ္ပာယ်ရသည်။ ဘဝသည် အမြဲတမ်း စိတ်ကူးထားသည့်အတိုင်း မဖြစ်ပါ။",
+      "be": "思うとおり азначае «як хочаш / як думаеш». Жыццё не заўсёды складваецца так, як мы ўяўлялі."
+    }
   },
   {
     "id": "n3-manual-011",
@@ -304,7 +315,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "とおり signifie « conformément à / comme le montre ». この絵のとおり introduit ce que représente le dessin : il y a trente ans, cette partie du quartier était constituée de champs."
+    "explanation": "とおり signifie « conformément à / comme le montre ». この絵のとおり introduit ce que représente le dessin : il y a trente ans, cette partie du quartier était constituée de champs.",
+    "explanations": {
+      "vi": "とおり nghĩa là “theo như”. Bức tranh cho thấy ba mươi năm trước khu vực này là đồng ruộng.",
+      "zh-CN": "とおり意为“正如／按照”。图画显示，三十年前这一带还是农田。",
+      "zh-TW": "とおり就是「正如／按照」。圖畫顯示，三十年前這一帶還是農田。",
+      "ko": "とおり는 ‘~대로’라는 뜻입니다. 그림에 따르면 30년 전 이 근처는 밭이었습니다.",
+      "es": "とおり significa «tal como». El dibujo muestra que hace treinta años esta zona eran campos.",
+      "it": "とおり significa «proprio come». Il disegno mostra che trent’anni fa questa zona era campagna.",
+      "ne": "とおり को अर्थ “अनुसार” हो। चित्रअनुसार तीस वर्षअघि यो ठाउँ खेत थियो।",
+      "my": "とおり သည် “အတိုင်း” ဟု အဓိပ္ပာယ်ရသည်။ ပုံအရ လွန်ခဲ့သော နှစ် ၃၀ က ဤနေရာသည် လယ်ကွင်းဖြစ်သည်။",
+      "be": "とおり азначае «згодна з». Малюнак паказвае, што трыццаць гадоў таму тут былі палі."
+    }
   },
   {
     "id": "n3-manual-012",
@@ -322,7 +344,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "によって indique ici que quelque chose varie selon un facteur. Le nom de cet insecte n’est pas le même dans toutes les régions : il diffère d’une région à l’autre."
+    "explanation": "によって indique ici que quelque chose varie selon un facteur. Le nom de cet insecte n’est pas le même dans toutes les régions : il diffère d’une région à l’autre.",
+    "explanations": {
+      "vi": "によって cho biết sự khác nhau tùy theo yếu tố. Tên loài côn trùng này khác nhau giữa các vùng.",
+      "zh-CN": "によって表示因某个因素而不同。这种虫子的名称因地区而异。",
+      "zh-TW": "によって表示因某個因素而有所不同。這種昆蟲的名稱會因地區而異。",
+      "ko": "によって는 요인에 따라 달라짐을 나타냅니다. 이 곤충의 이름은 지역마다 다릅니다.",
+      "es": "によって indica variación según un factor. El nombre del insecto cambia según la región.",
+      "it": "によって indica una variazione in base a un fattore. Il nome dell’insetto cambia da una regione all’altra.",
+      "ne": "によって ले कुनै कारणअनुसार फरक पर्ने कुरा जनाउँछ। यो किराको नाम ठाउँअनुसार फरक हुन्छ।",
+      "my": "によって သည် အချက်တစ်ခုအပေါ် မူတည်၍ ကွဲပြားမှုကို ဖော်ပြသည်။ ဤပိုးကောင်၏ အမည်သည် ဒေသအလိုက် ကွဲပြားသည်။",
+      "be": "によって паказвае адрозненні ў залежнасці ад фактару. Назва гэтай казуркі адрозніваецца ў розных рэгіёнах."
+    }
   },
   {
     "id": "n3-manual-013",
@@ -340,7 +373,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "所によっては signifie « dans certains endroits ». La phrase ne prédit donc pas de la pluie partout : elle indique qu’il pourrait pleuvoir dans certaines localités."
+    "explanation": "所によっては signifie « dans certains endroits ». La phrase ne prédit donc pas de la pluie partout : elle indique qu’il pourrait pleuvoir dans certaines localités.",
+    "explanations": {
+      "vi": "所によっては nghĩa là “ở một số nơi”. Có thể mưa tại vài địa phương, không phải khắp nơi.",
+      "zh-CN": "所によっては意为“在某些地方”。部分地区可能下雨，并非各地都会下雨。",
+      "zh-TW": "所によっては就是「在某些地方」。部分地區可能下雨，並非各地都會下雨。",
+      "ko": "所によっては는 ‘장소에 따라서는’이라는 뜻입니다. 일부 지역에 비가 올 수도 있다는 말입니다.",
+      "es": "所によっては significa «en algunos lugares». Podría llover en ciertas localidades, no en todas partes.",
+      "it": "所によっては significa «in alcuni luoghi». Potrebbe piovere in alcune località, non ovunque.",
+      "ne": "所によっては को अर्थ “केही ठाउँमा” हो। सबै ठाउँमा होइन, केही स्थानमा पानी पर्न सक्छ।",
+      "my": "所によっては သည် “အချို့နေရာများတွင်” ဟု ဆိုလိုသည်။ နေရာအချို့တွင် မိုးရွာနိုင်သည်။",
+      "be": "所によっては азначае «у некаторых месцах». Дождж магчымы ў асобных мясцовасцях, а не паўсюль."
+    }
   },
   {
     "id": "n3-manual-014",
@@ -358,7 +402,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "名詞のたびに signifie « chaque fois que… ». 遅れてくる décrit le comportement qui se répète à chaque rendez-vous : elle arrive en retard à chaque date."
+    "explanation": "名詞のたびに signifie « chaque fois que… ». 遅れてくる décrit le comportement qui se répète à chaque rendez-vous : elle arrive en retard à chaque date.",
+    "explanations": {
+      "vi": "たびに nghĩa là “mỗi lần”. Cô ấy đến muộn trong mỗi buổi hẹn.",
+      "zh-CN": "たびに表示“每次”。她每次约会都会迟到。",
+      "zh-TW": "たびに表示「每次」。她每次約會都會遲到。",
+      "ko": "たびに는 ‘~할 때마다’라는 뜻입니다. 그녀는 데이트할 때마다 늦게 옵니다.",
+      "es": "たびに significa «cada vez que». Ella llega tarde a todas las citas.",
+      "it": "たびに significa «ogni volta». Lei arriva in ritardo a ogni appuntamento.",
+      "ne": "たびに को अर्थ “हरेक पटक” हो। उनी प्रत्येक भेटघाटमा ढिलो आउँछिन्।",
+      "my": "たびに သည် “အကြိမ်တိုင်း” ဟု ဆိုလိုသည်။ သူမသည် ချိန်းတွေ့တိုင်း နောက်ကျသည်။",
+      "be": "たびに азначае «кожны раз». Яна спазняецца на кожнае спатканне."
+    }
   },
   {
     "id": "n3-manual-015",
@@ -376,7 +431,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "La construction 見れば見るほど signifie « plus on regarde, plus… ». Ici, plus on observe cette peinture, plus elle semble être une œuvre authentique, même si elle ne l’est pas."
+    "explanation": "La construction 見れば見るほど signifie « plus on regarde, plus… ». Ici, plus on observe cette peinture, plus elle semble être une œuvre authentique, même si elle ne l’est pas.",
+    "explanations": {
+      "vi": "見れば見るほど nghĩa là “càng nhìn càng…”. Bức tranh càng nhìn càng giống tranh thật dù không phải.",
+      "zh-CN": "見れば見るほど意为“越看越……”。这幅画越看越像真迹，尽管它并非真品。",
+      "zh-TW": "見れば見るほど就是「越看越……」。這幅畫越看越像真跡，雖然並非真品。",
+      "ko": "見れば見るほど는 ‘보면 볼수록’이라는 뜻입니다. 진짜 그림은 아니지만 볼수록 진품처럼 보입니다.",
+      "es": "見れば見るほど significa «cuanto más se mira, más…». El cuadro parece más auténtico cuanto más se observa, aunque no lo sea.",
+      "it": "見れば見るほど significa «più si guarda, più…». Il quadro sembra autentico sempre di più, anche se non lo è.",
+      "ne": "見れば見るほど को अर्थ “जति हेर्‍यो उति…” हो। चित्र वास्तविक नभए पनि हेर्दै जाँदा वास्तविकजस्तै देखिन्छ।",
+      "my": "見れば見るほど သည် “ကြည့်လေလေ ပို၍…” ဟု ဆိုလိုသည်။ ပန်းချီကားသည် အစစ်မဟုတ်သော်လည်း ကြည့်လေလေ အစစ်နှင့် ပိုတူသည်။",
+      "be": "見れば見るほど азначае «чым больш глядзіш, тым…». Карціна здаецца ўсё больш сапраўднай, хоць гэта не так."
+    }
   },
   {
     "id": "n3-manual-016",
@@ -394,7 +460,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "La structure ～なら～ほど exprime une proportion : plus le sashimi est frais, meilleur il est. 新鮮なら reprend le même adjectif avant 新鮮なほど."
+    "explanation": "La structure ～なら～ほど exprime une proportion : plus le sashimi est frais, meilleur il est. 新鮮なら reprend le même adjectif avant 新鮮なほど.",
+    "explanations": {
+      "vi": "～なら～ほど diễn tả mức độ tăng tương ứng: sashimi càng tươi càng ngon.",
+      "zh-CN": "～なら～ほど表示程度相应增加：生鱼片越新鲜就越好吃。",
+      "zh-TW": "～なら～ほど表示程度相應增加：生魚片越新鮮就越好吃。",
+      "ko": "～なら～ほど는 정도가 함께 커지는 관계를 나타냅니다. 사시미는 신선할수록 맛있습니다.",
+      "es": "～なら～ほど expresa proporción: cuanto más fresco está el sashimi, más rico sabe.",
+      "it": "～なら～ほど esprime una proporzione: più il sashimi è fresco, più è buono.",
+      "ne": "～なら～ほど ले समानुपातिक वृद्धि जनाउँछ: साशिमी जति ताजा, उति स्वादिलो।",
+      "my": "～なら～ほど သည် အချိုးကျ တိုးလာမှုကို ဖော်ပြသည်။ ဆာရှိမိသည် လတ်ဆတ်လေလေ ပိုအရသာရှိလေလေ ဖြစ်သည်။",
+      "be": "～なら～ほど выражае прапарцыянальную залежнасць: чым свежэйшыя сасімі, тым яны смачнейшыя."
+    }
   },
   {
     "id": "n3-manual-017",
@@ -412,7 +489,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "ながら relie deux actions simultanées accomplies par le même sujet. Kān joue du piano tout en chantant ; たびに évoquerait des répétitions successives et ついでに une action secondaire."
+    "explanation": "ながら relie deux actions simultanées accomplies par le même sujet. Kān joue du piano tout en chantant ; たびに évoquerait des répétitions successives et ついでに une action secondaire.",
+    "explanations": {
+      "vi": "ながら nối hai hành động đồng thời của cùng chủ thể. Kān vừa chơi piano vừa hát; たびに chỉ sự lặp lại, ついでに là tiện thể làm thêm.",
+      "zh-CN": "ながら连接同一主体同时进行的两个动作。Kān一边弹钢琴一边唱歌；たびに表示反复，ついでに表示顺便。",
+      "zh-TW": "ながら連接同一主體同時進行的兩個動作。Kān一邊彈鋼琴一邊唱歌；たびに表示反覆，ついでに表示順便。",
+      "ko": "ながら는 같은 주어가 두 동작을 동시에 하는 것을 연결합니다. Kān은 피아노를 치면서 노래합니다. たびに는 반복, ついでに는 겸사겸사를 나타냅니다.",
+      "es": "ながら une dos acciones simultáneas del mismo sujeto. Kān toca el piano mientras canta; たびに indica repetición y ついでに una actividad adicional.",
+      "it": "ながら collega due azioni simultanee dello stesso soggetto. Kān suona il piano mentre canta; たびに indica ripetizione e ついでに un’attività aggiuntiva.",
+      "ne": "ながら ले एउटै व्यक्तिले एकै समयमा गर्ने दुई काम जोड्छ। Kān पियानो बजाउँदै गाउँछन्; たびに दोहोरिने घटना र ついでに अर्को काम जनाउँछ।",
+      "my": "ながら သည် တူညီသောသူက တစ်ချိန်တည်း လုပ်သည့် အလုပ်နှစ်ခုကို ဆက်စပ်ပေးသည်။ Kān သည် စန္ဒရားတီးရင်း သီချင်းဆိုသည်။",
+      "be": "ながら злучае два адначасовыя дзеянні аднаго суб'екта. Кан грае на піяніна і спявае; たびに азначае паўтарэнне, а ついでに — дадатковую справу."
+    }
   },
   {
     "id": "n3-manual-018",
@@ -430,7 +518,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "ついでに signifie qu’on profite d’un déplacement ou d’une activité principale pour faire autre chose. Après être allé à la banque, il profite donc de l’occasion pour passer chez le fleuriste."
+    "explanation": "ついでに signifie qu’on profite d’un déplacement ou d’une activité principale pour faire autre chose. Après être allé à la banque, il profite donc de l’occasion pour passer chez le fleuriste.",
+    "explanations": {
+      "vi": "ついでに là tranh thủ làm việc khác nhân dịp thực hiện việc chính. Sau khi đi ngân hàng, người đó ghé cửa hàng hoa.",
+      "zh-CN": "ついでに表示利用主要活动的机会顺便做另一件事。去银行后，他顺路去了花店。",
+      "zh-TW": "ついでに表示利用主要活動的機會順便做另一件事。去銀行後，他順道去了花店。",
+      "ko": "ついでに는 주된 일을 하는 김에 다른 일도 하는 것입니다. 은행에 간 김에 꽃집에 들렀습니다.",
+      "es": "ついでに significa aprovechar una actividad para hacer otra. Después de ir al banco, pasa por la floristería.",
+      "it": "ついでに significa approfittare di un’attività per farne un’altra. Dopo la banca, passa dal fioraio.",
+      "ne": "ついでに भनेको मुख्य कामको अवसरमा अर्को काम गर्नु हो। बैंक गएको मौका पारेर फूल पसलमा पनि गयो।",
+      "my": "ついでに သည် အဓိကအလုပ်လုပ်ရင်း အခြားအလုပ်ကိုပါ လုပ်ခြင်းဖြစ်သည်။ ဘဏ်သွားပြီး ပန်းဆိုင်ကိုလည်း ဝင်ခဲ့သည်။",
+      "be": "ついでに азначае зрабіць нешта заадно з асноўнай справай. Пасля банка чалавек зайшоў у кветкавую краму."
+    }
   },
   {
     "id": "n3-manual-019",
