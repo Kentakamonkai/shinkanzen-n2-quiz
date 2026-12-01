@@ -18,7 +18,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "忘れないうちに signifie « avant d’oublier ». La phrase conseille de noter immédiatement ce que l’on vient d’entendre, tant que l’information est encore en mémoire.",
     "explanations": {
-      "en": "忘れないうちに means “before you forget.” The sentence advises writing down what you heard while it is still fresh in your memory."
+      "en": "忘れないうちに means “before you forget.” The sentence advises writing down what you heard while it is still fresh in your memory.",
+      "vi": "忘れないうちに nghĩa là “trước khi quên”. Câu khuyên nên ghi lại điều vừa nghe ngay khi thông tin vẫn còn trong trí nhớ.",
+      "zh-CN": "忘れないうちに意为“趁还没忘记”。句子建议趁刚听到的内容还记得时，马上把它记下来。",
+      "zh-TW": "忘れないうちに就是「趁還沒忘記」。這句話建議趁剛聽到的內容還記得時，立刻把它記下來。",
+      "ko": "忘れないうちに는 ‘잊어버리기 전에’라는 뜻입니다. 들은 내용이 아직 기억에 남아 있을 때 바로 메모해 두라고 조언하는 문장입니다.",
+      "es": "忘れないうちに significa «antes de que se te olvide». La frase aconseja anotar enseguida lo que se acaba de oír, mientras aún se recuerda.",
+      "it": "忘れないうちに significa «prima di dimenticare». La frase consiglia di annotare subito ciò che si è appena sentito, finché è ancora fresco nella memoria.",
+      "ne": "忘れないうちに को अर्थ “बिर्सनुअघि” हो। सुनेको कुरा अझै सम्झना ताजा हुँदा नै तुरुन्त टिपोट गर्नुपर्छ भन्ने सल्लाह यस वाक्यले दिन्छ।",
+      "my": "忘れないうちに သည် “မမေ့ခင်” ဟု အဓိပ္ပာယ်ရသည်။ ကြားခဲ့သည့်အကြောင်းအရာကို မှတ်မိနေသေးစဉ် ချက်ချင်း မှတ်သားထားရန် အကြံပြုထားသည်။",
+      "be": "忘れないうちに азначае «перш чым забыцца». Сказ раіць адразу занатаваць пачутае, пакуль інфармацыя яшчэ свежая ў памяці."
     }
   },
   {
@@ -39,7 +48,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "Dans 気を取られる, l’attention est détournée par autre chose. 取られているうちに décrit la période pendant laquelle on est distrait ; avant de s’en rendre compte, le temps disponible pour manger est passé.",
     "explanations": {
-      "en": "In 気を取られる, something distracts your attention. 取られているうちに describes being distracted until the time available for lunch has passed."
+      "en": "In 気を取られる, something distracts your attention. 取られているうちに describes being distracted until the time available for lunch has passed.",
+      "vi": "気を取られる diễn tả việc bị điều khác làm phân tâm. 取られているうちに chỉ khoảng thời gian mải chú ý việc khác đến mức thời gian ăn trưa đã trôi qua.",
+      "zh-CN": "気を取られる表示注意力被其他事情吸引。取られているうちに描述因分心而不知不觉错过了吃饭时间。",
+      "zh-TW": "気を取られる表示注意力被其他事情吸引。取られているうちに描述因為分心，不知不覺就錯過了吃飯時間。",
+      "ko": "気を取られる는 다른 일에 정신이 팔리는 것을 뜻합니다. 取られているうちに는 한눈을 파는 사이 식사할 시간이 지나가 버렸다는 의미입니다.",
+      "es": "気を取られる significa distraerse por algo. 取られているうちに describe cómo, mientras uno está distraído, se acaba pasando la hora de comer.",
+      "it": "気を取られる significa lasciarsi distrarre da qualcos’altro. 取られているうちに descrive il tempo che passa mentre si è distratti, fino a perdere l’ora del pasto.",
+      "ne": "気を取られる भनेको अरू कुरामा ध्यान तानिनु हो। 取られているうちに ले ध्यान अन्यत्र हुँदा-हुँदै खाना खाने समय बितिसकेको अवस्था जनाउँछ।",
+      "my": "気を取られる သည် အခြားအရာတစ်ခုကြောင့် အာရုံလွဲသွားခြင်းကို ဆိုလိုသည်။ 取られているうちに သည် အာရုံလွဲနေစဉ် စားချိန်ပင် ကုန်သွားသည်ကို ဖော်ပြသည်။",
+      "be": "気を取られる азначае адцягнуцца на нешта іншае. 取られているうちに апісвае час, калі чалавек адцягнуўся і незаўважна прапусціў час абеду."
     }
   },
   {
@@ -60,7 +78,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "入っている間に présente le bain comme une activité en cours et 間に situe l’arrivée du livreur à l’intérieur de cette période. L’événement de livraison est ponctuel, d’où 間に plutôt que 間.",
     "explanations": {
-      "en": "入っている間に presents taking a bath as an ongoing activity; 間に places the delivery person's arrival within that period. The arrival is a single event."
+      "en": "入っている間に presents taking a bath as an ongoing activity; 間に places the delivery person's arrival within that period. The arrival is a single event.",
+      "vi": "入っている間に diễn tả việc đang tắm; 間に đặt sự kiện người giao hàng đến vào trong khoảng thời gian đó. Việc giao hàng là một sự kiện xảy ra tại một thời điểm.",
+      "zh-CN": "入っている間に表示正在洗澡；間に表示送货员是在这段时间内到达的。送货员到来是一个短暂事件。",
+      "zh-TW": "入っている間に表示正在洗澡；間に表示送貨員是在這段期間內抵達的。送貨員到來是一個短暫事件。",
+      "ko": "入っている間に는 목욕을 하고 있는 중임을 나타내고, 間に는 그 시간 중에 배달원이 도착했음을 나타냅니다. 도착은 한순간에 일어난 일입니다.",
+      "es": "入っている間に presenta el baño como una actividad en curso; 間に sitúa la llegada del repartidor dentro de ese intervalo. La llegada es un hecho puntual.",
+      "it": "入っている間に presenta il bagno come un’attività in corso; 間に colloca l’arrivo del corriere all’interno di quel periodo. L’arrivo è un evento puntuale.",
+      "ne": "入っている間に ले नुहाइरहेको काम जारी रहेको देखाउँछ; 間に ले त्यही अवधिभित्र सामान पुर्‍याउने व्यक्ति आएको जनाउँछ। उसको आगमन एक क्षणमा हुने घटना हो।",
+      "my": "入っている間に သည် ရေချိုးနေဆဲဖြစ်ကြောင်း ဖော်ပြပြီး၊ 間に သည် ထိုအချိန်အတွင်း ပစ္စည်းပို့သူ ရောက်လာကြောင်း ပြသည်။ ရောက်လာခြင်းသည် တစ်ခဏတာ ဖြစ်ရပ်ဖြစ်သည်။",
+      "be": "入っている間に паказвае, што чалавек знаходзіцца ў ваннай; 間に змяшчае прыход кур'ера ў гэты прамежак часу. Прыход — кароткая падзея."
     }
   },
   {
@@ -81,7 +108,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "夏休みの間 désigne toute la durée des vacances d’été. 間 s’emploie ici pour indiquer qu’il est resté chez son ami pendant cette période, sans mettre l’accent sur un événement ponctuel.",
     "explanations": {
-      "en": "夏休みの間 means throughout the summer vacation. 間 describes the whole period, not a single event occurring within it."
+      "en": "夏休みの間 means throughout the summer vacation. 間 describes the whole period, not a single event occurring within it.",
+      "vi": "夏休みの間 nghĩa là suốt kỳ nghỉ hè. 間 nói về toàn bộ khoảng thời gian, không nhấn mạnh một sự kiện riêng lẻ xảy ra trong đó.",
+      "zh-CN": "夏休みの間意为“整个暑假期间”。間强调整个时间段，而不是期间发生的某个单独事件。",
+      "zh-TW": "夏休みの間就是「整個暑假期間」。間強調整段時間，而不是期間內發生的某個單一事件。",
+      "ko": "夏休みの間는 여름방학 내내라는 뜻입니다. 間는 그 기간 전체를 가리키며, 그중 한 번 일어난 사건을 강조하지 않습니다.",
+      "es": "夏休みの間 significa «durante todas las vacaciones de verano». 間 se refiere al periodo completo, no a un acontecimiento puntual dentro de él.",
+      "it": "夏休みの間 significa «per tutta la durata delle vacanze estive». 間 indica l’intero periodo, non un singolo evento che vi si verifica.",
+      "ne": "夏休みの間 को अर्थ “गर्मी बिदाभरि” हो। 間 ले कुनै एक घटना होइन, पूरै समयावधि जनाउँछ।",
+      "my": "夏休みの間 သည် “နွေရာသီကျောင်းပိတ်ရက်တစ်လျှောက်လုံး” ဟု ဆိုလိုသည်။ 間 သည် ဖြစ်ရပ်တစ်ခုတည်းမဟုတ်ဘဲ အချိန်ကာလတစ်ခုလုံးကို ရည်ညွှန်းသည်။",
+      "be": "夏休みの間 азначае «на працягу ўсіх летніх канікул». 間 абазначае ўвесь перыяд, а не асобную падзею ўнутры яго."
     }
   },
   {
@@ -102,7 +138,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "La phrase signifie « si je ne me lève pas à 4 heures, je n’arriverai pas à temps pour l’avion ». 起きなければ exprime la condition négative nécessaire ; 起きてからでなければ signifierait « pas avant m’être levé », ce qui ne convient pas à cette construction.",
     "explanations": {
-      "en": "起きなければ expresses the necessary negative condition: if I do not get up at four, I will miss the flight."
+      "en": "起きなければ expresses the necessary negative condition: if I do not get up at four, I will miss the flight.",
+      "vi": "起きなければ diễn tả điều kiện phủ định cần thiết: nếu không thức dậy lúc bốn giờ thì sẽ không kịp chuyến bay.",
+      "zh-CN": "起きなければ表示必要的否定条件：如果四点不起床，就赶不上飞机。",
+      "zh-TW": "起きなければ表示必要的否定條件：如果四點不起床，就會趕不上飛機。",
+      "ko": "起きなければ는 필요한 부정 조건을 나타냅니다. 네 시에 일어나지 않으면 비행기 시간에 맞출 수 없다는 뜻입니다.",
+      "es": "起きなければ expresa una condición negativa necesaria: si no me levanto a las cuatro, no llegaré a tiempo para el avión.",
+      "it": "起きなければ esprime una condizione negativa necessaria: se non mi alzo alle quattro, non riuscirò a prendere l’aereo in tempo.",
+      "ne": "起きなければ ले आवश्यक नकारात्मक सर्त जनाउँछ: चार बजे नउठे विमान छुट्छ।",
+      "my": "起きなければ သည် လိုအပ်သော အငြင်းပုံစံ အခြေအနေကို ဖော်ပြသည်။ လေးနာရီတွင် မထပါက လေယာဉ်မမီနိုင်ပါ။",
+      "be": "起きなければ выражае неабходную адмоўную ўмову: калі не ўстаць а чацвёртай, можна спазніцца на самалёт."
     }
   },
   {
@@ -123,7 +168,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "～てからでないと exprime une condition préalable : tant qu’il ne fera pas plus chaud, on ne pourra pas se baigner dans la mer. La proposition 海では泳げない donne précisément le résultat impossible avant que cette condition soit remplie.",
     "explanations": {
-      "en": "～てからでないと expresses a prerequisite. Until it gets hotter, swimming in the sea is not possible."
+      "en": "～てからでないと expresses a prerequisite. Until it gets hotter, swimming in the sea is not possible.",
+      "vi": "～てからでないと diễn tả điều kiện tiên quyết. Chừng nào trời chưa nóng hơn thì chưa thể bơi ở biển.",
+      "zh-CN": "～てからでないと表示必须先满足某个条件。天气不再暖和一些，就不能下海游泳。",
+      "zh-TW": "～てからでないと表示必須先滿足某個條件。天氣沒有再熱一些，就不能到海裡游泳。",
+      "ko": "～てからでないと는 먼저 충족해야 하는 조건을 나타냅니다. 날씨가 더워지기 전에는 바다에서 수영할 수 없다는 의미입니다.",
+      "es": "～てからでないと expresa un requisito previo. Hasta que no haga más calor, no se podrá nadar en el mar.",
+      "it": "～てからでないと esprime una condizione preliminare. Finché non farà più caldo, non sarà possibile nuotare in mare.",
+      "ne": "～てからでないと ले पहिले पूरा हुनुपर्ने सर्त जनाउँछ। अझ गर्मी नभएसम्म समुद्रमा पौडी खेल्न सकिँदैन।",
+      "my": "～てからでないと သည် အရင်ပြည့်မီရမည့် အခြေအနေကို ဖော်ပြသည်။ ပိုပူမလာမချင်း ပင်လယ်ထဲတွင် ရေမကူးနိုင်ပါ။",
+      "be": "～てからでないと выражае папярэднюю ўмову. Пакуль не стане цяплей, нельга будзе купацца ў моры."
     }
   },
   {
@@ -144,7 +198,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "なるところです suit le verbe au dictionnaire et indique qu’une action est sur le point de se produire. 間もなく précise que deux heures vont bientôt sonner.",
     "explanations": {
-      "en": "Dictionary-form なるところです means that something is just about to happen. 間もなく confirms that two o’clock is approaching."
+      "en": "Dictionary-form なるところです means that something is just about to happen. 間もなく confirms that two o’clock is approaching.",
+      "vi": "なるところです dùng động từ thể từ điển để diễn tả việc sắp xảy ra. 間もなく xác nhận rằng sắp đến hai giờ.",
+      "zh-CN": "なるところです使用动词辞书形，表示某事即将发生。間もなく进一步说明两点马上就到。",
+      "zh-TW": "なるところです使用動詞辭書形，表示某件事即將發生。間もなく進一步說明快要兩點了。",
+      "ko": "なるところです는 동사의 사전형과 함께 어떤 일이 막 일어나려는 순간임을 나타냅니다. 間もなく가 두 시가 곧 된다는 점을 덧붙입니다.",
+      "es": "なるところです usa la forma de diccionario para indicar que algo está a punto de suceder. 間もなく confirma que pronto serán las dos.",
+      "it": "なるところです usa la forma del dizionario per indicare che qualcosa sta per accadere. 間もなく precisa che saranno presto le due.",
+      "ne": "なるところです ले क्रियाको शब्दकोश रूपसँग मिलेर कुनै कुरा हुनै लागेको जनाउँछ। 間もなく ले दुई बज्न लागेको कुरा स्पष्ट पार्छ।",
+      "my": "なるところです သည် ကြိယာ၏ အဘိဓာန်ပုံစံနှင့် တွဲ၍ တစ်စုံတစ်ခု ဖြစ်တော့မည်ဟု ဖော်ပြသည်။ 間もなく သည် နှစ်နာရီထိုးတော့မည်ဟု ထပ်မံရှင်းပြသည်။",
+      "be": "なるところです выкарыстоўвае слоўнікавую форму дзеяслова і азначае, што нешта вось-вось адбудзецца. 間もなく удакладняе, што хутка будзе дзве гадзіны."
     }
   },
   {
@@ -165,7 +228,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "Dans 遊んでいるところを見られた, ところを désigne la scène au moment où elle est observée. La personne a été surprise en train de jouer alors qu’elle aurait dû être à l’école.",
     "explanations": {
-      "en": "遊んでいるところを見られた means being seen in the middle of playing. ところを marks the scene witnessed by someone."
+      "en": "遊んでいるところを見られた means being seen in the middle of playing. ところを marks the scene witnessed by someone.",
+      "vi": "遊んでいるところを見られた nghĩa là bị bắt gặp khi đang chơi. ところを đánh dấu cảnh mà người khác nhìn thấy.",
+      "zh-CN": "遊んでいるところを見られた表示正在玩的时候被人看见。ところを标记被目击的场景。",
+      "zh-TW": "遊んでいるところを見られた表示正在玩的時候被人看見。ところを標示被目擊的情景。",
+      "ko": "遊んでいるところを見られた는 놀고 있는 장면을 누군가에게 들켰다는 뜻입니다. ところを는 목격된 장면을 표시합니다.",
+      "es": "遊んでいるところを見られた significa que alguien fue visto mientras jugaba. ところを señala la escena que otra persona presencia.",
+      "it": "遊んでいるところを見られた significa essere stati visti mentre si giocava. ところを indica la scena a cui qualcuno assiste.",
+      "ne": "遊んでいるところを見られた को अर्थ खेलिरहेको बेला कसैले देख्नु हो। ところを ले अरूले देखेको दृश्यलाई जनाउँछ।",
+      "my": "遊んでいるところを見られた သည် ကစားနေစဉ် တစ်စုံတစ်ယောက်က မြင်သွားသည်ဟု ဆိုလိုသည်။ ところを သည် မြင်တွေ့ခံရသည့် အခြေအနေကို ညွှန်ပြသည်။",
+      "be": "遊んでいるところを見られた азначае, што чалавека ўбачылі ў самы разгар гульні. ところを пазначае сцэну, сведкам якой стаў нехта іншы."
     }
   },
   {
@@ -186,7 +258,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "しているところだから indique que la préparation du départ est justement en cours. だから donne la raison de la demande d’attendre : « je suis en train de me préparer à sortir, alors attends un instant ».",
     "explanations": {
-      "en": "しているところだから explains that the preparation is currently underway; だから gives the reason for asking the other person to wait."
+      "en": "しているところだから explains that the preparation is currently underway; だから gives the reason for asking the other person to wait.",
+      "vi": "しているところだから cho biết việc chuẩn bị hiện đang diễn ra; だから nêu lý do yêu cầu người kia chờ một chút.",
+      "zh-CN": "しているところだから表示出门准备正在进行；だから说明为什么要请对方稍等。",
+      "zh-TW": "しているところだから表示出門前的準備正在進行；だから說明為什麼要請對方稍等。",
+      "ko": "しているところだから는 외출 준비가 바로 지금 진행 중이라는 뜻이고, だから는 잠시 기다려 달라고 하는 이유를 나타냅니다.",
+      "es": "しているところだから indica que los preparativos para salir están teniendo lugar ahora; だから da la razón por la que se pide esperar.",
+      "it": "しているところだから indica che i preparativi per uscire sono proprio in corso; だから spiega perché si chiede all’altra persona di aspettare.",
+      "ne": "しているところだから ले बाहिर निस्कने तयारी अहिले भइरहेको छ भन्ने जनाउँछ; だから ले केही बेर पर्खन अनुरोध गर्नुको कारण दिन्छ।",
+      "my": "しているところだから သည် အပြင်ထွက်ရန် ပြင်ဆင်နေဆဲဖြစ်ကြောင်း ဖော်ပြသည်။ だから သည် ခဏစောင့်ရန် တောင်းဆိုသည့် အကြောင်းရင်းကို ပြသည်။",
+      "be": "しているところだから паказвае, што падрыхтоўка да выхаду цяпер працягваецца; だから тлумачыць просьбу крыху пачакаць."
     }
   },
   {
@@ -370,7 +451,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "ところに marque l’arrivée d’un événement au moment où une action est en cours. La personne arrive précisément pendant que l’auteur est en train d’écrire son courriel.",
     "explanations": {
-      "en": "ところに marks an event that occurs just as another action is underway. The person arrives while the email is being written."
+      "en": "ところに marks an event that occurs just as another action is underway. The person arrives while the email is being written.",
+      "vi": "ところに đánh dấu một sự việc xảy ra đúng lúc hành động khác đang diễn ra. Người đó đến khi người nói đang viết email.",
+      "zh-CN": "ところに表示另一件事恰好在某个动作进行时发生。对方正是在写邮件时到来的。",
+      "zh-TW": "ところに表示另一件事恰好在某個動作進行時發生。對方正好在寫電子郵件時來了。",
+      "ko": "ところに는 다른 행동이 진행 중일 때 어떤 일이 일어나는 것을 나타냅니다. 메일을 쓰고 있는 바로 그때 상대방이 왔습니다.",
+      "es": "ところに señala que algo sucede justo cuando otra acción está en curso. La persona llegó mientras se estaba escribiendo el correo.",
+      "it": "ところに segnala che un evento avviene proprio mentre un’altra azione è in corso. La persona arriva mentre si sta scrivendo l’e-mail.",
+      "ne": "ところに ले अर्को काम भइरहेको ठीक त्यही बेला घटना घटेको जनाउँछ। इमेल लेखिरहेका बेला त्यो व्यक्ति आइपुग्यो।",
+      "my": "ところに သည် အခြားလုပ်ဆောင်မှုတစ်ခု ဖြစ်နေစဉ် အဖြစ်အပျက်တစ်ခု တစ်ပြိုင်နက် ဖြစ်ပေါ်လာခြင်းကို ဖော်ပြသည်။ အီးမေးလ်ရေးနေစဉ် ထိုသူ ရောက်လာသည်။",
+      "be": "ところに пазначае падзею, якая адбываецца менавіта тады, калі працягваецца іншае дзеянне. Чалавек прыйшоў, пакуль пісалі электронны ліст."
     }
   },
   {
@@ -392,7 +482,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "うちに peut exprimer un changement progressif qui se produit pendant une activité. À force d’écouter les explications du professeur, l’élève commence peu à peu à comprendre.",
     "explanations": {
-      "en": "うちに can describe a gradual change during an activity. The speaker gradually begins to understand while listening to the teacher."
+      "en": "うちに can describe a gradual change during an activity. The speaker gradually begins to understand while listening to the teacher.",
+      "vi": "うちに có thể diễn tả sự thay đổi dần dần trong lúc thực hiện một hoạt động. Người nói dần hiểu ra khi nghe giáo viên giải thích.",
+      "zh-CN": "うちに可以表示在某项活动持续期间逐渐发生变化。听老师讲解的过程中，说话人渐渐理解了。",
+      "zh-TW": "うちに可以表示在某項活動持續期間逐漸產生變化。聽老師解說的過程中，說話者漸漸理解了。",
+      "ko": "うちに는 어떤 활동을 하는 동안 점진적으로 변화가 일어남을 나타낼 수 있습니다. 선생님의 설명을 듣는 사이에 점점 이해하게 됩니다.",
+      "es": "うちに puede expresar un cambio gradual durante una actividad. Mientras escucha la explicación del profesor, la persona empieza a comprender poco a poco.",
+      "it": "うちに può indicare un cambiamento graduale che avviene durante un’attività. Ascoltando la spiegazione dell’insegnante, si comincia a capire poco a poco.",
+      "ne": "うちに ले कुनै गतिविधि चलिरहेको अवधिमा क्रमशः परिवर्तन हुने कुरा जनाउन सक्छ। शिक्षकको व्याख्या सुन्दै जाँदा वक्ताले बिस्तारै बुझ्न थाल्छ।",
+      "my": "うちに သည် လုပ်ဆောင်မှုတစ်ခု ပြုလုပ်နေစဉ် တဖြည်းဖြည်း ပြောင်းလဲလာခြင်းကို ဖော်ပြနိုင်သည်။ ဆရာ၏ ရှင်းပြချက်ကို နားထောင်ရင်း တဖြည်းဖြည်း နားလည်လာသည်။",
+      "be": "うちに можа апісваць паступовую змену падчас нейкай дзейнасці. Слухаючы тлумачэнні настаўніка, чалавек паступова пачынае разумець."
     }
   },
   {
@@ -414,7 +513,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "起きたとき situe simplement la douleur au moment du réveil : « ce matin, j’avais mal à la gorge quand je me suis réveillé ». ついでに évoquerait une action faite à l’occasion d’une autre, et non un repère temporel.",
     "explanations": {
-      "en": "起きたとき simply locates the sore throat at the time of waking up. ついでに would mean doing something on the occasion of another action."
+      "en": "起きたとき simply locates the sore throat at the time of waking up. ついでに would mean doing something on the occasion of another action.",
+      "vi": "起きたとき chỉ đơn giản xác định thời điểm đau họng là lúc thức dậy. ついでに có nghĩa là nhân tiện làm việc gì đó, không phải mốc thời gian.",
+      "zh-CN": "起きたとき只是指出喉咙痛发生在醒来的时候。ついでに表示顺便做另一件事，并不是时间点。",
+      "zh-TW": "起きたとき只是指出喉嚨痛發生在醒來的時候。ついでに表示順便做另一件事，不是時間點。",
+      "ko": "起きたとき는 목이 아팠던 시점이 잠에서 깼을 때임을 나타냅니다. ついでに는 다른 일을 하는 김에 무언가를 한다는 뜻이지 시간 표현이 아닙니다.",
+      "es": "起きたとき sitúa el dolor de garganta en el momento de despertarse. ついでに significa hacer algo aprovechando otra actividad, no indica un momento.",
+      "it": "起きたとき colloca semplicemente il mal di gola nel momento del risveglio. ついでに significa fare qualcosa approfittando di un’altra attività, non indica un momento.",
+      "ne": "起きたとき ले घाँटी दुखेको समय उठ्ने बेलामा थियो भन्ने मात्र जनाउँछ। ついでに भनेको अर्को कामसँगै मौका पारेर केही गर्नु हो, समय जनाउने अभिव्यक्ति होइन।",
+      "my": "起きたとき သည် လည်ချောင်းနာသည့်အချိန်မှာ အိပ်ရာနိုးချိန်ဖြစ်ကြောင်းသာ ဖော်ပြသည်။ ついでに သည် အခြားအလုပ်တစ်ခုလုပ်ရင်း အခွင့်အရေးယူ၍ တစ်ခုခုလုပ်ခြင်းဖြစ်ပြီး အချိန်ပြစကား မဟုတ်ပါ။",
+      "be": "起きたとき проста паказвае, што горла балела ў момант абуджэння. ついでに азначае зрабіць нешта заадно, а не пазначае час."
     }
   },
   {
@@ -436,7 +544,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "てからでないと exprime une étape indispensable avant la suite. Tant que la personne n’a pas vérifié elle-même de ses propres yeux, elle ne peut pas donner de réponse fiable.",
     "explanations": {
-      "en": "てからでないと expresses a necessary step before proceeding. The speaker cannot answer until they have checked with their own eyes."
+      "en": "てからでないと expresses a necessary step before proceeding. The speaker cannot answer until they have checked with their own eyes.",
+      "vi": "てからでないと diễn tả một bước bắt buộc trước khi tiếp tục. Người nói không thể trả lời cho đến khi tự mình kiểm tra tận mắt.",
+      "zh-CN": "てからでないと表示继续之前必须完成的步骤。亲眼确认之前，说话人无法作答。",
+      "zh-TW": "てからでないと表示繼續之前必須完成的步驟。親自確認之前，說話者無法回答。",
+      "ko": "てからでないと는 다음 단계로 넘어가기 전에 반드시 거쳐야 할 절차를 나타냅니다. 직접 확인하기 전에는 대답할 수 없습니다.",
+      "es": "てからでないと expresa un paso imprescindible antes de continuar. La persona no puede responder hasta comprobarlo con sus propios ojos.",
+      "it": "てからでないと esprime un passaggio indispensabile prima di procedere. Il parlante non può rispondere finché non ha verificato personalmente.",
+      "ne": "てからでないと ले अघि बढ्नुअघि अनिवार्य रूपमा पूरा गर्नुपर्ने चरण जनाउँछ। आफ्नै आँखाले जाँच नगरेसम्म वक्ताले जवाफ दिन सक्दैन।",
+      "my": "てからでないと သည် ဆက်မလုပ်မီ မဖြစ်မနေ ပြီးစီးရမည့် အဆင့်ကို ဖော်ပြသည်။ ကိုယ်တိုင် မျက်စိဖြင့် မစစ်ဆေးမချင်း ဖြေဆို၍ မရပါ။",
+      "be": "てからでないと выражае абавязковы крок перад далейшым дзеяннем. Пакуль чалавек сам не праверыць на ўласныя вочы, ён не можа адказаць."
     }
   },
   {
@@ -458,7 +575,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "予定どおり signifie « comme prévu / conformément au programme ». La phrase annonce que la rencontre sportive se déroulera selon le planning établi.",
     "explanations": {
-      "en": "予定どおり means “as scheduled” or “as planned.” The sports event will take place according to the plan."
+      "en": "予定どおり means “as scheduled” or “as planned.” The sports event will take place according to the plan.",
+      "vi": "予定どおり nghĩa là đúng như dự định hoặc lịch trình. Hội thao hôm nay sẽ diễn ra theo kế hoạch.",
+      "zh-CN": "予定どおり意为“按计划／按预定安排”。今天的运动会将照常按计划举行。",
+      "zh-TW": "予定どおり就是「按照預定／計畫」。今天的運動會會依照原定計畫舉行。",
+      "ko": "予定どおり는 ‘예정대로’라는 뜻입니다. 오늘 운동회는 계획된 일정대로 진행됩니다.",
+      "es": "予定どおり significa «según lo previsto» o «tal como estaba programado». El evento deportivo se celebrará según el plan.",
+      "it": "予定どおり significa «come previsto» o «secondo il programma». La manifestazione sportiva si svolgerà secondo i piani.",
+      "ne": "予定どおり को अर्थ “योजनाअनुसार” हो। आजको खेलकुद कार्यक्रम तय गरिएको तालिकाअनुसार हुनेछ।",
+      "my": "予定どおり သည် “အစီအစဉ်အတိုင်း” ဟု အဓိပ္ပာယ်ရသည်။ ယနေ့ အားကစားပြိုင်ပွဲကို သတ်မှတ်ထားသည့် အစီအစဉ်အတိုင်း ကျင်းပမည်။",
+      "be": "予定どおり азначае «згодна з планам». Сённяшняе спартыўнае спаборніцтва адбудзецца паводле раскладу."
     }
   },
   {
@@ -480,7 +606,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "たびに indique qu’un même phénomène se répète à chaque occurrence. À chaque déménagement, les affaires de la personne augmentent.",
     "explanations": {
-      "en": "たびに means “every time.” The person's belongings increase with each move."
+      "en": "たびに means “every time.” The person's belongings increase with each move.",
+      "vi": "たびに nghĩa là “mỗi lần”. Đồ đạc của người nói tăng lên sau mỗi lần chuyển nhà.",
+      "zh-CN": "たびに意为“每次”。说话人的物品随着每次搬家而增加。",
+      "zh-TW": "たびに就是「每次」。說話者的物品隨著每次搬家而增加。",
+      "ko": "たびに는 ‘~할 때마다’라는 뜻입니다. 이 사람은 이사할 때마다 소지품이 늘어납니다.",
+      "es": "たびに significa «cada vez que». Las pertenencias de la persona aumentan con cada mudanza.",
+      "it": "たびに significa «ogni volta che». Gli oggetti della persona aumentano a ogni trasloco.",
+      "ne": "たびに को अर्थ “हरेक पटक” हो। प्रत्येक पटक घर सर्दा ती व्यक्तिका सामान बढ्दै जान्छन्।",
+      "my": "たびに သည် “အကြိမ်တိုင်း” ဟု ဆိုလိုသည်။ အိမ်ပြောင်းတိုင်း ထိုသူ၏ ပစ္စည်းများ ပိုများလာသည်။",
+      "be": "たびに азначае «кожны раз». Колькасць рэчаў у чалавека павялічваецца пасля кожнага пераезду."
     }
   },
   {
@@ -502,7 +637,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "置いたまま signifie que l’on laisse quelque chose dans l’état où il se trouve. L’enfant laisse son sac à cet endroit, puis s’en va sans le reprendre.",
     "explanations": {
-      "en": "置いたまま means leaving something in the state in which it was placed. The child leaves the bag there and goes away."
+      "en": "置いたまま means leaving something in the state in which it was placed. The child leaves the bag there and goes away.",
+      "vi": "置いたまま nghĩa là để nguyên một vật ở trạng thái đã đặt xuống. Đứa trẻ để túi ở đó rồi bỏ đi.",
+      "zh-CN": "置いたまま表示让某物保持放下时的状态。那个孩子把包留在那里就离开了。",
+      "zh-TW": "置いたまま表示讓物品維持放下時的狀態。那個孩子把包包留在那裡就離開了。",
+      "ko": "置いたまま는 물건을 내려놓은 상태 그대로 두는 것을 뜻합니다. 그 아이는 가방을 여기에 둔 채 어딘가로 가 버렸습니다.",
+      "es": "置いたまま significa dejar algo en el estado en que se colocó. El niño deja allí el bolso y se marcha.",
+      "it": "置いたまま significa lasciare qualcosa nello stato in cui è stato appoggiato. Il bambino lascia lì la borsa e se ne va.",
+      "ne": "置いたまま भनेको कुनै वस्तु राखिएको अवस्थामै छोड्नु हो। त्यो बच्चाले झोला त्यहीँ छोडेर कतै गयो।",
+      "my": "置いたまま သည် ပစ္စည်းတစ်ခုကို ချထားသည့်အခြေအနေအတိုင်း ထားခဲ့ခြင်းကို ဆိုလိုသည်။ ကလေးသည် အိတ်ကို ထိုနေရာတွင် ထားခဲ့ပြီး ထွက်သွားသည်။",
+      "be": "置いたまま азначае пакінуць рэч у тым стане, у якім яе паклалі. Дзіця пакідае сумку там і сыходзіць."
     }
   },
   {
@@ -524,7 +668,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "登れば登るほど est la structure corrélative « plus on monte, plus… ». À mesure que l’on gravit le chemin de montagne, le paysage visible s’élargit.",
     "explanations": {
-      "en": "登れば登るほど means “the more one climbs, the more…”. The view expands as the person climbs higher."
+      "en": "登れば登るほど means “the more one climbs, the more…”. The view expands as the person climbs higher.",
+      "vi": "登れば登るほど nghĩa là “càng leo lên thì càng…”. Khi leo đường núi cao hơn, khung cảnh nhìn thấy ngày càng rộng mở.",
+      "zh-CN": "登れば登るほど意为“越爬越……”。沿着山路爬得越高，眼前的景色就越开阔。",
+      "zh-TW": "登れば登るほど就是「越爬越……」。沿著山路爬得越高，眼前的景色就越開闊。",
+      "ko": "登れば登るほど는 ‘오르면 오를수록’이라는 상관 표현입니다. 산길을 더 올라갈수록 보이는 풍경이 넓어집니다.",
+      "es": "登れば登るほど significa «cuanto más se sube, más…». A medida que se asciende por el sendero, el paisaje visible se va ampliando.",
+      "it": "登れば登るほど significa «più si sale, più…». Man mano che si sale lungo il sentiero, il panorama visibile si amplia.",
+      "ne": "登れば登るほど को अर्थ “जति माथि चढ्यो, उति…” हो। पहाडी बाटोमा माथि चढ्दै जाँदा देखिने दृश्य अझ फराकिलो हुँदै जान्छ।",
+      "my": "登れば登るほど သည် “တက်လေလေ ပို၍…” ဟု အဓိပ္ပာယ်ရသည်။ တောင်လမ်းအတိုင်း ပိုတက်လေလေ မြင်ကွင်းက ပိုကျယ်လာလေလေ ဖြစ်သည်။",
+      "be": "登れば登るほど азначае «чым вышэй падымаешся, тым больш…». Чым вышэй чалавек падымаецца па горнай сцежцы, тым шырэйшы краявід адкрываецца."
     }
   },
   {
@@ -546,7 +699,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "によっては signifie « selon la manière dont… / dans certains cas ». Même des paroles de gratitude peuvent être comprises négativement selon la façon dont elles sont formulées.",
     "explanations": {
-      "en": "によっては means “depending on” or “in some cases.” Even words of gratitude may sound negative depending on how they are phrased."
+      "en": "によっては means “depending on” or “in some cases.” Even words of gratitude may sound negative depending on how they are phrased.",
+      "vi": "によっては nghĩa là “tùy trường hợp”. Tùy cách bày tỏ lòng biết ơn, lời nói đó đôi khi có thể bị hiểu theo hướng tiêu cực.",
+      "zh-CN": "によっては意为“视情况而定”。表达感谢的方式不同，有时可能会让人觉得不太好。",
+      "zh-TW": "によっては就是「視情況而定」。依照表達感謝的方式不同，有時可能會讓人覺得不太好。",
+      "ko": "によっては는 ‘경우에 따라서는’이라는 뜻입니다. 감사의 표현 방식에 따라서는 오히려 부정적으로 들릴 수도 있습니다.",
+      "es": "によっては significa «según el caso». Dependiendo de cómo se exprese el agradecimiento, puede incluso sonar negativo.",
+      "it": "によっては significa «a seconda dei casi». In base al modo in cui si esprime la gratitudine, si può persino dare un’impressione negativa.",
+      "ne": "によっては को अर्थ “अवस्थाअनुसार” हो। धन्यवाद व्यक्त गर्ने तरिकाअनुसार त्यो कुरा उल्टै नकारात्मक सुनिन सक्छ।",
+      "my": "によっては သည် “အခြေအနေပေါ်မူတည်၍” ဟု ဆိုလိုသည်။ ကျေးဇူးတင်ကြောင်း ဖော်ပြသည့်ပုံစံပေါ်မူတည်ပြီး တစ်ခါတစ်ရံ အနုတ်သဘောဖြင့် ကြားရနိုင်သည်။",
+      "be": "によっては азначае «у залежнасці ад выпадку». У залежнасці ад спосабу выказвання падзякі словы могуць нават прагучаць негатыўна."
     }
   },
   {
