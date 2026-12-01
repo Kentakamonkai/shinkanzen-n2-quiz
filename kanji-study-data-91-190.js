@@ -831,7 +831,7 @@ window.KANJI_STUDY_DATA = (window.KANJI_STUDY_DATA || []).concat(
     "kanji": "進",
     "word": "進歩",
     "reading": "しんぽ",
-    "example": "科学の技術はどんどん進歩している。"
+    "example": "科学技術はどんどん進歩している。"
   },
   {
     "step": 2,
@@ -1383,7 +1383,7 @@ window.KANJI_STUDY_DATA = (window.KANJI_STUDY_DATA || []).concat(
     "kanji": "増",
     "word": "増大",
     "reading": "ぞうだい",
-    "example": "最近、凶悪事件が増大している。"
+    "example": "災害によって、被害が増大した。"
   },
   {
     "step": 2,
@@ -1415,7 +1415,7 @@ window.KANJI_STUDY_DATA = (window.KANJI_STUDY_DATA || []).concat(
     "kanji": "速",
     "word": "高速",
     "reading": "こうそく",
-    "example": "高速道路の制限速度は80kmだ。"
+    "example": "高速で走る車に注意してください。"
   },
   {
     "step": 2,
@@ -1551,7 +1551,7 @@ window.KANJI_STUDY_DATA = (window.KANJI_STUDY_DATA || []).concat(
     "kanji": "太",
     "word": "太い",
     "reading": "ふとい",
-    "example": "この本では、太い字が勉強する漢字です。"
+    "example": "太い字で名前を書いてください。"
   },
   {
     "step": 2,
@@ -2535,7 +2535,7 @@ window.KANJI_STUDY_DATA = (window.KANJI_STUDY_DATA || []).concat(
     "kanji": "発",
     "word": "発見",
     "reading": "はっけん",
-    "example": "コロンブスはアメリカ大陸を発見しました。"
+    "example": "コロンブスの航海は、ヨーロッパ人によるアメリカ大陸の「発見」として知られている。"
   },
   {
     "step": 2,
