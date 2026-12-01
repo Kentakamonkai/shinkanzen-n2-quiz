@@ -1608,7 +1608,7 @@ window.N3_MANUAL_QUESTIONS = [
       "あったんだって",
       "どれも適切ではない"
     ],
-    "answer": 1,
+    "answer": 0,
     "reviewRequired": false,
     "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という."
   },
