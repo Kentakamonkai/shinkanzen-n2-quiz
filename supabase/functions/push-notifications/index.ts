@@ -47,7 +47,7 @@ Deno.serve(async (req: Request) => {
     const host = endpointUrl.hostname.toLowerCase();
     const trustedPushHost = host === "fcm.googleapis.com" ||
       host === "web.push.apple.com" ||
-      host === "updates.push.services.mozilla.com" ||
+      host === "updates.push.services.mozilla.com" || host === "push.services.mozilla.com" ||
       host.endsWith(".push.services.mozilla.com") ||
       host === "wns.windows.com" ||
       host.endsWith(".notify.windows.com");
@@ -56,7 +56,7 @@ Deno.serve(async (req: Request) => {
     }
     const { error } = await admin.from("web_push_subscriptions").upsert({
       user_id: authData.user.id,
-      endpoint: sub.endpoint,
+      endpoint: endpointUrl.href,
       p256dh: sub.keys.p256dh,
       auth: sub.keys.auth,
       updated_at: new Date().toISOString()
@@ -70,7 +70,7 @@ Deno.serve(async (req: Request) => {
     try { endpointUrl = new URL(String(body.endpoint || "")); } catch { return json({ error: "Invalid endpoint" }, 400); }
     const host = endpointUrl.hostname.toLowerCase();
     const trustedPushHost = host === "fcm.googleapis.com" || host === "web.push.apple.com" ||
-      host === "updates.push.services.mozilla.com" || host.endsWith(".push.services.mozilla.com") ||
+      host === "updates.push.services.mozilla.com" || host === "push.services.mozilla.com" || host.endsWith(".push.services.mozilla.com") ||
       host === "wns.windows.com" || host.endsWith(".notify.windows.com");
     if (endpointUrl.protocol !== "https:" || !trustedPushHost) return json({ error: "Invalid endpoint" }, 400);
     const endpoint = endpointUrl.href;
@@ -92,8 +92,8 @@ Deno.serve(async (req: Request) => {
     }
     const vapidPublic = Deno.env.get("VAPID_PUBLIC_KEY");
     const vapidPrivate = Deno.env.get("VAPID_PRIVATE_KEY");
-    const vapidSubject = Deno.env.get("VAPID_SUBJECT") || "mailto:admin@example.com";
-    if (!vapidPublic || !vapidPrivate) return json({ error: "VAPID keys are not configured" }, 503);
+    const vapidSubject = Deno.env.get("VAPID_SUBJECT");
+    if (!vapidPublic || !vapidPrivate || !vapidSubject || !/^(mailto:|https:\\/\\/)/i.test(vapidSubject)) return json({ error: "VAPID keys or subject are not configured" }, 503);
     webpush.setVapidDetails(vapidSubject, vapidPublic, vapidPrivate);
 
     const { data: subscriptions, error } = await admin.from("web_push_subscriptions")
