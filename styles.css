@@ -2474,3 +2474,8 @@ body.n2-quiz-clean #result-restart{display:none!important;}
 @keyframes panda-bubble-snap{0%{opacity:0;transform:scale(.2) translateX(-24px)}65%{opacity:1;transform:scale(1.16) translateX(3px)}100%{opacity:1;transform:scale(1) translateX(0)}}
 @keyframes panda-screen-shake{0%,100%{transform:translateX(0)}12%,36%,60%,84%{transform:translateX(-5px)}24%,48%,72%{transform:translateX(5px)}}
 @media(prefers-reduced-motion:reduce){.admin-panda-surprise.panda-jumpscare,.admin-panda-surprise.panda-jumpscare img,.admin-panda-surprise.panda-jumpscare span,.admin-login-panel.panda-shake{animation:none!important}}
+
+.settings-notifications-field{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;max-width:420px;min-height:46px;padding:12px 14px;border:1px solid #dce5f1;border-radius:12px;background:rgba(255,255,255,.55)}
+.settings-notifications-field span{font-size:13px;line-height:1.4}
+.settings-notifications-field input[type="checkbox"]{width:20px;height:20px;min-width:20px;max-width:none;margin:0;accent-color:#315bd6}
+body[data-theme="night"] .settings-notifications-field{background:#111a2a;border-color:#46536b}
