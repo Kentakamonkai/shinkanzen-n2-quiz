@@ -1656,16 +1656,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "ことから présente un fait comme le point de départ d’une conclusion ou d’une mesure. L’augmentation des accidents de vélo a entraîné un renforcement des contrôles de police.",
     "explanations": {
-      "en": "ことから presents a fact as the basis for a conclusion or response.",
-      "vi": "ことから lấy một sự việc làm căn cứ cho kết luận hoặc hành động.",
-      "zh-CN": "ことから把事实作为结论或措施的依据。",
-      "zh-TW": "ことから將事實作為結論或措施的依據。",
-      "ko": "ことから는 사실을 결론이나 조치의 근거로 제시합니다.",
-      "es": "ことから presenta un hecho como base de una conclusión o medida.",
-      "it": "ことから usa un fatto come base per una conclusione o una misura.",
-      "ne": "ことから ले तथ्यलाई निष्कर्ष वा कदमको आधार बनाउँछ।",
-      "my": "ことから သည် အချက်အလက်တစ်ခုကို ဆုံးဖြတ်ချက် သို့မဟုတ် လုပ်ဆောင်ချက်၏ အခြေခံအဖြစ် ဖော်ပြသည်။",
-      "be": "ことから выкарыстоўвае факт як падставу для высновы або дзеяння."
+      "en": "ことから把事故增加这一事实作为加强警方取缔的依据。",
+      "vi": "ことから lấy việc tai nạn gia tăng làm căn cứ để siết chặt việc kiểm soát của cảnh sát.",
+      "zh-CN": "ことから以事故增加这一事实作为加强警方执法的依据。",
+      "zh-TW": "ことから以事故增加這項事實作為警方加強取締的依據。",
+      "ko": "ことから는 사고 증가를 경찰 단속 강화의 근거로 제시합니다.",
+      "es": "ことから presenta el aumento de accidentes como motivo para intensificar los controles policiales.",
+      "it": "ことから presenta l'aumento degli incidenti come motivo per intensificare i controlli di polizia.",
+      "ne": "ことから ले दुर्घटना बढेको तथ्यलाई प्रहरी जाँच कडा बनाउने आधारका रूपमा प्रस्तुत गर्छ।",
+      "my": "ことから သည် မတော်တဆမှုများလာခြင်းကို ရဲစစ်ဆေးမှုတင်းကျပ်စေသည့် အကြောင်းရင်းအဖြစ် ဖော်ပြသည်။",
+      "be": "ことから выкарыстоўвае рост аварый як падставу для ўзмацнення паліцэйскага кантролю。"
     }
   },
   {
@@ -1792,7 +1792,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "なら reprend une information ou une situation évoquée juste avant pour formuler une réaction. Si le collègue manque de temps pour prendre son train, l’autre propose de s’occuper du rangement à sa place."
+    "explanation": "なら reprend une information ou une situation évoquée juste avant pour formuler une réaction. Si le collègue manque de temps pour prendre son train, l’autre propose de s’occuper du rangement à sa place.",
+    "explanations": {
+      "en": "なら takes up the colleague's situation and responds with an offer: since there is no time before the train, the speaker will handle the cleanup.",
+      "vi": "なら tiếp nhận tình huống của đồng nghiệp để đáp lại: vì sắp lỡ tàu nên người kia sẽ dọn dẹp thay.",
+      "zh-CN": "なら承接同事刚才说的情况并作出回应：既然快赶不上新干线了，对方就主动帮忙收拾。",
+      "zh-TW": "なら承接同事剛才說的情況並作出回應：既然快趕不上新幹線了，對方就主動幫忙收拾。",
+      "ko": "なら는 동료가 말한 상황을 받아 대응합니다. 신칸센을 놓칠 것 같으니 정리는 대신 해 주겠다는 뜻입니다.",
+      "es": "なら retoma la situación del compañero: como puede perder el tren, la otra persona se ofrece a recoger en su lugar.",
+      "it": "なら riprende la situazione del collega: rischia di perdere il treno, quindi l'altro si offre di riordinare al suo posto.",
+      "ne": "なら ले सहकर्मीको अवस्थालाई लिएर प्रतिक्रिया दिन्छ: रेल छुट्न लागेकाले अर्को व्यक्तिले सरसफाइ गरिदिने प्रस्ताव गर्छ।",
+      "my": "なら သည် လုပ်ဖော်ကိုင်ဖက်၏ အခြေအနေကို လက်ခံတုံ့ပြန်သည်။ ရထားမီရန် အချိန်မရှိသဖြင့် အခြားသူက ရှင်းလင်းပေးမည်ဟု ပြောသည်။",
+      "be": "なら працягвае сітуацыю калегі: ён можа спазніцца на цягнік, таму суразмоўца прапануе прыбраць замест яго。"
+    }
   },
   {
     "id": "n3-manual-065",
@@ -2147,16 +2159,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "ことから permet de tirer une évolution ou un jugement à partir d’un fait. Le fait que Hiroshi ait été félicité pour son dessin semble être le point de départ de son intérêt pour le design.",
     "explanations": {
-      "en": "ことから presents a fact as the basis for a conclusion or response.",
-      "vi": "ことから lấy một sự việc làm căn cứ cho kết luận hoặc hành động.",
-      "zh-CN": "ことから把事实作为结论或措施的依据。",
-      "zh-TW": "ことから將事實作為結論或措施的依據。",
-      "ko": "ことから는 사실을 결론이나 조치의 근거로 제시합니다.",
-      "es": "ことから presenta un hecho como base de una conclusión o medida.",
-      "it": "ことから usa un fatto come base per una conclusione o una misura.",
-      "ne": "ことから ले तथ्यलाई निष्कर्ष वा कदमको आधार बनाउँछ।",
-      "my": "ことから သည် အချက်အလက်တစ်ခုကို ဆုံးဖြတ်ချက် သို့မဟုတ် လုပ်ဆောင်ချက်၏ အခြေခံအဖြစ် ဖော်ပြသည်။",
-      "be": "ことから выкарыстоўвае факт як падставу для высновы або дзеяння."
+      "en": "ことから把受到绘画称赞这一事实作为对设计产生兴趣的契机。",
+      "vi": "ことから lấy việc được khen về bức tranh làm khởi điểm cho sự quan tâm đến công việc thiết kế.",
+      "zh-CN": "ことから以画作受到称赞这一事实作为产生设计兴趣的契机。",
+      "zh-TW": "ことから以畫作受到稱讚這項事實作為產生設計興趣的契機。",
+      "ko": "ことから는 그림을 칭찬받은 일을 디자인에 관심을 갖게 된 계기로 제시합니다.",
+      "es": "ことから presenta los elogios al dibujo como el origen de su interés por el diseño.",
+      "it": "ことから presenta i complimenti ricevuti per il disegno come origine del suo interesse per il design.",
+      "ne": "ことから ले चित्रको प्रशंसा पाएको घटनालाई डिजाइनमा रुचि जागेको कारणका रूपमा देखाउँछ।",
+      "my": "ことから သည် ပန်းချီကို ချီးကျူးခံရခြင်းကို ဒီဇိုင်းအပေါ် စိတ်ဝင်စားလာသည့် အစအဖြစ် ဖော်ပြသည်။",
+      "be": "ことから паказвае пахвалу малюнку як пачатак цікавасці да дызайну。"
     }
   },
   {
@@ -2207,7 +2219,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "ので indique la raison de l’épargne. La personne met de l’argent de côté parce qu’elle souhaite acheter une moto."
+    "explanation": "ので indique la raison de l’épargne. La personne met de l’argent de côté parce qu’elle souhaite acheter une moto.",
+    "explanations": {
+      "en": "ので gives the reason for saving money: the person is putting money aside because they want to buy a motorcycle.",
+      "vi": "ので nêu lý do tiết kiệm tiền: người đó dành dụm vì muốn mua xe máy.",
+      "zh-CN": "ので说明存钱的原因：因为想买摩托车，所以正在攒钱。",
+      "zh-TW": "ので說明存錢的原因：因為想買機車，所以正在存錢。",
+      "ko": "ので는 저축하는 이유를 나타냅니다. 오토바이를 사고 싶어서 돈을 모으고 있습니다.",
+      "es": "ので expresa el motivo del ahorro: está guardando dinero porque quiere comprar una moto.",
+      "it": "ので indica il motivo del risparmio: sta mettendo da parte denaro perché vuole comprare una moto.",
+      "ne": "ので ले पैसा बचत गर्नुको कारण देखाउँछ: मोटरसाइकल किन्न चाहेकाले पैसा जम्मा गर्दैछ।",
+      "my": "ので သည် ငွေစုရသည့်အကြောင်းရင်းကို ဖော်ပြသည်။ မော်တော်ဆိုင်ကယ်ဝယ်ချင်သောကြောင့် ငွေစုနေသည်။",
+      "be": "ので паказвае прычыну зберажэння грошай: чалавек збірае грошы, бо хоча купіць матацыкл。"
+    }
   },
   {
     "id": "n3-manual-079",
@@ -2320,16 +2344,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "では introduit la source de l’information : selon les explications du professeur, le mot ズボン vient du français. La proposition qui suit rapporte le contenu de cette explication.",
     "explanations": {
-      "en": "では introduces the source of information: according to the teacher's explanation.",
-      "vi": "では nêu nguồn thông tin: theo lời giải thích của giáo viên.",
-      "zh-CN": "では引出信息来源：根据老师的说明。",
-      "zh-TW": "では引出資訊來源：根據老師的說明。",
-      "ko": "では는 정보의 출처를 나타냅니다. 선생님의 설명에 따르면 그렇다는 뜻입니다.",
-      "es": "では introduce la fuente de información: según la explicación del profesor.",
-      "it": "では introduce la fonte dell'informazione: secondo la spiegazione dell'insegnante.",
-      "ne": "では ले जानकारीको स्रोत देखाउँछ: शिक्षकको व्याख्याअनुसार।",
-      "my": "では သည် သတင်းအချက်အလက်၏ အရင်းအမြစ်ကို ဖော်ပြသည်။ ဆရာ၏ရှင်းပြချက်အရ။",
-      "be": "では паказвае крыніцу інфармацыі: паводле тлумачэння настаўніка."
+      "en": "では引出信息来源：根据老师的说明，ズボン一词来自法语。",
+      "vi": "では nêu nguồn thông tin: theo lời giải thích của giáo viên, từ ズボン bắt nguồn từ tiếng Pháp.",
+      "zh-CN": "では引出信息来源：根据老师的说明，ズボン一词来自法语。",
+      "zh-TW": "では引出資訊來源：根據老師的說明，ズボン一詞來自法語。",
+      "ko": "では는 정보의 출처를 나타냅니다. 선생님의 설명에 따르면 ズボン은 프랑스어에서 온 말입니다.",
+      "es": "では introduce la fuente: según el profesor, la palabra ズボン procede del francés.",
+      "it": "では introduce la fonte: secondo l'insegnante, la parola ズボン deriva dal francese.",
+      "ne": "では ले जानकारीको स्रोत देखाउँछ: शिक्षकका अनुसार ズボン शब्द फ्रेन्चबाट आएको हो।",
+      "my": "では သည် သတင်းအရင်းအမြစ်ကို ဖော်ပြသည်။ ဆရာ၏အဆိုအရ ズボン သည် ပြင်သစ်ဘာသာမှ ဆင်းသက်လာသည်။",
+      "be": "では паказвае крыніцу інфармацыі: паводле настаўніка, слова ズボン паходзіць з французскай мовы。"
     }
   },
   {
@@ -2350,16 +2374,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "によると sert à citer la source d’une information. Le locuteur rapporte ce qu’il a lu dans le journal du matin au sujet de la mise en vente d’un nouveau médicament contre la douleur.",
     "explanations": {
-      "en": "によると cites a source of information, such as the morning newspaper.",
-      "vi": "によると dẫn nguồn thông tin, chẳng hạn báo buổi sáng.",
-      "zh-CN": "によると引用信息来源，例如早报。",
-      "zh-TW": "によると引用資訊來源，例如早報。",
-      "ko": "によると는 신문 등 정보의 출처를 인용합니다.",
-      "es": "によると cita una fuente, como el periódico de la mañana.",
-      "it": "によると cita una fonte, come il giornale del mattino.",
-      "ne": "によると ले स्रोत उद्धृत गर्छ, जस्तै बिहानको अखबार।",
-      "my": "によると သည် မနက်ခင်းသတင်းစာကဲ့သို့ အရင်းအမြစ်ကို ကိုးကားသည်။",
-      "be": "によると спасылаецца на крыніцу, напрыклад ранішнюю газету."
+      "en": "によると引用早报作为消息来源，转述新止痛药即将上市的消息。",
+      "vi": "によると trích dẫn báo buổi sáng làm nguồn tin về loại thuốc giảm đau mới sắp được bán.",
+      "zh-CN": "によると引用早报作为消息来源，转述新止痛药即将上市的消息。",
+      "zh-TW": "によると引用早報作為消息來源，轉述新止痛藥即將上市的消息。",
+      "ko": "によると는 아침 신문을 정보의 출처로 인용해 새 진통제가 출시된다는 소식을 전합니다.",
+      "es": "によると cita el periódico matutino como fuente de la noticia sobre un nuevo analgésico.",
+      "it": "によると cita il giornale del mattino come fonte della notizia su un nuovo antidolorifico.",
+      "ne": "によると ले बिहानको अखबारलाई स्रोत मानेर नयाँ दुखाइ कम गर्ने औषधि बजारमा आउने खबर सुनाउँछ।",
+      "my": "によると သည် မနက်ခင်းသတင်းစာကို သတင်းရင်းမြစ်အဖြစ် ကိုးကားပြီး နာကျင်မှုသက်သာဆေးအသစ် ထွက်မည့်အကြောင်း ပြောသည်။",
+      "be": "によると спасылаецца на ранішнюю газету як на крыніцу навіны пра новы абязбольвальны прэпарат。"
     }
   },
   {
@@ -2458,16 +2482,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "って est la forme orale familière de と pour rapporter des paroles ou une information. A annonce familièrement qu’il fera chaud demain ; B réagit à cette nouvelle.",
     "explanations": {
-      "en": "って is the casual spoken form of と when quoting information.",
-      "vi": "って là cách nói thân mật của と khi trích dẫn lời nói hoặc thông tin.",
-      "zh-CN": "って是引用时 と 的口语形式。",
-      "zh-TW": "って是引用時 と 的口語形式。",
-      "ko": "って는 인용을 나타내는 と의 구어체입니다.",
-      "es": "って es la forma coloquial de と para citar información.",
-      "it": "って è la forma colloquiale di と per citare informazioni.",
-      "ne": "って ले と को बोलचालको उद्धरण रूप जनाउँछ।",
-      "my": "って သည် ကိုးကားရာတွင် သုံးသော と ၏ စကားပြောပုံစံဖြစ်သည်။",
-      "be": "って — размоўная форма と для цытавання інфармацыі."
+      "en": "って是と在口语中的形式，用于转述明天会很热的消息。",
+      "vi": "って là dạng khẩu ngữ của と, dùng để thuật lại thông tin rằng ngày mai trời sẽ nóng.",
+      "zh-CN": "って是と的口语形式，用于转述明天会很热的消息。",
+      "zh-TW": "って是と的口語形式，用來轉述明天會很熱的消息。",
+      "ko": "って는 と의 구어체로, 내일 덥다는 정보를 전달합니다.",
+      "es": "って es la forma coloquial de と para transmitir que mañana hará calor.",
+      "it": "って è la forma colloquiale di と per riferire che domani farà caldo.",
+      "ne": "って ले と को बोलचालको रूपमा भोलि गर्मी हुने जानकारी सुनाउँछ।",
+      "my": "って သည် と ၏ စကားပြောပုံစံဖြစ်ပြီး မနက်ဖြန် ပူမည့်အကြောင်း ပြန်ပြောသည်။",
+      "be": "って — размоўная форма と, якая перадае паведамленне, што заўтра будзе горача。"
     }
   },
   {
@@ -2488,16 +2512,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "という, après une proposition au passé, rapporte une information dans un style relativement écrit. La phrase transmet l’idée qu’une coutume inhabituelle existait autrefois dans cette région.",
     "explanations": {
-      "en": "という reports information in a relatively written or neutral style.",
-      "vi": "という thuật lại thông tin theo văn phong tương đối viết hoặc trung tính.",
-      "zh-CN": "という以较书面或中性的方式转述信息。",
-      "zh-TW": "という以較書面或中性的方式轉述資訊。",
-      "ko": "という는 비교적 문어적이거나 중립적인 방식으로 정보를 전달합니다.",
-      "es": "という transmite información en un estilo relativamente escrito o neutro.",
-      "it": "という riporta informazioni in stile relativamente scritto o neutro.",
-      "ne": "という ले लिखित वा तटस्थ शैलीमा जानकारी सुनाउँछ।",
-      "my": "という သည် စာရေးဟန် သို့မဟုတ် ကြားနေဟန်ဖြင့် သတင်းကို ပြန်ပြောသည်။",
-      "be": "という перадае інфармацыю ў адносна пісьмовым або нейтральным стылі."
+      "en": "という以较中性的方式转述过去曾有这种习俗的消息。",
+      "vi": "という thuật lại thông tin theo cách tương đối trung tính: ngày xưa vùng này từng có tập tục lạ.",
+      "zh-CN": "という以较中性的方式转述过去曾有这种习俗的消息。",
+      "zh-TW": "という以較中性的方式轉述過去曾有這種習俗的消息。",
+      "ko": "という는 과거 이 지역에 특이한 관습이 있었다는 정보를 중립적으로 전달합니다.",
+      "es": "という transmite de forma neutra que antiguamente existía una costumbre peculiar en la región.",
+      "it": "という riporta in modo neutro che un tempo nella regione esisteva un'usanza insolita.",
+      "ne": "という ले यस क्षेत्रमा पहिले अनौठो चलन थियो भन्ने जानकारी तटस्थ रूपमा सुनाउँछ।",
+      "my": "という သည် ယခင်က ဤဒေသတွင် ထူးခြားသောဓလေ့ရှိခဲ့ကြောင်း ကြားနေဟန်ဖြင့် ပြန်ပြောသည်။",
+      "be": "という нейтральна перадае звестку, што раней у рэгіёне існаваў незвычайны звычай。"
     }
   },
   {
@@ -2518,16 +2542,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "だろう exprime une prévision ou une supposition. という rapporte cette prévision : on dit que le prix des terrains dans la région ne devrait pas beaucoup augmenter à l’avenir.",
     "explanations": {
-      "en": "だろう expresses a prediction; という reports that prediction.",
-      "vi": "だろう nêu dự đoán; という thuật lại dự đoán đó.",
-      "zh-CN": "だろう表示预测；という转述这一预测。",
-      "zh-TW": "だろう表示預測；という轉述這項預測。",
-      "ko": "だろう는 예측을 나타내고 という는 그 예측을 전달합니다.",
-      "es": "だろう expresa una previsión; という la transmite.",
-      "it": "だろう esprime una previsione; という la riferisce.",
-      "ne": "だろう ले अनुमान जनाउँछ र という ले त्यो अनुमान सुनाउँछ।",
-      "my": "だろう သည် ခန့်မှန်းချက်ကို ဖော်ပြပြီး という သည် ထိုခန့်မှန်းချက်ကို ပြန်တင်ပြသည်။",
-      "be": "だろう выражае прагноз, а という перадае гэты прагноз."
+      "en": "だろう表示对未来地价的推测，という转述这一预测。",
+      "vi": "だろう diễn tả dự đoán về giá đất trong tương lai; という thuật lại dự đoán đó.",
+      "zh-CN": "だろう表示对未来地价的推测，という转述这一预测。",
+      "zh-TW": "だろう表示對未來地價的推測，という轉述這項預測。",
+      "ko": "だろう는 앞으로의 땅값에 대한 예상을 나타내고 という는 그 예상을 전달합니다.",
+      "es": "だろう expresa una previsión sobre el precio futuro del suelo; という la transmite.",
+      "it": "だろう esprime una previsione sul prezzo futuro dei terreni; という la riferisce.",
+      "ne": "だろう ले भविष्यको जग्गा मूल्यबारे अनुमान जनाउँछ र という ले त्यो अनुमान सुनाउँछ।",
+      "my": "だろう သည် အနာဂတ်မြေဈေးနှုန်းကို ခန့်မှန်းပြီး という သည် ထိုခန့်မှန်းချက်ကို ပြန်ပြောသည်။",
+      "be": "だろう выражае прагноз будучага кошту зямлі, а という перадае гэты прагноз。"
     }
   },
   {
@@ -2789,16 +2813,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "という rapporte ici le contenu de l’article dans un style plutôt écrit : l’article indique que le patineur Aoki a remporté la compétition. んだって serait plus conversationnel et とか plus vague.",
     "explanations": {
-      "en": "という reports the article's content in a relatively written style.",
-      "vi": "という thuật lại nội dung bài báo theo văn phong viết.",
-      "zh-CN": "という以较书面的方式转述文章内容。",
-      "zh-TW": "という以較書面的方式轉述文章內容。",
-      "ko": "という는 기사의 내용을 비교적 문어체로 전달합니다.",
-      "es": "という transmite el contenido del artículo en estilo escrito.",
-      "it": "という riporta il contenuto dell'articolo in stile scritto.",
-      "ne": "という ले लेखको सामग्री लिखित शैलीमा सुनाउँछ।",
-      "my": "という သည် ဆောင်းပါးပါအကြောင်းအရာကို စာရေးဟန်ဖြင့် ပြန်ဖော်ပြသည်။",
-      "be": "という перадае змест артыкула ў пісьмовым стылі."
+      "en": "という以较书面的方式转述文章内容：青木选手赢得了滑冰比赛。",
+      "vi": "という thuật lại nội dung bài báo theo văn phong viết: vận động viên Aoki đã vô địch giải trượt băng.",
+      "zh-CN": "という以较书面的方式转述文章内容：青木选手赢得了滑冰比赛。",
+      "zh-TW": "という以較書面的方式轉述文章內容：青木選手贏得了滑冰比賽。",
+      "ko": "という는 기사의 내용을 문어체로 전달합니다. 아오키 선수가 스케이트 대회에서 우승했다는 내용입니다.",
+      "es": "という transmite el contenido del artículo en estilo escrito: Aoki ganó la competición de patinaje.",
+      "it": "という riporta in stile scritto il contenuto dell'articolo: Aoki ha vinto la gara di pattinaggio.",
+      "ne": "という ले लेखको सामग्री लिखित शैलीमा सुनाउँछ: आओकी खेलाडीले स्केट प्रतियोगिता जिते।",
+      "my": "という သည် ဆောင်းပါးပါအကြောင်းအရာကို စာရေးဟန်ဖြင့် ပြန်ပြောသည်။ အာအိုကီသည် စကိတ်ပြိုင်ပွဲတွင် အနိုင်ရခဲ့သည်။",
+      "be": "という перадае змест артыкула ў пісьмовым стылі: спартсмен Аокі перамог у спаборніцтве па канькабежным спорце。"
     }
   },
   {
