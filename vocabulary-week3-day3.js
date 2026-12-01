@@ -4,11 +4,11 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "id": "w3d3_001",
     "week": 3,
     "day": 3,
-    "term": "目をにらむ",
+    "term": "相手をにらむ",
     "kind": "blank",
-    "prompt": "彼は相手を怒った表情でじっと（　　　）いた。",
+    "prompt": "彼は怒った表情で相手をじっと（　　　）いた。",
     "choices": [
-      "目をにらんで",
+      "にらんで",
       "部屋をのぞいて",
       "耳元でささやいて",
       "頭をかいて"
