@@ -36,7 +36,7 @@ npx supabase link --project-ref zrrglzpbuyujvqgvtvah
 npx supabase secrets set VAPID_PUBLIC_KEY="YOUR_VAPID_PUBLIC_KEY" VAPID_PRIVATE_KEY="YOUR_VAPID_PRIVATE_KEY" VAPID_SUBJECT="mailto:YOUR_REAL_CONTACT_EMAIL" PUSH_ADMIN_TOKEN="YOUR_RANDOM_ADMIN_TOKEN"
 ```
 
-Supabase provides `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to Edge Functions automatically. Never expose the service-role key.
+Supabase injects the project URL and server-side secret/service-role API key into Edge Functions automatically. The function supports both the legacy `SUPABASE_SERVICE_ROLE_KEY` variable and the newer `SUPABASE_SECRET_KEYS` map. Never expose a service-role or secret key.
 
 ## 4. Deploy the Edge Function
 
