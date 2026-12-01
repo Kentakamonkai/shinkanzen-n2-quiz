@@ -209,6 +209,12 @@
     getPlayerNicknames: getPlayerNicknames,
     getPlayerStats: getPlayerStats,
     reportQuestion: reportQuestion,
-    getQuestionReports: getQuestionReports
+    getQuestionReports: getQuestionReports,
+    invokePush: async function (action, payload) {
+      await ensureIdentity();
+      const response = await getClient().functions.invoke("push-notifications", { body: Object.assign({ action: action }, payload || {}) });
+      if (response.error) throw response.error;
+      return response.data;
+    }
   };
 })();
