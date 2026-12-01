@@ -185,5 +185,12 @@ window.N3_QUIZ_DATA = (() => {
     });
   }
   questions.push(...(window.N3_MANUAL_QUESTIONS||[]));
-  return {blocks,questions};
+  const seenQuestions=new Set();
+  const uniqueQuestions=questions.filter(q=>{
+    const key=JSON.stringify([q.prompt,q.choices,q.answer]);
+    if(seenQuestions.has(key))return false;
+    seenQuestions.add(key);
+    return true;
+  });
+  return {blocks,questions:uniqueQuestions};
 })();
