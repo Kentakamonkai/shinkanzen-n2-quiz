@@ -54,21 +54,21 @@ window.N3_QUIZ_DATA = (() => {
     ],variants:[["一人で全部食べる","少し残す"],["毎日徹夜する","早く寝る"],["高い物を買う","必要な物だけ買う"]]},
     "4": {title:"Chapitre 4 · ～とは違って",points:["～に対して","～反面","～一方で","～というより","～かわりに"],templates:[
       ["兄が外で遊ぶの（　）、弟は家で本を読む。",["に対して","反面","というより","かわりに"],0,"に対して oppose clairement deux personnes ou deux situations."],
-      ["父は料理が得意なの（　）、母は料理が苦手だ。",["に対して","反面","一方で","というより"],0,"On met deux profils en contraste."],
+      ["{{A}}は料理が得意なの（　）、{{B}}は料理が苦手だ。",["に対して","反面","一方で","というより"],0,"On met deux profils en contraste."],
       ["この仕事は給料が高い（　）、休みが少ない。",["反面","に対して","というより","かわりに"],0,"反面 présente deux aspects opposés d’une même chose."],
       ["都会は便利な（　）、生活費が高い。",["反面","に対して","というより","ついでに"],0,"Un avantage est accompagné d’un inconvénient."],
       ["彼女は教師をする（　）、作家としても活動している。",["一方で","に対して","というより","くらいなら"],0,"一方で présente une autre facette ou une activité parallèle."],
       ["仕事を進める（　）、後輩の相談にも乗っている。",["一方で","反面","に対して","ほど"],0,"Deux actions ou facettes coexistent."],
-      ["この町は観光地というより、静かな住宅街だ。",["というより","に対して","反面","かわりに"],0,"というより corrige la formulation précédente."],
+      ["この町は観光地（　）、静かな住宅街だ。",["というより","に対して","反面","かわりに"],0,"というより corrige la formulation précédente."],
       ["この店はレストラン（　）、カフェに近い。",["というより","反面","かわりに","に対して"],0,"On propose une formulation plus appropriée."],
       ["私は家で料理をする（　）、友人は外食することが多い。",["一方で","反面","というより","くらいなら"],0,"一方で présente deux situations ou activités en parallèle."],
       ["彼が料理を作る（　）、私は皿を洗った。",["かわりに","というより","反面","に対して"],0,"かわりに indique ici un échange ou une répartition des tâches."],
-      ["父は外で働く（　）、母は家で働いている。",["のに対して","反面","一方で","かわりに"],0,"のに対して oppose clairement deux situations."],
+      ["{{A}}は外で働く（　）、{{B}}は家で働いている。",["のに対して","反面","一方で","かわりに"],0,"のに対して oppose clairement deux situations."],
       ["都会の生活は便利な（　）、生活費が高い。",["反面","に対して","というより","ついでに"],0,"反面 présente deux aspects opposés d’une même chose."],
       ["彼は会社で働く（　）、大学院で研究もしている。",["一方で","反面","に対して","くらいなら"],0,"一方で présente deux activités ou facettes coexistantes."],
       ["彼は怒っている（　）、悲しんでいるようだ。",["というより","反面","一方で","かわりに"],0,"というより corrige la formulation précédente."],
       ["車で行く（　）、電車で行きましょう。",["かわりに","反面","に対して","というより"],0,"かわりに indique qu’on choisit une action à la place d’une autre."],
-    ],variants:[["姉","弟"],["都会","田舎"],["料理","掃除"]]},
+    ],variants:[["父","母"],["兄","弟"],["姉","妹"]]},
     "5": {title:"Chapitre 5 · ～だから",points:["～ため","～によって","～から・ことから","～おかげ・せい","～のだから"],templates:[
       ["事故の（　）、道路が通行止めになった。",["ため","おかげ","せい","のだから"],0,"ため exprime une cause dans un registre plutôt formel."],
       ["工事の（　）、この道は通れません。",["ため","ことから","おかげ","せい"],0,"名詞 + のため : cause."],
@@ -178,8 +178,8 @@ window.N3_QUIZ_DATA = (() => {
       for(let v=0;v<3;v++){
         const replacement=variants[v%variants.length];
         let prompt=t[0].replaceAll("{{A}}",replacement[0]).replaceAll("{{B}}",replacement[1]);
-        if(v===1)prompt=prompt.replaceAll("彼女","田中さん").replaceAll("彼","山田さん").replaceAll("母","父").replaceAll("先生","山田先生").replaceAll("昨日","先週").replaceAll("今日","今週").replaceAll("駅","空港").replaceAll("日本","フランス").replaceAll("この","その");
-        if(v===2)prompt=prompt.replaceAll("彼女","妹").replaceAll("彼","弟").replaceAll("母","姉").replaceAll("先生","友人").replaceAll("昨日","先月").replaceAll("今日","先週").replaceAll("駅","会社").replaceAll("日本","イタリア").replaceAll("この","あの");
+        if(v===1)prompt=prompt.replaceAll("彼女","田中さん").replaceAll("彼","山田さん").replaceAll("母",block==="4"?"母":"父").replaceAll("先生","山田先生").replaceAll("昨日","先週").replaceAll("今日","今週").replaceAll("駅","空港").replaceAll("日本","フランス").replaceAll("この","その");
+        if(v===2)prompt=prompt.replaceAll("彼女","妹").replaceAll("彼","弟").replaceAll("母",block==="4"?"母":"姉").replaceAll("先生","友人").replaceAll("昨日","先月").replaceAll("今日","最近").replaceAll("駅","病院").replaceAll("日本","イタリア").replaceAll("この","あの");
         questions.push({id:"n3-"+block+"-new-"+String(index*3+v+1).padStart(2,"0"),block,source:"new",prompt,choices:t[1].slice(),answer:t[2],explanation:t[3]});
       }
     });
