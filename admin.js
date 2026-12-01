@@ -75,4 +75,20 @@ document.querySelectorAll(".admin-menu a").forEach(link=>link.addEventListener("
 $("admin-refresh")?.addEventListener("click",refresh);
 $("admin-lock")?.addEventListener("click",lock);
 $("admin-back")?.addEventListener("click",()=>{lock();show("dashboard");});
+$("admin-push-form")?.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const result=$("admin-push-result"),button=$("admin-push-send");
+ if(!unlocked){result.textContent="Déverrouille d’abord l’Admin.";return;}
+ const title=$("admin-push-title").value.trim(),body=$("admin-push-body").value.trim(),adminToken=$("admin-push-token").value;
+ if(!title||!body||!adminToken){result.textContent="Complète les trois champs.";return;}
+ button.disabled=true;button.textContent="Envoi en cours…";result.textContent="";
+ try{
+  const response=await window.collectiveSync.invokePush("send",{title,body,adminToken});
+  result.textContent="Envoi terminé : "+Number(response.sent||0)+" envoyé(s), "+Number(response.failed||0)+" échec(s), "+Number(response.removed||0)+" abonnement(s) expiré(s) supprimé(s).";
+  $("admin-push-token").value="";
+  if(response.sent>0){$("admin-push-title").value="";$("admin-push-body").value="";}
+ }catch(error){
+  result.textContent="Échec de l’envoi : "+(error?.message||"service indisponible")+". Vérifie les secrets et le déploiement Supabase.";
+ }finally{button.disabled=false;button.textContent="Envoyer l’annonce maintenant";}
+});
 })();
