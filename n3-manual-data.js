@@ -296,7 +296,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "思うとおり significa «come si desidera». La vita non va sempre come l’avevamo immaginata.",
       "ne": "思うとおり को अर्थ “आफूले चाहेअनुसार” हो। जीवन सधैँ कल्पना गरेजस्तै हुँदैन।",
       "my": "思うとおり သည် “မိမိဆန္ဒအတိုင်း” ဟု အဓိပ္ပာယ်ရသည်။ ဘဝသည် အမြဲတမ်း စိတ်ကူးထားသည့်အတိုင်း မဖြစ်ပါ။",
-      "be": "思うとおり азначае «як хочаш / як думаеш». Жыццё не заўсёды складваецца так, як мы ўяўлялі."
+      "be": "思うとおり азначае «як хочаш / як думаеш». Жыццё не заўсёды складваецца так, як мы ўяўлялі.",
+      "en": "思うとおり is a fixed expression meaning “as one wishes” or “as one thinks.” The sentence says that life does not always unfold as we imagined."
     }
   },
   {
@@ -325,7 +326,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "とおり significa «proprio come». Il disegno mostra che trent’anni fa questa zona era campagna.",
       "ne": "とおり को अर्थ “अनुसार” हो। चित्रअनुसार तीस वर्षअघि यो ठाउँ खेत थियो।",
       "my": "とおり သည် “အတိုင်း” ဟု အဓိပ္ပာယ်ရသည်။ ပုံအရ လွန်ခဲ့သော နှစ် ၃၀ က ဤနေရာသည် လယ်ကွင်းဖြစ်သည်။",
-      "be": "とおり азначае «згодна з». Малюнак паказвае, што трыццаць гадоў таму тут былі палі."
+      "be": "とおり азначае «згодна з». Малюнак паказвае, што трыццаць гадоў таму тут былі палі.",
+      "en": "とおり means “as” or “in accordance with.” この絵のとおり introduces what the picture shows: this area was farmland thirty years ago."
     }
   },
   {
@@ -354,7 +356,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "によって indica una variazione in base a un fattore. Il nome dell’insetto cambia da una regione all’altra.",
       "ne": "によって ले कुनै कारणअनुसार फरक पर्ने कुरा जनाउँछ। यो किराको नाम ठाउँअनुसार फरक हुन्छ।",
       "my": "によって သည် အချက်တစ်ခုအပေါ် မူတည်၍ ကွဲပြားမှုကို ဖော်ပြသည်။ ဤပိုးကောင်၏ အမည်သည် ဒေသအလိုက် ကွဲပြားသည်။",
-      "be": "によって паказвае адрозненні ў залежнасці ад фактару. Назва гэтай казуркі адрозніваецца ў розных рэгіёнах."
+      "be": "によって паказвае адрозненні ў залежнасці ад фактару. Назва гэтай казуркі адрозніваецца ў розных рэгіёнах.",
+      "en": "によって indicates variation depending on a factor. The name of this insect differs from one region to another."
     }
   },
   {
@@ -383,7 +386,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "所によっては significa «in alcuni luoghi». Potrebbe piovere in alcune località, non ovunque.",
       "ne": "所によっては को अर्थ “केही ठाउँमा” हो। सबै ठाउँमा होइन, केही स्थानमा पानी पर्न सक्छ।",
       "my": "所によっては သည် “အချို့နေရာများတွင်” ဟု ဆိုလိုသည်။ နေရာအချို့တွင် မိုးရွာနိုင်သည်။",
-      "be": "所によっては азначае «у некаторых месцах». Дождж магчымы ў асобных мясцовасцях, а не паўсюль."
+      "be": "所によっては азначае «у некаторых месцах». Дождж магчымы ў асобных мясцовасцях, а не паўсюль.",
+      "en": "所によっては means “in some places.” The sentence does not predict rain everywhere, only that it may rain in certain locations."
     }
   },
   {
@@ -412,7 +416,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "たびに significa «ogni volta». Lei arriva in ritardo a ogni appuntamento.",
       "ne": "たびに को अर्थ “हरेक पटक” हो। उनी प्रत्येक भेटघाटमा ढिलो आउँछिन्।",
       "my": "たびに သည် “အကြိမ်တိုင်း” ဟု ဆိုလိုသည်။ သူမသည် ချိန်းတွေ့တိုင်း နောက်ကျသည်။",
-      "be": "たびに азначае «кожны раз». Яна спазняецца на кожнае спатканне."
+      "be": "たびに азначае «кожны раз». Яна спазняецца на кожнае спатканне.",
+      "en": "Noun + たびに means “every time.” 遅れてくる describes a repeated habit: she arrives late for every date."
     }
   },
   {
@@ -441,7 +446,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "見れば見るほど significa «più si guarda, più…». Il quadro sembra autentico sempre di più, anche se non lo è.",
       "ne": "見れば見るほど को अर्थ “जति हेर्‍यो उति…” हो। चित्र वास्तविक नभए पनि हेर्दै जाँदा वास्तविकजस्तै देखिन्छ।",
       "my": "見れば見るほど သည် “ကြည့်လေလေ ပို၍…” ဟု ဆိုလိုသည်။ ပန်းချီကားသည် အစစ်မဟုတ်သော်လည်း ကြည့်လေလေ အစစ်နှင့် ပိုတူသည်။",
-      "be": "見れば見るほど азначае «чым больш глядзіш, тым…». Карціна здаецца ўсё больш сапраўднай, хоць гэта не так."
+      "be": "見れば見るほど азначае «чым больш глядзіш, тым…». Карціна здаецца ўсё больш сапраўднай, хоць гэта не так.",
+      "en": "見れば見るほど means “the more one looks, the more…” The painting looks increasingly authentic the longer one observes it, even though it is not genuine."
     }
   },
   {
@@ -470,7 +476,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "～なら～ほど esprime una proporzione: più il sashimi è fresco, più è buono.",
       "ne": "～なら～ほど ले समानुपातिक वृद्धि जनाउँछ: साशिमी जति ताजा, उति स्वादिलो।",
       "my": "～なら～ほど သည် အချိုးကျ တိုးလာမှုကို ဖော်ပြသည်။ ဆာရှိမိသည် လတ်ဆတ်လေလေ ပိုအရသာရှိလေလေ ဖြစ်သည်။",
-      "be": "～なら～ほど выражае прапарцыянальную залежнасць: чым свежэйшыя сасімі, тым яны смачнейшыя."
+      "be": "～なら～ほど выражае прапарцыянальную залежнасць: чым свежэйшыя сасімі, тым яны смачнейшыя.",
+      "en": "～なら～ほど expresses a proportional relationship: the fresher the sashimi is, the better it tastes. 新鮮なら repeats the same quality before 新鮮なほど."
     }
   },
   {
@@ -499,7 +506,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "ながら collega due azioni simultanee dello stesso soggetto. Kān suona il piano mentre canta; たびに indica ripetizione e ついでに un’attività aggiuntiva.",
       "ne": "ながら ले एउटै व्यक्तिले एकै समयमा गर्ने दुई काम जोड्छ। Kān पियानो बजाउँदै गाउँछन्; たびに दोहोरिने घटना र ついでに अर्को काम जनाउँछ।",
       "my": "ながら သည် တူညီသောသူက တစ်ချိန်တည်း လုပ်သည့် အလုပ်နှစ်ခုကို ဆက်စပ်ပေးသည်။ Kān သည် စန္ဒရားတီးရင်း သီချင်းဆိုသည်။",
-      "be": "ながら злучае два адначасовыя дзеянні аднаго суб'екта. Кан грае на піяніна і спявае; たびに азначае паўтарэнне, а ついでに — дадатковую справу."
+      "be": "ながら злучае два адначасовыя дзеянні аднаго суб'екта. Кан грае на піяніна і спявае; たびに азначае паўтарэнне, а ついでに — дадатковую справу.",
+      "en": "ながら connects two simultaneous actions performed by the same subject. Kān plays the piano while singing; たびに would indicate repetition, while ついでに would indicate doing something additionally."
     }
   },
   {
@@ -528,7 +536,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "ついでに significa approfittare di un’attività per farne un’altra. Dopo la banca, passa dal fioraio.",
       "ne": "ついでに भनेको मुख्य कामको अवसरमा अर्को काम गर्नु हो। बैंक गएको मौका पारेर फूल पसलमा पनि गयो।",
       "my": "ついでに သည် အဓိကအလုပ်လုပ်ရင်း အခြားအလုပ်ကိုပါ လုပ်ခြင်းဖြစ်သည်။ ဘဏ်သွားပြီး ပန်းဆိုင်ကိုလည်း ဝင်ခဲ့သည်။",
-      "be": "ついでに азначае зрабіць нешта заадно з асноўнай справай. Пасля банка чалавек зайшоў у кветкавую краму."
+      "be": "ついでに азначае зрабіць нешта заадно з асноўнай справай. Пасля банка чалавек зайшоў у кветкавую краму.",
+      "en": "ついでに means taking the opportunity during a main activity to do something else. After going to the bank, the person also stops by the flower shop."
     }
   },
   {
@@ -836,7 +845,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "全部は食べられないほど indica una quantità così grande da non poter mangiare tutto. Alla festa c'erano troppi piatti per finirli tutti.",
       "ne": "全部は食べられないほど ले सबै खान नसकिने गरी धेरै भएको जनाउँछ। भोजमा धेरै परिकार भएकाले सबै खान सम्भव थिएन।",
       "my": "全部は食べられないほど သည် အားလုံး မစားနိုင်လောက်အောင် များပြားကြောင်း ဖော်ပြသည်။ ပါတီတွင် အစားအစာများလွန်းသဖြင့် အားလုံးကို မစားနိုင်ခဲ့ပါ။",
-      "be": "全部は食べられないほど азначае, што ежы было так шмат, што ўсё з'есці было немагчыма. На вечарыне было занадта шмат страў."
+      "be": "全部は食べられないほど азначае, што ежы было так шмат, што ўсё з'есці было немагчыма. На вечарыне было занадта шмат страў.",
+      "en": "全部は食べられないほど expresses such a large quantity that it is impossible to eat everything. There was so much food at the party that it could not all be finished."
     }
   },
   {
@@ -865,7 +875,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "ほど indica un grado estremo: la persona è così impegnata da non avere neppure il tempo di mangiare.",
       "ne": "ほど ले यहाँ अत्यन्त उच्च मात्रा जनाउँछ: खाना खाने समयसमेत नहुने गरी व्यस्त हुनु।",
       "my": "ほど သည် ဤနေရာတွင် အလွန်မြင့်မားသော အတိုင်းအတာကို ဖော်ပြသည်။ စားရန်အချိန်ပင် မရှိလောက်အောင် အလုပ်များနေသည်။",
-      "be": "ほど тут выражае надзвычай высокую ступень: чалавек настолькі заняты, што не мае нават часу паесці."
+      "be": "ほど тут выражае надзвычай высокую ступень: чалавек настолькі заняты, што не мае нават часу паесці.",
+      "en": "ほど indicates an extreme degree here: the person is so busy that they do not even have time to eat."
     }
   },
   {
@@ -894,7 +905,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "凍るかと思うくらい significa «faceva così freddo da sembrare che il corpo stesse per congelare». È una sensazione intensa, non un congelamento reale.",
       "ne": "凍るかと思うくらい को अर्थ शरीर जम्ला जस्तो लाग्ने गरी चिसो हुनु हो। यो तीव्र अनुभूति हो, साँच्चै जमेको होइन।",
       "my": "凍るかと思うくらい သည် ခန္ဓာကိုယ် အေးခဲတော့မည်ဟု ထင်ရလောက်အောင် အေးသည်ဟု ဆိုလိုသည်။ အမှန်တကယ် အေးခဲခြင်းမဟုတ်ပါ။",
-      "be": "凍るかと思うくらい азначае, што было так холадна, нібы цела вось-вось замерзне. Гэта моцнае адчуванне, а не сапраўднае замярзанне."
+      "be": "凍るかと思うくらい азначае, што было так холадна, нібы цела вось-вось замерзне. Гэта моцнае адчуванне, а не сапраўднае замярзанне.",
+      "en": "凍るかと思うくらい means “so cold that it felt as if one's body might freeze.” It describes an intense impression, not actual freezing."
     }
   },
   {
@@ -923,7 +935,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "ほど～はない esprime un superlativo soggettivo: niente è bello quanto i colori autunnali di Kyoto. ほかにない completa il confronto.",
       "ne": "ほど～はない ले व्यक्तिपरक उत्कृष्टता जनाउँछ: क्योटोको शरद ऋतुका पातभन्दा सुन्दर केही छैन। ほかにない ले तुलना पूरा गर्छ।",
       "my": "ほど～はない သည် ကိုယ်ပိုင်အမြင်အရ အမြင့်ဆုံးအဆင့်ကို ဖော်ပြသည်။ ကျိုတို၏ ဆောင်းဦးရွက်များထက် လှပသည့်အရာ မရှိဟု ဆိုလိုပြီး ほかにない က နှိုင်းယှဉ်မှုကို ပြည့်စုံစေသည်။",
-      "be": "ほど～はない выражае суб'ектыўную найвышэйшую ступень: няма нічога прыгажэйшага за восеньскае лісце ў Кіёта. ほかにない завяршае параўнанне."
+      "be": "ほど～はない выражае суб'ектыўную найвышэйшую ступень: няма нічога прыгажэйшага за восеньскае лісце ў Кіёта. ほかにない завяршае параўнанне.",
+      "en": "ほど～はない expresses a subjective superlative: nothing is as beautiful as Kyoto's autumn leaves. ほかにない completes the comparison."
     }
   },
   {
@@ -970,7 +983,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "～くらいなら confronta una situazione indesiderata con un'alternativa migliore. Piuttosto che fare un lavoro pesante, meglio mantenere l'attuale tenore di vita.",
       "ne": "～くらいなら ले मन नपर्ने अवस्थालाई राम्रो विकल्पसँग तुलना गर्छ। कठिन काम गर्नुभन्दा अहिलेको जीवनस्तरमै रहनु राम्रो।",
       "my": "～くらいなら သည် မလိုလားသော အခြေအနေနှင့် ပိုကောင်းသော ရွေးချယ်မှုကို နှိုင်းယှဉ်သည်။ ပင်ပန်းသောအလုပ်လုပ်မည့်အစား လက်ရှိဘဝအဆင့်အတန်းကို ထိန်းထားခြင်းက ပိုကောင်းသည်။",
-      "be": "～くらいなら параўноўвае непажаданую сітуацыю з лепшай альтэрнатывай. Лепш захаваць цяперашні ўзровень жыцця, чым займацца цяжкай працай."
+      "be": "～くらいなら параўноўвае непажаданую сітуацыю з лепшай альтэрнатывай. Лепш захаваць цяперашні ўзровень жыцця, чым займацца цяжкай працай.",
+      "en": "～くらいなら compares an undesirable situation with a preferable alternative. The speaker would rather accept their current standard of living than take a demanding job."
     }
   },
   {
@@ -999,7 +1013,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "～くらいなら confronta due possibilità. Meglio provare, anche rischiando di fallire, che non fare nulla e poi pentirsene.",
       "ne": "～くらいなら ले दुई सम्भावना तुलना गर्छ। केही नगरी पछुताउनुभन्दा असफल हुन सक्ने भए पनि प्रयास गर्नु राम्रो।",
       "my": "～くらいなら သည် ဖြစ်နိုင်ခြေနှစ်ခုကို နှိုင်းယှဉ်သည်။ ဘာမှမလုပ်ဘဲ နောင်တရမည့်အစား မအောင်မြင်နိုင်သော်လည်း ကြိုးစားခြင်းက ပိုကောင်းသည်။",
-      "be": "～くらいなら параўноўвае два варыянты. Лепш паспрабаваць, нават рызыкуючы няўдачай, чым нічога не рабіць і потым шкадаваць."
+      "be": "～くらいなら параўноўвае два варыянты. Лепш паспрабаваць, нават рызыкуючы няўдачай, чым нічога не рабіць і потым шкадаваць.",
+      "en": "～くらいなら compares two possibilities and recommends the better option. It is better to try, even at the risk of failure, than do nothing and regret it later."
     }
   },
   {
@@ -1028,7 +1043,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "～に限る dà il consiglio ritenuto migliore. Per trovare un buon ristorante in viaggio, la cosa migliore è chiedere alla gente del posto.",
       "ne": "～に限る ले सबैभन्दा राम्रो ठानिएको सल्लाह दिन्छ। यात्रामा राम्रो रेस्टुरेन्ट खोज्न स्थानीय मानिसलाई सोध्नु उत्तम हुन्छ।",
       "my": "～に限る သည် အကောင်းဆုံးဟု ယူဆသည့် အကြံပြုချက်ကို ပေးသည်။ ခရီးသွားရာတွင် ဆိုင်ကောင်းကို သိလိုပါက ဒေသခံများကို မေးခြင်းက အကောင်းဆုံးဖြစ်သည်။",
-      "be": "～に限る выкарыстоўваецца для парады, якую лічаць найлепшай. Каб знайсці добры рэстаран у падарожжы, лепш спытаць мясцовых жыхароў."
+      "be": "～に限る выкарыстоўваецца для парады, якую лічаць найлепшай. Каб знайсці добры рэстаран у падарожжы, лепш спытаць мясцовых жыхароў.",
+      "en": "～に限る gives what the speaker considers the best advice. To find a good restaurant while travelling, the best approach is to ask local people."
     }
   },
   {
@@ -1057,7 +1073,8 @@ window.N3_MANUAL_QUESTIONS = [
       "it": "～に限る esprime qui un consiglio personale: se non si riesce a dormire, si suggerisce il latte caldo. La frase non dimostra di per sé un effetto medico.",
       "ne": "～に限る ले यहाँ व्यक्तिगत सल्लाह जनाउँछ: निद्रा नलाग्दा तातो दूध पिउन सुझाव दिइएको छ। यसले आफैँ चिकित्सकीय प्रभाव प्रमाणित गर्दैन।",
       "my": "～に限る သည် ဤနေရာတွင် ကိုယ်ပိုင်အကြံပြုချက်ဖြစ်သည်။ အိပ်မပျော်ပါက နွေးသောနို့သောက်ရန် အကြံပြုထားခြင်းဖြစ်ပြီး ဆေးဘက်ဆိုင်ရာ အကျိုးသက်ရောက်မှုကို သက်သေမပြပါ။",
-      "be": "～に限る тут выражае асабістую параду: калі не спіцца, прапануецца цёплае малако. Сам выраз не даказвае медыцынскай эфектыўнасці."
+      "be": "～に限る тут выражае асабістую параду: калі не спіцца, прапануецца цёплае малако. Сам выраз не даказвае медыцынскай эфектыўнасці.",
+      "en": "～に限る expresses a personal recommendation here: warm milk is suggested when one cannot sleep. The sentence itself does not establish a medical effect."
     }
   },
   {
