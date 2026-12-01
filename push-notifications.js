@@ -76,7 +76,7 @@
     button.textContent=t("enable");
     if(!supported()) button.disabled=true;
     if(blocked()) status(t("blocked"));
-    else if(Notification.permission==="granted") status(t("notEnabled"));
+    else if("Notification" in window && Notification.permission==="granted") status(t("notEnabled"));
     toggle.addEventListener("change",event=>{
       try{localStorage.setItem(BLOCK_KEY,event.target.checked?"true":"false");}catch(_){}
       if(event.target.checked) disablePush();
