@@ -16,7 +16,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "忘れないうちに signifie « avant d’oublier ». La phrase conseille de noter immédiatement ce que l’on vient d’entendre, tant que l’information est encore en mémoire."
+    "explanation": "忘れないうちに signifie « avant d’oublier ». La phrase conseille de noter immédiatement ce que l’on vient d’entendre, tant que l’information est encore en mémoire.",
+    "explanations": {
+      "en": "忘れないうちに means “before you forget.” The sentence advises writing down what you heard while it is still fresh in your memory."
+    }
   },
   {
     "id": "n3-manual-002",
@@ -34,7 +37,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Dans 気を取られる, l’attention est détournée par autre chose. 取られているうちに décrit la période pendant laquelle on est distrait ; avant de s’en rendre compte, le temps disponible pour manger est passé."
+    "explanation": "Dans 気を取られる, l’attention est détournée par autre chose. 取られているうちに décrit la période pendant laquelle on est distrait ; avant de s’en rendre compte, le temps disponible pour manger est passé.",
+    "explanations": {
+      "en": "In 気を取られる, something distracts your attention. 取られているうちに describes being distracted until the time available for lunch has passed."
+    }
   },
   {
     "id": "n3-manual-003",
@@ -52,7 +58,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "入っている間に présente le bain comme une activité en cours et 間に situe l’arrivée du livreur à l’intérieur de cette période. L’événement de livraison est ponctuel, d’où 間に plutôt que 間."
+    "explanation": "入っている間に présente le bain comme une activité en cours et 間に situe l’arrivée du livreur à l’intérieur de cette période. L’événement de livraison est ponctuel, d’où 間に plutôt que 間.",
+    "explanations": {
+      "en": "入っている間に presents taking a bath as an ongoing activity; 間に places the delivery person's arrival within that period. The arrival is a single event."
+    }
   },
   {
     "id": "n3-manual-004",
@@ -70,7 +79,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "夏休みの間 désigne toute la durée des vacances d’été. 間 s’emploie ici pour indiquer qu’il est resté chez son ami pendant cette période, sans mettre l’accent sur un événement ponctuel."
+    "explanation": "夏休みの間 désigne toute la durée des vacances d’été. 間 s’emploie ici pour indiquer qu’il est resté chez son ami pendant cette période, sans mettre l’accent sur un événement ponctuel.",
+    "explanations": {
+      "en": "夏休みの間 means throughout the summer vacation. 間 describes the whole period, not a single event occurring within it."
+    }
   },
   {
     "id": "n3-manual-005",
@@ -88,7 +100,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "La phrase signifie « si je ne me lève pas à 4 heures, je n’arriverai pas à temps pour l’avion ». 起きなければ exprime la condition négative nécessaire ; 起きてからでなければ signifierait « pas avant m’être levé », ce qui ne convient pas à cette construction."
+    "explanation": "La phrase signifie « si je ne me lève pas à 4 heures, je n’arriverai pas à temps pour l’avion ». 起きなければ exprime la condition négative nécessaire ; 起きてからでなければ signifierait « pas avant m’être levé », ce qui ne convient pas à cette construction.",
+    "explanations": {
+      "en": "起きなければ expresses the necessary negative condition: if I do not get up at four, I will miss the flight."
+    }
   },
   {
     "id": "n3-manual-006",
@@ -106,7 +121,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "～てからでないと exprime une condition préalable : tant qu’il ne fera pas plus chaud, on ne pourra pas se baigner dans la mer. La proposition 海では泳げない donne précisément le résultat impossible avant que cette condition soit remplie."
+    "explanation": "～てからでないと exprime une condition préalable : tant qu’il ne fera pas plus chaud, on ne pourra pas se baigner dans la mer. La proposition 海では泳げない donne précisément le résultat impossible avant que cette condition soit remplie.",
+    "explanations": {
+      "en": "～てからでないと expresses a prerequisite. Until it gets hotter, swimming in the sea is not possible."
+    }
   },
   {
     "id": "n3-manual-007",
@@ -124,7 +142,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "なるところです suit le verbe au dictionnaire et indique qu’une action est sur le point de se produire. 間もなく précise que deux heures vont bientôt sonner."
+    "explanation": "なるところです suit le verbe au dictionnaire et indique qu’une action est sur le point de se produire. 間もなく précise que deux heures vont bientôt sonner.",
+    "explanations": {
+      "en": "Dictionary-form なるところです means that something is just about to happen. 間もなく confirms that two o’clock is approaching."
+    }
   },
   {
     "id": "n3-manual-008",
@@ -142,7 +163,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Dans 遊んでいるところを見られた, ところを désigne la scène au moment où elle est observée. La personne a été surprise en train de jouer alors qu’elle aurait dû être à l’école."
+    "explanation": "Dans 遊んでいるところを見られた, ところを désigne la scène au moment où elle est observée. La personne a été surprise en train de jouer alors qu’elle aurait dû être à l’école.",
+    "explanations": {
+      "en": "遊んでいるところを見られた means being seen in the middle of playing. ところを marks the scene witnessed by someone."
+    }
   },
   {
     "id": "n3-manual-009",
@@ -160,7 +184,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "しているところだから indique que la préparation du départ est justement en cours. だから donne la raison de la demande d’attendre : « je suis en train de me préparer à sortir, alors attends un instant »."
+    "explanation": "しているところだから indique que la préparation du départ est justement en cours. だから donne la raison de la demande d’attendre : « je suis en train de me préparer à sortir, alors attends un instant ».",
+    "explanations": {
+      "en": "しているところだから explains that the preparation is currently underway; だから gives the reason for asking the other person to wait."
+    }
   },
   {
     "id": "n3-manual-010",
@@ -341,7 +368,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "ところに marque l’arrivée d’un événement au moment où une action est en cours. La personne arrive précisément pendant que l’auteur est en train d’écrire son courriel."
+    "explanation": "ところに marque l’arrivée d’un événement au moment où une action est en cours. La personne arrive précisément pendant que l’auteur est en train d’écrire son courriel.",
+    "explanations": {
+      "en": "ところに marks an event that occurs just as another action is underway. The person arrives while the email is being written."
+    }
   },
   {
     "id": "n3-manual-020",
@@ -360,7 +390,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "うちに peut exprimer un changement progressif qui se produit pendant une activité. À force d’écouter les explications du professeur, l’élève commence peu à peu à comprendre."
+    "explanation": "うちに peut exprimer un changement progressif qui se produit pendant une activité. À force d’écouter les explications du professeur, l’élève commence peu à peu à comprendre.",
+    "explanations": {
+      "en": "うちに can describe a gradual change during an activity. The speaker gradually begins to understand while listening to the teacher."
+    }
   },
   {
     "id": "n3-manual-021",
@@ -379,7 +412,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "起きたとき situe simplement la douleur au moment du réveil : « ce matin, j’avais mal à la gorge quand je me suis réveillé ». ついでに évoquerait une action faite à l’occasion d’une autre, et non un repère temporel."
+    "explanation": "起きたとき situe simplement la douleur au moment du réveil : « ce matin, j’avais mal à la gorge quand je me suis réveillé ». ついでに évoquerait une action faite à l’occasion d’une autre, et non un repère temporel.",
+    "explanations": {
+      "en": "起きたとき simply locates the sore throat at the time of waking up. ついでに would mean doing something on the occasion of another action."
+    }
   },
   {
     "id": "n3-manual-022",
@@ -398,7 +434,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "てからでないと exprime une étape indispensable avant la suite. Tant que la personne n’a pas vérifié elle-même de ses propres yeux, elle ne peut pas donner de réponse fiable."
+    "explanation": "てからでないと exprime une étape indispensable avant la suite. Tant que la personne n’a pas vérifié elle-même de ses propres yeux, elle ne peut pas donner de réponse fiable.",
+    "explanations": {
+      "en": "てからでないと expresses a necessary step before proceeding. The speaker cannot answer until they have checked with their own eyes."
+    }
   },
   {
     "id": "n3-manual-023",
@@ -417,7 +456,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "予定どおり signifie « comme prévu / conformément au programme ». La phrase annonce que la rencontre sportive se déroulera selon le planning établi."
+    "explanation": "予定どおり signifie « comme prévu / conformément au programme ». La phrase annonce que la rencontre sportive se déroulera selon le planning établi.",
+    "explanations": {
+      "en": "予定どおり means “as scheduled” or “as planned.” The sports event will take place according to the plan."
+    }
   },
   {
     "id": "n3-manual-024",
@@ -436,7 +478,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "たびに indique qu’un même phénomène se répète à chaque occurrence. À chaque déménagement, les affaires de la personne augmentent."
+    "explanation": "たびに indique qu’un même phénomène se répète à chaque occurrence. À chaque déménagement, les affaires de la personne augmentent.",
+    "explanations": {
+      "en": "たびに means “every time.” The person's belongings increase with each move."
+    }
   },
   {
     "id": "n3-manual-025",
@@ -455,7 +500,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "置いたまま signifie que l’on laisse quelque chose dans l’état où il se trouve. L’enfant laisse son sac à cet endroit, puis s’en va sans le reprendre."
+    "explanation": "置いたまま signifie que l’on laisse quelque chose dans l’état où il se trouve. L’enfant laisse son sac à cet endroit, puis s’en va sans le reprendre.",
+    "explanations": {
+      "en": "置いたまま means leaving something in the state in which it was placed. The child leaves the bag there and goes away."
+    }
   },
   {
     "id": "n3-manual-026",
@@ -474,7 +522,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "登れば登るほど est la structure corrélative « plus on monte, plus… ». À mesure que l’on gravit le chemin de montagne, le paysage visible s’élargit."
+    "explanation": "登れば登るほど est la structure corrélative « plus on monte, plus… ». À mesure que l’on gravit le chemin de montagne, le paysage visible s’élargit.",
+    "explanations": {
+      "en": "登れば登るほど means “the more one climbs, the more…”. The view expands as the person climbs higher."
+    }
   },
   {
     "id": "n3-manual-027",
@@ -493,7 +544,10 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "によっては signifie « selon la manière dont… / dans certains cas ». Même des paroles de gratitude peuvent être comprises négativement selon la façon dont elles sont formulées."
+    "explanation": "によっては signifie « selon la manière dont… / dans certains cas ». Même des paroles de gratitude peuvent être comprises négativement selon la façon dont elles sont formulées.",
+    "explanations": {
+      "en": "によっては means “depending on” or “in some cases.” Even words of gratitude may sound negative depending on how they are phrased."
+    }
   },
   {
     "id": "n3-manual-028",
