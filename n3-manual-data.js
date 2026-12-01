@@ -2572,16 +2572,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "はずがない exprime une forte conviction que quelque chose est impossible. La personne fait attention à sa santé et en déduit qu’elle ne peut pas tomber malade.",
     "explanations": {
-      "en": "わけがない expresses strong logical impossibility.",
-      "vi": "わけがない diễn tả sự bất khả thi theo logic một cách mạnh mẽ.",
-      "zh-CN": "わけがない表示强烈的逻辑否定，认为绝无可能。",
-      "zh-TW": "わけがない表示強烈的邏輯否定，認為絕無可能。",
-      "ko": "わけがない는 강한 논리적 불가능성을 나타냅니다.",
-      "es": "わけがない expresa una imposibilidad lógica tajante.",
-      "it": "わけがない esprime una netta impossibilità logica.",
-      "ne": "わけがない ले तार्किक रूपमा असम्भव भएको कुरा जोड दिएर जनाउँछ।",
-      "my": "わけがない သည် ယုတ္တိအရ လုံးဝမဖြစ်နိုင်ကြောင်း ဖော်ပြသည်။",
-      "be": "わけがない выражае моцную лагічную немагчымасць."
+      "en": "はずがない expresses a strong conclusion based on evidence: someone who was already in middle school ten years ago cannot be twenty now.",
+      "vi": "はずがない đưa ra kết luận mạnh dựa trên bằng chứng: người đã học cấp hai từ mười năm trước không thể mới hai mươi tuổi.",
+      "zh-CN": "はずがない根据线索作出强烈判断：十年前已经上中学的人，今年不可能只有二十岁。",
+      "zh-TW": "はずがない根據線索做出強烈判斷：十年前已經上國中/中學的人，今年不可能只有二十歲。",
+      "ko": "はずがない는 근거에 따른 강한 부정 판단입니다. 10년 전 이미 중학생이었다면 올해 스무 살일 리 없습니다.",
+      "es": "はずがない expresa una conclusión firme basada en indicios: alguien que ya iba a secundaria hace diez años no puede tener veinte ahora.",
+      "it": "はずがない esprime una conclusione forte basata su indizi: chi era già alle medie dieci anni fa non può avere vent'anni ora.",
+      "ne": "はずがない ले प्रमाणका आधारमा बलियो निष्कर्ष जनाउँछ: दस वर्षअघि नै माध्यमिक विद्यालयमा पढ्ने व्यक्ति अहिले बीस वर्षको हुन सक्दैन।",
+      "my": "はずがない သည် အထောက်အထားအပေါ် အခြေခံသည့် ပြင်းထန်သော ကောက်ချက်ဖြစ်သည်။ လွန်ခဲ့သော ၁၀ နှစ်က အလယ်တန်းကျောင်းသားဖြစ်ခဲ့သူသည် ယခု အသက် ၂၀ မဖြစ်နိုင်ပါ။",
+      "be": "はずがない выражае моцную выснову на падставе фактаў: той, хто ўжо вучыўся ў сярэдняй школе дзесяць гадоў таму, цяпер не можа мець дваццаць гадоў."
     }
   },
   {
@@ -2632,16 +2632,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "とは限らない refuse une conclusion catégorique. Ne pas être une équipe forte ne signifie pas nécessairement qu’elle est absolument incapable de gagner.",
     "explanations": {
-      "en": "わけではない denies an overly broad interpretation rather than stating the opposite.",
-      "vi": "わけではない phủ nhận cách hiểu quá rộng, chứ không khẳng định điều ngược lại.",
-      "zh-CN": "わけではない否定过度概括的理解，并非完全否定。",
-      "zh-TW": "わけではない否定過度概括的理解，並非完全否定。",
-      "ko": "わけではない는 지나친 일반화를 부정하며 반대 사실을 단정하지 않습니다.",
-      "es": "わけではない niega una interpretación demasiado general, no afirma lo contrario absoluto.",
-      "it": "わけではない nega un'interpretazione troppo generale, senza affermare il contrario assoluto.",
-      "ne": "わけではない ले अत्यधिक सामान्यीकरणलाई अस्वीकार गर्छ, उल्टो कुरा पूर्ण रूपमा भन्दैन।",
-      "my": "わけではない သည် အလွန်အကျွံ အဓိပ္ပာယ်ကောက်ခြင်းကို ငြင်းပယ်သည်။",
-      "be": "わけではない адмаўляе занадта шырокае тлумачэнне, але не сцвярджае поўную супрацьлегласць."
+      "en": "とは限らない means “not necessarily”: practice does not guarantee that everyone becomes good at piano.",
+      "vi": "とは限らない nghĩa là “không nhất thiết”: luyện tập không đảm bảo ai cũng chơi piano giỏi.",
+      "zh-CN": "とは限らない表示“不一定”：练习并不保证每个人都能弹好钢琴。",
+      "zh-TW": "とは限らない表示「不一定」：練習並不保證每個人都能把鋼琴彈好。",
+      "ko": "とは限らない는 ‘반드시 그런 것은 아니다’라는 뜻입니다. 연습한다고 누구나 피아노를 잘 치는 것은 아닙니다.",
+      "es": "とは限らない significa «no necesariamente»: practicar no garantiza que todos toquen bien el piano.",
+      "it": "とは限らない significa «non necessariamente»: esercitarsi non garantisce che tutti diventino bravi al pianoforte.",
+      "ne": "とは限らない को अर्थ “अनिवार्य रूपमा होइन” हो: अभ्यास गर्दैमा सबै पियानोमा राम्रो हुन्छन् भन्ने छैन।",
+      "my": "とは限らない သည် “မဖြစ်မနေ ထိုသို့မဟုတ်” ဟု ဆိုလိုသည်။ လေ့ကျင့်ရုံဖြင့် လူတိုင်း စန္ဒရားကျွမ်းကျင်မည်မဟုတ်ပါ။",
+      "be": "とは限らない азначае «не абавязкова»: практыка не гарантуе, што кожны будзе добра граць на піяніна."
     }
   },
   {
@@ -2662,16 +2662,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "わけではない nie une interprétation trop absolue. Le locuteur ne dit pas qu’il ne part pas en voyage : il précise simplement qu’il rejoindra le groupe à partir du deuxième jour.",
     "explanations": {
-      "en": "ことはできる / ことは～が acknowledges a fact before qualifying it: possible, but with reservations.",
-      "vi": "ことはできる／ことは～が thừa nhận một sự thật rồi bổ sung giới hạn hoặc dè dặt.",
-      "zh-CN": "ことはできる／ことは～が先承认事实，再补充限制或保留。",
-      "zh-TW": "ことはできる／ことは～が先承認事實，再補充限制或保留。",
-      "ko": "ことはできる／ことは～が는 사실을 인정한 뒤 단서나 제한을 덧붙입니다.",
-      "es": "ことはできる／ことは～が reconoce un hecho y luego lo matiza o limita.",
-      "it": "ことはできる／ことは～が ammette un fatto e poi lo limita o lo precisa.",
-      "ne": "ことはできる／ことは～が ले तथ्य स्वीकारेर त्यसपछि सीमा वा अपवाद थप्छ।",
-      "my": "ことはできる／ことは～が သည် အချက်တစ်ခုကို လက်ခံပြီးနောက် ကန့်သတ်ချက်ကို ထည့်ပြောသည်။",
-      "be": "ことはできる／ことは～が спачатку прызнае факт, а потым удакладняе або абмяжоўвае яго."
+      "en": "わけではない denies an overly broad interpretation: often buying bread there does not mean the speaker particularly likes the shop.",
+      "vi": "わけではない phủ nhận cách hiểu quá rộng: thường mua bánh ở cửa hàng đó không có nghĩa là đặc biệt yêu thích cửa hàng.",
+      "zh-CN": "わけではない否定过度概括：经常在这家店买面包，并不代表特别喜欢这家店。",
+      "zh-TW": "わけではない否定過度概括：常在這家店買麵包，不代表特別喜歡這家店。",
+      "ko": "わけではない는 지나친 일반화를 부정합니다. 그 가게에서 자주 빵을 산다고 특별히 좋아한다는 뜻은 아닙니다.",
+      "es": "わけではない niega una interpretación demasiado general: comprar pan a menudo allí no significa que le guste especialmente la tienda.",
+      "it": "わけではない nega un'interpretazione troppo generale: comprare spesso il pane lì non significa apprezzare particolarmente il negozio.",
+      "ne": "わけではない ले अत्यधिक सामान्यीकरण अस्वीकार गर्छ: त्यहाँ बारम्बार रोटी किन्नु पसल विशेष मन पर्छ भन्ने होइन।",
+      "my": "わけではない သည် အလွန်အကျွံ အဓိပ္ပာယ်ကောက်ခြင်းကို ငြင်းပယ်သည်။ ထိုဆိုင်တွင် မကြာခဏ ပေါင်မုန့်ဝယ်သော်လည်း ဆိုင်ကို အထူးကြိုက်သည်ဟု မဆိုလိုပါ။",
+      "be": "わけではない адмаўляе занадта шырокае тлумачэнне: частыя пакупкі хлеба не азначаюць асаблівай любові да крамы."
     }
   },
   {
@@ -2782,16 +2782,16 @@ window.N3_MANUAL_QUESTIONS = [
     "reviewRequired": false,
     "explanation": "見ることは見る répète le verbe pour concéder que l’action est bien réalisée, avant d’en limiter la portée. La personne regarde la télévision, mais uniquement les émissions d’information.",
     "explanations": {
-      "en": "そうだ reports the teacher's words: passing is possible with effort, even at the current level.",
-      "vi": "そうだ thuật lại lời giáo viên: dù trình độ hiện tại, cố gắng vẫn có thể đỗ.",
-      "zh-CN": "そうだ转述老师的话：即使以目前水平，只要努力也有可能合格。",
-      "zh-TW": "そうだ轉述老師的話：即使以目前程度，只要努力也有可能及格。",
-      "ko": "そうだ는 선생님의 말을 전달합니다. 현재 실력이라도 노력하면 합격할 수 있다는 뜻입니다.",
-      "es": "そうだ transmite lo que dijo el profesor: aprobar es posible con esfuerzo, incluso con el nivel actual.",
-      "it": "そうだ riporta le parole dell'insegnante: con impegno si può superare l'esame anche con il livello attuale.",
-      "ne": "そうだ ले शिक्षकको भनाइ सुनाउँछ: मेहनत गरे अहिलेको स्तरबाट पनि उत्तीर्ण हुन सकिन्छ।",
-      "my": "そうだ သည် ဆရာပြောသည့်အကြောင်းကို ပြန်ပြောသည်။ ကြိုးစားလျှင် လက်ရှိအဆင့်ဖြင့်လည်း အောင်နိုင်သည်။",
-      "be": "そうだ перадае словы настаўніка: пры старанні можна здаць экзамен і з цяперашнім узроўнем."
+      "en": "ことは～が acknowledges a fact before adding a qualification: it is a little cold, but heating is unnecessary; the speaker does watch TV, but only the news.",
+      "vi": "ことは～が thừa nhận một sự thật rồi thêm điều kiện hạn chế: đúng là hơi lạnh nhưng không cần bật máy sưởi; người nói có xem TV nhưng chỉ xem tin tức.",
+      "zh-CN": "ことは～が先承认事实再补充限制：确实有点冷，但不需要暖气；说话人确实看电视，不过只看新闻。",
+      "zh-TW": "ことは～が先承認事實再補充限制：確實有點冷，但不需要暖氣；說話者確實看電視，不過只看新聞。",
+      "ko": "ことは～が는 사실을 인정한 뒤 단서를 덧붙입니다. 조금 춥긴 하지만 난방은 필요 없고, TV를 보긴 해도 뉴스만 봅니다.",
+      "es": "ことは～が reconoce un hecho y luego lo matiza: hace algo de frío, pero no hace falta calefacción; sí ve la televisión, pero solo noticias.",
+      "it": "ことは～が ammette un fatto e poi lo limita: fa un po' freddo, ma non serve il riscaldamento; guarda la TV, ma solo i notiziari.",
+      "ne": "ことは～が ले तथ्य स्वीकारेर सीमा थप्छ: अलि चिसो भए पनि हिटर चाहिँदैन; टिभी हेर्छ तर समाचार मात्र।",
+      "my": "ことは～が သည် အချက်တစ်ခုကို လက်ခံပြီးနောက် ကန့်သတ်ချက်ထည့်သည်။ အနည်းငယ်အေးသော်လည်း အပူပေးစက်မလို၊ တီဗီကြည့်သော်လည်း သတင်းသာကြည့်သည်။",
+      "be": "ことは～が прызнае факт, а потым дадае ўдакладненне: крыху холадна, але ацяпленне не патрэбнае; тэлевізар глядзіць, але толькі навіны。"
     }
   },
   {
