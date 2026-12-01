@@ -75,6 +75,15 @@ document.querySelectorAll(".admin-menu a").forEach(link=>link.addEventListener("
 $("admin-refresh")?.addEventListener("click",refresh);
 $("admin-lock")?.addEventListener("click",lock);
 $("admin-back")?.addEventListener("click",()=>{lock();show("dashboard");});
+const updatePushPreview=()=>{
+ const title=$("admin-push-title"),body=$("admin-push-body");
+ const previewTitle=$("admin-push-preview-title"),previewBody=$("admin-push-preview-body");
+ if(previewTitle)previewTitle.textContent=title?.value.trim()||"Titre de l’annonce";
+ if(previewBody)previewBody.textContent=body?.value.trim()||"Le message apparaîtra ici.";
+};
+$("admin-push-title")?.addEventListener("input",updatePushPreview);
+$("admin-push-body")?.addEventListener("input",updatePushPreview);
+updatePushPreview();
 $("admin-push-form")?.addEventListener("submit",async event=>{
  event.preventDefault();
  const result=$("admin-push-result"),button=$("admin-push-send");
@@ -84,7 +93,7 @@ $("admin-push-form")?.addEventListener("submit",async event=>{
  button.disabled=true;button.textContent="Envoi en cours…";result.textContent="";
  try{
   const response=await window.collectiveSync.invokePush("send",{title,body,adminToken});
-  result.textContent="Envoi terminé : "+Number(response.sent||0)+" envoyé(s), "+Number(response.failed||0)+" échec(s), "+Number(response.removed||0)+" abonnement(s) expiré(s) supprimé(s).";
+  result.textContent="Envoi terminé : "+Number(response.sent||0)+" envoyé(s) sur "+Number(response.total||0)+" appareil(s) ciblé(s), "+Number(response.failed||0)+" échec(s), "+Number(response.removed||0)+" abonnement(s) expiré(s) supprimé(s).";
   if(response.sent>0){$("admin-push-title").value="";$("admin-push-body").value="";}
  }catch(error){
   result.textContent="Échec de l’envoi : "+(error?.message||"service indisponible")+". Vérifie les secrets et le déploiement Supabase.";
