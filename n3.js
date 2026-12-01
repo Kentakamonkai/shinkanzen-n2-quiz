@@ -156,7 +156,7 @@
     };
     Promise.resolve(window.collectiveSync?.reportQuestion?.(payload)).then(ok=>window.alert(ok?copy.ok:copy.fail)).catch(()=>window.alert(copy.fail)).finally(()=>{if(button)button.disabled=false;});
   }
-  function localizedExplanation(q){return lang()==="fr"?q.explanation:(tr().chapterExplanations[q.block]||tr().genericExplanation);}
+  function localizedExplanation(q){const selected=lang();return selected==="fr"?q.explanation:(q.explanations?.[selected]||tr().chapterExplanations[q.block]||tr().genericExplanation);}
   function renderQuestion(){
     const q=sessionQuestions[index],total=sessionQuestions.length,t=tr();
     $("n3-quiz-progress").textContent=String(index+1).padStart(2,"0")+" / "+total;
