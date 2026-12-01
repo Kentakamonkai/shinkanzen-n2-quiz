@@ -94,7 +94,7 @@ window.GRAMMAR_QUIZ_DATA = (() => {
     q(4,"continuation","国内の主要都市をはじめ、",["海外の都市に限り一年だ。","海外の都市を通してだけだ。","海外の都市からして三年だ。","海外の都市でも同じ調査が行われた。"],3,"wo_hajime","Le premier nom introduit d’autres exemples similaires."),
     q(4,"blank","声の調子（　　　）、彼が怒っていることが伝わってきた。",["にわたって","に限り","からして","を通じて"],2,"kara_shite","Le ton de la voix sert d’indice."),
     q(4,"blank","会議は朝から夕方まで、八時間（　　　）行われた。",["にわたって","からして","をはじめ","だけ"],0,"ni_watatte","Une période longue est couverte."),
-    q(4,"blank","この作品は一年（　　　）多くの人に読み継がれている。",["に際して","に限って","を通じて","からして"],2,"wo_tsuujite","La popularité se maintient pendant toute la période."),
+    q(4,"blank","この店は一年（　　　）、多くの観光客でにぎわっている。",["に際して","に限って","を通じて","からして"],2,"wo_tsuujite","L’expression indique que la situation se maintient pendant toute l’année."),
     q(4,"blank","私が知っている（　　　）、彼はまだ帰国していない。",["限り","をはじめ","にわたって","だけ"],0,"kagiri","Le locuteur limite son affirmation à ses connaissances."),
     q(4,"blank","今できる（　　　）努力してみるつもりだ。",["限り","からして","を通じて","だけ"],3,"dake","Faire autant d’efforts que possible."),
     q(5,"blank","本日（　　　）、先着百名様に記念品を差し上げます。",["限りは","に限って","に限り","限りでは"],2,"ni_kagiri","Offre réservée à aujourd’hui."),
