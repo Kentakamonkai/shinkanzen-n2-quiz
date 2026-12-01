@@ -2500,3 +2500,25 @@ body[data-theme="night"] .admin-push-form input,body[data-theme="night"] .admin-
 .admin-push-preview article strong{display:block;font-size:14px;line-height:1.4}
 .admin-push-preview article p{font-size:12px;line-height:1.5;margin:5px 0 0;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
 body[data-theme="night"] .admin-push-preview{background:#111a2a;border-color:#46536b}
+
+
+/* Localized music challenge attached to every selectable revision block */
+.music-block-wrap{display:flex;flex-direction:column;gap:8px;min-width:0;width:100%}
+.music-block-wrap>.n2-chapter-card,.music-block-wrap>.n3-chapter-card,.music-block-wrap>.theme-chapter-card,.music-block-wrap>.theme-category-card,.music-block-wrap>.vocab-day-card,.music-block-wrap>.kanji-range-option{width:100%;min-width:0}
+.music-mini-challenge{border:1px solid rgba(184,151,75,.34);border-radius:12px;background:linear-gradient(145deg,rgba(22,43,75,.94),rgba(12,24,44,.96));color:#f4f0e5;overflow:hidden}
+.music-challenge-summary{display:flex;align-items:center;gap:7px;padding:9px 10px;cursor:pointer;list-style:none;font-size:12px;font-weight:700}
+.music-challenge-summary::-webkit-details-marker{display:none}
+.music-challenge-summary small{margin-left:auto;color:#c4cce0;font-size:9px;font-weight:500;text-align:right}
+.music-note{color:#e9c56f;font-size:16px}
+.music-challenge-body{padding:0 10px 10px}
+.music-challenge-prompt{margin:2px 0 7px;color:#d4dced;font-size:11px}
+.music-challenge-lyric{margin:0 0 9px;font-size:13px;line-height:1.5;font-weight:700;overflow-wrap:anywhere}
+.music-challenge-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.music-challenge-choice{min-width:0;padding:7px 8px;border:1px solid rgba(211,220,239,.2);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:11px;cursor:pointer;overflow-wrap:anywhere}
+.music-challenge-choice:disabled{cursor:default;opacity:.8}
+.music-challenge-choice.is-correct{border-color:#62c99b;background:rgba(45,145,103,.24)}
+.music-challenge-choice.is-wrong{border-color:#ed8a8a;background:rgba(175,63,63,.2)}
+.music-challenge-feedback{margin:8px 0 0;font-size:11px;line-height:1.5;color:#f3e6c5;overflow-wrap:anywhere}
+.music-challenge-feedback.is-correct{color:#8ee0b5}
+.music-challenge-feedback.is-wrong{color:#ffb0a9}
+@media(max-width:520px){.music-challenge-summary{align-items:flex-start;flex-wrap:wrap}.music-challenge-summary small{width:100%;margin-left:23px;text-align:left}.music-challenge-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
