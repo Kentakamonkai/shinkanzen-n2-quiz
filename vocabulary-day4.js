@@ -260,11 +260,11 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "id": "w1d4_017",
     "week": 1,
     "day": 4,
-    "term": "洗い物を流しに持っていく",
+    "term": "食器を流しに持っていく",
     "kind": "blank",
     "prompt": "食べ終わったら、皿やコップを（　　　）ようにしてください。",
     "choices": [
-      "洗い物を流しに持っていく",
+      "流しに持っていく",
       "洗い物をおんぶする",
       "洗い物を甘やかす",
       "洗い物をぶつ"
@@ -296,7 +296,7 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "kind": "blank",
     "prompt": "母親が帰宅すると、幼い子どもはすぐに（　　　）。",
     "choices": [
-      "子どもが甘える",
+      "甘える",
       "子どもが怒鳴る",
       "子どもが分別する",
       "子どもがこぼれる"
@@ -516,11 +516,11 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "id": "w1d4_033",
     "week": 1,
     "day": 4,
-    "term": "頭をぶつ",
+    "term": "頭をぶつける",
     "kind": "blank",
     "prompt": "急いで立ち上がったら、棚に（　　　）しまった。",
     "choices": [
-      "頭をぶつ",
+      "頭をぶつけて",
       "顔をなぐる",
       "足でける",
       "耳を引っ張る"
