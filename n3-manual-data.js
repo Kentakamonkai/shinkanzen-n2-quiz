@@ -826,7 +826,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "全部は食べられないほど exprime un degré si élevé qu’il dépasse la possibilité de tout manger. Il y avait tellement de plats à la fête qu’il était impossible de tous les finir."
+    "explanation": "全部は食べられないほど exprime un degré si élevé qu’il dépasse la possibilité de tout manger. Il y avait tellement de plats à la fête qu’il était impossible de tous les finir.",
+    "explanations": {
+      "vi": "全部は食べられないほど diễn tả mức độ nhiều đến nỗi không thể ăn hết. Bữa tiệc có quá nhiều món ngon để ăn hết tất cả.",
+      "zh-CN": "全部は食べられないほど表示食物多到无法全部吃完。派对上的菜肴太多，根本吃不完。",
+      "zh-TW": "全部は食べられないほど表示食物多到無法全部吃完。派對上的菜色太多，根本吃不完。",
+      "ko": "全部は食べられないほど는 전부 먹을 수 없을 정도로 많다는 뜻입니다. 파티 음식이 너무 많아 다 먹을 수 없었습니다.",
+      "es": "全部は食べられないほど expresa una cantidad tan grande que no se puede comer todo. Había tantos platos en la fiesta que era imposible terminarlos.",
+      "it": "全部は食べられないほど indica una quantità così grande da non poter mangiare tutto. Alla festa c'erano troppi piatti per finirli tutti.",
+      "ne": "全部は食べられないほど ले सबै खान नसकिने गरी धेरै भएको जनाउँछ। भोजमा धेरै परिकार भएकाले सबै खान सम्भव थिएन।",
+      "my": "全部は食べられないほど သည် အားလုံး မစားနိုင်လောက်အောင် များပြားကြောင်း ဖော်ပြသည်။ ပါတီတွင် အစားအစာများလွန်းသဖြင့် အားလုံးကို မစားနိုင်ခဲ့ပါ။",
+      "be": "全部は食べられないほど азначае, што ежы было так шмат, што ўсё з'есці было немагчыма. На вечарыне было занадта шмат страў."
+    }
   },
   {
     "id": "n3-manual-029",
@@ -844,7 +855,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "ほど indique ici un degré extrême : la personne est si occupée qu’elle n’a même pas le temps de prendre ses repas. 忙しい est le seul choix qui rend cette relation logique."
+    "explanation": "ほど indique ici un degré extrême : la personne est si occupée qu’elle n’a même pas le temps de prendre ses repas. 忙しい est le seul choix qui rend cette relation logique.",
+    "explanations": {
+      "vi": "ほど chỉ mức độ rất cao: người đó bận đến mức không có thời gian ăn uống.",
+      "zh-CN": "ほど表示极高程度：这个人忙得连吃饭的时间都没有。",
+      "zh-TW": "ほど表示程度非常高：這個人忙到連吃飯的時間都沒有。",
+      "ko": "ほど는 매우 높은 정도를 나타냅니다. 식사할 시간조차 없을 만큼 바쁘다는 뜻입니다.",
+      "es": "ほど indica un grado extremo: la persona está tan ocupada que ni siquiera tiene tiempo para comer.",
+      "it": "ほど indica un grado estremo: la persona è così impegnata da non avere neppure il tempo di mangiare.",
+      "ne": "ほど ले यहाँ अत्यन्त उच्च मात्रा जनाउँछ: खाना खाने समयसमेत नहुने गरी व्यस्त हुनु।",
+      "my": "ほど သည် ဤနေရာတွင် အလွန်မြင့်မားသော အတိုင်းအတာကို ဖော်ပြသည်။ စားရန်အချိန်ပင် မရှိလောက်အောင် အလုပ်များနေသည်။",
+      "be": "ほど тут выражае надзвычай высокую ступень: чалавек настолькі заняты, што не мае нават часу паесці."
+    }
   },
   {
     "id": "n3-manual-030",
@@ -862,7 +884,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "凍るかと思うくらい signifie « au point de croire que son corps allait geler ». かと思うくらい décrit une impression très forte, pas un gel réellement survenu."
+    "explanation": "凍るかと思うくらい signifie « au point de croire que son corps allait geler ». かと思うくらい décrit une impression très forte, pas un gel réellement survenu.",
+    "explanations": {
+      "vi": "凍るかと思うくらい nghĩa là lạnh đến mức tưởng cơ thể sắp đóng băng. Đây là cảm giác mạnh, không phải đóng băng thật.",
+      "zh-CN": "凍るかと思うくらい意为“冷得简直觉得身体快冻僵了”。这是强烈感受，并非真的结冰。",
+      "zh-TW": "凍るかと思うくらい就是「冷到覺得身體快結冰」。這是強烈感受，並非真的結冰。",
+      "ko": "凍るかと思うくらい는 몸이 얼어붙을 것 같다고 느낄 정도로 춥다는 뜻입니다. 실제로 얼었다는 말은 아닙니다.",
+      "es": "凍るかと思うくらい significa «hacía tanto frío que parecía que el cuerpo iba a congelarse». Es una sensación intensa, no una congelación real.",
+      "it": "凍るかと思うくらい significa «faceva così freddo da sembrare che il corpo stesse per congelare». È una sensazione intensa, non un congelamento reale.",
+      "ne": "凍るかと思うくらい को अर्थ शरीर जम्ला जस्तो लाग्ने गरी चिसो हुनु हो। यो तीव्र अनुभूति हो, साँच्चै जमेको होइन।",
+      "my": "凍るかと思うくらい သည် ခန္ဓာကိုယ် အေးခဲတော့မည်ဟု ထင်ရလောက်အောင် အေးသည်ဟု ဆိုလိုသည်။ အမှန်တကယ် အေးခဲခြင်းမဟုတ်ပါ။",
+      "be": "凍るかと思うくらい азначае, што было так холадна, нібы цела вось-вось замерзне. Гэта моцнае адчуванне, а не сапраўднае замярзанне."
+    }
   },
   {
     "id": "n3-manual-031",
@@ -880,7 +913,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "ほど～はない sert à exprimer un superlatif subjectif : rien n’est aussi beau que les feuillages d’automne de Kyoto. ほかにない complète naturellement cette comparaison."
+    "explanation": "ほど～はない sert à exprimer un superlatif subjectif : rien n’est aussi beau que les feuillages d’automne de Kyoto. ほかにない complète naturellement cette comparaison.",
+    "explanations": {
+      "vi": "ほど～はない diễn tả so sánh nhất theo cảm nhận: không gì đẹp bằng lá mùa thu ở Kyoto. ほかにない hoàn tất phép so sánh.",
+      "zh-CN": "ほど～はない表达主观上的最高级：没有什么比京都的红叶更美。ほかにない完成比较。",
+      "zh-TW": "ほど～はない表達主觀上的最高級：沒有什麼比京都的紅葉更美。ほかにない完成比較。",
+      "ko": "ほど～はない는 주관적인 최상급입니다. 교토의 단풍보다 아름다운 것은 없다는 뜻이며 ほかにない가 비교를 완성합니다.",
+      "es": "ほど～はない expresa un superlativo subjetivo: nada es tan hermoso como los colores otoñales de Kioto. ほかにない completa la comparación.",
+      "it": "ほど～はない esprime un superlativo soggettivo: niente è bello quanto i colori autunnali di Kyoto. ほかにない completa il confronto.",
+      "ne": "ほど～はない ले व्यक्तिपरक उत्कृष्टता जनाउँछ: क्योटोको शरद ऋतुका पातभन्दा सुन्दर केही छैन। ほかにない ले तुलना पूरा गर्छ।",
+      "my": "ほど～はない သည် ကိုယ်ပိုင်အမြင်အရ အမြင့်ဆုံးအဆင့်ကို ဖော်ပြသည်။ ကျိုတို၏ ဆောင်းဦးရွက်များထက် လှပသည့်အရာ မရှိဟု ဆိုလိုပြီး ほかにない က နှိုင်းယှဉ်မှုကို ပြည့်စုံစေသည်။",
+      "be": "ほど～はない выражае суб'ектыўную найвышэйшую ступень: няма нічога прыгажэйшага за восеньскае лісце ў Кіёта. ほかにない завяршае параўнанне."
+    }
   },
   {
     "id": "n3-manual-032",
@@ -916,7 +960,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "～くらいなら compare une situation jugée indésirable à une autre option préférable. La phrase signifie : plutôt que d’accepter un travail pénible, mieux vaut se contenter de son niveau de vie actuel."
+    "explanation": "～くらいなら compare une situation jugée indésirable à une autre option préférable. La phrase signifie : plutôt que d’accepter un travail pénible, mieux vaut se contenter de son niveau de vie actuel.",
+    "explanations": {
+      "vi": "～くらいなら so sánh một tình huống không mong muốn với lựa chọn tốt hơn. Thà giữ mức sống hiện tại còn hơn làm công việc quá vất vả.",
+      "zh-CN": "～くらいなら比较不愿接受的情况和更好的选择。与其做辛苦的工作，不如维持现在的生活水平。",
+      "zh-TW": "～くらいなら比較不想接受的情況與較好的選擇。與其做辛苦的工作，不如維持目前的生活水準。",
+      "ko": "～くらいなら는 원하지 않는 상황과 더 나은 선택을 비교합니다. 힘든 일을 하느니 지금의 생활수준을 유지하겠다는 뜻입니다.",
+      "es": "～くらいなら compara una situación indeseable con una alternativa mejor. Antes que aceptar un trabajo duro, mejor mantener el nivel de vida actual.",
+      "it": "～くらいなら confronta una situazione indesiderata con un'alternativa migliore. Piuttosto che fare un lavoro pesante, meglio mantenere l'attuale tenore di vita.",
+      "ne": "～くらいなら ले मन नपर्ने अवस्थालाई राम्रो विकल्पसँग तुलना गर्छ। कठिन काम गर्नुभन्दा अहिलेको जीवनस्तरमै रहनु राम्रो।",
+      "my": "～くらいなら သည် မလိုလားသော အခြေအနေနှင့် ပိုကောင်းသော ရွေးချယ်မှုကို နှိုင်းယှဉ်သည်။ ပင်ပန်းသောအလုပ်လုပ်မည့်အစား လက်ရှိဘဝအဆင့်အတန်းကို ထိန်းထားခြင်းက ပိုကောင်းသည်။",
+      "be": "～くらいなら параўноўвае непажаданую сітуацыю з лепшай альтэрнатывай. Лепш захаваць цяперашні ўзровень жыцця, чым займацца цяжкай працай."
+    }
   },
   {
     "id": "n3-manual-034",
@@ -934,7 +989,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "～くらいなら compare une possibilité indésirable à une autre option. Il vaut mieux essayer, même au risque d’échouer, plutôt que de ne rien faire et de le regretter ensuite."
+    "explanation": "～くらいなら compare une possibilité indésirable à une autre option. Il vaut mieux essayer, même au risque d’échouer, plutôt que de ne rien faire et de le regretter ensuite.",
+    "explanations": {
+      "vi": "～くらいなら so sánh hai khả năng. Thà thử dù có thể thất bại còn hơn không làm gì rồi hối tiếc.",
+      "zh-CN": "～くらいなら比较两种可能。与其什么都不做、事后后悔，不如尝试一下，即使可能失败。",
+      "zh-TW": "～くらいなら比較兩種可能。與其什麼都不做、事後後悔，不如試著做做看，即使可能失敗。",
+      "ko": "～くらいなら는 두 가능성을 비교합니다. 아무것도 하지 않고 후회하느니 실패하더라도 시도하는 편이 낫습니다.",
+      "es": "～くらいなら compara dos posibilidades. Es preferible intentarlo, aunque se pueda fracasar, antes que no hacer nada y arrepentirse.",
+      "it": "～くらいなら confronta due possibilità. Meglio provare, anche rischiando di fallire, che non fare nulla e poi pentirsene.",
+      "ne": "～くらいなら ले दुई सम्भावना तुलना गर्छ। केही नगरी पछुताउनुभन्दा असफल हुन सक्ने भए पनि प्रयास गर्नु राम्रो।",
+      "my": "～くらいなら သည် ဖြစ်နိုင်ခြေနှစ်ခုကို နှိုင်းယှဉ်သည်။ ဘာမှမလုပ်ဘဲ နောင်တရမည့်အစား မအောင်မြင်နိုင်သော်လည်း ကြိုးစားခြင်းက ပိုကောင်းသည်။",
+      "be": "～くらいなら параўноўвае два варыянты. Лепш паспрабаваць, нават рызыкуючы няўдачай, чым нічога не рабіць і потым шкадаваць."
+    }
   },
   {
     "id": "n3-manual-035",
@@ -952,7 +1018,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "～に限る sert à donner le conseil que l’on considère comme le meilleur. Pour trouver un bon restaurant lors d’un voyage, le plus sûr est de demander aux habitants du lieu."
+    "explanation": "～に限る sert à donner le conseil que l’on considère comme le meilleur. Pour trouver un bon restaurant lors d’un voyage, le plus sûr est de demander aux habitants du lieu.",
+    "explanations": {
+      "vi": "～に限る đưa ra lời khuyên được xem là tốt nhất. Muốn tìm quán ngon khi đi du lịch thì nên hỏi người địa phương.",
+      "zh-CN": "～に限る用于提出认为最好的建议。旅行时想找好吃的店，最好询问当地人。",
+      "zh-TW": "～に限る用來提出認為最好的建議。旅行時想找好吃的店，最好詢問當地人。",
+      "ko": "～に限る는 가장 좋다고 생각하는 방법을 권합니다. 여행지에서 맛있는 가게를 찾으려면 현지인에게 묻는 것이 가장 좋습니다.",
+      "es": "～に限る da el consejo que se considera mejor. Para encontrar un buen restaurante durante un viaje, lo mejor es preguntar a la gente local.",
+      "it": "～に限る dà il consiglio ritenuto migliore. Per trovare un buon ristorante in viaggio, la cosa migliore è chiedere alla gente del posto.",
+      "ne": "～に限る ले सबैभन्दा राम्रो ठानिएको सल्लाह दिन्छ। यात्रामा राम्रो रेस्टुरेन्ट खोज्न स्थानीय मानिसलाई सोध्नु उत्तम हुन्छ।",
+      "my": "～に限る သည် အကောင်းဆုံးဟု ယူဆသည့် အကြံပြုချက်ကို ပေးသည်။ ခရီးသွားရာတွင် ဆိုင်ကောင်းကို သိလိုပါက ဒေသခံများကို မေးခြင်းက အကောင်းဆုံးဖြစ်သည်။",
+      "be": "～に限る выкарыстоўваецца для парады, якую лічаць найлепшай. Каб знайсці добры рэстаран у падарожжы, лепш спытаць мясцовых жыхароў."
+    }
   },
   {
     "id": "n3-manual-036",
@@ -970,7 +1047,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "～に限る exprime ici une recommandation personnelle : quand on n’arrive pas à dormir, le choix proposé comme le meilleur est le lait chaud. La phrase illustre la tournure de conseil, sans établir à elle seule un fait médical."
+    "explanation": "～に限る exprime ici une recommandation personnelle : quand on n’arrive pas à dormir, le choix proposé comme le meilleur est le lait chaud. La phrase illustre la tournure de conseil, sans établir à elle seule un fait médical.",
+    "explanations": {
+      "vi": "～に限る ở đây nêu lời khuyên cá nhân: khi khó ngủ, lựa chọn được đề xuất là sữa ấm. Câu này không tự chứng minh hiệu quả y khoa.",
+      "zh-CN": "～に限る在这里表达个人建议：睡不着时可以选择热牛奶。这个句型本身并不能证明医学效果。",
+      "zh-TW": "～に限る在此表達個人建議：睡不著時可以選擇熱牛奶。這個句型本身並不能證明醫學效果。",
+      "ko": "～に限る는 여기서 개인적인 권고를 나타냅니다. 잠이 오지 않을 때 따뜻한 우유를 권하지만, 의학적 효과를 증명하는 문장은 아닙니다.",
+      "es": "～に限る expresa aquí una recomendación personal: si no puedes dormir, se propone tomar leche caliente. La frase no demuestra por sí sola ningún efecto médico.",
+      "it": "～に限る esprime qui un consiglio personale: se non si riesce a dormire, si suggerisce il latte caldo. La frase non dimostra di per sé un effetto medico.",
+      "ne": "～に限る ले यहाँ व्यक्तिगत सल्लाह जनाउँछ: निद्रा नलाग्दा तातो दूध पिउन सुझाव दिइएको छ। यसले आफैँ चिकित्सकीय प्रभाव प्रमाणित गर्दैन।",
+      "my": "～に限る သည် ဤနေရာတွင် ကိုယ်ပိုင်အကြံပြုချက်ဖြစ်သည်။ အိပ်မပျော်ပါက နွေးသောနို့သောက်ရန် အကြံပြုထားခြင်းဖြစ်ပြီး ဆေးဘက်ဆိုင်ရာ အကျိုးသက်ရောက်မှုကို သက်သေမပြပါ။",
+      "be": "～に限る тут выражае асабістую параду: калі не спіцца, прапануецца цёплае малако. Сам выраз не даказвае медыцынскай эфектыўнасці."
+    }
   },
   {
     "id": "n3-manual-037",
