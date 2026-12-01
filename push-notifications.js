@@ -74,7 +74,7 @@
     const toggle=$("settings-block-notifications"),button=$("settings-enable-notifications");
     if(!toggle||!button)return;
     button.textContent=t("enable");
-    if(!supported()) button.disabled=true;
+    if(!supported()){button.disabled=true;status(t("unsupported"));}
     if(blocked()) status(t("blocked"));
     else if("Notification" in window && Notification.permission==="granted") status(t("notEnabled"));
     toggle.addEventListener("change",event=>{
