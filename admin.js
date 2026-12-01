@@ -90,6 +90,7 @@ $("admin-push-form")?.addEventListener("submit",async event=>{
  if(!unlocked){result.textContent="Déverrouille d’abord l’Admin.";return;}
  const title=$("admin-push-title").value.trim(),body=$("admin-push-body").value.trim(),adminToken=$("admin-push-token").value;
  if(!title||!body||!adminToken){result.textContent="Complète les trois champs.";return;}
+ if(!window.confirm("Envoyer cette annonce à tous les appareils abonnés qui n’ont pas bloqué les notifications ?"))return;
  button.disabled=true;button.textContent="Envoi en cours…";result.textContent="";
  try{
   const response=await window.collectiveSync.invokePush("send",{title,body,adminToken});
