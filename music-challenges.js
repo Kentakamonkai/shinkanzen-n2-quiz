@@ -104,6 +104,20 @@
         details.addEventListener("click", event => event.stopPropagation());
         renderChallenge(details, lang);
         wrap.append(details);
+
+        // Hidden Easter egg: tap/click the same block five times quickly.
+        let taps = 0, tapReset;
+        card.addEventListener("click", () => {
+          taps += 1;
+          clearTimeout(tapReset);
+          if (taps >= 5) {
+            taps = 0;
+            wrap.classList.add("is-music-revealed");
+            details.open = true;
+          } else {
+            tapReset = setTimeout(() => { taps = 0; }, 2500);
+          }
+        });
       });
     });
   }
