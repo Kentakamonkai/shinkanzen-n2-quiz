@@ -16,7 +16,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : うちに, 間・間に, てからでないと, ところ."
+    "explanation": "忘れないうちに は「忘れる前に」という意味です。忘れてしまう前にメモを取る、という流れになります。"
   },
   {
     "id": "n3-manual-002",
@@ -619,7 +619,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る."
+    "explanation": "～くらいなら は望ましくない選択肢と別の選択肢を比べます。「後で後悔するくらいなら、失敗しても今やってみるほうがいい」という意味です。"
   },
   {
     "id": "n3-manual-035",
@@ -931,7 +931,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : くらい・ぐらい・ほど, くらいなら, に限る. Point(s) du chapitre : に対して, 反面, 一方で, というより, かわりに."
+    "explanation": "～のに対して は二つの人や物事を対比します。母はパンが好きである一方、父はほとんど食べない、という対照です。"
   },
   {
     "id": "n3-manual-052",
@@ -1078,7 +1078,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "Exercice original du manuel. Point(s) du chapitre : ため, によって, から・ことから, おかげ・せい, のだから."
+    "explanation": "～ことから は、ある事実を根拠にして結果や判断を述べます。自転車事故の増加を受けて、警察の取り締まりが厳しくなったという関係です。"
   },
   {
     "id": "n3-manual-060",
