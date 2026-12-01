@@ -584,7 +584,7 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "kind": "blank",
     "prompt": "火を強くしすぎて、魚を（　　　）しまった。",
     "choices": [
-      "焼きすぎて真っ黒に",
+      "焼きすぎて真っ黒にして",
       "顔が真っ青に",
       "頭が真っ白に",
       "顔が真っ赤に"
