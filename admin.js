@@ -85,10 +85,9 @@ $("admin-push-form")?.addEventListener("submit",async event=>{
  try{
   const response=await window.collectiveSync.invokePush("send",{title,body,adminToken});
   result.textContent="Envoi terminé : "+Number(response.sent||0)+" envoyé(s), "+Number(response.failed||0)+" échec(s), "+Number(response.removed||0)+" abonnement(s) expiré(s) supprimé(s).";
-  $("admin-push-token").value="";
   if(response.sent>0){$("admin-push-title").value="";$("admin-push-body").value="";}
  }catch(error){
   result.textContent="Échec de l’envoi : "+(error?.message||"service indisponible")+". Vérifie les secrets et le déploiement Supabase.";
- }finally{button.disabled=false;button.textContent="Envoyer l’annonce maintenant";}
+ }finally{$("admin-push-token").value="";button.disabled=false;button.textContent="Envoyer l’annonce maintenant";}
 });
 })();
