@@ -294,7 +294,7 @@ window.KANJI_STUDY_DATA = (window.KANJI_STUDY_DATA || []).concat([
     "kanji": "府",
     "word": "政府",
     "reading": "せいふ",
-    "example": ""
+    "example": "政府は新しい制度を発表した。"
   },
   {
     "step": 2,
@@ -390,7 +390,7 @@ window.KANJI_STUDY_DATA = (window.KANJI_STUDY_DATA || []).concat([
     "kanji": "平",
     "word": "平等",
     "reading": "びょうどう",
-    "example": "誰にでも平等にする。"
+    "example": "誰にでも平等に接することが大切だ。"
   },
   {
     "step": 2,
@@ -726,7 +726,7 @@ window.KANJI_STUDY_DATA = (window.KANJI_STUDY_DATA || []).concat([
     "kanji": "役",
     "word": "役",
     "reading": "やく",
-    "example": "重要な役になった。"
+    "example": "その俳優は重要な役を演じた。"
   },
   {
     "step": 2,
