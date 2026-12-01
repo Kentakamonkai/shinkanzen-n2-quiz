@@ -184,7 +184,7 @@
 <div id="admin-dashboard" class="admin-dashboard hidden">
   <div class="admin-toolbar"><span id="admin-last-updated">En attente des données…</span><div><button id="admin-refresh" class="secondary-btn" type="button">Actualiser</button><button id="admin-lock" class="secondary-btn" type="button">Verrouiller</button></div></div>
   <nav class="admin-menu" aria-label="Navigation de l'administration">
-    <a href="#admin-section-overview">Vue d'ensemble</a><a href="#admin-section-learning">Apprentissage</a><a href="#admin-section-reports">Retours & signalements</a><a href="#admin-section-users">Joueurs</a><a href="#admin-section-forms">Google Forms</a><a href="#admin-section-analytics">Google Analytics</a>
+    <a href="#admin-section-overview">Vue d'ensemble</a><a href="#admin-section-learning">Apprentissage</a><a href="#admin-section-reports">Retours & signalements</a><a href="#admin-section-users">Joueurs</a><a href="#admin-section-forms">Google Forms</a><a href="#admin-section-analytics">Google Analytics</a><a href="#admin-section-notifications">Notifications</a>
   </nav>
   <section id="admin-section-overview" class="admin-overview-section"><h2 class="admin-section-title">Vue d'ensemble</h2><div id="admin-kpis" class="admin-kpis"></div></section>
   <details id="admin-section-learning" class="admin-panel admin-accordion" open><summary><span><small>01 · APPRENTISSAGE</small><strong>Activité et résultats pédagogiques</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content">
@@ -206,6 +206,7 @@
     <dl class="admin-integration-metadata"><div><dt>Nom du flux</dt><dd>Kimatsu</dd></div><div><dt>URL du flux</dt><dd><a href="https://kentakamonkai.github.io/shinkanzen-n2-quiz/" target="_blank" rel="noopener noreferrer">kentakamonkai.github.io/shinkanzen-n2-quiz/</a></dd></div><div><dt>ID du flux</dt><dd>16437866904</dd></div><div><dt>ID de mesure</dt><dd><code>G-WERZH827WT</code></dd></div></dl>
     <p class="admin-integration-note">Le site envoie désormais ses événements au flux Kimatsu avec l'identifiant de mesure indiqué ci-dessus. Les métriques détaillées (visiteurs, sessions, pages consultées, pays, appareils, etc.) ne sont pas récupérées dans cette page statique : elles restent consultables dans Google Analytics. Aucune donnée de fréquentation n'est simulée ici.</p>
   </div></details>
+  <details id="admin-section-notifications" class="admin-panel admin-accordion"><summary><span><small>06 · COMMUNICATION</small><strong>Notifications push</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content"><p class="muted">Envoie une annonce immédiate à tous les appareils abonnés qui n’ont pas bloqué les notifications. Aucun envoi automatique ou programmé.</p><form id="admin-push-form" class="admin-push-form"><label for="admin-push-title">Titre de la notification</label><input id="admin-push-title" maxlength="80" required placeholder="Ex. : Nouvelle série de révisions"><label for="admin-push-body">Message</label><textarea id="admin-push-body" maxlength="240" rows="3" required placeholder="Rédige ton annonce…"></textarea><label for="admin-push-token">Clé d’administration des notifications</label><input id="admin-push-token" type="password" autocomplete="off" required placeholder="Clé configurée dans Supabase"><p class="admin-integration-note">Cette clé est distincte du mot de passe visuel de l’Admin. Elle est vérifiée côté serveur et n’est pas enregistrée sur cet appareil.</p><button id="admin-push-send" class="primary-btn" type="submit">Envoyer l’annonce maintenant</button><p id="admin-push-result" class="admin-push-result" role="status" aria-live="polite"></p></form></div></details>
   <p id="admin-data-error" class="admin-data-error" role="status"></p>
 </div>
 <div class="sticky-actions"><button id="admin-back" class="secondary-btn" type="button">Retour à l'accueil</button></div></section>
@@ -320,6 +321,7 @@
     <label class="settings-field"><span data-onboarding="languageSetting">Langue</span><span class="settings-language-row"><img id="settings-language-flag" class="lang-flag settings-language-flag" src="https://flagcdn.com/w40/fr.png" alt=""><select id="settings-language-select"></select></span></label>
     <label class="settings-field"><span data-onboarding="nickname">Pseudo</span><input id="settings-name-input" maxlength="18" autocomplete="nickname"></label>
     <label class="settings-field settings-notifications-field"><span data-onboarding="blockNotifications">Bloquer les notifications de l’application</span><input id="settings-block-notifications" type="checkbox"></label>
+    <div class="settings-push-actions"><button id="settings-enable-notifications" class="secondary-btn" type="button">Activer les notifications</button><p id="settings-notifications-status" class="settings-notifications-status" role="status" aria-live="polite"></p></div>
     <label class="settings-field theme-setting-field"><span data-theme-setting-label>Thème de couleurs</span><select id="settings-theme-select" aria-label="Thème de couleurs"><option value="night">Nuit</option><option value="sakura">Sakura</option><option value="matcha">Matcha</option><option value="retro">Rétro 8 bits</option><option value="classic">Naturel</option></select><small data-theme-setting-hint>Personnalise les couleurs de ton espace de révision.</small></label>
     <button id="settings-save-profile" class="primary-btn" type="button" data-onboarding="saveSettings">Enregistrer</button>
   </div>
@@ -616,13 +618,14 @@
 <script src="vocabulary-definitions.js?v=20261129-definitions1"></script>
 <script src="vocabulary-definitions-i18n.js?v=20261129-i18n1"></script>
 <script src="vocabulary-bridge.js?v=20261130-day-selector1"></script>
-<script src="onboarding.js?v=20261201-notification-preference1"></script>
+<script src="onboarding.js?v=20261201-push1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="collective-sync.js?v=20261130-playerstats1"></script>
+<script src="collective-sync.js?v=20261201-push1"></script>
+<script src="push-notifications.js?v=20261201-push1"></script>
 <script src="collective-dashboard.js?v=20261130-localizationfix1"></script>
 <script src="theme-betsu-data.js?v=20261129-v1"></script>
 <script src="theme-betsu.js?v=20261201-theme-audit4"></script>
-<script src="admin.js?v=20261201-daily-bars1"></script>
+<script src="admin.js?v=20261201-push1"></script>
 <script src="pwa.js?v=20261130-quickaccess2"></script>
 </body>
 </html>
