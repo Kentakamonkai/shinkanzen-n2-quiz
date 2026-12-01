@@ -1093,7 +1093,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "に対して met deux situations en contraste. L’ancien appartement était chaud même en hiver, tandis que l’appartement actuel est très froid."
+    "explanation": "に対して met deux situations en contraste. L’ancien appartement était chaud même en hiver, tandis que l’appartement actuel est très froid.",
+    "explanations": {
+      "en": "Contrast: に対して compares two situations; the former apartment was warm, whereas the current one is cold.",
+      "vi": "に対して đối chiếu hai tình huống: căn hộ cũ ấm, còn căn hộ hiện tại lạnh.",
+      "zh-CN": "に対して对比两种情况：以前的公寓很暖和，而现在的公寓很冷。",
+      "zh-TW": "に対して對比兩種情況：以前的公寓很溫暖，而現在的公寓很冷。",
+      "ko": "に対して는 두 상황을 대조합니다. 이전 아파트는 따뜻했지만 지금 아파트는 춥습니다.",
+      "es": "に対して contrapone dos situaciones: el apartamento anterior era cálido y el actual es frío.",
+      "it": "に対して confronta due situazioni: il vecchio appartamento era caldo, quello attuale è freddo.",
+      "ne": "に対して ले दुई अवस्थाको तुलना गर्छ: पुरानो अपार्टमेन्ट न्यानो थियो, अहिलेको चिसो छ।",
+      "my": "に対して သည် အခြေအနေနှစ်ခုကို နှိုင်းယှဉ်သည်။ ယခင်တိုက်ခန်းမှာ နွေးသော်လည်း ယခုတိုက်ခန်းမှာ အေးသည်။",
+      "be": "に対して супрацьпастаўляе дзве сітуацыі: ранейшая кватэра была цёплай, а цяперашняя халодная."
+    }
   },
   {
     "id": "n3-manual-038",
@@ -1111,7 +1123,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "に対して oppose les résultats de deux produits : l’ancien se vendait bien depuis longtemps, contrairement au nouveau qui n’a pas beaucoup de succès."
+    "explanation": "に対して oppose les résultats de deux produits : l’ancien se vendait bien depuis longtemps, contrairement au nouveau qui n’a pas beaucoup de succès.",
+    "explanations": {
+      "en": "Contrast: に対して compares two situations; the former apartment was warm, whereas the current one is cold.",
+      "vi": "に対して đối chiếu hai tình huống: căn hộ cũ ấm, còn căn hộ hiện tại lạnh.",
+      "zh-CN": "に対して对比两种情况：以前的公寓很暖和，而现在的公寓很冷。",
+      "zh-TW": "に対して對比兩種情況：以前的公寓很溫暖，而現在的公寓很冷。",
+      "ko": "に対して는 두 상황을 대조합니다. 이전 아파트는 따뜻했지만 지금 아파트는 춥습니다.",
+      "es": "に対して contrapone dos situaciones: el apartamento anterior era cálido y el actual es frío.",
+      "it": "に対して confronta due situazioni: il vecchio appartamento era caldo, quello attuale è freddo.",
+      "ne": "に対して ले दुई अवस्थाको तुलना गर्छ: पुरानो अपार्टमेन्ट न्यानो थियो, अहिलेको चिसो छ।",
+      "my": "に対して သည် အခြေအနေနှစ်ခုကို နှိုင်းယှဉ်သည်။ ယခင်တိုက်ခန်းမှာ နွေးသော်လည်း ယခုတိုက်ခန်းမှာ အေးသည်။",
+      "be": "に対して супрацьпастаўляе дзве сітуацыі: ранейшая кватэра была цёплай, а цяперашняя халодная."
+    }
   },
   {
     "id": "n3-manual-039",
@@ -1129,7 +1153,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "反面 présente deux aspects contrastés d’une même réalité. La ville est animée par les touristes en été ; en contrepartie, elle compte peu de monde en hiver."
+    "explanation": "反面 présente deux aspects contrastés d’une même réalité. La ville est animée par les touristes en été ; en contrepartie, elle compte peu de monde en hiver.",
+    "explanations": {
+      "en": "反面 presents contrasting sides of one situation: lively in summer, quiet in winter.",
+      "vi": "反面 nêu hai mặt trái ngược của một sự việc: hè đông vui, đông yên tĩnh.",
+      "zh-CN": "反面呈现同一情况的相反两面：夏天热闹，冬天安静。",
+      "zh-TW": "反面呈現同一情況的相反兩面：夏天熱鬧，冬天安靜。",
+      "ko": "反面는 한 상황의 상반된 두 측면을 나타냅니다. 여름에는 붐비고 겨울에는 한산합니다.",
+      "es": "反面 presenta dos aspectos opuestos: la ciudad está animada en verano y tranquila en invierno.",
+      "it": "反面 presenta due aspetti opposti: la città è vivace d'estate e tranquilla d'inverno.",
+      "ne": "反面 ले एउटै अवस्थाका विपरीत पक्ष देखाउँछ: गर्मीमा सहर व्यस्त, जाडोमा शान्त हुन्छ।",
+      "my": "反面 သည် အခြေအနေတစ်ခု၏ ဆန့်ကျင်ဘက်နှစ်ဖက်ကို ဖော်ပြသည်။ နွေရာသီတွင် စည်ကားပြီး ဆောင်းရာသီတွင် တိတ်ဆိတ်သည်။",
+      "be": "反面 паказвае два супрацьлеглыя бакі адной сітуацыі: летам ажыўлена, зімой ціха."
+    }
   },
   {
     "id": "n3-manual-040",
@@ -1147,7 +1183,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "一方で introduit l’autre face d’une situation. L’automatisation réduit le travail humain, mais elle peut aussi diminuer la capacité des personnes à faire preuve d’initiative."
+    "explanation": "一方で introduit l’autre face d’une situation. L’automatisation réduit le travail humain, mais elle peut aussi diminuer la capacité des personnes à faire preuve d’initiative.",
+    "explanations": {
+      "en": "一方で introduces another side or contrasts two facets; automation can reduce labour but also weaken initiative.",
+      "vi": "一方で nêu mặt khác hoặc hai khía cạnh: tự động hóa giảm lao động nhưng có thể làm yếu tính chủ động.",
+      "zh-CN": "一方で引出另一面或对比两个侧面：自动化减少劳动，也可能削弱主动性。",
+      "zh-TW": "一方で引出另一面或對比兩個面向：自動化減少勞動，也可能削弱主動性。",
+      "ko": "一方で는 상황의 다른 면을 제시합니다. 자동화는 노동을 줄이지만 주도성을 약화할 수도 있습니다.",
+      "es": "一方で introduce otra faceta: la automatización reduce el trabajo, pero puede debilitar la iniciativa.",
+      "it": "一方で introduce un altro lato: l'automazione riduce il lavoro ma può indebolire l'iniziativa.",
+      "ne": "一方で ले अर्को पक्ष देखाउँछ: स्वचालनले श्रम घटाउँछ तर पहल गर्ने क्षमता कमजोर पार्न सक्छ।",
+      "my": "一方で သည် အခြားတစ်ဖက်ကို ဖော်ပြသည်။ အလိုအလျောက်စနစ်က အလုပ်လျှော့ပေးသော်လည်း ကိုယ်တိုင်လုပ်ဆောင်နိုင်စွမ်းကို လျော့စေနိုင်သည်။",
+      "be": "一方で паказвае іншы бок: аўтаматызацыя скарачае працу, але можа аслабіць ініцыятыву."
+    }
   },
   {
     "id": "n3-manual-041",
@@ -1165,7 +1213,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "一方で met en regard deux facettes d’une même personne. Yamaguchi est passionné de football, mais il aime aussi passer du temps à lire tranquillement."
+    "explanation": "一方で met en regard deux facettes d’une même personne. Yamaguchi est passionné de football, mais il aime aussi passer du temps à lire tranquillement.",
+    "explanations": {
+      "en": "一方で introduces another side or contrasts two facets; automation can reduce labour but also weaken initiative.",
+      "vi": "一方で nêu mặt khác hoặc hai khía cạnh: tự động hóa giảm lao động nhưng có thể làm yếu tính chủ động.",
+      "zh-CN": "一方で引出另一面或对比两个侧面：自动化减少劳动，也可能削弱主动性。",
+      "zh-TW": "一方で引出另一面或對比兩個面向：自動化減少勞動，也可能削弱主動性。",
+      "ko": "一方で는 상황의 다른 면을 제시합니다. 자동화는 노동을 줄이지만 주도성을 약화할 수도 있습니다.",
+      "es": "一方で introduce otra faceta: la automatización reduce el trabajo, pero puede debilitar la iniciativa.",
+      "it": "一方で introduce un altro lato: l'automazione riduce il lavoro ma può indebolire l'iniziativa.",
+      "ne": "一方で ले अर्को पक्ष देखाउँछ: स्वचालनले श्रम घटाउँछ तर पहल गर्ने क्षमता कमजोर पार्न सक्छ।",
+      "my": "一方で သည် အခြားတစ်ဖက်ကို ဖော်ပြသည်။ အလိုအလျောက်စနစ်က အလုပ်လျှော့ပေးသော်လည်း ကိုယ်တိုင်လုပ်ဆောင်နိုင်စွမ်းကို လျော့စေနိုင်သည်။",
+      "be": "一方で паказвае іншы бок: аўтаматызацыя скарачае працу, але можа аслабіць ініцыятыву."
+    }
   },
   {
     "id": "n3-manual-042",
@@ -1183,7 +1243,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "というより sert à rectifier ou à reformuler une première description. La température a baissé : ce n’était pas simplement frais, c’était plutôt froid."
+    "explanation": "というより sert à rectifier ou à reformuler une première description. La température a baissé : ce n’était pas simplement frais, c’était plutôt froid.",
+    "explanations": {
+      "en": "というより corrects or reformulates: not merely cool but cold; Chiro is more family than pet.",
+      "vi": "というより dùng để đính chính: không chỉ mát mà là lạnh; Chiro giống người nhà hơn thú cưng.",
+      "zh-CN": "というより用于修正说法：与其说凉爽，不如说寒冷；小智与其说是宠物，不如说是家人。",
+      "zh-TW": "というより用來修正說法：與其說涼爽，不如說寒冷；小智與其說是寵物，不如說是家人。",
+      "ko": "というより는 표현을 바로잡습니다. 단순히 선선한 것이 아니라 춥고, 치로는 반려동물보다 가족에 가깝습니다.",
+      "es": "というより corrige una descripción: no era simplemente fresco, sino frío; Chiro es más familia que mascota.",
+      "it": "というより corregge una descrizione: non era solo fresco, ma freddo; Chiro è più un familiare che un animale domestico.",
+      "ne": "というより ले वर्णन सच्याउँछ: केवल शीतल होइन, चिसो थियो; चिरो घरपालुवा जनावरभन्दा परिवारको सदस्यजस्तै हो।",
+      "my": "というより သည် ဖော်ပြချက်ကို ပြင်ဆင်သည်။ အေးအေးလေးမဟုတ်ဘဲ အေးသည်၊ ချီရိုသည် အိမ်မွေးတိရစ္ဆာန်ထက် မိသားစုဝင်နှင့် ပိုတူသည်။",
+      "be": "というより выпраўляе апісанне: было не проста прахалодна, а холадна; Чыра — хутчэй член сям'і, чым гадаванец."
+    }
   },
   {
     "id": "n3-manual-043",
@@ -1201,7 +1273,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "というより signifie « plutôt que… ». Le locuteur estime que Chiro n’est pas simplement un animal de compagnie : dans leur foyer, c’est un membre de la famille."
+    "explanation": "というより signifie « plutôt que… ». Le locuteur estime que Chiro n’est pas simplement un animal de compagnie : dans leur foyer, c’est un membre de la famille.",
+    "explanations": {
+      "en": "というより corrects or reformulates: not merely cool but cold; Chiro is more family than pet.",
+      "vi": "というより dùng để đính chính: không chỉ mát mà là lạnh; Chiro giống người nhà hơn thú cưng.",
+      "zh-CN": "というより用于修正说法：与其说凉爽，不如说寒冷；小智与其说是宠物，不如说是家人。",
+      "zh-TW": "というより用來修正說法：與其說涼爽，不如說寒冷；小智與其說是寵物，不如說是家人。",
+      "ko": "というより는 표현을 바로잡습니다. 단순히 선선한 것이 아니라 춥고, 치로는 반려동물보다 가족에 가깝습니다.",
+      "es": "というより corrige una descripción: no era simplemente fresco, sino frío; Chiro es más familia que mascota.",
+      "it": "というより corregge una descrizione: non era solo fresco, ma freddo; Chiro è più un familiare che un animale domestico.",
+      "ne": "というより ले वर्णन सच्याउँछ: केवल शीतल होइन, चिसो थियो; चिरो घरपालुवा जनावरभन्दा परिवारको सदस्यजस्तै हो।",
+      "my": "というより သည် ဖော်ပြချက်ကို ပြင်ဆင်သည်။ အေးအေးလေးမဟုတ်ဘဲ အေးသည်၊ ချီရိုသည် အိမ်မွေးတိရစ္ဆာန်ထက် မိသားစုဝင်နှင့် ပိုတူသည်။",
+      "be": "というより выпраўляе апісанне: было не проста прахалодна, а холадна; Чыра — хутчэй член сям'і, чым гадаванец."
+    }
   },
   {
     "id": "n3-manual-044",
@@ -1219,7 +1303,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "かわりに marque ici une compensation entre deux caractéristiques. Ce travail à temps partiel est pénible, mais en contrepartie le salaire est bon."
+    "explanation": "かわりに marque ici une compensation entre deux caractéristiques. Ce travail à temps partiel est pénible, mais en contrepartie le salaire est bon.",
+    "explanations": {
+      "en": "かわりに expresses compensation or substitution: the job is hard but pays well; morning study replaces late-night study.",
+      "vi": "かわりに diễn tả bù đắp hoặc thay thế: việc làm vất vả nhưng lương tốt; học sáng thay cho học khuya.",
+      "zh-CN": "かわりに表示补偿或替代：工作辛苦但工资好；早晨学习代替深夜学习。",
+      "zh-TW": "かわりに表示補償或替代：工作辛苦但薪水好；早晨讀書取代深夜讀書。",
+      "ko": "かわりに는 보상이나 대체를 나타냅니다. 일은 힘들지만 급여가 좋고, 아침 공부가 밤늦은 공부를 대신합니다.",
+      "es": "かわりに expresa compensación o sustitución: el trabajo es duro pero está bien pagado; estudiar por la mañana sustituye estudiar tarde.",
+      "it": "かわりに esprime compensazione o sostituzione: il lavoro è duro ma ben pagato; studiare al mattino sostituisce lo studio notturno.",
+      "ne": "かわりに ले क्षतिपूर्ति वा प्रतिस्थापन जनाउँछ: काम कठिन भए पनि तलब राम्रो छ; बिहानको पढाइले रातिको पढाइलाई प्रतिस्थापन गर्छ।",
+      "my": "かわりに သည် အစားထိုးခြင်း သို့မဟုတ် လျော်ကြေးကို ဖော်ပြသည်။ အလုပ်ခက်သော်လည်း လစာကောင်းပြီး မနက်စာကျက်ခြင်းက ညနက်စာကျက်ခြင်းကို အစားထိုးသည်။",
+      "be": "かわりに выражае кампенсацыю або замену: праца цяжкая, але добра аплачваецца; ранішняя вучоба замяняе начную."
+    }
   },
   {
     "id": "n3-manual-045",
@@ -1237,7 +1333,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "かわりに indique une action qui en remplace une autre. La personne se couche tôt le soir et compense en se levant tôt le matin pour étudier, plutôt que de faire ses études tard le soir."
+    "explanation": "かわりに indique une action qui en remplace une autre. La personne se couche tôt le soir et compense en se levant tôt le matin pour étudier, plutôt que de faire ses études tard le soir.",
+    "explanations": {
+      "en": "かわりに expresses compensation or substitution: the job is hard but pays well; morning study replaces late-night study.",
+      "vi": "かわりに diễn tả bù đắp hoặc thay thế: việc làm vất vả nhưng lương tốt; học sáng thay cho học khuya.",
+      "zh-CN": "かわりに表示补偿或替代：工作辛苦但工资好；早晨学习代替深夜学习。",
+      "zh-TW": "かわりに表示補償或替代：工作辛苦但薪水好；早晨讀書取代深夜讀書。",
+      "ko": "かわりに는 보상이나 대체를 나타냅니다. 일은 힘들지만 급여가 좋고, 아침 공부가 밤늦은 공부를 대신합니다.",
+      "es": "かわりに expresa compensación o sustitución: el trabajo es duro pero está bien pagado; estudiar por la mañana sustituye estudiar tarde.",
+      "it": "かわりに esprime compensazione o sostituzione: il lavoro è duro ma ben pagato; studiare al mattino sostituisce lo studio notturno.",
+      "ne": "かわりに ले क्षतिपूर्ति वा प्रतिस्थापन जनाउँछ: काम कठिन भए पनि तलब राम्रो छ; बिहानको पढाइले रातिको पढाइलाई प्रतिस्थापन गर्छ।",
+      "my": "かわりに သည် အစားထိုးခြင်း သို့မဟုတ် လျော်ကြေးကို ဖော်ပြသည်။ အလုပ်ခက်သော်လည်း လစာကောင်းပြီး မနက်စာကျက်ခြင်းက ညနက်စာကျက်ခြင်းကို အစားထိုးသည်။",
+      "be": "かわりに выражае кампенсацыю або замену: праца цяжкая, але добра аплачваецца; ранішняя вучоба замяняе начную."
+    }
   },
   {
     "id": "n3-manual-046",
@@ -1426,7 +1534,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "ために exprime la cause d’un résultat. L’ordinateur est tombé en panne ; c’est pour cette raison que les documents n’ont pas pu être préparés."
+    "explanation": "ために exprime la cause d’un résultat. L’ordinateur est tombé en panne ; c’est pour cette raison que les documents n’ont pas pu être préparés.",
+    "explanations": {
+      "en": "ために gives a cause and its result: the breakdown prevented document preparation; insufficient rain harmed crops.",
+      "vi": "ために nêu nguyên nhân và kết quả: máy hỏng khiến không thể chuẩn bị tài liệu; thiếu mưa làm cây trồng kém phát triển.",
+      "zh-CN": "ために表示原因和结果：电脑故障导致无法准备资料；雨水不足影响农作物生长。",
+      "zh-TW": "ために表示原因和結果：電腦故障導致無法準備資料；雨水不足影響農作物生長。",
+      "ko": "ために는 원인과 결과를 나타냅니다. 컴퓨터 고장으로 자료를 만들지 못했고 비 부족으로 작물이 잘 자라지 못했습니다.",
+      "es": "ために expresa causa y resultado: la avería impidió preparar documentos; la falta de lluvia perjudicó los cultivos.",
+      "it": "ために esprime causa ed effetto: il guasto ha impedito di preparare i documenti; la pioggia scarsa ha danneggiato i raccolti.",
+      "ne": "ために ले कारण र परिणाम जनाउँछ: कम्प्युटर बिग्रिएकाले कागजात बनाउन सकिएन; वर्षा कम हुँदा बालीमा असर पर्‍यो।",
+      "my": "ために သည် အကြောင်းရင်းနှင့် ရလဒ်ကို ဖော်ပြသည်။ ကွန်ပျူတာပျက်၍ စာရွက်စာတမ်းမပြုလုပ်နိုင်ခဲ့၊ မိုးနည်း၍ သီးနှံများ ထိခိုက်ခဲ့သည်။",
+      "be": "ために выражае прычыну і вынік: паломка камп'ютара перашкодзіла падрыхтаваць дакументы; недахоп дажджу пашкодзіў ураджай."
+    }
   },
   {
     "id": "n3-manual-056",
@@ -1444,7 +1564,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "によって indique ici la cause dans une phrase passive. Le typhon numéro 15 est l’agent de l’événement : le pont a été emporté par la tempête."
+    "explanation": "によって indique ici la cause dans une phrase passive. Le typhon numéro 15 est l’agent de l’événement : le pont a été emporté par la tempête.",
+    "explanations": {
+      "en": "によって marks the agent or cause in a passive sentence: the typhoon swept away the bridge.",
+      "vi": "によって nêu tác nhân hoặc nguyên nhân trong câu bị động: bão cuốn trôi cây cầu.",
+      "zh-CN": "によって在被动句中表示施事或原因：桥被台风冲走。",
+      "zh-TW": "によって在被動句中表示動作者或原因：橋被颱風沖走。",
+      "ko": "によって는 수동문에서 행위자나 원인을 나타냅니다. 태풍 때문에 다리가 떠내려갔습니다.",
+      "es": "によって señala el agente o la causa en una pasiva: el tifón arrastró el puente.",
+      "it": "によって indica l'agente o la causa in una frase passiva: il tifone ha spazzato via il ponte.",
+      "ne": "によって ले कर्मवाच्य वाक्यमा कर्ता वा कारण जनाउँछ: आँधीले पुल बगायो।",
+      "my": "によって သည် passive ဝါကျတွင် ပြုလုပ်သူ သို့မဟုတ် အကြောင်းရင်းကို ဖော်ပြသည်။ တိုင်ဖွန်းကြောင့် တံတားမျောပါသွားသည်။",
+      "be": "によって паказвае выканаўцу або прычыну ў пасіўным сказе: тайфун знёс мост."
+    }
   },
   {
     "id": "n3-manual-057",
@@ -1462,7 +1594,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "によって exprime le moyen ou la méthode utilisée. Grâce à une technologie avancée, il est devenu possible d’effectuer des contrôles de santé détaillés."
+    "explanation": "によって exprime le moyen ou la méthode utilisée. Grâce à une technologie avancée, il est devenu possible d’effectuer des contrôles de santé détaillés.",
+    "explanations": {
+      "en": "によって indicates means or method; による links a noun to its means/source, as in solar-thermal generation.",
+      "vi": "によって chỉ phương tiện hoặc cách thức; による nối danh từ và nêu nguồn hay phương tiện.",
+      "zh-CN": "によって表示手段或方法；による连接名词，表示来源或手段。",
+      "zh-TW": "によって表示手段或方法；による連接名詞，表示來源或手段。",
+      "ko": "によって는 수단이나 방법, による는 명사를 연결해 수단이나 출처를 나타냅니다.",
+      "es": "によって indica medio o método; による conecta nombres e indica fuente o medio.",
+      "it": "によって indica mezzo o metodo; による collega nomi e indica fonte o mezzo.",
+      "ne": "によって ले माध्यम वा तरिका जनाउँछ; による ले संज्ञा जोडेर स्रोत वा माध्यम देखाउँछ।",
+      "my": "によって သည် နည်းလမ်း သို့မဟုတ် ကိရိယာကို ဖော်ပြပြီး による သည် နာမ်များကို ဆက်စပ်ကာ အရင်းအမြစ်ကို ပြသည်။",
+      "be": "によって паказвае сродак або метад; による звязвае назоўнікі і паказвае крыніцу ці сродак."
+    }
   },
   {
     "id": "n3-manual-058",
@@ -1480,7 +1624,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "から présente le point de départ ou la cause d’une conséquence. Même une petite négligence peut être à l’origine d’un problème très grave."
+    "explanation": "から présente le point de départ ou la cause d’une conséquence. Même une petite négligence peut être à l’origine d’un problème très grave.",
+    "explanations": {
+      "en": "から marks a cause: even a small careless act can lead to a serious problem.",
+      "vi": "から nêu nguyên nhân: một chút bất cẩn cũng có thể gây ra vấn đề lớn.",
+      "zh-CN": "から表示原因：即使小小的疏忽也可能引发严重问题。",
+      "zh-TW": "から表示原因：即使小小的疏忽也可能引發嚴重問題。",
+      "ko": "から는 원인을 나타냅니다. 작은 부주의도 큰 문제를 일으킬 수 있습니다.",
+      "es": "から indica causa: incluso un pequeño descuido puede provocar un gran problema.",
+      "it": "から indica la causa: anche una piccola distrazione può provocare un grosso problema.",
+      "ne": "から ले कारण जनाउँछ: सानो लापरवाहीले पनि ठूलो समस्या ल्याउन सक्छ।",
+      "my": "から သည် အကြောင်းရင်းကို ဖော်ပြသည်။ သေးငယ်သော သတိမမူမှုကြောင့်လည်း ပြဿနာကြီး ဖြစ်နိုင်သည်။",
+      "be": "から паказвае прычыну: нават невялікая неасцярожнасць можа выклікаць вялікую праблему."
+    }
   },
   {
     "id": "n3-manual-059",
@@ -1498,7 +1654,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "ことから présente un fait comme le point de départ d’une conclusion ou d’une mesure. L’augmentation des accidents de vélo a entraîné un renforcement des contrôles de police."
+    "explanation": "ことから présente un fait comme le point de départ d’une conclusion ou d’une mesure. L’augmentation des accidents de vélo a entraîné un renforcement des contrôles de police.",
+    "explanations": {
+      "en": "ことから presents a fact as the basis for a conclusion or response.",
+      "vi": "ことから lấy một sự việc làm căn cứ cho kết luận hoặc hành động.",
+      "zh-CN": "ことから把事实作为结论或措施的依据。",
+      "zh-TW": "ことから將事實作為結論或措施的依據。",
+      "ko": "ことから는 사실을 결론이나 조치의 근거로 제시합니다.",
+      "es": "ことから presenta un hecho como base de una conclusión o medida.",
+      "it": "ことから usa un fatto come base per una conclusione o una misura.",
+      "ne": "ことから ले तथ्यलाई निष्कर्ष वा कदमको आधार बनाउँछ।",
+      "my": "ことから သည် အချက်အလက်တစ်ခုကို ဆုံးဖြတ်ချက် သို့မဟုတ် လုပ်ဆောင်ချက်၏ အခြေခံအဖြစ် ဖော်ပြသည်။",
+      "be": "ことから выкарыстоўвае факт як падставу для высновы або дзеяння."
+    }
   },
   {
     "id": "n3-manual-060",
@@ -1516,7 +1684,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "せいで attribue une conséquence négative à une cause. Le locuteur reproche à son petit frère d’avoir provoqué la situation dans laquelle leur mère l’a grondé."
+    "explanation": "せいで attribue une conséquence négative à une cause. Le locuteur reproche à son petit frère d’avoir provoqué la situation dans laquelle leur mère l’a grondé.",
+    "explanations": {
+      "en": "せいで attributes an undesirable result to its cause; the speaker blames the younger brother.",
+      "vi": "せいで quy trách nhiệm cho nguyên nhân gây kết quả xấu; người nói trách em trai.",
+      "zh-CN": "せいで把不好的结果归咎于某个原因；说话人责怪弟弟。",
+      "zh-TW": "せいで把不好的結果歸咎於某個原因；說話者責怪弟弟。",
+      "ko": "せいで는 나쁜 결과의 원인을 탓합니다. 동생 때문에 문제가 생겼다고 말합니다.",
+      "es": "せいで atribuye un resultado negativo a una causa; el hablante culpa a su hermano.",
+      "it": "せいで attribuisce un risultato negativo a una causa; il parlante incolpa il fratello.",
+      "ne": "せいで ले नराम्रो परिणामको दोष कारणलाई दिन्छ; वक्ताले भाइलाई दोष दिन्छ।",
+      "my": "せいで သည် မကောင်းသောရလဒ်၏ အကြောင်းရင်းကို အပြစ်တင်သည်။ ညီဖြစ်သူကို အပြစ်တင်ထားသည်။",
+      "be": "せいで прыпісвае непажаданы вынік прычыне; суразмоўца вінаваціць малодшага брата."
+    }
   },
   {
     "id": "n3-manual-061",
@@ -1534,7 +1714,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "おかげで présente une cause bénéfique, avec une nuance de gratitude. C’est grâce à ce médicament que la maladie a pu être soignée."
+    "explanation": "おかげで présente une cause bénéfique, avec une nuance de gratitude. C’est grâce à ce médicament que la maladie a pu être soignée.",
+    "explanations": {
+      "en": "おかげで presents a beneficial cause, often with gratitude: the medicine helped cure the illness.",
+      "vi": "おかげで nêu nguyên nhân mang lại kết quả tốt, thường có sắc thái biết ơn.",
+      "zh-CN": "おかげで表示带来好结果的原因，常含感谢之意。",
+      "zh-TW": "おかげで表示帶來好結果的原因，常帶有感謝之意。",
+      "ko": "おかげで는 좋은 결과를 가져온 원인을 나타내며 감사의 뉘앙스가 있습니다.",
+      "es": "おかげで expresa una causa beneficiosa, a menudo con gratitud.",
+      "it": "おかげで esprime una causa positiva, spesso con gratitudine.",
+      "ne": "おかげで ले राम्रो परिणामको कारण देखाउँछ, प्रायः कृतज्ञतासहित।",
+      "my": "おかげで သည် ကောင်းသောရလဒ်ဖြစ်စေသည့် အကြောင်းရင်းကို ကျေးဇူးတင်သည့်သဘောဖြင့် ဖော်ပြသည်။",
+      "be": "おかげで паказвае станоўчую прычыну, часта з адценнем падзякі."
+    }
   },
   {
     "id": "n3-manual-062",
@@ -1570,7 +1762,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "ので donne une raison de manière relativement douce et explicative. しまった ajoute le sentiment de regret ou de contrariété : « j’ai malheureusement attrapé un rhume, alors… »"
+    "explanation": "ので donne une raison de manière relativement douce et explicative. しまった ajoute le sentiment de regret ou de contrariété : « j’ai malheureusement attrapé un rhume, alors… »",
+    "explanations": {
+      "en": "ので gives a relatively gentle explanation of a reason; しまった adds regret about catching a cold.",
+      "vi": "ので giải thích lý do nhẹ nhàng; しまった thêm sắc thái tiếc nuối vì bị cảm.",
+      "zh-CN": "ので较委婉地说明理由；しまった带有遗憾，表示不巧感冒了。",
+      "zh-TW": "ので較委婉地說明理由；しまった帶有遺憾，表示不巧感冒了。",
+      "ko": "ので는 비교적 부드럽게 이유를 설명하고 しまった는 감기에 걸린 유감스러움을 더합니다.",
+      "es": "ので explica el motivo de forma suave; しまった añade pesar por haberse resfriado.",
+      "it": "ので spiega il motivo in modo relativamente gentile; しまった aggiunge il rammarico per il raffreddore.",
+      "ne": "ので ले नम्र रूपमा कारण बताउँछ; しまった ले रुघा लागेकोमा अफसोस जनाउँछ।",
+      "my": "ので သည် အကြောင်းရင်းကို နူးညံ့စွာ ရှင်းပြပြီး しまった သည် အအေးမိသည့်အတွက် စိတ်မကောင်းဖြစ်မှုကို ဖော်ပြသည်။",
+      "be": "ので мякка тлумачыць прычыну; しまった дадае шкадаванне з-за прастуды."
+    }
   },
   {
     "id": "n3-manual-064",
@@ -1606,7 +1810,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "～ては présente une condition qui entraîne un résultat négatif. Si l’état de santé est mauvais, le travail risque de ne pas avancer."
+    "explanation": "～ては présente une condition qui entraîne un résultat négatif. Si l’état de santé est mauvais, le travail risque de ne pas avancer.",
+    "explanations": {
+      "en": "～ては presents a situation that leads to an undesirable result: excessive praise embarrasses; poor health prevents work.",
+      "vi": "～ては nêu tình huống dẫn đến kết quả không mong muốn: được khen quá nhiều thì ngượng; sức khỏe kém thì công việc đình trệ.",
+      "zh-CN": "～ては表示某情况会导致不理想的结果：被过度称赞会害羞；身体不好会妨碍工作。",
+      "zh-TW": "～ては表示某情況會導致不理想的結果：被過度稱讚會不好意思；身體不好會妨礙工作。",
+      "ko": "～ては는 바람직하지 않은 결과로 이어지는 상황을 나타냅니다. 지나친 칭찬은 부끄럽고 몸이 나쁘면 일이 진행되지 않습니다.",
+      "es": "～ては presenta una situación con resultado negativo: demasiados elogios dan vergüenza y la mala salud impide trabajar.",
+      "it": "～ては presenta una situazione che porta a un risultato negativo: troppi complimenti imbarazzano e la cattiva salute blocca il lavoro.",
+      "ne": "～ては ले नराम्रो परिणाम ल्याउने अवस्था देखाउँछ: धेरै प्रशंसा गर्दा लाज लाग्छ; स्वास्थ्य खराब हुँदा काम अघि बढ्दैन।",
+      "my": "～ては သည် မလိုလားသောရလဒ်ဖြစ်စေသည့် အခြေအနေကို ဖော်ပြသည်။ အလွန်အကျွံချီးကျူးခံရခြင်းက ရှက်စေပြီး ကျန်းမာရေးမကောင်းလျှင် အလုပ်မတိုးတက်ပါ။",
+      "be": "～ては паказвае сітуацыю з непажаданым вынікам: празмерныя кампліменты бянтэжаць, а дрэннае здароўе перашкаджае працы."
+    }
   },
   {
     "id": "n3-manual-066",
@@ -1624,7 +1840,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "さえ～ば indique la condition minimale suffisante. Pour ne pas avoir de problèmes en vivant seul, il suffit ici d’avoir de l’argent."
+    "explanation": "さえ～ば indique la condition minimale suffisante. Pour ne pas avoir de problèmes en vivant seul, il suffit ici d’avoir de l’argent.",
+    "explanations": {
+      "en": "さえ～ば states a minimum sufficient condition: having money or a high enough salary is enough.",
+      "vi": "さえ～ば nêu điều kiện tối thiểu đủ để đạt mục đích: chỉ cần có tiền hoặc lương đủ cao.",
+      "zh-CN": "さえ～ば表示最低限度的充分条件：只要有钱或工资够高就可以。",
+      "zh-TW": "さえ～ば表示最低限度的充分條件：只要有錢或薪水夠高就可以。",
+      "ko": "さえ～ば는 최소한의 충분조건을 나타냅니다. 돈이나 충분한 급여만 있으면 된다는 뜻입니다.",
+      "es": "さえ～ば expresa una condición mínima suficiente: basta con tener dinero o un sueldo alto.",
+      "it": "さえ～ば esprime una condizione minima sufficiente: basta avere denaro o uno stipendio alto.",
+      "ne": "さえ～ば ले न्यूनतम पर्याप्त सर्त जनाउँछ: पैसा वा पर्याप्त तलब भए पुग्छ।",
+      "my": "さえ～ば သည် အနည်းဆုံး လုံလောက်သော အခြေအနေကို ဖော်ပြသည်။ ငွေရှိရုံ သို့မဟုတ် လစာမြင့်ရုံဖြင့် လုံလောက်သည်။",
+      "be": "さえ～ば выражае мінімальную дастатковую ўмову: дастаткова мець грошы або высокі заробак."
+    }
   },
   {
     "id": "n3-manual-067",
@@ -1642,7 +1870,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "さえ～ば met en avant le strict minimum nécessaire : si l’on répare seulement le guidon, le vélo pourra encore servir."
+    "explanation": "さえ～ば met en avant le strict minimum nécessaire : si l’on répare seulement le guidon, le vélo pourra encore servir.",
+    "explanations": {
+      "en": "さえ～ば states a minimum sufficient condition: having money or a high enough salary is enough.",
+      "vi": "さえ～ば nêu điều kiện tối thiểu đủ để đạt mục đích: chỉ cần có tiền hoặc lương đủ cao.",
+      "zh-CN": "さえ～ば表示最低限度的充分条件：只要有钱或工资够高就可以。",
+      "zh-TW": "さえ～ば表示最低限度的充分條件：只要有錢或薪水夠高就可以。",
+      "ko": "さえ～ば는 최소한의 충분조건을 나타냅니다. 돈이나 충분한 급여만 있으면 된다는 뜻입니다.",
+      "es": "さえ～ば expresa una condición mínima suficiente: basta con tener dinero o un sueldo alto.",
+      "it": "さえ～ば esprime una condizione minima sufficiente: basta avere denaro o uno stipendio alto.",
+      "ne": "さえ～ば ले न्यूनतम पर्याप्त सर्त जनाउँछ: पैसा वा पर्याप्त तलब भए पुग्छ।",
+      "my": "さえ～ば သည် အနည်းဆုံး လုံလောက်သော အခြေအနေကို ဖော်ပြသည်။ ငွေရှိရုံ သို့မဟုတ် လစာမြင့်ရုံဖြင့် လုံလောက်သည်။",
+      "be": "さえ～ば выражае мінімальную дастатковую ўмову: дастаткова мець грошы або высокі заробак."
+    }
   },
   {
     "id": "n3-manual-068",
@@ -1660,7 +1900,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "たとえ～ても signifie « même si… ». Même si le projet est excellent, il ne pourra pas être réalisé si trop peu de personnes le soutiennent."
+    "explanation": "たとえ～ても signifie « même si… ». Même si le projet est excellent, il ne pourra pas être réalisé si trop peu de personnes le soutiennent.",
+    "explanations": {
+      "en": "たとえ～ても means “even if”; a good plan still needs support, and fine clothes are useless without a chance to wear them.",
+      "vi": "たとえ～ても nghĩa là “dù cho”: kế hoạch tốt vẫn cần ủng hộ; quần áo đẹp vô ích nếu không có dịp mặc.",
+      "zh-CN": "たとえ～ても表示“即使……也……”：好计划仍需要支持；漂亮衣服没有机会穿也没有意义。",
+      "zh-TW": "たとえ～ても表示「即使……也……」：好計畫仍需要支持；漂亮衣服沒有機會穿也沒有意義。",
+      "ko": "たとえ～ても는 ‘설령 …하더라도’라는 양보입니다. 좋은 계획도 지지가 필요하고 좋은 옷도 입을 기회가 없으면 소용없습니다.",
+      "es": "たとえ～ても significa «aunque»: un buen plan necesita apoyo y la ropa bonita no sirve sin ocasión para usarla.",
+      "it": "たとえ～ても significa «anche se»: un buon progetto ha bisogno di sostegno e i bei vestiti sono inutili senza occasioni per indossarli.",
+      "ne": "たとえ～ても को अर्थ “जति भए पनि” हो: राम्रो योजनालाई पनि समर्थन चाहिन्छ; लगाउने मौका नभए राम्रा लुगा व्यर्थ हुन्छन्।",
+      "my": "たとえ～ても သည် “ဘယ်လိုပဲဖြစ်စေ” ဟု ဆိုလိုသည်။ အစီအစဉ်ကောင်းတစ်ခုလည်း ထောက်ခံမှုလိုပြီး ဝတ်ရန်အခွင့်မရှိသော အဝတ်ကောင်းများမှာ အကျိုးမရှိပါ။",
+      "be": "たとえ～ても азначае «нават калі»: добры план патрабуе падтрымкі, а прыгожае адзенне бескарыснае без нагоды яго надзець."
+    }
   },
   {
     "id": "n3-manual-069",
@@ -1678,7 +1930,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "たとえ～ても exprime une concession : quelle que soit la circonstance, la promesse reste valable. Même en quittant le pays, le locuteur n’oubliera pas la personne à qui il s’adresse."
+    "explanation": "たとえ～ても exprime une concession : quelle que soit la circonstance, la promesse reste valable. Même en quittant le pays, le locuteur n’oubliera pas la personne à qui il s’adresse.",
+    "explanations": {
+      "en": "たとえ～ても means “even if”; a good plan still needs support, and fine clothes are useless without a chance to wear them.",
+      "vi": "たとえ～ても nghĩa là “dù cho”: kế hoạch tốt vẫn cần ủng hộ; quần áo đẹp vô ích nếu không có dịp mặc.",
+      "zh-CN": "たとえ～ても表示“即使……也……”：好计划仍需要支持；漂亮衣服没有机会穿也没有意义。",
+      "zh-TW": "たとえ～ても表示「即使……也……」：好計畫仍需要支持；漂亮衣服沒有機會穿也沒有意義。",
+      "ko": "たとえ～ても는 ‘설령 …하더라도’라는 양보입니다. 좋은 계획도 지지가 필요하고 좋은 옷도 입을 기회가 없으면 소용없습니다.",
+      "es": "たとえ～ても significa «aunque»: un buen plan necesita apoyo y la ropa bonita no sirve sin ocasión para usarla.",
+      "it": "たとえ～ても significa «anche se»: un buon progetto ha bisogno di sostegno e i bei vestiti sono inutili senza occasioni per indossarli.",
+      "ne": "たとえ～ても को अर्थ “जति भए पनि” हो: राम्रो योजनालाई पनि समर्थन चाहिन्छ; लगाउने मौका नभए राम्रा लुगा व्यर्थ हुन्छन्।",
+      "my": "たとえ～ても သည် “ဘယ်လိုပဲဖြစ်စေ” ဟု ဆိုလိုသည်။ အစီအစဉ်ကောင်းတစ်ခုလည်း ထောက်ခံမှုလိုပြီး ဝတ်ရန်အခွင့်မရှိသော အဝတ်ကောင်းများမှာ အကျိုးမရှိပါ။",
+      "be": "たとえ～ても азначае «нават калі»: добры план патрабуе падтрымкі, а прыгожае адзенне бескарыснае без нагоды яго надзець."
+    }
   },
   {
     "id": "n3-manual-070",
@@ -1696,7 +1960,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "遅かったら pose une condition hypothétique au passé. Le locuteur vient de comprendre qu’une prise de conscience plus tardive aurait pu entraîner une situation grave."
+    "explanation": "遅かったら pose une condition hypothétique au passé. Le locuteur vient de comprendre qu’une prise de conscience plus tardive aurait pu entraîner une situation grave.",
+    "explanations": {
+      "en": "～たら expresses a hypothetical past condition: noticing the problem later might have led to serious consequences.",
+      "vi": "～たら nêu giả định về quá khứ: nhận ra muộn hơn có thể đã gây hậu quả nghiêm trọng.",
+      "zh-CN": "～たら表示对过去情况的假设：如果更晚才察觉，可能会造成严重后果。",
+      "zh-TW": "～たら表示對過去情況的假設：如果更晚才察覺，可能會造成嚴重後果。",
+      "ko": "～たら는 과거에 대한 가정 조건입니다. 더 늦게 알아차렸다면 큰일이 났을 수 있습니다.",
+      "es": "～たら plantea una condición hipotética pasada: darse cuenta más tarde podría haber tenido consecuencias graves.",
+      "it": "～たら esprime una condizione ipotetica passata: accorgersene più tardi avrebbe potuto avere gravi conseguenze.",
+      "ne": "～たら ले विगतको काल्पनिक सर्त जनाउँछ: ढिलो थाहा पाएको भए गम्भीर परिणाम आउन सक्थ्यो।",
+      "my": "～たら သည် အတိတ်အခြေအနေကို ခန့်မှန်းဖော်ပြသည်။ နောက်ကျမှ သတိထားမိခဲ့လျှင် အကျိုးဆက်ဆိုးနိုင်သည်။",
+      "be": "～たら выражае ўмоўную сітуацыю ў мінулым: пазнейшае ўсведамленне магло б мець сур'ёзныя наступствы."
+    }
   },
   {
     "id": "n3-manual-071",
@@ -1714,7 +1990,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "～ばよかった exprime un regret à propos d’une action qui n’a pas été faite. Le locuteur regrette aujourd’hui de ne pas avoir davantage étudié pendant ses années d’études."
+    "explanation": "～ばよかった exprime un regret à propos d’une action qui n’a pas été faite. Le locuteur regrette aujourd’hui de ne pas avoir davantage étudié pendant ses années d’études.",
+    "explanations": {
+      "en": "～ばよかった expresses regret about something not done: the speaker wishes they had studied more.",
+      "vi": "～ばよかった diễn tả hối tiếc vì điều đã không làm: đáng lẽ nên học nhiều hơn.",
+      "zh-CN": "～ばよかった表示对未做之事的后悔：说话人后悔学生时代没有多学习。",
+      "zh-TW": "～ばよかった表示對未做之事的後悔：說話者後悔學生時代沒有多讀書。",
+      "ko": "～ばよかった는 하지 않은 일에 대한 후회입니다. 학창 시절에 더 공부했어야 했다고 후회합니다.",
+      "es": "～ばよかった expresa arrepentimiento por algo que no se hizo: lamenta no haber estudiado más.",
+      "it": "～ばよかった esprime rimpianto per qualcosa che non si è fatto: avrebbe dovuto studiare di più.",
+      "ne": "～ばよかった ले नगरेको कामप्रतिको पछुतो जनाउँछ: विद्यार्थी हुँदा अझ पढेको भए हुन्थ्यो।",
+      "my": "～ばよかった သည် မလုပ်ခဲ့သည့်အရာအပေါ် နောင်တကို ဖော်ပြသည်။ ကျောင်းသားဘဝတွင် ပိုလေ့လာခဲ့သင့်သည်။",
+      "be": "～ばよかった выражае шкадаванне пра тое, чаго не зрабілі: трэба было больш вучыцца."
+    }
   },
   {
     "id": "n3-manual-072",
@@ -1733,7 +2021,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "ために relie une cause à un résultat défavorable. Comme les pluies de la saison humide ont été insuffisantes, le riz et les légumes n’ont pas bien poussé."
+    "explanation": "ために relie une cause à un résultat défavorable. Comme les pluies de la saison humide ont été insuffisantes, le riz et les légumes n’ont pas bien poussé.",
+    "explanations": {
+      "en": "ために gives a cause and its result: the breakdown prevented document preparation; insufficient rain harmed crops.",
+      "vi": "ために nêu nguyên nhân và kết quả: máy hỏng khiến không thể chuẩn bị tài liệu; thiếu mưa làm cây trồng kém phát triển.",
+      "zh-CN": "ために表示原因和结果：电脑故障导致无法准备资料；雨水不足影响农作物生长。",
+      "zh-TW": "ために表示原因和結果：電腦故障導致無法準備資料；雨水不足影響農作物生長。",
+      "ko": "ために는 원인과 결과를 나타냅니다. 컴퓨터 고장으로 자료를 만들지 못했고 비 부족으로 작물이 잘 자라지 못했습니다.",
+      "es": "ために expresa causa y resultado: la avería impidió preparar documentos; la falta de lluvia perjudicó los cultivos.",
+      "it": "ために esprime causa ed effetto: il guasto ha impedito di preparare i documenti; la pioggia scarsa ha danneggiato i raccolti.",
+      "ne": "ために ले कारण र परिणाम जनाउँछ: कम्प्युटर बिग्रिएकाले कागजात बनाउन सकिएन; वर्षा कम हुँदा बालीमा असर पर्‍यो।",
+      "my": "ために သည် အကြောင်းရင်းနှင့် ရလဒ်ကို ဖော်ပြသည်။ ကွန်ပျူတာပျက်၍ စာရွက်စာတမ်းမပြုလုပ်နိုင်ခဲ့၊ မိုးနည်း၍ သီးနှံများ ထိခိုက်ခဲ့သည်။",
+      "be": "ために выражае прычыну і вынік: паломка камп'ютара перашкодзіла падрыхтаваць дакументы; недахоп дажджу пашкодзіў ураджай."
+    }
   },
   {
     "id": "n3-manual-073",
@@ -1752,7 +2052,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "から présente directement la raison du souhait exprimé. La personne veut rentrer tôt parce qu’elle est fatiguée aujourd’hui."
+    "explanation": "から présente directement la raison du souhait exprimé. La personne veut rentrer tôt parce qu’elle est fatiguée aujourd’hui.",
+    "explanations": {
+      "en": "から states the reason directly: the person wants to go home early because they are tired.",
+      "vi": "から nêu lý do trực tiếp: người nói muốn về nhà sớm vì mệt.",
+      "zh-CN": "から直接说明理由：因为累了，所以想早点回家。",
+      "zh-TW": "から直接說明理由：因為累了，所以想早點回家。",
+      "ko": "から는 이유를 직접 제시합니다. 피곤해서 일찍 집에 가고 싶다는 뜻입니다.",
+      "es": "から expresa directamente el motivo: quiere volver pronto porque está cansado.",
+      "it": "から indica direttamente il motivo: vuole tornare presto perché è stanco.",
+      "ne": "から ले कारण सीधै बताउँछ: थकित भएकाले चाँडै घर जान चाहन्छ।",
+      "my": "から သည် အကြောင်းရင်းကို တိုက်ရိုက်ဖော်ပြသည်။ ပင်ပန်းသောကြောင့် အိမ်စောစောပြန်ချင်သည်။",
+      "be": "から непасрэдна называе прычыну: чалавек хоча раней вярнуцца дадому, бо стаміўся."
+    }
   },
   {
     "id": "n3-manual-074",
@@ -1771,7 +2083,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "さえ～ば exprime une condition minimale. La question demande si la personne accepterait n’importe quel travail à condition que le salaire soit suffisamment élevé."
+    "explanation": "さえ～ば exprime une condition minimale. La question demande si la personne accepterait n’importe quel travail à condition que le salaire soit suffisamment élevé.",
+    "explanations": {
+      "en": "さえ～ば states a minimum sufficient condition: having money or a high enough salary is enough.",
+      "vi": "さえ～ば nêu điều kiện tối thiểu đủ để đạt mục đích: chỉ cần có tiền hoặc lương đủ cao.",
+      "zh-CN": "さえ～ば表示最低限度的充分条件：只要有钱或工资够高就可以。",
+      "zh-TW": "さえ～ば表示最低限度的充分條件：只要有錢或薪水夠高就可以。",
+      "ko": "さえ～ば는 최소한의 충분조건을 나타냅니다. 돈이나 충분한 급여만 있으면 된다는 뜻입니다.",
+      "es": "さえ～ば expresa una condición mínima suficiente: basta con tener dinero o un sueldo alto.",
+      "it": "さえ～ば esprime una condizione minima sufficiente: basta avere denaro o uno stipendio alto.",
+      "ne": "さえ～ば ले न्यूनतम पर्याप्त सर्त जनाउँछ: पैसा वा पर्याप्त तलब भए पुग्छ।",
+      "my": "さえ～ば သည် အနည်းဆုံး လုံလောက်သော အခြေအနေကို ဖော်ပြသည်။ ငွေရှိရုံ သို့မဟုတ် လစာမြင့်ရုံဖြင့် လုံလောက်သည်။",
+      "be": "さえ～ば выражае мінімальную дастатковую ўмову: дастаткова мець грошы або высокі заробак."
+    }
   },
   {
     "id": "n3-manual-075",
@@ -1790,7 +2114,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "んだから reprend un fait présenté comme acquis pour justifier une proposition. Puisqu’ils sont venus jusqu’à Kyoto, le locuteur suggère de goûter quelque chose qu’on ne trouve que là-bas."
+    "explanation": "んだから reprend un fait présenté comme acquis pour justifier une proposition. Puisqu’ils sont venus jusqu’à Kyoto, le locuteur suggère de goûter quelque chose qu’on ne trouve que là-bas.",
+    "explanations": {
+      "en": "んだから uses an accepted fact as the reason for a suggestion: since you came to Kyoto, try something local.",
+      "vi": "んだから lấy sự thật đã biết làm lý do đề xuất: đã đến Kyoto thì hãy thử món đặc sản.",
+      "zh-CN": "んだから把已知事实作为建议的理由：既然来到京都，就尝尝当地特色。",
+      "zh-TW": "んだから把已知事實作為建議的理由：既然來到京都，就嚐嚐當地特色。",
+      "ko": "んだから는 이미 알려진 사실을 제안의 이유로 삼습니다. 교토에 왔으니 현지 음식을 먹자는 뜻입니다.",
+      "es": "んだから usa un hecho conocido para justificar una propuesta: ya que estás en Kioto, prueba algo local.",
+      "it": "んだから usa un fatto noto per motivare una proposta: visto che sei a Kyoto, prova qualcosa di locale.",
+      "ne": "んだから ले थाहा भएको तथ्यलाई सुझावको कारण बनाउँछ: क्योटो आएको हुनाले स्थानीय खाना चाखौँ।",
+      "my": "んだから သည် သိပြီးသားအချက်ကို အကြံပြုချက်၏ အကြောင်းရင်းအဖြစ် သုံးသည်။ ကျိုတိုရောက်လာသဖြင့် ဒေသအစားအစာကို စားကြည့်ပါ။",
+      "be": "んだから выкарыстоўвае вядомы факт як падставу для прапановы: раз вы ў Кіёта, паспрабуйце мясцовую страву."
+    }
   },
   {
     "id": "n3-manual-076",
@@ -1809,7 +2145,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "ことから permet de tirer une évolution ou un jugement à partir d’un fait. Le fait que Hiroshi ait été félicité pour son dessin semble être le point de départ de son intérêt pour le design."
+    "explanation": "ことから permet de tirer une évolution ou un jugement à partir d’un fait. Le fait que Hiroshi ait été félicité pour son dessin semble être le point de départ de son intérêt pour le design.",
+    "explanations": {
+      "en": "ことから presents a fact as the basis for a conclusion or response.",
+      "vi": "ことから lấy một sự việc làm căn cứ cho kết luận hoặc hành động.",
+      "zh-CN": "ことから把事实作为结论或措施的依据。",
+      "zh-TW": "ことから將事實作為結論或措施的依據。",
+      "ko": "ことから는 사실을 결론이나 조치의 근거로 제시합니다.",
+      "es": "ことから presenta un hecho como base de una conclusión o medida.",
+      "it": "ことから usa un fatto come base per una conclusione o una misura.",
+      "ne": "ことから ले तथ्यलाई निष्कर्ष वा कदमको आधार बनाउँछ।",
+      "my": "ことから သည် အချက်အလက်တစ်ခုကို ဆုံးဖြတ်ချက် သို့မဟုတ် လုပ်ဆောင်ချက်၏ အခြေခံအဖြစ် ဖော်ပြသည်။",
+      "be": "ことから выкарыстоўвае факт як падставу для высновы або дзеяння."
+    }
   },
   {
     "id": "n3-manual-077",
@@ -1828,7 +2176,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "による relie ici un nom à un autre et indique la source ou le moyen : il s’agit de production d’électricité par énergie solaire thermique. La forme verbale serait によって ; devant 発電, on emploie による."
+    "explanation": "による relie ici un nom à un autre et indique la source ou le moyen : il s’agit de production d’électricité par énergie solaire thermique. La forme verbale serait によって ; devant 発電, on emploie による.",
+    "explanations": {
+      "en": "によって indicates means or method; による links a noun to its means/source, as in solar-thermal generation.",
+      "vi": "によって chỉ phương tiện hoặc cách thức; による nối danh từ và nêu nguồn hay phương tiện.",
+      "zh-CN": "によって表示手段或方法；による连接名词，表示来源或手段。",
+      "zh-TW": "によって表示手段或方法；による連接名詞，表示來源或手段。",
+      "ko": "によって는 수단이나 방법, による는 명사를 연결해 수단이나 출처를 나타냅니다.",
+      "es": "によって indica medio o método; による conecta nombres e indica fuente o medio.",
+      "it": "によって indica mezzo o metodo; による collega nomi e indica fonte o mezzo.",
+      "ne": "によって ले माध्यम वा तरिका जनाउँछ; による ले संज्ञा जोडेर स्रोत वा माध्यम देखाउँछ।",
+      "my": "によって သည် နည်းလမ်း သို့မဟုတ် ကိရိယာကို ဖော်ပြပြီး による သည် နာမ်များကို ဆက်စပ်ကာ အရင်းအမြစ်ကို ပြသည်။",
+      "be": "によって паказвае сродак або метад; による звязвае назоўнікі і паказвае крыніцу ці сродак."
+    }
   },
   {
     "id": "n3-manual-078",
@@ -1866,7 +2226,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "なら reprend un projet envisagé pour formuler un conseil. Si tu comptes participer à un séjour chez l’habitant, il vaut mieux t’inscrire rapidement."
+    "explanation": "なら reprend un projet envisagé pour formuler un conseil. Si tu comptes participer à un séjour chez l’habitant, il vaut mieux t’inscrire rapidement.",
+    "explanations": {
+      "en": "なら takes up a contemplated plan and gives advice: if you plan to join a homestay, apply early.",
+      "vi": "なら tiếp nối kế hoạch đang cân nhắc để đưa ra lời khuyên: định ở homestay thì nên đăng ký sớm.",
+      "zh-CN": "なら承接正在考虑的计划并提出建议：如果打算参加寄宿家庭项目，最好尽早报名。",
+      "zh-TW": "なら承接正在考慮的計畫並提出建議：若打算參加寄宿家庭活動，最好儘早報名。",
+      "ko": "なら는 고려 중인 계획을 받아 조언합니다. 홈스테이에 참가할 생각이라면 일찍 신청하세요.",
+      "es": "なら retoma un plan y da un consejo: si piensas hacer una estancia en familia, inscríbete pronto.",
+      "it": "なら riprende un progetto e dà un consiglio: se vuoi fare un homestay, iscriviti presto.",
+      "ne": "なら ले सोचिरहेको योजनामा सल्लाह दिन्छ: होमस्टेमा जाने हो भने चाँडै आवेदन दिनुहोस्।",
+      "my": "なら သည် စဉ်းစားထားသော အစီအစဉ်ကို ဆက်လက်ယူပြီး အကြံပေးသည်။ Homestay သွားမည်ဆိုလျှင် စောစောလျှောက်ပါ။",
+      "be": "なら працягвае абмеркаванне плана і дае параду: калі збіраецеся на homestay, падайце заяўку раней."
+    }
   },
   {
     "id": "n3-manual-080",
@@ -1885,7 +2257,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "～ては présente une situation qui entraîne un résultat gênant ou négatif. Être autant complimenté met le locuteur mal à l’aise, au lieu de lui faire simplement plaisir."
+    "explanation": "～ては présente une situation qui entraîne un résultat gênant ou négatif. Être autant complimenté met le locuteur mal à l’aise, au lieu de lui faire simplement plaisir.",
+    "explanations": {
+      "en": "～ては presents a situation that leads to an undesirable result: excessive praise embarrasses; poor health prevents work.",
+      "vi": "～ては nêu tình huống dẫn đến kết quả không mong muốn: được khen quá nhiều thì ngượng; sức khỏe kém thì công việc đình trệ.",
+      "zh-CN": "～ては表示某情况会导致不理想的结果：被过度称赞会害羞；身体不好会妨碍工作。",
+      "zh-TW": "～ては表示某情況會導致不理想的結果：被過度稱讚會不好意思；身體不好會妨礙工作。",
+      "ko": "～ては는 바람직하지 않은 결과로 이어지는 상황을 나타냅니다. 지나친 칭찬은 부끄럽고 몸이 나쁘면 일이 진행되지 않습니다.",
+      "es": "～ては presenta una situación con resultado negativo: demasiados elogios dan vergüenza y la mala salud impide trabajar.",
+      "it": "～ては presenta una situazione che porta a un risultato negativo: troppi complimenti imbarazzano e la cattiva salute blocca il lavoro.",
+      "ne": "～ては ले नराम्रो परिणाम ल्याउने अवस्था देखाउँछ: धेरै प्रशंसा गर्दा लाज लाग्छ; स्वास्थ्य खराब हुँदा काम अघि बढ्दैन।",
+      "my": "～ては သည် မလိုလားသောရလဒ်ဖြစ်စေသည့် အခြေအနေကို ဖော်ပြသည်။ အလွန်အကျွံချီးကျူးခံရခြင်းက ရှက်စေပြီး ကျန်းမာရေးမကောင်းလျှင် အလုပ်မတိုးတက်ပါ။",
+      "be": "～ては паказвае сітуацыю з непажаданым вынікам: празмерныя кампліменты бянтэжаць, а дрэннае здароўе перашкаджае працы."
+    }
   },
   {
     "id": "n3-manual-081",
@@ -1904,7 +2288,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "たとえ～ても signifie « même si… ». Même si l’on achète de très beaux vêtements, cela ne sert à rien si l’on n’a aucune occasion de les porter."
+    "explanation": "たとえ～ても signifie « même si… ». Même si l’on achète de très beaux vêtements, cela ne sert à rien si l’on n’a aucune occasion de les porter.",
+    "explanations": {
+      "en": "たとえ～ても means “even if”; a good plan still needs support, and fine clothes are useless without a chance to wear them.",
+      "vi": "たとえ～ても nghĩa là “dù cho”: kế hoạch tốt vẫn cần ủng hộ; quần áo đẹp vô ích nếu không có dịp mặc.",
+      "zh-CN": "たとえ～ても表示“即使……也……”：好计划仍需要支持；漂亮衣服没有机会穿也没有意义。",
+      "zh-TW": "たとえ～ても表示「即使……也……」：好計畫仍需要支持；漂亮衣服沒有機會穿也沒有意義。",
+      "ko": "たとえ～ても는 ‘설령 …하더라도’라는 양보입니다. 좋은 계획도 지지가 필요하고 좋은 옷도 입을 기회가 없으면 소용없습니다.",
+      "es": "たとえ～ても significa «aunque»: un buen plan necesita apoyo y la ropa bonita no sirve sin ocasión para usarla.",
+      "it": "たとえ～ても significa «anche se»: un buon progetto ha bisogno di sostegno e i bei vestiti sono inutili senza occasioni per indossarli.",
+      "ne": "たとえ～ても को अर्थ “जति भए पनि” हो: राम्रो योजनालाई पनि समर्थन चाहिन्छ; लगाउने मौका नभए राम्रा लुगा व्यर्थ हुन्छन्।",
+      "my": "たとえ～ても သည် “ဘယ်လိုပဲဖြစ်စေ” ဟု ဆိုလိုသည်။ အစီအစဉ်ကောင်းတစ်ခုလည်း ထောက်ခံမှုလိုပြီး ဝတ်ရန်အခွင့်မရှိသော အဝတ်ကောင်းများမှာ အကျိုးမရှိပါ။",
+      "be": "たとえ～ても азначае «нават калі»: добры план патрабуе падтрымкі, а прыгожае адзенне бескарыснае без нагоды яго надзець."
+    }
   },
   {
     "id": "n3-manual-082",
@@ -1922,7 +2318,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "では introduit la source de l’information : selon les explications du professeur, le mot ズボン vient du français. La proposition qui suit rapporte le contenu de cette explication."
+    "explanation": "では introduit la source de l’information : selon les explications du professeur, le mot ズボン vient du français. La proposition qui suit rapporte le contenu de cette explication.",
+    "explanations": {
+      "en": "では introduces the source of information: according to the teacher's explanation.",
+      "vi": "では nêu nguồn thông tin: theo lời giải thích của giáo viên.",
+      "zh-CN": "では引出信息来源：根据老师的说明。",
+      "zh-TW": "では引出資訊來源：根據老師的說明。",
+      "ko": "では는 정보의 출처를 나타냅니다. 선생님의 설명에 따르면 그렇다는 뜻입니다.",
+      "es": "では introduce la fuente de información: según la explicación del profesor.",
+      "it": "では introduce la fonte dell'informazione: secondo la spiegazione dell'insegnante.",
+      "ne": "では ले जानकारीको स्रोत देखाउँछ: शिक्षकको व्याख्याअनुसार।",
+      "my": "では သည် သတင်းအချက်အလက်၏ အရင်းအမြစ်ကို ဖော်ပြသည်။ ဆရာ၏ရှင်းပြချက်အရ။",
+      "be": "では паказвае крыніцу інфармацыі: паводле тлумачэння настаўніка."
+    }
   },
   {
     "id": "n3-manual-083",
@@ -1940,7 +2348,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "によると sert à citer la source d’une information. Le locuteur rapporte ce qu’il a lu dans le journal du matin au sujet de la mise en vente d’un nouveau médicament contre la douleur."
+    "explanation": "によると sert à citer la source d’une information. Le locuteur rapporte ce qu’il a lu dans le journal du matin au sujet de la mise en vente d’un nouveau médicament contre la douleur.",
+    "explanations": {
+      "en": "によると cites a source of information, such as the morning newspaper.",
+      "vi": "によると dẫn nguồn thông tin, chẳng hạn báo buổi sáng.",
+      "zh-CN": "によると引用信息来源，例如早报。",
+      "zh-TW": "によると引用資訊來源，例如早報。",
+      "ko": "によると는 신문 등 정보의 출처를 인용합니다.",
+      "es": "によると cita una fuente, como el periódico de la mañana.",
+      "it": "によると cita una fonte, come il giornale del mattino.",
+      "ne": "によると ले स्रोत उद्धृत गर्छ, जस्तै बिहानको अखबार।",
+      "my": "によると သည် မနက်ခင်းသတင်းစာကဲ့သို့ အရင်းအမြစ်ကို ကိုးကားသည်။",
+      "be": "によると спасылаецца на крыніцу, напрыклад ранішнюю газету."
+    }
   },
   {
     "id": "n3-manual-084",
@@ -1976,7 +2396,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "そうだ est ici une forme de discours rapporté : le locuteur transmet la prévision météo qu’il vient de voir à la télévision. Il ne présente pas directement sa propre prédiction."
+    "explanation": "そうだ est ici une forme de discours rapporté : le locuteur transmet la prévision météo qu’il vient de voir à la télévision. Il ne présente pas directement sa propre prédiction.",
+    "explanations": {
+      "en": "そうだ reports hearsay: the speaker passes on a weather forecast seen on television.",
+      "vi": "そうだ thuật lại thông tin nghe được: dự báo thời tiết vừa xem trên TV.",
+      "zh-CN": "そうだ转述听来的信息：说话人转达电视天气预报。",
+      "zh-TW": "そうだ轉述聽來的資訊：說話者轉達電視天氣預報。",
+      "ko": "そうだ는 전해 들은 정보를 전달합니다. TV에서 본 일기예보를 전합니다.",
+      "es": "そうだ transmite información oída: el pronóstico visto en televisión.",
+      "it": "そうだ riporta un'informazione sentita: le previsioni viste in televisione.",
+      "ne": "そうだ ले सुनेको जानकारी सुनाउँछ: टिभीमा देखेको मौसम पूर्वानुमान।",
+      "my": "そうだ သည် ကြားသိရသောသတင်းကို ပြန်ပြောသည်။ တီဗီတွင်မြင်ခဲ့သည့် မိုးလေဝသခန့်မှန်းချက်ဖြစ်သည်။",
+      "be": "そうだ перадае пачутую інфармацыю: прагноз надвор'я з тэлебачання."
+    }
   },
   {
     "id": "n3-manual-086",
@@ -1994,7 +2426,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "とか permet de rapporter une information de façon non catégorique, comme une rumeur ou une chose entendue. La question 本当だろうか montre que le locuteur met justement en doute l’affirmation selon laquelle exposer la plante des pieds au soleil serait bon pour la santé."
+    "explanation": "とか permet de rapporter une information de façon non catégorique, comme une rumeur ou une chose entendue. La question 本当だろうか montre que le locuteur met justement en doute l’affirmation selon laquelle exposer la plante des pieds au soleil serait bon pour la santé.",
+    "explanations": {
+      "en": "とか reports something tentatively, like a rumor; the speaker questions whether it is true.",
+      "vi": "とか thuật lại điều nghe nói một cách không chắc chắn; người nói nghi ngờ tính xác thực.",
+      "zh-CN": "とか不确定地转述传闻；说话人质疑其真实性。",
+      "zh-TW": "とか不確定地轉述傳聞；說話者質疑其真實性。",
+      "ko": "とか는 소문이나 들은 말을 불확실하게 전달하며, 사실인지 의문을 나타냅니다.",
+      "es": "とか transmite algo tentativamente, como un rumor, y expresa duda sobre su veracidad.",
+      "it": "とか riporta qualcosa in modo incerto, come una voce, e ne mette in dubbio la veridicità.",
+      "ne": "とか ले हल्ला वा सुनेको कुरा अनिश्चित रूपमा सुनाउँछ र त्यसमा शंका व्यक्त गर्छ।",
+      "my": "とか သည် ကောလာဟလ သို့မဟုတ် ကြားသိရသည့်အချက်ကို မသေချာသည့်ပုံစံဖြင့် ပြန်ပြောပြီး သံသယကို ဖော်ပြသည်။",
+      "be": "とか перадае непацверджаную інфармацыю або чуткі і выказвае сумнеў."
+    }
   },
   {
     "id": "n3-manual-087",
@@ -2012,7 +2456,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "って est la forme orale familière de と pour rapporter des paroles ou une information. A annonce familièrement qu’il fera chaud demain ; B réagit à cette nouvelle."
+    "explanation": "って est la forme orale familière de と pour rapporter des paroles ou une information. A annonce familièrement qu’il fera chaud demain ; B réagit à cette nouvelle.",
+    "explanations": {
+      "en": "って is the casual spoken form of と when quoting information.",
+      "vi": "って là cách nói thân mật của と khi trích dẫn lời nói hoặc thông tin.",
+      "zh-CN": "って是引用时 と 的口语形式。",
+      "zh-TW": "って是引用時 と 的口語形式。",
+      "ko": "って는 인용을 나타내는 と의 구어체입니다.",
+      "es": "って es la forma coloquial de と para citar información.",
+      "it": "って è la forma colloquiale di と per citare informazioni.",
+      "ne": "って ले と को बोलचालको उद्धरण रूप जनाउँछ।",
+      "my": "って သည် ကိုးကားရာတွင် သုံးသော と ၏ စကားပြောပုံစံဖြစ်သည်။",
+      "be": "って — размоўная форма と для цытавання інфармацыі."
+    }
   },
   {
     "id": "n3-manual-088",
@@ -2030,7 +2486,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "という, après une proposition au passé, rapporte une information dans un style relativement écrit. La phrase transmet l’idée qu’une coutume inhabituelle existait autrefois dans cette région."
+    "explanation": "という, après une proposition au passé, rapporte une information dans un style relativement écrit. La phrase transmet l’idée qu’une coutume inhabituelle existait autrefois dans cette région.",
+    "explanations": {
+      "en": "という reports information in a relatively written or neutral style.",
+      "vi": "という thuật lại thông tin theo văn phong tương đối viết hoặc trung tính.",
+      "zh-CN": "という以较书面或中性的方式转述信息。",
+      "zh-TW": "という以較書面或中性的方式轉述資訊。",
+      "ko": "という는 비교적 문어적이거나 중립적인 방식으로 정보를 전달합니다.",
+      "es": "という transmite información en un estilo relativamente escrito o neutro.",
+      "it": "という riporta informazioni in stile relativamente scritto o neutro.",
+      "ne": "という ले लिखित वा तटस्थ शैलीमा जानकारी सुनाउँछ।",
+      "my": "という သည် စာရေးဟန် သို့မဟုတ် ကြားနေဟန်ဖြင့် သတင်းကို ပြန်ပြောသည်။",
+      "be": "という перадае інфармацыю ў адносна пісьмовым або нейтральным стылі."
+    }
   },
   {
     "id": "n3-manual-089",
@@ -2048,7 +2516,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "だろう exprime une prévision ou une supposition. という rapporte cette prévision : on dit que le prix des terrains dans la région ne devrait pas beaucoup augmenter à l’avenir."
+    "explanation": "だろう exprime une prévision ou une supposition. という rapporte cette prévision : on dit que le prix des terrains dans la région ne devrait pas beaucoup augmenter à l’avenir.",
+    "explanations": {
+      "en": "だろう expresses a prediction; という reports that prediction.",
+      "vi": "だろう nêu dự đoán; という thuật lại dự đoán đó.",
+      "zh-CN": "だろう表示预测；という转述这一预测。",
+      "zh-TW": "だろう表示預測；という轉述這項預測。",
+      "ko": "だろう는 예측을 나타내고 という는 그 예측을 전달합니다.",
+      "es": "だろう expresa una previsión; という la transmite.",
+      "it": "だろう esprime una previsione; という la riferisce.",
+      "ne": "だろう ले अनुमान जनाउँछ र という ले त्यो अनुमान सुनाउँछ।",
+      "my": "だろう သည် ခန့်မှန်းချက်ကို ဖော်ပြပြီး という သည် ထိုခန့်မှန်းချက်ကို ပြန်တင်ပြသည်။",
+      "be": "だろう выражае прагноз, а という перадае гэты прагноз."
+    }
   },
   {
     "id": "n3-manual-090",
@@ -2066,7 +2546,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "はずがない exprime une forte conviction que quelque chose est impossible. La personne fait attention à sa santé et en déduit qu’elle ne peut pas tomber malade."
+    "explanation": "はずがない exprime une forte conviction que quelque chose est impossible. La personne fait attention à sa santé et en déduit qu’elle ne peut pas tomber malade.",
+    "explanations": {
+      "en": "わけがない expresses strong logical impossibility.",
+      "vi": "わけがない diễn tả sự bất khả thi theo logic một cách mạnh mẽ.",
+      "zh-CN": "わけがない表示强烈的逻辑否定，认为绝无可能。",
+      "zh-TW": "わけがない表示強烈的邏輯否定，認為絕無可能。",
+      "ko": "わけがない는 강한 논리적 불가능성을 나타냅니다.",
+      "es": "わけがない expresa una imposibilidad lógica tajante.",
+      "it": "わけがない esprime una netta impossibilità logica.",
+      "ne": "わけがない ले तार्किक रूपमा असम्भव भएको कुरा जोड दिएर जनाउँछ।",
+      "my": "わけがない သည် ယုတ္တိအရ လုံးဝမဖြစ်နိုင်ကြောင်း ဖော်ပြသည်။",
+      "be": "わけがない выражае моцную лагічную немагчымасць."
+    }
   },
   {
     "id": "n3-manual-091",
@@ -2084,7 +2576,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "知らないわけがない est une double négation qui signifie « il est impossible qu’il ne le sache pas ». Puisque le locuteur lui a expliqué la chose la semaine précédente, Tanaka ne peut pas l’ignorer."
+    "explanation": "知らないわけがない est une double négation qui signifie « il est impossible qu’il ne le sache pas ». Puisque le locuteur lui a expliqué la chose la semaine précédente, Tanaka ne peut pas l’ignorer.",
+    "explanations": {
+      "en": "はずがない expresses a strong conclusion of impossibility based on evidence.",
+      "vi": "はずがない đưa ra kết luận mạnh rằng điều gì đó không thể xảy ra dựa trên bằng chứng.",
+      "zh-CN": "はずがない根据证据作出强烈的不可能判断。",
+      "zh-TW": "はずがない根據證據做出強烈的不可能判斷。",
+      "ko": "はずがない는 근거를 바탕으로 불가능하다고 강하게 판단합니다.",
+      "es": "はずがない expresa una conclusión firme de imposibilidad basada en indicios.",
+      "it": "はずがない esprime una conclusione forte di impossibilità basata su indizi.",
+      "ne": "はずがない ले प्रमाणका आधारमा असम्भव निष्कर्ष जनाउँछ।",
+      "my": "はずがない သည် အထောက်အထားအပေါ် အခြေခံ၍ မဖြစ်နိုင်ကြောင်း ပြင်းပြင်းထန်ထန် ကောက်ချက်ချသည်။",
+      "be": "はずがない выражае моцную выснову пра немагчымасць на падставе фактаў."
+    }
   },
   {
     "id": "n3-manual-092",
@@ -2102,7 +2606,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "とは限らない refuse une conclusion catégorique. Ne pas être une équipe forte ne signifie pas nécessairement qu’elle est absolument incapable de gagner."
+    "explanation": "とは限らない refuse une conclusion catégorique. Ne pas être une équipe forte ne signifie pas nécessairement qu’elle est absolument incapable de gagner.",
+    "explanations": {
+      "en": "わけではない denies an overly broad interpretation rather than stating the opposite.",
+      "vi": "わけではない phủ nhận cách hiểu quá rộng, chứ không khẳng định điều ngược lại.",
+      "zh-CN": "わけではない否定过度概括的理解，并非完全否定。",
+      "zh-TW": "わけではない否定過度概括的理解，並非完全否定。",
+      "ko": "わけではない는 지나친 일반화를 부정하며 반대 사실을 단정하지 않습니다.",
+      "es": "わけではない niega una interpretación demasiado general, no afirma lo contrario absoluto.",
+      "it": "わけではない nega un'interpretazione troppo generale, senza affermare il contrario assoluto.",
+      "ne": "わけではない ले अत्यधिक सामान्यीकरणलाई अस्वीकार गर्छ, उल्टो कुरा पूर्ण रूपमा भन्दैन।",
+      "my": "わけではない သည် အလွန်အကျွံ အဓိပ္ပာယ်ကောက်ခြင်းကို ငြင်းပယ်သည်။",
+      "be": "わけではない адмаўляе занадта шырокае тлумачэнне, але не сцвярджае поўную супрацьлегласць."
+    }
   },
   {
     "id": "n3-manual-093",
@@ -2120,7 +2636,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "わけではない nie une interprétation trop absolue. Le locuteur ne dit pas qu’il ne part pas en voyage : il précise simplement qu’il rejoindra le groupe à partir du deuxième jour."
+    "explanation": "わけではない nie une interprétation trop absolue. Le locuteur ne dit pas qu’il ne part pas en voyage : il précise simplement qu’il rejoindra le groupe à partir du deuxième jour.",
+    "explanations": {
+      "en": "ことはできる / ことは～が acknowledges a fact before qualifying it: possible, but with reservations.",
+      "vi": "ことはできる／ことは～が thừa nhận một sự thật rồi bổ sung giới hạn hoặc dè dặt.",
+      "zh-CN": "ことはできる／ことは～が先承认事实，再补充限制或保留。",
+      "zh-TW": "ことはできる／ことは～が先承認事實，再補充限制或保留。",
+      "ko": "ことはできる／ことは～が는 사실을 인정한 뒤 단서나 제한을 덧붙입니다.",
+      "es": "ことはできる／ことは～が reconoce un hecho y luego lo matiza o limita.",
+      "it": "ことはできる／ことは～が ammette un fatto e poi lo limita o lo precisa.",
+      "ne": "ことはできる／ことは～が ले तथ्य स्वीकारेर त्यसपछि सीमा वा अपवाद थप्छ।",
+      "my": "ことはできる／ことは～が သည် အချက်တစ်ခုကို လက်ခံပြီးနောက် ကန့်သတ်ချက်ကို ထည့်ပြောသည်။",
+      "be": "ことはできる／ことは～が спачатку прызнае факт, а потым удакладняе або абмяжоўвае яго."
+    }
   },
   {
     "id": "n3-manual-094",
@@ -2138,7 +2666,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "ことはない dans 仲がよくないことはない atténue la négation : les frères ne sont pas vraiment en mauvais termes. La suite précise toutefois qu’ils passent rarement du temps ensemble."
+    "explanation": "ことはない dans 仲がよくないことはない atténue la négation : les frères ne sont pas vraiment en mauvais termes. La suite précise toutefois qu’ils passent rarement du temps ensemble.",
+    "explanations": {
+      "en": "知らないわけがない is a double negative: there is no way he does not know.",
+      "vi": "知らないわけがない là phủ định kép: không thể nào là không biết.",
+      "zh-CN": "知らないわけがない是双重否定，意为“不可能不知道”。",
+      "zh-TW": "知らないわけがない是雙重否定，意思是「不可能不知道」。",
+      "ko": "知らないわけがない는 ‘모를 리가 없다’라는 이중 부정입니다.",
+      "es": "知らないわけがない es una doble negación: no hay manera de que no lo sepa.",
+      "it": "知らないわけがない è una doppia negazione: è impossibile che non lo sappia.",
+      "ne": "知らないわけがない दोहोरो नकार हो: थाहा नहुने कुरै छैन।",
+      "my": "知らないわけがない သည် နှစ်ထပ်ငြင်းဆိုမှုဖြစ်ပြီး “မသိဘဲမဖြစ်နိုင်” ဟု ဆိုလိုသည်။",
+      "be": "知らないわけがない — падвойнае адмаўленне: не можа быць, каб ён не ведаў."
+    }
   },
   {
     "id": "n3-manual-095",
@@ -2156,7 +2696,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "書いてある décrit une information qui a été écrite et qui se trouve toujours à cet endroit. ことは～が reconnaît le fait — l’adresse est bien indiquée — avant d’apporter une réserve : elle date de dix ans."
+    "explanation": "書いてある décrit une information qui a été écrite et qui se trouve toujours à cet endroit. ことは～が reconnaît le fait — l’adresse est bien indiquée — avant d’apporter une réserve : elle date de dix ans.",
+    "explanations": {
+      "en": "ことはない softens the negative: they are not on bad terms, though they rarely spend time together.",
+      "vi": "ことはない làm nhẹ lời phủ định: họ không hẳn bất hòa, dù hiếm khi ở bên nhau.",
+      "zh-CN": "ことはない缓和否定：关系并不差，只是很少相处。",
+      "zh-TW": "ことはない緩和否定：關係並不差，只是很少相處。",
+      "ko": "ことはない는 부정을 완화합니다. 사이가 나쁜 것은 아니지만 함께 있는 일은 드뭅니다.",
+      "es": "ことはない suaviza la negación: no se llevan mal, aunque pasan poco tiempo juntos.",
+      "it": "ことはない attenua la negazione: non hanno un cattivo rapporto, ma passano poco tempo insieme.",
+      "ne": "ことはない ले नकारात्मकतालाई नरम बनाउँछ: सम्बन्ध खराब होइन, तर सँगै कम समय बिताउँछन्।",
+      "my": "ことはない သည် ငြင်းဆိုမှုကို ပျော့ပျောင်းစေသည်။ ဆက်ဆံရေးမဆိုးသော်လည်း အတူတူနေချိန်နည်းသည်။",
+      "be": "ことはない змякчае адмаўленне: адносіны не дрэнныя, але разам яны бываюць рэдка."
+    }
   },
   {
     "id": "n3-manual-096",
@@ -2174,7 +2726,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "ことは～が sert à reconnaître un fait avant d’ajouter une réserve. Il fait effectivement un peu froid, mais ce n’est pas au point d’avoir besoin de mettre le chauffage."
+    "explanation": "ことは～が sert à reconnaître un fait avant d’ajouter une réserve. Il fait effectivement un peu froid, mais ce n’est pas au point d’avoir besoin de mettre le chauffage.",
+    "explanations": {
+      "en": "そうだ reports the teacher's words: passing is possible with effort, even at the current level.",
+      "vi": "そうだ thuật lại lời giáo viên: dù trình độ hiện tại, cố gắng vẫn có thể đỗ.",
+      "zh-CN": "そうだ转述老师的话：即使以目前水平，只要努力也有可能合格。",
+      "zh-TW": "そうだ轉述老師的話：即使以目前程度，只要努力也有可能及格。",
+      "ko": "そうだ는 선생님의 말을 전달합니다. 현재 실력이라도 노력하면 합격할 수 있다는 뜻입니다.",
+      "es": "そうだ transmite lo que dijo el profesor: aprobar es posible con esfuerzo, incluso con el nivel actual.",
+      "it": "そうだ riporta le parole dell'insegnante: con impegno si può superare l'esame anche con il livello attuale.",
+      "ne": "そうだ ले शिक्षकको भनाइ सुनाउँछ: मेहनत गरे अहिलेको स्तरबाट पनि उत्तीर्ण हुन सकिन्छ।",
+      "my": "そうだ သည် ဆရာပြောသည့်အကြောင်းကို ပြန်ပြောသည်။ ကြိုးစားလျှင် လက်ရှိအဆင့်ဖြင့်လည်း အောင်နိုင်သည်။",
+      "be": "そうだ перадае словы настаўніка: пры старанні можна здаць экзамен і з цяперашнім узроўнем."
+    }
   },
   {
     "id": "n3-manual-097",
@@ -2192,7 +2756,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "見ることは見る répète le verbe pour concéder que l’action est bien réalisée, avant d’en limiter la portée. La personne regarde la télévision, mais uniquement les émissions d’information."
+    "explanation": "見ることは見る répète le verbe pour concéder que l’action est bien réalisée, avant d’en limiter la portée. La personne regarde la télévision, mais uniquement les émissions d’information.",
+    "explanations": {
+      "en": "そうだ reports the teacher's words: passing is possible with effort, even at the current level.",
+      "vi": "そうだ thuật lại lời giáo viên: dù trình độ hiện tại, cố gắng vẫn có thể đỗ.",
+      "zh-CN": "そうだ转述老师的话：即使以目前水平，只要努力也有可能合格。",
+      "zh-TW": "そうだ轉述老師的話：即使以目前程度，只要努力也有可能及格。",
+      "ko": "そうだ는 선생님의 말을 전달합니다. 현재 실력이라도 노력하면 합격할 수 있다는 뜻입니다.",
+      "es": "そうだ transmite lo que dijo el profesor: aprobar es posible con esfuerzo, incluso con el nivel actual.",
+      "it": "そうだ riporta le parole dell'insegnante: con impegno si può superare l'esame anche con il livello attuale.",
+      "ne": "そうだ ले शिक्षकको भनाइ सुनाउँछ: मेहनत गरे अहिलेको स्तरबाट पनि उत्तीर्ण हुन सकिन्छ।",
+      "my": "そうだ သည် ဆရာပြောသည့်အကြောင်းကို ပြန်ပြောသည်။ ကြိုးစားလျှင် လက်ရှိအဆင့်ဖြင့်လည်း အောင်နိုင်သည်။",
+      "be": "そうだ перадае словы настаўніка: пры старанні можна здаць экзамен і з цяперашнім узроўнем."
+    }
   },
   {
     "id": "n3-manual-098",
@@ -2211,7 +2787,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "という rapporte ici le contenu de l’article dans un style plutôt écrit : l’article indique que le patineur Aoki a remporté la compétition. んだって serait plus conversationnel et とか plus vague."
+    "explanation": "という rapporte ici le contenu de l’article dans un style plutôt écrit : l’article indique que le patineur Aoki a remporté la compétition. んだって serait plus conversationnel et とか plus vague.",
+    "explanations": {
+      "en": "という reports the article's content in a relatively written style.",
+      "vi": "という thuật lại nội dung bài báo theo văn phong viết.",
+      "zh-CN": "という以较书面的方式转述文章内容。",
+      "zh-TW": "という以較書面的方式轉述文章內容。",
+      "ko": "という는 기사의 내용을 비교적 문어체로 전달합니다.",
+      "es": "という transmite el contenido del artículo en estilo escrito.",
+      "it": "という riporta il contenuto dell'articolo in stile scritto.",
+      "ne": "という ले लेखको सामग्री लिखित शैलीमा सुनाउँछ।",
+      "my": "という သည် ဆောင်းပါးပါအကြောင်းအရာကို စာရေးဟန်ဖြင့် ပြန်ဖော်ပြသည်။",
+      "be": "という перадае змест артыкула ў пісьмовым стылі."
+    }
   },
   {
     "id": "n3-manual-099",
@@ -2230,7 +2818,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "とのことです rapporte poliment une information transmise par une personne précise, ici l’épouse de M. Ishida. Cette formule convient à une information indirecte reçue d’un tiers."
+    "explanation": "とのことです rapporte poliment une information transmise par une personne précise, ici l’épouse de M. Ishida. Cette formule convient à une information indirecte reçue d’un tiers.",
+    "explanations": {
+      "en": "とのことです politely reports information received from a specific person.",
+      "vi": "とのことです lịch sự thuật lại thông tin nhận từ một người cụ thể.",
+      "zh-CN": "とのことです礼貌地转述从特定人物处得到的信息。",
+      "zh-TW": "とのことです禮貌地轉述從特定人物處得知的資訊。",
+      "ko": "とのことです는 특정 인물에게 들은 정보를 정중하게 전달합니다.",
+      "es": "とのことです transmite cortésmente información recibida de una persona concreta.",
+      "it": "とのことです riporta cortesemente un'informazione ricevuta da una persona specifica.",
+      "ne": "とのことです ले कुनै व्यक्तिबाट पाएको जानकारी विनम्र रूपमा सुनाउँछ।",
+      "my": "とのことです သည် သတ်မှတ်ထားသောသူထံမှ ရရှိသည့်သတင်းကို ယဉ်ကျေးစွာ ပြန်ပြောသည်။",
+      "be": "とのことです ветліва перадае інфармацыю ад канкрэтнай асобы."
+    }
   },
   {
     "id": "n3-manual-100",
@@ -2249,7 +2849,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "ことがわかる exprime une conclusion tirée d’éléments observés. Les résultats du questionnaire permettent de constater que presque tous les répondants sont satisfaits du produit."
+    "explanation": "ことがわかる exprime une conclusion tirée d’éléments observés. Les résultats du questionnaire permettent de constater que presque tous les répondants sont satisfaits du produit.",
+    "explanations": {
+      "en": "ことがわかる expresses a conclusion drawn from evidence, here survey results.",
+      "vi": "ことがわかる nêu kết luận rút ra từ bằng chứng, ở đây là kết quả khảo sát.",
+      "zh-CN": "ことがわかる表示根据证据得出的结论，例如问卷结果。",
+      "zh-TW": "ことがわかる表示根據證據得出的結論，例如問卷結果。",
+      "ko": "ことがわかる는 근거를 통해 도출한 결론을 나타냅니다.",
+      "es": "ことがわかる expresa una conclusión basada en pruebas, como los resultados de una encuesta.",
+      "it": "ことがわかる esprime una conclusione tratta da prove, come i risultati di un sondaggio.",
+      "ne": "ことがわかる ले प्रमाणबाट निकालिएको निष्कर्ष जनाउँछ, जस्तै सर्वेक्षणको नतिजा।",
+      "my": "ことがわかる သည် အထောက်အထားအပေါ် အခြေခံသည့် ကောက်ချက်ကို ဖော်ပြသည်။",
+      "be": "ことがわかる выражае выснову на падставе доказаў, напрыклад вынікаў апытання."
+    }
   },
   {
     "id": "n3-manual-101",
@@ -2268,7 +2880,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "出発します est une annonce directe et polie faite par l’enseignant aux personnes qui vont prendre le bus. Les autres choix rapporteraient une information entendue ou une rumeur, alors que le professeur communique ici l’horaire."
+    "explanation": "出発します est une annonce directe et polie faite par l’enseignant aux personnes qui vont prendre le bus. Les autres choix rapporteraient une information entendue ou une rumeur, alors que le professeur communique ici l’horaire.",
+    "explanations": {
+      "en": "This is a direct, polite announcement, not hearsay or a rumor.",
+      "vi": "Đây là lời thông báo trực tiếp, lịch sự, không phải tin đồn hay thông tin nghe lại.",
+      "zh-CN": "这是老师直接、礼貌地通知，并非转述传闻。",
+      "zh-TW": "這是老師直接、禮貌地通知，並非轉述傳聞。",
+      "ko": "선생님이 직접 정중하게 알리는 내용이며 소문이 아닙니다.",
+      "es": "Es un anuncio directo y cortés del profesor, no un rumor.",
+      "it": "È un annuncio diretto e cortese dell'insegnante, non una voce riportata.",
+      "ne": "यो शिक्षकले प्रत्यक्ष र विनम्र रूपमा दिएको सूचना हो, हल्ला होइन।",
+      "my": "ဤသည်မှာ ဆရာက တိုက်ရိုက် ယဉ်ကျေးစွာ ကြေညာခြင်းဖြစ်ပြီး ကောလာဟလ မဟုတ်ပါ။",
+      "be": "Гэта непасрэднае ветлівае паведамленне настаўніка, а не чуткі."
+    }
   },
   {
     "id": "n3-manual-102",
@@ -2287,7 +2911,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "La bonne réponse est ことはないそうだ : avec le segment précédent, 合格できないことはない signifie « il n’est pas impossible de réussir ». そうだ rapporte ce que le professeur a dit : même avec le niveau actuel, réussir reste possible à condition de faire des efforts."
+    "explanation": "La bonne réponse est ことはないそうだ : avec le segment précédent, 合格できないことはない signifie « il n’est pas impossible de réussir ». そうだ rapporte ce que le professeur a dit : même avec le niveau actuel, réussir reste possible à condition de faire des efforts.",
+    "explanations": {
+      "en": "そうだ reports hearsay: the speaker passes on a weather forecast seen on television.",
+      "vi": "そうだ thuật lại thông tin nghe được: dự báo thời tiết vừa xem trên TV.",
+      "zh-CN": "そうだ转述听来的信息：说话人转达电视天气预报。",
+      "zh-TW": "そうだ轉述聽來的資訊：說話者轉達電視天氣預報。",
+      "ko": "そうだ는 전해 들은 정보를 전달합니다. TV에서 본 일기예보를 전합니다.",
+      "es": "そうだ transmite información oída: el pronóstico visto en televisión.",
+      "it": "そうだ riporta un'informazione sentita: le previsioni viste in televisione.",
+      "ne": "そうだ ले सुनेको जानकारी सुनाउँछ: टिभीमा देखेको मौसम पूर्वानुमान।",
+      "my": "そうだ သည် ကြားသိရသောသတင်းကို ပြန်ပြောသည်။ တီဗီတွင်မြင်ခဲ့သည့် မိုးလေဝသခန့်မှန်းချက်ဖြစ်သည်။",
+      "be": "そうだ перадае пачутую інфармацыю: прагноз надвор'я з тэлебачання."
+    }
   },
   {
     "id": "n3-manual-103",
@@ -2306,7 +2942,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "できることはできる reconnaît qu’une chose est effectivement possible, tout en laissant entendre une réserve. Le locuteur pense pouvoir terminer le travail pour le lendemain, mais il s’inquiète de la possibilité de faire des erreurs."
+    "explanation": "できることはできる reconnaît qu’une chose est effectivement possible, tout en laissant entendre une réserve. Le locuteur pense pouvoir terminer le travail pour le lendemain, mais il s’inquiète de la possibilité de faire des erreurs.",
+    "explanations": {
+      "en": "そうだ reports the teacher's words: passing is possible with effort, even at the current level.",
+      "vi": "そうだ thuật lại lời giáo viên: dù trình độ hiện tại, cố gắng vẫn có thể đỗ.",
+      "zh-CN": "そうだ转述老师的话：即使以目前水平，只要努力也有可能合格。",
+      "zh-TW": "そうだ轉述老師的話：即使以目前程度，只要努力也有可能及格。",
+      "ko": "そうだ는 선생님의 말을 전달합니다. 현재 실력이라도 노력하면 합격할 수 있다는 뜻입니다.",
+      "es": "そうだ transmite lo que dijo el profesor: aprobar es posible con esfuerzo, incluso con el nivel actual.",
+      "it": "そうだ riporta le parole dell'insegnante: con impegno si può superare l'esame anche con il livello attuale.",
+      "ne": "そうだ ले शिक्षकको भनाइ सुनाउँछ: मेहनत गरे अहिलेको स्तरबाट पनि उत्तीर्ण हुन सकिन्छ।",
+      "my": "そうだ သည် ဆရာပြောသည့်အကြောင်းကို ပြန်ပြောသည်။ ကြိုးစားလျှင် လက်ရှိအဆင့်ဖြင့်လည်း အောင်နိုင်သည်။",
+      "be": "そうだ перадае словы настаўніка: пры старанні можна здаць экзамен і з цяперашнім узроўнем."
+    }
   },
   {
     "id": "n3-manual-104",
@@ -2325,7 +2973,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "わけではない sert à nier une interprétation ou une généralisation, sans affirmer le contraire absolu. Acheter souvent du pain dans ce magasin ne veut pas dire que le locuteur l’aime particulièrement."
+    "explanation": "わけではない sert à nier une interprétation ou une généralisation, sans affirmer le contraire absolu. Acheter souvent du pain dans ce magasin ne veut pas dire que le locuteur l’aime particulièrement.",
+    "explanations": {
+      "en": "ことはできる / ことは～が acknowledges a fact before qualifying it: possible, but with reservations.",
+      "vi": "ことはできる／ことは～が thừa nhận một sự thật rồi bổ sung giới hạn hoặc dè dặt.",
+      "zh-CN": "ことはできる／ことは～が先承认事实，再补充限制或保留。",
+      "zh-TW": "ことはできる／ことは～が先承認事實，再補充限制或保留。",
+      "ko": "ことはできる／ことは～が는 사실을 인정한 뒤 단서나 제한을 덧붙입니다.",
+      "es": "ことはできる／ことは～が reconoce un hecho y luego lo matiza o limita.",
+      "it": "ことはできる／ことは～が ammette un fatto e poi lo limita o lo precisa.",
+      "ne": "ことはできる／ことは～が ले तथ्य स्वीकारेर त्यसपछि सीमा वा अपवाद थप्छ।",
+      "my": "ことはできる／ことは～が သည် အချက်တစ်ခုကို လက်ခံပြီးနောက် ကန့်သတ်ချက်ကို ထည့်ပြောသည်။",
+      "be": "ことはできる／ことは～が спачатку прызнае факт, а потым удакладняе або абмяжоўвае яго."
+    }
   },
   {
     "id": "n3-manual-105",
@@ -2344,7 +3004,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "とは限らない signifie « ce n’est pas nécessairement le cas ». Même en s’entraînant, tout le monde ne devient pas forcément bon au piano."
+    "explanation": "とは限らない signifie « ce n’est pas nécessairement le cas ». Même en s’entraînant, tout le monde ne devient pas forcément bon au piano.",
+    "explanations": {
+      "en": "わけではない denies an overly broad interpretation rather than stating the opposite.",
+      "vi": "わけではない phủ nhận cách hiểu quá rộng, chứ không khẳng định điều ngược lại.",
+      "zh-CN": "わけではない否定过度概括的理解，并非完全否定。",
+      "zh-TW": "わけではない否定過度概括的理解，並非完全否定。",
+      "ko": "わけではない는 지나친 일반화를 부정하며 반대 사실을 단정하지 않습니다.",
+      "es": "わけではない niega una interpretación demasiado general, no afirma lo contrario absoluto.",
+      "it": "わけではない nega un'interpretazione troppo generale, senza affermare il contrario assoluto.",
+      "ne": "わけではない ले अत्यधिक सामान्यीकरणलाई अस्वीकार गर्छ, उल्टो कुरा पूर्ण रूपमा भन्दैन।",
+      "my": "わけではない သည် အလွန်အကျွံ အဓိပ္ပာယ်ကောက်ခြင်းကို ငြင်းပယ်သည်။",
+      "be": "わけではない адмаўляе занадта шырокае тлумачэнне, але не сцвярджае поўную супрацьлегласць."
+    }
   },
   {
     "id": "n3-manual-106",
@@ -2363,7 +3035,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "わけがない exprime une négation très forte : si même un professionnel n’y arrive pas bien, le locuteur estime qu’il lui est impossible d’y parvenir."
+    "explanation": "わけがない exprime une négation très forte : si même un professionnel n’y arrive pas bien, le locuteur estime qu’il lui est impossible d’y parvenir.",
+    "explanations": {
+      "en": "とは限らない means “not necessarily”; a weak team is not necessarily unable to win.",
+      "vi": "とは限らない nghĩa là “không nhất thiết”; đội yếu không có nghĩa chắc chắn không thể thắng.",
+      "zh-CN": "とは限らない表示“不一定”；弱队也不一定无法获胜。",
+      "zh-TW": "とは限らない表示「不一定」；弱隊也不一定無法獲勝。",
+      "ko": "とは限らない는 ‘반드시 그런 것은 아니다’라는 뜻입니다. 약팀이라고 꼭 이길 수 없는 것은 아닙니다.",
+      "es": "とは限らない significa «no necesariamente»; un equipo débil no es incapaz de ganar por definición.",
+      "it": "とは限らない significa «non necessariamente»; una squadra debole non è per forza incapace di vincere.",
+      "ne": "とは限らない को अर्थ “अनिवार्य रूपमा होइन” हो; कमजोर टोलीले जित्नै सक्दैन भन्ने छैन।",
+      "my": "とは限らない သည် “မဖြစ်မနေ ထိုသို့မဟုတ်” ဟု ဆိုလိုသည်။ အားနည်းသောအသင်းသည် မဖြစ်မနေ မနိုင်ဟု မဆိုလိုပါ။",
+      "be": "とは限らない азначае «не абавязкова»: слабая каманда не абавязкова не здольная перамагчы."
+    }
   },
   {
     "id": "n3-manual-107",
@@ -2382,6 +3066,18 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "はずがない exprime une conclusion négative fondée sur un indice. Si Akemi était déjà au collège il y a dix ans, elle ne peut logiquement pas avoir vingt ans cette année."
+    "explanation": "はずがない exprime une conclusion négative fondée sur un indice. Si Akemi était déjà au collège il y a dix ans, elle ne peut logiquement pas avoir vingt ans cette année.",
+    "explanations": {
+      "en": "わけがない expresses strong logical impossibility.",
+      "vi": "わけがない diễn tả sự bất khả thi theo logic một cách mạnh mẽ.",
+      "zh-CN": "わけがない表示强烈的逻辑否定，认为绝无可能。",
+      "zh-TW": "わけがない表示強烈的邏輯否定，認為絕無可能。",
+      "ko": "わけがない는 강한 논리적 불가능성을 나타냅니다.",
+      "es": "わけがない expresa una imposibilidad lógica tajante.",
+      "it": "わけがない esprime una netta impossibilità logica.",
+      "ne": "わけがない ले तार्किक रूपमा असम्भव भएको कुरा जोड दिएर जनाउँछ।",
+      "my": "わけがない သည် ယုတ္တိအရ လုံးဝမဖြစ်နိုင်ကြောင်း ဖော်ပြသည်။",
+      "be": "わけがない выражае моцную лагічную немагчымасць."
+    }
   }
 ];
