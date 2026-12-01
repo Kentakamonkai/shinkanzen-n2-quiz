@@ -120,10 +120,10 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "kind": "blank",
     "prompt": "彼は細かいことを気にせず、仕事のやり方もかなり（　　　）。",
     "choices": [
-      "大ざっぱな",
-      "器用な",
-      "上品な",
-      "まじめな"
+      "大ざっぱだ",
+      "器用だ",
+      "上品だ",
+      "まじめだ"
     ],
     "answer": 0,
     "hint": "文脈に合う性格・人物の特徴を選ぶ。"
@@ -456,10 +456,10 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "kind": "blank",
     "prompt": "少し注意されただけですぐ怒る彼は、かなり（　　　）。",
     "choices": [
-      "短気な",
-      "のんきな",
+      "短気だ",
+      "のんきだ",
       "おとなしい",
-      "おだやかな"
+      "おだやかだ"
     ],
     "answer": 0,
     "hint": "文脈に合う性格・人物の特徴を選ぶ。"
@@ -584,9 +584,9 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "kind": "blank",
     "prompt": "言葉遣いも服装も落ち着いていて、彼女はとても（　　　）。",
     "choices": [
-      "上品な",
-      "下品な",
-      "乱暴な",
+      "上品だ",
+      "下品だ",
+      "乱暴だ",
       "厚かましい"
     ],
     "answer": 0,
