@@ -2479,3 +2479,16 @@ body.n2-quiz-clean #result-restart{display:none!important;}
 .settings-notifications-field span{font-size:13px;line-height:1.4}
 .settings-notifications-field input[type="checkbox"]{width:20px;height:20px;min-width:20px;max-width:none;margin:0;accent-color:#315bd6}
 body[data-theme="night"] .settings-notifications-field{background:#111a2a;border-color:#46536b}
+
+
+/* Manual web-push controls */
+.settings-push-actions{max-width:420px;margin:-4px 0 18px;padding:0 14px 10px}
+.settings-push-actions .secondary-btn{min-height:40px;border-radius:9px}
+.settings-notifications-status,.admin-push-result{min-height:1.4em;margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.admin-push-form{display:grid;gap:9px;max-width:620px}
+.admin-push-form label{font-size:12px;font-weight:700;color:var(--ink);margin-top:7px}
+.admin-push-form input,.admin-push-form textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px 12px;background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+.admin-push-form textarea{resize:vertical;min-height:88px}
+.admin-push-form .primary-btn{justify-self:start;margin-top:8px}
+.admin-push-form button:disabled{opacity:.6;cursor:wait}
+body[data-theme="night"] .admin-push-form input,body[data-theme="night"] .admin-push-form textarea{background:#111a2a;border-color:#46536b;color:#f1f4fa}
