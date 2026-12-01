@@ -948,14 +948,14 @@ window.N3_MANUAL_QUESTIONS = [
     "source": "manual",
     "prompt": "日本で富士山ぐらい( )山はないと思う。",
     "choices": [
-      "きれいな",
+      "きれいに",
       "高い",
       "ほかの",
       "どれも適切ではない"
     ],
     "answer": 1,
-    "reviewRequired": true,
-    "explanation": "Question conservée à l’identique, mais mise en attente : le contexte permet plusieurs réponses plausibles. Elle ne sera pas tirée au sort avant clarification."
+    "reviewRequired": false,
+    "explanation": "「富士山ぐらい高い山はない」は「富士山と同じくらい高い山はほかにない」という意味です。空欄の後ろは名詞「山」なので、形容詞「高い」が自然に接続します。「きれいに」は副詞形で名詞を直接修飾できません。"
   },
   {
     "id": "n3-manual-033",
@@ -1364,7 +1364,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "より introduit le deuxième terme d’une comparaison. La semaine prochaine sera encore plus chargée que cette semaine."
+    "explanation": "より introduit le deuxième terme d’une comparaison. La semaine prochaine sera encore plus chargée que cette semaine.",
+    "explanations": {
+      "en": "より marks the comparison standard: next week is expected to be even busier than this week.",
+      "vi": "より đánh dấu đối tượng so sánh: tuần sau dự kiến sẽ bận hơn tuần này.",
+      "zh-CN": "より标记比较对象：预计下周会比这周更加忙碌。",
+      "zh-TW": "より標示比較對象：預計下週會比這週更加忙碌。",
+      "ko": "より는 비교 기준을 나타냅니다. 다음 주는 이번 주보다 더 바쁠 것이라고 생각합니다.",
+      "es": "より introduce el término de comparación: se espera que la semana que viene sea aún más ajetreada que esta.",
+      "it": "より introduce il termine di paragone: la prossima settimana sarà probabilmente ancora più impegnativa di questa.",
+      "ne": "より ले तुलना गर्ने आधार जनाउँछ: अर्को हप्ता यो हप्ताभन्दा अझ व्यस्त हुनेछ भन्ने अनुमान हो।",
+      "my": "より သည် နှိုင်းယှဉ်သည့် အရာကို ဖော်ပြသည်။ နောက်အပတ်သည် ယခုအပတ်ထက် ပိုအလုပ်များမည်ဟု ထင်ကြောင်း ဆိုလိုသည်။",
+      "be": "より пазначае аб'ект параўнання: на наступным тыдні, верагодна, будзе яшчэ больш працы, чым на гэтым."
+    }
   },
   {
     "id": "n3-manual-047",
@@ -1383,7 +1395,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "くらい～はない sert à dire qu’il n’existe rien de plus… que l’élément cité. La perte de son emploi est présentée comme l’une des choses les plus douloureuses, voire la pire."
+    "explanation": "くらい～はない sert à dire qu’il n’existe rien de plus… que l’élément cité. La perte de son emploi est présentée comme l’une des choses les plus douloureuses, voire la pire.",
+    "explanations": {
+      "en": "くらい～はない expresses that nothing is as painful as the stated situation. Losing one's job is described as an especially painful experience.",
+      "vi": "くらい～はない diễn tả rằng không có gì đau đớn bằng tình huống được nêu. Mất việc được xem là một trải nghiệm đặc biệt khó khăn.",
+      "zh-CN": "くらい～はない表示没有什么比所述情况更令人痛苦。失去工作被描述为尤其痛苦的经历。",
+      "zh-TW": "くらい～はない表示沒有什麼比所述情況更令人痛苦。失去工作被描述為特別難受的經歷。",
+      "ko": "くらい～はない는 언급된 상황만큼 괴로운 것은 없다는 뜻입니다. 직장을 잃는 일을 매우 고통스러운 경험으로 표현합니다.",
+      "es": "くらい～はない expresa que no hay nada tan doloroso como la situación mencionada. Perder el trabajo se presenta como una experiencia especialmente dura.",
+      "it": "くらい～はない esprime che non c'è nulla di doloroso quanto la situazione citata. Perdere il lavoro è presentato come un'esperienza particolarmente penosa.",
+      "ne": "くらい～はない ले उल्लेख गरिएको अवस्थाजति पीडादायी अरू केही छैन भन्ने जनाउँछ। जागिर गुमाउनुलाई अत्यन्त कठिन अनुभवका रूपमा प्रस्तुत गरिएको छ।",
+      "my": "くらい～はない သည် ဖော်ပြထားသော အခြေအနေထက် ပိုနာကျင်စရာ မရှိကြောင်း ဆိုလိုသည်။ အလုပ်ဆုံးရှုံးခြင်းကို အလွန်ခက်ခဲသော အတွေ့အကြုံအဖြစ် ဖော်ပြထားသည်။",
+      "be": "くらい～はない азначае, што няма нічога больш балючага за згаданую сітуацыю. Страта працы паказана як асабліва цяжкае перажыванне."
+    }
   },
   {
     "id": "n3-manual-048",
@@ -1402,7 +1426,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "ほど exprime ici le degré : cette personne a des traits si distinctifs qu’on peut se la rappeler immédiatement, même après ne l’avoir rencontrée qu’une fois."
+    "explanation": "ほど exprime ici le degré : cette personne a des traits si distinctifs qu’on peut se la rappeler immédiatement, même après ne l’avoir rencontrée qu’une fois.",
+    "explanations": {
+      "en": "ほど indicates degree: the person's features are so distinctive that the speaker can remember them immediately, despite having met them only once.",
+      "vi": "ほど diễn tả mức độ: người đó có đặc điểm nổi bật đến mức người nói có thể nhớ ra ngay dù chỉ gặp một lần.",
+      "zh-CN": "ほど表示程度：这个人的特征十分鲜明，所以即使只见过一次，说话人也能立刻想起来。",
+      "zh-TW": "ほど表示程度：這個人的特徵十分鮮明，所以即使只見過一次，說話者也能立刻想起來。",
+      "ko": "ほど는 정도를 나타냅니다. 그 사람은 특징이 매우 뚜렷해서 한 번만 만났어도 바로 떠올릴 수 있습니다.",
+      "es": "ほど indica grado: sus rasgos son tan distintivos que se le puede recordar enseguida, aunque solo se le haya visto una vez.",
+      "it": "ほど indica il grado: la persona ha tratti così distintivi che la si ricorda subito, anche se la si è incontrata una sola volta.",
+      "ne": "ほど ले मात्रा जनाउँछ: ती व्यक्तिका विशेषता यति विशिष्ट छन् कि एकपटक मात्र भेटे पनि तुरुन्त सम्झन सकिन्छ।",
+      "my": "ほど သည် အတိုင်းအတာကို ဖော်ပြသည်။ ထိုသူ၏ ထူးခြားသော အသွင်အပြင်ကြောင့် တစ်ကြိမ်သာ တွေ့ဖူးသော်လည်း ချက်ချင်း မှတ်မိနိုင်သည်။",
+      "be": "ほど паказвае ступень: у чалавека настолькі адметныя рысы, што яго можна адразу ўзгадаць, нават сустрэўшы толькі аднойчы."
+    }
   },
   {
     "id": "n3-manual-049",
@@ -1421,7 +1457,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "～に限る présente ce que le locuteur considère comme la meilleure solution. Quand on est fatigué, dormir est le meilleur choix."
+    "explanation": "～に限る présente ce que le locuteur considère comme la meilleure solution. Quand on est fatigué, dormir est le meilleur choix.",
+    "explanations": {
+      "en": "～に限る presents the speaker's recommendation as the best option. When tired, the best thing to do is sleep.",
+      "vi": "～に限る đưa ra điều mà người nói cho là lựa chọn tốt nhất. Khi mệt, tốt nhất là đi ngủ.",
+      "zh-CN": "～に限る表示说话人认为最好的选择。疲倦时，睡觉是最好的办法。",
+      "zh-TW": "～に限る表示說話者認為最好的選擇。疲倦時，睡覺是最好的辦法。",
+      "ko": "～に限る는 화자가 가장 좋다고 생각하는 방법을 권합니다. 피곤할 때는 자는 것이 가장 좋습니다.",
+      "es": "～に限る presenta la opción que el hablante considera mejor. Cuando uno está cansado, lo mejor es dormir.",
+      "it": "～に限る presenta la soluzione che il parlante ritiene migliore. Quando si è stanchi, la cosa migliore è dormire.",
+      "ne": "～に限る ले वक्ताले सबैभन्दा राम्रो ठानेको विकल्प सुझाउँछ। थाकेको बेला सुत्नु नै उत्तम हुन्छ।",
+      "my": "～に限る သည် ပြောသူက အကောင်းဆုံးဟု ယူဆသည့် နည်းလမ်းကို အကြံပြုသည်။ ပင်ပန်းသည့်အခါ အိပ်ခြင်းက အကောင်းဆုံးဖြစ်သည်။",
+      "be": "～に限る прапануе тое, што суразмоўца лічыць найлепшым варыянтам. Калі стаміўся, лепш за ўсё паспаць."
+    }
   },
   {
     "id": "n3-manual-050",
@@ -1440,7 +1488,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "～くらいなら compare deux possibilités et recommande la moins mauvaise. Plutôt que de demander de l’aide avec gêne, le locuteur préfère faire la tâche lui-même."
+    "explanation": "～くらいなら compare deux possibilités et recommande la moins mauvaise. Plutôt que de demander de l’aide avec gêne, le locuteur préfère faire la tâche lui-même.",
+    "explanations": {
+      "en": "～くらいなら compares two options and recommends the preferable one. Rather than awkwardly asking someone for help, the speaker would rather do the task alone.",
+      "vi": "～くらいなら so sánh hai lựa chọn và khuyên chọn phương án tốt hơn. Thay vì ngại ngùng nhờ người khác giúp, người nói muốn tự làm hơn.",
+      "zh-CN": "～くらいなら比较两个选择，并建议采用更好的一个。与其不好意思地请别人帮忙，说话人宁愿自己完成。",
+      "zh-TW": "～くらいなら比較兩個選擇，並建議採取較好的方案。與其不好意思地請別人幫忙，說話者寧可自己完成。",
+      "ko": "～くらいなら는 두 선택지를 비교해 더 나은 쪽을 권합니다. 남에게 미안해하며 부탁하느니 혼자 해 버리는 편이 낫다는 뜻입니다.",
+      "es": "～くらいなら compara dos opciones y recomienda la preferible. En vez de pedir ayuda con reparos, el hablante prefiere hacerlo por su cuenta.",
+      "it": "～くらいなら confronta due possibilità e consiglia quella preferibile. Piuttosto che chiedere aiuto con imbarazzo, il parlante preferisce fare da sé.",
+      "ne": "～くらいなら ले दुई विकल्प तुलना गरी राम्रो विकल्प सुझाउँछ। अप्ठ्यारो मान्दै अरूलाई सहयोग माग्नुभन्दा आफैँ काम गर्नु राम्रो ठानिन्छ।",
+      "my": "～くらいなら သည် ရွေးချယ်စရာနှစ်ခုကို နှိုင်းယှဉ်ပြီး ပိုကောင်းသည့်ဘက်ကို အကြံပြုသည်။ အားနာစွာ အကူအညီတောင်းမည့်အစား ကိုယ်တိုင်လုပ်ခြင်းကို ပိုနှစ်သက်သည်။",
+      "be": "～くらいなら параўноўвае два варыянты і раіць лепшы. Замест таго каб няёмка прасіць дапамогі, чалавек аддае перавагу зрабіць усё сам."
+    }
   },
   {
     "id": "n3-manual-051",
@@ -1459,7 +1519,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "～のに対して oppose deux personnes ou deux situations. La mère aime le pain, tandis que le père en mange très rarement : la phrase met leurs habitudes en contraste."
+    "explanation": "～のに対して oppose deux personnes ou deux situations. La mère aime le pain, tandis que le père en mange très rarement : la phrase met leurs habitudes en contraste.",
+    "explanations": {
+      "en": "～のに対して contrasts two people or situations. The mother likes bread, whereas the father hardly ever eats it.",
+      "vi": "～のに対して đối chiếu hai người hoặc tình huống. Mẹ thích bánh mì, trong khi bố hầu như không ăn bánh mì.",
+      "zh-CN": "～のに対して用于对比两个人或两种情况。母亲喜欢面包，而父亲几乎不吃面包。",
+      "zh-TW": "～のに対して用來對比兩個人或兩種情況。母親喜歡麵包，而父親幾乎不吃麵包。",
+      "ko": "～のに対して는 두 사람이나 상황을 대조합니다. 어머니는 빵을 좋아하지만 아버지는 거의 먹지 않습니다.",
+      "es": "～のに対して contrapone a dos personas o situaciones. La madre es aficionada al pan, mientras que el padre casi nunca lo come.",
+      "it": "～のに対して mette a confronto due persone o situazioni. La madre ama il pane, mentre il padre non lo mangia quasi mai.",
+      "ne": "～のに対して ले दुई व्यक्ति वा अवस्थाको तुलना गर्छ। आमा पाउरोटी मन पराउनुहुन्छ, तर बुबा प्रायः खानुहुन्न।",
+      "my": "～のに対して သည် လူနှစ်ဦး သို့မဟုတ် အခြေအနေနှစ်ခုကို နှိုင်းယှဉ်သည်။ အမေက ပေါင်မုန့်ကြိုက်သော်လည်း အဖေက မစားသလောက်ဖြစ်သည်။",
+      "be": "～のに対して супрацьпастаўляе двух людзей або сітуацыі. Маці любіць хлеб, а бацька амаль ніколі яго не есць."
+    }
   },
   {
     "id": "n3-manual-052",
@@ -1478,7 +1550,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "かわりに indique une substitution : au lieu de répondre verbalement quand on salue son enfant, celui-ci sourit toujours. Le sourire tient ici lieu de réponse."
+    "explanation": "かわりに indique une substitution : au lieu de répondre verbalement quand on salue son enfant, celui-ci sourit toujours. Le sourire tient ici lieu de réponse.",
+    "explanations": {
+      "en": "かわりに indicates substitution. When greeted, Hayashi's child does not answer verbally but always smiles; the smile serves as the response.",
+      "vi": "かわりに diễn tả sự thay thế. Khi được chào, con của anh Hayashi không trả lời bằng lời mà luôn mỉm cười; nụ cười thay cho câu trả lời.",
+      "zh-CN": "かわりに表示替代。向林先生的孩子打招呼时，孩子不 verbal 回答，而是总会微笑；微笑代替了回答。",
+      "zh-TW": "かわりに表示替代。向林先生的小孩打招呼時，孩子不以言語回答，而是總會微笑；微笑取代了回答。",
+      "ko": "かわりに는 대체를 나타냅니다. 하야시 씨의 아이는 인사를 받아도 말로 대답하는 대신 늘 웃으며, 그 미소가 대답을 대신합니다.",
+      "es": "かわりに indica sustitución. Cuando saludan al hijo de Hayashi, en lugar de responder con palabras, siempre sonríe; la sonrisa sustituye a la respuesta.",
+      "it": "かわりに indica una sostituzione. Quando salutano il figlio di Hayashi, invece di rispondere a parole sorride sempre: il sorriso prende il posto della risposta.",
+      "ne": "かわりに ले प्रतिस्थापन जनाउँछ। हायाशीजीका बच्चालाई अभिवादन गर्दा उसले मौखिक जवाफ दिनुको सट्टा सधैँ मुस्कुराउँछ; मुस्कान नै जवाफ बन्छ।",
+      "my": "かわりに သည် အစားထိုးခြင်းကို ဖော်ပြသည်။ ဟာယာရှီ၏ ကလေးကို နှုတ်ဆက်သည့်အခါ စကားဖြင့် မဖြေဘဲ အမြဲပြုံးပြသည်။ ထိုအပြုံးက အဖြေကို အစားထိုးသည်။",
+      "be": "かわりに азначае замену. Калі вітаюцца з дзіцем спадара Хаясі, яно не адказвае словамі, а заўсёды ўсміхаецца; усмешка замяняе адказ."
+    }
   },
   {
     "id": "n3-manual-053",
@@ -1497,7 +1581,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "反面 présente deux aspects opposés d’une même évolution. Avec l’âge, la capacité de mémorisation faiblit, mais la capacité à réfléchir en profondeur peut se développer."
+    "explanation": "反面 présente deux aspects opposés d’une même évolution. Avec l’âge, la capacité de mémorisation faiblit, mais la capacité à réfléchir en profondeur peut se développer.",
+    "explanations": {
+      "en": "反面 presents two contrasting aspects of the same change. As people age, memorization may weaken, while the ability to think deeply can improve.",
+      "vi": "反面 nêu hai mặt trái ngược của cùng một thay đổi. Khi lớn tuổi, khả năng ghi nhớ có thể yếu đi, trong khi khả năng suy nghĩ sâu sắc có thể phát triển.",
+      "zh-CN": "反面呈现同一变化的两个相反方面。随着年龄增长，记忆能力会减弱，但深入思考的能力可能增强。",
+      "zh-TW": "反面呈現同一變化的兩個相反面向。隨著年齡增長，記憶能力可能減弱，但深入思考的能力可能提升。",
+      "ko": "反面은 한 가지 변화의 서로 대조되는 두 측면을 나타냅니다. 나이가 들면 기억력은 약해지는 반면 깊이 생각하는 능력은 좋아질 수 있습니다.",
+      "es": "反面 presenta dos aspectos opuestos de un mismo cambio. Con la edad, la memoria puede debilitarse, mientras que la capacidad de reflexión profunda puede mejorar.",
+      "it": "反面 presenta due aspetti contrastanti dello stesso cambiamento. Con l'età la memoria può indebolirsi, mentre può migliorare la capacità di riflettere in profondità.",
+      "ne": "反面 ले एउटै परिवर्तनका दुई विपरीत पक्ष देखाउँछ। उमेर बढ्दै जाँदा सम्झने क्षमता कमजोर हुन सक्छ, तर गहिरो सोच्ने क्षमता बढ्न सक्छ।",
+      "my": "反面 သည် ပြောင်းလဲမှုတစ်ခုတည်း၏ ဆန့်ကျင်ဘက် ရှုထောင့်နှစ်ခုကို ဖော်ပြသည်။ အသက်ကြီးလာသည်နှင့် မှတ်ဉာဏ်အားနည်းလာနိုင်သော်လည်း နက်နက်ရှိုင်းရှိုင်း စဉ်းစားနိုင်စွမ်း တိုးတက်လာနိုင်သည်။",
+      "be": "反面 паказвае два супрацьлеглыя бакі адной змены. З узростам памяць можа слабнуць, але здольнасць глыбока разважаць можа паляпшацца."
+    }
   },
   {
     "id": "n3-manual-054",
@@ -1516,7 +1612,19 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "というより corrige la première caractérisation : cette façon de gagner de l’argent relève moins de l’intelligence que de la ruse, voire de la malhonnêteté."
+    "explanation": "というより corrige la première caractérisation : cette façon de gagner de l’argent relève moins de l’intelligence que de la ruse, voire de la malhonnêteté.",
+    "explanations": {
+      "en": "というより corrects or reframes the first description. This way of making money seems less clever than cunning, perhaps even dishonest.",
+      "vi": "というより điều chỉnh cách mô tả ban đầu. Cách kiếm tiền này có vẻ không hẳn là thông minh mà đúng hơn là ranh mãnh, thậm chí gian dối.",
+      "zh-CN": "というより用于修正或重新表述前面的说法。这种赚钱方式与其说是聪明，不如说是狡猾，甚至有些不诚实。",
+      "zh-TW": "というより用來修正或重新表述前面的說法。這種賺錢方式與其說是聰明，不如說是狡猾，甚至有些不誠實。",
+      "ko": "というより는 앞의 표현을 수정하거나 다시 규정합니다. 이런 돈벌이 방법은 영리하다기보다 교활하고, 어쩌면 부정직하다고 생각합니다.",
+      "es": "というより corrige o reformula la primera descripción. Esta forma de conseguir dinero parece más bien astuta o incluso deshonesta que inteligente.",
+      "it": "というより corregge o riformula la prima descrizione. Questo modo di ottenere denaro sembra più furbo, forse persino disonesto, che intelligente.",
+      "ne": "というより ले अघिल्लो वर्णनलाई सच्याउँछ वा नयाँ रूपमा प्रस्तुत गर्छ। यसरी पैसा कमाउने तरिका बुद्धिमानीभन्दा बढी धूर्त, सम्भवतः बेइमान पनि देखिन्छ।",
+      "my": "というより သည် အစောပိုင်းဖော်ပြချက်ကို ပြင်ဆင်ခြင်း သို့မဟုတ် ပြန်လည်သတ်မှတ်ခြင်းဖြစ်သည်။ ဤနည်းဖြင့် ငွေရခြင်းသည် ဉာဏ်ကောင်းခြင်းထက် ကောက်ကျစ်ခြင်း၊ မရိုးသားခြင်းနှင့် ပိုတူသည်။",
+      "be": "というより удакладняе або перафармулёўвае першую характарыстыку. Такі спосаб зарабіць грошы хутчэй хітры, магчыма нават несумленны, чым разумны."
+    }
   },
   {
     "id": "n3-manual-055",
@@ -1735,7 +1843,7 @@ window.N3_MANUAL_QUESTIONS = [
       "5"
     ],
     "source": "manual",
-    "prompt": "やっと運転免許が取れたんだから、( )。",
+    "prompt": "やっと運転免許が取れたんだから、今度は( )。",
     "choices": [
       "車を買った",
       "車を買いたい",
@@ -1743,8 +1851,8 @@ window.N3_MANUAL_QUESTIONS = [
       "どれも適切ではない"
     ],
     "answer": 1,
-    "reviewRequired": true,
-    "explanation": "Question conservée à l’identique, mais mise en attente : le contexte permet plusieurs réponses plausibles. Elle ne sera pas tirée au sort avant clarification."
+    "reviewRequired": false,
+    "explanation": "「今度は」が次にしたいことを示し、「車を買いたい」が自然につながります。運転免許をやっと取得したので、次は車を買いたいという希望を表しています。他の選択肢は時制または文脈が合いません。"
   },
   {
     "id": "n3-manual-063",
@@ -2393,16 +2501,16 @@ window.N3_MANUAL_QUESTIONS = [
       "7"
     ],
     "source": "manual",
-    "prompt": "( )、この家は300年ぐらい前に建てられたと言われている。",
+    "prompt": "山川さんの話では、この家は300年ぐらい前に建てられた( )。",
     "choices": [
-      "確かではないが",
-      "山川さんの話では",
-      "林さんから聞いたのだが",
+      "そうだ",
+      "そうではない",
+      "そうだった",
       "どれも適切ではない"
     ],
-    "answer": 1,
-    "reviewRequired": true,
-    "explanation": "Question conservée à l’identique, mais mise en attente : le contexte permet plusieurs réponses plausibles. Elle ne sera pas tirée au sort avant clarification."
+    "answer": 0,
+    "reviewRequired": false,
+    "explanation": "「山川さんの話では」と情報源を示したうえで、「建てられたそうだ」と伝聞の「そうだ」を使います。話し手が直接確認した事実ではなく、山川さんから聞いた情報を伝えています。"
   },
   {
     "id": "n3-manual-085",
