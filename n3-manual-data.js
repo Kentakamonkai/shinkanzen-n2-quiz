@@ -1590,7 +1590,7 @@ window.N3_MANUAL_QUESTIONS = [
       "暑くって",
       "どれも適切ではない"
     ],
-    "answer": 0,
+    "answer": 1,
     "reviewRequired": false,
     "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という."
   },
@@ -1608,7 +1608,7 @@ window.N3_MANUAL_QUESTIONS = [
       "あったんだって",
       "どれも適切ではない"
     ],
-    "answer": 2,
+    "answer": 0,
     "reviewRequired": false,
     "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という."
   },
@@ -1626,7 +1626,7 @@ window.N3_MANUAL_QUESTIONS = [
       "ならないだろう",
       "どれも適切ではない"
     ],
-    "answer": 0,
+    "answer": 2,
     "reviewRequired": false,
     "explanation": "Exercice original du manuel. Point(s) du chapitre : ということ・とのこと, と言われている, とか, って, という."
   },
@@ -1770,7 +1770,7 @@ window.N3_MANUAL_QUESTIONS = [
       "見ることは見る",
       "どれも適切ではない"
     ],
-    "answer": 1,
+    "answer": 2,
     "reviewRequired": false,
     "explanation": "Exercice original du manuel. Point(s) du chapitre : はずがない・わけがない, とは限らない, わけではない, ないことはない, ことは～が."
   },
