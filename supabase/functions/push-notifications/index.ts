@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-import webpush from "npm:web-push@3.6.7";
+import webpush from "npm:web-push@4.0.0";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -14,7 +14,10 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const legacyServiceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  let modernSecretKey = "";
+  try { modernSecretKey = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}").default || ""; } catch (_) {}
+  const serviceRoleKey = legacyServiceRoleKey || modernSecretKey;
   if (!supabaseUrl || !serviceRoleKey) return json({ error: "Server configuration incomplete" }, 500);
 
   const bearer = req.headers.get("Authorization") || "";
@@ -39,8 +42,17 @@ Deno.serve(async (req: Request) => {
 
   if (action === "subscribe") {
     const sub = body.subscription as { endpoint?: string; keys?: { p256dh?: string; auth?: string } } | undefined;
-    if (!sub?.endpoint || !sub.endpoint.startsWith("https://") || !sub.keys?.p256dh || !sub.keys?.auth) {
-      return json({ error: "Invalid push subscription" }, 400);
+    let endpointUrl: URL;
+    try { endpointUrl = new URL(String(sub?.endpoint || "")); } catch { return json({ error: "Invalid push endpoint" }, 400); }
+    const host = endpointUrl.hostname.toLowerCase();
+    const trustedPushHost = host === "fcm.googleapis.com" ||
+      host === "web.push.apple.com" ||
+      host === "updates.push.services.mozilla.com" ||
+      host.endsWith(".push.services.mozilla.com") ||
+      host === "wns.windows.com" ||
+      host.endsWith(".notify.windows.com");
+    if (endpointUrl.protocol !== "https:" || !trustedPushHost || !sub?.keys?.p256dh || !sub?.keys?.auth) {
+      return json({ error: "Unsupported push subscription endpoint" }, 400);
     }
     const { error } = await admin.from("web_push_subscriptions").upsert({
       user_id: authData.user.id,
@@ -54,8 +66,14 @@ Deno.serve(async (req: Request) => {
   }
 
   if (action === "unsubscribe") {
-    const endpoint = String(body.endpoint || "");
-    if (!endpoint.startsWith("https://")) return json({ error: "Invalid endpoint" }, 400);
+    let endpointUrl: URL;
+    try { endpointUrl = new URL(String(body.endpoint || "")); } catch { return json({ error: "Invalid endpoint" }, 400); }
+    const host = endpointUrl.hostname.toLowerCase();
+    const trustedPushHost = host === "fcm.googleapis.com" || host === "web.push.apple.com" ||
+      host === "updates.push.services.mozilla.com" || host.endsWith(".push.services.mozilla.com") ||
+      host === "wns.windows.com" || host.endsWith(".notify.windows.com");
+    if (endpointUrl.protocol !== "https:" || !trustedPushHost) return json({ error: "Invalid endpoint" }, 400);
+    const endpoint = endpointUrl.href;
     const { error } = await admin.from("web_push_subscriptions")
       .delete().eq("endpoint", endpoint).eq("user_id", authData.user.id);
     if (error) return json({ error: "Could not remove subscription" }, 500);
