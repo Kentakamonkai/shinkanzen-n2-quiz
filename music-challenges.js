@@ -101,6 +101,7 @@
         wrap.append(card);
         const details = make("details", "music-mini-challenge");
         details.dataset.musicBlock = keyOf(card);
+        details.addEventListener("click", event => event.stopPropagation());
         renderChallenge(details, lang);
         wrap.append(details);
       });
@@ -114,9 +115,6 @@
       details.open = wasOpen;
     });
   }
-  document.addEventListener("click", event => {
-    if (event.target.closest(".music-mini-challenge")) event.stopPropagation();
-  }, true);
   document.getElementById("language-select")?.addEventListener("change", refresh);
   const observer = new MutationObserver(() => decorate());
   const start = () => {
