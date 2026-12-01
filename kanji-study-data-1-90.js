@@ -1399,7 +1399,7 @@ window.KANJI_STUDY_DATA = (window.KANJI_STUDY_DATA || []).concat(
     "kanji": "決",
     "word": "決定",
     "reading": "けってい",
-    "example": "次のオリンピックの開催地は東京に決定しました。"
+    "example": "会議で、新しい計画の実施が決定しました。"
   },
   {
     "step": 2,
