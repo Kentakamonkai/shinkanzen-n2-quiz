@@ -216,7 +216,7 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "kind": "blank",
     "prompt": "漁師が網を引き上げると、大きな魚が（　　　）いた。",
     "choices": [
-      "魚が網に引っかかって",
+      "網に引っかかって",
       "魚が網をつって",
       "魚が網をこいで",
       "魚が網を外して"
