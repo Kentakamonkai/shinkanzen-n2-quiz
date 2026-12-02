@@ -1,4 +1,4 @@
-const CACHE_NAME = "akamonkai-study-pwa-v6";
+const CACHE_NAME = "akamonkai-study-pwa-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -44,6 +44,7 @@ const APP_SHELL = [
   "./theme-betsu.js",
   "./music-challenges.js",
   "./random-all-quiz.js",
+  "./study-companion.js",
   "./admin.js",
   "./pwa.js",
   "./push-notifications.js",
