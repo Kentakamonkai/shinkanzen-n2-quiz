@@ -242,7 +242,7 @@ window.N3_PROMPT_TRANSLATIONS_I18N = {
     "2": {},
     "3": {
       "mother": [
-        "मे mère",
+        "ma mère",
         "my mother",
         "mẹ tôi",
         "妈妈",
