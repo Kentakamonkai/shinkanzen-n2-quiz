@@ -1181,7 +1181,7 @@ function renderReview(){
 function startSession(mode="classic",customOrder=null,customSize=null){
   stopBossClock();
   const bank=window.ACTIVE_QUIZ_DATA||DATA;
-  if(bank===DATA&&bank.questions.length!==100){alert(t("questionBankError"));return;}
+  if(bank===DATA&&(!Array.isArray(bank.questions)||bank.questions.length<100)){alert(t("questionBankError"));return;}
   if(bank!==DATA&&!bank.questions.length){alert("Aucune question de vocabulaire disponible.");return;}
   const isVocabulary=bank===window.VOCABULARY_QUIZ_DATA;
   const isRandomAll=!!bank._randomAll;
