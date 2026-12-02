@@ -73,7 +73,7 @@
       const pattern=String(row[1]||""),examples=Array.isArray(row[4])?row[4]:[];
       examples.forEach((example,j)=>{
         const options=choicesWithAnswer(pattern,grammarNames,"theme-grammar");
-        if(options)add({id:"mix-theme-grammar-"+i+"-"+j,prompt:"次の文で使われている文型はどれですか？\n"+String(example),kind:"continuation",choices:options.choices,answer:options.answer,_sourceSubject:"grammar",hint:"テーマ別 · 文法"});
+        if(options)add({id:"mix-theme-grammar-"+i+"-"+j,prompt:"次の文で使われている文型はどれですか？\n"+String(example),kind:"continuation",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-grammar",meaning:row[2]||"",grammarName:pattern,form:row[3]||"",example:String(example),hint:"テーマ別 · 文法"});
       });
     });
     const kanji=window.KANJI_STUDY_DATA||[];
