@@ -1044,18 +1044,6 @@ window.N3_GENERATED_EXPLANATIONS_I18N = {
       "my": "と言われている သည် ထိရောက်မှုရှိသည်ဟူသော ယေဘုယျအမြင်ကို ဖော်ပြပြီး ため သည် ထိုဂုဏ်သတင်းကို ဆရာဝန်များ၏ အကြံပြုချက်နှင့် ချိတ်ဆက်ပေးသည်။",
       "be": "と言われている паказвае эфектыўнасць як агульнапрынятае меркаванне; ため звязвае гэтую рэпутацыю з рэкамендацыяй лекараў."
   },
-  "言われている exprime une opinion généralement admise.": {
-      "en": "と言われている expresses a generally accepted opinion.",
-      "vi": "と言われている diễn tả một ý kiến được công nhận rộng rãi.",
-      "zh-CN": "と言われている表示普遍认可的观点。",
-      "zh-TW": "と言われている表示普遍認可的觀點。",
-      "ko": "と言われている는 일반적으로 받아들여지는 의견을 나타냅니다.",
-      "es": "と言われている expresa una opinión generalmente aceptada.",
-      "it": "と言われている esprime un'opinione generalmente accettata.",
-      "ne": "と言われている ले सामान्य रूपमा स्वीकार गरिएको विचार जनाउँछ।",
-      "my": "と言われている သည် ယေဘုယျအားဖြင့် လက်ခံထားသော အမြင်ကို ဖော်ပြသည်။",
-      "be": "と言われている выражае агульнапрынятае меркаванне."
-  },
   "Forme écrite et relativement soutenue.": {
       "en": "A written and relatively formal form.",
       "vi": "Dạng viết và tương đối trang trọng.",
@@ -1595,5 +1583,29 @@ window.N3_GENERATED_EXPLANATIONS_I18N = {
       "ne": "みたいに ले व्यवहार गर्ने वा बोल्ने तरिकामा समानता जनाउँछ।",
       "my": "みたいに သည် ပြုမူပုံ သို့မဟုတ် ပြောဆိုပုံတွင် ဆင်တူမှုကို ဖော်ပြသည်။",
       "be": "みたいに выражае падабенства ў спосабе дзеяння або маўлення."
+  },
+  "と言われている exprime une opinion généralement admise.": {
+      "en": "と言われている expresses an opinion that is generally accepted.",
+      "vi": "と言われている diễn tả một ý kiến được công nhận rộng rãi.",
+      "zh-CN": "と言われている表示普遍认可的观点。",
+      "zh-TW": "と言われている表示普遍認可的觀點。",
+      "ko": "と言われている는 일반적으로 받아들여지는 의견을 나타냅니다.",
+      "es": "と言われている expresa una opinión generalmente aceptada.",
+      "it": "と言われている esprime un'opinione generalmente accettata.",
+      "ne": "と言われている ले सामान्य रूपमा स्वीकार गरिएको विचार जनाउँछ।",
+      "my": "と言われている သည် ယေဘုယျအားဖြင့် လက်ခံထားသော အမြင်ကို ဖော်ပြသည်။",
+      "be": "と言われている выражае агульнапрынятае меркаванне."
+  },
+  "によって indique ici le moyen utilisé.": {
+      "en": "によって indicates the means used in this sentence.",
+      "vi": "Trong câu này, によって chỉ phương tiện được sử dụng.",
+      "zh-CN": "这里的によって表示所使用的手段。",
+      "zh-TW": "這裡的によって表示所使用的手段。",
+      "ko": "이 문장에서 によって는 사용된 수단을 나타냅니다.",
+      "es": "Aquí, によって indica el medio utilizado.",
+      "it": "Qui によって indica il mezzo utilizzato.",
+      "ne": "यस वाक्यमा によって ले प्रयोग गरिएको माध्यम जनाउँछ।",
+      "my": "ဤဝါကျတွင် によって သည် အသုံးပြုသော နည်းလမ်းကို ဖော်ပြသည်။",
+      "be": "У гэтым сказе によって паказвае выкарыстаны сродак."
   }
 };
