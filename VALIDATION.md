@@ -1,6 +1,6 @@
 # Validation record
 
-Updated: 2026-11-28
+Updated: 2026-12-02
 
 ## Automated source and data checks
 
@@ -11,11 +11,11 @@ Updated: 2026-11-28
 - [x] Native names appear in the language selector for all 11 languages.
 - [x] Every static element ID referenced by `app.js` exists in `index.html`; no duplicate IDs were found.
 - [x] The five loaded asset URLs in `index.html` use the same cache version.
-- [x] Exactly 100 question records and 41 grammar records.
-- [x] Chapter split: 13 / 13 / 12 / 12 / 12 / 13 / 13 / 12.
+- [x] Exactly 200 question records and 41 grammar records.
+- [x] Chapter split: 26 / 26 / 24 / 24 / 24 / 26 / 26 / 24.
 - [x] Exactly four answer options per question; every answer index is between 0 and 3.
 - [x] Every question references an existing grammar entry; all 100 prompts are unique.
-- [x] All 100 quiz question translations exist in each of the 11 languages.
+- [x] All 200 quiz question translations exist in each of the 11 languages.
 - [x] All 41 glossary entries have explanations in all 11 languages.
 - [x] Each of the 11 explanation languages has contextual explanations for all 41 grammar patterns (French explanations are stored in `app.js`).
 - [x] The 15 review examples in chapters 6–8 have translations in the original nine languages; all 41 examples have English and Belarusian translations.
@@ -25,7 +25,7 @@ Updated: 2026-11-28
 
 ## Project identity
 
-- Target class: N631
+- Target class: 赤門会
 - Target exam date: 2026-12-09
 - Current subject: 文法 N2
 
