@@ -2570,3 +2570,13 @@ body[data-theme="night"] .admin-push-preview{background:#111a2a;border-color:#46
 @keyframes companionBubbleIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
 @media(max-width:640px){.study-companion{right:12px;bottom:calc(76px + env(safe-area-inset-bottom));gap:7px}.study-companion-avatar{width:50px;height:50px}.study-companion-bubble{max-width:min(180px,calc(100vw - 92px));font-size:11px;padding:9px 11px}.study-companion-dialog{padding:24px 18px 18px}}
 @media(prefers-reduced-motion:reduce){.study-companion-avatar,.study-companion-bubble{animation:none;transition:none}}
+
+
+/* Mobile quiz navigation: keep the next-question action reachable while reading long questions. */
+@media(max-width:700px){
+  .question-actions,.n3-question-actions{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;background:linear-gradient(to bottom,rgba(255,253,246,0),rgba(255,253,246,.96) 24%);}
+  .question-actions .primary-btn,.n3-question-actions .n3-start-btn{align-self:auto;flex:0 0 auto;margin-left:auto;box-shadow:0 5px 16px rgba(31,44,39,.18);}
+  .question-actions .assist-actions{flex:1 1 auto;min-width:0;flex-wrap:wrap;}
+}
+/* The floating companion stays icon-only; suggestions open in its dialog. */
+.study-companion-bubble{display:none!important}
