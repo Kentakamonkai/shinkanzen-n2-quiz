@@ -1260,8 +1260,11 @@ function reportCurrentQuestion(){
 }
 function renderQuestion(){
   if(!state.order.length)return;
-  const bossHud=document.getElementById("boss-hud");if(bossHud)bossHud.classList.toggle("hidden",state.mode!=="boss");
-  if(state.mode==="boss")updateBossHud();
+  const bossHud=document.getElementById("boss-hud"),bossPlayerHud=document.getElementById("boss-player-hud");
+  const isBossMode=state.mode==="boss";
+  if(bossHud)bossHud.classList.toggle("hidden",!isBossMode);
+  if(bossPlayerHud)bossPlayerHud.classList.toggle("hidden",!isBossMode);
+  if(isBossMode)updateBossHud();
   const question=current(),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
   $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
   if(state.mode==="boss"){$("question-count").textContent="BOSS · "+String(state.index+1).padStart(2,"0")+" / "+state.order.length;const source=current()._sourceSubject;const names={grammar:progressCopy().grammar,vocabulary:progressCopy().vocabulary,kanji:"漢字"};document.querySelectorAll("#screen-quiz .question-meta [data-i18n=\"subjectName\"],#screen-quiz .quiz-top [data-i18n=\"subjectName\"]").forEach(el=>el.textContent=names[source]||"Boss");}
