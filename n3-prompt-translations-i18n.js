@@ -2613,7 +2613,7 @@ window.N3_PROMPT_TRANSLATIONS_I18N = {
         "be": "Ён да канца выканаў працу, якую пачаў."
       },
       {
-        "fr": "Bọn trẻ đột nhiên bật cười.",
+        "fr": "Les enfants se sont soudainement mis à rire.",
         "en": "The children suddenly burst out laughing.",
         "vi": "Les enfants se sont soudainement mis à rire.",
         "zh-CN": "孩子们突然笑了起来。",
@@ -2638,6 +2638,162 @@ window.N3_PROMPT_TRANSLATIONS_I18N = {
         "my": "ဒီကလေးက လူကြီးလို စကားပြောတယ်။",
         "be": "Гэтае дзіця размаўляе як дарослы."
       }
+    ]
+  },
+  "variantAB": {
+    "fr": [
+      [
+        "père",
+        "mère"
+      ],
+      [
+        "frère aîné",
+        "frère cadet"
+      ],
+      [
+        "sœur aînée",
+        "sœur cadette"
+      ]
+    ],
+    "en": [
+      [
+        "father",
+        "mother"
+      ],
+      [
+        "older brother",
+        "younger brother"
+      ],
+      [
+        "older sister",
+        "younger sister"
+      ]
+    ],
+    "vi": [
+      [
+        "bố",
+        "mẹ"
+      ],
+      [
+        "anh trai",
+        "em trai"
+      ],
+      [
+        "chị gái",
+        "em gái"
+      ]
+    ],
+    "zh-CN": [
+      [
+        "父亲",
+        "母亲"
+      ],
+      [
+        "哥哥",
+        "弟弟"
+      ],
+      [
+        "姐姐",
+        "妹妹"
+      ]
+    ],
+    "zh-TW": [
+      [
+        "父親",
+        "母親"
+      ],
+      [
+        "哥哥",
+        "弟弟"
+      ],
+      [
+        "姊姊",
+        "妹妹"
+      ]
+    ],
+    "ko": [
+      [
+        "아버지",
+        "어머니"
+      ],
+      [
+        "형",
+        "남동생"
+      ],
+      [
+        "언니",
+        "여동생"
+      ]
+    ],
+    "es": [
+      [
+        "padre",
+        "madre"
+      ],
+      [
+        "hermano mayor",
+        "hermano menor"
+      ],
+      [
+        "hermana mayor",
+        "hermana menor"
+      ]
+    ],
+    "it": [
+      [
+        "padre",
+        "madre"
+      ],
+      [
+        "fratello maggiore",
+        "fratello minore"
+      ],
+      [
+        "sorella maggiore",
+        "sorella minore"
+      ]
+    ],
+    "ne": [
+      [
+        "बुबा",
+        "आमा"
+      ],
+      [
+        "दाइ",
+        "भाइ"
+      ],
+      [
+        "दिदी",
+        "बहिनी"
+      ]
+    ],
+    "my": [
+      [
+        "အဖေ",
+        "အမေ"
+      ],
+      [
+        "အစ်ကို",
+        "ညီလေး"
+      ],
+      [
+        "အစ်မ",
+        "ညီမ"
+      ]
+    ],
+    "be": [
+      [
+        "бацька",
+        "маці"
+      ],
+      [
+        "старэйшы брат",
+        "малодшы брат"
+      ],
+      [
+        "старэйшая сястра",
+        "малодшая сястра"
+      ]
     ]
   }
 };
