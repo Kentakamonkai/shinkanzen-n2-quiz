@@ -955,7 +955,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "「富士山ぐらい高い山はない」は「富士山と同じくらい高い山はほかにない」という意味です。空欄の後ろは名詞「山」なので、形容詞「高い」が自然に接続します。「きれいに」は副詞形で名詞を直接修飾できません。",
+    "explanation": "高い est l’adjectif qui signifie « élevé » et qui qualifie directement 山. La phrase signifie qu’au Japon, on ne trouve pas d’autre montagne aussi haute que le mont Fuji. きれいに est une forme adverbiale et ne peut pas modifier directement le nom 山.",
     "explanations": {
       "en": "高い means “high” and directly modifies 山. The sentence says that, in Japan, there is no mountain as high as Mount Fuji. きれいに is an adverbial form and cannot modify 山 here.",
       "vi": "高い nghĩa là “cao” và trực tiếp bổ nghĩa cho 山. Câu nói rằng ở Nhật không có ngọn núi nào cao bằng núi Phú Sĩ. きれいに là dạng trạng từ nên không thể bổ nghĩa trực tiếp cho 山 trong câu này.",
@@ -1864,7 +1864,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 1,
     "reviewRequired": false,
-    "explanation": "「今度は」が次にしたいことを示し、「車を買いたい」が自然につながります。運転免許をやっと取得したので、次は車を買いたいという希望を表しています。他の選択肢は時制または文脈が合いません。",
+    "explanation": "今度は signifie « cette fois-ci / ensuite » et annonce l’étape suivante. Après avoir enfin obtenu son permis de conduire, le locuteur souhaite acheter une voiture. Les autres propositions ne correspondent pas à cette intention tournée vers la suite.",
     "explanations": {
       "en": "今度は means “next” or “this time,” setting up the next intended step. After finally obtaining a driving licence, the speaker wants to buy a car. The other options conflict with this forward-looking context.",
       "vi": "今度は có nghĩa là “lần này/tiếp theo”, chỉ bước dự định tiếp theo. Sau khi cuối cùng cũng lấy được bằng lái, người nói muốn mua xe. Các lựa chọn khác không phù hợp với ngữ cảnh hướng tới tương lai này.",
@@ -2534,7 +2534,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 0,
     "reviewRequired": false,
-    "explanation": "「山川さんの話では」と情報源を示したうえで、「建てられたそうだ」と伝聞の「そうだ」を使います。話し手が直接確認した事実ではなく、山川さんから聞いた情報を伝えています。",
+    "explanation": "山川さんの話では indique la source de l’information. Placé après le passif au passé 建てられた, そうだ marque ici le discours rapporté : selon M. Yamakawa, cette maison aurait été construite il y a environ 300 ans. Le locuteur transmet une information reçue, et non un fait qu’il a vérifié lui-même.",
     "explanations": {
       "en": "山川さんの話では identifies the source of the information. そうだ after the past passive verb 建てられた marks hearsay: according to Mr Yamakawa, the house was built about 300 years ago.",
       "vi": "山川さんの話では nêu nguồn thông tin. そうだ sau động từ bị động quá khứ 建てられた diễn tả thông tin nghe được: theo lời ông Yamakawa, ngôi nhà được xây khoảng 300 năm trước.",
