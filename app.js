@@ -1855,12 +1855,12 @@ function setMascot(mood){
   }
 }
 const WHY_FR={
-  sai:"Le départ, le retour ou l'utilisation sont présentés comme le moment auquel s'applique une consigne : 際に sert précisément à situer une procédure à cette occasion.",
+  sai:"Ici, la démarche doit être effectuée à l’occasion de l’utilisation du service. ご利用の際に signifie « au moment où vous utilisez le service » ; 際に situe formellement le moment où la procédure doit être faite.",
   ni_sai:"La phrase annonce une action importante qui accompagne le lancement ou le changement d'une étape. に際して／にあたって introduit le moment où cette nouvelle étape commence.",
   totan:"La seconde action se produit brusquement juste après la première. たとたんに insiste sur cette succession immédiate et inattendue.",
   ka_to_omou:"La phrase décrit deux événements observés qui se succèdent presque sans intervalle. かと思うと présente ce changement rapide.",
   ka_nai:"Le deuxième événement commence avant même que le premier soit entièrement achevé. か～ないかのうちに souligne qu'ils se produisent quasiment au même moment.",
-  saichu:"L'appel ou l'alarme survient pendant que l'action est encore en cours. 最中に désigne précisément le milieu de cette activité.",
+  saichu:"La personne ne peut pas répondre au téléphone parce qu’elle est en pleine réunion ; dans l’autre phrase, l’alarme retentit au milieu des explications. 最中（に） désigne précisément le plein déroulement d’une activité.",
   uchini:"On profite d'un état temporaire — la chaleur, le sommeil ou la floraison — avant qu'il ne change. うちに signifie qu'il faut agir pendant que cette occasion existe encore.",
   bakari_ippou:"La situation évolue continuellement dans la même direction, ici une hausse ou une baisse qui se poursuit. 一方だ met l'accent sur cette tendance qui s'accentue.",
   you_to:"Le sujet est sur le point d'agir ou s'apprête à le faire, mais l'action n'est pas encore achevée. ようとしている exprime cette imminence ou cette tentative.",
