@@ -59,12 +59,13 @@
   }
   function showOffer(){
     const dashboard=$("screen-dashboard");
-    if(!dashboard || !dashboard.classList.contains("active") || document.hidden){schedule(90000);return;}
+    if(!dashboard || !dashboard.classList.contains("active") || document.hidden || !$("study-companion-modal").hidden){schedule(90000);return;}
     current=nextOffer(); if(!current){schedule(120000);return;}
     const index=choices().findIndex(x=>x.key===current.key),t=strings();
     $("study-companion-bubble").textContent=t.bubble[index]||t.bubble[0];
     $("study-companion-bubble").hidden=false;
     $("study-companion-avatar").classList.add("has-offer");
+    schedule(300000);
   }
   function hideBubble(){const b=$("study-companion-bubble");if(b)b.hidden=true;$("study-companion-avatar")?.classList.remove("has-offer");}
   function openOffer(){
