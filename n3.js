@@ -2,6 +2,27 @@
 (() => {
   const data=window.N3_QUIZ_DATA;
   if(!data||!Array.isArray(data.questions))return;
+  const promptI18n=window.N3_PROMPT_TRANSLATIONS_I18N;
+  if(promptI18n?.block1){
+    const locales=["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"];
+    data.questions.forEach(q=>{
+      if(q.source!=="new"||q.block!=="1")return;
+      const match=q.id.match(/^n3-1-new-(\\d+)$/);
+      if(!match)return;
+      const sequence=Number(match[1])-1,templateIndex=Math.floor(sequence/3),variant=sequence%3;
+      const base=promptI18n.block1[templateIndex],replacement=promptI18n.replacements[String(templateIndex+1)]||{};
+      if(!base)return;
+      q.promptTranslations={};
+      locales.forEach((locale,localeIndex)=>{
+        let sentence=base[locale]||"";
+        Object.entries(replacement).forEach(([key,values])=>{
+          const value=values?.[localeIndex]??values?.[0]??"";
+          sentence=sentence.replaceAll("{"+key+"}",value);
+        });
+        q.promptTranslations[locale]=sentence;
+      });
+    });
+  }
   const $=id=>document.getElementById(id);
   const STORE="shinkanzen-n3-study-v1";
   const LANG={
