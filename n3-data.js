@@ -87,9 +87,9 @@ window.N3_QUIZ_DATA = (() => {
       ["不注意の（　）で、コップを割ってしまった。",["せい","かげ","ための","こと"],0,"せいで exprime une cause négative."],
     ],variants:[["事故","会議"],["努力","試験"],["雨","試合"]]},
     "6": {title:"Chapitre 6 · もし、…",points:["～(の)なら","～ては・～のでは","～さえ～ば","たとえ～ても","～ば・～たら"],templates:[
-      ["旅行に行く（　）、京都にも行ってみたい。",["のなら","ので","のに","のが"],0,"のなら reprend une information ou une situation connue pour formuler une réaction."],
-      ["時間がない（　）、タクシーで行きましょう。",["のなら","ので","のに","のが"],0,"On réagit à l’information selon laquelle il n’y a pas de temps."],
-      ["そんなに高く（　）、誰も買わないでしょう。",["ては","ても","たら","なら"],0,"ては présente une condition qui entraîne un résultat négatif."],
+      ["もし旅行に行く（　）、京都にも行ってみたい。",["のなら","ので","のに","のが"],0,"のなら reprend une information ou une situation connue pour formuler une réaction."],
+      ["もし時間がない（　）、タクシーで行きましょう。",["のなら","ので","のに","のが"],0,"On réagit à l’information selon laquelle il n’y a pas de temps."],
+      ["そんなに高く（　）、誰も買わないでしょう。",["ては","てから","たら","なら"],0,"ては présente une condition qui entraîne un résultat négatif."],
       ["今から出発する（　）、間に合わない。",["のでは","のなら","のに","のが"],0,"のでは exprime une hypothèse avec conséquence négative."],
       ["住所さえ分かれ（　）、手紙を送れます。",["ば","たら","なら","ても"],0,"さえ～ば marque la condition minimale."],
       ["住所さえ分かれ（　）、荷物を送れます。",["ば","ても","なら","たら"],0,"さえ～ば indique la condition minimale nécessaire."],
@@ -97,8 +97,8 @@ window.N3_QUIZ_DATA = (() => {
       ["たとえ反対され（　）、計画を続けます。",["ても","たら","なら","ので"],0,"La décision reste valable même si l’opposition survient."],
       ["もっと勉強してい（　）、合格できたのに。",["たら","なら","ば","ても"],0,"たら peut exprimer une condition irréelle passée avec regret."],
       ["早く起きてい（　）、朝ご飯を食べられたのに。",["たら","ても","なら","ので"],0,"たら exprime ici une condition irréelle passée."],
-      ["明日出発する（　）、早く寝たほうがいい。",["のなら","ので","のに","のが"],0,"のなら reprend une situation envisagée pour formuler un conseil."],
-      ["値段が高く（　）、この商品は買えない。",["ては","ても","なら","ので"],0,"ては présente une condition qui entraîne un résultat négatif."],
+      ["もし明日出発する（　）、早く寝たほうがいい。",["のなら","ので","のに","のが"],0,"のなら reprend une situation envisagée pour formuler un conseil."],
+      ["値段が高く（　）、この商品は買えない。",["ては","てから","なら","ので"],0,"ては présente une condition qui entraîne un résultat négatif."],
       ["名前さえ書け（　）、申し込めます。",["ば","ても","なら","たら"],0,"さえ～ば indique la condition minimale nécessaire."],
       ["たとえ忙しく（　）、毎日少しは勉強します。",["ても","たら","なら","ので"],0,"たとえ～ても indique que l’action continue même si l’on est occupé."],
       ["あのとき相談してい（　）、問題は解決しただろう。",["たら","ても","なら","ので"],0,"Condition irréelle passée."]
