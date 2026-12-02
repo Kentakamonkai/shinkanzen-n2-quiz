@@ -25,6 +25,8 @@
       });
       const context=promptI18n.contextBlock1?.[templateIndex];
       if(context)q.contextTranslations=Object.fromEntries(locales.map(locale=>[locale,context[locale]||""]));
+      const ruleIndex=promptI18n.ruleMap1?.[templateIndex],rule=promptI18n.ruleBlock1?.[ruleIndex];
+      if(rule)q.ruleTranslations=Object.fromEntries(locales.map(locale=>[locale,rule[locale]||""]));
     });
   }
   const $=id=>document.getElementById(id);
@@ -205,9 +207,10 @@
   function appendQuestionFeedback(parent,q){
     const t=tr(),locale=lang(),parts=splitN3Explanation(q);
     const translation=q.promptTranslations?.[locale]||"";
+    const grammarRule=q.ruleTranslations?.[locale]||parts.rule||t.genericExplanation;
     const contextualReason=q.contextTranslations?.[locale]||parts.context||t.contextPending;
     appendFeedbackSection(parent,t.sentenceTranslation,translation||t.translationPending);
-    appendFeedbackSection(parent,t.grammarRule,parts.rule||t.genericExplanation);
+    appendFeedbackSection(parent,t.grammarRule,grammarRule);
     appendFeedbackSection(parent,t.contextWhy,contextualReason);
   }
   function renderQuestion(){
