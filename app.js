@@ -2035,6 +2035,24 @@ function renderResult(result){
   const chapterHeading=document.querySelector("#screen-result .result-panel h2");if(chapterHeading&&state.subjectId==="kanji")chapterHeading.textContent=state.lang==="fr"?"Résultats par étape":"Results by step";else if(chapterHeading&&state.subjectId==="n3-grammar")chapterHeading.textContent="Résultats par chapitre";else if(chapterHeading&&state.subjectId==="vocabulary")chapterHeading.textContent="Résultats par semaine";else if(chapterHeading&&state.subjectId==="boss-mix")chapterHeading.textContent="Résultats par matière";
   if(state.subjectId==="vocabulary")$("result-restart").textContent=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].restart)||"Recommencer la session";
   if(state.subjectId==="grammar-n2")$("result-restart").textContent=({fr:"Refaire 25 questions",en:"Retry 25 questions",vi:"Làm lại 25 câu hỏi","zh-CN":"重新答25道题","zh-TW":"重新作答25題",ko:"25문제 다시 풀기",es:"Repetir 25 preguntas",it:"Ripeti 25 domande",ne:"२५ प्रश्न फेरि गर्नुहोस्",my:"မေးခွန်း ၂၅ ခု ပြန်ဖြေပါ",be:"Паўтарыць 25 пытанняў"})[state.lang]||"Retry 25 questions";
+  const retryCount=state.order.length||0;
+  const retryLabels={
+    fr:{boss:"Rejouer le Boss",random:"Relancer un défi aléatoire",count:n:"Refaire "+n+" questions"},
+    en:{boss:"Replay the Boss",random:"Start a new random challenge",count:n:"Retry "+n+" questions"},
+    vi:{boss:"Đấu lại Boss",random:"Bắt đầu thử thách ngẫu nhiên mới",count:n:"Làm lại "+n+" câu hỏi"},
+    "zh-CN":{boss:"再次挑战 Boss",random:"开始新的随机挑战",count:n:"重新答"+n+"道题"},
+    "zh-TW":{boss:"再次挑戰 Boss",random:"開始新的隨機挑戰",count:n:"重新作答"+n+"題"},
+    ko:{boss:"보스 다시 도전",random:"새 랜덤 챌린지 시작",count:n:n+"문제 다시 풀기"},
+    es:{boss:"Volver a luchar contra el jefe",random:"Iniciar otro reto aleatorio",count:n:"Repetir "+n+" preguntas"},
+    it:{boss:"Sfida di nuovo il Boss",random:"Avvia una nuova sfida casuale",count:n:"Ripeti "+n+" domande"},
+    ne:{boss:"बोससँग फेरि लड्नुहोस्",random:"नयाँ अनियमित चुनौती सुरु गर्नुहोस्",count:n:n+" प्रश्न फेरि गर्नुहोस्"},
+    my:{boss:"Boss ကို ပြန်လည်စိန်ခေါ်ရန်",random:"ကျပန်းစိန်ခေါ်မှုအသစ် စတင်ရန်",count:n:n+" ခု ပြန်ဖြေပါ"},
+    be:{boss:"Зноў пазмагацца з босам",random:"Пачаць новае выпадковае заданне",count:n:"Паўтарыць "+n+" пытанняў"}
+  };
+  const retryCopy=retryLabels[state.lang]||retryLabels.en;
+  if(state.mode==="boss")$("result-restart").textContent=retryCopy.boss;
+  else if(state.subjectId==="random-all")$("result-restart").textContent=retryCopy.random;
+  else $("result-restart").textContent=retryCopy.count(retryCount);
   $("final-score").textContent=state.completed?result.score+"/"+result.answered:result.score+"/"+result.answered;
   $("fifty-total").textContent=result.fifties||0;
   $("completed-total").textContent=result.answered;
