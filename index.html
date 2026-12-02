@@ -188,7 +188,7 @@
   <section class="game-zone"><div class="game-zone-heading"><div><p class="game-kicker">ARCADE // XP SYSTEM</p><h2 data-onboarding="gameTitle">MINI GAMES</h2><p data-onboarding="gameLead">Les mini-jeux sont le meilleur moyen de gagner de l'XP.</p></div><span class="game-zone-mark">✦</span></div>
     <div class="game-grid">
       <button class="game-card" data-mode="boss" type="button"><span class="game-icon">♛</span><strong>Boss</strong><p data-onboarding="bossDesc">20 questions mêlant grammaire, vocabulaire et 漢字. 3 cœurs pour vaincre le Boss.</p><small data-onboarding="bossXp">Bonus de défi +15 XP</small></button>
-      <button class="game-card" data-mode="survival" type="button"><span class="game-icon">∞</span><strong>Survival</strong><p data-onboarding="survivalDesc">Continue jusqu'à ta première erreur.</p><small data-onboarding="survivalXp">Série de bonnes réponses récompensée</small></button>
+      <button class="game-card" data-mode="survival" type="button"><span class="game-icon">∞</span><strong>Survival</strong><p data-onboarding="survivalDesc">100 questions. Une seule vie : la première erreur met fin à la partie.</p><small data-onboarding="survivalXp">Série de bonnes réponses récompensée</small></button>
       <button class="game-card" data-mode="smart" type="button"><span class="game-icon">◎</span><strong>Smart Review</strong><p data-onboarding="smartDesc">Travaille tes points faibles.</p><small id="dashboard-smart-status" data-onboarding="smartXp">Débloqué après 3 sessions et 30 réponses</small></button>
       <button class="game-card" data-mode="timed" type="button"><span class="game-icon">◷</span><strong>Time Attack</strong><p data-onboarding="timedDesc">5 minutes pour répondre au maximum de questions.</p><small data-onboarding="timedXp">Bonus de performance +15 XP</small></button>
     </div>
@@ -247,7 +247,7 @@
   <div class="mode-list">
     <button class="mode-card" data-mode="classic"><span class="mode-symbol">文</span><span><strong>Révision classique</strong><small>Les 100 questions des huit chapitres.</small></span><b>›</b></button>
     <button class="mode-card" data-mode="boss"><span class="mode-symbol">★</span><span><strong>Boss mode</strong><small>Un mélange aléatoire de toutes les notions de grammaire N2.</small></span><b>›</b></button>
-    <button class="mode-card" data-mode="survival"><span class="mode-symbol">∞</span><span><strong>Survival</strong><small>Continue jusqu'à ta première erreur.</small></span><b>›</b></button>
+    <button class="mode-card" data-mode="survival"><span class="mode-symbol">∞</span><span><strong>Survival</strong><small>100 questions. Une seule vie : la première erreur met fin à la partie.</small></span><b>›</b></button>
     <button class="mode-card" data-mode="smart" type="button"><span class="mode-symbol">◎</span><span><strong>Smart Review</strong><small id="smart-mode-description">Un entraînement ciblé sur tes points faibles.</small><b id="smart-lock">🔒</b></span></button>
     <button class="mode-card" data-mode="timed"><span class="mode-symbol">◷</span><span><strong>Time Attack</strong><small>5 minutes pour répondre au maximum de questions.</small></span><b>›</b></button>
   </div>
@@ -488,7 +488,7 @@
   </div>
   <div class="quiz-layout">
     <article class="question-card">
-      <div class="question-meta"><span id="question-kind">Choisis la bonne réponse</span><span data-i18n="subjectName">Grammaire N2</span><button id="report-question-btn" class="question-report-btn" type="button" title="Signaler un problème" aria-label="Signaler un problème">⚑</button></div>
+      <div class="question-meta"><span id="question-kind">Choisis la bonne réponse</span><span data-i18n="subjectName">Grammaire N2</span><strong id="survival-life-notice" class="hidden" style="color:#ffcf70;background:rgba(255,177,65,.13);border:1px solid rgba(255,177,65,.4);border-radius:999px;padding:5px 9px;font-size:11px;letter-spacing:.04em">⚠ UNE SEULE VIE · 1 ERREUR = FIN</strong><button id="report-question-btn" class="question-report-btn" type="button" title="Signaler un problème" aria-label="Signaler un problème">⚑</button></div>
       <p id="question-prompt" class="question-prompt"></p>
       <div id="options" class="options"></div>
       <div id="feedback" class="feedback hidden" aria-live="polite"></div>
@@ -629,7 +629,7 @@
 <script src="n3-generated-explanations-i18n.js?v=20261202-n3-i18n1"></script>
 <script src="n3-prompt-translations-i18n.js?v=20261203-n3-prompts1"></script>
 
-<script src="app.js?v=20261203-boss-hud-fix1"></script>
+<script src="app.js?v=20261203-survival-one-life-fix1"></script>
 <script src="n3.js?v=20261203-prompts-ch1-context2"></script>
 <script src="n2.js?v=20261202-live-localization1"></script>
 <script src="kanji-study-data.js?v=20261129-kanji1"></script>
