@@ -1855,7 +1855,7 @@ function setMascot(mood){
   }
 }
 const WHY_FR={
-  sai:"Ici, la démarche doit être effectuée à l’occasion de l’utilisation du service. ご利用の際に signifie « au moment où vous utilisez le service » ; 際に situe formellement le moment où la procédure doit être faite.",
+  sai:"Dans ces phrases, 際（に） situe une consigne ou une démarche au moment précis d’une occasion : utiliser un service, partir ou rentrer. C’est une tournure plutôt formelle.",
   ni_sai:"La phrase annonce une action importante qui accompagne le lancement ou le changement d'une étape. に際して／にあたって introduit le moment où cette nouvelle étape commence.",
   totan:"La seconde action se produit brusquement juste après la première. たとたんに insiste sur cette succession immédiate et inattendue.",
   ka_to_omou:"La phrase décrit deux événements observés qui se succèdent presque sans intervalle. かと思うと présente ce changement rapide.",
@@ -1869,7 +1869,7 @@ const WHY_FR={
   te_hajimete:"La compréhension apparaît seulement après l'expérience mentionnée. てはじめて marque le moment où l'on découvre ou comprend quelque chose pour la première fois grâce à cette expérience.",
   ue_de:"La première étape doit être accomplie avant de prendre la décision ou de lancer l'étape suivante. た上で indique que la décision vient après l'examen ou la vérification.",
   shidai:"La seconde action est prévue dès que l'information ou l'arrivée attendue devient effective. 次第 annonce une action qui suivra immédiatement, souvent dans un contexte professionnel.",
-  te_irai:"La phrase mesure une durée qui se poursuit depuis un événement passé — le diplôme, le début d'une habitude ou l'arrivée au Japon. て以来 fixe ce point de départ.",
+  te_irai:"La phrase indique qu’une situation se poursuit depuis un point de départ passé : l’obtention du diplôme ou le début de la fréquentation du magasin. て以来 marque ce point de départ.",
   te_kara:"L'action suivante est impossible tant que la vérification ou l'autorisation préalable n'a pas eu lieu. てからでないと exprime cette condition indispensable.",
   wo_hajime:"Kyoto ou les grandes villes sont cités comme premier exemple d'un ensemble plus large. をはじめ introduit un représentant typique, puis les autres éléments du groupe.",
   kara_shite:"Un seul détail observable — les vêtements ou le ton de la voix — suffit à tirer une conclusion plus générale. からして présente ce détail comme un indice révélateur.",
