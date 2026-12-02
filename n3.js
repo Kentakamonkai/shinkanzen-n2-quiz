@@ -29,6 +29,40 @@
       if(rule)q.ruleTranslations=Object.fromEntries(locales.map(locale=>[locale,rule[locale]||""]));
     });
   }
+  if(promptI18n?.blocks){
+    const locales=["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"];
+    const contextLabels={
+      fr:"La situation décrite dans cette phrase illustre cet emploi grammatical.",
+      en:"The situation described in this sentence illustrates this grammatical use.",
+      vi:"Tình huống được mô tả trong câu này minh họa cách dùng ngữ pháp này.",
+      "zh-CN":"句子所描述的情境体现了这一语法用法。",
+      "zh-TW":"句子所描述的情境體現了這個文法用法。",
+      ko:"문장에 묘사된 상황이 이 문법의 쓰임을 보여 줍니다.",
+      es:"La situación descrita en esta frase ilustra este uso gramatical.",
+      it:"La situazione descritta in questa frase illustra questo uso grammaticale.",
+      ne:"यस वाक्यमा वर्णन गरिएको अवस्थाले यो व्याकरणिक प्रयोगलाई देखाउँछ।",
+      my:"ဒီဝါကျမှာ ဖော်ပြထားတဲ့ အခြေအနေက ဒီသဒ္ဒါအသုံးအနှုန်းကို ပြသပါတယ်။",
+      be:"Сітуацыя, апісаная ў гэтым сказе, ілюструе гэтае граматычнае ўжыванне."
+    };
+    data.questions.forEach(q=>{
+      if(q.source!=="new"||q.block==="1")return;
+      const match=q.id.match(/^n3-([2-8]|J)-new-(\d+)$/);
+      if(!match)return;
+      const block=match[1],sequence=Number(match[2])-1,templateIndex=Math.floor(sequence/3),variant=sequence%3;
+      const base=promptI18n.blocks[block]?.[templateIndex];
+      if(!base)return;
+      q.promptTranslations={};
+      locales.forEach(locale=>{
+        let sentence=base[locale]||"";
+        const pair=promptI18n.variantAB?.[locale]?.[variant];
+        if(block==="4"&&pair)sentence=sentence.replaceAll("A",pair[0]).replaceAll("B",pair[1]);
+        q.promptTranslations[locale]=sentence;
+      });
+      const explanation=window.N3_GENERATED_EXPLANATIONS_I18N?.[q.explanation];
+      if(explanation)q.ruleTranslations=Object.fromEntries(locales.map(locale=>[locale,explanation[locale]||q.explanation]));
+      q.contextTranslations=Object.fromEntries(locales.map(locale=>[locale,contextLabels[locale]]));
+    });
+  }
   const $=id=>document.getElementById(id);
   const STORE="shinkanzen-n3-study-v1";
   const LANG={
