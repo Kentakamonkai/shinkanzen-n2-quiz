@@ -19,7 +19,7 @@
     be: { bubble:["Паўторым некалькі памылак?","Паспрабуеш нечаканы змешаны выклік?","Патрэніруемся з кандзі?"], title:["Паўтарыць памылкі","Змешаны выклік","Паўтарыць кандзі"], desc:["Вярніся да тэм, у якіх памыліўся, і замацуй іх кароткім мэтанакіраваным практыкаваннем.","Сумесь граматыкі, лексікі і кандзі. Выберы колькасць пытанняў, а я падбяру іх выпадкова.","Паўтары вывучаныя кандзі і патрэніруйся іх распазнаваць."], accept:"Давай", decline:"Не цяпер", close:"Закрыць", hint:"Невялікая парада для прагрэсу" }
   };
   const $ = id => document.getElementById(id);
-  let current = null, dismissed = false, timer = null, modal = null;
+  let current = null, timer = null;
   const lang = () => ( $("dashboard-language-select")?.value || $("language-select")?.value || localStorage.getItem("shinkanzen-language") || "fr" );
   const strings = () => copy[lang()] || copy.fr;
   const choices = () => [
@@ -37,7 +37,7 @@
     $("study-companion-bubble").addEventListener("click",openOffer);
     $("study-companion-x").addEventListener("click",closeOffer);
     $("study-companion-modal").addEventListener("click",e=>{if(e.target===$("study-companion-modal"))closeOffer();});
-    $("study-companion-decline").addEventListener("click",()=>{dismissed=true;hideBubble();closeOffer();schedule(240000);});
+    $("study-companion-decline").addEventListener("click",()=>{current=null;hideBubble();closeOffer();schedule(240000);});
     $("study-companion-accept").addEventListener("click",()=>{
       const target=current?.button; closeOffer(); hideBubble();
       if(target && $(target)) $(target).click();
@@ -59,7 +59,7 @@
   }
   function showOffer(){
     const dashboard=$("screen-dashboard");
-    if(!dashboard || !dashboard.classList.contains("active") || dismissed || document.hidden){schedule(90000);return;}
+    if(!dashboard || !dashboard.classList.contains("active") || document.hidden){schedule(90000);return;}
     current=nextOffer(); if(!current){schedule(120000);return;}
     const index=choices().findIndex(x=>x.key===current.key),t=strings();
     $("study-companion-bubble").textContent=t.bubble[index]||t.bubble[0];
@@ -80,7 +80,7 @@
   }
   function closeOffer(){$("study-companion-modal").hidden=true;}
   function schedule(ms){clearTimeout(timer);timer=setTimeout(showOffer,ms);}
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!dismissed)schedule(45000);});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule(45000);});
   document.addEventListener("click",e=>{
     if(e.target.closest("#study-companion-accept,#study-companion-decline"))return;
     if(e.target.closest(".mobile-nav button,[data-screen]"))schedule(75000);
