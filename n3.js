@@ -15,7 +15,9 @@
       q.promptTranslations={};
       locales.forEach((locale,localeIndex)=>{
         let sentence=base[locale]||"";
-        Object.entries(replacement).forEach(([key,values])=>{
+        Object.keys(replacement).filter(key=>!/[23]$/.test(key)).forEach(key=>{
+          const variantKey=variant===0?key:key+String(variant+1);
+          const values=replacement[variantKey]||replacement[key];
           const value=values?.[localeIndex]??values?.[0]??"";
           sentence=sentence.replaceAll("{"+key+"}",value);
         });
