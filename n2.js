@@ -39,6 +39,7 @@
  $("n2-chapter-grid")?.addEventListener("click",event=>{const card=event.target.closest("[data-n2-block]");if(card)toggleBlock(card.dataset.n2Block);});
  document.querySelectorAll("[data-n2-size]").forEach(button=>button.addEventListener("click",()=>setSize(button.dataset.n2Size)));
  $("n2-start-test")?.addEventListener("click",start);
+ $("language-select")?.addEventListener("change",()=>{if(!$("n2-world").classList.contains("hidden"))render();});
  $("n2-world-back")?.addEventListener("click",()=>{if(typeof screen==="function")screen("dashboard");});
  window.N2Study={open,render,toggleBlock,setSize,start};
 })();
