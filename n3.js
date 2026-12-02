@@ -156,7 +156,7 @@
     };
     Promise.resolve(window.collectiveSync?.reportQuestion?.(payload)).then(ok=>window.alert(ok?copy.ok:copy.fail)).catch(()=>window.alert(copy.fail)).finally(()=>{if(button)button.disabled=false;});
   }
-  function localizedExplanation(q){const selected=lang();if(selected==="fr")return q.explanation;return q.explanations?.[selected]||window.N3_GENERATED_EXPLANATIONS_I18N?.[q.explanation]?.[selected]||q.explanation||tr().chapterExplanations[q.block]||tr().genericExplanation;}
+  function localizedExplanation(q){const selected=lang();if(selected==="fr")return q.explanation;return q.explanations?.[selected]||window.N3_GENERATED_EXPLANATIONS_I18N?.[q.explanation]?.[selected]||tr().chapterExplanations[q.block]||tr().genericExplanation;}
   function renderQuestion(){
     const q=sessionQuestions[index],total=sessionQuestions.length,t=tr();
     $("n3-quiz-progress").textContent=String(index+1).padStart(2,"0")+" / "+total;
