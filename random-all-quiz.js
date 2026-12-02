@@ -49,7 +49,7 @@
     const n2=window.GRAMMAR_QUIZ_DATA?.questions||[];
     n2.forEach((q,i)=>add({...q,id:"mix-n2-"+(q.id||i),_sourceSubject:"grammar"}));
     const n3=window.N3_QUIZ_DATA?.questions||[];
-    n3.forEach((q,i)=>add({...q,id:"mix-n3-"+(q.id||i),_sourceSubject:"grammar",kind:q.kind||"blank"}));
+    n3.forEach((q,i)=>add({...q,id:"mix-n3-"+(q.id||i),_sourceSubject:"n3",kind:q.kind||"blank"}));
     const vocab=window.VOCABULARY_QUIZ_DATA?.questions||[];
     vocab.forEach((q,i)=>add({...q,id:"mix-vocab-"+(q.id||i),_sourceSubject:"vocabulary"}));
 
@@ -58,7 +58,7 @@
     const readings=themeVocab.filter(row=>row[1]&&row[2]).map(row=>({word:String(row[1]),reading:String(row[2])}));
     readings.forEach((row,i)=>{
       const options=choicesWithAnswer(row.reading,readings.map(x=>x.reading),"theme-vocab");
-      if(options)add({id:"mix-theme-vocab-"+i,prompt:"「"+row.word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",hint:"テーマ別 · 語彙"});
+      if(options)add({id:"mix-theme-vocab-"+i,prompt:"「"+row.word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-vocab",term:row.word,meaning:themeVocab[i]?.[3]||"",translation:themeVocab[i]?.[3]||"",hint:"テーマ別 · 語彙"});
     });
     const themeKanji=theme?.kanji||[];
     themeKanji.forEach((row,i)=>{
