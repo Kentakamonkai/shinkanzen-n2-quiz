@@ -2541,3 +2541,32 @@ body[data-theme="night"] .admin-push-preview{background:#111a2a;border-color:#46
 @media(max-width:720px){.random-all-portal{grid-template-columns:95px minmax(0,1fr);gap:12px;padding:17px;border-radius:23px}.random-all-art{min-height:120px}.random-all-art img{width:110px;height:120px}.random-all-orbit{width:100px;height:100px}.random-all-sticker{width:31px;height:31px;font-size:18px;right:0}.random-all-controls{grid-template-columns:1fr;gap:13px}.random-all-counts{max-width:none}.random-all-start{width:100%;min-height:52px}.random-all-lead{margin-bottom:14px}}
 @media(max-width:420px){.random-all-portal{grid-template-columns:1fr;gap:7px;padding:16px}.random-all-art{min-height:100px;max-height:105px}.random-all-art img{width:104px;height:104px}.random-all-orbit{width:88px;height:88px}.random-all-spark-one{left:13%;top:12px}.random-all-title{font-size:27px}.random-all-counts{gap:5px}.random-all-counts button{min-height:34px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.random-all-art img{animation:none}.random-all-counts button,.random-all-start{transition:none}}
+
+
+/* Discreet floating study companion */
+.study-companion{position:fixed;right:18px;bottom:20px;z-index:80;display:flex;align-items:flex-end;gap:10px;pointer-events:none}
+.study-companion-avatar,.study-companion-bubble{pointer-events:auto;border:0;cursor:pointer}
+.study-companion-avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;padding:5px;background:linear-gradient(145deg,#fff,#f8e9d8);border:2px solid rgba(255,255,255,.95);box-shadow:0 5px 20px rgba(25,36,45,.2);transition:transform .2s ease}
+.study-companion-avatar:hover{transform:translateY(-3px) rotate(-4deg)}
+.study-companion-avatar.has-offer{animation:companionPop .55s ease}
+.study-companion-avatar img{display:block;width:100%;height:100%;object-fit:contain}
+.study-companion-avatar .pixel-avatar{width:100%;height:100%;transform:scale(.82);transform-origin:center}
+.study-companion-bubble{position:relative;max-width:190px;margin:0 0 12px;padding:11px 14px;border:1.5px solid #293d55;border-radius:16px 16px 16px 4px;background:#fffdf7;color:#26384e;box-shadow:0 5px 18px rgba(25,36,45,.15);font-size:12px;font-weight:700;line-height:1.45;text-align:left;animation:companionBubbleIn .28s ease}
+.study-companion-bubble:after{content:"";position:absolute;left:15px;bottom:-8px;width:13px;height:13px;background:#fffdf7;border-right:1.5px solid #293d55;border-bottom:1.5px solid #293d55;transform:rotate(45deg)}
+.study-companion-bubble[hidden],.study-companion-modal[hidden]{display:none}
+.study-companion-modal{position:fixed;inset:0;z-index:100;background:rgba(15,24,36,.46);display:grid;place-items:center;padding:20px;pointer-events:auto}
+.study-companion-dialog{position:relative;width:min(360px,100%);padding:26px 24px 22px;border-radius:22px;background:#fffdf7;color:#243247;box-shadow:0 22px 70px rgba(0,0,0,.25);text-align:center;border:1px solid #f0e4d3}
+.study-companion-x{position:absolute;right:12px;top:10px;width:32px;height:32px;border:0;border-radius:50%;background:#f1eee7;color:#45536a;font-size:22px;cursor:pointer}
+.study-companion-kicker{margin:0 0 8px;color:#9a7652;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.study-companion-dialog-art{width:72px;height:72px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:#f9eddf}
+.study-companion-dialog-art img{width:62px;height:62px;object-fit:contain}
+.study-companion-dialog h2{margin:6px 0 9px;font-family:var(--display-font);font-size:23px;line-height:1.2}
+.study-companion-dialog>p:not(.study-companion-kicker){margin:0 auto 20px;max-width:290px;color:#667386;font-size:13px;line-height:1.6}
+.study-companion-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.study-companion-actions button{min-height:42px;border-radius:12px;padding:9px 12px;font-weight:800;cursor:pointer}
+#study-companion-accept{border:0;background:#304d70;color:white}
+#study-companion-decline{border:1px solid #d9dfe6;background:#fff;color:#536176}
+@keyframes companionPop{0%,100%{transform:translateY(0)}45%{transform:translateY(-7px) rotate(-5deg)}}
+@keyframes companionBubbleIn{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-width:640px){.study-companion{right:12px;bottom:calc(76px + env(safe-area-inset-bottom));gap:7px}.study-companion-avatar{width:50px;height:50px}.study-companion-bubble{max-width:min(180px,calc(100vw - 92px));font-size:11px;padding:9px 11px}.study-companion-dialog{padding:24px 18px 18px}}
+@media(prefers-reduced-motion:reduce){.study-companion-avatar,.study-companion-bubble{animation:none;transition:none}}
