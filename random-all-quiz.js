@@ -20,7 +20,25 @@
     for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
     return result;
   };
-  function language(){return $("language-select")?.value||"fr";}
+  function language(){
+    const supported=new Set(Object.keys(copy));
+    try{
+      const saved=localStorage.getItem("shinkanzenN2Language");
+      if(saved&&supported.has(saved))return saved;
+    }catch(error){}
+    const locale=(navigator.languages&&navigator.languages[0])||navigator.language||"en";
+    const normalized=String(locale).toLowerCase();
+    if(normalized.startsWith("zh"))return /tw|hk|mo|hant/.test(normalized)?"zh-TW":"zh-CN";
+    if(normalized.startsWith("vi"))return "vi";
+    if(normalized.startsWith("ko"))return "ko";
+    if(normalized.startsWith("es"))return "es";
+    if(normalized.startsWith("it"))return "it";
+    if(normalized.startsWith("ne"))return "ne";
+    if(normalized.startsWith("my"))return "my";
+    if(normalized.startsWith("be"))return "be";
+    if(normalized.startsWith("fr"))return "fr";
+    return "en";
+  }
   function tr(){return copy[language()]||copy.en;}
   function updateLabels(){
     const c=tr();
