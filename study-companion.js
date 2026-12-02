@@ -19,7 +19,7 @@
     be: { bubble:["Паўторым некалькі памылак?","Паспрабуеш нечаканы змешаны выклік?","Патрэніруемся з кандзі?"], title:["Паўтарыць памылкі","Змешаны выклік","Паўтарыць кандзі"], desc:["Вярніся да тэм, у якіх памыліўся, і замацуй іх кароткім мэтанакіраваным практыкаваннем.","Сумесь граматыкі, лексікі і кандзі. Выберы колькасць пытанняў, а я падбяру іх выпадкова.","Паўтары вывучаныя кандзі і патрэніруйся іх распазнаваць."], accept:"Давай", decline:"Не цяпер", close:"Закрыць", hint:"Невялікая парада для прагрэсу" }
   };
   const $ = id => document.getElementById(id);
-  let current = null, timer = null;
+  let current = null, timer = null, offerIndex = -1;
   const lang = () => ( $("dashboard-language-select")?.value || $("language-select")?.value || localStorage.getItem("shinkanzen-language") || "fr" );
   const strings = () => copy[lang()] || copy.fr;
   const choices = () => [
@@ -53,8 +53,8 @@
   function nextOffer(){
     const available=choices().filter(item=>$(item.button));
     if(!available.length)return null;
-    const list=available.filter(item=>item.key!=="mistakes" || true);
-    return list[Math.floor(Math.random()*list.length)];
+    offerIndex=(offerIndex+1)%available.length;
+    return available[offerIndex];
   }
   function showOffer(){
     const dashboard=$("screen-dashboard");
