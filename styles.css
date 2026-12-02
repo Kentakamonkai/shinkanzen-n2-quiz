@@ -2596,3 +2596,9 @@ body[data-theme="night"] .admin-push-preview{background:#111a2a;border-color:#46
   }
   #screen-quiz .question-actions #next-btn:not(.hidden):hover{transform:translateX(-50%)}
 }
+
+
+/* Remove the legacy comic bubble globally, including beneath the floating companion. */
+#study-companion .study-companion-bubble,
+#study-companion .mascot-bubble,
+#mascot-bubble{display:none!important}
