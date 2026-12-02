@@ -158,19 +158,6 @@ window.N3_PROMPT_TRANSLATIONS_I18N = {
       "be": "Пакуль маці гатавала, я мыў посуд。"
     },
     {
-      "fr": "Prenons des notes sur ce que nous avons entendu avant de l'oublier.",
-      "en": "Let's make a note of what we heard before we forget.",
-      "vi": "Hãy ghi chú những điều đã nghe trước khi quên.",
-      "zh-CN": "趁还没忘记，把听到的内容记下来吧。",
-      "zh-TW": "趁還沒忘記，把聽到的內容記下來吧。",
-      "ko": "잊어버리기 전에 들은 내용을 메모해 두자.",
-      "es": "Tomemos nota de lo que hemos oído antes de olvidarlo.",
-      "it": "Prendiamo nota di ciò che abbiamo sentito prima di dimenticarlo.",
-      "ne": "बिर्सनुअघि सुनेको कुरा टिपोट गरौँ।",
-      "my": "မမေ့ခင် ကြားခဲ့တာတွေကို မှတ်စုရေးထားကြရအောင်။",
-      "be": "Давайце занатуем пачутае, пакуль не забыліся."
-    },
-    {
       "fr": "Je ne peux pas fixer le programme avant d'avoir vérifié auprès du professeur.",
       "en": "I cannot decide the schedule until I check with the teacher.",
       "vi": "Tôi không thể quyết định lịch trình trước khi xác nhận với giáo viên.",
@@ -463,8 +450,7 @@ window.N3_PROMPT_TRANSLATIONS_I18N = {
         "мая старэйшая сястра"
       ]
     },
-    "13": {},
-    "14": {
+    "13": {
       "teacher": [
         "le professeur",
         "the teacher",
@@ -505,7 +491,7 @@ window.N3_PROMPT_TRANSLATIONS_I18N = {
         "майго сябра"
       ]
     },
-    "15": {
+    "14": {
       "mother": [
         "ma mère",
         "my mother",
@@ -546,6 +532,6 @@ window.N3_PROMPT_TRANSLATIONS_I18N = {
         "мая старэйшая сястра"
       ]
     },
-    "16": {}
+    "15": {}
   }
 };
