@@ -1898,7 +1898,13 @@ const WHY_FR={
   mukeda:"Le cours ou le guide est conçu pour un public cible précis. 向け indique à qui le produit ou le document est destiné, et non simplement qui l'apprécie."
 };
 function questionExplanation(question){
-  if(question&&question._sourceSubject==="kanji")return question.meaning||question.hint||"Révise la lecture du mot en contexte.";
+  const source=String(question&&question._sourceSubject||"");
+  if(source==="n3"){
+    if(state.lang==="fr")return question.explanation||t("translationUnavailable");
+    return question.explanations?.[state.lang]||window.N3_GENERATED_EXPLANATIONS_I18N?.[question.explanation]?.[state.lang]||t("translationUnavailable");
+  }
+  if(source==="kanji")return question.meaning||question.translations?.[state.lang]||t("translationUnavailable");
+  if(source.startsWith("theme-betsu-"))return question.explanations?.[state.lang]||(state.lang==="fr"?question.meaning:t("translationUnavailable"))||t("translationUnavailable");
   const id=question.grammar;
   if(isVocabularyQuestion(question))return localizedVocabularyDefinition(question);
   if(state.lang==="fr")return WHY_FR[id]||question.hint||"Le sens de la phrase correspond à cette construction grammaticale.";
@@ -1907,9 +1913,11 @@ function questionExplanation(question){
 }
 function localizedTranslation(question,questionIndex){
   const activeBank=window.ACTIVE_QUIZ_DATA||DATA;
-  if(question&&question._sourceSubject==="kanji")return question.meaning||question.hint||question.example||t("translationUnavailable");
-  if(question&&String(question._sourceSubject||"").startsWith("theme-betsu-")){
-    const translated=question.translations?.[state.lang]||question.translation?.[state.lang]||question.translation;
+  const source=String(question&&question._sourceSubject||"");
+  if(source==="n3")return question.translations?.[state.lang]||question.translation?.[state.lang]||(state.lang==="fr"?question.translation:"")||t("translationUnavailable");
+  if(source==="kanji")return question.translations?.[state.lang]||question.translation?.[state.lang]||(state.lang==="fr"?question.meaning:"")||t("translationUnavailable");
+  if(source.startsWith("theme-betsu-")){
+    const translated=question.translations?.[state.lang]||question.translation?.[state.lang]||(state.lang==="fr"?question.translation:"");
     if(typeof translated==="string"&&translated.trim())return translated;
     return t("translationUnavailable");
   }
