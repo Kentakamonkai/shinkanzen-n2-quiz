@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261201-music2">
+<link rel="stylesheet" href="styles.css?v=20261202-random1">
 </head>
 <body>
 <div class="grain"></div>
@@ -155,6 +155,27 @@
     </div>
   </section>
   <section class="collective-launch-panel"><div><p class="eyebrow">赤門会 // <span data-collective="eyebrowProgress">PROGRESSION DE LA CLASSE</span></p><h2 data-collective="launchTitle">Progression de la classe</h2><p data-collective="launchLead">Fais avancer toute la classe grâce à tes réponses.</p></div><button id="dashboard-collective-btn" class="profile-detail-btn" type="button"><span data-collective="open">Voir les statistiques</span><b>↗</b></button></section>
+  <section class="random-all-portal" aria-labelledby="random-all-title">
+    <div class="random-all-spark random-all-spark-one" aria-hidden="true">✦</div>
+    <div class="random-all-spark random-all-spark-two" aria-hidden="true">✧</div>
+    <div class="random-all-art" aria-hidden="true"><span class="random-all-orbit"></span><img src="assets/panda-chibi-happy.svg" alt=""><span class="random-all-sticker">?</span></div>
+    <div class="random-all-copy">
+      <p id="random-all-kicker" class="random-all-kicker">LUCKY MIX · ぜんぶランダム</p>
+      <h2 id="random-all-title" class="random-all-title">Le grand mélange</h2>
+      <p id="random-all-lead" class="random-all-lead">Toutes les matières dans un seul défi surprise !</p>
+      <div class="random-all-controls">
+        <div class="random-all-count-area">
+          <span id="random-all-label" class="random-all-label">Combien de questions ?</span>
+          <div id="random-all-counts" class="random-all-counts" role="group" aria-label="Nombre de questions">
+            <button type="button" data-random-count="10" aria-pressed="false">10</button><button type="button" data-random-count="20" aria-pressed="false">20</button><button type="button" data-random-count="30" aria-pressed="true" class="is-selected">30</button><button type="button" data-random-count="40" aria-pressed="false">40</button><button type="button" data-random-count="50" aria-pressed="false">50</button><button type="button" data-random-count="60" aria-pressed="false">60</button><button type="button" data-random-count="70" aria-pressed="false">70</button><button type="button" data-random-count="80" aria-pressed="false">80</button><button type="button" data-random-count="90" aria-pressed="false">90</button><button type="button" data-random-count="100" aria-pressed="false">100</button>
+          </div>
+          <small id="random-all-hint" class="random-all-hint">Un nouveau tirage à chaque partie.</small>
+        </div>
+        <button id="random-all-start" class="random-all-start" type="button"><span id="random-all-start-label">Lancer le défi</span><span class="random-all-start-arrow" aria-hidden="true">→</span></button>
+      </div>
+      <p id="random-all-note" class="random-all-note">Questions mélangées de toutes les matières</p>
+    </div>
+  </section>
   <section class="revision-section"><div class="dashboard-section-heading"><div><p class="eyebrow" data-onboarding="studyLabel">STUDY ZONE</p><h2 data-onboarding="revisionTitle">Révisions</h2></div><span data-onboarding="revisionSub">期末テスト</span></div>
     <div class="revision-grid">
       <button id="dashboard-start" class="revision-tile available revision-grammar" type="button"><span class="revision-icon">📘</span><strong>文法 N2</strong><small>新完全マスター</small><span class="availability" data-onboarding="available">Disponible →</span></button>
@@ -627,6 +648,7 @@
 <script src="theme-betsu-data.js?v=20261129-v1"></script>
 <script src="theme-betsu.js?v=20261201-theme-audit4"></script>
 <script src="music-challenges.js?v=20261201-music1"></script>
+<script src="random-all-quiz.js?v=20261202-random1"></script>
 <script src="admin.js?v=20261201-push1"></script>
 <script src="pwa.js?v=20261130-quickaccess2"></script>
 </body>
