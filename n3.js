@@ -7,7 +7,7 @@
     const locales=["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"];
     data.questions.forEach(q=>{
       if(q.source!=="new"||q.block!=="1")return;
-      const match=q.id.match(/^n3-1-new-(\\d+)$/);
+      const match=q.id.match(/^n3-1-new-(\d+)$/);
       if(!match)return;
       const sequence=Number(match[1])-1,templateIndex=Math.floor(sequence/3),variant=sequence%3;
       const base=promptI18n.block1[templateIndex],replacement=promptI18n.replacements[String(templateIndex+1)]||{};
