@@ -119,7 +119,7 @@ window.N3_PROMPT_TRANSLATIONS_I18N = {
       "be": "Як толькі я прыбыў у {place}, мне патэлефанаваў сябар."
     },
     {
-      "fr": "Pendant que {person} dormait, un grand bruit s'est produit.",
+      "fr": "Au moment où {person} dormait, un grand bruit s'est produit.",
       "en": "While {person} was sleeping, a loud noise occurred.",
       "vi": "Trong khi {person} đang ngủ, một tiếng động lớn vang lên.",
       "zh-CN": "{person}睡觉的时候，突然响起了一声巨响。",
@@ -452,7 +452,7 @@ window.N3_PROMPT_TRANSLATIONS_I18N = {
     },
     "13": {
       "teacher": [
-        "le professeur",
+        "mon professeur",
         "the teacher",
         "giáo viên",
         "老师",
@@ -493,7 +493,7 @@ window.N3_PROMPT_TRANSLATIONS_I18N = {
     },
     "14": {
       "mother": [
-        "ma mère",
+        "Ma mère",
         "my mother",
         "mẹ tôi",
         "我妈妈",
@@ -506,7 +506,7 @@ window.N3_PROMPT_TRANSLATIONS_I18N = {
         "мая маці"
       ],
       "mother2": [
-        "mon père",
+        "Mon père",
         "my father",
         "bố tôi",
         "我爸爸",
@@ -519,7 +519,7 @@ window.N3_PROMPT_TRANSLATIONS_I18N = {
         "мой бацька"
       ],
       "mother3": [
-        "ma sœur aînée",
+        "Ma sœur aînée",
         "my older sister",
         "chị gái tôi",
         "我姐姐",
