@@ -163,7 +163,7 @@
       const colon=value.indexOf(":");
       if(colon>0)return {rule:value.slice(0,colon+1).trim(),context:value.slice(colon+1).trim()};
     }
-    const parts=value.match(/^(.+?[.!?。！？])(?:\\s+|$)([\\s\\S]*)$/);
+    const parts=value.match(/^(.+?[.!?。！？])(?:\s+|$)([\s\\S]*)$/);
     if(parts&&parts[2].trim())return {rule:parts[1].trim(),context:parts[2].trim()};
     return {rule:value,context:""};
   }
