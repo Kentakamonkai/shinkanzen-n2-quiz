@@ -31,22 +31,21 @@
     if ($("study-companion")) return;
     const host=document.createElement("aside");
     host.id="study-companion"; host.className="study-companion";
-    host.innerHTML='<button class="study-companion-avatar" id="study-companion-avatar" type="button" aria-label="Open study suggestion"><span id="study-companion-art"><img src="assets/panda-chibi-happy.svg" alt=""></span></button><button class="study-companion-bubble" id="study-companion-bubble" type="button" hidden></button><div class="study-companion-modal" id="study-companion-modal" hidden><div class="study-companion-dialog" role="dialog" aria-modal="true" aria-labelledby="study-companion-title"><button class="study-companion-x" id="study-companion-x" type="button" aria-label="Close">×</button><p class="study-companion-kicker" id="study-companion-hint"></p><div class="study-companion-dialog-art"><img src="assets/panda-chibi-happy.svg" alt=""></div><h2 id="study-companion-title"></h2><p id="study-companion-desc"></p><div class="study-companion-actions"><button id="study-companion-accept" type="button"></button><button id="study-companion-decline" type="button"></button></div></div></div>';
+    host.innerHTML='<button class="study-companion-avatar" id="study-companion-avatar" type="button" aria-label="Open study suggestion"><span id="study-companion-art"><img src="assets/panda-chibi-happy.svg" alt=""></span></button><div class="study-companion-modal" id="study-companion-modal" hidden><div class="study-companion-dialog" role="dialog" aria-modal="true" aria-labelledby="study-companion-title"><button class="study-companion-x" id="study-companion-x" type="button" aria-label="Close">×</button><p class="study-companion-kicker" id="study-companion-hint"></p><div class="study-companion-dialog-art"><img src="assets/panda-chibi-happy.svg" alt=""></div><h2 id="study-companion-title"></h2><p id="study-companion-desc"></p><div class="study-companion-actions"><button id="study-companion-accept" type="button"></button><button id="study-companion-decline" type="button"></button></div></div></div>';
     document.body.appendChild(host);
     $("study-companion-avatar").addEventListener("click",openOffer);
-    $("study-companion-bubble").addEventListener("click",openOffer);
     $("study-companion-x").addEventListener("click",closeOffer);
     $("study-companion-modal").addEventListener("click",e=>{if(e.target===$("study-companion-modal"))closeOffer();});
-    $("study-companion-decline").addEventListener("click",()=>{current=null;hideBubble();closeOffer();schedule(240000);});
+    $("study-companion-decline").addEventListener("click",()=>{current=null;closeOffer();schedule(15000);});
     $("study-companion-accept").addEventListener("click",()=>{
-      const target=current?.button; closeOffer(); hideBubble();
+      const target=current?.button; closeOffer();
       if(target && $(target)) $(target).click();
       else if(target==="random-all-start") $("random-all-start")?.click();
-      schedule(300000);
+      schedule(15000);
     });
     const avatar=$("dashboard-avatar");
     if(avatar){
-      const sync=()=>{if(avatar.innerHTML.trim())$("study-companion-art").innerHTML=avatar.innerHTML;};
+      const sync=()=>{if(!avatar.innerHTML.trim())return;const copy=avatar.cloneNode(true);copy.querySelectorAll(".avatar-badge-pin,.avatar-badge,.badge-pin").forEach(node=>node.remove());const art=$("study-companion-art");art.replaceChildren(...Array.from(copy.childNodes));};
       new MutationObserver(sync).observe(avatar,{childList:true,subtree:true,attributes:true});
       sync();
     }
@@ -59,15 +58,13 @@
   }
   function showOffer(){
     const dashboard=$("screen-dashboard");
-    if(!dashboard || !dashboard.classList.contains("active") || document.hidden || !$("study-companion-modal").hidden){schedule(90000);return;}
+    if(!dashboard || !dashboard.classList.contains("active") || document.hidden){schedule(15000);return;}if(!$("study-companion-modal").hidden){schedule(15000);return;}
     current=nextOffer(); if(!current){schedule(120000);return;}
     const index=choices().findIndex(x=>x.key===current.key),t=strings();
-    $("study-companion-bubble").textContent=t.bubble[index]||t.bubble[0];
-    $("study-companion-bubble").hidden=false;
     $("study-companion-avatar").classList.add("has-offer");
-    schedule(300000);
+    schedule(15000);
   }
-  function hideBubble(){const b=$("study-companion-bubble");if(b)b.hidden=true;$("study-companion-avatar")?.classList.remove("has-offer");}
+
   function openOffer(){
     if(!current)current=nextOffer();
     if(!current)return;
@@ -81,11 +78,11 @@
   }
   function closeOffer(){$("study-companion-modal").hidden=true;}
   function schedule(ms){clearTimeout(timer);timer=setTimeout(showOffer,ms);}
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule(45000);});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule(15000);});
   document.addEventListener("click",e=>{
     if(e.target.closest("#study-companion-accept,#study-companion-decline"))return;
-    if(e.target.closest(".mobile-nav button,[data-screen]"))schedule(75000);
+    if(e.target.closest(".mobile-nav button,[data-screen]"))schedule(15000);
   });
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{build();schedule(35000);});
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{build();schedule(15000);});
   else {build();schedule(35000);}
 })();
