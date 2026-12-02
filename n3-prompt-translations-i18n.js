@@ -730,5 +730,128 @@ window.N3_PROMPT_TRANSLATIONS_I18N = {
       "my": "ဖုန်းခေါ်ဆိုမှုဟာ စာဖတ်နေတဲ့ အချိန်အတွင်း တစ်ကြိမ်ဖြစ်ပေါ်တဲ့ ဖြစ်ရပ်တစ်ခုဖြစ်ပါတယ်။",
       "be": "Званок — аднаразовая падзея, якая адбылася падчас чытання кнігі."
     }
+  ],
+  "ruleBlock1": [
+    {
+      "fr": "～うちに : profiter d’un état ou d’une occasion avant qu’elle ne change.",
+      "en": "～うちに: do something while a state or opportunity lasts, before it changes.",
+      "vi": "～うちに: tranh thủ làm gì đó khi trạng thái hoặc cơ hội vẫn còn, trước khi nó thay đổi.",
+      "zh-CN": "～うちに：趁某种状态或机会尚未改变时采取行动。",
+      "zh-TW": "～うちに：趁某種狀態或機會尚未改變時採取行動。",
+      "ko": "～うちに: 어떤 상태나 기회가 바뀌기 전에 그동안 행동함을 나타냅니다.",
+      "es": "～うちに: hacer algo mientras una situación u oportunidad todavía existe, antes de que cambie.",
+      "it": "～うちに: fare qualcosa finché una condizione o un'opportunità esiste, prima che cambi.",
+      "ne": "～うちに: अवस्था वा अवसर परिवर्तन हुनुअघि त्यसको फाइदा उठाएर काम गर्नु।",
+      "my": "～うちに: အခြေအနေ သို့မဟုတ် အခွင့်အရေး မပြောင်းလဲခင် အဲဒီအချိန်အတွင်း လုပ်ဆောင်ခြင်းဖြစ်ပါတယ်။",
+      "be": "～うちに: зрабіць нешта, пакуль стан або магчымасць яшчэ захоўваецца, да яе змены."
+    },
+    {
+      "fr": "～間 : deux actions ou situations se poursuivent pendant la même période.",
+      "en": "～間: two actions or states continue throughout the same period.",
+      "vi": "～間: hai hành động hoặc trạng thái tiếp diễn trong cùng một khoảng thời gian.",
+      "zh-CN": "～間：两个动作或状态在同一段时间内持续进行。",
+      "zh-TW": "～間：兩個動作或狀態在同一段時間內持續進行。",
+      "ko": "～間: 두 동작이나 상태가 같은 시간 동안 계속됨을 나타냅니다.",
+      "es": "～間: dos acciones o situaciones continúan durante el mismo período.",
+      "it": "～間: due azioni o situazioni continuano nello stesso intervallo di tempo.",
+      "ne": "～間: दुई काम वा अवस्था एउटै अवधिभर जारी रहन्छन्।",
+      "my": "～間: လုပ်ဆောင်ချက် သို့မဟုတ် အခြေအနေနှစ်ခုက တစ်ချိန်တည်းကာလအတွင်း ဆက်လက်ဖြစ်ပေါ်ခြင်းဖြစ်ပါတယ်။",
+      "be": "～間: два дзеянні або станы працягваюцца на працягу аднаго і таго ж перыяду."
+    },
+    {
+      "fr": "～間に : un événement ou une action ponctuelle se produit à un moment de cette période.",
+      "en": "～間に: a single event or action occurs at some point within a period.",
+      "vi": "～間に: một sự kiện hoặc hành động xảy ra tại một thời điểm trong khoảng thời gian đó.",
+      "zh-CN": "～間に：某个事件或短暂动作在这段时间内的某一时刻发生。",
+      "zh-TW": "～間に：某個事件或短暫動作在這段時間內的某一時刻發生。",
+      "ko": "～間に: 일정한 기간 중 어느 한 시점에 사건이나 동작이 일어남을 나타냅니다.",
+      "es": "～間に: un acontecimiento o una acción puntual ocurre en algún momento de ese período.",
+      "it": "～間に: un evento o un'azione puntuale avviene in un momento di quel periodo.",
+      "ne": "～間に: कुनै घटना वा छोटो काम त्यो अवधिको कुनै एक समयमा हुन्छ।",
+      "my": "～間に: အဲဒီကာလအတွင်း တစ်ချိန်ချိန်မှာ ဖြစ်ရပ်တစ်ခု ဖြစ်ပေါ်ခြင်းဖြစ်ပါတယ်။",
+      "be": "～間に: адна падзея або кароткае дзеянне адбываецца ў пэўны момант гэтага перыяду."
+    },
+    {
+      "fr": "～てからでないと : une action n’est possible qu’après l’accomplissement d’une étape préalable.",
+      "en": "～てからでないと: an action is possible only after a required prior step has been completed.",
+      "vi": "～てからでないと: chỉ có thể thực hiện hành động sau khi hoàn thành bước cần thiết trước đó.",
+      "zh-CN": "～てからでないと：必须先完成某个步骤，之后才能进行另一项动作。",
+      "zh-TW": "～てからでないと：必須先完成某個步驟，之後才能進行另一項動作。",
+      "ko": "～てからでないと: 필요한 선행 절차를 마친 뒤에야 어떤 행동을 할 수 있음을 나타냅니다.",
+      "es": "～てからでないと: una acción solo es posible después de completar un paso previo obligatorio.",
+      "it": "～てからでないと: un'azione è possibile solo dopo aver completato un passaggio preliminare necessario.",
+      "ne": "～てからでないと: आवश्यक अघिल्लो चरण पूरा गरेपछि मात्र अर्को काम गर्न सकिन्छ।",
+      "my": "～てからでないと: လိုအပ်တဲ့ အရင်အဆင့်ကို ပြီးစီးပြီးမှသာ နောက်လုပ်ဆောင်ချက်ကို လုပ်နိုင်ကြောင်း ဖော်ပြပါတယ်။",
+      "be": "～てからでないと: дзеянне магчыма толькі пасля выканання неабходнага папярэдняга кроку."
+    },
+    {
+      "fr": "辞書形 + ところだ : être sur le point de commencer ou d’effectuer une action.",
+      "en": "Dictionary form + ところだ: be just about to do something.",
+      "vi": "Thể từ điển + ところだ: sắp sửa thực hiện một hành động.",
+      "zh-CN": "动词辞书形＋ところだ：正要开始或进行某个动作。",
+      "zh-TW": "動詞辭書形＋ところだ：正要開始或進行某個動作。",
+      "ko": "동사 사전형 + ところだ: 막 어떤 동작을 하려는 참임을 나타냅니다.",
+      "es": "Forma de diccionario + ところだ: estar a punto de hacer algo.",
+      "it": "Forma dizionario + ところだ: essere sul punto di fare qualcosa.",
+      "ne": "क्रियाको शब्दकोश रूप + ところだ: कुनै काम गर्नै लागेको अवस्था।",
+      "my": "ကြိယာအဘိဓာန်ပုံစံ + ところだ: တစ်ခုခုကို လုပ်တော့မည့်အချိန်ဖြစ်ကြောင်း ဖော်ပြသည်။",
+      "be": "Форма слоўніка + ところだ: збірацца выканаць дзеянне."
+    },
+    {
+      "fr": "ている + ところだ : être précisément en train d’effectuer une action.",
+      "en": "ている + ところだ: be right in the middle of doing something.",
+      "vi": "ている + ところだ: đang đúng lúc thực hiện một hành động.",
+      "zh-CN": "ている＋ところだ：正在进行某个动作。",
+      "zh-TW": "ている＋ところだ：正在進行某個動作。",
+      "ko": "ている + ところだ: 어떤 동작을 한창 하고 있는 중임을 나타냅니다.",
+      "es": "ている + ところだ: estar justo en medio de una acción.",
+      "it": "ている + ところだ: essere nel bel mezzo di un'azione.",
+      "ne": "ている + ところだ: कुनै काम गरिरहेको ठीक त्यही अवस्था।",
+      "my": "ている + ところだ: လုပ်ဆောင်ချက်တစ်ခုကို လက်ရှိအချိန်မှာ လုပ်နေဆဲဖြစ်ကြောင်း ဖော်ပြသည်။",
+      "be": "ている + ところだ: быць у самым разгары выканання дзеяння."
+    },
+    {
+      "fr": "た形 + ところに : un événement survient juste après l’achèvement d’une action.",
+      "en": "た-form + ところに: an event occurs just after an action has been completed.",
+      "vi": "Thể た + ところに: một sự kiện xảy ra ngay sau khi hành động vừa hoàn tất.",
+      "zh-CN": "た形＋ところに：某个事件恰好在动作刚完成时发生。",
+      "zh-TW": "た形＋ところに：某個事件恰好在動作剛完成時發生。",
+      "ko": "た형 + ところに: 동작이 막 끝난 직후에 다른 일이 일어남을 나타냅니다.",
+      "es": "Forma た + ところに: un acontecimiento ocurre justo después de terminar una acción.",
+      "it": "Forma た + ところに: un evento si verifica subito dopo il completamento di un'azione.",
+      "ne": "た रूप + ところに: काम सकिएलगत्तै अर्को घटना हुनु।",
+      "my": "た ပုံစံ + ところに: လုပ်ဆောင်ချက်တစ်ခုပြီးဆုံးပြီးချင်း အခြားဖြစ်ရပ်တစ်ခု ဖြစ်ပေါ်ကြောင်း ဖော်ပြသည်။",
+      "be": "Форма た + ところに: падзея адбываецца адразу пасля завяршэння дзеяння."
+    },
+    {
+      "fr": "ているところに : un événement survient pendant qu’une action est en cours.",
+      "en": "ているところに: an event occurs while another action is in progress.",
+      "vi": "ているところに: một sự kiện xảy ra trong khi hành động khác đang diễn ra.",
+      "zh-CN": "ているところに：某个事件在另一动作进行期间发生。",
+      "zh-TW": "ているところに：某個事件在另一動作進行期間發生。",
+      "ko": "ているところに: 다른 동작이 진행 중일 때 사건이 일어남을 나타냅니다.",
+      "es": "ているところに: un acontecimiento ocurre mientras otra acción está en curso.",
+      "it": "ているところに: un evento accade mentre un'altra azione è in corso.",
+      "ne": "ているところに: अर्को काम भइरहेको बेला कुनै घटना हुनु।",
+      "my": "ているところに: အခြားလုပ်ဆောင်ချက်တစ်ခု လုပ်နေစဉ် ဖြစ်ရပ်တစ်ခု ဖြစ်ပေါ်ကြောင်း ဖော်ပြသည်။",
+      "be": "ているところに: падзея адбываецца падчас выканання іншага дзеяння."
+    }
+  ],
+  "ruleMap1": [
+    0,
+    0,
+    1,
+    2,
+    3,
+    3,
+    4,
+    5,
+    6,
+    7,
+    0,
+    1,
+    3,
+    4,
+    2
   ]
 };
