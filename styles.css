@@ -2580,3 +2580,19 @@ body[data-theme="night"] .admin-push-preview{background:#111a2a;border-color:#46
 }
 /* The floating companion stays icon-only; suggestions open in its dialog. */
 .study-companion-bubble{display:none!important}
+
+
+/* Requested UI refinements: clean floating companion, no comic bubble, reachable next button. */
+#study-companion-avatar .avatar-badge-pin,
+#study-companion-avatar .avatar-badge,
+#study-companion-avatar .badge-pin{display:none!important}
+#screen-quiz #mascot-bubble{display:none!important}
+@media(max-width:580px){
+  #screen-quiz .question-actions{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  #screen-quiz .question-actions #next-btn:not(.hidden){
+    position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));
+    transform:translateX(-50%);z-index:80;width:min(420px,calc(100vw - 30px));
+    min-height:52px;box-shadow:0 8px 24px rgba(20,35,60,.24);border-radius:12px
+  }
+  #screen-quiz .question-actions #next-btn:not(.hidden):hover{transform:translateX(-50%)}
+}
