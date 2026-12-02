@@ -786,6 +786,7 @@ function showGameExplanation(mode){
     const order=shuffle(bank.questions.map((_,i)=>i));
     startSession("timed",order);
    }else if(mode==="smart"){startSelectedMode("smart");}else if(mode==="classic"){window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;startSession("classic");}
+   else if(mode==="survival"){const bank=window.GRAMMAR_QUIZ_DATA;if(!bank||!Array.isArray(bank.questions)||!bank.questions.length){alert("Aucune question disponible pour Survival.");return;}window.ACTIVE_QUIZ_DATA=bank;window.ACTIVE_VOCABULARY_CATEGORY=null;window.ACTIVE_VOCABULARY_LABEL="文法 N2";startSession("survival",shuffle(bank.questions.map((_,i)=>i)));}
    else startSession(mode,shuffle(DATA.questions.map((_,i)=>i)));
   };
 }
