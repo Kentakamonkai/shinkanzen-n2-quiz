@@ -163,7 +163,7 @@
       const colon=value.indexOf(":");
       if(colon>0){
         const left=value.slice(0,colon).trim(),right=value.slice(colon+1).trim();
-        const leftDefines=/\\b(indique|exprime|marque|décrit|permet|présente|signifie|nie|insiste|introduit|reprend|peut|correspond|oppose|relie)\\b/i.test(left);
+        const leftDefines=/\b(indique|exprime|marque|décrit|permet|présente|signifie|nie|insiste|introduit|reprend|peut|correspond|oppose|relie)\b/i.test(left);
         return leftDefines?{rule:left+".",context:right}:{rule:right,context:""};
       }
     }
