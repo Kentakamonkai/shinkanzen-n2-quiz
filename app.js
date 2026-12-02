@@ -1281,7 +1281,7 @@ be:{reading:"Выберы правільнае чытанне",word:"Выбер�
 };
   const qk=QUESTION_KIND_COPY[state.lang]||QUESTION_KIND_COPY.en;
   $("question-kind").textContent=question._sourceSubject==="kanji"?qk.reading:(isVocabularyQuestion(question)?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].choose)||qk.word):(question.kind==="blank"?qk.grammar:qk.continuation));
-  document.querySelectorAll('#screen-quiz [data-i18n="subjectName"]').forEach(el=>el.textContent=state.subjectId==="boss-mix"?"文法・語彙":(state.subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"語彙"):t("subjectName")));
+  document.querySelectorAll('#screen-quiz [data-i18n="subjectName"]').forEach(el=>el.textContent=state.subjectId==="random-all"?"Lucky Mix":(state.subjectId==="boss-mix"?"文法・語彙":(state.subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"語彙"):t("subjectName"))));
   const jumpInput=$("jump-input");if(jumpInput)jumpInput.max=String(state.order.length);
   $("progress-fill").style.width=((state.index+1)/state.order.length*100)+"%";
   $("question-prompt").innerHTML=rubyHtml(question.prompt);
