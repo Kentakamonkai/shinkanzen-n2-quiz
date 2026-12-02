@@ -1266,6 +1266,9 @@ function renderQuestion(){
   if(bossPlayerHud)bossPlayerHud.classList.toggle("hidden",!isBossMode);
   if(isBossMode)updateBossHud();
   const question=current(),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
+  const survivalNotice=document.getElementById("survival-life-notice");
+  const survivalNoticeCopy={fr:"⚠ UNE SEULE VIE · 1 ERREUR = FIN",en:"⚠ ONE LIFE · 1 MISTAKE = GAME OVER",vi:"⚠ CHỈ 1 MẠNG · SAI 1 LẦN = KẾT THÚC", "zh-CN":"⚠ 仅有一次机会 · 答错即结束","zh-TW":"⚠ 只有一次機會 · 答錯即結束",ko:"⚠ 목숨은 단 하나 · 한 번 틀리면 종료",es:"⚠ UNA SOLA VIDA · 1 ERROR = FIN",it:"⚠ UNA SOLA VITA · 1 ERRORE = FINE",ne:"⚠ एउटा मात्र जीवन · एक गल्तीमै समाप्त",my:"⚠ အသက်တစ်ခုပဲ · တစ်ကြိမ်မှားလျှင် ပြီးဆုံး",be:"⚠ ТОЛЬКІ АДНО ЖЫЦЦЁ · ПАМЫЛКА = КАНЕЦ"};
+  if(survivalNotice){survivalNotice.textContent=survivalNoticeCopy[state.lang]||survivalNoticeCopy.en;survivalNotice.classList.toggle("hidden",state.mode!=="survival");}
   $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
   if(state.mode==="boss"){$("question-count").textContent="BOSS · "+String(state.index+1).padStart(2,"0")+" / "+state.order.length;const source=current()._sourceSubject;const names={grammar:progressCopy().grammar,vocabulary:progressCopy().vocabulary,kanji:"漢字"};document.querySelectorAll("#screen-quiz .question-meta [data-i18n=\"subjectName\"],#screen-quiz .quiz-top [data-i18n=\"subjectName\"]").forEach(el=>el.textContent=names[source]||"Boss");}
   const reportButton=$("report-question-btn");if(reportButton){const reportCopy=QUESTION_REPORT_UI[state.lang]||QUESTION_REPORT_UI.en;reportButton.title=reportCopy.label;reportButton.setAttribute("aria-label",reportCopy.label);reportButton.disabled=false;}
