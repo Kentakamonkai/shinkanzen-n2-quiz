@@ -141,7 +141,8 @@
   $("kanji-open-mastered").onclick=()=>{mastered();view("mastered")};$("kanji-mastered-back").onclick=()=>view("home");
   $("kanji-quit").onclick=()=>{if(confirm(tr().quit)){saveStudySession(false);view("home");home()}};
   $("kanji-next").onclick=()=>{$("kanji-next").classList.add("hidden");next()};
-  $("kanji-report-question-btn").onclick=reportCurrentKanjiQuestion;
+  $("language-select")?.addEventListener("change",()=>{if(!$("kanji-home-view").classList.contains("hidden"))home();if(!$("kanji-mastered-view").classList.contains("hidden"))mastered();});
+ $("kanji-report-question-btn").onclick=reportCurrentKanjiQuestion;
   home();
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
