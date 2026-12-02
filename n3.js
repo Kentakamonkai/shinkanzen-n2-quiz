@@ -23,6 +23,8 @@
         });
         q.promptTranslations[locale]=sentence;
       });
+      const context=promptI18n.contextBlock1?.[templateIndex];
+      if(context)q.contextTranslations=Object.fromEntries(locales.map(locale=>[locale,context[locale]||""]));
     });
   }
   const $=id=>document.getElementById(id);
@@ -203,9 +205,10 @@
   function appendQuestionFeedback(parent,q){
     const t=tr(),locale=lang(),parts=splitN3Explanation(q);
     const translation=q.promptTranslations?.[locale]||"";
+    const contextualReason=q.contextTranslations?.[locale]||parts.context||t.contextPending;
     appendFeedbackSection(parent,t.sentenceTranslation,translation||t.translationPending);
     appendFeedbackSection(parent,t.grammarRule,parts.rule||t.genericExplanation);
-    appendFeedbackSection(parent,t.contextWhy,parts.context||t.contextPending);
+    appendFeedbackSection(parent,t.contextWhy,contextualReason);
   }
   function renderQuestion(){
     const q=sessionQuestions[index],total=sessionQuestions.length,t=tr();
