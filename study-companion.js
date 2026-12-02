@@ -84,5 +84,5 @@
     if(e.target.closest(".mobile-nav button,[data-screen]"))schedule(15000);
   });
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{build();schedule(15000);});
-  else {build();schedule(35000);}
+  else {build();schedule(15000);}
 })();
