@@ -567,7 +567,7 @@ window.N3_GENERATED_EXPLANATIONS_I18N = {
   "というより corrige la formulation précédente.": {
       "en": "というより corrects or refines the preceding description.",
       "vi": "というより dùng để sửa lại hoặc diễn đạt chính xác hơn ý vừa nói.",
-      "zh-CN": "というより用于修正或 уточ уточ前面的说法。",
+      "zh-CN": "というより用于修正或进一步说明前面的说法。",
       "zh-TW": "というより用於修正或更精確地表達前面的說法。",
       "ko": "というより는 앞의 표현을 수정하거나 더 정확하게 바꿉니다.",
       "es": "というより corrige o precisa la formulación anterior.",
