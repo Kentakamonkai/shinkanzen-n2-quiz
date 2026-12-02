@@ -2158,6 +2158,14 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
 .n3-question-feedback{margin-top:22px;padding:18px 20px;border-radius:15px;line-height:1.75}
 .n3-question-feedback strong{display:block;margin-bottom:5px}
 .n3-question-feedback p{margin:5px 0}
+.n3-feedback-section{margin-top:13px;padding-top:11px;border-top:1px solid currentColor;border-color:rgba(80,100,85,.18)}
+.n3-feedback-section strong{display:block;font-size:.78rem;letter-spacing:.035em;text-transform:uppercase;opacity:.78;margin-bottom:3px}
+.n3-feedback-section p{margin:3px 0;line-height:1.7}
+.n3-feedback-answer{font-weight:800;margin:9px 0 12px!important}
+.n3-result-feedback{margin-top:10px}
+.n3-result-feedback .n3-feedback-section{margin-top:9px;padding-top:8px}
+.n3-result-feedback .n3-feedback-section strong{font-size:.72rem}
+
 .n3-question-feedback.feedback-correct{background:#edf7ef;border:1px solid #c8e1ce;color:#315e40}
 .n3-question-feedback.feedback-wrong{background:#fff2ef;border:1px solid #edcfca;color:#823e38}
 .n3-question-actions{display:flex;justify-content:flex-end;margin-top:24px}
