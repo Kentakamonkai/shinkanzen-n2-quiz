@@ -1,0 +1,104 @@
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const copy = {
+    fr:{kicker:"LUCKY MIX · ぜんぶランダム",title:"Le grand mélange",lead:"Toutes les matières dans un seul défi surprise !",label:"Combien de questions ?",hint:"Un nouveau tirage à chaque partie.",start:"Lancer le défi",note:"Questions mélangées de toutes les matières"},
+    en:{kicker:"LUCKY MIX · ぜんぶランダム",title:"The big mix",lead:"Every subject in one happy surprise challenge!",label:"How many questions?",hint:"A fresh draw every time.",start:"Start the challenge",note:"Questions mixed from every subject"},
+    vi:{kicker:"LUCKY MIX · ぜんぶランダム",title:"Thử thách trộn ngẫu nhiên",lead:"Tất cả môn học trong một thử thách bất ngờ!",label:"Bạn muốn bao nhiêu câu?",hint:"Mỗi lần chơi là một lượt chọn mới.",start:"Bắt đầu thử thách",note:"Câu hỏi được trộn từ mọi môn"},
+    "zh-CN":{kicker:"LUCKY MIX · ぜんぶランダム",title:"随机大混合",lead:"所有科目合在一起，开启惊喜挑战！",label:"想做多少道题？",hint:"每次都会重新随机抽题。",start:"开始挑战",note:"题目来自所有科目"},
+    "zh-TW":{kicker:"LUCKY MIX · ぜんぶランダム",title:"隨機大混合",lead:"所有科目一起來，開啟驚喜挑戰！",label:"想做幾題？",hint:"每次都會重新隨機抽題。",start:"開始挑戰",note:"題目來自所有科目"},
+    ko:{kicker:"LUCKY MIX · ぜんぶランダム",title:"랜덤 믹스 챌린지",lead:"모든 과목을 한 번에 즐기는 깜짝 도전!",label:"몇 문제를 풀까요?",hint:"시작할 때마다 새롭게 뽑아요.",start:"도전 시작",note:"모든 과목에서 무작위 출제"},
+    es:{kicker:"LUCKY MIX · ぜんぶランダム",title:"La gran mezcla",lead:"¡Todas las materias en un reto sorpresa!",label:"¿Cuántas preguntas?",hint:"Una selección nueva cada vez.",start:"Empezar el reto",note:"Preguntas mezcladas de todas las materias"},
+    it:{kicker:"LUCKY MIX · ぜんぶランダム",title:"Il grande mix",lead:"Tutte le materie in una sfida a sorpresa!",label:"Quante domande?",hint:"Una nuova selezione ogni volta.",start:"Inizia la sfida",note:"Domande mescolate da tutte le materie"},
+    ne:{kicker:"LUCKY MIX · ぜんぶランダム",title:"र्‍यान्डम मिक्स चुनौती",lead:"सबै विषय एकै रमाइलो चुनौतीमा!",label:"कति प्रश्न चाहनुहुन्छ?",hint:"हरेक पटक नयाँ प्रश्न छनोट हुन्छ।",start:"चुनौती सुरु गर्नुहोस्",note:"सबै विषयबाट मिसाइएका प्रश्नहरू"},
+    my:{kicker:"LUCKY MIX · ぜんぶランダム",title:"ကျပန်း မစ်စ် စိန်ခေါ်မှု",lead:"ဘာသာရပ်အားလုံးကို စိန်ခေါ်မှုတစ်ခုထဲမှာ!",label:"မေးခွန်း ဘယ်နှခု?",hint:"တစ်ကြိမ်စီမှာ အသစ်ပြန်ရွေးပါတယ်။",start:"စိန်ခေါ်မှု စတင်ရန်",note:"ဘာသာရပ်အားလုံးမှ မေးခွန်းများ"},
+    be:{kicker:"LUCKY MIX · ぜんぶランダム",title:"Вялікая выпадковая сумесь",lead:"Усе прадметы ў адным сюрпрызным заданні!",label:"Колькі пытанняў?",hint:"Кожны раз — новая выбарка.",start:"Пачаць заданне",note:"Пытанні з усіх прадметаў"}
+  };
+  let count = 30;
+  const shuffle = list => {
+    const result = list.slice();
+    for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
+    return result;
+  };
+  function language(){return $("language-select")?.value||"fr";}
+  function tr(){return copy[language()]||copy.en;}
+  function updateLabels(){
+    const c=tr();
+    ["kicker","title","lead","label","hint","start","note"].forEach(key=>{
+      const el=$("random-all-"+key);if(el)el.textContent=c[key];
+    });
+    document.querySelectorAll("[data-random-count]").forEach(button=>{
+      button.setAttribute("aria-pressed",String(Number(button.dataset.randomCount)===count));
+      button.classList.toggle("is-selected",Number(button.dataset.randomCount)===count);
+    });
+  }
+  function choicesWithAnswer(correct, distractors, seed){
+    const candidates=shuffle([...new Set(distractors.filter(x=>x&&x!==correct).map(String))]).slice(0,3);
+    if(candidates.length<3)return null;
+    const list=shuffle([...candidates,String(correct)]);
+    return {choices:list,answer:list.indexOf(String(correct))};
+  }
+  function collectQuestions(){
+    const out=[],seen=new Set();
+    function add(q){
+      if(!q||!q.prompt||!Array.isArray(q.choices)||q.choices.length!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3)return;
+      const key=String(q.id||q.prompt)+"|"+q.prompt;
+      if(seen.has(key))return;seen.add(key);
+      out.push({...q,choices:q.choices.map(String),_sourceSubject:q._sourceSubject||"grammar"});
+    }
+    const n2=window.GRAMMAR_QUIZ_DATA?.questions||[];
+    n2.forEach((q,i)=>add({...q,id:"mix-n2-"+(q.id||i),_sourceSubject:"grammar"}));
+    const n3=window.N3_QUIZ_DATA?.questions||[];
+    n3.forEach((q,i)=>add({...q,id:"mix-n3-"+(q.id||i),_sourceSubject:"grammar",kind:q.kind||"blank"}));
+    const vocab=window.VOCABULARY_QUIZ_DATA?.questions||[];
+    vocab.forEach((q,i)=>add({...q,id:"mix-vocab-"+(q.id||i),_sourceSubject:"vocabulary"}));
+
+    const theme=window.THEME_BETSU_DATA;
+    const themeVocab=theme?.vocabulary||[];
+    const readings=themeVocab.filter(row=>row[1]&&row[2]).map(row=>({word:String(row[1]),reading:String(row[2])}));
+    readings.forEach((row,i)=>{
+      const options=choicesWithAnswer(row.reading,readings.map(x=>x.reading),"theme-vocab");
+      if(options)add({id:"mix-theme-vocab-"+i,prompt:"「"+row.word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",hint:"テーマ別 · 語彙"});
+    });
+    const themeKanji=theme?.kanji||[];
+    themeKanji.forEach((row,i)=>{
+      const word=String(row[1]||""),reading=String(row[2]||"");
+      if(!word||!reading)return;
+      const options=choicesWithAnswer(reading,themeKanji.map(x=>x[2]),"theme-kanji");
+      if(options)add({id:"mix-theme-kanji-"+i,prompt:"「"+word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",hint:"テーマ別 · 漢字"});
+    });
+    const grammar=theme?.grammar||[];
+    const grammarNames=grammar.map(row=>String(row[1]||"")).filter(Boolean);
+    grammar.forEach((row,i)=>{
+      const pattern=String(row[1]||""),examples=Array.isArray(row[4])?row[4]:[];
+      examples.forEach((example,j)=>{
+        const options=choicesWithAnswer(pattern,grammarNames,"theme-grammar");
+        if(options)add({id:"mix-theme-grammar-"+i+"-"+j,prompt:"次の文で使われている文型はどれですか？\n"+String(example),kind:"continuation",choices:options.choices,answer:options.answer,_sourceSubject:"grammar",hint:"テーマ別 · 文法"});
+      });
+    });
+    const kanji=window.KANJI_STUDY_DATA||[];
+    const uniqueKanji=[...new Map(kanji.filter(row=>row.word&&row.reading).map(row=>[row.word+"|"+row.reading,row])).values()];
+    uniqueKanji.forEach((row,i)=>{
+      const options=choicesWithAnswer(String(row.reading),uniqueKanji.map(x=>x.reading),"kanji-study");
+      if(options)add({id:"mix-kanji-study-"+i,prompt:"「"+String(row.word)+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",hint:"漢字"});
+    });
+    return out;
+  }
+  function start(){
+    const all=collectQuestions();
+    if(all.length<count){alert("現在利用できる問題は"+all.length+"問です。");return;}
+    const chosen=shuffle(all).slice(0,count);
+    const bank={questions:chosen,_randomAll:true};
+    window.ACTIVE_QUIZ_DATA=bank;
+    if(typeof window.startSession!=="function"){alert("クイズを開始できませんでした。");return;}
+    window.startSession("random-all",chosen.map((_,i)=>i),count);
+  }
+  $("random-all-counts")?.addEventListener("click",event=>{
+    const button=event.target.closest("[data-random-count]");if(!button)return;
+    count=Number(button.dataset.randomCount)||30;updateLabels();
+  });
+  $("random-all-start")?.addEventListener("click",start);
+  $("language-select")?.addEventListener("change",updateLabels);
+  $("settings-language-select")?.addEventListener("change",updateLabels);
+  updateLabels();
+})();
