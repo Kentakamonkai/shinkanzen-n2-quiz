@@ -14,10 +14,10 @@ Updated: 2026-12-02
 - [x] Exactly 200 question records and 41 grammar records.
 - [x] Chapter split: 26 / 26 / 24 / 24 / 24 / 26 / 26 / 24.
 - [x] Exactly four answer options per question; every answer index is between 0 and 3.
-- [x] Every question references an existing grammar entry; all 100 prompts are unique.
+- [x] Every question references an existing grammar entry; all 200 prompts are unique.
 - [x] All 200 quiz question translations exist in each of the 11 languages.
 - [x] All 41 glossary entries have explanations in all 11 languages.
-- [x] Each of the 11 explanation languages has contextual explanations for all 41 grammar patterns (French explanations are stored in `app.js`).
+- [x] The 41 N2 grammar patterns have contextual explanations in all 11 languages (French in `app.js`; the other ten languages in `question-explanations.js`).
 - [x] The 15 review examples in chapters 6–8 have translations in the original nine languages; all 41 examples have English and Belarusian translations.
 - [x] Saved-session UI and group labels exist for Japanese and all 11 selectable languages.
 - [x] English and Belarusian saved-session group labels are not overwritten by the session-text dictionaries.
