@@ -60,7 +60,20 @@
       });
       const explanation=window.N3_GENERATED_EXPLANATIONS_I18N?.[q.explanation];
       if(explanation)q.ruleTranslations=Object.fromEntries(locales.map(locale=>[locale,explanation[locale]||q.explanation]));
-      q.contextTranslations=Object.fromEntries(locales.map(locale=>[locale,contextLabels[locale]]));
+      const contextTemplates={
+        fr:(answer,sentence)=>"Le sens de la phrase (« "+sentence+" ») justifie l’emploi de « "+answer+" ». ",
+        en:(answer,sentence)=>"The meaning of the sentence (“"+sentence+"”) supports using “"+answer+"”.",
+        vi:(answer,sentence)=>"Ý nghĩa của câu (“"+sentence+"”) cho thấy nên dùng “"+answer+"”.",
+        "zh-CN":(answer,sentence)=>"句子的意思（“"+sentence+"”）说明这里应使用“"+answer+"”。",
+        "zh-TW":(answer,sentence)=>"句子的意思（「"+sentence+"」）說明這裡應使用「"+answer+"」。",
+        ko:(answer,sentence)=>"문장의 의미(“"+sentence+"”)에 따라 “"+answer+"”를 사용하는 것이 알맞습니다.",
+        es:(answer,sentence)=>"El sentido de la frase («"+sentence+"») justifica el uso de «"+answer+"».",
+        it:(answer,sentence)=>"Il significato della frase («"+sentence+"») giustifica l'uso di «"+answer+"».",
+        ne:(answer,sentence)=>"वाक्यको अर्थ (“"+sentence+"”) अनुसार “"+answer+"” प्रयोग गर्नु उपयुक्त हुन्छ।",
+        my:(answer,sentence)=>"ဝါကျ၏ အဓိပ္ပာယ် (“"+sentence+"”) အရ “"+answer+"” ကို အသုံးပြုသင့်ပါတယ်။",
+        be:(answer,sentence)=>"Значэнне сказа («"+sentence+"») абгрунтоўвае ўжыванне «"+answer+"»."
+      };
+      q.contextTranslations=Object.fromEntries(locales.map(locale=>[locale,contextTemplates[locale](q.choices[q.answer],q.promptTranslations[locale])]));
     });
   }
   const $=id=>document.getElementById(id);
