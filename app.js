@@ -456,9 +456,8 @@ window.themeBetsuBridge={
    localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji").slice(0,40)));
    mistakeNotebookItemsCache=null;renderSaves();renderProgress();renderMistakeNotebook(true);
    const sync=window.collectiveSync;
-   if(sync&&sync.ready){
-    Promise.resolve(sync.ready).then(async ready=>{
-     if(!ready)return;
+   if(sync){
+    Promise.resolve().then(async ()=>{
      for(const [position,selected] of Object.entries(session.answers)){
       const syncKey=session.sessionId+":"+position;if(this.syncedAnswers.has(syncKey))continue;
       const q=session.themeQuestionBank[Number(position)];if(q){this.syncedAnswers.add(syncKey);const saved=await sync.recordAnswer(q,selected,{sessionId:session.sessionId,subjectId:session.subjectId});if(!saved)this.syncedAnswers.delete(syncKey);}
@@ -487,8 +486,7 @@ function syncKanjiStudyRecord(record){
  if($("screen-mistakes")?.classList.contains("active"))renderMistakeNotebook(true);
  if($("screen-dashboard")?.classList.contains("active"))renderDashboard();
  const sync=window.collectiveSync;
- if(sync&&sync.ready)Promise.resolve(sync.ready).then(async ready=>{
-  if(!ready)return;
+ if(sync&&sync.ready)Promise.resolve().then(async ()=>{
   for(const [position,selected] of Object.entries(session.answers||{})){
    const syncKey=session.sessionId+":"+position;if(kanjiSyncedAnswers.has(syncKey))continue;
    const question=session.kanjiQuestionBank[Number(position)];if(!question)continue;
