@@ -2769,12 +2769,35 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
 #study-companion-avatar .pixel-avatar{background:transparent!important;border-radius:0!important;box-shadow:none!important;border:0!important;}
 #study-companion-avatar .pixel-avatar .avatar-svg{background:transparent!important;}
 
-/* The companion clones .avatar-3d from the player card: remove that tile, not .pixel-avatar. */
-#study-companion-avatar .avatar-3d{
+/* The companion wraps a clone of the dashboard avatar. Reset the cloned tile
+   and its inherited 100% sizing so only the emoji itself remains visible. */
+#study-companion-art{
+  display:grid!important;
+  width:100%!important;
+  height:100%!important;
+  place-items:center!important;
+  overflow:visible!important;
   background:transparent!important;
-  box-shadow:none!important;
-  border-radius:0!important;
 }
-#study-companion-avatar .avatar-3d .avatar-emoji{
+#study-companion-avatar #study-companion-art .avatar-3d{
+  display:inline-grid!important;
+  width:auto!important;
+  height:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border:0!important;
+  border-radius:0!important;
+  overflow:visible!important;
+}
+#study-companion-avatar #study-companion-art .avatar-emoji{
+  display:block!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
   filter:drop-shadow(0 5px 4px rgba(23,43,72,.18));
 }
