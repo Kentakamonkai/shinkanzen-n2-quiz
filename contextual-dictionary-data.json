@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_on": "2026-12-03",
-  "status": "Phase 2 — données prêtes pour intégration, relecture native recommandée",
+  "status": "Phase 4 — première relecture éditoriale effectuée ; validation native multilingue encore nécessaire",
   "languages": [
     "vi",
     "zh-CN",
@@ -22,7 +22,9 @@
     "Les définitions sont contextualisées et traduites dans les 11 langues de l'interface.",
     "Le contexte original est conservé dans contextual-dictionary-selected-terms.json ; aucune intégration dans les exercices n'est effectuée à cette phase.",
     "Une relecture native des traductions est recommandée avant activation en production.",
-    "Les contextes japonais d'origine sont inclus pour audit éditorial."
+    "Les contextes japonais d'origine sont inclus pour audit éditorial.",
+    "Phase 4 : contrôle des 48 lectures japonaises et relecture éditoriale des définitions françaises et anglaises ; corrections ciblées appliquées.",
+    "Les traductions vietnamiennes, chinoises, coréennes, espagnoles, italiennes, népalaises, birmanes et biélorusses nécessitent encore une validation par des locuteurs natifs ; cette vérification n'est pas revendiquée comme terminée."
   ],
   "entries": [
     {
@@ -35,9 +37,9 @@
         "ko": "창구; 연락 담당 부서",
         "es": "ventanilla; punto de contacto",
         "it": "sportello; punto di contatto",
-        "ne": "कार्यालयको झ्याल; सम्पर्क केन्द्र",
+        "ne": "सेवा काउन्टर; सम्पर्क केन्द्र",
         "my": "ဝန်ဆောင်မှုကောင်တာ; ဆက်သွယ်ရန်နေရာ",
-        "fr": "guichet ; service de contact",
+        "fr": "guichet ; point de contact",
         "en": "service counter; point of contact",
         "be": "Акно абслугоўвання; кантактны пункт"
       },
@@ -184,7 +186,7 @@
         "it": "prezzi; livello dei prezzi",
         "ne": "वस्तु तथा सेवाको मूल्य",
         "my": "ကုန်ပစ္စည်းနှင့် ဝန်ဆောင်မှုဈေးနှုန်း",
-        "fr": "prix des biens et services ; coût de la vie",
+        "fr": "prix des biens et services ; niveau général des prix",
         "en": "prices of goods and services; price level",
         "be": "Цэны на тавары і паслугі"
       },
@@ -281,7 +283,7 @@
       "term": "提出",
       "reading": "ていしゅつ",
       "definitions": {
-        "vi": "nộp; trình; 제출",
+        "vi": "nộp; trình",
         "zh-CN": "提交；递交",
         "zh-TW": "提交；遞交",
         "ko": "제출",
@@ -311,7 +313,7 @@
         "ne": "जिम्मेवार व्यक्ति",
         "my": "တာဝန်ခံပုဂ္ဂိုလ်",
         "fr": "personne chargée d'une tâche ou d'un dossier",
-        "en": "person in charge; 담당자",
+        "en": "person in charge; person responsible",
         "be": "Адказная асоба"
       },
       "source_context": "担当者が到着し（　　　）、会議を始めます。",
@@ -772,8 +774,8 @@
         "it": "soluzione; risoluzione",
         "ne": "समाधान",
         "my": "ဖြေရှင်းခြင်း",
-        "fr": "résolution d'un problème ou d'une difficulté",
-        "en": "solution; resolution of a problem",
+        "fr": "résoudre ; solution à un problème",
+        "en": "to solve; solution to a problem",
         "be": "Вырашэнне; урэгуляванне"
       },
       "source_context": "新しい技術（　）問題を解決した。",
@@ -1033,5 +1035,79 @@
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
       "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     }
-  ]
+  ],
+  "editorial_review": {
+    "reviewed_on": "2026-12-03",
+    "japanese_readings": {
+      "status": "reviewed",
+      "count": 48,
+      "scope": "Contrôle des lectures standard des 48 termes."
+    },
+    "french": {
+      "status": "reviewed",
+      "count": 48,
+      "scope": "Relecture lexicale et correction de formulations imprécises."
+    },
+    "english": {
+      "status": "reviewed",
+      "count": 48,
+      "scope": "Relecture lexicale et correction de formulations imprécises."
+    },
+    "targeted_corrections": [
+      {
+        "term": "窓口",
+        "language": "fr",
+        "before": "guichet ; service de contact",
+        "after": "guichet ; point de contact"
+      },
+      {
+        "term": "物価",
+        "language": "fr",
+        "before": "prix des biens et services ; coût de la vie",
+        "after": "prix des biens et services ; niveau général des prix"
+      },
+      {
+        "term": "解決",
+        "language": "fr",
+        "before": "résolution d'un problème ou d'une difficulté",
+        "after": "résoudre ; solution à un problème"
+      },
+      {
+        "term": "担当者",
+        "language": "en",
+        "before": "person in charge; 담당자",
+        "after": "person in charge; person responsible"
+      },
+      {
+        "term": "解決",
+        "language": "en",
+        "before": "solution; resolution of a problem",
+        "after": "to solve; solution to a problem"
+      },
+      {
+        "term": "提出",
+        "language": "vi",
+        "before": "nộp; trình; 제출",
+        "after": "nộp; trình"
+      },
+      {
+        "term": "窓口",
+        "language": "ne",
+        "before": "कार्यालयको झ्याल; सम्पर्क केन्द्र",
+        "after": "सेवा काउन्टर; सम्पर्क केन्द्र"
+      }
+    ],
+    "native_review_required": [
+      "vi",
+      "zh-CN",
+      "zh-TW",
+      "ko",
+      "es",
+      "it",
+      "ne",
+      "my",
+      "be"
+    ],
+    "limitation": "Relecture éditoriale assistée, non équivalente à une validation par locuteurs natifs. Les langues listées dans native_review_required restent à confirmer."
+  }
 }
