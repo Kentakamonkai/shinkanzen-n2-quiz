@@ -6,6 +6,7 @@
   const SAFE_SCREENS = new Set(["screen-dashboard", "screen-home"]);
 
   let baseline = null;
+  let initialCheck = null;
   let updatePending = false;
   let checking = false;
   let notice = null;
@@ -125,6 +126,7 @@
     if (status) status.textContent = text.checking;
     if (button) button.disabled = true;
     try {
+      if (initialCheck) await initialCheck;
       const html = await fetchCurrentHtml();
       if (baseline === null) baseline = html;
       if (html !== baseline || updatePending) {
@@ -166,7 +168,8 @@
   });
 
   // Establish the exact HTML baseline for this open tab, then poll every minute.
-  checkForUpdate().finally(() => {
+  initialCheck = checkForUpdate();
+  initialCheck.finally(() => {
     window.setInterval(checkForUpdate, CHECK_INTERVAL_MS);
   });
 })();
