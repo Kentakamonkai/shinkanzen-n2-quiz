@@ -607,3 +607,16 @@ test("automatic update manager is loaded and checks the published page without c
   expect(updateChecks[0].url()).toContain("index.html?__app_update_check=");
   expect(updateChecks[0].headers()["cache-control"]).toContain("no-cache");
 });
+
+
+test("settings includes a manual site update control", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#settings-open").click();
+  await expect(page.locator("#screen-settings")).toHaveClass(/active/);
+  await expect(page.locator("#settings-update-btn")).toBeVisible();
+  await expect(page.locator("#settings-update-status")).toHaveAttribute("aria-live", "polite");
+  const updateManagerLoaded = await page.evaluate(() =>
+    [...document.scripts].some(script => script.src.includes("update-manager.js"))
+  );
+  expect(updateManagerLoaded).toBe(true);
+});
