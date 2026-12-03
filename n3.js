@@ -271,7 +271,7 @@
     $("n3-question-block").textContent=blockLabel(q.block);
     $("n3-question-origin").textContent=q.source==="manual"?t.manual:t.new;
     const reportButton=$("n3-report-question-btn");if(reportButton){const reportCopy=REPORT_COPY[lang()]||REPORT_COPY.en;reportButton.title=reportCopy.label;reportButton.setAttribute("aria-label",reportCopy.label);reportButton.disabled=false;}
-    $("n3-question-prompt").textContent=q.prompt;
+    const prompt=$("n3-question-prompt");if(prompt)prompt.innerHTML=window.contextualDictionary?window.contextualDictionary.render(q.prompt):q.prompt;
     $("n3-question-feedback").classList.add("hidden");
     const next=$("n3-question-next");next.disabled=true;next.textContent=index===total-1?t.results:t.next;
     const choices=$("n3-question-choices");choices.innerHTML="";
