@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "generated_on": "2026-12-03",
-  "status": "Phase 2 — lectures et définitions préparées",
+  "status": "Phase 2 — données prêtes pour intégration, relecture native recommandée",
   "languages": [
     "vi",
     "zh-CN",
@@ -21,7 +21,8 @@
     "48 termes issus de la sélection de phase 1.",
     "Les définitions sont contextualisées et traduites dans les 11 langues de l'interface.",
     "Le contexte original est conservé dans contextual-dictionary-selected-terms.json ; aucune intégration dans les exercices n'est effectuée à cette phase.",
-    "Une relecture native des traductions est recommandée avant activation en production."
+    "Une relecture native des traductions est recommandée avant activation en production.",
+    "Les contextes japonais d'origine sont inclus pour audit éditorial."
   ],
   "entries": [
     {
@@ -40,10 +41,10 @@
         "en": "service counter; point of contact",
         "be": "Акно абслугоўвання; кантактны пункт"
       },
-      "source_context": null,
+      "source_context": "ご利用の（　　　）は、こちらの窓口で手続きをお願いします。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "手続き",
@@ -61,10 +62,10 @@
         "en": "procedure; formality",
         "be": "Працэдура; фармальнасць"
       },
-      "source_context": null,
+      "source_context": "ご利用の（　　　）は、こちらの窓口で手続きをお願いします。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "部署",
@@ -82,10 +83,10 @@
         "en": "department; section",
         "be": "Аддзел; падраздзяленне"
       },
-      "source_context": null,
+      "source_context": "新しい部署に異動する（　　　）、関係者に挨拶をした。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "異動",
@@ -103,10 +104,10 @@
         "en": "personnel transfer; change of assignment",
         "be": "Перавод на іншую пасаду"
       },
-      "source_context": null,
+      "source_context": "新しい部署に異動する（　　　）、関係者に挨拶をした。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "関係者",
@@ -124,10 +125,10 @@
         "en": "people concerned; parties involved",
         "be": "Зацікаўленыя асобы"
       },
-      "source_context": null,
+      "source_context": "新しい部署に異動する（　　　）、関係者に挨拶をした。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "記者会見",
@@ -145,10 +146,10 @@
         "en": "press conference",
         "be": "Прэс-канферэнцыя"
       },
-      "source_context": null,
+      "source_context": "新製品を発売する（　　　）、記者会見が開かれた。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "衰退",
@@ -166,10 +167,10 @@
         "en": "decline; gradual weakening",
         "be": "Заняпад; паступовае аслабленне"
       },
-      "source_context": null,
+      "source_context": "地方の商店街は少しずつ衰退し（　　　）。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "物価",
@@ -187,10 +188,10 @@
         "en": "prices of goods and services; price level",
         "be": "Цэны на тавары і паслугі"
       },
-      "source_context": null,
+      "source_context": "物価は上がる（　　　）で、家計への負担が増している。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "家計",
@@ -208,17 +209,17 @@
         "en": "household finances; family budget",
         "be": "Сямейны бюджэт; фінансы хатняй гаспадаркі"
       },
-      "source_context": null,
+      "source_context": "物価は上がる（　　　）で、家計への負担が増している。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "負担",
       "reading": "ふたん",
       "definitions": {
         "vi": "gánh nặng; khoản phải chịu",
-        "zh-CN": "负担； 부담",
+        "zh-CN": "负担；承担的责任",
         "zh-TW": "負擔；責任",
         "ko": "부담; 짐",
         "es": "carga; responsabilidad",
@@ -229,10 +230,10 @@
         "en": "burden; responsibility to bear",
         "be": "Цяжар; абавязак"
       },
-      "source_context": null,
+      "source_context": "物価は上がる（　　　）で、家計への負担が増している。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "審査",
@@ -250,10 +251,10 @@
         "en": "screening; examination to assess suitability or quality",
         "be": "Праверка; ацэнка"
       },
-      "source_context": null,
+      "source_context": "必要書類を提出した（　　　）、審査が始まります。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "必要書類",
@@ -271,10 +272,10 @@
         "en": "required documents; necessary paperwork",
         "be": "Неабходныя дакументы"
       },
-      "source_context": null,
+      "source_context": "必要書類を提出した（　　　）、審査が始まります。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "提出",
@@ -292,10 +293,10 @@
         "en": "submission; formal delivery",
         "be": "Падача; прадстаўленне"
       },
-      "source_context": null,
+      "source_context": "必要書類を提出した（　　　）、審査が始まります。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "担当者",
@@ -313,10 +314,10 @@
         "en": "person in charge; 담당자",
         "be": "Адказная асоба"
       },
-      "source_context": null,
+      "source_context": "担当者が到着し（　　　）、会議を始めます。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "専門知識",
@@ -334,10 +335,10 @@
         "en": "specialized knowledge; expertise",
         "be": "Спецыяльныя веды"
       },
-      "source_context": null,
+      "source_context": "彼は専門知識（　　　）、豊富な実務経験も持っている。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "実務経験",
@@ -355,10 +356,10 @@
         "en": "practical work experience",
         "be": "Практычны досвед працы"
       },
-      "source_context": null,
+      "source_context": "彼は専門知識（　　　）、豊富な実務経験も持っている。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "安全性",
@@ -376,10 +377,10 @@
         "en": "safety; degree of being safe",
         "be": "Бяспека; ступень бяспечнасці"
       },
-      "source_context": null,
+      "source_context": "安全性（　　　）、使いやすさも重視して設計した。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "消費電力",
@@ -397,10 +398,10 @@
         "en": "power consumption; electrical power usage",
         "be": "Спажываная электрычная магутнасць"
       },
-      "source_context": null,
+      "source_context": "この製品は高性能な（　　　）、消費電力も少ない。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "応募条件",
@@ -418,10 +419,10 @@
         "en": "application requirements; eligibility criteria",
         "be": "Умовы падачы заяўкі"
       },
-      "source_context": null,
+      "source_context": "応募条件は年齢（　　　）、経験の有無も問いません。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "有無",
@@ -439,10 +440,10 @@
         "en": "presence or absence; whether something exists",
         "be": "Наяўнасць або адсутнасць"
       },
-      "source_context": null,
+      "source_context": "応募条件は年齢（　　　）、経験の有無も問いません。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "条例",
@@ -460,10 +461,10 @@
         "en": "local ordinance; municipal regulation",
         "be": "Мясцовая пастанова"
       },
-      "source_context": null,
+      "source_context": "新しい条例（　　　）、住民の間で議論が続いている。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "住民",
@@ -481,10 +482,10 @@
         "en": "residents; inhabitants",
         "be": "Жыхары"
       },
-      "source_context": null,
+      "source_context": "新しい条例（　　　）、住民の間で議論が続いている。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "議論",
@@ -502,10 +503,10 @@
         "en": "discussion; debate",
         "be": "Абмеркаванне; дыскусія"
       },
-      "source_context": null,
+      "source_context": "新しい条例（　　　）、住民の間で議論が続いている。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "交渉",
@@ -523,10 +524,10 @@
         "en": "negotiation between parties",
         "be": "Перамовы"
       },
-      "source_context": null,
+      "source_context": "交渉（　　　）、双方が異なる主張を続けた。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "双方",
@@ -544,10 +545,10 @@
         "en": "both parties; both sides",
         "be": "Абодва бакі"
       },
-      "source_context": null,
+      "source_context": "交渉（　　　）、双方が異なる主張を続けた。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "主張",
@@ -565,10 +566,10 @@
         "en": "claim; assertion; position maintained",
         "be": "Сцвярджэнне; адстойваная пазіцыя"
       },
-      "source_context": null,
+      "source_context": "交渉（　　　）、双方が異なる主張を続けた。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "批判",
@@ -586,10 +587,10 @@
         "en": "criticism; critical assessment",
         "be": "Крытыка"
       },
-      "source_context": null,
+      "source_context": "この結果に対して、専門家から厳しい批判が出た。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "基準",
@@ -607,10 +608,10 @@
         "en": "standard; criterion; benchmark",
         "be": "Крытэрый; стандарт"
       },
-      "source_context": null,
+      "source_context": "政府の定めた基準（　　　）、審査が行われる。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "合意",
@@ -628,10 +629,10 @@
         "en": "agreement; mutual consent",
         "be": "Згода; пагадненне"
       },
-      "source_context": null,
+      "source_context": "国際的な合意の（　　　）、各国が協力を進めている。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "規定",
@@ -649,10 +650,10 @@
         "en": "regulation; provision; stipulated rule",
         "be": "Палажэнне; правіла"
       },
-      "source_context": null,
+      "source_context": "会社の規定に沿って、必要な書類を提出してください。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "管理体制",
@@ -670,10 +671,10 @@
         "en": "management system; administrative structure",
         "be": "Сістэма кіравання"
       },
-      "source_context": null,
+      "source_context": "実験は厳重な管理体制の（　　　）行われた。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "配分",
@@ -691,10 +692,10 @@
         "en": "allocation; distribution among several parties",
         "be": "Размеркаванне"
       },
-      "source_context": null,
+      "source_context": "予算の配分（　　　）、会議で意見が対立した。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "監督",
@@ -712,10 +713,10 @@
         "en": "supervision; oversight",
         "be": "Нагляд; кантроль"
       },
-      "source_context": null,
+      "source_context": "専門家の監督（　　　）、実験を行った。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "運用",
@@ -733,10 +734,10 @@
         "en": "operation; practical management or implementation",
         "be": "Эксплуатацыя; практычнае прымяненне"
       },
-      "source_context": null,
+      "source_context": "会社の方針（　　　）、新しい制度が運用されている。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "生活費",
@@ -754,10 +755,10 @@
         "en": "living expenses; cost of daily life",
         "be": "Выдаткі на жыццё"
       },
-      "source_context": null,
+      "source_context": "都会は便利な（　）、生活費が高い。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "解決",
@@ -775,10 +776,10 @@
         "en": "solution; resolution of a problem",
         "be": "Вырашэнне; урэгуляванне"
       },
-      "source_context": null,
+      "source_context": "新しい技術（　）問題を解決した。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "誤解",
@@ -796,10 +797,10 @@
         "en": "misunderstanding; mistaken interpretation",
         "be": "Непаразуменне"
       },
-      "source_context": null,
+      "source_context": "小さな誤解（　）、二人はけんかになった。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "通行止め",
@@ -817,10 +818,10 @@
         "en": "road closed; passage prohibited",
         "be": "Праезд забаронены; дарога закрытая"
       },
-      "source_context": null,
+      "source_context": "事故の（　）、道路が通行止めになった。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "自動化",
@@ -838,10 +839,10 @@
         "en": "automation; making a process automatic",
         "be": "Аўтаматызацыя"
       },
-      "source_context": null,
+      "source_context": "自動化は人の労働を減らしてくれる一方で、人の工夫する能力を( )。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "労働",
@@ -859,10 +860,10 @@
         "en": "labor; work",
         "be": "Праца; працоўная дзейнасць"
       },
-      "source_context": null,
+      "source_context": "自動化は人の労働を減らしてくれる一方で、人の工夫する能力を( )。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "工夫",
@@ -880,10 +881,10 @@
         "en": "ingenuity; device; creative way of doing something",
         "be": "Вынаходлівасць; хітры спосаб"
       },
-      "source_context": null,
+      "source_context": "自動化は人の労働を減らしてくれる一方で、人の工夫する能力を( )。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "能力",
@@ -901,10 +902,10 @@
         "en": "ability; capability",
         "be": "Здольнасць; уменне"
       },
-      "source_context": null,
+      "source_context": "自動化は人の労働を減らしてくれる一方で、人の工夫する能力を( )。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "特徴",
@@ -922,10 +923,10 @@
         "en": "feature; characteristic; distinguishing trait",
         "be": "Асаблівасць; характэрная рыса"
       },
-      "source_context": null,
+      "source_context": "その人には一度会っただけだが、すぐに思い出せる( )特徴のある人だ。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "不注意",
@@ -943,10 +944,10 @@
         "en": "carelessness; lack of attention",
         "be": "Няўважлівасць; неасцярожнасць"
       },
-      "source_context": null,
+      "source_context": "不注意の（　）で、コップを割ってしまった。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "後片付け",
@@ -964,10 +965,10 @@
         "en": "tidying up; cleanup after an activity",
         "be": "Прыбіранне пасля працы"
       },
-      "source_context": null,
+      "source_context": "会社員A「ぼく、5時の新幹線に乗るんだ。あ、遅れそうだ。急がないと……。」 会社員B「( )なら後片付けはわたしがやっておくから、早く行って。」",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "発電",
@@ -985,10 +986,10 @@
         "en": "electricity generation; power generation",
         "be": "Вытворчасць электраэнергіі"
       },
-      "source_context": null,
+      "source_context": "太陽熱( )発電は、24時間可能だ。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "退院",
@@ -1006,10 +1007,10 @@
         "en": "discharge from hospital",
         "be": "Выпіска са шпіталя"
       },
-      "source_context": null,
+      "source_context": "石田さんの奥さんの話では、石田さんはあした退院する( )。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     },
     {
       "term": "満足",
@@ -1027,10 +1028,10 @@
         "en": "satisfaction; being content",
         "be": "Задавальненне; задаволенасць"
       },
-      "source_context": null,
+      "source_context": "アンケートの結果から、ほとんどの人がこの商品に満足している( )。",
       "definition_note": "Définition lexicale contextualisée ; vérifier le sens exact à l'affichage avec la phrase source.",
       "reading_verification": "lecture japonaise standard ; contrôle éditorial final recommandé",
-      "phase2_status": "contenu préparé — relecture linguistique native requise"
+      "phase2_status": "lecture et définitions préparées ; relecture native à effectuer"
     }
   ]
 }
