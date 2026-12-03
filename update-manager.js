@@ -3,15 +3,7 @@
 
   const CHECK_INTERVAL_MS = 60_000;
   const CHECK_URL = new URL("./index.html", window.location.href);
-  const SAFE_SCREENS = new Set([
-    "screen-dashboard",
-    "screen-home",
-    "screen-onboarding-language",
-    "screen-onboarding-intro",
-    "screen-onboarding-avatar",
-    "screen-result",
-    "screen-pause"
-  ]);
+  const SAFE_SCREENS = new Set(["screen-dashboard", "screen-home"]);
 
   let baseline = null;
   let updatePending = false;
