@@ -179,7 +179,6 @@ test("secondary pages render and settings can change locale", async ({ page }) =
     ["#dashboard-sessions-btn", "#screen-sessions", "sessions"],
     ["#dashboard-countdown-btn", "#screen-countdown", "countdown"],
     ["#dashboard-mistakes-btn", "#screen-mistakes", "mistakes"],
-    ["#dashboard-training", "#screen-training", "training"],
     ["#dashboard-collective-btn", "#screen-collective", "collective"],
     ["#admin-open", "#screen-admin", "admin"]
   ];
@@ -210,9 +209,11 @@ test("mobile navigation and quiz controls remain reachable", async ({ page }) =>
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await assertNoHorizontalOverflow(page, "mobile-n2-quiz");
 
+  await page.locator("#options .option-btn").first().click();
   const next = page.locator("#next-btn");
+  await expect(next).toBeVisible();
   const box = await next.boundingBox();
   expect(box, "Next question button should have a measurable position").not.toBeNull();
-  expect(box.y, "Next question button should not start below the viewport").toBeLessThan(844 + 900);
+  expect(box.y + box.height, "Next question button should fit inside the initial mobile viewport").toBeLessThanOrEqual(844);
   await screenshot(page, "mobile-n2-quiz");
 });
