@@ -75,7 +75,7 @@
     const found = [];
     for (const [term, entry] of dictionary) {
       if (term.length < 2 || /[～〜（）()]/.test(term)) continue;
-      if (excluded.some(value => value.includes(term) || term.includes(value))) continue;
+      if (excluded.some(value => value.includes(term))) continue;
       let from = 0, at;
       while ((at = sourceText.indexOf(term, from)) !== -1) {
         found.push({term,entry,start:at,end:at+term.length});
