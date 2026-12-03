@@ -225,8 +225,15 @@ test("kanji incorrect answers are saved to focused review", async ({ page }) => 
     if (!chosen) return null;
     const progress = {};
     for (const row of rows) {
-      const key = [row.step, row.number, row.word, row.example].join("|");
-      if (row !== chosen) progress[key] = { mistakes: 0, stage: "mastered", easyCount: 2 };
+      const legacyKey = [row.step, row.number, row.word, row.example].join("|");
+      if (row !== chosen) {
+        const mastered = { mistakes: 0, stage: "mastered", easyCount: 2 };
+        // kanji-study.js prefers id/__studyId over the legacy key.
+        // Seed every supported key so this test isolates exactly one active card.
+        if (row.id) progress[row.id] = mastered;
+        if (row.__studyId) progress[row.__studyId] = mastered;
+        progress[legacyKey] = mastered;
+      }
     }
     localStorage.setItem("kanji-study-progress-v1", JSON.stringify(progress));
     return { word: chosen.word, reading: chosen.reading };
@@ -281,8 +288,15 @@ test("kanji mastery requires two Easy ratings and persists after the session", a
     if (!chosen) return null;
     const progress = {};
     for (const row of rows) {
-      const key = [row.step, row.number, row.word, row.example].join("|");
-      if (row !== chosen) progress[key] = { mistakes: 0, stage: "mastered", easyCount: 2 };
+      const legacyKey = [row.step, row.number, row.word, row.example].join("|");
+      if (row !== chosen) {
+        const mastered = { mistakes: 0, stage: "mastered", easyCount: 2 };
+        // kanji-study.js prefers id/__studyId over the legacy key.
+        // Seed every supported key so this test isolates exactly one active card.
+        if (row.id) progress[row.id] = mastered;
+        if (row.__studyId) progress[row.__studyId] = mastered;
+        progress[legacyKey] = mastered;
+      }
     }
     localStorage.setItem("kanji-study-progress-v1", JSON.stringify(progress));
     return { reading: chosen.reading, word: chosen.word };
