@@ -84,10 +84,29 @@ Les mots extraits sont maintenant recensés par corpus. Il reste à faire la sé
 
 ## 8. Règles de sélection validées
 
-- Les 47 entrées retenues proviennent des banques de grammaire/compréhension N2 et N3 ; elles sont accompagnées d'un contexte source et d'une justification pédagogique.
+- Les 48 entrées retenues proviennent des banques de grammaire/compréhension N2 et N3 ; elles sont accompagnées d'un contexte source et d'une justification pédagogique.
 - Les listes et quiz de vocabulaire ne sont pas utilisés comme source d'entrées à annoter. Dans toute activité de vocabulaire, le mot testé, les réponses proposées et les mots explicitement enseignés doivent rester non cliquables, même s'ils figurent dans la liste des candidats pour une autre activité.
 - Un candidat ne doit pas être annoté s'il constitue l'objet grammatical de la question ou s'il peut révéler la réponse.
 - Les données Kanji restent hors périmètre, y compris dans les sessions mixtes.
 - Les lectures et définitions sont volontairement laissées vides : elles appartiennent à la phase 2.
 
 **Bilan : phase 1 terminée.**
+
+## 9. Phase 2 — lectures et définitions multilingues
+
+Le fichier `contextual-dictionary-data.json` contient les données préparées pour les 48 termes sélectionnés :
+
+- lecture japonaise renseignée pour chaque terme ;
+- définition contextualisée dans les 11 langues de l'interface : `vi`, `zh-CN`, `zh-TW`, `ko`, `es`, `it`, `ne`, `my`, `fr`, `en`, `be` ;
+- séparation entre les données éditoriales et le fichier de sélection source ;
+- aucune modification de l'intégration, des exercices ou de la section Kanji.
+
+### Contrôles automatiques effectués
+
+- 48 entrées dans le fichier de données ;
+- correspondance exacte des 48 termes avec la sélection de phase 1 ;
+- 11 définitions renseignées pour chaque terme (528 champs de définition) ;
+- aucune lecture manquante ;
+- aucune définition linguistique vide.
+
+**Limite éditoriale :** les données sont préparées, mais les traductions n'ont pas été relues par des locuteurs natifs. Elles doivent être considérées comme une première version éditoriale avant activation publique.
