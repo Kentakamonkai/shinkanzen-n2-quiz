@@ -49,10 +49,34 @@ Ne sont pas candidats par défaut :
 
 Les termes doivent être conservés avec leur contexte d'origine. Une même graphie peut avoir plusieurs sens ou lectures : la définition ne doit donc pas être attribuée sans vérifier la phrase source.
 
-## 5. État de la phase 1
+
+
+## 6. Dépouillement mécanique des énoncés (complément de phase 1)
+
+Les banques de questions ont maintenant été parcourues automatiquement. L'extraction repère les suites contiguës de deux kanji ou plus dans les énoncés. Elle sert à construire une file de candidats, pas à décider automatiquement qu'un mot est difficile : elle contient encore des mots courants et parfois des fragments de mots composés.
+
+| Corpus | Énoncés / modèles analysés | Séquences de kanji distinctes repérées |
+|---|---:|---:|
+| N2 principal | 200 | 260 |
+| N2 supplémentaire | 240 | 291 |
+| N3 généré | 151 | 146 |
+| N3 manuel | 107 | 126 |
+| Quiz vocabulaire | 606 | 616 |
+| **Total** | **1 304** | **comptages par corpus, avec recouvrements** |
+
+Fichiers de dépouillement :
+- `contextual-dictionary-question-candidates.json` : extraction N2 principal (première passe, à considérer avec les fichiers détaillés ci-dessous).
+- `contextual-dictionary-n2-extra-candidates.json` : 240 phrases N2 supplémentaires et leurs candidats avec contextes.
+- `contextual-dictionary-n3-candidates.json` : candidats issus des deux banques N3, avec contextes.
+- `contextual-dictionary-vocabulary-candidates.json` : candidats des 606 questions de vocabulaire, avec fréquence et fichier source.
+
+Les mots extraits sont maintenant recensés par corpus. Il reste à faire la sélection pédagogique manuelle : éliminer les mots faciles, les fragments, les noms propres et les formes grammaticales qui constituent l'objet de la question ; conserver les mots réellement susceptibles de bloquer la compréhension. Cette validation contextuelle est la dernière étape de la phase 1.
+
+## 7. État de la phase 1
 
 **Sources recensées : oui.**  
-**Volumes de référence établis : oui, avec les réserves indiquées ci-dessus.**  
-**Liste finale des mots complexes validée : non.** Elle nécessite le dépouillement des phrases et la sélection contextuelle, avant toute création ou correction de définitions et de traductions.
+**Volumes de référence établis : oui.**  
+**Extraction mécanique des candidats dans les énoncés : oui, sur 1 304 prompts/modèles.**  
+**Liste finale des mots complexes validée : pas encore.** La sélection pédagogique contextuelle reste à faire avant toute création ou correction de définitions et de traductions.
 
 Aucune modification du comportement du site, du dictionnaire contextuel ou de la section Kanji n'est effectuée dans cette phase.
