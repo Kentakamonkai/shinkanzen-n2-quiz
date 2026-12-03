@@ -27,8 +27,8 @@ function profile(){
 function favorites(){try{return JSON.parse(localStorage.getItem(STORE)||"[]");}catch(e){return [];}}
 function saveFavorites(v){try{localStorage.setItem(STORE,JSON.stringify(v));}catch(e){}}
 function countdown(){return '<div class="lab-countdown"><span class="lab-countdown-mark">◷</span><span>COMPTE À REBOURS</span><b>ACCÈS INDÉPENDANT</b></div>';}
-function actionsMarkup(){
- return '<div class="lab-actions">'+actions.map(([icon,label])=>'<span class="lab-action"><i aria-hidden="true">'+icon+'</i><small>'+label+'</small></span>').join("")+'</div>';
+function actionsMarkup(layout){
+ return '<div class="lab-actions lab-actions-'+layout+'">'+actions.map(([icon,label])=>'<span class="lab-action"><i aria-hidden="true">'+icon+'</i><small>'+label+'</small></span>').join("")+'</div>';
 }
 function cardMarkup(v,p){
  const percent=Math.round(p.within/p.needed*100);
@@ -38,16 +38,16 @@ function cardMarkup(v,p){
  const xp='<div class="lab-xp"><div><span>EXP</span><b>'+p.within+' / '+p.needed+' XP</b></div><i><em style="width:'+percent+'%"></em></i></div>';
  let body="";
  switch(v.layout){
- case "split": body='<div class="lab-card-main">'+avatar+identity+level+'</div>'+xp+actionsMarkup();break;
- case "insignia": body='<div class="lab-card-main">'+avatar+identity+'<div class="lab-insignia">'+level+'<span>RANK</span></div></div>'+xp+actionsMarkup();break;
- case "identity": body='<div class="lab-card-main lab-identity-first">'+identity+avatar+'</div><div class="lab-inline-meta">'+level+xp+'</div>'+actionsMarkup();break;
- case "gold": body='<div class="lab-card-main">'+avatar+identity+'</div><div class="lab-gold-line">'+level+xp+'</div>'+actionsMarkup();break;
- case "command": body='<div class="lab-card-main">'+avatar+identity+'<div class="lab-level-compact">LV.<b>'+p.level+'</b></div></div>'+xp+actionsMarkup();break;
- case "open": body='<div class="lab-card-main">'+avatar+identity+level+'</div>'+xp+actionsMarkup();break;
- case "cut": body='<div class="lab-cut-top"><span>PLAYER ID / 0'+v.id+'</span><b>赤門会</b></div><div class="lab-card-main">'+avatar+identity+level+'</div>'+xp+actionsMarkup();break;
- case "glass": body='<div class="lab-card-main">'+avatar+identity+level+'</div>'+xp+actionsMarkup();break;
- case "metal": body='<div class="lab-card-main">'+identity+level+'</div><div class="lab-metal-bottom">'+avatar+xp+'</div>'+actionsMarkup();break;
- case "console": body='<div class="lab-console-top">'+avatar+identity+level+'</div>'+xp+actionsMarkup();break;
+ case "split": body='<div class="lab-card-main">'+avatar+identity+level+'</div>'+xp+actionsMarkup(v.layout);break;
+ case "insignia": body='<div class="lab-card-main">'+avatar+identity+'<div class="lab-insignia">'+level+'<span>RANK</span></div></div>'+xp+actionsMarkup(v.layout);break;
+ case "identity": body='<div class="lab-card-main lab-identity-first">'+identity+avatar+'</div><div class="lab-inline-meta">'+level+xp+'</div>'+actionsMarkup(v.layout);break;
+ case "gold": body='<div class="lab-card-main">'+avatar+identity+'</div><div class="lab-gold-line">'+level+xp+'</div>'+actionsMarkup(v.layout);break;
+ case "command": body='<div class="lab-card-main">'+avatar+identity+'<div class="lab-level-compact">LV.<b>'+p.level+'</b></div></div>'+xp+actionsMarkup(v.layout);break;
+ case "open": body='<div class="lab-card-main">'+avatar+identity+level+'</div>'+xp+actionsMarkup(v.layout);break;
+ case "cut": body='<div class="lab-cut-top"><span>PLAYER ID / 0'+v.id+'</span><b>赤門会</b></div><div class="lab-card-main">'+avatar+identity+level+'</div>'+xp+actionsMarkup(v.layout);break;
+ case "glass": body='<div class="lab-card-main">'+avatar+identity+level+'</div>'+xp+actionsMarkup(v.layout);break;
+ case "metal": body='<div class="lab-card-main">'+identity+level+'</div><div class="lab-metal-bottom">'+avatar+xp+'</div>'+actionsMarkup(v.layout);break;
+ case "console": body='<div class="lab-console-top">'+avatar+identity+level+'</div>'+xp+actionsMarkup(v.layout);break;
  }
  return '<article class="lab-experiment"><header><div><small>PROTOTYPE '+v.id+'</small><h3>'+v.name+'</h3><p>'+v.note+'</p></div><button class="lab-favorite" type="button" data-favorite="'+v.id+'" aria-pressed="false">☆ À garder</button></header><div class="lab-preview lab-'+v.layout+'"><div class="lab-player-card">'+body+'</div>'+countdown()+'</div></article>';
 }
