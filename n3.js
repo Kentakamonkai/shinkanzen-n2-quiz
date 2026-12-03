@@ -172,8 +172,7 @@
     try{localStorage.setItem(STORE,JSON.stringify(stats));}catch(error){console.warn("[N3 session history]",error);}
     window.dispatchEvent(new CustomEvent("n3-study-session-saved",{detail:record}));
     const sync=window.collectiveSync;
-    if(sync&&sync.ready)Promise.resolve(sync.ready).then(async ready=>{
-      if(!ready)return;
+    if(sync)Promise.resolve().then(async ()=>{
       for(const [position,choice] of Object.entries(answered)){const syncKey=sessionId+":"+position;if(syncedAnswers.has(syncKey))continue;const q=sessionQuestions[Number(position)];if(q&&await sync.recordAnswer(q,choice,{sessionId,subjectId:"n3-grammar"}))syncedAnswers.add(syncKey);}
       if(completed&&!syncedSessions.has(sessionId)&&await sync.recordSession({sessionId,subjectId:"n3-grammar"},{answered:Object.keys(answered).length,score}))syncedSessions.add(sessionId);
     }).catch(error=>console.warn("[N3 collective sync]",error));
