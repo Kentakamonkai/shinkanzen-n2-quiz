@@ -202,7 +202,7 @@ test("kanji selection and the appropriate flashcard answer path work", async ({ 
     await expect(page.locator("#kanji-feedback")).toBeVisible();
     const next = page.locator("#kanji-next");
     const rating = page.locator("#kanji-rating-area");
-    await expect(next.or(rating)).toBeVisible();
+    await expect.poll(async () => (await next.isVisible()) || (await rating.isVisible())).toBe(true);
     if (await rating.isVisible()) await rating.locator("[data-rate='hard']").click();
     else await next.click();
   } else {
@@ -299,7 +299,11 @@ test("kanji mastery requires two Easy ratings and persists after the session", a
       }
     }
     localStorage.setItem("kanji-study-progress-v1", JSON.stringify(progress));
-    return { reading: chosen.reading, word: chosen.word };
+    return {
+      reading: chosen.reading,
+      word: chosen.word,
+      expectedMasteredBefore: rows.length - 1
+    };
   });
   expect(target).not.toBeNull();
   await page.locator("[data-range='0']").click();
@@ -323,7 +327,7 @@ test("kanji mastery requires two Easy ratings and persists after the session", a
   await page.locator("#kanji-rating-area [data-rate='easy']").click();
   await expect(page.locator(".kanji-session-done")).toBeVisible();
   await page.locator("#kanji-finish-home").click();
-  await expect(page.locator("#kanji-mastered-count")).toHaveText("1");
+  await expect(page.locator("#kanji-mastered-count")).toHaveText(String(target.expectedMasteredBefore + 1));
   await screenshot(page, "kanji-mastered-after-two-easy-ratings");
 });
 
