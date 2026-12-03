@@ -516,7 +516,7 @@
     },
     {
       "term": "生活費",
-      "source": "N3 généré",
+      "source": "n3-data.js · chapitre 6",
       "context": "都会は便利な（　）、生活費が高い。",
       "difficulty_reason": "Terme concret mais potentiellement difficile dans un contexte de vie quotidienne.",
       "reading": null,
@@ -531,7 +531,7 @@
     },
     {
       "term": "解決",
-      "source": "N3 généré",
+      "source": "n3-data.js · chapitre 5",
       "context": "新しい技術（　）問題を解決した。",
       "difficulty_reason": "Nom/verbe abstrait central dans les textes explicatifs.",
       "reading": null,
@@ -546,7 +546,7 @@
     },
     {
       "term": "誤解",
-      "source": "N3 généré",
+      "source": "n3-data.js · chapitre 5",
       "context": "小さな誤解（　）、二人はけんかになった。",
       "difficulty_reason": "Composé dont le sens n'est pas entièrement transparent.",
       "reading": null,
@@ -561,7 +561,7 @@
     },
     {
       "term": "通行止め",
-      "source": "N3 généré",
+      "source": "n3-data.js · chapitre 5",
       "context": "事故の（　）、道路が通行止めになった。",
       "difficulty_reason": "Expression de signalisation et d'information publique.",
       "reading": null,
@@ -576,8 +576,8 @@
     },
     {
       "term": "自動化",
-      "source": "N3 manuel",
-      "context": "この工程は自動化が進んでいる。",
+      "source": "n3-manual-data.js · n3-manual-040",
+      "context": "自動化は人の労働を減らしてくれる一方で、人の工夫する能力を( )。",
       "difficulty_reason": "Terme technique abstrait ; contexte exact à confirmer lors de la phase de lecture/définition.",
       "reading": null,
       "definitions": null,
@@ -591,8 +591,8 @@
     },
     {
       "term": "労働",
-      "source": "N3 manuel",
-      "context": "自動化が進むと、労働の形も変わる。",
+      "source": "n3-manual-data.js · n3-manual-040",
+      "context": "自動化は人の労働を減らしてくれる一方で、人の工夫する能力を( )。",
       "difficulty_reason": "Vocabulaire socio-économique de registre écrit ; contexte à vérifier dans la phrase source.",
       "reading": null,
       "definitions": null,
@@ -606,8 +606,8 @@
     },
     {
       "term": "工夫",
-      "source": "N3 manuel",
-      "context": "毎日の生活に小さな工夫を取り入れている。",
+      "source": "n3-manual-data.js · n3-manual-040",
+      "context": "自動化は人の労働を減らしてくれる一方で、人の工夫する能力を( )。",
       "difficulty_reason": "Nom/verbe abstrait signifiant idée pratique ou adaptation ingénieuse ; contexte à confirmer.",
       "reading": null,
       "definitions": null,
@@ -621,8 +621,8 @@
     },
     {
       "term": "能力",
-      "source": "N3 manuel",
-      "context": "経験を通じて、問題を解決する能力が身についた。",
+      "source": "n3-manual-data.js · n3-manual-040",
+      "context": "自動化は人の労働を減らしてくれる一方で、人の工夫する能力を( )。",
       "difficulty_reason": "Nom abstrait fréquent dans les textes explicatifs.",
       "reading": null,
       "definitions": null,
@@ -636,8 +636,8 @@
     },
     {
       "term": "特徴",
-      "source": "N3 manuel",
-      "context": "この製品の特徴を説明してください。",
+      "source": "n3-manual-data.js · n3-manual-048",
+      "context": "その人には一度会っただけだが、すぐに思い出せる( )特徴のある人だ。",
       "difficulty_reason": "Nom abstrait fréquent dans les consignes descriptives.",
       "reading": null,
       "definitions": null,
@@ -651,7 +651,7 @@
     },
     {
       "term": "不注意",
-      "source": "N3 généré",
+      "source": "n3-data.js · chapitre 5",
       "context": "不注意の（　）で、コップを割ってしまった。",
       "difficulty_reason": "Nom abstrait qui peut être confondu avec d'autres expressions de cause.",
       "reading": null,
@@ -666,8 +666,8 @@
     },
     {
       "term": "後片付け",
-      "source": "N3 manuel",
-      "context": "食事の後片付けを手伝ってください。",
+      "source": "n3-manual-data.js · n3-manual-066",
+      "context": "会社員A「ぼく、5時の新幹線に乗るんだ。あ、遅れそうだ。急がないと……。」 会社員B「( )なら後片付けはわたしがやっておくから、早く行って。」",
       "difficulty_reason": "Expression composée courante mais moins transparente.",
       "reading": null,
       "definitions": null,
@@ -681,8 +681,8 @@
     },
     {
       "term": "発電",
-      "source": "N3 manuel",
-      "context": "太陽熱を利用した発電が注目されている。",
+      "source": "n3-manual-data.js · n3-manual-077",
+      "context": "太陽熱( )発電は、24時間可能だ。",
       "difficulty_reason": "Terme technique utile pour les textes sur l'énergie.",
       "reading": null,
       "definitions": null,
@@ -696,8 +696,8 @@
     },
     {
       "term": "退院",
-      "source": "N3 manuel",
-      "context": "退院してから、少しずつ仕事に戻った。",
+      "source": "n3-manual-data.js · n3-manual-099",
+      "context": "石田さんの奥さんの話では、石田さんはあした退院する( )。",
       "difficulty_reason": "Terme médical de la vie quotidienne ; contexte à vérifier.",
       "reading": null,
       "definitions": null,
@@ -711,8 +711,8 @@
     },
     {
       "term": "満足",
-      "source": "N3 manuel",
-      "context": "結果に満足している。",
+      "source": "n3-manual-data.js · n3-manual-100",
+      "context": "アンケートの結果から、ほとんどの人がこの商品に満足している( )。",
       "difficulty_reason": "Nom/adjectif abstrait ; retenu seulement si non enseigné comme cible dans l'activité.",
       "reading": null,
       "definitions": null,
@@ -724,5 +724,6 @@
       },
       "safety_rule": "Ne jamais rendre ce terme cliquable dans une question de vocabulaire s'il est le mot testé, une réponse proposée, ou un élément explicitement à mémoriser. Dans les exercices de grammaire, ne pas l'annoter s'il constitue l'indice de réponse ou l'objet même de la question."
     }
-  ]
+  ],
+  "review_note": "Les exemples ont été recoupés dans les banques sources. Les lectures et définitions restent volontairement vides pour la phase 2."
 }
