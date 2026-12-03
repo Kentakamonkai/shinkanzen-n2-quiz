@@ -2701,3 +2701,65 @@ body[data-theme="night"] .settings-copy-action{background:#1b2a42;color:var(--in
  .settings-share-actions{display:grid;grid-template-columns:1fr}
  .settings-share-actions button{width:100%}
 }
+
+
+/* Premium polish — settings and top navigation */
+.topbar{min-height:60px;height:auto;padding:7px 0;border-bottom-color:rgba(135,158,194,.24)}
+.topbar .brand-mark{display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#1b3d78,#10234a);box-shadow:0 5px 15px rgba(16,35,74,.2);color:#f5d98e}
+.topbar .brand strong{color:#172b4d;font-size:12px;letter-spacing:.09em}
+.topbar .brand small{letter-spacing:.07em}
+.home-nav-btn{min-height:44px;padding:0 14px;border:1px solid rgba(129,155,199,.25);border-radius:14px;background:linear-gradient(145deg,#fff,#f3f6fc);color:#1b3768;box-shadow:0 5px 15px rgba(24,48,88,.08);font-weight:800;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background .18s ease}
+.home-nav-btn:hover{transform:translateY(-2px);border-color:rgba(70,119,205,.5);background:#fff;box-shadow:0 9px 20px rgba(24,48,88,.13)}
+.home-nav-btn:focus-visible{outline:3px solid rgba(75,133,235,.35);outline-offset:3px}
+.home-nav-btn svg{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.home-center-btn{min-width:48px;width:48px;height:44px;padding:0!important;border-color:rgba(214,177,91,.4);background:linear-gradient(145deg,#1d4484,#10264f);color:#f5d98e;box-shadow:0 6px 17px rgba(17,44,91,.2)}
+.home-center-btn:hover{background:linear-gradient(145deg,#28559e,#173566);border-color:#d6b15b;color:#ffe9a9}
+.home-center-btn svg{width:20px;height:20px}
+.pwa-install-btn{gap:8px}
+.pwa-install-btn svg{stroke:#a97820;fill:rgba(226,185,91,.18);stroke-width:1.7}
+.settings-icon-btn{gap:8px;font-family:var(--ui-font),sans-serif!important;font-size:13px!important}
+.settings-icon-btn svg{stroke:#285cae;fill:none}
+.feedback-compact-btn{min-height:40px!important;border-radius:12px!important;padding:0 13px!important;background:linear-gradient(145deg,#fff,#f4f7fc)!important;color:#294b7f!important;font-size:11px!important}
+.settings-screen{max-width:760px;margin:0 auto;padding:0 0 34px}
+.settings-screen>.section-heading{position:relative;overflow:hidden;margin:0 0 22px;padding:27px 28px 25px;border:1px solid rgba(117,151,211,.22);border-radius:24px;background:radial-gradient(circle at 92% 8%,rgba(82,139,232,.28),transparent 34%),linear-gradient(125deg,#10244a 0%,#173b73 58%,#24569a 100%);box-shadow:0 16px 34px rgba(14,37,78,.18)}
+.settings-screen>.section-heading:after{content:"文";position:absolute;right:24px;bottom:-35px;color:rgba(255,255,255,.07);font-family:"Noto Serif JP",serif;font-size:150px;font-weight:700;line-height:1;pointer-events:none}
+.settings-screen>.section-heading .eyebrow{position:relative;z-index:1;margin-bottom:9px;color:#e7c779;font-size:10px;font-weight:900;letter-spacing:.2em}
+.settings-screen>.section-heading h1{position:relative;z-index:1;margin:0 0 8px;color:#fff;font-family:var(--display-font);font-size:clamp(30px,5vw,40px);letter-spacing:-.035em}
+.settings-screen>.section-heading .muted{position:relative;z-index:1;color:#d4e0f5;font-size:13px}
+.settings-screen .settings-card{border:1px solid rgba(125,154,202,.2);border-radius:21px;background:linear-gradient(155deg,#fff 0%,#f8faff 100%);box-shadow:0 12px 30px rgba(24,49,91,.075)}
+.settings-card-heading{border-bottom-color:#e6edf8}
+.settings-card-heading h2{color:#18345f;font-size:17px}
+.settings-card-heading p{color:#71819a}
+.settings-card-icon{border:1px solid rgba(82,129,207,.16);background:linear-gradient(145deg,#eaf1ff,#d5e4ff);color:#2459a8;box-shadow:inset 0 1px rgba(255,255,255,.9)}
+.settings-share-card{position:relative;background:radial-gradient(circle at 100% 0,rgba(220,185,105,.17),transparent 38%),linear-gradient(145deg,#f7faff,#fff 72%)!important}
+.settings-share-icon{background:linear-gradient(145deg,#fff3d2,#f4dfaa);border-color:rgba(195,151,57,.24);color:#946d1f}
+.settings-field{color:#3c506f;font-size:12px;font-weight:800}
+.settings-field input,.settings-field select{border:1px solid #dce5f2;background:#fff;color:#203858;box-shadow:0 2px 5px rgba(26,54,96,.025)}
+.settings-field input:focus,.settings-field select:focus{border-color:#6b98e4;box-shadow:0 0 0 4px rgba(74,119,220,.13)}
+.settings-preferences .primary-btn,.settings-share-primary{border:1px solid #285bb0;background:linear-gradient(115deg,#2869ca,#17458f);color:#fff;box-shadow:0 7px 17px rgba(35,89,174,.22)}
+.settings-preferences .primary-btn:hover,.settings-share-primary:hover{background:linear-gradient(115deg,#3479df,#2054a4)}
+.settings-update-btn,.settings-copy-action{border:1px solid #d6e1f1;background:#f1f5fc;color:#294d7f}
+.settings-share-status{color:#637895}
+body[data-theme="night"] .settings-screen .section-heading{border-color:rgba(132,166,226,.2)}
+body[data-theme="night"] .settings-screen .settings-card{background:linear-gradient(155deg,#14243e,#101d33);border-color:#2b4164}
+body[data-theme="night"] .settings-card-heading{border-color:#2b4164}
+body[data-theme="night"] .settings-card-heading h2{color:#edf3ff}
+body[data-theme="night"] .settings-card-heading p,body[data-theme="night"] .settings-share-status{color:#a9bad5}
+body[data-theme="night"] .settings-field{color:#d3def0}
+body[data-theme="night"] .settings-field input,body[data-theme="night"] .settings-field select{background:#0d1a2e;border-color:#31496e;color:#edf3ff}
+body[data-theme="night"] .settings-share-card{background:radial-gradient(circle at 100% 0,rgba(218,177,91,.1),transparent 38%),linear-gradient(145deg,#172a49,#101d33)!important}
+body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings-copy-action{background:#1c3152;color:#dce8fb;border-color:#385174}
+@media(max-width:700px){
+ .topbar{gap:6px!important}
+ .home-nav-btn{min-height:40px}
+ .home-center-btn{width:40px;height:40px;min-height:40px!important}
+ .topbar-actions .home-nav-btn{min-height:40px!important}
+ .topbar-actions .settings-icon-btn{width:40px!important;height:40px;padding:0!important}
+ .topbar-actions .pwa-install-btn{width:40px;padding:0!important}
+ .pwa-install-label{display:none}
+ .settings-icon-btn svg,.pwa-install-btn svg{width:20px;height:20px}
+ .settings-screen>.section-heading{padding:23px 20px 21px;border-radius:20px}
+ .settings-screen>.section-heading:after{right:10px;font-size:120px}
+ .settings-screen .settings-card{padding:18px;border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){.home-nav-btn{transition:none}}
