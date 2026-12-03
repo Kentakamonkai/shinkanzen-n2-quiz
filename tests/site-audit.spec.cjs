@@ -834,7 +834,7 @@ test("personal progress and mistake notebook aggregate saved answers exactly onc
   const mistakes = await page.evaluate(() => window.getMistakeNotebookData());
   expect(mistakes).toHaveLength(1);
   expect(mistakes[0].count).toBe(seeded.expectedWrong);
-  expect(mistakes[0].title).toBe(String(seeded.expectedConcept));
+  expect(mistakes[0].id).toBe(String(seeded.expectedConcept));
   expect(mistakes[0].sessions).toBe(1);
   await expect(page.locator("#mistake-notebook-error-count")).toHaveText("1");
 });
