@@ -78,7 +78,7 @@ Les mots extraits sont maintenant recensés par corpus. Il reste à faire la sé
 **Volumes de référence établis : oui.**  
 **Extraction mécanique des candidats : oui, sur 1 304 prompts/modèles.**  
 **Sélection pédagogique manuelle : oui.**  
-**Liste définitive des candidats : enregistrée dans `contextual-dictionary-selected-terms.json` (47 termes sélectionnés, avec contexte et justification).**  
+**Liste définitive des candidats : enregistrée dans `contextual-dictionary-selected-terms.json` (48 termes sélectionnés, avec contexte et justification).**  
 **Protection du vocabulaire étudié : spécifiée pour exclure tout mot testé, toute réponse proposée et tout terme explicitement à mémoriser dans les activités de vocabulaire.**  
 **Section Kanji : entièrement exclue.**
 
