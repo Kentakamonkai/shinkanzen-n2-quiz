@@ -29,7 +29,9 @@
   if(!core||!/[一-龯々]/.test(core))return null;
   const start=example.indexOf(core);if(start<0)return null;
   let end=start+core.length;
-  while(end<example.length&&/[ぁ-ゖー]/.test(example[end]))end++;
+  // Include only the exact okurigana belonging to the vocabulary item.
+  // Do not absorb following particles such as が, は, を, に, etc.
+  if(trailing&&example.slice(end,end+trailing.length)===trailing)end+=trailing.length;
   let reading=String(x.reading||"");
   if(trailing&&reading.endsWith(trailing))reading=reading.slice(0,-trailing.length);
   return {start,end,surface:example.slice(start,end),kana:reading+example.slice(start+core.length,end)};
