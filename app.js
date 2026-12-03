@@ -317,11 +317,11 @@ function openSettings(){screen("settings");}
 
 
 const PLAYER_KEY="n2-player-profile-v1";
-const PLAYER_DEFAULT={name:"Player",avatarId:4,xp:0,xpByDay:{},completed:[],earned:[],title:"Débutant",setupComplete:false};
+const PLAYER_DEFAULT={name:"Player",avatarId:4,avatarCatalogVersion:null,xp:0,xpByDay:{},completed:[],earned:[],title:"Débutant",setupComplete:false};
 function loadPlayer(){try{return {...PLAYER_DEFAULT,...JSON.parse(localStorage.getItem(PLAYER_KEY)||"{}")};}catch(error){return {...PLAYER_DEFAULT};}}
 let player=loadPlayer(),activeMode="classic",modeTimer=null,bossTimer=null,avatarMotionIndex=0;
-function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}if(player.setupComplete&&window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"",player.avatarId);}
-window.addEventListener("collective-sync-ready",()=>{if(player.setupComplete&&window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"",player.avatarId);});
+function savePlayer(){try{localStorage.setItem(PLAYER_KEY,JSON.stringify(player));}catch(error){}if(player.setupComplete&&window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"",player.avatarId,player.avatarCatalogVersion||"legacy-unknown");}
+window.addEventListener("collective-sync-ready",()=>{if(player.setupComplete&&window.collectiveSync?.setPlayerNickname)void window.collectiveSync.setPlayerNickname(player.name||"",player.avatarId,player.avatarCatalogVersion||"legacy-unknown");});
 function playerLevel(){let level=1,xp=Math.max(0,Number(player.xp)||0),needed=15;while(xp>=needed){xp-=needed;level++;needed=15+(level-1)*2;}return {level,within:xp,needed};}
 function avatarMarkup(size="large"){
  const id=Number.isInteger(Number(player.avatarId))?Number(player.avatarId):4;
