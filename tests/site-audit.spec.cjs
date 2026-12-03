@@ -373,3 +373,30 @@ test("mobile navigation and quiz controls remain reachable", async ({ page }) =>
   expect(box.y + box.height, "Next question button should fit inside the initial mobile viewport").toBeLessThanOrEqual(844);
   await screenshot(page, "mobile-n2-quiz");
 });
+
+test("contextual dictionary protects vocabulary targets, answer options and Kanji", async ({ page }) => {
+  await prepare(page);
+  const audit = await page.evaluate(() => {
+    const dictionary = window.contextualDictionary;
+    const phrase = "仕事の負担を減らす。";
+    const ordinary = dictionary.render(phrase);
+    const protectedChoice = dictionary.render(phrase, { excludeTerms: ["負担"] });
+    const protectedAnswer = dictionary.render(phrase, { excludeTerms: ["仕事の負担を減らす"] });
+    const vocabulary = dictionary.render(phrase, { disabled: true });
+    const kanji = dictionary.render(phrase, { disabled: true });
+    return {
+      size: dictionary.size,
+      ordinaryHasTerm: ordinary.includes('data-context-dictionary-term="負担"'),
+      choiceProtected: !protectedChoice.includes("data-context-dictionary-term"),
+      answerProtected: !protectedAnswer.includes("data-context-dictionary-term"),
+      vocabularyDisabled: !vocabulary.includes("data-context-dictionary-term"),
+      kanjiDisabled: !kanji.includes("data-context-dictionary-term")
+    };
+  });
+  expect(audit.size).toBe(48);
+  expect(audit.ordinaryHasTerm).toBe(true);
+  expect(audit.choiceProtected).toBe(true);
+  expect(audit.answerProtected).toBe(true);
+  expect(audit.vocabularyDisabled).toBe(true);
+  expect(audit.kanjiDisabled).toBe(true);
+});
