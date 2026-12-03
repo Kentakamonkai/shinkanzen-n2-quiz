@@ -125,7 +125,7 @@
   const details=window.prompt(copy.prompt);if(details===null)return;if(!details.trim()){window.alert(copy.prompt);return}
   const button=$("kanji-report-question-btn");if(button)button.disabled=true;
   const mistake=sessionMistakes.slice().reverse().find(item=>item.grammar===(current.kanji||current.word));
-  const payload={subject_id:"kanji",question_key:"kanji:"+key(current),question_prompt:current.example||current.word||"",question_choices:[current.word||"",current.reading||""],correct_answer:(current.word||"")+" ("+(current.reading||"")+")",selected_answer:mistake?.wrong||"",translation:current.meaning||"",language,question_number:seen,session_id:sessionId||"",issue_details:details.trim(),browser_info:navigator.userAgent||""};
+  const payload={subject_id:"kanji",question_key:"kanji:"+key(current),question_prompt:current.example||current.word||"",question_choices:[current.word||"",current.reading||""],correct_answer:(current.word||"")+" ("+(current.reading||"")+")",selected_answer:mistake?.wrong||"",translation:current.translations?.[language]||current.meaning||"",language,question_number:seen,session_id:sessionId||"",issue_details:details.trim(),browser_info:navigator.userAgent||""};
   Promise.resolve(window.collectiveSync?.reportQuestion?.(payload)).then(ok=>window.alert(ok?copy.ok:copy.fail)).catch(()=>window.alert(copy.fail)).finally(()=>{if(button)button.disabled=false});
  }
  function normalizeReading(value){return String(value||"").normalize("NFKC").replace(/\s/g,"").replace(/[ァ-ン]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60))}
