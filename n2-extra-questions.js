@@ -23,7 +23,7 @@
          id:"n2-extra-"+String(ch).padStart(2,"0")+"-"+String(++nextId).padStart(3,"0"),
          ch,kind:"blank",prompt,choices:rotated,answer,grammar:grammarId,
          hint:grammar?grammar.meaning:"この文脈に合う文法表現を選びます。",
-         translationIndex:-1,extraTranslation:""
+         translationIndex:-1,extraTranslation:"",translations:{vi:"","zh-CN":"","zh-TW":"","ko":"","es":"","it":"","ne":"","my":"","fr":"","en":"","be":""},
        });
        chapterCount++;
      });
