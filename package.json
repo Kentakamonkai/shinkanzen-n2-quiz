@@ -1,0 +1,10 @@
+{
+  "name": "shinkanzen-n2-quiz",
+  "private": true,
+  "scripts": {
+    "test:visual": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0"
+  }
+}
