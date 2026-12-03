@@ -914,6 +914,7 @@ test("collective and admin dashboards display controlled aggregate figures consi
   expect(weak).toContain("5 erreurs / 8 tentatives");
   expect(weak).toContain("62,5 %");
 
+  await page.locator("#collective-back").click();
   await page.locator("#admin-open").click();
   await page.locator("#admin-password").fill("0705");
   await page.locator("#admin-login-form button[type=submit]").click();
