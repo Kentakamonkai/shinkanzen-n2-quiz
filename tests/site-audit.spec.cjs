@@ -87,6 +87,10 @@ test("dashboard layout stays within all target viewport widths", async ({ page }
 
 test("contextual dictionary opens readable, localized word cards without affecting Kanji", async ({ page }) => {
   await prepare(page);
+  await page.locator("#dashboard-start").click();
+  for (const block of await page.locator("[data-n2-block]").all()) await block.click();
+  await page.locator("#n2-start-test").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect.poll(() => page.evaluate(() => window.contextualDictionary?.size || 0)).toBeGreaterThan(0);
 
   await page.evaluate(() => {
