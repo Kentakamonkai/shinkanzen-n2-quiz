@@ -929,7 +929,7 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#admin-subject-stats")).toContainText("20.0 % erreurs");
   await expect(page.locator("#admin-weak-questions")).toContainText("5 erreurs");
   await expect(page.locator("#admin-weak-questions")).toContainText("8 tentatives");
-  await expect(page.locator("#admin-weak-questions")).toContainText("62,5 %");
+  await expect(page.locator("#admin-weak-questions")).toContainText("62.5 %");
   await expect(page.locator("#admin-daily-chart")).toContainText("20");
   await expect(page.locator("#admin-usernames")).toContainText("Audit Demo");
   for (const value of ["5", "4", "2"]) await expect(page.locator("#admin-usernames")).toContainText(value);
