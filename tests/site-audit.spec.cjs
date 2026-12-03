@@ -837,4 +837,39 @@ test("personal progress and mistake notebook aggregate saved answers exactly onc
   expect(mistakes[0].id).toBe(String(seeded.expectedConcept));
   expect(mistakes[0].sessions).toBe(1);
   await expect(page.locator("#mistake-notebook-error-count")).toHaveText("1");
+
+test("personal mistake notebook retains errors beyond the former 40-session cap", async ({ page }) => {
+  await prepare(page);
+  const expected = await page.evaluate(() => {
+    const question = window.GRAMMAR_QUIZ_DATA.questions[0];
+    const wrong = question.answer === 0 ? 1 : 0;
+    const sessions = Array.from({ length: 45 }, (_, index) => ({
+      sessionId: "audit-history-retention-" + index,
+      subjectId: "grammar-n2",
+      subjectLabel: "文法 N2",
+      createdAt: new Date(Date.UTC(2026, 10, 1, 0, index)).toISOString(),
+      updatedAt: new Date(Date.UTC(2026, 10, 1, 0, index)).toISOString(),
+      completed: true,
+      mode: "classic",
+      experienceMode: "classic",
+      order: [0],
+      answers: { "0": wrong },
+      fifties: 0,
+      usedFifty: {}
+    }));
+    localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify(sessions));
+    return {
+      concept: String(question.grammarName || question.grammar || question.term || question.id),
+      count: sessions.length
+    };
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  const mistakes = await page.evaluate(() => window.getMistakeNotebookData());
+  const item = mistakes.find(row => row.id === expected.concept && row.sourceLabel === "N2");
+  expect(item, "the first retained session's mistake must remain in the notebook").toBeTruthy();
+  expect(item.count).toBe(expected.count);
+  expect(item.sessions).toBe(expected.count);
+});
+
 });
