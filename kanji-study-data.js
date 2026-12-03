@@ -24,7 +24,7 @@ window.KANJI_STUDY_DATA = [
 {step:1,number:8,kanji:"疲",word:"疲れ",reading:"つかれ",example:"疲れが取れません。"},
 {step:1,number:9,kanji:"費",word:"〜費",reading:"ひ",example:"毎月の食費にいくらかかりますか。"},
 {step:1,number:9,kanji:"費",word:"費用",reading:"ひよう",example:"旅行の費用が足りない。"},
-{step:1,number:9,kanji:"費",word:"消費",reading:"しょうひ",example:"日本は海老の消費量が世界一です。"},
+{step:1,number:9,kanji:"費",word:"消費",reading:"しょうひ",example:"日本は海老の消費量が世界一です。",translations:{"es":"Japón es el país con mayor consumo de camarones del mundo."}},
 {step:1,number:10,kanji:"無",word:"無理",reading:"むり",example:"こんな宿題は無理です。"},
 {step:1,number:10,kanji:"無",word:"無料",reading:"むりょう",example:"スーパーの試食コーナーは無料です。"},
 {step:1,number:10,kanji:"無",word:"無事",reading:"ぶじ",example:"旅から無事に帰ってきました。"},
