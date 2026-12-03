@@ -400,3 +400,33 @@ test("contextual dictionary protects vocabulary targets, answer options and Kanj
   expect(audit.vocabularyDisabled).toBe(true);
   expect(audit.kanjiDisabled).toBe(true);
 });
+
+
+test("contextual dictionary entries have reviewed readings and clean French/English definitions", async ({ page }) => {
+  await prepare(page);
+  const audit = await page.evaluate(() => {
+    const data = window.CONTEXTUAL_DICTIONARY_DATA;
+    const entries = data?.entries || [];
+    const languages = data?.languages || [];
+    return {
+      count: entries.length,
+      allReadingsPresent: entries.every(entry => typeof entry.reading === "string" && entry.reading.length > 0),
+      allContextsPresent: entries.every(entry => typeof entry.source_context === "string" && entry.source_context.length > 0),
+      allDefinitionsPresent: entries.every(entry => languages.every(lang => typeof entry.definitions?.[lang] === "string" && entry.definitions[lang].trim().length > 0)),
+      noKoreanInVietnameseSubmission: entries.find(entry => entry.term === "提出")?.definitions?.vi?.includes("제출") === false,
+      noKoreanInEnglishPersonInCharge: entries.find(entry => entry.term === "担当者")?.definitions?.en?.includes("담당자") === false,
+      frenchSolutionHasVerb: entries.find(entry => entry.term === "解決")?.definitions?.fr?.startsWith("résoudre") === true,
+      englishSolutionHasVerb: entries.find(entry => entry.term === "解決")?.definitions?.en?.startsWith("to solve") === true,
+      reviewMetadataPresent: data?.editorial_review?.japanese_readings?.count === 48 && data?.editorial_review?.french?.count === 48 && data?.editorial_review?.english?.count === 48
+    };
+  });
+  expect(audit.count).toBe(48);
+  expect(audit.allReadingsPresent).toBe(true);
+  expect(audit.allContextsPresent).toBe(true);
+  expect(audit.allDefinitionsPresent).toBe(true);
+  expect(audit.noKoreanInVietnameseSubmission).toBe(true);
+  expect(audit.noKoreanInEnglishPersonInCharge).toBe(true);
+  expect(audit.frenchSolutionHasVerb).toBe(true);
+  expect(audit.englishSolutionHasVerb).toBe(true);
+  expect(audit.reviewMetadataPresent).toBe(true);
+});
