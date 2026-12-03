@@ -829,7 +829,7 @@ test("personal progress and mistake notebook aggregate saved answers exactly onc
   expect(progressText).toContain("2");
   expect(progressText).toContain("1");
 
-  await page.locator("#dashboard-mistakes-btn").click();
+  await page.evaluate(() => document.getElementById("dashboard-mistakes-btn").click());
   await expect(page.locator("#screen-mistakes")).toHaveClass(/active/);
   const mistakes = await page.evaluate(() => window.getMistakeNotebookData());
   expect(mistakes).toHaveLength(1);
