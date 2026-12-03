@@ -934,4 +934,3 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#admin-question-reports")).toContainText("Option B");
 });
 
-});
