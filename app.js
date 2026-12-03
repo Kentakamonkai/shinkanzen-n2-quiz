@@ -486,7 +486,7 @@ function syncKanjiStudyRecord(record){
  if($("screen-mistakes")?.classList.contains("active"))renderMistakeNotebook(true);
  if($("screen-dashboard")?.classList.contains("active"))renderDashboard();
  const sync=window.collectiveSync;
- if(sync&&sync.ready)Promise.resolve().then(async ()=>{
+ if(sync)Promise.resolve().then(async ()=>{
   for(const [position,selected] of Object.entries(session.answers||{})){
    const syncKey=session.sessionId+":"+position;if(kanjiSyncedAnswers.has(syncKey))continue;
    const question=session.kanjiQuestionBank[Number(position)];if(!question)continue;
