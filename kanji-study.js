@@ -14,8 +14,9 @@
  my:{selected:"ရွေးထားသည်",select:"ရွေးရန်",ranges:["ステップ 1","ステップ 2 · 1–50","ステップ 2 · 51–100","ステップ 2 · 101–150","ステップ 2 · 151–200","ステップ 2 · 201–250"],blocks:"ခု ရွေးထားသည်",start:"ပြန်လည်လေ့ကျင့်မည်",ready:n=>"စကားလုံး "+n+" လုံးကို လေ့ကျင့်ပါမည်။ စတင်မလား။",errors:"間違えた漢字を復習",zero:"ပြန်လေ့ကျင့်ရန် စကားလုံးမရှိသေးပါ",again:"ပြန်လေ့ကျင့်ရန်",hard:"ခက်ခဲသည်",easy:"လွယ်ကူသည်!",check:"စစ်ဆေးမည်",show:"အဖြေပြမည်",next:"ဆက်ရန်",correct:"မှန်ပါသည်!",wrong:"မမှန်သေးပါ။ အဖြေမှာ:",write:"စက္ကူပေါ်တွင် ကန်ဂျီဖြင့်ရေးပြီး အဖြေကိုစစ်ဆေးပါ။",read:"စကားလုံးကိုဖတ်ပြီး ဟိရဂနဖြင့် ရိုက်ထည့်ပါ။",done:"လေ့ကျင့်မှုပြီးဆုံး",doneText:"ဤအကြိမ်အတွက် စကားလုံးများအားလုံး ပြီးဆုံးပါပြီ။",quit:"လေ့ကျင့်မှုမှ ထွက်မလား။",mastered:"ကျွမ်းကျင်ပြီးသော စကားလုံးများ",reset:"ပြန်စမည်",empty:"ကျွမ်းကျင်ပြီးသော စကားလုံး မရှိသေးပါ။",words:"လုံး",noData:"အကြောင်းအရာကို ဖွင့်နေသည်။"},
  be:{selected:"Выбрана",select:"Выбраць",ranges:["ステップ 1","ステップ 2 · 1–50","ステップ 2 · 51–100","ステップ 2 · 101–150","ステップ 2 · 151–200","ステップ 2 · 201–250"],blocks:"выбраныя блокі",start:"Пачаць паўтарэнне",ready:n=>"Вы паўторыце "+n+" слоў. Пачаць?",errors:"間違えた漢字を復習",zero:"Пакуль няма слоў для паўтарэння",again:"Паўтарыць",hard:"Складана",easy:"Лёгка!",check:"Праверыць",show:"Паказаць адказ",next:"Далей",correct:"Правільна!",wrong:"Не зусім. Правільны адказ:",write:"Напішыце гэтае слова кандзі на паперы, затым праверце адказ.",read:"Прачытайце слова і ўвядзіце яго чытанне хіраганай.",done:"Сесію завершана",doneText:"Вы паўтарылі ўсе словы гэтай сесіі.",quit:"Выйсці з паўтарэння?",mastered:"Вывучаныя словы",reset:"Скінуць",empty:"Пакуль няма вывучаных слоў.",words:"слоў",noData:"Матэрыял загружаецца."}
  };
- let selected=new Set(),deck=[],delayed=[],againQueue=[],current=null,seen=0,total=0,answered=false,seenKeys=new Set(),sessionReviewedKeys=new Set(),sessionStartedAt=null,sessionTotal=0,sessionType="selected",sessionId=null,sessionItems=[],sessionAnswers={},sessionMistakes=[],sessionFirstAnswers=new Set();
+ let selected=new Set(),deck=[],delayed=[],againQueue=[],current=null,seen=0,total=0,answered=false,currentIsReview=false,seenKeys=new Set(),sessionReviewedKeys=new Set(),sessionStartedAt=null,sessionTotal=0,sessionType="selected",sessionId=null,sessionItems=[],sessionAnswers={},sessionMistakes=[],sessionFirstAnswers=new Set();
  const lang=()=>({...((L[localStorage.getItem("shinkanzenN2Language")||document.documentElement.lang]||L.fr)),ranges:["ステップ 1","ステップ 2 · 1–50","ステップ 2 · 51–100","ステップ 2 · 101–150","ステップ 2 · 151–200","ステップ 2 · 201–250"]}), tr=()=>lang();
+ function reviewLabel(){const code=localStorage.getItem("shinkanzenN2Language")||document.documentElement.lang||"fr";return ({fr:"Révision",en:"Review",vi:"Ôn tập","zh-CN":"复习","zh-TW":"複習",ko:"복습",es:"Repaso",it:"Ripasso",ne:"पुनरावृत्ति",my:"ပြန်လည်လေ့ကျင့်",be:"Паўтарэнне"})[code]||"Review"}
  function rows(){const data=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[];data.forEach((x,i)=>{if(!x.__studyId)x.__studyId="kanji-row-"+i});return data}
  function legacyKey(x){return [x.step,x.number,x.word,x.example].join("|")}
  function key(x){return x.id||x.__studyId||legacyKey(x)}
@@ -64,6 +65,7 @@
   if(!deck.length&&againQueue.length){deck=againQueue.splice(0).map(entry=>entry.item)}
   if(!deck.length){finish();return}
   current=deck.shift();
+  currentIsReview=seenKeys.has(key(current));
   againQueue.forEach(entry=>{entry.wait=Math.max(0,entry.wait-1)});
   const due=againQueue.filter(entry=>entry.wait===0);againQueue=againQueue.filter(entry=>entry.wait>0);due.forEach(entry=>deck.push(entry.item));
   seenKeys.add(key(current));seen=seenKeys.size;answered=false;draw();
@@ -102,7 +104,8 @@
    $("kanji-example").innerHTML=before+'<mark class="kanji-target-word">'+shown+'</mark>'+after;
   }else $("kanji-example").textContent=example;
   $("kanji-feedback").className="kanji-feedback hidden";$("kanji-rating-area").className="kanji-rating-area hidden";$("kanji-next").classList.add("hidden");
-  $("kanji-progress-label").textContent=seen+" / "+total;$("kanji-progress-fill").style.width=(total?Math.min(100,seen/total*100):0)+"%";
+  $("kanji-queue-label").textContent=currentIsReview?reviewLabel():"NEW WORDS";
+  $("kanji-progress-label").textContent=seen+" / "+total+(currentIsReview?" · "+reviewLabel():"");$("kanji-progress-fill").style.width=(total?Math.min(100,seen/total*100):0)+"%";
   if(contains){$("kanji-answer-area").innerHTML='<div class="kanji-answer-row"><input id="kanji-reading-input" type="text" placeholder="ひらがな"><button id="kanji-check-answer" class="primary-btn" type="button">'+d.check+'</button></div>';$("kanji-check-answer").onclick=check;$("kanji-reading-input").onkeydown=e=>{if(e.key==="Enter")check()};$("kanji-reading-input").focus()}
   else{$("kanji-answer-area").innerHTML='<button id="kanji-reveal-answer" class="primary-btn" type="button">'+d.show+'</button>';$("kanji-reveal-answer").onclick=()=>reveal(false)}
  }
