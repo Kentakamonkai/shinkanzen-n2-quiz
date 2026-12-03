@@ -272,6 +272,41 @@ test("kanji selection and the appropriate flashcard answer path work", async ({ 
   await expect(page.locator("#kanji-card-kanji")).not.toBeEmpty();
 });
 
+test("kanji repeats are explicitly marked as review without increasing unique progress", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    const rows = window.KANJI_STUDY_DATA || [];
+    const target = rows[0], progress = {};
+    for (const row of rows) {
+      if (row === target) continue;
+      const mastered = { mistakes: 0, stage: "mastered", easyCount: 2 };
+      const legacyKey = [row.step, row.number, row.word, row.example].join("|");
+      if (row.id) progress[row.id] = mastered;
+      if (row.__studyId) progress[row.__studyId] = mastered;
+      progress[legacyKey] = mastered;
+    }
+    localStorage.setItem("kanji-study-progress-v1", JSON.stringify(progress));
+  });
+  await page.locator("#dashboard-kanji").click();
+  await page.locator("[data-range='0']").click();
+  page.once("dialog", dialog => dialog.accept());
+  await page.locator("#kanji-start-selected").click();
+  await expect(page.locator("#kanji-progress-label")).toHaveText("1 / 1");
+  const input = page.locator("#kanji-reading-input");
+  if (await input.isVisible().catch(() => false)) {
+    const answer = await page.evaluate(() => window.KANJI_STUDY_DATA?.[0]?.reading || "");
+    await input.fill(answer);
+    await page.locator("#kanji-check-answer").click();
+    await expect(page.locator("#kanji-next")).toBeVisible();
+    await page.locator("#kanji-next").click();
+  } else {
+    await page.locator("#kanji-answer-area button").click();
+    await page.locator("#kanji-rating-area [data-rate='hard']").click();
+  }
+  await expect(page.locator("#kanji-queue-label")).toHaveText("Révision");
+  await expect(page.locator("#kanji-progress-label")).toHaveText("1 / 1 · Révision");
+});
+
 test("kanji incorrect answers are saved to focused review", async ({ page }) => {
   await prepare(page);
   await page.locator("#dashboard-kanji").click();
