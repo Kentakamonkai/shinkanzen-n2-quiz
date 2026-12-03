@@ -687,6 +687,7 @@ test("collective outbox preserves answers offline and flushes them after reload 
     Object.defineProperty(navigator, "onLine", { configurable: true, get: () => online });
     window.__setAuditOnline = value => { online = !!value; };
     window.__collectiveRpcCalls = [];
+    window.__rpcFailNext = false;
     window.supabase = {
       createClient() {
         return {
@@ -696,6 +697,7 @@ test("collective outbox preserves answers offline and flushes them after reload 
           },
           rpc: async (name, args) => {
             window.__collectiveRpcCalls.push({ name, args });
+            if (window.__rpcFailNext) { window.__rpcFailNext = false; return { data: null, error: { message: "temporary audit failure" } }; }
             return { data: true, error: null };
           }
         };
@@ -743,11 +745,14 @@ test("collective outbox preserves answers offline and flushes them after reload 
     );
   });
   await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(1);
-  await page.evaluate(() => window.__setAuditOnline(true));
+  await page.evaluate(() => { window.__setAuditOnline(true); window.__rpcFailNext = true; });
   await page.evaluate(() => window.collectiveSync.flush());
   await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.length)).toBe(2);
+  await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(1);
+  await page.evaluate(() => window.collectiveSync.flush());
+  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.length)).toBe(3);
   await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(0);
-  const session = await page.evaluate(() => window.__collectiveRpcCalls[1]);
+  const session = await page.evaluate(() => window.__collectiveRpcCalls[2]);
   expect(session.name).toBe("record_group_session");
   expect(session.args.p_total_questions).toBe(10);
   expect(session.args.p_correct_answers).toBe(8);
