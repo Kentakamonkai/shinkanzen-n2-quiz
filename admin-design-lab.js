@@ -2,7 +2,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const STORE="kimatsu-design-lab-favorites-v1";
-const actions=[["user-round","Profil"],["chart-no-axes-combined","Stats"],["history","Sessions"],["notebook-pen","Erreurs"]];
+const actions=[["◉","Profil"],["↗","Stats"],["▤","Sessions"],["✎","Erreurs"]];
 const variants=[
 {id:"01",name:"Split signature",note:"Avatar à gauche, identité au centre, actions en bandeau.",layout:"split"},
 {id:"02",name:"Level insignia",note:"Niveau traité comme un insigne indépendant.",layout:"insignia"},
@@ -28,7 +28,7 @@ function favorites(){try{return JSON.parse(localStorage.getItem(STORE)||"[]");}c
 function saveFavorites(v){try{localStorage.setItem(STORE,JSON.stringify(v));}catch(e){}}
 function countdown(){return '<div class="lab-countdown"><span class="lab-countdown-mark">◷</span><span>COMPTE À REBOURS</span><b>ACCÈS INDÉPENDANT</b></div>';}
 function actionsMarkup(){
- return '<div class="lab-actions">'+actions.map(([icon,label])=>'<span class="lab-action"><i data-lucide="'+icon+'"></i><small>'+label+'</small></span>').join("")+'</div>';
+ return '<div class="lab-actions">'+actions.map(([icon,label])=>'<span class="lab-action"><i aria-hidden="true">'+icon+'</i><small>'+label+'</small></span>').join("")+'</div>';
 }
 function cardMarkup(v,p){
  const percent=Math.round(p.within/p.needed*100);
