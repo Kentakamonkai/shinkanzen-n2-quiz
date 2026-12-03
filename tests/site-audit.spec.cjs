@@ -102,10 +102,6 @@ test("contextual dictionary opens readable, localized word cards without affecti
   await expect(page.locator(".context-dictionary-definition p")).not.toBeEmpty();
   await page.keyboard.press("Escape");
   await expect(page.locator(".context-dictionary-dialog")).toBeHidden();
-
-  await page.locator("#dashboard-kanji").click();
-  await expect(page.locator("#screen-kanji")).toHaveClass(/active/);
-  await expect(page.locator("#kanji-study-start, #kanji-start")).toHaveCount(1);
 });
 
 test("N2 selection, quiz answer feedback and progression work", async ({ page }) => {
@@ -209,6 +205,7 @@ test("kanji selection and the appropriate flashcard answer path work", async ({ 
   await page.locator("#kanji-start-selected").click();
   await expect(page.locator("#kanji-quiz-view")).toBeVisible();
   await expect(page.locator("#kanji-card-kanji")).not.toBeEmpty();
+  await expect(page.locator("#kanji-example [data-context-dictionary-term]")).toHaveCount(0);
   await screenshot(page, "kanji-flashcard");
 
   const readingInput = page.locator("#kanji-reading-input");
