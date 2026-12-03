@@ -2885,3 +2885,26 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
 @media(max-width:760px){.admin-lab-heading{flex-direction:column}.admin-player-card-experiments{grid-template-columns:1fr}.admin-toolbar>div{justify-content:flex-end}.lab-preview{padding:11px}}
 
 .lab-action i{font-style:normal;font-size:12px;font-weight:800;line-height:1}
+
+/* Distinct shortcut treatments for each player-card concept */
+.lab-actions-split .lab-action{border-right:1px solid #274564}
+.lab-actions-split .lab-action:last-child{border:0}
+.lab-actions-insignia .lab-action{flex-direction:column;gap:3px;padding:6px 2px;border:1px solid #294766;border-radius:6px;background:#102b49}
+.lab-actions-insignia .lab-action i{font-size:14px}
+.lab-actions-identity .lab-action{justify-content:flex-start;padding:5px 2px;border-bottom:1px solid #294766}
+.lab-actions-identity .lab-action i{color:#d9b65f}
+.lab-actions-gold{border-top-color:#65552f}
+.lab-actions-gold .lab-action{padding:5px 1px;border:1px solid #65552f;border-radius:5px;color:#f0e5c8}
+.lab-actions-gold .lab-action i{color:#e0bd67}
+.lab-actions-command{background:#0b1d33}
+.lab-actions-command .lab-action{padding:5px 0;color:#a9d5ff}
+.lab-actions-open{border-top:0;padding-top:3px}
+.lab-actions-open .lab-action{justify-content:flex-start;border-bottom:1px solid #345271;padding:4px 1px}
+.lab-actions-cut .lab-action{background:#102f50;padding:5px 2px;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
+.lab-actions-glass .lab-action{padding:6px 2px;border:1px solid #ffffff25;border-radius:7px;background:#ffffff0b}
+.lab-actions-glass .lab-action i{color:#b8dcff}
+.lab-actions-metal{border-top-color:#74633d}
+.lab-actions-metal .lab-action{color:#e6e2d7}
+.lab-actions-metal .lab-action i{color:#e0c477}
+.lab-actions-console .lab-action{padding:5px 2px;border:1px solid #2b5277;background:#0e2a49}
+.lab-actions-console .lab-action small{font-size:7px;letter-spacing:.04em}
