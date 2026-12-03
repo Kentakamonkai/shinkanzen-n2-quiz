@@ -37,6 +37,7 @@
   let identityPromise = null;
   let lastNickname = null;
   let lastAvatarId = null;
+  let lastAvatarCatalogVersion = null;
   let flushing = false;
   let retryTimer = null;
   let retryDelay = 2000;
@@ -201,19 +202,22 @@
     }
   }
 
-  async function setPlayerNickname(nickname, avatarId) {
+  async function setPlayerNickname(nickname, avatarId, avatarCatalogVersion) {
     const clean = String(nickname || "").trim().slice(0, 18);
     const parsedAvatarId = Number.isInteger(Number(avatarId)) ? Number(avatarId) : null;
-    if (!clean || (clean === lastNickname && parsedAvatarId === lastAvatarId)) return true;
+    const catalogVersion = String(avatarCatalogVersion || "legacy-unknown").trim().slice(0, 40);
+    if (!clean || (clean === lastNickname && parsedAvatarId === lastAvatarId && catalogVersion === lastAvatarCatalogVersion)) return true;
     try {
       await ensureIdentity();
       const response = await getClient().rpc("set_player_profile", {
         p_nickname: clean,
-        p_avatar_id: parsedAvatarId
+        p_avatar_id: parsedAvatarId,
+        p_avatar_catalog_version: catalogVersion
       });
       if (response.error) throw response.error;
       lastNickname = clean;
       lastAvatarId = parsedAvatarId;
+      lastAvatarCatalogVersion = catalogVersion;
       return true;
     } catch (error) {
       console.warn("[Collective sync] Player profile was not synced.", error);
