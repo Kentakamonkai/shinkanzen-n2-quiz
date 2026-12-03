@@ -13,7 +13,17 @@ const variants=[
 {id:"07",name:"Royal seal",note:"Encadrement cérémoniel fin, cartouche de titre.",layout:"split"},
 {id:"08",name:"Neon inset",note:"Cadre intérieur lumineux et titre souligné au bleu.",layout:"split"},
 {id:"09",name:"Cutline",note:"Cadre asymétrique taillé en diagonale, titre en capitales.",layout:"split"},
-{id:"10",name:"Black label",note:"Carte très nette, plaque supérieure et titre façon signature.",layout:"split"}
+{id:"10",name:"Black label",note:"Carte très nette, plaque supérieure et titre façon signature.",layout:"split"},
+{id:"11",name:"Royal filigree",note:"Le sceau royal devient plus ouvragé, avec des filets dorés gravés.",layout:"split"},
+{id:"12",name:"Crownline",note:"Une ligne de couronne souligne le haut de la carte, sans l’alourdir.",layout:"split"},
+{id:"13",name:"Imperial double",note:"Double encadrement d’or patiné et profondeur plus cérémonielle.",layout:"split"},
+{id:"14",name:"Laurel insignia",note:"Un emblème de laurier discret encadre le titre comme une distinction.",layout:"split"},
+{id:"15",name:"Velvet regalia",note:"Bleu nuit velours, or doux et contraste blanc froid.",layout:"split"},
+{id:"16",name:"Royal side seal",note:"Sceau vertical sur le côté, pour une silhouette plus singulière.",layout:"split"},
+{id:"17",name:"Gilded corners",note:"Angles ouvragés et cadre minimal, avec des accents dorés précis.",layout:"split"},
+{id:"18",name:"Sovereign plaque",note:"Cartouche central plus affirmé, comme une plaque d’honneur.",layout:"split"},
+{id:"19",name:"Heritage engraving",note:"Traits fins façon gravure et titre doré plus solennel.",layout:"split"},
+{id:"20",name:"Midnight crest",note:"Blason lumineux très discret sur un fond bleu presque noir.",layout:"split"}
 ]
 const escapeHtml=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function profile(){
