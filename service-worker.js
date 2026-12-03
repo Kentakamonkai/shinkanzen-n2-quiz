@@ -1,7 +1,9 @@
-const CACHE_NAME = "akamonkai-study-pwa-v8";
+const CACHE_NAME = "akamonkai-study-pwa-v9";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./update-manager.js",
+  "./n2-extra-question-corrections.js",
   "./styles.css",
   "./data.js",
   "./vocabulary.js",
