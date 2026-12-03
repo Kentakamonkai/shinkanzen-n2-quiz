@@ -151,7 +151,29 @@ test("theme-by-theme categories, chapter selection and practice work", async ({ 
   await screenshot(page, "theme-practice");
 });
 
-test("kanji range selection and flashcard answer flow work", async ({ page }) => {
+test("kanji dataset covers every expected study range with complete entries", async ({ page }) => {
+  await prepare(page);
+  const audit = await page.evaluate(() => {
+    const rows = window.KANJI_STUDY_DATA || [];
+    const step1 = new Set(rows.filter(row => row.step === 1).map(row => row.number));
+    const step2 = new Set(rows.filter(row => row.step === 2).map(row => row.number));
+    const missing = rows.flatMap((row, index) => {
+      const fields = ["step", "number", "kanji", "word", "reading", "example"];
+      return fields.filter(field => row[field] === undefined || row[field] === null || String(row[field]).trim() === "")
+        .map(field => ({ index, field, row }));
+    });
+    const invalidRanges = [];
+    for (let n = 1; n <= 250; n++) if (!step2.has(n)) invalidRanges.push(n);
+    for (let n = 1; n <= 11; n++) if (!step1.has(n)) invalidRanges.push("step1-" + n);
+    return { total: rows.length, step1Count: step1.size, step2Count: step2.size, missing, invalidRanges };
+  });
+  expect(audit.step1Count, "Step 1 should contain all 11 kanji numbers").toBe(11);
+  expect(audit.step2Count, "Step 2 should cover all 250 kanji numbers").toBe(250);
+  expect(audit.missing, "Every kanji entry must include all required fields").toEqual([]);
+  expect(audit.invalidRanges).toEqual([]);
+});
+
+test("kanji selection and the appropriate flashcard answer path work", async ({ page }) => {
   await prepare(page);
   await page.locator("#dashboard-kanji").click();
   await expect(page.locator("#screen-kanji-study")).toHaveClass(/active/);
@@ -166,9 +188,60 @@ test("kanji range selection and flashcard answer flow work", async ({ page }) =>
   await expect(page.locator("#kanji-card-kanji")).not.toBeEmpty();
   await screenshot(page, "kanji-flashcard");
 
-  await page.locator("#kanji-reveal-answer").click();
+  const readingInput = page.locator("#kanji-reading-input");
+  if (await readingInput.isVisible().catch(() => false)) {
+    const answer = await page.evaluate(() => {
+      const kanji = document.querySelector("#kanji-card-kanji")?.textContent;
+      const example = document.querySelector("#kanji-example")?.textContent;
+      const row = (window.KANJI_STUDY_DATA || []).find(item => item.kanji === kanji && item.example === example);
+      return row?.reading || "";
+    });
+    expect(answer, "A reading-mode flashcard must map back to its source entry").not.toBe("");
+    await readingInput.fill(answer);
+    await page.locator("#kanji-check-answer").click();
+    await expect(page.locator("#kanji-feedback")).toBeVisible();
+    const next = page.locator("#kanji-next");
+    const rating = page.locator("#kanji-rating-area");
+    await expect(next.or(rating)).toBeVisible();
+    if (await rating.isVisible()) await rating.locator("[data-rate='hard']").click();
+    else await next.click();
+  } else {
+    const reveal = page.locator("#kanji-answer-area button");
+    await expect(reveal).toBeVisible();
+    await reveal.click();
+    await expect(page.locator("#kanji-feedback")).toBeVisible();
+    await expect(page.locator("#kanji-rating-area")).toBeVisible();
+    await page.locator("#kanji-rating-area [data-rate='hard']").click();
+  }
+  await expect(page.locator("#kanji-card-kanji")).not.toBeEmpty();
+});
+
+test("kanji incorrect answers are saved to focused review", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-kanji").click();
+  const target = await page.evaluate(() => {
+    const rows = window.KANJI_STUDY_DATA || [];
+    const chosen = rows.find(row => row.step === 1 && row.word === "危険" && row.example === "新宿には危険がいっぱいある。");
+    if (!chosen) return null;
+    const progress = {};
+    for (const row of rows) {
+      const key = [row.step, row.number, row.word, row.example].join("|");
+      if (row !== chosen) progress[key] = { mistakes: 0, stage: "mastered", easyCount: 2 };
+    }
+    localStorage.setItem("kanji-study-progress-v1", JSON.stringify(progress));
+    return { word: chosen.word, reading: chosen.reading };
+  });
+  expect(target).not.toBeNull();
+  await page.locator("[data-range='0']").click();
+  page.once("dialog", dialog => dialog.accept());
+  await page.locator("#kanji-start-selected").click();
+  await expect(page.locator("#kanji-reading-input")).toBeVisible();
+  await page.locator("#kanji-reading-input").fill("まちがい");
+  await page.locator("#kanji-check-answer").click();
   await expect(page.locator("#kanji-feedback")).toBeVisible();
-  await expect(page.locator("#kanji-rating-area")).toBeVisible();
+  await expect(page.locator("#kanji-next")).toBeVisible();
+  await expect(page.locator("#kanji-error-count")).toHaveText("1");
+  await screenshot(page, "kanji-wrong-answer-feedback");
 });
 
 test("secondary pages render and settings can change locale", async ({ page }) => {
