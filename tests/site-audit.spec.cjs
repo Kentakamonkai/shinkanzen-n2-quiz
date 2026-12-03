@@ -921,7 +921,7 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#admin-dashboard")).not.toHaveClass(/hidden/);
   for (const value of ["3", "20", "75 %", "7"]) await expect(page.locator("#admin-kpis")).toContainText(value);
   await page.locator("#admin-section-users summary").click();
-  await page.locator("#admin-section-reports summary").click();
+  await page.locator("#admin-section-reports > summary").click();
   await page.locator("#admin-question-reports details summary").first().click();
   await expect(page.locator("#admin-subject-stats")).toContainText("N2 · 文法");
   await expect(page.locator("#admin-subject-stats")).toContainText("10 réponses");
