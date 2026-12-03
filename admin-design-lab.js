@@ -4,26 +4,22 @@ const $=id=>document.getElementById(id);
 const STORE="kimatsu-design-lab-favorites-v1";
 const actions=[["◉","Profil"],["↗","Stats"],["▤","Sessions"],["✎","Erreurs"]];
 const variants=[
-{id:"01",name:"Signature frame",note:"Version de référence : cadre fin, nom ciselé et titre doré.",layout:"split"},
-{id:"02",name:"Double contour",note:"Double liseré bleu froid avec angles dorés discrets.",layout:"split"},
-{id:"03",name:"Obsidian crest",note:"Cadre sombre profond, plaque de titre façon insigne.",layout:"split"},
-{id:"04",name:"Electric corners",note:"Coins lumineux électriques et titre blanc gravé.",layout:"split"},
-{id:"05",name:"Gold rail",note:"Montant doré latéral, titre traité comme une distinction.",layout:"split"},
-{id:"06",name:"Titanium edge",note:"Bordure métallique froide, relief subtil et titre compact.",layout:"split"},
-{id:"07",name:"Royal seal",note:"Encadrement cérémoniel fin, cartouche de titre.",layout:"split"},
-{id:"08",name:"Neon inset",note:"Cadre intérieur lumineux et titre souligné au bleu.",layout:"split"},
-{id:"09",name:"Cutline",note:"Cadre asymétrique taillé en diagonale, titre en capitales.",layout:"split"},
-{id:"10",name:"Black label",note:"Carte très nette, plaque supérieure et titre façon signature.",layout:"split"},
-{id:"11",name:"Royal filigree",note:"Le sceau royal devient plus ouvragé, avec des filets dorés gravés.",layout:"split"},
-{id:"12",name:"Crownline",note:"Une ligne de couronne souligne le haut de la carte, sans l’alourdir.",layout:"split"},
-{id:"13",name:"Imperial double",note:"Double encadrement d’or patiné et profondeur plus cérémonielle.",layout:"split"},
-{id:"14",name:"Laurel insignia",note:"Un emblème de laurier discret encadre le titre comme une distinction.",layout:"split"},
-{id:"15",name:"Velvet regalia",note:"Bleu nuit velours, or doux et contraste blanc froid.",layout:"split"},
-{id:"16",name:"Royal side seal",note:"Sceau vertical sur le côté, pour une silhouette plus singulière.",layout:"split"},
-{id:"17",name:"Gilded corners",note:"Angles ouvragés et cadre minimal, avec des accents dorés précis.",layout:"split"},
-{id:"18",name:"Sovereign plaque",note:"Cartouche central plus affirmé, comme une plaque d’honneur.",layout:"split"},
-{id:"19",name:"Heritage engraving",note:"Traits fins façon gravure et titre doré plus solennel.",layout:"split"},
-{id:"20",name:"Midnight crest",note:"Blason lumineux très discret sur un fond bleu presque noir.",layout:"split"}
+{id:"11",name:"Royal filigree",note:"La référence conservée : cadre royal fin et cartouche doré ouvragé.",layout:"split",frame:"11"},
+{id:"12",name:"Liquid gold",note:"Or liquide dégradé, reflet lumineux et relief métallique.",layout:"split",frame:"11"},
+{id:"13",name:"Royal emboss",note:"Plaque dorée en relief, avec ombre profonde et bords ciselés.",layout:"split",frame:"11"},
+{id:"14",name:"Gilded ribbon",note:"Ruban d’honneur doré, élégant et légèrement incurvé.",layout:"split",frame:"11"},
+{id:"15",name:"Gold aura",note:"Lettres dorées lumineuses avec halo discret.",layout:"split",frame:"11"},
+{id:"16",name:"Imperial seal",note:"Insigne royal compact, serti d’un double filet.",layout:"split",frame:"11"},
+{id:"17",name:"Laurel crown",note:"Titre encadré de lauriers, comme une distinction officielle.",layout:"split",frame:"11"},
+{id:"18",name:"Black gold",note:"Plaque noire laquée et typographie or champagne.",layout:"split",frame:"11"},
+{id:"19",name:"Engraved gold",note:"Effet gravure dans le métal, avec contraste clair-obscur.",layout:"split",frame:"11"},
+{id:"20",name:"Diamond crest",note:"Cartouche géométrique et éclat de pierre précieuse.",layout:"split",frame:"11"},
+{id:"21",name:"Gold foil",note:"Feuille d’or texturée, reflets chauds et finition premium.",layout:"split",frame:"11"},
+{id:"22",name:"Sovereign type",note:"Lettres capitales dorées, espacées et très sculpturales.",layout:"split",frame:"11"},
+{id:"23",name:"Medallion",note:"Médaillon doré miniature intégré au titre.",layout:"split",frame:"11"},
+{id:"24",name:"Double halo",note:"Double contour or et lueur extérieure maîtrisée.",layout:"split",frame:"11"},
+{id:"25",name:"Champagne satin",note:"Or champagne satiné, doux mais très contrasté.",layout:"split",frame:"11"},
+{id:"26",name:"Crown jewel",note:"Titre serti d’un petit joyau et d’un cadre de prestige.",layout:"split",frame:"11"}
 ]
 const escapeHtml=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function profile(){
@@ -59,7 +55,7 @@ function cardMarkup(v,p){
  case "metal": body='<div class="lab-card-main">'+identity+level+'</div><div class="lab-metal-bottom">'+avatar+xp+'</div>'+actionsMarkup(v.layout);break;
  case "console": body='<div class="lab-console-top">'+avatar+identity+level+'</div>'+xp+actionsMarkup(v.layout);break;
  }
- return '<article class="lab-experiment"><header><div><small>PROTOTYPE '+v.id+'</small><h3>'+v.name+'</h3><p>'+v.note+'</p></div><button class="lab-favorite" type="button" data-favorite="'+v.id+'" aria-pressed="false">☆ À garder</button></header><div class="lab-preview lab-split lab-variant-'+v.id+'"><div class="lab-player-card lab-frame-'+v.id+'">'+body+'</div>'+countdown()+'</div></article>';
+ return '<article class="lab-experiment"><header><div><small>PROTOTYPE '+v.id+'</small><h3>'+v.name+'</h3><p>'+v.note+'</p></div><button class="lab-favorite" type="button" data-favorite="'+v.id+'" aria-pressed="false">☆ À garder</button></header><div class="lab-preview lab-split lab-variant-'+v.id+'"><div class="lab-player-card lab-frame-'+(v.frame||v.id)+'">'+body+'</div>'+countdown()+'</div></article>';
 }
 function render(){
  const el=$("admin-player-card-experiments");if(!el)return;
