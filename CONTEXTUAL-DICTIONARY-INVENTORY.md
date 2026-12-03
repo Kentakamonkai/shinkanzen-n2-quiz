@@ -141,3 +141,44 @@ Le test complet du site est lancé automatiquement par GitHub Actions à chaque 
 
 Les lectures et traductions préparées en phase 2 sont présentes dans les données, mais n'ont pas fait l'objet d'une validation indépendante par des locuteurs natifs. Cette réserve concerne la qualité éditoriale, pas le mécanisme de protection des questions.
 
+
+
+## 11. Phase 4 — première relecture éditoriale
+
+Date : 2026-12-03.
+
+### Contrôles effectués
+
+- Les 48 lectures japonaises ont été relues individuellement ; aucune correction de lecture n'a été jugée nécessaire.
+- Les 48 définitions françaises et les 48 définitions anglaises ont été relues pour vérifier le sens lexical et la cohérence avec le contexte japonais.
+- Les définitions dans les neuf autres langues ont fait l'objet d'un contrôle de cohérence de premier niveau, mais ne sont pas considérées comme validées linguistiquement sans relecture par des locuteurs natifs.
+- Les 48 contextes japonais sont conservés dans les données pour permettre une vérification ultérieure par un enseignant ou un locuteur natif.
+
+### Corrections appliquées
+
+| Terme | Langue | Correction |
+|---|---|---|
+| 窓口 | Français | « guichet ; service de contact » → « guichet ; point de contact » |
+| 物価 | Français | « coût de la vie » remplacé par « niveau général des prix », plus proche du sens lexical |
+| 解決 | Français | Ajout du sens verbal « résoudre » |
+| 担当者 | Anglais | Suppression d'un mot coréen accidentel dans la définition anglaise |
+| 解決 | Anglais | Ajout du sens verbal « to solve » |
+| 提出 | Vietnamien | Suppression d'un mot coréen accidentel dans la définition vietnamienne |
+| 窓口 | Népalais | Remplacement de la traduction littérale erronée « fenêtre du bureau » par une formulation de type « guichet de service ; centre de contact » ; validation native encore requise |
+
+### Validation native encore nécessaire
+
+Une relecture par des locuteurs natifs reste nécessaire pour : vietnamien, chinois simplifié, chinois traditionnel, coréen, espagnol, italien, népalais, birman et biélorusse. Le contrôle automatisé confirme la présence des 528 définitions, mais ne peut pas confirmer à lui seul leur naturel ou leur exactitude idiomatique.
+
+La relecture française et anglaise est une vérification éditoriale assistée, et non une certification par un traducteur professionnel. Les définitions doivent rester considérées comme une première version éditoriale tant que la validation native multilingue n'est pas terminée.
+
+### Test ajouté
+
+Un test Playwright contrôle désormais :
+- la présence des 48 entrées, de leurs lectures et de leurs contextes ;
+- la présence de chaque définition dans les 11 langues ;
+- l'absence des deux contaminations interlinguistiques corrigées ;
+- la présence du sens verbal de 解決 en français et en anglais ;
+- la présence des métadonnées de relecture.
+
+**Bilan : première passe de phase 4 effectuée ; phase 4 non entièrement terminée tant que les validations natives restantes ne sont pas réalisées.**
