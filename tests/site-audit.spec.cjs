@@ -704,8 +704,7 @@ test("collective outbox preserves answers offline and flushes them after reload 
       }
     };
   });
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await prepare(page);
 
   const queued = await page.evaluate(async () => {
     await window.collectiveSync.recordAnswer(
