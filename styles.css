@@ -2883,3 +2883,5 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
 .lab-console-top .lab-level{min-width:36px}
 .admin-lab-footnote{margin:18px 2px;color:#718198;font-size:10px;line-height:1.6}
 @media(max-width:760px){.admin-lab-heading{flex-direction:column}.admin-player-card-experiments{grid-template-columns:1fr}.admin-toolbar>div{justify-content:flex-end}.lab-preview{padding:11px}}
+
+.lab-action i{font-style:normal;font-size:12px;font-weight:800;line-height:1}
