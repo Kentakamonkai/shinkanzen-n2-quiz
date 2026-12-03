@@ -110,3 +110,34 @@ Le fichier `contextual-dictionary-data.json` contient les données préparées p
 - aucune définition linguistique vide.
 
 **Limite éditoriale :** les données sont préparées, mais les traductions n'ont pas été relues par des locuteurs natifs. Elles doivent être considérées comme une première version éditoriale avant activation publique.
+
+## 10. Phase 3 — intégration sécurisée
+
+Le dictionnaire contextuel est maintenant alimenté exclusivement par les 48 entrées de `contextual-dictionary-data.json`, exposées via `contextual-dictionary-data.js`. Les anciens ajouts automatiques depuis `PANDA_VOCAB` et le vocabulaire thématique ont été supprimés : ils risquaient de rendre cliquables des mots que l'élève est précisément censé apprendre.
+
+### Règles appliquées à l'affichage
+
+- N2 : les questions de vocabulaire sont entièrement exclues du dictionnaire contextuel.
+- N2 en mode mixte : la source de chaque question est prise en compte ; une question de vocabulaire reste protégée même au sein d'une session mixte.
+- N2 grammaire : les choix, la réponse correcte et les champs identifiant le terme ou la notion testée sont exclus des correspondances cliquables.
+- N3 : les choix, la réponse et les champs de notion grammaticale sont exclus.
+- Thématique : les catégories vocabulaire et Kanji sont entièrement exclues ; en grammaire, les choix, la réponse et les champs de cible sont protégés.
+- Kanji : aucun rendu du dictionnaire contextuel ; la banque et les cartes Kanji ne sont pas modifiées.
+
+Le moteur accepte maintenant des exclusions propres à chaque question et ne génère des liens que dans le texte de l'énoncé. Les propositions de réponse ne sont jamais transformées en liens.
+
+### Tests ajoutés
+
+Un test Playwright vérifie :
+- le chargement des 48 entrées ;
+- le rendu normal d'un terme éligible ;
+- la suppression d'un terme qui apparaît dans un choix ;
+- la suppression d'un terme contenu dans la réponse ;
+- la désactivation complète pour vocabulaire et Kanji.
+
+Le test complet du site est lancé automatiquement par GitHub Actions à chaque push. Son résultat doit être consulté avant de considérer l'intégration comme entièrement validée.
+
+### Réserve linguistique
+
+Les lectures et traductions préparées en phase 2 sont présentes dans les données, mais n'ont pas fait l'objet d'une validation indépendante par des locuteurs natifs. Cette réserve concerne la qualité éditoriale, pas le mécanisme de protection des questions.
+
