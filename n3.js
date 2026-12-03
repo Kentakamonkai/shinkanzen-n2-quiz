@@ -77,6 +77,8 @@
     });
   }
   const $=id=>document.getElementById(id);
+  let n3QuestionCount=25;
+  const questionCountText=value=>String(value).replaceAll("25",String(n3QuestionCount));
   const STORE="shinkanzen-n3-study-v1";
   const LANG={
     fr:{chapter:"Chapitre",supplement:"Supplément J",doors:["Première porte","Deuxième porte","Troisième porte","Quatrième porte","Cinquième porte","Sixième porte","Septième porte","Huitième porte","Porte secrète"],blocks:"BLOCS",perSession:"QUESTIONS PAR SESSION",combinations:"COMBINAISONS",path:"TON PARCOURS",choose:"Choisis tes chapitres",selectHelp:"Sélectionne de 1 à 9 blocs. Les questions seront mélangées pour créer un test unique de 25 questions.",selected:"sélectionné",available:"questions disponibles",block:"Bloc",supplementShort:"Supplément",emptyHint:"Choisis au moins un bloc pour préparer ton parcours.",start:"Commencer · 25 questions",chooseBlock:"Choisis un bloc",note:"Chaque session contient 25 phrases à compléter, tirées au hasard parmi les blocs sélectionnés. Les questions du manuel et les questions inédites sont mélangées.",pending:" questions originales sont temporairement exclues du tirage, car plusieurs réponses semblent possibles.",back:"Retour",backChapters:"← Chapitres",source:"GRAMMAIRE N3",manual:"EXERCICE DU MANUEL",new:"QUESTION INÉDITE",next:"Question suivante →",results:"Voir le bilan →",tooFew:"Il faut au moins 25 questions disponibles pour lancer une session.",correct:"Bonne réponse",incorrect:"À revoir",answer:"Réponse :",footnote:"25 questions · 4 propositions · une seule bonne réponse",finishedKicker:"N3 // SESSION TERMINÉE",finished:"Ton parcours est terminé",review:"Réponses à revoir",retry:"Recommencer",backWorld:"Retour aux chapitres",none:"Aucune erreur dans cette session.",yourAnswer:"Ta réponse : ",rightAnswer:"Bonne réponse : ",excellent:"Excellent ! Toutes les réponses sont correctes.",veryGood:"Très bon travail. Revois les quelques points ci-dessous.",keepGoing:"Continue à t’entraîner : les explications sont là pour t’aider à progresser.",genericExplanation:"Cette explication résume le point grammatical évalué dans cette question.",heldNote:"Les questions originales ambiguës sont conservées, mais ne sont pas proposées pour éviter une correction incertaine.",sentenceTranslation:"Traduction de la phrase",translationPending:"Traduction de cette phrase non encore disponible.",grammarRule:"Règle grammaticale",contextWhy:"Pourquoi cette réponse ?",contextPending:"La justification liée au contexte n’est pas encore séparée pour cette question.",chapterExplanations:{
@@ -119,11 +121,12 @@
     if(stats?.length===3){stats[0].lastChild.textContent=" "+t.blocks;stats[1].lastChild.textContent=" "+t.perSession;stats[2].lastChild.textContent=" "+t.combinations;}
     const heading=$("screen-n3-world")?.querySelector(".n3-selection-heading .eyebrow");if(heading)heading.textContent=t.path;
     const h2=$("screen-n3-world")?.querySelector(".n3-selection-heading h2");if(h2)h2.textContent=t.choose;
-    const desc=$("screen-n3-world")?.querySelector(".n3-selection-heading p:not(.eyebrow)");if(desc)desc.textContent=t.selectHelp;
+    const desc=$("screen-n3-world")?.querySelector(".n3-selection-heading p:not(.eyebrow)");if(desc)desc.textContent=questionCountText(t.selectHelp);
     const counter=$("n3-selected-count")?.nextElementSibling;if(counter)counter.textContent="/ 9 "+t.selected;
     const kicker=$("screen-n3-world")?.querySelector(".n3-world-kicker");if(kicker)kicker.textContent=({fr:"新完全マスター // GRAMMAIRE N3",en:"新完全マスター // N3 GRAMMAR",vi:"新完全マスター // NGỮ PHÁP N3","zh-CN":"新完全マスター // N3语法","zh-TW":"新完全マスター // N3文法",ko:"新完全マスター // N3 문법",es:"新完全マスター // GRAMÁTICA N3",it:"新完全マスター // GRAMMATICA N3",ne:"新完全マスター // N3 व्याकरण",my:"新完全マスター // N3 သဒ္ဒါ",be:"新完全マスター // ГРАМАТЫКА N3"})[lang()];
     const quizSource=$("n3-quiz-source");if(quizSource)quizSource.textContent=t.source;
-    const foot=$("n3-quiz-footnote");if(foot)foot.textContent=t.footnote;
+    const foot=$("n3-quiz-footnote");if(foot)foot.textContent=questionCountText(t.footnote);
+    const sizeLabel=$("n3-session-size-label");if(sizeLabel)sizeLabel.textContent=({fr:"QUESTIONS PAR SESSION",en:"QUESTIONS PER SESSION",vi:"SỐ CÂU MỖI LƯỢT","zh-CN":"每次测验题数","zh-TW":"每次測驗題數",ko:"세션당 문제 수",es:"PREGUNTAS POR SESIÓN",it:"DOMANDE PER SESSIONE",ne:"प्रति सत्र प्रश्न",my:"တစ်ကြိမ်လျှင် မေးခွန်း",be:"ПЫТАННІ ЗА СЕСІЮ"})[lang()]||"QUESTIONS PER SESSION";
     const quizBack=$("n3-quiz-back");if(quizBack)quizBack.textContent=t.backChapters;
     const next=$("n3-question-next");if(next&&!selected)next.textContent=index===24?t.results:t.next;
     const resultKicker=$("screen-n3-result")?.querySelector(".n3-result-hero .n3-world-kicker");if(resultKicker)resultKicker.textContent=t.finishedKicker;
@@ -149,7 +152,8 @@
     $("n3-selected-count").textContent=String(count);
     $("n3-selection-hint").textContent=count?count+" "+t.selected+" · "+Array.from(n3SelectedBlocks).map(blockLabel).join(" · "):t.emptyHint;
     const start=$("n3-start-test");start.disabled=count===0;
-    start.innerHTML=count?t.start+' <span>→</span>':t.chooseBlock+' <span>→</span>';
+    document.querySelectorAll("[data-n3-size]").forEach(button=>{const active=Number(button.dataset.n3Size)===n3QuestionCount;button.classList.toggle("selected",active);button.setAttribute("aria-pressed",String(active));});
+    start.innerHTML=count?questionCountText(t.start)+' <span>→</span>':t.chooseBlock+' <span>→</span>';
     const note=document.querySelector(".n3-world-note p");
     if(note){const pending=data.questions.filter(q=>q.reviewRequired).length;note.textContent=t.note+(pending?" "+pending+t.pending:"");}
     const noteBadge=document.querySelector(".n3-world-note > span");if(noteBadge)noteBadge.setAttribute("aria-label",t.heldNote);
@@ -179,9 +183,9 @@
     if(!n3SelectedBlocks.size)return;
     lastBlocks=Array.from(n3SelectedBlocks);
     const pool=data.questions.filter(q=>!q.reviewRequired&&(q.blocks||[q.block]).some(id=>n3SelectedBlocks.has(id)));
-    if(pool.length<25){$("n3-selection-hint").textContent=tr().tooFew;return;}
+    if(pool.length<n3QuestionCount){$("n3-selection-hint").textContent=questionCountText(tr().tooFew);return;}
     const balancedPool=pool.map(q=>{const copy={...q,_sourceSubject:"n3-grammar"};if(copy.source!=="new")return copy;const order=shuffle(copy.choices.map((_,i)=>i));return {...copy,choices:order.map(i=>copy.choices[i]),answer:order.indexOf(copy.answer)};});
-    sessionQuestions=window.studyQuestionSelection?.selectQuestions(balancedPool,"n3-grammar",25)||shuffle(balancedPool).slice(0,25);index=0;answers=[];selected=false;
+    sessionQuestions=window.studyQuestionSelection?.selectQuestions(balancedPool,"n3-grammar",n3QuestionCount)||shuffle(balancedPool).slice(0,n3QuestionCount);index=0;answers=[];selected=false;
     sessionId="n3-session-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);sessionStartedAt=new Date().toISOString();
     saveSession(false);renderQuestion();screen("n3-quiz");
   }
@@ -299,7 +303,7 @@
     const mistakes=sessionQuestions.map((q,i)=>({q,a:answers[i]})).filter(item=>!item.a.correct);
     $("n3-quiz-progress-fill").style.width="100%";
     $("n3-result-score").textContent=score+" / "+sessionQuestions.length;
-    $("n3-result-message").textContent=score===25?t.excellent:score>=18?t.veryGood:t.keepGoing;
+    $("n3-result-message").textContent=score===sessionQuestions.length?t.excellent:score>=Math.ceil(sessionQuestions.length*0.72)?t.veryGood:t.keepGoing;
     const list=$("n3-result-mistakes");list.innerHTML="";
     if(!mistakes.length){const p=document.createElement("p");p.textContent=t.none;list.appendChild(p);}
     mistakes.forEach(({q,a})=>{
@@ -317,6 +321,7 @@
   function backToWorld(){screen("n3-world");renderSelection();}
   $("n3-report-question-btn")?.addEventListener("click",reportN3Question);
   $("n3-start-test")?.addEventListener("click",startSession);
+  document.querySelectorAll("[data-n3-size]").forEach(button=>button.addEventListener("click",()=>{const value=Number(button.dataset.n3Size);if([25,50,75,100].includes(value)){n3QuestionCount=value;translate();renderSelection();}}));
   $("n3-question-next")?.addEventListener("click",nextQuestion);
   $("n3-quiz-back")?.addEventListener("click",backToWorld);
   $("n3-result-back")?.addEventListener("click",backToWorld);
