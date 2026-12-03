@@ -1912,14 +1912,12 @@ function questionExplanation(question){
   if(source==="kanji")return question.meaning||question.translations?.[state.lang]||t("translationUnavailable");
   if(source.startsWith("theme-betsu-"))return question.explanations?.[state.lang]||(state.lang==="fr"?question.meaning:t("translationUnavailable"))||t("translationUnavailable");
   const id=question.grammar;
-  if(String(question?.id||"").startsWith("n2-extra-")){
-    const dedicated=question.translations?.[state.lang];
-    if(typeof dedicated==="string"&&dedicated.trim())return dedicated;
-    return t("translationUnavailable");
-  }
   if(isVocabularyQuestion(question))return localizedVocabularyDefinition(question);
-  if(state.lang==="fr")return WHY_FR[id]||question.hint||"Le sens de la phrase correspond à cette construction grammaticale.";
   const explanations=window.N2_QUESTION_EXPLANATIONS&&window.N2_QUESTION_EXPLANATIONS[state.lang];
+  if(String(question?.id||"").startsWith("n2-extra-")){
+    return (explanations&&explanations[id])||(state.lang==="fr"?(WHY_FR[id]||question.hint||"Le sens de la phrase correspond à cette construction grammaticale."):t("whyContext")+" "+localizedGloss(id)+".");
+  }
+  if(state.lang==="fr")return WHY_FR[id]||question.hint||(explanations&&explanations[id])||"Le sens de la phrase correspond à cette construction grammaticale.";
   return (explanations&&explanations[id])||t("whyContext")+" "+localizedGloss(id)+".";
 }
 function localizedTranslation(question,questionIndex){
@@ -1930,6 +1928,11 @@ function localizedTranslation(question,questionIndex){
   if(source.startsWith("theme-betsu-")){
     const translated=question.translations?.[state.lang]||question.translation?.[state.lang]||(state.lang==="fr"?question.translation:"");
     if(typeof translated==="string"&&translated.trim())return translated;
+    return t("translationUnavailable");
+  }
+  if(String(question?.id||"").startsWith("n2-extra-")){
+    const dedicated=question.translations?.[state.lang];
+    if(typeof dedicated==="string"&&dedicated.trim())return dedicated;
     return t("translationUnavailable");
   }
   if(isVocabularyQuestion(question))return localizedVocabularyDefinition(question);
