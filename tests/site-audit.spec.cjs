@@ -465,6 +465,55 @@ test("contextual dictionary dialog stays readable in all 11 locales on desktop a
   await screenshot(page, "context-dictionary-mobile");
 });
 
+test("contextual dictionary detects every occurrence without a three-link cap and prefers longest overlaps", async ({ page }) => {
+  await prepare(page);
+  const result = await page.evaluate(() => {
+    const dictionary = window.contextualDictionary;
+    const repeated = dictionary.render("負担と負担、負担、負担。");
+    const entries = [...(window.CONTEXTUAL_DICTIONARY_DATA?.entries || [])].sort((a,b) => b.term.length-a.term.length);
+    let overlap = null;
+    for (const longer of entries) {
+      const shorter = entries.find(item => item.term !== longer.term && longer.term.includes(item.term));
+      if (shorter) { overlap = {longer:longer.term,shorter:shorter.term}; break; }
+    }
+    const overlapHtml = overlap ? dictionary.render(overlap.longer) : "";
+    const escaped = dictionary.render('<script>負担</script>');
+    return {
+      repeatedCount: (repeated.match(/data-context-dictionary-term=/g) || []).length,
+      overlap,
+      longestChosen: overlap ? overlapHtml.includes('data-context-dictionary-term="' + overlap.longer + '"') && !overlapHtml.includes('data-context-dictionary-term="' + overlap.shorter + '"') : true,
+      escaped: escaped.includes("&lt;script&gt;") && !escaped.includes("<script>")
+    };
+  });
+  expect(result.repeatedCount).toBe(4);
+  expect(result.longestChosen).toBe(true);
+  expect(result.escaped).toBe(true);
+});
+
+test("contextual dictionary dialog restores focus and updates when the selected language changes", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#settings-open").click();
+  await page.locator("#settings-language-select").selectOption("fr");
+  await page.evaluate(() => {
+    const trigger = document.createElement("button");
+    trigger.id = "dictionary-focus-trigger";
+    trigger.textContent = "負担";
+    trigger.dataset.contextDictionaryTerm = "負担";
+    document.body.appendChild(trigger);
+    trigger.focus();
+    trigger.click();
+  });
+  const dialog = page.locator(".context-dictionary-dialog");
+  await expect(dialog).toBeVisible();
+  await expect(page.locator(".context-dictionary-close")).toBeFocused();
+  await page.locator("#settings-language-select").selectOption("en");
+  const expected = await page.evaluate(() => window.CONTEXTUAL_DICTIONARY_DATA.entries.find(entry => entry.term === "負担").definitions.en);
+  await expect(dialog.locator(".context-dictionary-definition p")).toHaveText(expected);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(page.locator("#dictionary-focus-trigger")).toBeFocused();
+});
+
 test("all contextual dictionary terms are present in their Japanese source contexts", async ({ page }) => {
   await prepare(page);
   const audit = await page.evaluate(() => {
