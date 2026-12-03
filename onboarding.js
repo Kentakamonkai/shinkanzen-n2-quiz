@@ -836,4 +836,45 @@ const originalApplyV2=window.applyOnboardingTranslations;
 window.applyOnboardingTranslations=function(){if(typeof originalApplyV2==="function")originalApplyV2();syncV2GameCopy();};
 syncV2GameCopy();
 
+
+// Settings sharing: use the native share sheet where available, with a reliable copy fallback.
+const SETTINGS_SHARE_COPY={
+ fr:{preferencesTitle:"Préférences",preferencesLead:"Personnalise ton espace de révision.",shareTitle:"Partager l’application",shareLead:"Fais découvrir ton espace de révision à tes amis.",shareAction:"Partager l’application",copyAction:"Copier le lien",shareText:"Découvre cette application de révision du japonais !",copied:"Lien copié. Tu peux maintenant le partager où tu veux.",copyFailed:"Impossible de copier automatiquement le lien. Sélectionne et copie l’adresse du site.",shareUnavailable:"Le partage direct n’est pas disponible sur cet appareil.",shareError:"Le partage n’a pas pu être ouvert."},
+ en:{preferencesTitle:"Preferences",preferencesLead:"Personalize your study space.",shareTitle:"Share the app",shareLead:"Let your friends discover this Japanese study app.",shareAction:"Share the app",copyAction:"Copy link",shareText:"Check out this Japanese study app!",copied:"Link copied. You can now share it anywhere.",copyFailed:"The link could not be copied automatically. Please copy the site address.",shareUnavailable:"Direct sharing is not available on this device.",shareError:"The share menu could not be opened."},
+ vi:{preferencesTitle:"Tùy chọn",preferencesLead:"Cá nhân hóa không gian ôn tập.",shareTitle:"Chia sẻ ứng dụng",shareLead:"Giới thiệu ứng dụng học tiếng Nhật này với bạn bè.",shareAction:"Chia sẻ ứng dụng",copyAction:"Sao chép liên kết",shareText:"Hãy khám phá ứng dụng ôn tập tiếng Nhật này!",copied:"Đã sao chép liên kết. Bạn có thể chia sẻ ngay.",copyFailed:"Không thể tự động sao chép. Vui lòng sao chép địa chỉ trang web.",shareUnavailable:"Thiết bị này không hỗ trợ chia sẻ trực tiếp.",shareError:"Không thể mở menu chia sẻ."},
+ "zh-CN":{preferencesTitle:"偏好设置",preferencesLead:"自定义你的复习空间。",shareTitle:"分享应用",shareLead:"把这款日语学习应用推荐给朋友。",shareAction:"分享应用",copyAction:"复制链接",shareText:"来看看这款日语复习应用吧！",copied:"链接已复制，现在可以分享了。",copyFailed:"无法自动复制链接，请手动复制网站地址。",shareUnavailable:"此设备不支持直接分享。",shareError:"无法打开分享菜单。"},
+ "zh-TW":{preferencesTitle:"偏好設定",preferencesLead:"自訂你的複習空間。",shareTitle:"分享應用程式",shareLead:"把這款日語學習應用程式推薦給朋友。",shareAction:"分享應用程式",copyAction:"複製連結",shareText:"來看看這款日語複習應用程式吧！",copied:"連結已複製，現在可以分享了。",copyFailed:"無法自動複製連結，請手動複製網站地址。",shareUnavailable:"此裝置不支援直接分享。",shareError:"無法開啟分享選單。"},
+ ko:{preferencesTitle:"환경 설정",preferencesLead:"나만의 학습 공간을 설정하세요.",shareTitle:"앱 공유하기",shareLead:"친구들에게 일본어 학습 앱을 소개해 보세요.",shareAction:"앱 공유하기",copyAction:"링크 복사",shareText:"이 일본어 복습 앱을 확인해 보세요!",copied:"링크를 복사했습니다. 이제 자유롭게 공유할 수 있어요.",copyFailed:"링크를 자동으로 복사할 수 없습니다. 사이트 주소를 직접 복사해 주세요.",shareUnavailable:"이 기기에서는 바로 공유할 수 없습니다.",shareError:"공유 메뉴를 열 수 없습니다."},
+ es:{preferencesTitle:"Preferencias",preferencesLead:"Personaliza tu espacio de estudio.",shareTitle:"Compartir la aplicación",shareLead:"Presenta esta aplicación de japonés a tus amigos.",shareAction:"Compartir la aplicación",copyAction:"Copiar enlace",shareText:"¡Descubre esta aplicación para estudiar japonés!",copied:"Enlace copiado. Ya puedes compartirlo.",copyFailed:"No se pudo copiar el enlace automáticamente. Copia la dirección del sitio.",shareUnavailable:"Este dispositivo no permite compartir directamente.",shareError:"No se pudo abrir el menú para compartir."},
+ it:{preferencesTitle:"Preferenze",preferencesLead:"Personalizza il tuo spazio di studio.",shareTitle:"Condividi l’app",shareLead:"Fai conoscere ai tuoi amici questa app per studiare giapponese.",shareAction:"Condividi l’app",copyAction:"Copia il link",shareText:"Scopri questa app per ripassare il giapponese!",copied:"Link copiato. Ora puoi condividerlo.",copyFailed:"Impossibile copiare automaticamente il link. Copia l’indirizzo del sito.",shareUnavailable:"La condivisione diretta non è disponibile su questo dispositivo.",shareError:"Impossibile aprire il menu di condivisione."},
+ ne:{preferencesTitle:"प्राथमिकताहरू",preferencesLead:"आफ्नो अध्ययन स्थान अनुकूल बनाउनुहोस्।",shareTitle:"एप साझा गर्नुहोस्",shareLead:"यो जापानी भाषा अध्ययन एप साथीहरूलाई चिनाउनुहोस्।",shareAction:"एप साझा गर्नुहोस्",copyAction:"लिङ्क प्रतिलिपि गर्नुहोस्",shareText:"यो जापानी भाषा अभ्यास एप हेर्नुहोस्!",copied:"लिङ्क प्रतिलिपि भयो। अब जहाँ पनि साझा गर्न सक्नुहुन्छ।",copyFailed:"लिङ्क स्वतः प्रतिलिपि गर्न सकिएन। कृपया साइटको ठेगाना प्रतिलिपि गर्नुहोस्।",shareUnavailable:"यो उपकरणमा प्रत्यक्ष साझेदारी उपलब्ध छैन।",shareError:"साझेदारी मेनु खोल्न सकिएन।"},
+ my:{preferencesTitle:"ဦးစားပေးများ",preferencesLead:"သင်၏လေ့လာရေးနေရာကို စိတ်ကြိုက်ပြင်ဆင်ပါ။",shareTitle:"အက်ပ်ကို မျှဝေပါ",shareLead:"ဤဂျပန်စာလေ့လာရေးအက်ပ်ကို သူငယ်ချင်းများထံ မိတ်ဆက်ပါ။",shareAction:"အက်ပ်ကို မျှဝေပါ",copyAction:"လင့်ခ်ကူးယူပါ",shareText:"ဤဂျပန်စာလေ့ကျင့်ရေးအက်ပ်ကို ကြည့်ရှုပါ။",copied:"လင့်ခ်ကို ကူးယူပြီးပါပြီ။ ယခု မျှဝေနိုင်ပါပြီ။",copyFailed:"လင့်ခ်ကို အလိုအလျောက် ကူးယူ၍မရပါ။ ဝဘ်ဆိုက်လိပ်စာကို ကိုယ်တိုင်ကူးယူပါ။",shareUnavailable:"ဤစက်တွင် တိုက်ရိုက်မျှဝေခြင်း မရနိုင်ပါ။",shareError:"မျှဝေမှုမီနူးကို ဖွင့်၍မရပါ။"},
+ be:{preferencesTitle:"Налады",preferencesLead:"Наладзь сваю прастору для вучобы.",shareTitle:"Падзяліцца праграмай",shareLead:"Пазнаём сяброў з гэтай праграмай для вывучэння японскай мовы.",shareAction:"Падзяліцца праграмай",copyAction:"Скапіяваць спасылку",shareText:"Паспрабуй гэтую праграму для паўтарэння японскай мовы!",copied:"Спасылка скапіявана. Цяпер ёю можна падзяліцца.",copyFailed:"Не ўдалося аўтаматычна скапіяваць спасылку. Скапіюй адрас сайта ўручную.",shareUnavailable:"На гэтай прыладзе прамы абмен недаступны.",shareError:"Не ўдалося адкрыць меню абагульвання."}
+};
+function renderSettingsShareCopy(){
+ const copy=SETTINGS_SHARE_COPY[state.lang]||SETTINGS_SHARE_COPY.fr;
+ document.querySelectorAll("[data-settings-share]").forEach(el=>{const key=el.dataset.settingsShare;if(copy[key])el.textContent=copy[key];});
+}
+async function copyApplicationUrl(){
+ const url=window.location.href.split("#")[0],status=$("settings-share-status"),copy=SETTINGS_SHARE_COPY[state.lang]||SETTINGS_SHARE_COPY.fr;
+ try{
+  if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(url);
+  else{
+   const field=document.createElement("textarea");field.value=url;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();
+   const ok=document.execCommand("copy");field.remove();if(!ok)throw new Error("copy command failed");
+  }
+  if(status)status.textContent=copy.copied;
+ }catch(error){if(status)status.textContent=copy.copyFailed;}
+}
+$("settings-copy-link")?.addEventListener("click",copyApplicationUrl);
+$("settings-share-native")?.addEventListener("click",async()=>{
+ const copy=SETTINGS_SHARE_COPY[state.lang]||SETTINGS_SHARE_COPY.fr,url=window.location.href.split("#")[0],status=$("settings-share-status");
+ if(typeof navigator.share!=="function"){if(status)status.textContent=copy.shareUnavailable;await copyApplicationUrl();return;}
+ try{await navigator.share({title:document.title,text:copy.shareText,url});if(status)status.textContent="";}
+ catch(error){if(error?.name!=="AbortError"&&status)status.textContent=copy.shareError;}
+});
+const originalApplySettingsShare=window.applyOnboardingTranslations;
+window.applyOnboardingTranslations=function(){if(typeof originalApplySettingsShare==="function")originalApplySettingsShare();renderSettingsShareCopy();};
+renderSettingsShareCopy();
+
 })();
