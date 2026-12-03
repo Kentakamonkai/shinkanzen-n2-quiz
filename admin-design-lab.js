@@ -4,17 +4,17 @@ const $=id=>document.getElementById(id);
 const STORE="kimatsu-design-lab-favorites-v1";
 const actions=[["◉","Profil"],["↗","Stats"],["▤","Sessions"],["✎","Erreurs"]];
 const variants=[
-{id:"01",name:"Split signature",note:"Avatar à gauche, identité au centre, actions en bandeau.",layout:"split"},
-{id:"02",name:"Level insignia",note:"Niveau traité comme un insigne indépendant.",layout:"insignia"},
-{id:"03",name:"Identity first",note:"Pseudo dominant, avatar réduit à une signature.",layout:"identity"},
-{id:"04",name:"Gold index",note:"Accent doré vertical et hiérarchie éditoriale.",layout:"gold"},
-{id:"05",name:"Command strip",note:"Actions réunies dans une barre technique compacte.",layout:"command"},
-{id:"06",name:"Open frame",note:"Pas de grosse carte : seulement des lignes et des repères.",layout:"open"},
-{id:"07",name:"Electric cut",note:"Composition asymétrique avec tranche bleue.",layout:"cut"},
-{id:"08",name:"Glass panel",note:"Superposition translucide et contours froids.",layout:"glass"},
-{id:"09",name:"Metallic minimal",note:"Très sobre, or réservé au niveau et à l’XP.",layout:"metal"},
-{id:"10",name:"Compact console",note:"Identité et progression sur une ligne, commandes dessous.",layout:"console"}
-];
+{id:"01",name:"Signature frame",note:"Version de référence : cadre fin, nom ciselé et titre doré.",layout:"split"},
+{id:"02",name:"Double contour",note:"Double liseré bleu froid avec angles dorés discrets.",layout:"split"},
+{id:"03",name:"Obsidian crest",note:"Cadre sombre profond, plaque de titre façon insigne.",layout:"split"},
+{id:"04",name:"Electric corners",note:"Coins lumineux électriques et titre blanc gravé.",layout:"split"},
+{id:"05",name:"Gold rail",note:"Montant doré latéral, titre traité comme une distinction.",layout:"split"},
+{id:"06",name:"Titanium edge",note:"Bordure métallique froide, relief subtil et titre compact.",layout:"split"},
+{id:"07",name:"Royal seal",note:"Encadrement cérémoniel fin, cartouche de titre.",layout:"split"},
+{id:"08",name:"Neon inset",note:"Cadre intérieur lumineux et titre souligné au bleu.",layout:"split"},
+{id:"09",name:"Cutline",note:"Cadre asymétrique taillé en diagonale, titre en capitales.",layout:"split"},
+{id:"10",name:"Black label",note:"Carte très nette, plaque supérieure et titre façon signature.",layout:"split"}
+]
 const escapeHtml=v=>String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function profile(){
  let p={};try{p=JSON.parse(localStorage.getItem("n2-player-profile-v1")||"{}")||{};}catch(e){}
@@ -49,7 +49,7 @@ function cardMarkup(v,p){
  case "metal": body='<div class="lab-card-main">'+identity+level+'</div><div class="lab-metal-bottom">'+avatar+xp+'</div>'+actionsMarkup(v.layout);break;
  case "console": body='<div class="lab-console-top">'+avatar+identity+level+'</div>'+xp+actionsMarkup(v.layout);break;
  }
- return '<article class="lab-experiment"><header><div><small>PROTOTYPE '+v.id+'</small><h3>'+v.name+'</h3><p>'+v.note+'</p></div><button class="lab-favorite" type="button" data-favorite="'+v.id+'" aria-pressed="false">☆ À garder</button></header><div class="lab-preview lab-'+v.layout+'"><div class="lab-player-card">'+body+'</div>'+countdown()+'</div></article>';
+ return '<article class="lab-experiment"><header><div><small>PROTOTYPE '+v.id+'</small><h3>'+v.name+'</h3><p>'+v.note+'</p></div><button class="lab-favorite" type="button" data-favorite="'+v.id+'" aria-pressed="false">☆ À garder</button></header><div class="lab-preview lab-split lab-variant-'+v.id+'"><div class="lab-player-card lab-frame-'+v.id+'">'+body+'</div>'+countdown()+'</div></article>';
 }
 function render(){
  const el=$("admin-player-card-experiments");if(!el)return;
