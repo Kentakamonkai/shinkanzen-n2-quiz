@@ -53,7 +53,10 @@ as $$
   );
 $$;
 
-create or replace function public.get_group_subject_stats()
+-- The return table gains completed_sessions; PostgreSQL requires DROP before changing OUT columns.
+drop function if exists public.get_group_subject_stats();
+
+create function public.get_group_subject_stats()
 returns table(
   subject_id text,
   attempts bigint,
