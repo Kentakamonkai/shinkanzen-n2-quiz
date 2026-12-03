@@ -82,8 +82,8 @@
     if (trigger?.isConnected) previousFocus = trigger;
     dialog.querySelector("#context-dictionary-term").textContent = term;
     dialog.querySelector(".context-dictionary-reading").textContent = entry.reading;
-    renderDefinition();
     dialog.hidden = false;
+    renderDefinition();
     document.body.classList.add("context-dictionary-open");
     dialog.querySelector(".context-dictionary-close").focus();
   }
