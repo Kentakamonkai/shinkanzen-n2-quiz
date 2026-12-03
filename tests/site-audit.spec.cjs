@@ -26,6 +26,35 @@ async function prepare(page) {
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
 }
 
+test("automated browsers are excluded from collective sync and never contact Supabase", async ({ page }) => {
+  const supabaseRequests = [];
+  page.on("request", request => {
+    if (request.url().includes("zrrglzpbuyujvqgvtvah.supabase.co")) {
+      supabaseRequests.push(request.url());
+    }
+  });
+
+  await prepare(page);
+  const result = await page.evaluate(async () => ({
+    webdriver: navigator.webdriver,
+    ready: await window.collectiveSync.ready,
+    pending: window.collectiveSync.pendingCount(),
+    answer: await window.collectiveSync.recordAnswer(
+      { id: "audit-guard-question", _sourceSubject: "grammar" },
+      0,
+      { sessionId: "audit-guard-session", subjectId: "grammar-n2" }
+    ),
+    nickname: await window.collectiveSync.setPlayerNickname("Audit Playwright")
+  }));
+
+  expect(result.webdriver).toBe(true);
+  expect(result.ready).toBe(false);
+  expect(result.pending).toBe(0);
+  expect(result.answer).toBe(false);
+  expect(result.nickname).toBe(false);
+  expect(supabaseRequests).toEqual([]);
+});
+
 test("N2 extra grammar corrections preserve the target forms and all 11 translations", async ({ page }) => {
   await prepare(page);
   const audit = await page.evaluate(() => {
