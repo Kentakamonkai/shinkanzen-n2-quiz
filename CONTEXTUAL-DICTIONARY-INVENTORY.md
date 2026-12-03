@@ -76,7 +76,18 @@ Les mots extraits sont maintenant recensés par corpus. Il reste à faire la sé
 
 **Sources recensées : oui.**  
 **Volumes de référence établis : oui.**  
-**Extraction mécanique des candidats dans les énoncés : oui, sur 1 304 prompts/modèles.**  
-**Liste finale des mots complexes validée : pas encore.** La sélection pédagogique contextuelle reste à faire avant toute création ou correction de définitions et de traductions.
+**Extraction mécanique des candidats : oui, sur 1 304 prompts/modèles.**  
+**Sélection pédagogique manuelle : oui.**  
+**Liste définitive des candidats : enregistrée dans `contextual-dictionary-selected-terms.json` (47 termes sélectionnés, avec contexte et justification).**  
+**Protection du vocabulaire étudié : spécifiée pour exclure tout mot testé, toute réponse proposée et tout terme explicitement à mémoriser dans les activités de vocabulaire.**  
+**Section Kanji : entièrement exclue.**
 
-Aucune modification du comportement du site, du dictionnaire contextuel ou de la section Kanji n'est effectuée dans cette phase.
+## 8. Règles de sélection validées
+
+- Les 47 entrées retenues proviennent des banques de grammaire/compréhension N2 et N3 ; elles sont accompagnées d'un contexte source et d'une justification pédagogique.
+- Les listes et quiz de vocabulaire ne sont pas utilisés comme source d'entrées à annoter. Dans toute activité de vocabulaire, le mot testé, les réponses proposées et les mots explicitement enseignés doivent rester non cliquables, même s'ils figurent dans la liste des candidats pour une autre activité.
+- Un candidat ne doit pas être annoté s'il constitue l'objet grammatical de la question ou s'il peut révéler la réponse.
+- Les données Kanji restent hors périmètre, y compris dans les sessions mixtes.
+- Les lectures et définitions sont volontairement laissées vides : elles appartiennent à la phase 2.
+
+**Bilan : phase 1 terminée.**
