@@ -1,0 +1,135 @@
+(() => {
+  "use strict";
+
+  const CHECK_INTERVAL_MS = 60_000;
+  const CHECK_URL = new URL("./index.html", window.location.href);
+  const SAFE_SCREENS = new Set([
+    "screen-dashboard",
+    "screen-home",
+    "screen-onboarding-language",
+    "screen-onboarding-intro",
+    "screen-onboarding-avatar",
+    "screen-result",
+    "screen-pause"
+  ]);
+
+  let baseline = null;
+  let updatePending = false;
+  let checking = false;
+  let notice = null;
+
+  const language = () => {
+    const lang = document.documentElement.lang || "fr";
+    return ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"].includes(lang) ? lang : "fr";
+  };
+
+  const messages = {
+    fr: "Une nouvelle version est disponible. Elle sera installée automatiquement à ton retour à l’accueil.",
+    en: "A new version is available. It will be installed automatically when you return to the dashboard.",
+    vi: "Đã có phiên bản mới. Bản cập nhật sẽ tự động được cài đặt khi bạn quay lại trang chính.",
+    "zh-CN": "有新版本可用。返回主页时将自动更新。",
+    "zh-TW": "有新版本可用。返回首頁時將自動更新。",
+    ko: "새 버전이 있습니다. 대시보드로 돌아오면 자동으로 업데이트됩니다.",
+    es: "Hay una nueva versión. Se instalará automáticamente cuando vuelvas al panel principal.",
+    it: "È disponibile una nuova versione. Verrà installata automaticamente quando tornerai alla dashboard.",
+    ne: "नयाँ संस्करण उपलब्ध छ। मुख्य पृष्ठमा फर्कँदा यो स्वतः अपडेट हुनेछ।",
+    my: "ဗားရှင်းအသစ် ရရှိပါပြီ။ ပင်မစာမျက်နှာသို့ ပြန်ရောက်သောအခါ အလိုအလျောက် အပ်ဒိတ်လုပ်ပါမည်။",
+    be: "Даступная новая версія. Яна ўсталюецца аўтаматычна, калі вы вернецеся на галоўную старонку."
+  };
+
+  function activeScreen() {
+    return document.querySelector(".screen.active")?.id || "";
+  }
+
+  function isSafeToReload() {
+    return SAFE_SCREENS.has(activeScreen()) && !document.querySelector("[data-update-blocker='true']");
+  }
+
+  function showNotice() {
+    if (notice || !document.body) return;
+    notice = document.createElement("div");
+    notice.id = "app-update-notice";
+    notice.setAttribute("role", "status");
+    notice.setAttribute("aria-live", "polite");
+    notice.textContent = messages[language()] || messages.fr;
+    Object.assign(notice.style, {
+      position: "fixed",
+      left: "50%",
+      bottom: "max(16px, env(safe-area-inset-bottom))",
+      transform: "translateX(-50%)",
+      zIndex: "99999",
+      width: "min( min(92vw, 520px), calc(100vw - 24px) )",
+      padding: "12px 16px",
+      borderRadius: "14px",
+      background: "#172b46",
+      color: "#fff",
+      border: "1px solid rgba(255,255,255,.2)",
+      boxShadow: "0 8px 28px rgba(0,0,0,.28)",
+      font: "600 13px/1.5 system-ui, sans-serif",
+      textAlign: "center"
+    });
+    document.body.appendChild(notice);
+  }
+
+  function reloadIfSafe() {
+    if (!updatePending || !isSafeToReload()) return;
+    // Replace the current document only after the learner has left an active exercise.
+    window.location.reload();
+  }
+
+  async function fetchCurrentHtml() {
+    const url = new URL(CHECK_URL.href);
+    url.searchParams.set("__app_update_check", String(Date.now()));
+    const response = await fetch(url.href, {
+      method: "GET",
+      cache: "no-store",
+      credentials: "same-origin",
+      headers: { "Cache-Control": "no-cache" }
+    });
+    if (!response.ok) throw new Error("Update check returned " + response.status);
+    return response.text();
+  }
+
+  async function checkForUpdate() {
+    if (checking || document.visibilityState === "prerender") return;
+    checking = true;
+    try {
+      const html = await fetchCurrentHtml();
+      if (baseline === null) {
+        baseline = html;
+        return;
+      }
+      if (html !== baseline) {
+        updatePending = true;
+        showNotice();
+        reloadIfSafe();
+      }
+    } catch (error) {
+      // Network failures are expected while offline; retry on the next interval or tab focus.
+      console.debug("[Update manager] Check skipped:", error.message);
+    } finally {
+      checking = false;
+    }
+  }
+
+  function onSafeNavigation() {
+    if (updatePending) reloadIfSafe();
+  }
+
+  document.addEventListener("click", event => {
+    if (event.target.closest("#global-home-btn, .brand, [data-update-safe-navigation]")) {
+      window.setTimeout(onSafeNavigation, 250);
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      if (updatePending) reloadIfSafe();
+      else checkForUpdate();
+    }
+  });
+
+  // Establish the exact HTML baseline for this open tab, then poll every minute.
+  checkForUpdate().finally(() => {
+    window.setInterval(checkForUpdate, CHECK_INTERVAL_MS);
+  });
+})();
