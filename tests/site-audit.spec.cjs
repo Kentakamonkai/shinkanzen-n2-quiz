@@ -85,6 +85,29 @@ test("dashboard layout stays within all target viewport widths", async ({ page }
   }
 });
 
+test("contextual dictionary opens readable, localized word cards without affecting Kanji", async ({ page }) => {
+  await prepare(page);
+  await expect.poll(() => page.evaluate(() => window.contextualDictionary?.size || 0)).toBeGreaterThan(0);
+
+  await page.evaluate(() => {
+    const prompt = document.querySelector("#question-prompt");
+    prompt.innerHTML = window.contextualDictionary.render("仕事の負担を減らす。");
+  });
+  const word = page.locator('#question-prompt [data-context-dictionary-term="負担"]');
+  await expect(word).toBeVisible();
+  await word.click();
+  await expect(page.locator(".context-dictionary-dialog")).toBeVisible();
+  await expect(page.locator("#context-dictionary-term")).toHaveText("負担");
+  await expect(page.locator(".context-dictionary-reading")).toHaveText("ふたん");
+  await expect(page.locator(".context-dictionary-definition p")).not.toBeEmpty();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".context-dictionary-dialog")).toBeHidden();
+
+  await page.locator("#dashboard-kanji").click();
+  await expect(page.locator("#screen-kanji")).toHaveClass(/active/);
+  await expect(page.locator("#kanji-study-start, #kanji-start")).toHaveCount(1);
+});
+
 test("N2 selection, quiz answer feedback and progression work", async ({ page }) => {
   await prepare(page);
   await page.locator("#dashboard-start").click();
