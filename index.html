@@ -339,6 +339,7 @@
 <section id="screen-settings" class="screen settings-screen">
   <div class="section-heading"><p class="eyebrow" data-onboarding="settingsKicker">PERSONALISATION</p><h1 data-onboarding="settingsTitle">Paramètres</h1><p class="muted" data-onboarding="settingsLead">Modifie ta langue et ton pseudo.</p></div>
   <div class="settings-card settings-preferences">
+    <div class="settings-card-heading"><span class="settings-card-icon" aria-hidden="true">⚙</span><div><h2 data-settings-share="preferencesTitle">Préférences</h2><p data-settings-share="preferencesLead">Personnalise ton espace de révision.</p></div></div>
     <label class="settings-field"><span data-onboarding="languageSetting">Langue</span><span class="settings-language-row"><img id="settings-language-flag" class="lang-flag settings-language-flag" src="https://flagcdn.com/w40/fr.png" alt=""><select id="settings-language-select"></select></span></label>
     <label class="settings-field"><span data-onboarding="nickname">Pseudo</span><input id="settings-name-input" maxlength="18" autocomplete="nickname"></label>
     <label class="settings-field theme-setting-field"><span data-theme-setting-label>Thème de couleurs</span><select id="settings-theme-select" aria-label="Thème de couleurs"><option value="night">Nuit</option><option value="sakura">Sakura</option><option value="matcha">Matcha</option><option value="retro">Rétro 8 bits</option><option value="classic">Naturel</option></select><small data-theme-setting-hint>Personnalise les couleurs de ton espace de révision.</small></label>
@@ -346,6 +347,14 @@
     <button id="settings-update-btn" class="secondary-btn settings-update-btn" type="button">Mettre à jour le site</button>
     <p id="settings-update-status" class="muted settings-update-status" role="status" aria-live="polite"></p>
   </div>
+  <section class="settings-card settings-share-card" aria-labelledby="settings-share-title">
+    <div class="settings-card-heading"><span class="settings-card-icon settings-share-icon" aria-hidden="true">↗</span><div><h2 id="settings-share-title" data-settings-share="shareTitle">Partager l’application</h2><p data-settings-share="shareLead">Fais découvrir ton espace de révision à tes amis.</p></div></div>
+    <div class="settings-share-actions">
+      <button id="settings-share-native" class="primary-btn settings-share-primary" type="button"><span aria-hidden="true">↗</span><span data-settings-share="shareAction">Partager l’application</span></button>
+      <button id="settings-copy-link" class="secondary-btn settings-copy-action" type="button"><span aria-hidden="true">⧉</span><span data-settings-share="copyAction">Copier le lien</span></button>
+    </div>
+    <p id="settings-share-status" class="settings-share-status" role="status" aria-live="polite"></p>
+  </section>
   <div class="sticky-actions"><button id="settings-back" class="secondary-btn" data-onboarding="back">Retour</button></div>
 </section>
 
@@ -647,6 +656,7 @@
 <script src="vocabulary-definitions-i18n.js?v=20261202-i18nfix1"></script>
 <script src="vocabulary-bridge.js?v=20261130-day-selector1"></script>
 <script src="onboarding.js?v=20261203-survival-100q-one-life-fix1"></script>
+<script src="settings-sharing.js?v=20261203-settings-share1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="collective-sync.js?v=20261203-playwright-exclusion1"></script>
 <script src="collective-dashboard.js?v=20261130-localizationfix1"></script>
