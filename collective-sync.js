@@ -36,6 +36,7 @@
   let client = null;
   let identityPromise = null;
   let lastNickname = null;
+  let lastAvatarId = null;
   let flushing = false;
   let retryTimer = null;
   let retryDelay = 2000;
@@ -200,19 +201,30 @@
     }
   }
 
-  async function setPlayerNickname(nickname) {
+  async function setPlayerNickname(nickname, avatarId) {
     const clean = String(nickname || "").trim().slice(0, 18);
-    if (!clean || clean === lastNickname) return true;
+    const parsedAvatarId = Number.isInteger(Number(avatarId)) ? Number(avatarId) : null;
+    if (!clean || (clean === lastNickname && parsedAvatarId === lastAvatarId)) return true;
     try {
       await ensureIdentity();
-      const response = await getClient().rpc("set_player_nickname", { p_nickname: clean });
+      const response = await getClient().rpc("set_player_profile", {
+        p_nickname: clean,
+        p_avatar_id: parsedAvatarId
+      });
       if (response.error) throw response.error;
       lastNickname = clean;
+      lastAvatarId = parsedAvatarId;
       return true;
     } catch (error) {
-      console.warn("[Collective sync] Nickname was not synced.", error);
+      console.warn("[Collective sync] Player profile was not synced.", error);
       return false;
     }
+  }
+  async function getPlayerAvatars(adminCode) {
+    await ensureIdentity();
+    const response = await getClient().rpc("get_admin_player_avatars", { p_admin_code: String(adminCode || "") });
+    if (response.error) throw response.error;
+    return Array.isArray(response.data) ? response.data : [];
   }
 
   async function reportQuestion(payload) {
@@ -304,6 +316,7 @@
     setPlayerNickname,
     getPlayerNicknames,
     getPlayerStats,
+    getPlayerAvatars,
     reportQuestion,
     getQuestionReports,
     invokePush: async function (action, payload) {
