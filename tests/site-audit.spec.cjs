@@ -26,6 +26,38 @@ async function prepare(page) {
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
 }
 
+test("N2 extra grammar corrections preserve the target forms and all 11 translations", async ({ page }) => {
+  await prepare(page);
+  const audit = await page.evaluate(() => {
+    const ids = ["n2-extra-04-095", "n2-extra-04-121", "n2-extra-07-198"];
+    const expected = {
+      "n2-extra-04-095": { grammar: "wo_hajime", prompt: "この会社では、若い社員（　　　）、多くの人が新しい企画に参加している。", answer: "をはじめ" },
+      "n2-extra-04-121": { grammar: "dake", prompt: "好きな（　　　）取ってください。", answer: "だけ" },
+      "n2-extra-07-198": { grammar: "ni_kakete", prompt: "計算の速さ（　　　）、彼はクラスで一番だ。", answer: "にかけては" }
+    };
+    const locales = ["vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "fr", "en", "be"];
+    return ids.map(id => {
+      const question = window.GRAMMAR_QUIZ_DATA.questions.find(item => item.id === id);
+      const target = expected[id];
+      return {
+        id,
+        found: Boolean(question),
+        grammar: question?.grammar,
+        prompt: question?.prompt,
+        correctChoice: question ? question.choices[question.answer] : null,
+        missingLocales: locales.filter(locale => !question?.translations?.[locale]?.trim())
+      };
+    }).map(row => ({ ...row, expected: expected[row.id] }));
+  });
+  for (const row of audit) {
+    expect(row.found, row.id + " should exist").toBe(true);
+    expect(row.grammar, row.id + " should retain its grammar target").toBe(row.expected.grammar);
+    expect(row.prompt, row.id + " should use the corrected context").toBe(row.expected.prompt);
+    expect(row.correctChoice, row.id + " should retain the intended answer").toBe(row.expected.answer);
+    expect(row.missingLocales, row.id + " should have all 11 translations").toEqual([]);
+  }
+});
+
 async function screenshot(page, name) {
   await page.screenshot({
     path: `artifacts/site-audit/${name}.png`,
