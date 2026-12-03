@@ -121,6 +121,11 @@
       window.setTimeout(onSafeNavigation, 250);
     }
   });
+  const screenObserver = new MutationObserver(() => {
+    if (activeScreen() === "screen-dashboard") reloadIfSafe();
+  });
+  screenObserver.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] });
+
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
       if (updatePending) reloadIfSafe();
