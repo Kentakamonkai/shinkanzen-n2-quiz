@@ -193,3 +193,50 @@ Un test Playwright contrôle désormais :
 - Les protections vocabulaire/réponses/Kanji restent couvertes par les tests de non-régression déjà présents.
 
 Le contrôle visuel en navigateur sera considéré comme validé uniquement après le résultat du workflow GitHub Actions associé à ces nouveaux tests.
+
+
+## 12. Phase 4 — audit visuel final et clôture technique
+
+Date : 2026-12-03.
+
+### Audit automatisé final
+
+Workflow GitHub Actions : **Full site visual and functional audit**, run #55.
+
+- Commit testé : `8778bfd9540146e6efd0f05e3fdc0169e36ba7d6`
+- Résultat : **18 tests réussis, 0 échec**.
+- Navigateurs : Chromium via Playwright.
+- Viewports principaux : 1920 px, 1366 px, 768 px et 390 px.
+- Les parcours N2, N3, vocabulaire, thèmes, navigation mobile, paramètres, progression, erreurs et 漢字 ont été rejoués.
+- Les garde-fous du dictionnaire sur les mots cibles de vocabulaire, les choix/réponses et la section 漢字 restent validés.
+
+### Contrôle visuel spécifique au dictionnaire
+
+Le dictionnaire a été ouvert et vérifié dans les 11 langues suivantes : vietnamien, chinois simplifié, chinois traditionnel, coréen, espagnol, italien, népalais, birman, français, anglais et biélorusse.
+
+Pour chacune des 11 langues :
+- rendu sur ordinateur à 1366 × 768 ;
+- rendu sur mobile à 390 × 844 ;
+- vérification de la visibilité de la fiche et de ses limites dans l'écran ;
+- vérification de l'absence de débordement horizontal ;
+- vérification de la présence et de la dimension de la zone de définition.
+
+Le contrôle visuel manuel des captures confirme que la fiche reste lisible, que le titre japonais et sa lecture restent visibles, et que la définition reste dans son panneau sur les deux formats. Aucun défaut visuel bloquant n'a été relevé sur les captures examinées.
+
+### Captures et rapport
+
+L'artifact GitHub Actions `site-visual-audit-55` contient 49 captures PNG, dont :
+- 22 captures dédiées au dictionnaire (11 langues × 2 formats) ;
+- captures du tableau de bord à plusieurs largeurs ;
+- captures des parcours N2, N3, vocabulaire, thèmes, profil, progression, paramètres et 漢字 ;
+- rapport HTML Playwright.
+
+Artifact : https://github.com/Kentakamonkai/shinkanzen-n2-quiz/actions/runs/47031556999/artifacts/15684196826
+
+### Statut final de la phase 4
+
+**Audit technique et visuel : terminé.** Les 18 tests passent et les 22 rendus localisés ont été vérifiés sur ordinateur et mobile.
+
+**Réserve éditoriale :** les traductions vietnamiennes, chinoises simplifiées et traditionnelles, coréennes, espagnoles, italiennes, népalaises, birmanes et biélorusses n'ont pas été certifiées par des locuteurs natifs. Le contrôle de présence et d'affichage ne prouve pas leur exactitude idiomatique. La relecture française et anglaise est éditoriale et assistée, pas une certification professionnelle.
+
+Aucun déploiement en production n'a été effectué. La section 漢字 n'a pas été modifiée dans cette phase.
