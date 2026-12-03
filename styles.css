@@ -2994,3 +2994,40 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
 .lab-variant-20 .lab-title{border-color:#a88d56;border-radius:2px 8px 2px 8px;background:linear-gradient(100deg,#65502a,#172b43);color:#f4dfa3}
 .lab-variant-20 .lab-title:before{content:"✦";color:#ffe6a2}
 @media(max-width:480px){.lab-variant-12 .lab-player-card:before{font-size:6px;letter-spacing:.08em}}
+
+ 
+/* Royal Filigree showcase: keep frame 11, vary only the honorary-title treatment */
+.lab-variant-11 .lab-title{background:linear-gradient(115deg,#9a7938 0%,#5a4725 24%,#d9bb70 52%,#6d542a 78%,#b18e4c 100%);border:1px solid #e0c77e;color:#fff1c4;text-shadow:0 1px 1px #38270d,0 0 8px #eacb7855;box-shadow:inset 0 1px #fff8,inset 0 -2px 3px #30200a88,0 2px 7px #0008}
+.lab-variant-12 .lab-title{border:1px solid #f2d68a;border-radius:4px;background:linear-gradient(105deg,#76521d 0%,#d7ad4d 18%,#fff0a8 34%,#a77b2c 52%,#f6dc8a 72%,#68491e 100%);color:#fff8dc;text-shadow:0 1px 1px #51370e,0 0 8px #ffe6a6aa;box-shadow:inset 0 1px #fff,inset 0 -2px 3px #51370e99,0 3px 10px #0008}
+.lab-variant-12 .lab-title:before{color:#fff3bf;text-shadow:0 0 6px #fff}
+.lab-variant-13 .lab-title{border:1px solid #e3c477;border-radius:3px;background:linear-gradient(180deg,#f0d58b 0%,#9a7431 24%,#62471f 72%,#d0ad5c 100%);color:#fff0bc;text-shadow:0 1px 0 #39270d,0 -1px 0 #fff5;box-shadow:inset 0 2px 2px #fff8,inset 0 -3px 4px #39260e,0 4px 5px #0009}
+.lab-variant-13 .lab-title:before{color:#fff1b8}
+.lab-variant-14 .lab-title{border:1px solid #d7b766;border-radius:3px 9px 3px 9px;background:linear-gradient(100deg,#44351d,#b18a3d 22%,#e6ca7b 50%,#80612a 78%,#3e321f);color:#fff0c2;padding:4px 12px;box-shadow:inset 0 1px #fff8,0 3px 8px #0008}
+.lab-variant-14 .lab-title:before{content:"❖";color:#fff0b8}
+.lab-variant-15 .lab-title{border:1px solid #b9954c;border-radius:20px;background:linear-gradient(90deg,#62451d,#d5ae59,#f6dfa0,#a17a35);color:#fff4d2;text-shadow:0 0 5px #ffe9a4,0 1px 2px #51370e;box-shadow:0 0 5px #e5bd5c99,0 0 13px #c18d2f55,inset 0 1px #fff9}
+.lab-variant-15 .lab-title:before{color:#fff7d6}
+.lab-variant-16 .lab-title{border:3px double #d8b968;border-radius:2px;background:linear-gradient(110deg,#5b4724,#c4a052 45%,#58421e);color:#ffedb4;padding:4px 10px;box-shadow:inset 0 0 0 1px #fff3,0 2px 8px #0008}
+.lab-variant-16 .lab-title:before{content:"♛";font-size:10px;color:#fff0b9}
+.lab-variant-17 .lab-title{border:0;border-top:1px solid #d8b969;border-bottom:1px solid #d8b969;border-radius:0;background:linear-gradient(90deg,transparent,#8b6b2e88 22%,#4a391f 50%,#8b6b2e88 78%,transparent);color:#f8e4ad;padding:4px 11px;text-shadow:0 1px 3px #000}
+.lab-variant-17 .lab-title:before{content:"❧";font-size:12px;color:#e6ca82}
+.lab-variant-17 .lab-title:after{content:"❧";font-size:12px;color:#e6ca82;transform:scaleX(-1)}
+.lab-variant-18 .lab-title{border:1px solid #d0ae62;border-radius:3px;background:linear-gradient(135deg,#090d14,#26303c 50%,#080c12);color:#f3d98e;padding:4px 10px;letter-spacing:.12em;text-shadow:0 0 7px #e9c76a55;box-shadow:inset 0 1px #fff2,inset 0 -2px 5px #000,0 3px 8px #0009}
+.lab-variant-18 .lab-title:before{color:#e8c46b}
+.lab-variant-19 .lab-title{border:0;border-radius:0;background:linear-gradient(180deg,#fff0b6 0%,#c7a052 35%,#6c4d20 55%,#e3c478 78%,#8c682d 100%);background-clip:text;-webkit-background-clip:text;color:transparent;padding:3px 1px;text-shadow:0 1px 0 #fff2;filter:drop-shadow(0 2px 2px #000)}
+.lab-variant-19 .lab-title:before{color:#e4c476;text-shadow:none}
+.lab-variant-20 .lab-title{border:1px solid #d9bd76;border-radius:3px 10px 3px 10px;background:linear-gradient(120deg,#59421f,#c6a052 35%,#f1d994 50%,#765727 75%);color:#fff0c4;padding:4px 10px;box-shadow:inset 0 1px #fff9,0 3px 9px #0008}
+.lab-variant-20 .lab-title:before{content:"◆";font-size:8px;color:#fff5cf;text-shadow:0 0 5px #fff}
+.lab-variant-21 .lab-title{border:1px solid #e2c77d;border-radius:2px;background:repeating-linear-gradient(115deg,#785b27 0,#785b27 2px,#987638 3px,#d5b566 5px,#735322 7px);color:#fff0bd;text-shadow:0 1px 2px #35230a;box-shadow:inset 0 1px #fff9,inset 0 -2px 3px #36250c,0 3px 8px #0008}
+.lab-variant-21 .lab-title:before{color:#fff0b9}
+.lab-variant-22 .lab-title{border:0;border-bottom:1px solid #c9a653;border-radius:0;background:linear-gradient(90deg,#fff0b6,#c6a04d 45%,#f2d98d);background-clip:text;-webkit-background-clip:text;color:transparent;padding:3px 1px;font-size:10px;font-weight:900;letter-spacing:.2em;text-shadow:0 2px 3px #0008;filter:drop-shadow(0 0 4px #d6b35b55)}
+.lab-variant-22 .lab-title:before{color:#e7c879}
+.lab-variant-23 .lab-title{border:1px solid #c9a653;border-radius:20px;background:radial-gradient(circle at 50% 0%,#f2dfa4,#a57d35 58%,#49371d);color:#fff1c6;padding:4px 11px;box-shadow:inset 0 1px #fff9,inset 0 -2px 4px #36240b,0 2px 7px #0008}
+.lab-variant-23 .lab-title:before{content:"✺";font-size:10px;color:#fff4cf}
+.lab-variant-24 .lab-title{border:1px solid #f0d68e;border-radius:3px;background:linear-gradient(100deg,#6d5124,#c8a34e,#6d5124);color:#fff0c0;box-shadow:0 0 0 2px #b18b4433,0 0 0 4px #e2c47722,0 0 12px #e3bd5a66,inset 0 1px #fff9;text-shadow:0 1px 2px #49320d}
+.lab-variant-24 .lab-title:before{color:#fff4c8;text-shadow:0 0 6px #fff}
+.lab-variant-25 .lab-title{border:1px solid #d8c18b;border-radius:4px;background:linear-gradient(100deg,#6f5a36,#bda36b 28%,#e6d6a7 52%,#9e844e 76%,#51432b);color:#fff8df;text-shadow:0 1px 2px #4c3b1d;box-shadow:inset 0 1px #fff9,inset 0 -1px 2px #49391d,0 2px 6px #0007}
+.lab-variant-25 .lab-title:before{color:#fff2c9}
+.lab-variant-26 .lab-title{border:1px solid #e4c879;border-radius:2px 9px 2px 9px;background:linear-gradient(105deg,#62491f,#c09a49 30%,#f1d88f 50%,#8a682d 78%,#45341b);color:#fff2c8;padding:4px 11px;box-shadow:inset 0 1px #fff9,0 3px 10px #0008}
+.lab-variant-26 .lab-title:before{content:"◆";color:#fff0b6;font-size:8px;text-shadow:0 0 6px #fff2}
+.lab-variant-26 .lab-title:after{content:"✦";margin-left:2px;color:#fff0b6;font-size:8px;text-shadow:0 0 6px #fff2}
+@media(max-width:480px){.lab-title{max-width:100%;font-size:8px}.lab-variant-22 .lab-title{font-size:9px}}
