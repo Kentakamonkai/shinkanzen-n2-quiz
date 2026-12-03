@@ -240,3 +240,47 @@ Artifact : https://github.com/Kentakamonkai/shinkanzen-n2-quiz/actions/runs/4703
 **Réserve éditoriale :** les traductions vietnamiennes, chinoises simplifiées et traditionnelles, coréennes, espagnoles, italiennes, népalaises, birmanes et biélorusses n'ont pas été certifiées par des locuteurs natifs. Le contrôle de présence et d'affichage ne prouve pas leur exactitude idiomatique. La relecture française et anglaise est éditoriale et assistée, pas une certification professionnelle.
 
 Aucun déploiement en production n'a été effectué. La section 漢字 n'a pas été modifiée dans cette phase.
+
+## 13. Phase 5 — détection exhaustive des termes
+
+Date : 2026-12-03.
+
+- Suppression de la limite artificielle de trois annotations par phrase : toutes les occurrences non chevauchantes des termes retenus peuvent désormais être rendues cliquables.
+- Lorsqu'un terme long contient un autre terme du dictionnaire, le moteur privilégie le terme le plus long et évite les liens qui se chevauchent.
+- Les occurrences répétées sont conservées, y compris lorsqu'elles apparaissent plusieurs fois dans une même phrase.
+- Les exclusions propres à la question restent prioritaires : les termes testés, réponses et choix protégés ne sont pas annotés.
+- L'échappement HTML est conservé pour le texte et les attributs générés.
+
+## 14. Phase 6 — fiche cliquable, accessibilité et affichage
+
+- La fiche conserve le terme japonais, sa lecture et sa définition dans la langue active.
+- La définition se met à jour si la langue est changée pendant que la fiche est ouverte ; si une traduction manque, le moteur utilise le fallback anglais/français et son libellé localisé.
+- La fermeture par bouton, clic sur le fond et touche Échap est conservée.
+- Le focus est placé sur le bouton de fermeture à l'ouverture, piégé dans la boîte de dialogue pendant la navigation au clavier, puis rendu au déclencheur à la fermeture.
+- La boîte de dialogue expose les attributs ARIA de dialogue modal et de titre.
+- La fiche peut défiler verticalement si une traduction est longue et reste contrainte à la hauteur disponible sur mobile et ordinateur.
+- Le style de focus clavier des termes cliquables est visible.
+
+## 15. Phase 7 — audit fonctionnel et visuel exhaustif
+
+Workflow GitHub Actions : **Full site visual and functional audit**, run #60.
+
+- Commit audité : `f6d53661aaf2cccf0973e268b3ce3f4167190e8a`.
+- Résultat : **20 tests réussis, 0 échec**.
+- Les tests vérifient le démarrage sans erreur JavaScript, les ressources, les parcours N2/N3, vocabulaire, thèmes et Kanji, ainsi que les protections du dictionnaire.
+- Contrôles dédiés au dictionnaire : ouverture de la fiche, terme/lecture/définition, toutes les occurrences au-delà de trois, priorité aux correspondances longues, échappement HTML, restauration du focus, changement de langue pendant l'ouverture et présence des 48 termes dans leurs contextes source.
+- Les 11 langues sont vérifiées sur ordinateur et mobile ; les limites de la boîte de dialogue et de la zone de définition ainsi que l'absence de débordement horizontal sont testées.
+- L'artifact `site-visual-audit-60` contient 50 fichiers (captures, résultats et rapport Playwright).
+
+Artifact : https://github.com/Kentakamonkai/shinkanzen-n2-quiz/actions/runs/47033832497/artifacts/15686115253
+
+### Protection des activités et réserve éditoriale
+
+Les protections existantes restent en place : les activités de vocabulaire ne rendent pas cliquables les mots étudiés ; les choix, réponses et cibles de grammaire restent exclus ; la section 漢字 demeure hors dictionnaire. Le test de non-régression global couvre les parcours de toutes les sections.
+
+Les traductions des 240 questions N2 supplémentaires (chapitres 1 à 8) sont déjà présentes dans le champ `translations`, soit 2 640 traductions pour les 11 langues ; les 30 questions du chapitre 8 (IDs `n2-extra-08-211` à `n2-extra-08-240`) ont également été ajoutées et vérifiées dans le chantier de traduction distinct.
+
+**Statut technique des phases 5, 6 et 7 : terminé.**  
+**Validation linguistique native : toujours nécessaire pour les neuf langues signalées en phase 4 ; elle n'est pas revendiquée comme terminée.**
+
+Le workflow de build/déploiement associé au commit audité (#766) s'est terminé avec succès, y compris son job `deploy`. La mise à jour a donc été publiée automatiquement ; aucune intervention manuelle de déploiement n'a été faite.
