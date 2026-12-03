@@ -2617,3 +2617,20 @@ body[data-theme="night"] .admin-push-preview{background:#111a2a;border-color:#46
 .n3-session-size-options button{min-width:48px;padding:9px 13px;border:1px solid rgba(133,164,230,.28);border-radius:10px;background:rgba(20,38,76,.8);color:#cbd8f4;font-weight:800;cursor:pointer}
 .n3-session-size-options button.selected{background:linear-gradient(135deg,#244d9b,#3978db);border-color:#6ba2ff;color:#fff;box-shadow:0 0 18px rgba(55,119,220,.28)}
 @media(max-width:520px){.n3-session-size{align-items:flex-start;flex-direction:column}.n3-session-size-options{width:100%}.n3-session-size-options button{flex:1}}
+
+
+/* Contextual vocabulary dictionary */
+.context-dictionary-word{appearance:none;border:0;border-bottom:1px dotted #d7a94d;background:transparent;color:inherit;font:inherit;line-height:inherit;padding:0 1px;cursor:pointer;text-decoration:none;text-underline-offset:.2em}
+.context-dictionary-word:hover,.context-dictionary-word:focus-visible{color:#f0c96b;border-bottom-style:solid;outline:none}
+.context-dictionary-backdrop[hidden]{display:none}
+.context-dictionary-backdrop{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:20px;background:rgba(3,10,25,.72);backdrop-filter:blur(5px)}
+.context-dictionary-dialog{position:relative;width:min(100%,440px);padding:28px 26px 25px;border:1px solid rgba(226,190,105,.45);border-radius:16px;background:linear-gradient(145deg,#101d3a,#091329);color:#edf3ff;box-shadow:0 24px 80px rgba(0,0,0,.48)}
+.context-dictionary-close{position:absolute;top:10px;right:12px;width:36px;height:36px;border:1px solid rgba(220,230,255,.18);border-radius:50%;background:rgba(255,255,255,.06);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.context-dictionary-kicker{margin:0 0 12px;color:#d9b45f;font-size:10px;font-weight:800;letter-spacing:.18em}
+.context-dictionary-dialog h2{margin:0 42px 5px 0;color:#f4d88f;font-family:"Noto Serif JP","Yu Mincho",serif;font-size:clamp(25px,5vw,34px);font-weight:700;line-height:1.4}
+.context-dictionary-reading{margin:0 0 22px;color:#b9c8e4;font-size:15px;letter-spacing:.08em}
+.context-dictionary-definition{padding:15px 16px;border:1px solid rgba(205,220,250,.13);border-radius:10px;background:rgba(255,255,255,.055);font-size:14px;line-height:1.75}
+.context-dictionary-label{display:block;margin-bottom:5px;color:#d9b45f;font-size:10px;font-weight:800;letter-spacing:.1em}
+.context-dictionary-definition p{margin:0}
+body.context-dictionary-open{overflow:hidden}
+@media(max-width:520px){.context-dictionary-backdrop{padding:14px;align-items:end}.context-dictionary-dialog{padding:25px 20px 22px;border-radius:16px 16px 10px 10px}.context-dictionary-definition{font-size:13px}}
