@@ -2908,3 +2908,49 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
 .lab-actions-metal .lab-action i{color:#e0c477}
 .lab-actions-console .lab-action{padding:5px 2px;border:1px solid #2b5277;background:#0e2a49}
 .lab-actions-console .lab-action small{font-size:7px;letter-spacing:.04em}
+
+/* Player card round 2: ten title + frame treatments based on prototype 01 */
+.lab-player-card{isolation:isolate;overflow:hidden;transition:border-color .18s ease,box-shadow .18s ease}
+.lab-title{display:inline-flex;align-self:flex-start;align-items:center;gap:5px;margin-top:3px;padding:3px 8px 3px 7px;border:1px solid #806b3c;border-radius:3px;background:linear-gradient(100deg,#4a3a1d66,#172b42);color:#f0d58f;font-size:9px;font-weight:800;letter-spacing:.09em;line-height:1.15;text-shadow:0 1px 5px #e3b84a33}
+.lab-title:before{content:"✦";font-size:8px;color:#f4d88f}
+.lab-name{font-family:var(--display-font);font-weight:800;letter-spacing:.065em;text-shadow:0 2px 12px #55aaff20}
+.lab-frame-01{border:1px solid #3c6590;box-shadow:inset 0 0 0 1px #ffffff08,0 0 0 1px #07111f,0 5px 16px #0005}
+.lab-variant-01 .lab-player-card:before{content:"";position:absolute;inset:4px;border:1px solid #d4b15b38;border-radius:6px;pointer-events:none}
+.lab-variant-01 .lab-player-card{background:linear-gradient(135deg,#102d4d,#08182a 72%)}
+.lab-frame-02{border:3px double #4775a3;box-shadow:inset 0 0 0 1px #d8b95a33,0 0 0 1px #07111f}
+.lab-variant-02 .lab-player-card:after{content:"";position:absolute;right:9px;top:9px;width:7px;height:7px;border-top:1px solid #e4c56f;border-right:1px solid #e4c56f}
+.lab-variant-02 .lab-title{border-radius:2px;background:linear-gradient(90deg,#d0aa5233,#d0aa5208);border-left:2px solid #e3c16b}
+.lab-frame-03{border:1px solid #987b42;border-radius:13px;background:linear-gradient(145deg,#182c43,#071321 78%);box-shadow:inset 0 0 0 3px #c5a25218,inset 0 0 22px #d0a84b0a,0 6px 18px #0006}
+.lab-variant-03 .lab-player-card:before{content:"";position:absolute;inset:5px;border:1px solid #c6a45a44;border-radius:9px;pointer-events:none}
+.lab-variant-03 .lab-title{border-radius:20px;padding:4px 10px;background:linear-gradient(90deg,#755b25,#3c321f);color:#ffebae;box-shadow:inset 0 1px #fff3}
+.lab-frame-04{border:1px solid #287dc1;border-radius:7px;box-shadow:inset 0 0 0 1px #5ab9ff25,0 0 14px #148be522}
+.lab-variant-04 .lab-player-card:before{content:"";position:absolute;inset:0;background:linear-gradient(#46b5ff,#46b5ff) left top/30px 2px no-repeat,linear-gradient(#46b5ff,#46b5ff) left top/2px 25px no-repeat,linear-gradient(#46b5ff,#46b5ff) right bottom/30px 2px no-repeat,linear-gradient(#46b5ff,#46b5ff) right bottom/2px 25px no-repeat;pointer-events:none;opacity:.9}
+.lab-variant-04 .lab-name{color:#fff;text-shadow:0 0 12px #52b7ff55}
+.lab-variant-04 .lab-title{border-color:#3d8ec7;background:#0e3a5c;color:#bfe5ff}
+.lab-variant-04 .lab-title:before{color:#64c4ff}
+.lab-frame-05{border:1px solid #395b7b;border-left:4px solid #d4ad55;border-radius:5px 11px 11px 5px;background:linear-gradient(105deg,#142c43,#09182a 66%)}
+.lab-variant-05 .lab-player-card:after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#f3d88b,#8c672b,#f3d88b)}
+.lab-variant-05 .lab-title{border:0;border-bottom:1px solid #c9a24f;border-radius:0;padding:3px 2px;background:transparent;color:#e8ca7d}
+.lab-variant-05 .lab-title:before{content:"◆";font-size:6px}
+.lab-frame-06{border:1px solid #8999a9;border-radius:8px;background:linear-gradient(135deg,#1a2b3c,#0a1827);box-shadow:inset 0 1px #fff2,inset 0 -1px #0008,0 5px 14px #0005}
+.lab-variant-06 .lab-player-card:before{content:"";position:absolute;inset:3px;border:1px solid #a9bacb44;border-radius:5px;pointer-events:none}
+.lab-variant-06 .lab-title{border-color:#8e9eae;background:linear-gradient(90deg,#71889b44,#28394a);color:#e1eaf2;text-shadow:0 1px 4px #fff2}
+.lab-variant-06 .lab-title:before{color:#a9c6df}
+.lab-frame-07{border:1px solid #a1854b;border-radius:12px;background:linear-gradient(135deg,#152b45,#091629 70%);box-shadow:inset 0 0 0 2px #c4a35a20,0 0 0 1px #4e422b}
+.lab-variant-07 .lab-player-card:before{content:"✦";position:absolute;right:12px;top:8px;color:#d9bd79;font-size:10px;text-shadow:0 0 9px #d5b15a66;pointer-events:none}
+.lab-variant-07 .lab-title{border-radius:2px 9px 2px 9px;border-color:#b69a5a;background:linear-gradient(100deg,#6b542a,#26334a);color:#f4dfa4}
+.lab-variant-07 .lab-title:before{content:"♛";font-size:8px}
+.lab-frame-08{border:1px solid #4a8db7;border-radius:10px;background:linear-gradient(135deg,#123957aa,#0a1b30 80%);box-shadow:inset 0 0 18px #39aaff13,0 0 12px #2b9de51a}
+.lab-variant-08 .lab-player-card:before{content:"";position:absolute;inset:3px;border:1px solid #70caff42;border-radius:7px;pointer-events:none}
+.lab-variant-08 .lab-title{border-color:#4d9ac8;background:#0c3858;color:#bce8ff;box-shadow:0 0 9px #39aaff18}
+.lab-variant-08 .lab-title:before{color:#72d0ff}
+.lab-frame-09{border:0;border-radius:3px;background:linear-gradient(120deg,#123657,#08182a 72%);box-shadow:inset 0 1px #58baff88,inset 0 -1px #d3b45a88,0 5px 16px #0006}
+.lab-variant-09 .lab-player-card:before{content:"";position:absolute;inset:0;border-left:3px solid #36aaff;border-right:1px solid #c7a453;clip-path:polygon(0 0,100% 0,100% 75%,92% 100%,0 100%);pointer-events:none}
+.lab-variant-09 .lab-title{border:0;border-radius:0;border-bottom:1px solid #53b5f4;background:transparent;padding:3px 0;color:#a9ddff;letter-spacing:.15em}
+.lab-variant-09 .lab-title:before{content:"//";font-size:8px}
+.lab-frame-10{border:1px solid #526b88;border-radius:6px;background:linear-gradient(180deg,#122b47,#081729 80%);box-shadow:inset 0 0 0 1px #d5b15b24,0 5px 16px #0005}
+.lab-variant-10 .lab-player-card:before{content:"PLAYER RECORD  /  001";position:absolute;top:0;right:0;padding:4px 8px;border-left:1px solid #536e8a;border-bottom:1px solid #536e8a;border-radius:0 0 0 6px;background:#0b2036;color:#83b9e8;font:700 6px/1.2 var(--ui-font);letter-spacing:.13em;pointer-events:none}
+.lab-variant-10 .lab-identity{padding-top:3px}
+.lab-variant-10 .lab-title{border-radius:2px;border-color:#647e9b;background:#182e45;color:#d8e7f6}
+.lab-variant-10 .lab-title:before{content:"●";font-size:5px;color:#e0bd67}
+@media(max-width:480px){.lab-variant-10 .lab-player-card:before{font-size:5px}.lab-title{font-size:8px}}
