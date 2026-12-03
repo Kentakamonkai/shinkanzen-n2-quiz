@@ -1,5 +1,33 @@
 "use strict";
 (function () {
+  // Playwright (and other WebDriver-controlled browsers) must never create
+  // anonymous Supabase identities or contribute to real class statistics.
+  const IS_AUTOMATED_TEST = navigator.webdriver === true ||
+    new URLSearchParams(window.location.search).has("e2e");
+  if (IS_AUTOMATED_TEST) {
+    const noData = async () => [];
+    window.collectiveSync = {
+      ready: Promise.resolve(false),
+      flush: async () => false,
+      pendingCount: () => 0,
+      recordAnswer: async () => false,
+      recordSession: async () => false,
+      getOverview: async () => ({}),
+      getWeakPoints: noData,
+      getSubjectStats: noData,
+      getDailyStats: noData,
+      getRecentActivity: noData,
+      setPlayerNickname: async () => false,
+      getPlayerNicknames: noData,
+      getPlayerStats: noData,
+      reportQuestion: async () => false,
+      getQuestionReports: noData,
+      invokePush: async () => false
+    };
+    console.info("[Collective sync] Automated browser detected; remote writes and statistics are disabled.");
+    return;
+  }
+
   const SUPABASE_URL = "https://zrrglzpbuyujvqgvtvah.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_YE71lg8R4RQqeh3UmbWSNQ_s2D7fqpe";
   const OUTBOX_KEY = "shinkanzen-collective-outbox-v1";
