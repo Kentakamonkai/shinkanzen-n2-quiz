@@ -2,39 +2,30 @@
 (() => {
   const languageLabels = {
     fr:{definition:"Définition",fallback:"Définition en français",close:"Fermer"},
-    en:{definition:"Definition",fallback:"Definition in French",close:"Close"},
-    vi:{definition:"Định nghĩa",fallback:"Định nghĩa bằng tiếng Pháp",close:"Đóng"},
-    "zh-CN":{definition:"释义",fallback:"法语释义",close:"关闭"},
-    "zh-TW":{definition:"釋義",fallback:"法文釋義",close:"關閉"},
-    ko:{definition:"뜻",fallback:"프랑스어 뜻",close:"닫기"},
-    es:{definition:"Definición",fallback:"Definición en francés",close:"Cerrar"},
-    it:{definition:"Definizione",fallback:"Definizione in francese",close:"Chiudi"},
-    ne:{definition:"अर्थ",fallback:"फ्रान्सेलीमा अर्थ",close:"बन्द गर्नुहोस्"},
-    my:{definition:"အဓိပ္ပာယ်",fallback:"ပြင်သစ်ဘာသာဖြင့် အဓိပ္ပာယ်",close:"ပိတ်ရန်"},
-    be:{definition:"Значэнне",fallback:"Тлумачэнне па-французску",close:"Закрыць"}
+    en:{definition:"Definition",fallback:"Definition in English",close:"Close"},
+    vi:{definition:"Định nghĩa",fallback:"Định nghĩa bằng tiếng Anh",close:"Đóng"},
+    "zh-CN":{definition:"释义",fallback:"英文释义",close:"关闭"},
+    "zh-TW":{definition:"釋義",fallback:"英文釋義",close:"關閉"},
+    ko:{definition:"뜻",fallback:"영어 뜻",close:"닫기"},
+    es:{definition:"Definición",fallback:"Definición en inglés",close:"Cerrar"},
+    it:{definition:"Definizione",fallback:"Definizione in inglese",close:"Chiudi"},
+    ne:{definition:"अर्थ",fallback:"अङ्ग्रेजीमा अर्थ",close:"बन्द गर्नुहोस्"},
+    my:{definition:"အဓိပ္ပာယ်",fallback:"အင်္ဂလိပ်ဘာသာဖြင့် အဓိပ္ပာယ်",close:"ပိတ်ရန်"},
+    be:{definition:"Значэнне",fallback:"Тлумачэнне па-англійску",close:"Закрыць"}
   };
   const escape = value => String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const currentLanguage = () => {
-    const selected = document.getElementById("language-select")?.value;
+    const selected = document.getElementById("language-select")?.value || document.getElementById("settings-language-select")?.value;
     if (selected) return selected;
     try { return typeof state !== "undefined" && state.lang ? state.lang : "fr"; } catch (_) { return "fr"; }
   };
+  const source = window.CONTEXTUAL_DICTIONARY_DATA;
   const dictionary = new Map();
-  try {
-    if (typeof PANDA_VOCAB !== "undefined" && PANDA_VOCAB) {
-      Object.entries(PANDA_VOCAB).forEach(([term, entry]) => {
-        if (entry && String(entry.reading || "").trim() && entry.meaning) dictionary.set(term, {reading:entry.reading,meaning:entry.meaning});
-      });
+  (Array.isArray(source?.entries) ? source.entries : []).forEach(entry => {
+    if (entry?.term && entry?.reading && entry?.definitions && typeof entry.definitions === "object") {
+      dictionary.set(entry.term, {reading:entry.reading,meaning:entry.definitions});
     }
-  } catch (_) {}
-  try {
-    const rows = window.THEME_BETSU_DATA?.vocabulary || [];
-    rows.forEach(row => {
-      const [,term,reading,fr] = row;
-      if (!term || !reading || !fr || dictionary.has(term)) return;
-      dictionary.set(term,{reading,meaning:{fr}});
-    });
-  } catch (_) {}
+  });
 
   let modal;
   function ensureModal() {
@@ -59,10 +50,9 @@
     const entry = dictionary.get(term);
     if (!entry) return;
     const lang = currentLanguage(), labels = languageLabels[lang] || languageLabels.en;
-    const meanings = entry.meaning || {};
-    const translated = meanings[lang] || "";
-    const fallback = translated ? translated : (meanings.fr || meanings.en || "");
-    const fallbackUsed = !translated && !!fallback;
+    const translated = String(entry.meaning[lang] || "");
+    const fallback = translated || String(entry.meaning.en || entry.meaning.fr || "");
+    const fallbackUsed = !translated;
     const dialog = ensureModal();
     dialog.querySelector("#context-dictionary-term").textContent = term;
     dialog.querySelector(".context-dictionary-reading").textContent = entry.reading;
@@ -74,14 +64,20 @@
     document.body.classList.add("context-dictionary-open");
     closeButton.focus();
   }
-  function matches(text) {
-    const source = String(text || "");
-    if (!source) return [];
+  const normalize = value => String(value == null ? "" : value).normalize("NFKC");
+  function matches(text, options = {}) {
+    if (options.disabled) return [];
+    const sourceText = String(text || "");
+    if (!sourceText) return [];
+    const excluded = (Array.isArray(options.excludeTerms) ? options.excludeTerms : [])
+      .filter(value => value != null && String(value).trim())
+      .map(normalize);
     const found = [];
     for (const [term, entry] of dictionary) {
       if (term.length < 2 || /[～〜（）()]/.test(term)) continue;
+      if (excluded.some(value => value.includes(term) || term.includes(value))) continue;
       let from = 0, at;
-      while ((at = source.indexOf(term, from)) !== -1) {
+      while ((at = sourceText.indexOf(term, from)) !== -1) {
         found.push({term,entry,start:at,end:at+term.length});
         from = at + term.length;
       }
@@ -94,20 +90,20 @@
     }
     return chosen.sort((a,b)=>a.start-b.start).slice(0,3);
   }
-  function render(text) {
-    const source = String(text || ""), hits = matches(source);
-    if (!hits.length) return escape(source);
+  function render(text, options = {}) {
+    const sourceText = String(text || ""), hits = matches(sourceText, options);
+    if (!hits.length) return escape(sourceText);
     let html = "", cursor = 0;
     hits.forEach(hit => {
-      html += escape(source.slice(cursor,hit.start));
+      html += escape(sourceText.slice(cursor,hit.start));
       html += '<button type="button" class="context-dictionary-word" data-context-dictionary-term="' + escape(hit.term) + '" aria-label="' + escape(hit.term + " " + hit.entry.reading) + '">' + escape(hit.term) + '</button>';
       cursor = hit.end;
     });
-    return html + escape(source.slice(cursor));
+    return html + escape(sourceText.slice(cursor));
   }
   document.addEventListener("click", event => {
     const target = event.target.closest("[data-context-dictionary-term]");
     if (target) open(target.getAttribute("data-context-dictionary-term"));
   });
-  window.contextualDictionary = {render, open, close, has:term=>dictionary.has(term), size:dictionary.size};
+  window.contextualDictionary = {render, matches, open, close, has:term=>dictionary.has(term), size:dictionary.size};
 })();
