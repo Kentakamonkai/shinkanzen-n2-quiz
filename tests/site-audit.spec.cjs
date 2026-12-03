@@ -883,7 +883,7 @@ test("collective and admin dashboards display controlled aggregate figures consi
       getOverview: async () => ({ participants: 3, total_answers: 20, correct_answers: 15, my_answers: 6, completed_sessions: 7 }),
       getWeakPoints: async () => [{ question_key: "audit:grammar:1", wrong_answers: 5, attempts: 8, error_rate: 62.5 }],
       getSubjectStats: async () => [
-        { subject_id: "grammar-n2", total_answers: 10, correct_answers: 8, participants: 3, completed_sessions: 3 },
+        { subject_id: "grammar-n2", total_answers: 10, attempts: 10, correct_answers: 8, error_rate: 20, participants: 3, completed_sessions: 3 },
         { subject_id: "n3-grammar", total_answers: 10, correct_answers: 7, completed_sessions: 4 }
       ],
       getDailyStats: async () => [{ day: "2026-12-03", answers: 20 }],
@@ -923,10 +923,10 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await page.locator("#admin-section-users summary").click();
   await page.locator("#admin-section-reports summary").click();
   await page.locator("#admin-question-reports details summary").first().click();
-  await expect(page.locator("#admin-subject-stats")).toContainText("Grammaire N2");
+  await expect(page.locator("#admin-subject-stats")).toContainText("N2 · 文法");
   await expect(page.locator("#admin-subject-stats")).toContainText("10 réponses");
   await expect(page.locator("#admin-subject-stats")).toContainText("3 participants");
-  await expect(page.locator("#admin-subject-stats")).toContainText("20,0 % erreurs");
+  await expect(page.locator("#admin-subject-stats")).toContainText("20.0 % erreurs");
   await expect(page.locator("#admin-weak-questions")).toContainText("5 erreurs");
   await expect(page.locator("#admin-weak-questions")).toContainText("8 tentatives");
   await expect(page.locator("#admin-weak-questions")).toContainText("62,5 %");
