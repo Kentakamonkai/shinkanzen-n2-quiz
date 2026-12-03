@@ -1,0 +1,2433 @@
+{
+  "generated_on": "2026-12-03",
+  "method": "Extraction mécanique de séquences de kanji de longueur >=2 dans les énoncés/prompts et modèles; résultats à valider en contexte, pas une sélection pédagogique définitive.",
+  "groups": {
+    "N2 principal": {
+      "source_strings": 200,
+      "kanji_sequences": 387,
+      "unique_sequences": 260,
+      "candidates": [
+        {
+          "term": "学生",
+          "occurrences": 9
+        },
+        {
+          "term": "仕事",
+          "occurrences": 8
+        },
+        {
+          "term": "先生",
+          "occurrences": 8
+        },
+        {
+          "term": "彼女",
+          "occurrences": 7
+        },
+        {
+          "term": "日本語",
+          "occurrences": 6
+        },
+        {
+          "term": "計画",
+          "occurrences": 5
+        },
+        {
+          "term": "確認",
+          "occurrences": 5
+        },
+        {
+          "term": "地域",
+          "occurrences": 5
+        },
+        {
+          "term": "利用",
+          "occurrences": 4
+        },
+        {
+          "term": "電車",
+          "occurrences": 4
+        },
+        {
+          "term": "説明",
+          "occurrences": 4
+        },
+        {
+          "term": "資料",
+          "occurrences": 4
+        },
+        {
+          "term": "実際",
+          "occurrences": 4
+        },
+        {
+          "term": "映画",
+          "occurrences": 4
+        },
+        {
+          "term": "日本",
+          "occurrences": 4
+        },
+        {
+          "term": "家族",
+          "occurrences": 4
+        },
+        {
+          "term": "大切",
+          "occurrences": 4
+        },
+        {
+          "term": "勉強",
+          "occurrences": 4
+        },
+        {
+          "term": "一度確認",
+          "occurrences": 3
+        },
+        {
+          "term": "名前",
+          "occurrences": 3
+        },
+        {
+          "term": "会議",
+          "occurrences": 3
+        },
+        {
+          "term": "電話",
+          "occurrences": 3
+        },
+        {
+          "term": "準備",
+          "occurrences": 3
+        },
+        {
+          "term": "一年",
+          "occurrences": 3
+        },
+        {
+          "term": "今日",
+          "occurrences": 3
+        },
+        {
+          "term": "友人",
+          "occurrences": 3
+        },
+        {
+          "term": "生活",
+          "occurrences": 3
+        },
+        {
+          "term": "質問",
+          "occurrences": 3
+        },
+        {
+          "term": "出発",
+          "occurrences": 2
+        },
+        {
+          "term": "受付",
+          "occurrences": 2
+        },
+        {
+          "term": "判断",
+          "occurrences": 2
+        },
+        {
+          "term": "内容",
+          "occurrences": 2
+        },
+        {
+          "term": "十分",
+          "occurrences": 2
+        },
+        {
+          "term": "契約",
+          "occurrences": 2
+        },
+        {
+          "term": "結果",
+          "occurrences": 2
+        },
+        {
+          "term": "審査",
+          "occurrences": 2
+        },
+        {
+          "term": "経験",
+          "occurrences": 2
+        },
+        {
+          "term": "国内",
+          "occurrences": 2
+        },
+        {
+          "term": "公開",
+          "occurrences": 2
+        },
+        {
+          "term": "遅刻",
+          "occurrences": 2
+        },
+        {
+          "term": "安全",
+          "occurrences": 2
+        },
+        {
+          "term": "制度",
+          "occurrences": 2
+        },
+        {
+          "term": "調査",
+          "occurrences": 2
+        },
+        {
+          "term": "利用者",
+          "occurrences": 2
+        },
+        {
+          "term": "専門家",
+          "occurrences": 2
+        },
+        {
+          "term": "指導",
+          "occurrences": 2
+        },
+        {
+          "term": "協力",
+          "occurrences": 2
+        },
+        {
+          "term": "会社",
+          "occurrences": 2
+        },
+        {
+          "term": "住所",
+          "occurrences": 2
+        },
+        {
+          "term": "写真",
+          "occurrences": 2
+        },
+        {
+          "term": "元気",
+          "occurrences": 2
+        },
+        {
+          "term": "相談",
+          "occurrences": 2
+        },
+        {
+          "term": "旅行",
+          "occurrences": 2
+        },
+        {
+          "term": "連絡",
+          "occurrences": 2
+        },
+        {
+          "term": "時間",
+          "occurrences": 2
+        },
+        {
+          "term": "学校",
+          "occurrences": 2
+        },
+        {
+          "term": "問題",
+          "occurrences": 2
+        },
+        {
+          "term": "部屋",
+          "occurrences": 2
+        },
+        {
+          "term": "意見",
+          "occurrences": 2
+        },
+        {
+          "term": "料理",
+          "occurrences": 2
+        },
+        {
+          "term": "窓口",
+          "occurrences": 1
+        },
+        {
+          "term": "手続",
+          "occurrences": 1
+        },
+        {
+          "term": "部署",
+          "occurrences": 1
+        },
+        {
+          "term": "異動",
+          "occurrences": 1
+        },
+        {
+          "term": "関係者",
+          "occurrences": 1
+        },
+        {
+          "term": "挨拶",
+          "occurrences": 1
+        },
+        {
+          "term": "玄関",
+          "occurrences": 1
+        },
+        {
+          "term": "始業",
+          "occurrences": 1
+        },
+        {
+          "term": "新製品",
+          "occurrences": 1
+        },
+        {
+          "term": "発売",
+          "occurrences": 1
+        },
+        {
+          "term": "記者会見",
+          "occurrences": 1
+        },
+        {
+          "term": "椅子",
+          "occurrences": 1
+        },
+        {
+          "term": "人口",
+          "occurrences": 1
+        },
+        {
+          "term": "列車",
+          "occurrences": 1
+        },
+        {
+          "term": "地方",
+          "occurrences": 1
+        },
+        {
+          "term": "商店街",
+          "occurrences": 1
+        },
+        {
+          "term": "衰退",
+          "occurrences": 1
+        },
+        {
+          "term": "失敗",
+          "occurrences": 1
+        },
+        {
+          "term": "反省",
+          "occurrences": 1
+        },
+        {
+          "term": "最中",
+          "occurrences": 1
+        },
+        {
+          "term": "夕食",
+          "occurrences": 1
+        },
+        {
+          "term": "物価",
+          "occurrences": 1
+        },
+        {
+          "term": "家計",
+          "occurrences": 1
+        },
+        {
+          "term": "負担",
+          "occurrences": 1
+        },
+        {
+          "term": "結局黙",
+          "occurrences": 1
+        },
+        {
+          "term": "技術",
+          "occurrences": 1
+        },
+        {
+          "term": "進歩",
+          "occurrences": 1
+        },
+        {
+          "term": "比較",
+          "occurrences": 1
+        },
+        {
+          "term": "最終的",
+          "occurrences": 1
+        },
+        {
+          "term": "花見",
+          "occurrences": 1
+        },
+        {
+          "term": "社交的",
+          "occurrences": 1
+        },
+        {
+          "term": "人前",
+          "occurrences": 1
+        },
+        {
+          "term": "苦手",
+          "occurrences": 1
+        },
+        {
+          "term": "海外",
+          "occurrences": 1
+        },
+        {
+          "term": "自国",
+          "occurrences": 1
+        },
+        {
+          "term": "文化",
+          "occurrences": 1
+        },
+        {
+          "term": "検討",
+          "occurrences": 1
+        },
+        {
+          "term": "卒業",
+          "occurrences": 1
+        },
+        {
+          "term": "一度",
+          "occurrences": 1
+        },
+        {
+          "term": "実物",
+          "occurrences": 1
+        },
+        {
+          "term": "購入",
+          "occurrences": 1
+        },
+        {
+          "term": "現場",
+          "occurrences": 1
+        },
+        {
+          "term": "必要書類",
+          "occurrences": 1
+        },
+        {
+          "term": "提出",
+          "occurrences": 1
+        },
+        {
+          "term": "担当者",
+          "occurrences": 1
+        },
+        {
+          "term": "到着",
+          "occurrences": 1
+        },
+        {
+          "term": "十年",
+          "occurrences": 1
+        },
+        {
+          "term": "医師",
+          "occurrences": 1
+        },
+        {
+          "term": "診察",
+          "occurrences": 1
+        },
+        {
+          "term": "自分",
+          "occurrences": 1
+        },
+        {
+          "term": "苦労",
+          "occurrences": 1
+        },
+        {
+          "term": "理解",
+          "occurrences": 1
+        },
+        {
+          "term": "予約状況",
+          "occurrences": 1
+        },
+        {
+          "term": "返事",
+          "occurrences": 1
+        },
+        {
+          "term": "京都",
+          "occurrences": 1
+        },
+        {
+          "term": "日本各地",
+          "occurrences": 1
+        },
+        {
+          "term": "町並",
+          "occurrences": 1
+        },
+        {
+          "term": "服装",
+          "occurrences": 1
+        },
+        {
+          "term": "細部",
+          "occurrences": 1
+        },
+        {
+          "term": "工事",
+          "occurrences": 1
+        },
+        {
+          "term": "三年",
+          "occurrences": 1
+        },
+        {
+          "term": "完成",
+          "occurrences": 1
+        },
+        {
+          "term": "温暖",
+          "occurrences": 1
+        },
+        {
+          "term": "気候",
+          "occurrences": 1
+        },
+        {
+          "term": "記録",
+          "occurrences": 1
+        },
+        {
+          "term": "主要都市",
+          "occurrences": 1
+        },
+        {
+          "term": "調子",
+          "occurrences": 1
+        },
+        {
+          "term": "夕方",
+          "occurrences": 1
+        },
+        {
+          "term": "八時間",
+          "occurrences": 1
+        },
+        {
+          "term": "観光客",
+          "occurrences": 1
+        },
+        {
+          "term": "帰国",
+          "occurrences": 1
+        },
+        {
+          "term": "努力",
+          "occurrences": 1
+        },
+        {
+          "term": "本日",
+          "occurrences": 1
+        },
+        {
+          "term": "先着百名様",
+          "occurrences": 1
+        },
+        {
+          "term": "記念品",
+          "occurrences": 1
+        },
+        {
+          "term": "変更",
+          "occurrences": 1
+        },
+        {
+          "term": "普段",
+          "occurrences": 1
+        },
+        {
+          "term": "寝坊",
+          "occurrences": 1
+        },
+        {
+          "term": "入館料",
+          "occurrences": 1
+        },
+        {
+          "term": "二割引",
+          "occurrences": 1
+        },
+        {
+          "term": "被害",
+          "occurrences": 1
+        },
+        {
+          "term": "責任者",
+          "occurrences": 1
+        },
+        {
+          "term": "今週末",
+          "occurrences": 1
+        },
+        {
+          "term": "今分",
+          "occurrences": 1
+        },
+        {
+          "term": "原因",
+          "occurrences": 1
+        },
+        {
+          "term": "参加",
+          "occurrences": 1
+        },
+        {
+          "term": "専門知識",
+          "occurrences": 1
+        },
+        {
+          "term": "豊富",
+          "occurrences": 1
+        },
+        {
+          "term": "実務経験",
+          "occurrences": 1
+        },
+        {
+          "term": "相手",
+          "occurrences": 1
+        },
+        {
+          "term": "安全性",
+          "occurrences": 1
+        },
+        {
+          "term": "重視",
+          "occurrences": 1
+        },
+        {
+          "term": "設計",
+          "occurrences": 1
+        },
+        {
+          "term": "朝食",
+          "occurrences": 1
+        },
+        {
+          "term": "大学",
+          "occurrences": 1
+        },
+        {
+          "term": "大企業",
+          "occurrences": 1
+        },
+        {
+          "term": "中小企業",
+          "occurrences": 1
+        },
+        {
+          "term": "適用",
+          "occurrences": 1
+        },
+        {
+          "term": "農業",
+          "occurrences": 1
+        },
+        {
+          "term": "観光業",
+          "occurrences": 1
+        },
+        {
+          "term": "重要",
+          "occurrences": 1
+        },
+        {
+          "term": "産業",
+          "occurrences": 1
+        },
+        {
+          "term": "発言",
+          "occurrences": 1
+        },
+        {
+          "term": "失礼",
+          "occurrences": 1
+        },
+        {
+          "term": "事実",
+          "occurrences": 1
+        },
+        {
+          "term": "応募条件",
+          "occurrences": 1
+        },
+        {
+          "term": "年齢",
+          "occurrences": 1
+        },
+        {
+          "term": "有無",
+          "occurrences": 1
+        },
+        {
+          "term": "製品",
+          "occurrences": 1
+        },
+        {
+          "term": "高性能",
+          "occurrences": 1
+        },
+        {
+          "term": "消費電力",
+          "occurrences": 1
+        },
+        {
+          "term": "今回",
+          "occurrences": 1
+        },
+        {
+          "term": "環境問題",
+          "occurrences": 1
+        },
+        {
+          "term": "条例",
+          "occurrences": 1
+        },
+        {
+          "term": "住民",
+          "occurrences": 1
+        },
+        {
+          "term": "議論",
+          "occurrences": 1
+        },
+        {
+          "term": "修理技術",
+          "occurrences": 1
+        },
+        {
+          "term": "慎重",
+          "occurrences": 1
+        },
+        {
+          "term": "大胆",
+          "occurrences": 1
+        },
+        {
+          "term": "案内表示",
+          "occurrences": 1
+        },
+        {
+          "term": "改善",
+          "occurrences": 1
+        },
+        {
+          "term": "交渉",
+          "occurrences": 1
+        },
+        {
+          "term": "双方",
+          "occurrences": 1
+        },
+        {
+          "term": "主張",
+          "occurrences": 1
+        },
+        {
+          "term": "教育",
+          "occurrences": 1
+        },
+        {
+          "term": "知識",
+          "occurrences": 1
+        },
+        {
+          "term": "担当部署",
+          "occurrences": 1
+        },
+        {
+          "term": "回答",
+          "occurrences": 1
+        },
+        {
+          "term": "市民",
+          "occurrences": 1
+        },
+        {
+          "term": "期待",
+          "occurrences": 1
+        },
+        {
+          "term": "批判",
+          "occurrences": 1
+        },
+        {
+          "term": "小説",
+          "occurrences": 1
+        },
+        {
+          "term": "体験",
+          "occurrences": 1
+        },
+        {
+          "term": "機械",
+          "occurrences": 1
+        },
+        {
+          "term": "操作",
+          "occurrences": 1
+        },
+        {
+          "term": "研究",
+          "occurrences": 1
+        },
+        {
+          "term": "講座",
+          "occurrences": 1
+        },
+        {
+          "term": "日本語学習者",
+          "occurrences": 1
+        },
+        {
+          "term": "調査結果",
+          "occurrences": 1
+        },
+        {
+          "term": "民話",
+          "occurrences": 1
+        },
+        {
+          "term": "制作",
+          "occurrences": 1
+        },
+        {
+          "term": "政府",
+          "occurrences": 1
+        },
+        {
+          "term": "基準",
+          "occurrences": 1
+        },
+        {
+          "term": "国際的",
+          "occurrences": 1
+        },
+        {
+          "term": "合意",
+          "occurrences": 1
+        },
+        {
+          "term": "各国",
+          "occurrences": 1
+        },
+        {
+          "term": "規定",
+          "occurrences": 1
+        },
+        {
+          "term": "実験",
+          "occurrences": 1
+        },
+        {
+          "term": "厳重",
+          "occurrences": 1
+        },
+        {
+          "term": "管理体制",
+          "occurrences": 1
+        },
+        {
+          "term": "切符",
+          "occurrences": 1
+        },
+        {
+          "term": "留学",
+          "occurrences": 1
+        },
+        {
+          "term": "教室",
+          "occurrences": 1
+        },
+        {
+          "term": "友達",
+          "occurrences": 1
+        },
+        {
+          "term": "世界中",
+          "occurrences": 1
+        },
+        {
+          "term": "一人",
+          "occurrences": 1
+        },
+        {
+          "term": "道具",
+          "occurrences": 1
+        },
+        {
+          "term": "便利",
+          "occurrences": 1
+        },
+        {
+          "term": "進学",
+          "occurrences": 1
+        },
+        {
+          "term": "毎日日本語",
+          "occurrences": 1
+        },
+        {
+          "term": "毎週通",
+          "occurrences": 1
+        },
+        {
+          "term": "宿題",
+          "occurrences": 1
+        },
+        {
+          "term": "予約",
+          "occurrences": 1
+        },
+        {
+          "term": "食事",
+          "occurrences": 1
+        },
+        {
+          "term": "大阪",
+          "occurrences": 1
+        },
+        {
+          "term": "日本人",
+          "occurrences": 1
+        },
+        {
+          "term": "入口",
+          "occurrences": 1
+        },
+        {
+          "term": "三日間",
+          "occurrences": 1
+        },
+        {
+          "term": "紹介",
+          "occurrences": 1
+        },
+        {
+          "term": "来週帰",
+          "occurrences": 1
+        },
+        {
+          "term": "料金",
+          "occurrences": 1
+        },
+        {
+          "term": "入場",
+          "occurrences": 1
+        },
+        {
+          "term": "今週",
+          "occurrences": 1
+        },
+        {
+          "term": "送料",
+          "occurrences": 1
+        },
+        {
+          "term": "無料",
+          "occurrences": 1
+        },
+        {
+          "term": "責任",
+          "occurrences": 1
+        },
+        {
+          "term": "近所",
+          "occurrences": 1
+        },
+        {
+          "term": "建物",
+          "occurrences": 1
+        },
+        {
+          "term": "今見",
+          "occurrences": 1
+        },
+        {
+          "term": "順調",
+          "occurrences": 1
+        },
+        {
+          "term": "約束",
+          "occurrences": 1
+        },
+        {
+          "term": "休日",
+          "occurrences": 1
+        },
+        {
+          "term": "平日",
+          "occurrences": 1
+        },
+        {
+          "term": "若者",
+          "occurrences": 1
+        },
+        {
+          "term": "人気",
+          "occurrences": 1
+        },
+        {
+          "term": "英語",
+          "occurrences": 1
+        },
+        {
+          "term": "自然",
+          "occurrences": 1
+        },
+        {
+          "term": "親切",
+          "occurrences": 1
+        },
+        {
+          "term": "場所",
+          "occurrences": 1
+        },
+        {
+          "term": "土地",
+          "occurrences": 1
+        },
+        {
+          "term": "一番",
+          "occurrences": 1
+        },
+        {
+          "term": "食器",
+          "occurrences": 1
+        },
+        {
+          "term": "希望",
+          "occurrences": 1
+        },
+        {
+          "term": "出口",
+          "occurrences": 1
+        },
+        {
+          "term": "公園",
+          "occurrences": 1
+        },
+        {
+          "term": "遊具",
+          "occurrences": 1
+        },
+        {
+          "term": "作文",
+          "occurrences": 1
+        },
+        {
+          "term": "決定",
+          "occurrences": 1
+        },
+        {
+          "term": "法律",
+          "occurrences": 1
+        },
+        {
+          "term": "予定",
+          "occurrences": 1
+        }
+      ]
+    },
+    "N2 supplémentaires": {
+      "source_strings": 41,
+      "kanji_sequences": 4,
+      "unique_sequences": 4,
+      "candidates": [
+        {
+          "term": "最中",
+          "occurrences": 1
+        },
+        {
+          "term": "一方",
+          "occurrences": 1
+        },
+        {
+          "term": "次第",
+          "occurrences": 1
+        },
+        {
+          "term": "以来",
+          "occurrences": 1
+        }
+      ]
+    },
+    "N3 manuel": {
+      "source_strings": 107,
+      "kanji_sequences": 164,
+      "unique_sequences": 126,
+      "candidates": [
+        {
+          "term": "時間",
+          "occurrences": 4
+        },
+        {
+          "term": "先生",
+          "occurrences": 4
+        },
+        {
+          "term": "今日",
+          "occurrences": 4
+        },
+        {
+          "term": "仕事",
+          "occurrences": 4
+        },
+        {
+          "term": "自分",
+          "occurrences": 3
+        },
+        {
+          "term": "年前",
+          "occurrences": 3
+        },
+        {
+          "term": "言葉",
+          "occurrences": 3
+        },
+        {
+          "term": "京都",
+          "occurrences": 3
+        },
+        {
+          "term": "健康",
+          "occurrences": 3
+        },
+        {
+          "term": "地方",
+          "occurrences": 2
+        },
+        {
+          "term": "本物",
+          "occurrences": 2
+        },
+        {
+          "term": "上手",
+          "occurrences": 2
+        },
+        {
+          "term": "今朝",
+          "occurrences": 2
+        },
+        {
+          "term": "大会",
+          "occurrences": 2
+        },
+        {
+          "term": "意味",
+          "occurrences": 2
+        },
+        {
+          "term": "本当",
+          "occurrences": 2
+        },
+        {
+          "term": "残念",
+          "occurrences": 2
+        },
+        {
+          "term": "土地",
+          "occurrences": 2
+        },
+        {
+          "term": "一方",
+          "occurrences": 2
+        },
+        {
+          "term": "勉強",
+          "occurrences": 2
+        },
+        {
+          "term": "自転車",
+          "occurrences": 2
+        },
+        {
+          "term": "会社員",
+          "occurrences": 2
+        },
+        {
+          "term": "今年",
+          "occurrences": 2
+        },
+        {
+          "term": "練習",
+          "occurrences": 2
+        },
+        {
+          "term": "石田",
+          "occurrences": 2
+        },
+        {
+          "term": "風呂",
+          "occurrences": 1
+        },
+        {
+          "term": "配達",
+          "occurrences": 1
+        },
+        {
+          "term": "夏休",
+          "occurrences": 1
+        },
+        {
+          "term": "飛行機",
+          "occurrences": 1
+        },
+        {
+          "term": "学校",
+          "occurrences": 1
+        },
+        {
+          "term": "準備",
+          "occurrences": 1
+        },
+        {
+          "term": "人生",
+          "occurrences": 1
+        },
+        {
+          "term": "彼女",
+          "occurrences": 1
+        },
+        {
+          "term": "刺身",
+          "occurrences": 1
+        },
+        {
+          "term": "新鮮",
+          "occurrences": 1
+        },
+        {
+          "term": "銀行",
+          "occurrences": 1
+        },
+        {
+          "term": "本人",
+          "occurrences": 1
+        },
+        {
+          "term": "説明",
+          "occurrences": 1
+        },
+        {
+          "term": "場合",
+          "occurrences": 1
+        },
+        {
+          "term": "山道",
+          "occurrences": 1
+        },
+        {
+          "term": "景色",
+          "occurrences": 1
+        },
+        {
+          "term": "感謝",
+          "occurrences": 1
+        },
+        {
+          "term": "最近",
+          "occurrences": 1
+        },
+        {
+          "term": "食事",
+          "occurrences": 1
+        },
+        {
+          "term": "紅葉",
+          "occurrences": 1
+        },
+        {
+          "term": "日本",
+          "occurrences": 1
+        },
+        {
+          "term": "富士山",
+          "occurrences": 1
+        },
+        {
+          "term": "生活",
+          "occurrences": 1
+        },
+        {
+          "term": "旅行先",
+          "occurrences": 1
+        },
+        {
+          "term": "旧製品",
+          "occurrences": 1
+        },
+        {
+          "term": "新製品",
+          "occurrences": 1
+        },
+        {
+          "term": "大勢",
+          "occurrences": 1
+        },
+        {
+          "term": "観光客",
+          "occurrences": 1
+        },
+        {
+          "term": "反面",
+          "occurrences": 1
+        },
+        {
+          "term": "自動化",
+          "occurrences": 1
+        },
+        {
+          "term": "労働",
+          "occurrences": 1
+        },
+        {
+          "term": "工夫",
+          "occurrences": 1
+        },
+        {
+          "term": "能力",
+          "occurrences": 1
+        },
+        {
+          "term": "山口君",
+          "occurrences": 1
+        },
+        {
+          "term": "気温",
+          "occurrences": 1
+        },
+        {
+          "term": "朝早",
+          "occurrences": 1
+        },
+        {
+          "term": "来週",
+          "occurrences": 1
+        },
+        {
+          "term": "今週",
+          "occurrences": 1
+        },
+        {
+          "term": "一度会",
+          "occurrences": 1
+        },
+        {
+          "term": "特徴",
+          "occurrences": 1
+        },
+        {
+          "term": "遠慮",
+          "occurrences": 1
+        },
+        {
+          "term": "手伝",
+          "occurrences": 1
+        },
+        {
+          "term": "返事",
+          "occurrences": 1
+        },
+        {
+          "term": "方法",
+          "occurrences": 1
+        },
+        {
+          "term": "台風",
+          "occurrences": 1
+        },
+        {
+          "term": "技術",
+          "occurrences": 1
+        },
+        {
+          "term": "不注意",
+          "occurrences": 1
+        },
+        {
+          "term": "大問題",
+          "occurrences": 1
+        },
+        {
+          "term": "事故",
+          "occurrences": 1
+        },
+        {
+          "term": "病気",
+          "occurrences": 1
+        },
+        {
+          "term": "運転免許",
+          "occurrences": 1
+        },
+        {
+          "term": "今度",
+          "occurrences": 1
+        },
+        {
+          "term": "新幹線",
+          "occurrences": 1
+        },
+        {
+          "term": "後片付",
+          "occurrences": 1
+        },
+        {
+          "term": "調子",
+          "occurrences": 1
+        },
+        {
+          "term": "一人暮",
+          "occurrences": 1
+        },
+        {
+          "term": "賛成",
+          "occurrences": 1
+        },
+        {
+          "term": "実行",
+          "occurrences": 1
+        },
+        {
+          "term": "大事",
+          "occurrences": 1
+        },
+        {
+          "term": "学生時代",
+          "occurrences": 1
+        },
+        {
+          "term": "梅雨",
+          "occurrences": 1
+        },
+        {
+          "term": "野菜",
+          "occurrences": 1
+        },
+        {
+          "term": "興味",
+          "occurrences": 1
+        },
+        {
+          "term": "太陽熱",
+          "occurrences": 1
+        },
+        {
+          "term": "発電",
+          "occurrences": 1
+        },
+        {
+          "term": "時間可能",
+          "occurrences": 1
+        },
+        {
+          "term": "機会",
+          "occurrences": 1
+        },
+        {
+          "term": "新聞",
+          "occurrences": 1
+        },
+        {
+          "term": "発売",
+          "occurrences": 1
+        },
+        {
+          "term": "山川",
+          "occurrences": 1
+        },
+        {
+          "term": "天気予報",
+          "occurrences": 1
+        },
+        {
+          "term": "全国的",
+          "occurrences": 1
+        },
+        {
+          "term": "野球",
+          "occurrences": 1
+        },
+        {
+          "term": "習慣",
+          "occurrences": 1
+        },
+        {
+          "term": "地域",
+          "occurrences": 1
+        },
+        {
+          "term": "値段",
+          "occurrences": 1
+        },
+        {
+          "term": "今後",
+          "occurrences": 1
+        },
+        {
+          "term": "注意",
+          "occurrences": 1
+        },
+        {
+          "term": "田中",
+          "occurrences": 1
+        },
+        {
+          "term": "先週話",
+          "occurrences": 1
+        },
+        {
+          "term": "旅行",
+          "occurrences": 1
+        },
+        {
+          "term": "二日目",
+          "occurrences": 1
+        },
+        {
+          "term": "参加",
+          "occurrences": 1
+        },
+        {
+          "term": "兄弟",
+          "occurrences": 1
+        },
+        {
+          "term": "山田",
+          "occurrences": 1
+        },
+        {
+          "term": "住所",
+          "occurrences": 1
+        },
+        {
+          "term": "番組",
+          "occurrences": 1
+        },
+        {
+          "term": "記事見",
+          "occurrences": 1
+        },
+        {
+          "term": "青木選手",
+          "occurrences": 1
+        },
+        {
+          "term": "退院",
+          "occurrences": 1
+        },
+        {
+          "term": "結果",
+          "occurrences": 1
+        },
+        {
+          "term": "商品",
+          "occurrences": 1
+        },
+        {
+          "term": "満足",
+          "occurrences": 1
+        },
+        {
+          "term": "駅前",
+          "occurrences": 1
+        },
+        {
+          "term": "場所",
+          "occurrences": 1
+        },
+        {
+          "term": "間違",
+          "occurrences": 1
+        },
+        {
+          "term": "実力",
+          "occurrences": 1
+        },
+        {
+          "term": "合格",
+          "occurrences": 1
+        },
+        {
+          "term": "心配",
+          "occurrences": 1
+        },
+        {
+          "term": "明美",
+          "occurrences": 1
+        },
+        {
+          "term": "中学生",
+          "occurrences": 1
+        }
+      ]
+    },
+    "N3 généré (modèles)": {
+      "source_strings": 151,
+      "kanji_sequences": 217,
+      "unique_sequences": 146,
+      "candidates": [
+        {
+          "term": "料理",
+          "occurrences": 9
+        },
+        {
+          "term": "先生",
+          "occurrences": 6
+        },
+        {
+          "term": "最後",
+          "occurrences": 5
+        },
+        {
+          "term": "友人",
+          "occurrences": 4
+        },
+        {
+          "term": "彼女",
+          "occurrences": 4
+        },
+        {
+          "term": "仕事",
+          "occurrences": 4
+        },
+        {
+          "term": "問題",
+          "occurrences": 4
+        },
+        {
+          "term": "電話",
+          "occurrences": 3
+        },
+        {
+          "term": "説明書",
+          "occurrences": 3
+        },
+        {
+          "term": "電車",
+          "occurrences": 3
+        },
+        {
+          "term": "時間",
+          "occurrences": 3
+        },
+        {
+          "term": "自分",
+          "occurrences": 3
+        },
+        {
+          "term": "必要",
+          "occurrences": 3
+        },
+        {
+          "term": "勉強",
+          "occurrences": 3
+        },
+        {
+          "term": "解決",
+          "occurrences": 3
+        },
+        {
+          "term": "今日",
+          "occurrences": 3
+        },
+        {
+          "term": "日本",
+          "occurrences": 2
+        },
+        {
+          "term": "旅行",
+          "occurrences": 2
+        },
+        {
+          "term": "出発",
+          "occurrences": 2
+        },
+        {
+          "term": "確認",
+          "occurrences": 2
+        },
+        {
+          "term": "予定",
+          "occurrences": 2
+        },
+        {
+          "term": "間違",
+          "occurrences": 2
+        },
+        {
+          "term": "日本語",
+          "occurrences": 2
+        },
+        {
+          "term": "昨日",
+          "occurrences": 2
+        },
+        {
+          "term": "面白",
+          "occurrences": 2
+        },
+        {
+          "term": "苦手",
+          "occurrences": 2
+        },
+        {
+          "term": "都会",
+          "occurrences": 2
+        },
+        {
+          "term": "便利",
+          "occurrences": 2
+        },
+        {
+          "term": "生活費",
+          "occurrences": 2
+        },
+        {
+          "term": "相談",
+          "occurrences": 2
+        },
+        {
+          "term": "技術",
+          "occurrences": 2
+        },
+        {
+          "term": "合格",
+          "occurrences": 2
+        },
+        {
+          "term": "授業",
+          "occurrences": 2
+        },
+        {
+          "term": "大人",
+          "occurrences": 2
+        },
+        {
+          "term": "簡単",
+          "occurrences": 2
+        },
+        {
+          "term": "住所",
+          "occurrences": 2
+        },
+        {
+          "term": "値段",
+          "occurrences": 2
+        },
+        {
+          "term": "連絡",
+          "occurrences": 2
+        },
+        {
+          "term": "本当",
+          "occurrences": 2
+        },
+        {
+          "term": "景色",
+          "occurrences": 2
+        },
+        {
+          "term": "外国",
+          "occurrences": 1
+        },
+        {
+          "term": "宿題",
+          "occurrences": 1
+        },
+        {
+          "term": "留守",
+          "occurrences": 1
+        },
+        {
+          "term": "機械",
+          "occurrences": 1
+        },
+        {
+          "term": "会員登録",
+          "occurrences": 1
+        },
+        {
+          "term": "利用",
+          "occurrences": 1
+        },
+        {
+          "term": "夕食",
+          "occurrences": 1
+        },
+        {
+          "term": "部品",
+          "occurrences": 1
+        },
+        {
+          "term": "食事",
+          "occurrences": 1
+        },
+        {
+          "term": "習慣",
+          "occurrences": 1
+        },
+        {
+          "term": "場合",
+          "occurrences": 1
+        },
+        {
+          "term": "変更",
+          "occurrences": 1
+        },
+        {
+          "term": "学生時代",
+          "occurrences": 1
+        },
+        {
+          "term": "上手",
+          "occurrences": 1
+        },
+        {
+          "term": "練習",
+          "occurrences": 1
+        },
+        {
+          "term": "自信",
+          "occurrences": 1
+        },
+        {
+          "term": "銀行",
+          "occurrences": 1
+        },
+        {
+          "term": "郵便局",
+          "occurrences": 1
+        },
+        {
+          "term": "図書館",
+          "occurrences": 1
+        },
+        {
+          "term": "故郷",
+          "occurrences": 1
+        },
+        {
+          "term": "病院",
+          "occurrences": 1
+        },
+        {
+          "term": "家族",
+          "occurrences": 1
+        },
+        {
+          "term": "大切",
+          "occurrences": 1
+        },
+        {
+          "term": "健康",
+          "occurrences": 1
+        },
+        {
+          "term": "大事",
+          "occurrences": 1
+        },
+        {
+          "term": "迷惑",
+          "occurrences": 1
+        },
+        {
+          "term": "風邪",
+          "occurrences": 1
+        },
+        {
+          "term": "無理",
+          "occurrences": 1
+        },
+        {
+          "term": "季節",
+          "occurrences": 1
+        },
+        {
+          "term": "旅行先",
+          "occurrences": 1
+        },
+        {
+          "term": "地元",
+          "occurrences": 1
+        },
+        {
+          "term": "演奏",
+          "occurrences": 1
+        },
+        {
+          "term": "得意",
+          "occurrences": 1
+        },
+        {
+          "term": "給料",
+          "occurrences": 1
+        },
+        {
+          "term": "教師",
+          "occurrences": 1
+        },
+        {
+          "term": "作家",
+          "occurrences": 1
+        },
+        {
+          "term": "活動",
+          "occurrences": 1
+        },
+        {
+          "term": "後輩",
+          "occurrences": 1
+        },
+        {
+          "term": "観光地",
+          "occurrences": 1
+        },
+        {
+          "term": "住宅街",
+          "occurrences": 1
+        },
+        {
+          "term": "外食",
+          "occurrences": 1
+        },
+        {
+          "term": "生活",
+          "occurrences": 1
+        },
+        {
+          "term": "会社",
+          "occurrences": 1
+        },
+        {
+          "term": "大学院",
+          "occurrences": 1
+        },
+        {
+          "term": "研究",
+          "occurrences": 1
+        },
+        {
+          "term": "事故",
+          "occurrences": 1
+        },
+        {
+          "term": "道路",
+          "occurrences": 1
+        },
+        {
+          "term": "通行止",
+          "occurrences": 1
+        },
+        {
+          "term": "工事",
+          "occurrences": 1
+        },
+        {
+          "term": "地震",
+          "occurrences": 1
+        },
+        {
+          "term": "建物",
+          "occurrences": 1
+        },
+        {
+          "term": "誤解",
+          "occurrences": 1
+        },
+        {
+          "term": "二人",
+          "occurrences": 1
+        },
+        {
+          "term": "笑顔",
+          "occurrences": 1
+        },
+        {
+          "term": "人気",
+          "occurrences": 1
+        },
+        {
+          "term": "寝不足",
+          "occurrences": 1
+        },
+        {
+          "term": "集中",
+          "occurrences": 1
+        },
+        {
+          "term": "約束",
+          "occurrences": 1
+        },
+        {
+          "term": "大雪",
+          "occurrences": 1
+        },
+        {
+          "term": "作業",
+          "occurrences": 1
+        },
+        {
+          "term": "毎日勉強",
+          "occurrences": 1
+        },
+        {
+          "term": "努力家",
+          "occurrences": 1
+        },
+        {
+          "term": "不注意",
+          "occurrences": 1
+        },
+        {
+          "term": "京都",
+          "occurrences": 1
+        },
+        {
+          "term": "手紙",
+          "occurrences": 1
+        },
+        {
+          "term": "荷物",
+          "occurrences": 1
+        },
+        {
+          "term": "試合",
+          "occurrences": 1
+        },
+        {
+          "term": "反対",
+          "occurrences": 1
+        },
+        {
+          "term": "計画",
+          "occurrences": 1
+        },
+        {
+          "term": "明日出発",
+          "occurrences": 1
+        },
+        {
+          "term": "商品",
+          "occurrences": 1
+        },
+        {
+          "term": "名前",
+          "occurrences": 1
+        },
+        {
+          "term": "毎日少",
+          "occurrences": 1
+        },
+        {
+          "term": "天気予報",
+          "occurrences": 1
+        },
+        {
+          "term": "明日",
+          "occurrences": 1
+        },
+        {
+          "term": "田中",
+          "occurrences": 1
+        },
+        {
+          "term": "会議",
+          "occurrences": 1
+        },
+        {
+          "term": "中止",
+          "occurrences": 1
+        },
+        {
+          "term": "来年海外",
+          "occurrences": 1
+        },
+        {
+          "term": "山田",
+          "occurrences": 1
+        },
+        {
+          "term": "江戸時代",
+          "occurrences": 1
+        },
+        {
+          "term": "来年帰国",
+          "occurrences": 1
+        },
+        {
+          "term": "建設",
+          "occurrences": 1
+        },
+        {
+          "term": "医師",
+          "occurrences": 1
+        },
+        {
+          "term": "新聞",
+          "occurrences": 1
+        },
+        {
+          "term": "制度",
+          "occurrences": 1
+        },
+        {
+          "term": "納豆",
+          "occurrences": 1
+        },
+        {
+          "term": "来月結婚",
+          "occurrences": 1
+        },
+        {
+          "term": "地方",
+          "occurrences": 1
+        },
+        {
+          "term": "有名",
+          "occurrences": 1
+        },
+        {
+          "term": "刺身",
+          "occurrences": 1
+        },
+        {
+          "term": "手伝",
+          "occurrences": 1
+        },
+        {
+          "term": "説明",
+          "occurrences": 1
+        },
+        {
+          "term": "一度聞",
+          "occurrences": 1
+        },
+        {
+          "term": "品質",
+          "occurrences": 1
+        },
+        {
+          "term": "日本料理",
+          "occurrences": 1
+        },
+        {
+          "term": "毎日",
+          "occurrences": 1
+        },
+        {
+          "term": "個人的",
+          "occurrences": 1
+        },
+        {
+          "term": "最近",
+          "occurrences": 1
+        },
+        {
+          "term": "学校",
+          "occurrences": 1
+        },
+        {
+          "term": "天気",
+          "occurrences": 1
+        },
+        {
+          "term": "途中",
+          "occurrences": 1
+        },
+        {
+          "term": "意見",
+          "occurrences": 1
+        },
+        {
+          "term": "本人",
+          "occurrences": 1
+        },
+        {
+          "term": "一度始",
+          "occurrences": 1
+        },
+        {
+          "term": "突然笑",
+          "occurrences": 1
+        }
+      ]
+    },
+    "Quiz vocabulaire": {
+      "source_strings": 37,
+      "kanji_sequences": 79,
+      "unique_sequences": 62,
+      "candidates": [
+        {
+          "term": "部屋",
+          "occurrences": 8
+        },
+        {
+          "term": "一人",
+          "occurrences": 3
+        },
+        {
+          "term": "地域",
+          "occurrences": 3
+        },
+        {
+          "term": "駅前",
+          "occurrences": 2
+        },
+        {
+          "term": "掃除",
+          "occurrences": 2
+        },
+        {
+          "term": "必要",
+          "occurrences": 2
+        },
+        {
+          "term": "物件",
+          "occurrences": 2
+        },
+        {
+          "term": "寝室",
+          "occurrences": 2
+        },
+        {
+          "term": "建物",
+          "occurrences": 2
+        },
+        {
+          "term": "大学",
+          "occurrences": 1
+        },
+        {
+          "term": "毎月",
+          "occurrences": 1
+        },
+        {
+          "term": "家賃",
+          "occurrences": 1
+        },
+        {
+          "term": "共用部分",
+          "occurrences": 1
+        },
+        {
+          "term": "不動産屋",
+          "occurrences": 1
+        },
+        {
+          "term": "最初",
+          "occurrences": 1
+        },
+        {
+          "term": "相談",
+          "occurrences": 1
+        },
+        {
+          "term": "駐車場",
+          "occurrences": 1
+        },
+        {
+          "term": "月額料金",
+          "occurrences": 1
+        },
+        {
+          "term": "利用",
+          "occurrences": 1
+        },
+        {
+          "term": "百世帯",
+          "occurrences": 1
+        },
+        {
+          "term": "入居",
+          "occurrences": 1
+        },
+        {
+          "term": "退去時",
+          "occurrences": 1
+        },
+        {
+          "term": "修理費",
+          "occurrences": 1
+        },
+        {
+          "term": "契約時",
+          "occurrences": 1
+        },
+        {
+          "term": "大家",
+          "occurrences": 1
+        },
+        {
+          "term": "食事",
+          "occurrences": 1
+        },
+        {
+          "term": "間取",
+          "occurrences": 1
+        },
+        {
+          "term": "夫婦",
+          "occurrences": 1
+        },
+        {
+          "term": "場所",
+          "occurrences": 1
+        },
+        {
+          "term": "通勤",
+          "occurrences": 1
+        },
+        {
+          "term": "日中",
+          "occurrences": 1
+        },
+        {
+          "term": "日差",
+          "occurrences": 1
+        },
+        {
+          "term": "設備",
+          "occurrences": 1
+        },
+        {
+          "term": "比較的新",
+          "occurrences": 1
+        },
+        {
+          "term": "自転車",
+          "occurrences": 1
+        },
+        {
+          "term": "通学",
+          "occurrences": 1
+        },
+        {
+          "term": "家具",
+          "occurrences": 1
+        },
+        {
+          "term": "余裕",
+          "occurrences": 1
+        },
+        {
+          "term": "高層階",
+          "occurrences": 1
+        },
+        {
+          "term": "比較的安心",
+          "occurrences": 1
+        },
+        {
+          "term": "洗濯",
+          "occurrences": 1
+        },
+        {
+          "term": "入浴",
+          "occurrences": 1
+        },
+        {
+          "term": "大学進学",
+          "occurrences": 1
+        },
+        {
+          "term": "学生",
+          "occurrences": 1
+        },
+        {
+          "term": "行事",
+          "occurrences": 1
+        },
+        {
+          "term": "参加",
+          "occurrences": 1
+        },
+        {
+          "term": "近所",
+          "occurrences": 1
+        },
+        {
+          "term": "大切",
+          "occurrences": 1
+        },
+        {
+          "term": "積極的",
+          "occurrences": 1
+        },
+        {
+          "term": "友達",
+          "occurrences": 1
+        },
+        {
+          "term": "来週引",
+          "occurrences": 1
+        },
+        {
+          "term": "週末",
+          "occurrences": 1
+        },
+        {
+          "term": "荷物",
+          "occurrences": 1
+        },
+        {
+          "term": "町内会",
+          "occurrences": 1
+        },
+        {
+          "term": "生活",
+          "occurrences": 1
+        },
+        {
+          "term": "便利",
+          "occurrences": 1
+        },
+        {
+          "term": "事故",
+          "occurrences": 1
+        },
+        {
+          "term": "道路",
+          "occurrences": 1
+        },
+        {
+          "term": "通行止",
+          "occurrences": 1
+        },
+        {
+          "term": "簡単",
+          "occurrences": 1
+        },
+        {
+          "term": "先生",
+          "occurrences": 1
+        },
+        {
+          "term": "公園",
+          "occurrences": 1
+        }
+      ]
+    }
+  }
+}
