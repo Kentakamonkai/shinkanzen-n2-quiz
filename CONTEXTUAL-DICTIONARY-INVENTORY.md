@@ -182,3 +182,14 @@ Un test Playwright contrôle désormais :
 - la présence des métadonnées de relecture.
 
 **Bilan : première passe de phase 4 effectuée ; phase 4 non entièrement terminée tant que les validations natives restantes ne sont pas réalisées.**
+
+
+### Contrôles de contexte et d'affichage — complément de phase 4
+
+- Contrôle des 48 entrées : chaque terme sélectionné est bien présent dans son contexte japonais source et chaque entrée possède une lecture.
+- Le contexte d'origine est conservé sans réécriture automatique : les blancs de réponse et la ponctuation des questions restent ceux des banques d'exercices.
+- Un test Playwright supplémentaire ouvre la fiche du dictionnaire dans chacune des 11 langues et compare le texte affiché à la définition stockée.
+- Le même test vérifie l'absence de débordement horizontal et la position de la fiche sur ordinateur (1366 px) et mobile (390 px), puis conserve des captures d'écran dédiées.
+- Les protections vocabulaire/réponses/Kanji restent couvertes par les tests de non-régression déjà présents.
+
+Le contrôle visuel en navigateur sera considéré comme validé uniquement après le résultat du workflow GitHub Actions associé à ces nouveaux tests.
