@@ -2768,3 +2768,13 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
 /* Floating companion: remove the square tile inherited from the dashboard pixel avatar. */
 #study-companion-avatar .pixel-avatar{background:transparent!important;border-radius:0!important;box-shadow:none!important;border:0!important;}
 #study-companion-avatar .pixel-avatar .avatar-svg{background:transparent!important;}
+
+/* The companion clones .avatar-3d from the player card: remove that tile, not .pixel-avatar. */
+#study-companion-avatar .avatar-3d{
+  background:transparent!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+#study-companion-avatar .avatar-3d .avatar-emoji{
+  filter:drop-shadow(0 5px 4px rgba(23,43,72,.18));
+}
