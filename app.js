@@ -1912,6 +1912,11 @@ function questionExplanation(question){
   if(source==="kanji")return question.meaning||question.translations?.[state.lang]||t("translationUnavailable");
   if(source.startsWith("theme-betsu-"))return question.explanations?.[state.lang]||(state.lang==="fr"?question.meaning:t("translationUnavailable"))||t("translationUnavailable");
   const id=question.grammar;
+  if(String(question?.id||"").startsWith("n2-extra-")){
+    const dedicated=question.translations?.[state.lang];
+    if(typeof dedicated==="string"&&dedicated.trim())return dedicated;
+    return t("translationUnavailable");
+  }
   if(isVocabularyQuestion(question))return localizedVocabularyDefinition(question);
   if(state.lang==="fr")return WHY_FR[id]||question.hint||"Le sens de la phrase correspond à cette construction grammaticale.";
   const explanations=window.N2_QUESTION_EXPLANATIONS&&window.N2_QUESTION_EXPLANATIONS[state.lang];
