@@ -1290,7 +1290,7 @@ be:{reading:"Выберы правільнае чытанне",word:"Выбер�
   document.querySelectorAll('#screen-quiz [data-i18n="subjectName"]').forEach(el=>el.textContent=state.subjectId==="random-all"?"Lucky Mix":(state.subjectId==="boss-mix"?"文法・語彙":(state.subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"語彙"):t("subjectName"))));
   const jumpInput=$("jump-input");if(jumpInput)jumpInput.max=String(state.order.length);
   $("progress-fill").style.width=((state.index+1)/state.order.length*100)+"%";
-  $("question-prompt").innerHTML=rubyHtml(question.prompt);
+  const promptNode=$("question-prompt");if(promptNode)promptNode.innerHTML=(question._sourceSubject!=="kanji"&&state.subjectId!=="kanji"&&window.contextualDictionary)?window.contextualDictionary.render(question.prompt):rubyHtml(question.prompt);
   $("options").innerHTML=question.choices.map((choice,index)=>'<button class="option-btn" data-choice="'+index+'" '+(answered?"disabled":"")+'><span class="letter">'+ "ABCD"[index] +'</span><span>'+rubyHtml(choice)+'</span></button>').join("");
   document.querySelectorAll(".option-btn").forEach(button=>button.addEventListener("click",()=>answer(Number(button.dataset.choice))));
   $("feedback").className="feedback hidden";$("feedback").innerHTML="";
