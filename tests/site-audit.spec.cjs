@@ -903,11 +903,13 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#collective-answers")).toHaveText("20");
   await expect(page.locator("#collective-accuracy")).toHaveText("75 %");
   await expect(page.locator("#collective-sessions")).toHaveText("7");
+  await page.locator("#screen-collective details").nth(0).locator("summary").click();
   const subjects = await page.locator("#collective-subject-stats").innerText();
   expect(subjects).toContain("Grammaire N2");
   expect(subjects).toContain("80 %");
   expect(subjects).toContain("8 / 10");
   expect(subjects).toContain("3 sessions");
+  await page.locator("#screen-collective details").nth(2).locator("summary").click();
   const weak = await page.locator("#collective-weak-points").innerText();
   expect(weak).toContain("5 erreurs / 8 tentatives");
   expect(weak).toContain("62,5 %");
