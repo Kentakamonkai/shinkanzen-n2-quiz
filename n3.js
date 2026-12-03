@@ -168,7 +168,7 @@
     stats.sessions=Array.isArray(stats.sessions)?stats.sessions:[];
     const oldIndex=stats.sessions.findIndex(item=>item.id===sessionId);
     if(oldIndex>=0)stats.sessions[oldIndex]=record;else stats.sessions.unshift(record);
-    stats.sessions=stats.sessions.slice(0,50);
+    // Keep the complete session history: the personal mistake notebook depends on it.
     try{localStorage.setItem(STORE,JSON.stringify(stats));}catch(error){console.warn("[N3 session history]",error);}
     window.dispatchEvent(new CustomEvent("n3-study-session-saved",{detail:record}));
     const sync=window.collectiveSync;
