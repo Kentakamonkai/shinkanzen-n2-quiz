@@ -588,3 +588,22 @@ test("contextual dictionary visual fit is verified for every locale on desktop a
     }
   }
 });
+
+
+test("automatic update manager is loaded and checks the published page without cache", async ({ page }) => {
+  const updateChecks = [];
+  page.on("request", request => {
+    if (request.url().includes("__app_update_check=")) updateChecks.push(request);
+  });
+  await prepare(page);
+  await expect.poll(() => updateChecks.length).toBeGreaterThan(0);
+  const audit = await page.evaluate(() => ({
+    scriptLoaded: [...document.scripts].some(script => script.src.includes("update-manager.js")),
+    serviceWorkerCache: null,
+    updateNoticeInitiallyHidden: !document.querySelector("#app-update-notice")
+  }));
+  expect(audit.scriptLoaded).toBe(true);
+  expect(audit.updateNoticeInitiallyHidden).toBe(true);
+  expect(updateChecks[0].url()).toContain("index.html?__app_update_check=");
+  expect(updateChecks[0].headers()["cache-control"]).toContain("no-cache");
+});
