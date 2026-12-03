@@ -8,6 +8,7 @@ const AVATARS=[
 {id:16,emoji:"🐙",name:"タコ",tone:"pink"},{id:17,emoji:"🦖",name:"恐竜",tone:"grass"},{id:18,emoji:"⛄",name:"雪だるま",tone:"frost"},{id:19,emoji:"🍜",name:"ラーメン",tone:"noodle"}
 ];
 window.AVATAR_CATALOG=AVATARS;
+window.AVATAR_CATALOG_VERSION="2026-12-pack-v1";
 const LANGS=["vi","zh-CN","zh-TW","ko","es","it","ne","my","fr","en","be"];
 const FLAGS={"vi":"🇻🇳","zh-CN":"🇨🇳","zh-TW":"🇹🇼","ko":"🇰🇷","es":"🇨🇱","it":"🇮🇹","ne":"🇳🇵","my":"🇲🇲","fr":"🇫🇷","en":"🇬🇧","be":"🇧🇾"};
 const NAMES={"vi":"Tiếng Việt","zh-CN":"简体中文","zh-TW":"繁體中文（台灣）","ko":"한국어","es":"Español (Chile)","it":"Italiano","ne":"नेपाली","my":"မြန်မာ","fr":"Français","en":"English","be":"Беларуская"};
@@ -386,7 +387,7 @@ $("avatar-create-confirm").addEventListener("click",()=>{
  if(!name){input.setCustomValidity((PLAYER_FEATURE_COPY[state.lang]||PLAYER_FEATURE_COPY.en).required);input.reportValidity();input.focus();updatePlayerCreateButton();return;}
  if(!Number.isInteger(window.selectedAvatarId))return;
  input.setCustomValidity("");
- player.name=name;player.avatarId=window.selectedAvatarId;player.setupComplete=true;savePlayer();renderDashboard();screen("dashboard");
+ player.name=name;player.avatarId=window.selectedAvatarId;player.avatarCatalogVersion=window.AVATAR_CATALOG_VERSION;player.setupComplete=true;savePlayer();renderDashboard();screen("dashboard");
 });
 $("dashboard-profile-btn").addEventListener("click",()=>screen("profile"));
 $("dashboard-mistakes-btn").addEventListener("click",()=>screen("mistakes"));
