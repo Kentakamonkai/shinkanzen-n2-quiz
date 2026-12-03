@@ -788,3 +788,53 @@ test("collective outbox preserves answers offline and flushes them after reload 
   expect(session.args.p_total_questions).toBe(10);
   expect(session.args.p_correct_answers).toBe(8);
 });
+
+test("personal progress and mistake notebook aggregate saved answers exactly once", async ({ page }) => {
+  await prepare(page);
+  const seeded = await page.evaluate(() => {
+    const questions = window.GRAMMAR_QUIZ_DATA.questions;
+    const first = questions[0];
+    const second = questions[1];
+    const wrong = second.answer === 0 ? 1 : 0;
+    const session = {
+      sessionId: "audit-personal-progress-session",
+      subjectId: "grammar-n2",
+      subjectLabel: "文法 N2",
+      createdAt: "2026-12-03T03:00:00.000Z",
+      updatedAt: "2026-12-03T03:05:00.000Z",
+      completed: true,
+      mode: "classic",
+      modeLabel: "Classique",
+      experienceMode: "classic",
+      order: [0, 1],
+      answers: { "0": first.answer, "1": wrong },
+      fifties: 0,
+      usedFifty: {}
+    };
+    localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify([session]));
+    return {
+      expectedCorrect: 1,
+      expectedWrong: 1,
+      expectedTotal: 2,
+      expectedConcept: second.grammarName || second.grammar || second.term || second.id
+    };
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+
+  await page.locator("#dashboard-progress-btn").click();
+  await expect(page.locator("#screen-progress")).toHaveClass(/active/);
+  const progressText = await page.locator("#progress-overview").innerText();
+  expect(progressText).toContain("50%");
+  expect(progressText).toContain("2");
+  expect(progressText).toContain("1");
+
+  await page.locator("#dashboard-mistakes-btn").click();
+  await expect(page.locator("#screen-mistakes")).toHaveClass(/active/);
+  const mistakes = await page.evaluate(() => window.getMistakeNotebookData());
+  expect(mistakes).toHaveLength(1);
+  expect(mistakes[0].count).toBe(seeded.expectedWrong);
+  expect(mistakes[0].title).toBe(String(seeded.expectedConcept));
+  expect(mistakes[0].sessions).toBe(1);
+  await expect(page.locator("#mistake-notebook-error-count")).toHaveText("1");
+});
