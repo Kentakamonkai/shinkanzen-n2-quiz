@@ -5,7 +5,7 @@ const N2_TO_TRAD={这:"這",项:"項",时:"時",请:"請",调:"調",门:"門",�
 let N2_TO_TRAD_CONVERTER=null;
 try{
   if(window.OpenCC&&typeof window.OpenCC.Converter==="function"){
-    N2_TO_TRAD_CONVERTER=window.OpenCC.Converter({from:"cn",to:"tw"});
+    N2_TO_TRAD_CONVERTER=window.OpenCC.Converter({from:"cn",to:"twp"});
   }
 }catch(error){
   console.warn("[N2] OpenCC initialization failed; using the built-in character map.",error);
