@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261204-companion-avatar-fix3">
+<link rel="stylesheet" href="styles.css?v=20261204-design-lab1">
 </head>
 <body>
 <div class="grain"></div>
@@ -203,7 +203,8 @@
 <div class="section-heading"><p class="eyebrow">ADMINISTRATION</p><h1>Admin</h1><p class="muted">Centre de pilotage du site : activité pédagogique, retours des utilisateurs et audience.</p></div>
 <div id="admin-login-panel" class="admin-login-panel"><form id="admin-login-form" class="admin-login-form"><label for="admin-password">Mot de passe</label><input id="admin-password" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="Mot de passe" required><button class="primary-btn" type="submit">Accéder à l'administration</button><p id="admin-login-error" class="admin-login-error" aria-live="polite"></p></form><div id="admin-panda-surprise" class="admin-panda-surprise" hidden role="status" aria-live="polite"><img src="assets/panda-chibi.svg" alt="" loading="lazy"><span>Bien essayé !</span></div><p class="admin-security-note">Ce code masque simplement l'interface : il est intégré au JavaScript public et ne constitue pas une authentification sécurisée. Aucune donnée personnelle individuelle n'est affichée ici.</p></div>
 <div id="admin-dashboard" class="admin-dashboard hidden">
-  <div class="admin-toolbar"><span id="admin-last-updated">En attente des données…</span><div><button id="admin-refresh" class="secondary-btn" type="button">Actualiser</button><button id="admin-lock" class="secondary-btn" type="button">Verrouiller</button></div></div>
+  <div id="admin-main-view">
+  <div class="admin-toolbar"><span id="admin-last-updated">En attente des données…</span><div><button id="admin-lab-open" class="secondary-btn admin-lab-launch" type="button">✦ Laboratoire de design</button><button id="admin-refresh" class="secondary-btn" type="button">Actualiser</button><button id="admin-lock" class="secondary-btn" type="button">Verrouiller</button></div></div>
   <nav class="admin-menu" aria-label="Navigation de l'administration">
     <a href="#admin-section-overview">Vue d'ensemble</a><a href="#admin-section-learning">Apprentissage</a><a href="#admin-section-reports">Retours & signalements</a><a href="#admin-section-users">Joueurs</a><a href="#admin-section-forms">Google Forms</a><a href="#admin-section-analytics">Google Analytics</a>
   </nav>
@@ -230,6 +231,14 @@
   </div></details>
   
   <p id="admin-data-error" class="admin-data-error" role="status"></p>
+ </div>
+ <section id="admin-lab-view" class="admin-lab-view hidden" aria-labelledby="admin-lab-title">
+  <div class="admin-lab-heading"><div><p class="eyebrow">KIMATSU / DESIGN LAB</p><h2 id="admin-lab-title">Laboratoire de design</h2><p class="muted">Des prototypes isolés du site réel. Compare les pistes, marque tes préférées et discutons avant toute intégration.</p></div><button id="admin-lab-back" class="secondary-btn" type="button">← Retour à l’administration</button></div>
+  <nav class="admin-lab-categories" aria-label="Catégories du laboratoire"><button class="is-active" type="button" data-lab-category="player-card">Carte joueur <span>10 essais</span></button></nav>
+  <div class="admin-lab-category-intro"><span class="admin-lab-category-mark">01</span><div><strong>CARTE JOUEUR</strong><p>10 compositions compactes · bleu nuit · bleu électrique · or métallique · blanc froid</p></div></div>
+  <div id="admin-player-card-experiments" class="admin-player-card-experiments"></div>
+  <p class="admin-lab-footnote">Aperçus de démonstration : aucune donnée de profil n’est modifiée. Le compte à rebours est volontairement séparé de la carte joueur dans les 10 pistes.</p>
+ </section>
 </div>
 <div class="sticky-actions"><button id="admin-back" class="secondary-btn" type="button">Retour à l'accueil</button></div></section>
 <section id="screen-collective" class="screen app-page collective-screen">
@@ -668,6 +677,7 @@
 <script src="music-challenges.js?v=20261201-music1"></script>
 <script src="random-all-quiz.js?v=20261202-answer-audit1"></script>
 <script src="admin.js?v=20261204-avatar-audit3"></script>
+<script src="admin-design-lab.js?v=20261204-player-card-lab1"></script>
 <script src="pwa.js?v=20261203-install-notice1"></script>
 <script src="study-companion.js?v=20261202-companion4"></script>
 <script src="live-localization.js?v=20261202-live-localization2"></script>
