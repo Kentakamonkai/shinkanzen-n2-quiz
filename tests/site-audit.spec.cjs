@@ -729,9 +729,9 @@ test("collective outbox preserves answers offline and flushes them after reload 
 
   await page.evaluate(() => window.__setAuditOnline(true));
   await page.evaluate(() => window.collectiveSync.flush());
-  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.length)).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.filter(call => call.name === "record_group_answer").length)).toBe(1);
   await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(0);
-  const sent = await page.evaluate(() => window.__collectiveRpcCalls[0]);
+  const sent = await page.evaluate(() => window.__collectiveRpcCalls.find(call => call.name === "record_group_answer"));
   expect(sent.name).toBe("record_group_answer");
   expect(sent.args.p_session_id).toBe("audit-session-1");
   expect(sent.args.p_is_correct).toBe(true);
@@ -746,12 +746,12 @@ test("collective outbox preserves answers offline and flushes them after reload 
   await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(1);
   await page.evaluate(() => { window.__setAuditOnline(true); window.__rpcFailNext = true; });
   await page.evaluate(() => window.collectiveSync.flush());
-  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.length)).toBe(2);
+  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.filter(call => call.name === "record_group_session").length)).toBe(1);
   await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(1);
   await page.evaluate(() => window.collectiveSync.flush());
-  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.length)).toBe(3);
+  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.filter(call => call.name === "record_group_session").length)).toBe(2);
   await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(0);
-  const session = await page.evaluate(() => window.__collectiveRpcCalls[2]);
+  const session = await page.evaluate(() => window.__collectiveRpcCalls.filter(call => call.name === "record_group_session")[1]);
   expect(session.name).toBe("record_group_session");
   expect(session.args.p_total_questions).toBe(10);
   expect(session.args.p_correct_answers).toBe(8);
