@@ -683,6 +683,9 @@ test("home-screen shortcut notice is localized, dismissible and explains saved p
 test("collective outbox preserves answers offline and flushes them after reload and reconnection", async ({ page }) => {
   await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.abort());
   await page.addInitScript(() => {
+    // This test uses a fully mocked local Supabase client to test the outbox only.
+    // Disable WebDriver detection here; every other Playwright test stays excluded.
+    Object.defineProperty(navigator, "webdriver", { configurable: true, get: () => false });
     let online = false;
     Object.defineProperty(navigator, "onLine", { configurable: true, get: () => online });
     window.__setAuditOnline = value => { online = !!value; };
