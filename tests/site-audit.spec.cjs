@@ -678,3 +678,77 @@ test("home-screen shortcut notice is localized, dismissible and explains saved p
   await page.locator("#pwa-notice-dismiss").click();
   await expect(notice).toBeHidden();
 });
+
+
+test("collective outbox preserves answers offline and flushes them after reload and reconnection", async ({ page }) => {
+  await page.route("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", route => route.abort());
+  await page.addInitScript(() => {
+    let online = false;
+    Object.defineProperty(navigator, "onLine", { configurable: true, get: () => online });
+    window.__setAuditOnline = value => { online = !!value; };
+    window.__collectiveRpcCalls = [];
+    window.supabase = {
+      createClient() {
+        return {
+          auth: {
+            getSession: async () => ({ data: { session: { access_token: "audit-session" } }, error: null }),
+            signInAnonymously: async () => ({ data: { session: { access_token: "audit-session" } }, error: null })
+          },
+          rpc: async (name, args) => {
+            window.__collectiveRpcCalls.push({ name, args });
+            return { data: true, error: null };
+          }
+        };
+      }
+    };
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+
+  const queued = await page.evaluate(async () => {
+    await window.collectiveSync.recordAnswer(
+      { id: "audit-question-1", answer: 2, _sourceSubject: "grammar" },
+      2,
+      { sessionId: "audit-session-1", subjectId: "grammar-n2" }
+    );
+    return {
+      count: window.collectiveSync.pendingCount(),
+      stored: JSON.parse(localStorage.getItem("shinkanzen-collective-outbox-v1") || "[]").length
+    };
+  });
+  expect(queued).toEqual({ count: 1, stored: 1 });
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  const persisted = await page.evaluate(() => ({
+    count: window.collectiveSync.pendingCount(),
+    stored: JSON.parse(localStorage.getItem("shinkanzen-collective-outbox-v1") || "[]").length
+  }));
+  expect(persisted).toEqual({ count: 1, stored: 1 });
+
+  await page.evaluate(() => window.__setAuditOnline(true));
+  await page.evaluate(() => window.collectiveSync.flush());
+  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.length)).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(0);
+  const sent = await page.evaluate(() => window.__collectiveRpcCalls[0]);
+  expect(sent.name).toBe("record_group_answer");
+  expect(sent.args.p_session_id).toBe("audit-session-1");
+  expect(sent.args.p_is_correct).toBe(true);
+
+  await page.evaluate(async () => {
+    window.__setAuditOnline(false);
+    await window.collectiveSync.recordSession(
+      { sessionId: "audit-session-1", subjectId: "grammar-n2" },
+      { answered: 10, score: 8 }
+    );
+  });
+  await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(1);
+  await page.evaluate(() => window.__setAuditOnline(true));
+  await page.evaluate(() => window.collectiveSync.flush());
+  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.length)).toBe(2);
+  await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(0);
+  const session = await page.evaluate(() => window.__collectiveRpcCalls[1]);
+  expect(session.name).toBe("record_group_session");
+  expect(session.args.p_total_questions).toBe(10);
+  expect(session.args.p_correct_answers).toBe(8);
+});
