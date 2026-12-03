@@ -2765,8 +2765,6 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
 @media(prefers-reduced-motion:reduce){.home-nav-btn{transition:none}}
 
 
-/* Icon refinement: recognizable settings cog and clean avatar navigation glyph */
-.settings-icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mobile-nav button .mobile-nav-avatar-icon{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
-.mobile-nav button[data-screen="profile"]{background:transparent!important;box-shadow:none!important}
-.mobile-nav button[data-screen="profile"]::before,.mobile-nav button[data-screen="profile"]::after{content:none!important;display:none!important}
+/* Floating companion: remove the square tile inherited from the dashboard pixel avatar. */
+#study-companion-avatar .pixel-avatar{background:transparent!important;border-radius:0!important;box-shadow:none!important;border:0!important;}
+#study-companion-avatar .pixel-avatar .avatar-svg{background:transparent!important;}
