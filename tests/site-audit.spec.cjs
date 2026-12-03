@@ -874,4 +874,64 @@ test("personal mistake notebook retains errors beyond the former 40-session cap"
   expect(item.sessions).toBe(expected.count);
 });
 
+
+test("collective and admin dashboards display controlled aggregate figures consistently", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.collectiveSync = {
+      ready: Promise.resolve(true),
+      getOverview: async () => ({ participants: 3, total_answers: 20, correct_answers: 15, my_answers: 6, completed_sessions: 7 }),
+      getWeakPoints: async () => [{ question_key: "audit:grammar:1", wrong_answers: 5, attempts: 8, error_rate: 62.5 }],
+      getSubjectStats: async () => [
+        { subject_id: "grammar-n2", total_answers: 10, correct_answers: 8, completed_sessions: 3 },
+        { subject_id: "n3-grammar", total_answers: 10, correct_answers: 7, completed_sessions: 4 }
+      ],
+      getDailyStats: async () => [{ day: "2026-12-03", answers: 20 }],
+      getRecentActivity: async () => [{ created_at: "2026-12-03T05:00:00.000Z", subject_id: "grammar-n2", question_key: "audit-question", is_correct: false }],
+      getPlayerStats: async () => [{ nickname: "Audit Demo", total_answers: 5, correct_answers: 4, incorrect_answers: 1, completed_sessions: 2, last_activity: "2026-12-03T05:00:00.000Z" }],
+      getQuestionReports: async () => [{
+        created_at: "2026-12-03T05:00:00.000Z", issue_details: "Audit report detail", subject_id: "grammar-n2",
+        question_prompt: "Audit prompt", question_choices: ["Option A", "Option B"], correct_answer: "Option A",
+        selected_answer: "Option B", translation: "Audit translation", language: "fr", question_number: 3,
+        question_key: "audit-question", session_id: "audit-session", browser_info: "Audit Browser"
+      }]
+    };
+  });
+  await page.locator("#dashboard-collective-btn").click();
+  await expect(page.locator("#collective-stats")).not.toBeHidden();
+  await expect(page.locator("#collective-participants")).toHaveText("3");
+  await expect(page.locator("#collective-answers")).toHaveText("20");
+  await expect(page.locator("#collective-accuracy")).toHaveText("75 %");
+  await expect(page.locator("#collective-sessions")).toHaveText("7");
+  const subjects = await page.locator("#collective-subject-stats").innerText();
+  expect(subjects).toContain("Grammaire N2");
+  expect(subjects).toContain("80 %");
+  expect(subjects).toContain("8 / 10");
+  expect(subjects).toContain("3 sessions");
+  const weak = await page.locator("#collective-weak-points").innerText();
+  expect(weak).toContain("5 erreurs / 8 tentatives");
+  expect(weak).toContain("62,5 %");
+
+  await page.locator("#admin-open").click();
+  await page.locator("#admin-password").fill("0705");
+  await page.locator("#admin-login-form button[type=submit]").click();
+  await expect(page.locator("#admin-dashboard")).not.toHaveClass(/hidden/);
+  for (const value of ["3", "20", "75 %", "7"]) await expect(page.locator("#admin-kpis")).toContainText(value);
+  await expect(page.locator("#admin-subject-stats")).toContainText("Grammaire N2");
+  await expect(page.locator("#admin-subject-stats")).toContainText("10 réponses");
+  await expect(page.locator("#admin-subject-stats")).toContainText("3 participants");
+  await expect(page.locator("#admin-subject-stats")).toContainText("20,0 % erreurs");
+  await expect(page.locator("#admin-weak-questions")).toContainText("5 erreurs");
+  await expect(page.locator("#admin-weak-questions")).toContainText("8 tentatives");
+  await expect(page.locator("#admin-weak-questions")).toContainText("62,5 %");
+  await expect(page.locator("#admin-daily-chart")).toContainText("20");
+  await expect(page.locator("#admin-usernames")).toContainText("Audit Demo");
+  for (const value of ["5", "4", "2"]) await expect(page.locator("#admin-usernames")).toContainText(value);
+  await expect(page.locator("#admin-recent-activity")).toContainText("Incorrecte");
+  await expect(page.locator("#admin-question-reports")).toContainText("Audit report detail");
+  await expect(page.locator("#admin-question-reports")).toContainText("Audit prompt");
+  await expect(page.locator("#admin-question-reports")).toContainText("Option A");
+  await expect(page.locator("#admin-question-reports")).toContainText("Option B");
+});
+
 });
