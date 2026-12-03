@@ -430,3 +430,52 @@ test("contextual dictionary entries have reviewed readings and clean French/Engl
   expect(audit.englishSolutionHasVerb).toBe(true);
   expect(audit.reviewMetadataPresent).toBe(true);
 });
+
+
+test("contextual dictionary dialog stays readable in all 11 locales on desktop and mobile", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#settings-open").click();
+  const languages = ["vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "fr", "en", "be"];
+  for (const language of languages) {
+    await page.locator("#settings-language-select").selectOption(language);
+    await page.evaluate(() => window.contextualDictionary.open("窓口"));
+    const dialog = page.locator(".context-dictionary-dialog");
+    await expect(dialog).toBeVisible();
+    const expected = await page.evaluate(lang => window.CONTEXTUAL_DICTIONARY_DATA.entries.find(entry => entry.term === "窓口").definitions[lang], language);
+    await expect(dialog.locator(".context-dictionary-definition p")).toHaveText(expected);
+    await expect(dialog.locator(".context-dictionary-definition p")).not.toBeEmpty();
+    await page.locator(".context-dictionary-close").click();
+    await expect(dialog).toBeHidden();
+  }
+  await page.locator("#settings-language-select").selectOption("fr");
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.evaluate(() => window.contextualDictionary.open("窓口"));
+  await expect(page.locator(".context-dictionary-dialog")).toBeVisible();
+  await assertNoHorizontalOverflow(page, "dictionary-dialog-desktop");
+  await screenshot(page, "context-dictionary-desktop");
+  await page.locator(".context-dictionary-close").click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => window.contextualDictionary.open("窓口"));
+  await expect(page.locator(".context-dictionary-dialog")).toBeVisible();
+  await assertNoHorizontalOverflow(page, "dictionary-dialog-mobile");
+  const dialogBox = await page.locator(".context-dictionary-dialog").boundingBox();
+  expect(dialogBox).not.toBeNull();
+  expect(dialogBox.x).toBeGreaterThanOrEqual(0);
+  expect(dialogBox.x + dialogBox.width).toBeLessThanOrEqual(390);
+  await screenshot(page, "context-dictionary-mobile");
+});
+
+test("all contextual dictionary terms are present in their Japanese source contexts", async ({ page }) => {
+  await prepare(page);
+  const audit = await page.evaluate(() => {
+    const entries = window.CONTEXTUAL_DICTIONARY_DATA?.entries || [];
+    return {
+      count: entries.length,
+      missingTerms: entries.filter(entry => !entry.source_context || !entry.source_context.includes(entry.term)).map(entry => entry.term),
+      missingReadings: entries.filter(entry => !entry.reading).map(entry => entry.term)
+    };
+  });
+  expect(audit.count).toBe(48);
+  expect(audit.missingTerms).toEqual([]);
+  expect(audit.missingReadings).toEqual([]);
+});
