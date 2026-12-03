@@ -128,7 +128,7 @@
     const foot=$("n3-quiz-footnote");if(foot)foot.textContent=questionCountText(t.footnote);
     const sizeLabel=$("n3-session-size-label");if(sizeLabel)sizeLabel.textContent=({fr:"QUESTIONS PAR SESSION",en:"QUESTIONS PER SESSION",vi:"SỐ CÂU MỖI LƯỢT","zh-CN":"每次测验题数","zh-TW":"每次測驗題數",ko:"세션당 문제 수",es:"PREGUNTAS POR SESIÓN",it:"DOMANDE PER SESSIONE",ne:"प्रति सत्र प्रश्न",my:"တစ်ကြိမ်လျှင် မေးခွန်း",be:"ПЫТАННІ ЗА СЕСІЮ"})[lang()]||"QUESTIONS PER SESSION";
     const quizBack=$("n3-quiz-back");if(quizBack)quizBack.textContent=t.backChapters;
-    const next=$("n3-question-next");if(next&&!selected)next.textContent=index===24?t.results:t.next;
+    const next=$("n3-question-next");if(next&&!selected)next.textContent=index===sessionQuestions.length-1?t.results:t.next;
     const resultKicker=$("screen-n3-result")?.querySelector(".n3-result-hero .n3-world-kicker");if(resultKicker)resultKicker.textContent=t.finishedKicker;
     const resultTitle=$("screen-n3-result")?.querySelector(".n3-result-hero h1");if(resultTitle)resultTitle.textContent=t.finished;
     const review=$("screen-n3-result")?.querySelector(".n3-result-panel h2");if(review)review.textContent=t.review;
