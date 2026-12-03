@@ -272,6 +272,47 @@ test("secondary pages render and settings can change locale", async ({ page }) =
   await screenshot(page, "settings-taiwanese-chinese");
 });
 
+test("kanji mastery requires two Easy ratings and persists after the session", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-kanji").click();
+  const target = await page.evaluate(() => {
+    const rows = window.KANJI_STUDY_DATA || [];
+    const chosen = rows.find(row => row.step === 1 && row.word === "危険" && row.example === "新宿には危険がいっぱいある。");
+    if (!chosen) return null;
+    const progress = {};
+    for (const row of rows) {
+      const key = [row.step, row.number, row.word, row.example].join("|");
+      if (row !== chosen) progress[key] = { mistakes: 0, stage: "mastered", easyCount: 2 };
+    }
+    localStorage.setItem("kanji-study-progress-v1", JSON.stringify(progress));
+    return { reading: chosen.reading, word: chosen.word };
+  });
+  expect(target).not.toBeNull();
+  await page.locator("[data-range='0']").click();
+  page.once("dialog", dialog => dialog.accept());
+  await page.locator("#kanji-start-selected").click();
+
+  await page.locator("#kanji-reading-input").fill(target.reading);
+  await page.locator("#kanji-check-answer").click();
+  await expect(page.locator("#kanji-next")).toBeVisible();
+  const afterFirstEasy = await page.evaluate(() => {
+    const progress = JSON.parse(localStorage.getItem("kanji-study-progress-v1") || "{}");
+    return Object.values(progress).find(item => item.stage === "easy1" && item.easyCount === 1);
+  });
+  expect(afterFirstEasy, "One Easy answer must not mark the word as mastered").toBeTruthy();
+
+  await page.locator("#kanji-next").click();
+  await expect(page.locator("#kanji-reading-input")).toBeVisible();
+  await page.locator("#kanji-reading-input").fill(target.reading);
+  await page.locator("#kanji-check-answer").click();
+  await expect(page.locator("#kanji-rating-area")).toBeVisible();
+  await page.locator("#kanji-rating-area [data-rate='easy']").click();
+  await expect(page.locator(".kanji-session-done")).toBeVisible();
+  await page.locator("#kanji-finish-home").click();
+  await expect(page.locator("#kanji-mastered-count")).toHaveText("1");
+  await screenshot(page, "kanji-mastered-after-two-easy-ratings");
+});
+
 test("mobile navigation and quiz controls remain reachable", async ({ page }) => {
   await prepare(page);
   await page.setViewportSize({ width: 390, height: 844 });
