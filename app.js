@@ -453,7 +453,7 @@ window.themeBetsuBridge={
    const sessions=loadSessions(),index=sessions.findIndex(item=>item.sessionId===session.sessionId);
    if(index>=0)sessions[index]=session;else sessions.unshift(session);
    sessions.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
-   localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji").slice(0,40)));
+   localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji")));
    mistakeNotebookItemsCache=null;renderSaves();renderProgress();renderMistakeNotebook(true);
    const sync=window.collectiveSync;
    if(sync){
@@ -989,7 +989,7 @@ function syncN3StudyRecord(record){
  const sessions=loadSessions(),index=sessions.findIndex(item=>item.sessionId===session.sessionId);
  if(index>=0)sessions[index]=session;else sessions.unshift(session);
  sessions.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
- try{localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji").slice(0,40)));}catch(error){}
+ try{localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji")));}catch(error){}
  mistakeNotebookItemsCache=null;renderSaves();
  if($("screen-progress")?.classList.contains("active"))renderProgress();
  if($("screen-mistakes")?.classList.contains("active"))renderMistakeNotebook(true);
@@ -1031,7 +1031,7 @@ function saveSession(){
     const copy=JSON.parse(JSON.stringify(state));
     if(index>=0)sessions[index]=copy;else sessions.unshift(copy);
     sessions.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
-    localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji").slice(0,40)));
+    localStorage.setItem(SESSIONS_KEY,JSON.stringify(sessions.filter(item=>item.subjectId!=="kanji")));
     renderSaves();
   }catch(error){console.warn("Could not save the session",error);}
 }
