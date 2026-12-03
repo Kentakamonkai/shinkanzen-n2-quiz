@@ -655,3 +655,26 @@ test("settings includes a manual site update control", async ({ page }) => {
   );
   expect(updateManagerLoaded).toBe(true);
 });
+
+
+test("home-screen shortcut notice is localized, dismissible and explains saved progress", async ({ page }) => {
+  await prepare(page);
+  const notice = page.locator("#pwa-install-notice");
+  await expect(notice).toBeVisible();
+  const languages = ["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"];
+  for (const language of languages) {
+    await page.locator("#settings-open").click();
+    await page.locator("#settings-language-select").selectOption(language);
+    await page.locator("#global-home-btn").click();
+    await expect(notice.locator("#pwa-notice-title")).not.toBeEmpty();
+    await notice.locator("#pwa-notice-open").click();
+    const dialog = page.locator("#pwa-notice-modal");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator("#pwa-notice-modal-title")).not.toBeEmpty();
+    await expect(dialog.locator("#pwa-notice-guide")).not.toBeEmpty();
+    await expect(dialog.locator("#pwa-notice-saved")).not.toBeEmpty();
+    await dialog.locator("#pwa-notice-close").click();
+  }
+  await page.locator("#pwa-notice-dismiss").click();
+  await expect(notice).toBeHidden();
+});
