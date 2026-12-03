@@ -1,0 +1,4666 @@
+{
+  "source": "18 vocabulary quiz files",
+  "question_prompts": 606,
+  "unique_kanji_sequences": 616,
+  "extraction": "Contiguous runs of two or more kanji characters, extracted from question prompts only. These are raw candidates, not confirmed lexical units; okurigana and compounds may be truncated.",
+  "terms": [
+    {
+      "term": "仕事",
+      "occurrences": 32,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-day4.js": 2,
+        "vocabulary-day6.js": 1,
+        "vocabulary-week2-day1.js": 2,
+        "vocabulary-week2-day2.js": 14,
+        "vocabulary-week2-day3.js": 4,
+        "vocabulary-week2-day4.js": 2,
+        "vocabulary-week3-day1.js": 2,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day5.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "必要",
+      "occurrences": 19,
+      "files": {
+        "vocabulary.js": 2,
+        "vocabulary-day2.js": 2,
+        "vocabulary-day3.js": 1,
+        "vocabulary-day6.js": 3,
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week2-day3.js": 2,
+        "vocabulary-week2-day4.js": 6,
+        "vocabulary-week2-day5.js": 2
+      }
+    },
+    {
+      "term": "彼女",
+      "occurrences": 16,
+      "files": {
+        "vocabulary-week2-day3.js": 2,
+        "vocabulary-week3-day1.js": 8,
+        "vocabulary-week3-day2.js": 2,
+        "vocabulary-week3-day3.js": 1,
+        "vocabulary-week3-day6.js": 3
+      }
+    },
+    {
+      "term": "部屋",
+      "occurrences": 16,
+      "files": {
+        "vocabulary.js": 8,
+        "vocabulary-day2.js": 1,
+        "vocabulary-day3.js": 1,
+        "vocabulary-day4.js": 1,
+        "vocabulary-day5.js": 1,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day3.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "時間",
+      "occurrences": 15,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-day6.js": 2,
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week2-day6.js": 1,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day2.js": 2,
+        "vocabulary-week3-day4.js": 4,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "自分",
+      "occurrences": 14,
+      "files": {
+        "vocabulary-day6.js": 1,
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day3.js": 2,
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week3-day1.js": 5,
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day5.js": 2
+      }
+    },
+    {
+      "term": "相手",
+      "occurrences": 14,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-day4.js": 1,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week2-day6.js": 1,
+        "vocabulary-week3-day1.js": 2,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day3.js": 1,
+        "vocabulary-week3-day4.js": 2,
+        "vocabulary-week3-day5.js": 3
+      }
+    },
+    {
+      "term": "本当",
+      "occurrences": 14,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week3-day1.js": 3,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day4.js": 6,
+        "vocabulary-week3-day5.js": 3
+      }
+    },
+    {
+      "term": "説明",
+      "occurrences": 13,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week2-day5.js": 1,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day2.js": 2,
+        "vocabulary-week3-day3.js": 1,
+        "vocabulary-week3-day4.js": 4,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "今日",
+      "occurrences": 12,
+      "files": {
+        "vocabulary-day3.js": 3,
+        "vocabulary-day6.js": 2,
+        "vocabulary-week2-day2.js": 2,
+        "vocabulary-week2-day3.js": 2,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day6.js": 2
+      }
+    },
+    {
+      "term": "会社",
+      "occurrences": 11,
+      "files": {
+        "vocabulary-day6.js": 1,
+        "vocabulary-week2-day1.js": 6,
+        "vocabulary-week2-day3.js": 3,
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "何度",
+      "occurrences": 10,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day3.js": 2,
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day5.js": 4
+      }
+    },
+    {
+      "term": "友達",
+      "occurrences": 9,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day3.js": 1,
+        "vocabulary-day6.js": 1,
+        "vocabulary-week2-day6.js": 2,
+        "vocabulary-week3-day5.js": 4
+      }
+    },
+    {
+      "term": "簡単",
+      "occurrences": 8,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day4.js": 1,
+        "vocabulary-day5.js": 1,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day2.js": 3,
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "作業",
+      "occurrences": 8,
+      "files": {
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week2-day5.js": 1,
+        "vocabulary-week2-day6.js": 3,
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "失敗",
+      "occurrences": 8,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week3-day1.js": 2,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day4.js": 2,
+        "vocabulary-week3-day5.js": 2
+      }
+    },
+    {
+      "term": "態度",
+      "occurrences": 8,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week3-day1.js": 4,
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day5.js": 2
+      }
+    },
+    {
+      "term": "入力",
+      "occurrences": 8,
+      "files": {
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week2-day5.js": 3,
+        "vocabulary-week2-day6.js": 3,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "文字",
+      "occurrences": 8,
+      "files": {
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week2-day5.js": 2,
+        "vocabulary-week2-day6.js": 4,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "予定",
+      "occurrences": 8,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-day4.js": 1,
+        "vocabulary-day5.js": 1,
+        "vocabulary-day6.js": 1,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day3.js": 3
+      }
+    },
+    {
+      "term": "家族",
+      "occurrences": 7,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-day5.js": 1,
+        "vocabulary-week3-day2.js": 2,
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day6.js": 2
+      }
+    },
+    {
+      "term": "確認",
+      "occurrences": 7,
+      "files": {
+        "vocabulary-day6.js": 1,
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "間違",
+      "occurrences": 7,
+      "files": {
+        "vocabulary-day6.js": 1,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day5.js": 4,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "大切",
+      "occurrences": 7,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day4.js": 1,
+        "vocabulary-week2-day3.js": 2,
+        "vocabulary-week2-day5.js": 1,
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "一人",
+      "occurrences": 6,
+      "files": {
+        "vocabulary.js": 3,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day3.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "会議",
+      "occurrences": 6,
+      "files": {
+        "vocabulary-day2.js": 1,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week2-day5.js": 1,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "学生",
+      "occurrences": 6,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week3-day1.js": 2,
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "写真",
+      "occurrences": 6,
+      "files": {
+        "vocabulary-day5.js": 1,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day5.js": 3,
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "社員",
+      "occurrences": 6,
+      "files": {
+        "vocabulary-week2-day3.js": 4,
+        "vocabulary-week3-day5.js": 2
+      }
+    },
+    {
+      "term": "場所",
+      "occurrences": 6,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day5.js": 1,
+        "vocabulary-week2-day5.js": 1,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day5.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "食事",
+      "occurrences": 6,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day4.js": 3,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "先生",
+      "occurrences": 6,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day3.js": 1,
+        "vocabulary-day4.js": 1,
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week3-day3.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "掃除",
+      "occurrences": 6,
+      "files": {
+        "vocabulary.js": 2,
+        "vocabulary-day2.js": 2,
+        "vocabulary-day4.js": 2
+      }
+    },
+    {
+      "term": "大声",
+      "occurrences": 6,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-week3-day1.js": 3,
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "部分",
+      "occurrences": 6,
+      "files": {
+        "vocabulary-week2-day5.js": 4,
+        "vocabulary-week3-day6.js": 2
+      }
+    },
+    {
+      "term": "文章",
+      "occurrences": 6,
+      "files": {
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week2-day5.js": 5
+      }
+    },
+    {
+      "term": "母親",
+      "occurrences": 6,
+      "files": {
+        "vocabulary-day4.js": 5,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "旅行",
+      "occurrences": 6,
+      "files": {
+        "vocabulary-day6.js": 2,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week3-day4.js": 2,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "料理",
+      "occurrences": 6,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-day5.js": 1,
+        "vocabulary-day6.js": 1,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "印刷",
+      "occurrences": 5,
+      "files": {
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week2-day6.js": 3
+      }
+    },
+    {
+      "term": "家具",
+      "occurrences": 5,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day2.js": 1,
+        "vocabulary-day3.js": 1,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "画面",
+      "occurrences": 5,
+      "files": {
+        "vocabulary-week2-day4.js": 4,
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "気持",
+      "occurrences": 5,
+      "files": {
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day4.js": 2,
+        "vocabulary-week3-day5.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "元気",
+      "occurrences": 5,
+      "files": {
+        "vocabulary-day3.js": 2,
+        "vocabulary-day4.js": 1,
+        "vocabulary-week3-day1.js": 2
+      }
+    },
+    {
+      "term": "今月",
+      "occurrences": 5,
+      "files": {
+        "vocabulary-day6.js": 5
+      }
+    },
+    {
+      "term": "生活",
+      "occurrences": 5,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-week3-day2.js": 2,
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "設定",
+      "occurrences": 5,
+      "files": {
+        "vocabulary-week2-day4.js": 3,
+        "vocabulary-week2-day6.js": 2
+      }
+    },
+    {
+      "term": "病院",
+      "occurrences": 5,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week3-day6.js": 3
+      }
+    },
+    {
+      "term": "挨拶",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-day4.js": 1,
+        "vocabulary-week3-day1.js": 2
+      }
+    },
+    {
+      "term": "意見",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day5.js": 3
+      }
+    },
+    {
+      "term": "駅前",
+      "occurrences": 4,
+      "files": {
+        "vocabulary.js": 2,
+        "vocabulary-day4.js": 1,
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "家賃",
+      "occurrences": 4,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day6.js": 3
+      }
+    },
+    {
+      "term": "客様",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-day3.js": 4
+      }
+    },
+    {
+      "term": "上司",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day5.js": 2
+      }
+    },
+    {
+      "term": "食事中",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-week3-day1.js": 2,
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "洗濯",
+      "occurrences": 4,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day4.js": 3
+      }
+    },
+    {
+      "term": "操作",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-week2-day5.js": 4
+      }
+    },
+    {
+      "term": "大学",
+      "occurrences": 4,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day6.js": 1,
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "注意",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-day4.js": 2,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "提出",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day5.js": 1,
+        "vocabulary-week2-day6.js": 1,
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "店員",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-day2.js": 1,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day5.js": 2
+      }
+    },
+    {
+      "term": "電話",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "二人",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-day5.js": 1,
+        "vocabulary-week3-day2.js": 2
+      }
+    },
+    {
+      "term": "毎月",
+      "occurrences": 4,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day6.js": 2,
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "名前",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week2-day6.js": 1,
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "友人",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-week3-day4.js": 2,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "旅行中",
+      "occurrences": 4,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-day5.js": 1,
+        "vocabulary-day6.js": 1,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "安全",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day5.js": 1,
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "位置",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day5.js": 1,
+        "vocabulary-week2-day6.js": 2
+      }
+    },
+    {
+      "term": "一部",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week2-day5.js": 1,
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "荷物",
+      "occurrences": 3,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day2.js": 1,
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "画面上",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day4.js": 2,
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "解決",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "環境",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "給料",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day6.js": 2,
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "経験",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "計画",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day2.js": 1,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "玄関",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day3.js": 3
+      }
+    },
+    {
+      "term": "公園",
+      "occurrences": 3,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day3.js": 1,
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "合格",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week3-day4.js": 2,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "最初",
+      "occurrences": 3,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "試験",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week3-day4.js": 2,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "資源",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day2.js": 2,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "事故",
+      "occurrences": 3,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "次々",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day6.js": 1,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "質問",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "手順",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day6.js": 1,
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "授業",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "授業中",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day3.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "書類",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week3-day4.js": 2
+      }
+    },
+    {
+      "term": "笑顔",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-week3-day1.js": 2
+      }
+    },
+    {
+      "term": "人前",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week3-day1.js": 2,
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "数字",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "設備",
+      "occurrences": 3,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day3.js": 1,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "先輩",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "全員",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day3.js": 3
+      }
+    },
+    {
+      "term": "他人",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day5.js": 2
+      }
+    },
+    {
+      "term": "台所",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day2.js": 3
+      }
+    },
+    {
+      "term": "担当",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-week2-day3.js": 2
+      }
+    },
+    {
+      "term": "担当者",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day3.js": 3
+      }
+    },
+    {
+      "term": "地域",
+      "occurrences": 3,
+      "files": {
+        "vocabulary.js": 3
+      }
+    },
+    {
+      "term": "田中",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day2.js": 3
+      }
+    },
+    {
+      "term": "電車",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day2.js": 2,
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "部署",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day2.js": 2,
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "服装",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week3-day1.js": 3
+      }
+    },
+    {
+      "term": "雰囲気",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "保存",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week2-day5.js": 1,
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "毎日同",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day6.js": 1,
+        "vocabulary-week3-day4.js": 2
+      }
+    },
+    {
+      "term": "目立",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day5.js": 1,
+        "vocabulary-week3-day2.js": 2
+      }
+    },
+    {
+      "term": "問題",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week3-day2.js": 1,
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "野菜",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-day2.js": 2,
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "用意",
+      "occurrences": 3,
+      "files": {
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week2-day6.js": 1,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "悪口",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "一斉",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "一日",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "運動",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day6.js": 2
+      }
+    },
+    {
+      "term": "応募",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day1.js": 2
+      }
+    },
+    {
+      "term": "音楽",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "何度注意",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "課長",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "回収",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day2.js": 2
+      }
+    },
+    {
+      "term": "回収箱",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day2.js": 2
+      }
+    },
+    {
+      "term": "外出",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "企画",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "危険",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day6.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "期限",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day6.js": 2
+      }
+    },
+    {
+      "term": "教室",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "銀行",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day6.js": 2
+      }
+    },
+    {
+      "term": "経営",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "結果",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "建物",
+      "occurrences": 2,
+      "files": {
+        "vocabulary.js": 2
+      }
+    },
+    {
+      "term": "言葉",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day4.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "工事",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "行為",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "行動",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "最近",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "参加者",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day6.js": 1,
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "支店",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day3.js": 2
+      }
+    },
+    {
+      "term": "試合",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "自宅",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "手術",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day6.js": 2
+      }
+    },
+    {
+      "term": "手先",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day1.js": 2
+      }
+    },
+    {
+      "term": "手土産",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day3.js": 2
+      }
+    },
+    {
+      "term": "収入",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day6.js": 1,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "週末",
+      "occurrences": 2,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day3.js": 1
+      }
+    },
+    {
+      "term": "十分",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "出費",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day6.js": 2
+      }
+    },
+    {
+      "term": "初対面",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day1.js": 2
+      }
+    },
+    {
+      "term": "寝室",
+      "occurrences": 2,
+      "files": {
+        "vocabulary.js": 2
+      }
+    },
+    {
+      "term": "心配",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day6.js": 1,
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "人差",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day6.js": 2
+      }
+    },
+    {
+      "term": "数日間",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "世界中",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day6.js": 2
+      }
+    },
+    {
+      "term": "性格",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day1.js": 2
+      }
+    },
+    {
+      "term": "整理",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day3.js": 1,
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "責任",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "祖父",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "祖母",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "相談",
+      "occurrences": 2,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "卒業",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "対応",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day1.js": 2
+      }
+    },
+    {
+      "term": "大家",
+      "occurrences": 2,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "段落",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day5.js": 2
+      }
+    },
+    {
+      "term": "中止",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day4.js": 2
+      }
+    },
+    {
+      "term": "仲間",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "昼食",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "注文",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "朝早",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day5.js": 1,
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "長時間",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "通勤",
+      "occurrences": 2,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "通常",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day2.js": 1,
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "電気",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day2.js": 1,
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "途中",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day2.js": 1,
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "努力",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "東京",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day1.js": 1,
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "道路",
+      "occurrences": 2,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "内容",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day2.js": 1,
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "日焼",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day5.js": 2
+      }
+    },
+    {
+      "term": "入社",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day2.js": 2
+      }
+    },
+    {
+      "term": "発表",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day3.js": 2
+      }
+    },
+    {
+      "term": "費用",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day6.js": 2
+      }
+    },
+    {
+      "term": "表情",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "不要",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day6.js": 2
+      }
+    },
+    {
+      "term": "夫婦",
+      "occurrences": 2,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "風邪",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day5.js": 1,
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "物件",
+      "occurrences": 2,
+      "files": {
+        "vocabulary.js": 2
+      }
+    },
+    {
+      "term": "文書",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day5.js": 2
+      }
+    },
+    {
+      "term": "便利",
+      "occurrences": 2,
+      "files": {
+        "vocabulary.js": 1,
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "勉強",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day1.js": 1,
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "方法",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "訪問先",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day3.js": 2
+      }
+    },
+    {
+      "term": "毎日",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "迷惑",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-day4.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "面接",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day1.js": 2
+      }
+    },
+    {
+      "term": "約束",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day4.js": 1,
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "来月",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "来週",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day2.js": 1,
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "理由",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week3-day4.js": 2
+      }
+    },
+    {
+      "term": "連絡",
+      "occurrences": 2,
+      "files": {
+        "vocabulary-week2-day3.js": 1,
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "悪化",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "宛名",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "安定",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "意外",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "意味",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "移動時間",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "医療",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "一円",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "一週間",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "一緒",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "一度電源",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "一日中泳",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "一日中降",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day3.js": 1
+      }
+    },
+    {
+      "term": "一年早",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "一般的",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "一番外側",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "一番上",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "一文字",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "一歩",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "一方",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "一覧表示",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "印刷中",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "印象",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "右端",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "営業時間",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "営業担当",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "営業部全体",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "遠慮",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "塩分",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "横長",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "温度",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "化粧品",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "何社",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "何通",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "何度断",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "何度挑戦",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "何年",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "何枚",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "夏休",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "家事",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "家庭",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "家電",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "画像",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "画面左下",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "会員",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "会議中",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "会社案内",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "回収日",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "海外",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "開発会議",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "階段",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "外食費",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "外部",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "該当",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "学生時代",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "学費",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "学歴",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "乾燥",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "勘違",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "完成",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "感想",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "漢字",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "観光客",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "間取",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "間連絡",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day3.js": 1
+      }
+    },
+    {
+      "term": "関係者",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "関節",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "希望",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "機械",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "帰宅",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "気分",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "規則",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "規則違反",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "貴重品",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "偽物",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "議題",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "休憩",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "休日",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day3.js": 1
+      }
+    },
+    {
+      "term": "給料日前",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "漁師",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "共有",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "共用部分",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "協力",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "強調",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "恐怖",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "教育",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "勤務時間",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "緊急事態",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "緊張",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "近所",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "金属製品",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "銀行口座",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "具合",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "具体的",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "空気",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "靴下",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "契約時",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "経験豊富",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "経済",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "警察",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "決勝",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "決定",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "結婚",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "結婚式",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "月額料金",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "月給",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "月末",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "健康",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "健康的",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "検査",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "研修",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "見出",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "見直",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "原因",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "言葉遣",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "古新聞",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "故郷",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "故障",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "五本",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "午後",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "語句",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "交流会",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "公共",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "効率",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "口座",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "口座番号",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "広告",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "更新",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "構成",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "行事",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "項目",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "高層階",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "今期",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "今月末",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "今後",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "今週",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "梱包",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "砂浜",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "再利用",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "採用",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "採用担当者",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "財布",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "坂道",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "作業中",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "作成",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "作品",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "三人",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "三日間",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "三日間申請",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "参加",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "参加者全員",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "賛成",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "仕組",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "司会者",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "指示",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "指輪",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "支出",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "支払",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "紙製",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "資料",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "事実",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "時計",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "治療中",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "自転車",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "自動",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "自動化",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "自由",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "失礼",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "室内",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "実現",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "芝生",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "写真撮影",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "社員全員",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "蛇口",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "若々",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "主張",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "手伝",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "趣味",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "周囲",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "就職",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "就職面接",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "修正",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "修理代",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "修理費",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "集中",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "住所",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "従業員",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "重大",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "重要",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "宿題",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "出口",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "出張",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "出発直前",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "出品",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "準備運動",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "順調",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "順番",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "処理",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "女性",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "勝手",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "商店街",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "商品",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "商品名",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "将来",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "小分",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "少々",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day3.js": 1
+      }
+    },
+    {
+      "term": "昇進",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "照明",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "症状",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "上回",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "乗客",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "情報",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "条件",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "状態",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "職場",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "職歴",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "食器",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "食材",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "信頼",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "寝坊",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "新商品",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "新人",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "新卒社員",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "新聞",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "新聞紙",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "申込書",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "神社",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "親戚",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day3.js": 1
+      }
+    },
+    {
+      "term": "親切",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "親族",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "進学",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "人々",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "人間関係",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "図書館",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "水道代",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "水分",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "数週間",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "成果",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "成功",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "成分",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "正確",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "清潔",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "清潔感",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "生活水準",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "生活費",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "請求書",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "積極的",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "責任者",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "切手",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "節約",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "説明書",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "絶対",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "先月",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "先端",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "専門家",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "洗濯機",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "洗練",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "船長",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "全国",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "全身",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "全体",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "全部取",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "全部終",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "祖父母",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "足元",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "卒業後",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "卒業式",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "卒業前",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "太字",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "体調",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "対戦",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "退去時",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "台風",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "大学進学",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "大雪",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "担当者同士",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "値段",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day3.js": 1
+      }
+    },
+    {
+      "term": "地方",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "地面",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "遅刻",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "中央",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "中身",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "仲間外",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "昼休",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "注意事項",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "駐車場",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "丁寧",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "朝起",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "町内会",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "調子",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "長時間外",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "長時間座",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day3.js": 1
+      }
+    },
+    {
+      "term": "長時間履",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "長年",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "長年研究",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "通学",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "通行止",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "停電",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "定期的",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "定時",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "定年",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "適当",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "天井",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "天気",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "展示品",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "店長",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "電気代",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "電源",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "電子",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "登山者",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "倒産",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "透明",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "闘病生活",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "動作",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "動物",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "同時",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "同僚",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "特別",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "突然",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "突然質問",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "内線",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "内側",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "二時間",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "二度",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "二本",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "日差",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "日数",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "日中",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "日程",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "日当",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day3.js": 1
+      }
+    },
+    {
+      "term": "日付",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "入院",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "入居",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "入浴",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "納得",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "派遣会社",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "発言",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "発展",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "発熱",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "発泡",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "反映",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "反応",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "反省",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "反対意見",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "反対側",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "犯人",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "比較的安心",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "比較的新",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "秘密",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "必死",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "百世帯",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "表現",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "病気",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "品質",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day3.js": 1
+      }
+    },
+    {
+      "term": "不在",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "不審",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "不動産屋",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "普通",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "父親",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "部下",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "部長",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "封筒",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "複数",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "分別",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "閉鎖",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "変化",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "変換候補",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "返事",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "補充",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "募集内容",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "報告書",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "方向",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "方針",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "豊富",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "本人",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "本物",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "本文",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "翻訳",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "毎月末日",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "毎日外",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "毎日捨",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "毎日深夜",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "毎日丁寧",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "毎日弁当",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day6.js": 1
+      }
+    },
+    {
+      "term": "毎年会社",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "味付",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "未経験者",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "無責任",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "矛盾",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "明朝体",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day5.js": 1
+      }
+    },
+    {
+      "term": "明日",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "模型",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "目指",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day2.js": 1
+      }
+    },
+    {
+      "term": "矢印",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day4.js": 1
+      }
+    },
+    {
+      "term": "役割",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "役職",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "薬指",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day6.js": 1
+      }
+    },
+    {
+      "term": "優勝",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "有利",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day1.js": 1
+      }
+    },
+    {
+      "term": "夕食",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "夕方",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day5.js": 1
+      }
+    },
+    {
+      "term": "余裕",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "用件",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day3.js": 1
+      }
+    },
+    {
+      "term": "用紙",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day6.js": 1
+      }
+    },
+    {
+      "term": "来客",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day2.js": 1
+      }
+    },
+    {
+      "term": "来週引",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "来年",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "利用",
+      "occurrences": 1,
+      "files": {
+        "vocabulary.js": 1
+      }
+    },
+    {
+      "term": "裏切",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day4.js": 1
+      }
+    },
+    {
+      "term": "立場",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day5.js": 1
+      }
+    },
+    {
+      "term": "留学中",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week2-day1.js": 1
+      }
+    },
+    {
+      "term": "旅行先",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day3.js": 1
+      }
+    },
+    {
+      "term": "両手",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "両立",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day4.js": 1
+      }
+    },
+    {
+      "term": "冷蔵庫",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-day2.js": 1
+      }
+    },
+    {
+      "term": "練習",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day3.js": 1
+      }
+    },
+    {
+      "term": "廊下",
+      "occurrences": 1,
+      "files": {
+        "vocabulary-week3-day3.js": 1
+      }
+    }
+  ]
+}
