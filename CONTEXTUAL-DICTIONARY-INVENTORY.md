@@ -1,0 +1,58 @@
+# Inventaire – dictionnaire contextuel (phase 1)
+
+Date de l'inventaire : 2026-12-03  
+Dépôt : `Kentakamonkai/shinkanzen-n2-quiz`  
+Périmètre : contenus japonais des activités de révision, à l'exclusion complète de la section Kanji.
+
+## 1. Sources recensées
+
+| Source | Contenu constaté | Volume vérifié | À inclure dans le repérage |
+|---|---|---:|---|
+| `data.js` | Banque principale de questions de grammaire N2 | 200 appels au constructeur de questions | Oui : énoncés et vocabulaire japonais des consignes |
+| `n2-extra-questions.js` | Questions N2 supplémentaires réparties sur les chapitres 1 à 8 | 41 modèles de phrases/structures recensés | Oui : toutes les phrases générées |
+| `n3-data.js` | Banque N3 générée, structurée en chapitres | 8 chapitres, 151 modèles de questions repérés | Oui |
+| `n3-manual-data.js` | Questions N3 manuelles | 107 questions | Oui |
+| `theme-betsu-data.js` | Vocabulaire thématique et données de grammaire/Kanji | 109 lignes dans le tableau vocabulaire ; 33 sans lecture renseignée | Oui, uniquement le tableau vocabulaire |
+| `vocabulary-inventory.json` | Inventaire de vocabulaire issu des supports de cours | 606 occurrences, 603 termes distincts | Oui |
+| Banque de quiz vocabulaire (`vocabulary*.js`) | Questions de vocabulaire réparties sur 18 jours | 606 questions recensées dans les fichiers de jours | Oui |
+| `PANDA_VOCAB` dans `app.js` | Dictionnaire déjà structuré avec lecture et définitions | 20 entrées | Oui, base déjà exploitable |
+| `vocabulary-definitions.js` | Définitions françaises détaillées ajoutées aux entrées PANDA | 248 définitions annoncées dans le commentaire du fichier | Oui, pour rattacher les définitions aux termes |
+| `vocabulary-definitions-i18n.js` | Traductions des définitions PANDA dans les langues de l'interface | Fichier de traductions présent | Oui, pour cartographier la couverture linguistique |
+
+## 2. Volumes et corrections importantes
+
+- Le corpus de vocabulaire de cours contient **603 termes distincts** (606 occurrences dans 18 journées).
+- La banque PANDA actuelle contient **20 entrées** structurées avec lecture et définitions multilingues.
+- Le tableau de vocabulaire thématique contient **109 lignes** ; **33 lignes n'ont pas de lecture renseignée**. Ces termes ne doivent pas être considérés comme prêts à être affichés dans le dictionnaire.
+- Les contenus N3 sont répartis entre 151 modèles générés et 107 questions manuelles.
+- La banque principale N2 comporte 200 questions ; le fichier supplémentaire contient 41 modèles répartis sur les huit chapitres. Le nombre de questions effectivement générées par ces modèles devra être confirmé à l'exécution avant de le présenter comme un total de questions.
+- Une estimation précédente de 129 termes thématiques exploitables n'est pas retenue : le comptage vérifiable du tableau vocabulaire est de 109 lignes. Le nombre de termes uniques après normalisation et déduplication reste à établir.
+
+## 3. Périmètre à examiner pour la sélection des mots complexes
+
+1. **N2** : énoncés et phrases des banques principale et supplémentaire, sans sélectionner les formes grammaticales elles-mêmes comme du vocabulaire.
+2. **N3** : énoncés des banques générée et manuelle.
+3. **Vocabulaire** : les 603 termes distincts de l'inventaire de cours et les mots rencontrés dans les phrases des 606 questions.
+4. **Thèmes** : les 109 lignes du tableau vocabulaire, après contrôle des lectures manquantes.
+5. **Activités dérivées** : les contenus repris dans les sessions mixtes, les révisions d'erreurs et les sessions sauvegardées doivent être rattachés à leur banque source, et non inventoriés une seconde fois.
+6. **Exclusion** : toutes les données de la section Kanji, y compris les listes, exemples, cartes et questions Kanji des sessions mixtes, sont hors périmètre.
+
+## 4. Critères de sélection proposés pour le dictionnaire
+
+Un terme est candidat s'il risque de bloquer la compréhension d'un apprenant N2/N3 : vocabulaire abstrait, administratif, professionnel, écrit ou peu fréquent ; composés en kanji difficiles à lire ; expressions lexicalisées ou verbes composés dont le sens n'est pas transparent.
+
+Ne sont pas candidats par défaut :
+- les mots courants de niveau débutant ;
+- les particules et formes grammaticales enseignées comme objectif de la question ;
+- les mots présents uniquement dans les choix de réponse lorsque leur mise en évidence risquerait de signaler la bonne réponse ;
+- les éléments de la section Kanji.
+
+Les termes doivent être conservés avec leur contexte d'origine. Une même graphie peut avoir plusieurs sens ou lectures : la définition ne doit donc pas être attribuée sans vérifier la phrase source.
+
+## 5. État de la phase 1
+
+**Sources recensées : oui.**  
+**Volumes de référence établis : oui, avec les réserves indiquées ci-dessus.**  
+**Liste finale des mots complexes validée : non.** Elle nécessite le dépouillement des phrases et la sélection contextuelle, avant toute création ou correction de définitions et de traductions.
+
+Aucune modification du comportement du site, du dictionnaire contextuel ou de la section Kanji n'est effectuée dans cette phase.
