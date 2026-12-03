@@ -838,6 +838,8 @@ test("personal progress and mistake notebook aggregate saved answers exactly onc
   expect(mistakes[0].sessions).toBe(1);
   await expect(page.locator("#mistake-notebook-error-count")).toHaveText("1");
 
+});
+
 test("personal mistake notebook retains errors beyond the former 40-session cap", async ({ page }) => {
   await prepare(page);
   const expected = await page.evaluate(() => {
