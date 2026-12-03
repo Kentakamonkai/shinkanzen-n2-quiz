@@ -479,3 +479,31 @@ test("all contextual dictionary terms are present in their Japanese source conte
   expect(audit.missingTerms).toEqual([]);
   expect(audit.missingReadings).toEqual([]);
 });
+
+
+test("contextual dictionary visual fit is verified for every locale on desktop and mobile", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#settings-open").click();
+  const languages = ["vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "fr", "en", "be"];
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 768 });
+    for (const language of languages) {
+      await page.locator("#settings-language-select").selectOption(language);
+      await page.evaluate(() => window.contextualDictionary.open("窓口"));
+      const dialog = page.locator(".context-dictionary-dialog");
+      await expect(dialog).toBeVisible();
+      const dialogBox = await dialog.boundingBox();
+      const definitionBox = await dialog.locator(".context-dictionary-definition").boundingBox();
+      expect(dialogBox, language + " dialog bounds").not.toBeNull();
+      expect(definitionBox, language + " definition bounds").not.toBeNull();
+      expect(dialogBox.x).toBeGreaterThanOrEqual(0);
+      expect(dialogBox.x + dialogBox.width).toBeLessThanOrEqual(width);
+      expect(definitionBox.width).toBeGreaterThan(0);
+      expect(definitionBox.height).toBeGreaterThan(0);
+      await assertNoHorizontalOverflow(page, "dictionary-" + language + "-" + width);
+      await screenshot(page, "dictionary-" + language + "-" + width);
+      await page.locator(".context-dictionary-close").click();
+      await expect(dialog).toBeHidden();
+    }
+  }
+});
