@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - "app.js"
+      - "**/*.js"
+      - "**/*.cjs"
+      - "package.json"
       - "n2-extra-questions.js"
       - "question-explanations.js"
       - "question-translations.js"
@@ -30,5 +33,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check syntax of every JavaScript file
+        run: node tests/check-syntax.cjs
       - name: Run N2 localization regression tests
         run: node --test tests/n2-localization.test.cjs
