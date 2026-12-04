@@ -32,12 +32,27 @@
     return (location.pathname || "/").replace(/[^a-zA-Z0-9/_-]/g, "").slice(0, 80) || "/";
   }
 
-  function fileName(value) {
+  function resourceLabel(value) {
     if (!value) return "";
+    const raw = String(value);
+    if (/^[a-zA-Z0-9._-]{1,80}$/.test(raw) && !raw.includes("/")) return raw;
     try {
-      const url = new URL(String(value || ""), location.href);
-      const parts = url.pathname.split("/").filter(Boolean);
-      return (parts[parts.length - 1] || url.hostname).replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 120);
+      const url = new URL(raw, location.href);
+      if (/\.supabase\.co$/i.test(url.hostname)) {
+        if (url.pathname.startsWith("/rest/v1/rpc/")) return "supabase-rpc";
+        if (url.pathname.startsWith("/rest/v1/")) return "supabase-rest";
+        if (url.pathname.startsWith("/auth/v1/")) return "supabase-auth";
+        if (url.pathname.startsWith("/functions/v1/")) return "supabase-function";
+        return "supabase-api";
+      }
+      if (url.origin === location.origin) {
+        const parts = url.pathname.split("/").filter(Boolean);
+        const name = parts[parts.length - 1] || "";
+        return /\.(js|css|html|json|svg|webmanifest)$/i.test(name)
+          ? name.replace(/[^a-zA-Z0-9._-]/g, "").slice(0, 120)
+          : "app-request";
+      }
+      return "external-resource";
     } catch (_) { return ""; }
   }
 
@@ -69,7 +84,7 @@
     const info = details || {};
     const name = String(errorName || "Error").replace(/[^a-zA-Z0-9 _.-]/g, "").slice(0, 60) || "Error";
     const page = activePage();
-    const resource = fileName(info.resource || "");
+    const resource = resourceLabel(info.resource || "");
     const status = Number.isInteger(Number(info.status)) && Number(info.status) >= 100 && Number(info.status) <= 599 ? Number(info.status) : null;
     const browser = browserInfo();
     const device = deviceInfo();
