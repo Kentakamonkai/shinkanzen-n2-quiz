@@ -1008,6 +1008,9 @@ test("avatar controls are localized, keyboard accessible and respect reduced mot
     await expect(dashboardAvatar).toHaveAttribute("title", /.+/);
   }
 
+  await page.locator("#global-home-btn").click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+
   await page.emulateMedia({ reducedMotion: "reduce" });
   await dashboardAvatar.click();
   const animationName = await dashboardAvatar.locator(".avatar-3d .avatar-emoji")
