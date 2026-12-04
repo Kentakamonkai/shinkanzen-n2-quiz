@@ -2,7 +2,10 @@
   "name": "shinkanzen-n2-quiz",
   "private": true,
   "scripts": {
-    "test:visual": "playwright test"
+    "test:visual": "playwright test",
+    "check:syntax": "node tests/check-syntax.cjs",
+    "test:unit": "node --test tests/n2-localization.test.cjs",
+    "test": "npm run check:syntax && npm run test:unit"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.0"
