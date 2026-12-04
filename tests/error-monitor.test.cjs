@@ -60,6 +60,10 @@ test("client error monitor stores sanitized metadata, not raw error content", ()
   assert.equal(afterSupabase[1].resource, "supabase-rest");
   assert.equal(JSON.stringify(afterSupabase).includes("9d2e6b4f"), false);
   assert.equal(JSON.stringify(afterSupabase).includes("nickname"), false);
+
+  window.errorMonitor.capture("javascript_error", "User phone 090-1234-5678");
+  const sanitizedName = JSON.parse(values.get("shinkanzen-client-errors-v1"))[2].error_name;
+  assert.equal(sanitizedName, "Error");
 });
 
 test("client error monitor rejects unknown event types", () => {
