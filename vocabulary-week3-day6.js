@@ -14,7 +14,7 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
       "小指"
     ],
     "answer": 0,
-    "hint": "つらい感情を表に出さないようにする表現を選ぶ。"
+    "hint": "指輪をはめることが多い、手の薬指を指す。"
   },
   {
     "id": "w3d6_002",
@@ -30,7 +30,7 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
       "薬指"
     ],
     "answer": 0,
-    "hint": "つらい感情を表に出さないようにする表現を選ぶ。"
+    "hint": "人差し指と薬指の間にある、手の中央の指。"
   },
   {
     "id": "w3d6_003",
