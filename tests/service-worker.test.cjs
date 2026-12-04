@@ -1,0 +1,49 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+test("service worker activation only deletes obsolete caches owned by this app", async () => {
+  const listeners = new Map();
+  const deleted = [];
+  const cacheNames = [
+    "akamonkai-study-pwa-v12",
+    "akamonkai-study-pwa-v13",
+    "unrelated-app-cache",
+    "workbox-precache-v2"
+  ];
+  const self = {
+    location: { origin: "https://study.example" },
+    addEventListener(name, callback) { listeners.set(name, callback); },
+    clients: { claim: async () => {} }
+  };
+  const caches = {
+    keys: async () => cacheNames,
+    delete: async name => { deleted.push(name); return true; }
+  };
+  const source = fs.readFileSync(path.join(__dirname, "..", "service-worker.js"), "utf8");
+  vm.runInNewContext(source, { self, caches, URL, Promise });
+
+  const activate = listeners.get("activate");
+  assert.equal(typeof activate, "function", "activation handler should be registered");
+  let activation;
+  activate({ waitUntil(promise) { activation = promise; } });
+  await activation;
+
+  assert.deepEqual(deleted, ["akamonkai-study-pwa-v12", "akamonkai-study-pwa-v13"]);
+  assert.ok(cacheNames.includes("unrelated-app-cache"));
+  assert.ok(cacheNames.includes("workbox-precache-v2"));
+});
+
+test("service worker precaches every local JavaScript dependency referenced by the page", () => {
+  const root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
+  const precache = new Set([...worker.matchAll(/"\.\/([^"]+)"/g)].map(match => match[1]));
+  const localScripts = [...html.matchAll(/<script[^>]+src=["']([^"'?#]+)(?:\?[^"']*)?["']/g)]
+    .map(match => match[1].replace(/^\.\//, ""))
+    .filter(source => !/^https?:/.test(source));
+  const missing = localScripts.filter(source => !precache.has(source));
+  assert.deepEqual(missing, [], "all local scripts must be available in the offline app shell");
+});

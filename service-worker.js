@@ -1,8 +1,18 @@
-const CACHE_NAME = "akamonkai-study-pwa-v13";
+const CACHE_PREFIX = "akamonkai-study-pwa-";
+const CACHE_NAME = "akamonkai-study-pwa-v14";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./update-manager.js",
+  "./n2-extra-questions.js",
+  "./n3-generated-explanations-i18n.js",
+  "./n3-prompt-translations-i18n.js",
+  "./n3-manual-prompt-translations-fr.js",
+  "./settings-sharing.js",
+  "./contextual-dictionary-data.js",
+  "./contextual-dictionary.js",
+  "./admin-design-lab.js",
+  "./live-localization.js",
   "./n2-extra-question-corrections.js",
   "./styles.css",
   "./data.js",
@@ -59,7 +69,7 @@ self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", event => {
   const request = event.request;
