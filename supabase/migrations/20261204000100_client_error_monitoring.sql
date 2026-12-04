@@ -87,6 +87,8 @@ begin
     raise exception 'Authentication required';
   end if;
 
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(v_user_id::text, 0));
+
   delete from private.client_error_rate_limits
   where window_start < now() - interval '30 minutes';
 
