@@ -976,6 +976,31 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#admin-question-reports")).toContainText("Option B");
 });
 
+test("settings share buttons trigger exactly one native action", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__clipboardWrites = [];
+    window.__shareCalls = 0;
+    Object.defineProperty(window, "isSecureContext", { configurable: true, value: true });
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async value => { window.__clipboardWrites.push(value); } }
+    });
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: async () => { window.__shareCalls += 1; }
+    });
+  });
+  await prepare(page);
+  await page.locator("#settings-open").click();
+
+  await page.locator("#settings-copy-link").click();
+  await expect.poll(() => page.evaluate(() => window.__clipboardWrites.length)).toBe(1);
+  await expect(page.locator("#settings-share-status")).toContainText("Lien copié");
+
+  await page.locator("#settings-share-native").click();
+  await expect.poll(() => page.evaluate(() => window.__shareCalls)).toBe(1);
+});
+
 test("primary back buttons return to the dashboard from every core study screen", async ({ page }) => {
   await prepare(page);
   const routes = [
