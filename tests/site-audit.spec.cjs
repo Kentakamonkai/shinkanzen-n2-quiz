@@ -89,6 +89,16 @@ test("N2 extra grammar corrections preserve the target forms and all 11 translat
   }
 });
 
+async function prepareFirstTime(page) {
+  await page.addInitScript(() => {
+    localStorage.setItem("shinkanzenN2Language", "fr");
+    localStorage.setItem("n2-experience-mode-v1", "personalized");
+    localStorage.removeItem("n2-player-profile-v1");
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-onboarding-intro")).toHaveClass(/active/, { timeout: 20_000 });
+}
+
 async function screenshot(page, name) {
   await page.screenshot({
     path: `artifacts/site-audit/${name}.png`,
@@ -961,6 +971,32 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#admin-question-reports")).toContainText("Audit prompt");
   await expect(page.locator("#admin-question-reports")).toContainText("Option A");
   await expect(page.locator("#admin-question-reports")).toContainText("Option B");
+});
+
+test("first-time player creation selects an avatar and persists the profile", async ({ page }) => {
+  await prepareFirstTime(page);
+  await page.locator("#onboarding-intro-next").click();
+  await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
+  await expect(page.locator("[data-avatar-id]")).toHaveCount(20);
+
+  const create = page.locator("#avatar-create-confirm");
+  await expect(create).toBeDisabled();
+  await page.locator("[data-avatar-id=\"5\"]").click();
+  await expect(page.locator("[data-avatar-id=\"5\"]")).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#onboarding-name").fill("Phase 3 QA");
+  await expect(create).toBeEnabled();
+  await create.click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("n2-player-profile-v1")));
+  expect(saved.name).toBe("Phase 3 QA");
+  expect(saved.avatarId).toBe(5);
+  expect(saved.setupComplete).toBe(true);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await expect(page.locator("#dashboard-avatar")).toBeVisible();
+  await expect(page.locator("#dashboard-avatar")).toHaveAttribute("aria-label", "Animer l’avatar du joueur");
 });
 
 test("avatar controls are localized, keyboard accessible and respect reduced motion", async ({ page }) => {
