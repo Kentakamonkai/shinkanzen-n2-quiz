@@ -2,6 +2,12 @@
 (() => {
   const data=window.N3_QUIZ_DATA;
   if(!data||!Array.isArray(data.questions))return;
+  const manualPromptTranslations=window.N3_MANUAL_PROMPT_TRANSLATIONS_FR||{};
+  data.questions.forEach(q=>{
+    if(q.source!=="manual")return;
+    const translation=manualPromptTranslations[q.id];
+    if(translation)q.promptTranslations={...(q.promptTranslations||{}),fr:translation};
+  });
   const promptI18n=window.N3_PROMPT_TRANSLATIONS_I18N;
   if(promptI18n?.block1){
     const locales=["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"];
