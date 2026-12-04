@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#23302d">
 <meta name="description" content="赤門会クラス向け・2026年12月9日期末テスト対策サイト。文法N2の復習ができます。">
+<meta name="app-version" content="20261204-phase4-telemetry1">
+<script src="./error-monitor.js?v=20261204-phase4-telemetry1"></script>
 <title>12月9日の期末テストの練習</title>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WERZH827WT"></script>
@@ -20,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261204-title-lab1">
+<link rel="stylesheet" href="styles.css?v=20261204-phase4-monitor1">
 </head>
 <body>
 <div class="grain"></div>
@@ -206,7 +208,7 @@
   <div id="admin-main-view">
   <div class="admin-toolbar"><span id="admin-last-updated">En attente des données…</span><div><button id="admin-lab-open" class="secondary-btn admin-lab-launch" type="button">✦ Laboratoire de design</button><button id="admin-refresh" class="secondary-btn" type="button">Actualiser</button><button id="admin-lock" class="secondary-btn" type="button">Verrouiller</button></div></div>
   <nav class="admin-menu" aria-label="Navigation de l'administration">
-    <a href="#admin-section-overview">Vue d'ensemble</a><a href="#admin-section-learning">Apprentissage</a><a href="#admin-section-reports">Retours & signalements</a><a href="#admin-section-users">Joueurs</a><a href="#admin-section-forms">Google Forms</a><a href="#admin-section-analytics">Google Analytics</a>
+    <a href="#admin-section-overview">Vue d'ensemble</a><a href="#admin-section-learning">Apprentissage</a><a href="#admin-section-reports">Retours & signalements</a><a href="#admin-section-errors">Erreurs techniques</a><a href="#admin-section-users">Joueurs</a><a href="#admin-section-forms">Google Forms</a><a href="#admin-section-analytics">Google Analytics</a>
   </nav>
   <section id="admin-section-overview" class="admin-overview-section"><h2 class="admin-section-title">Vue d'ensemble</h2><div id="admin-kpis" class="admin-kpis"></div></section>
   <details id="admin-section-learning" class="admin-panel admin-accordion" open><summary><span><small>01 · APPRENTISSAGE</small><strong>Activité et résultats pédagogiques</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content">
@@ -215,16 +217,17 @@
     <section class="admin-subpanel"><h3>Questions les plus problématiques</h3><p class="muted">Classement par nombre d'erreurs, puis par taux d'erreur.</p><div id="admin-weak-questions" class="admin-weak-questions"></div></section>
   </div></details>
   <details id="admin-section-reports" class="admin-panel admin-accordion"><summary><span><small>02 · RETOURS UTILISATEURS</small><strong>Signalements de problèmes</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content"><p class="muted">Signalements envoyés depuis les exercices du site, avec le contexte de la question et les informations nécessaires à sa correction.</p><div id="admin-question-reports" class="admin-question-reports"></div></div></details>
-  <details id="admin-section-users" class="admin-panel admin-accordion"><summary><span><small>03 · COMMUNAUTÉ</small><strong>Joueurs et activité récente</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content">
+  <details id="admin-section-errors" class="admin-panel admin-accordion"><summary><span><small>03 · SURVEILLANCE</small><strong>Erreurs techniques et alertes</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content"><p class="muted">Événements anonymisés des 7 derniers jours. Les messages bruts, piles d’appels, URL avec paramètres, pseudos et contenus des élèves ne sont pas collectés. Une alerte critique correspond à au moins 5 occurrences du même incident sur 15 minutes ; une alerte à partir de 2.</p><div id="admin-client-errors" class="admin-client-errors" aria-live="polite"><p>Chargement des incidents…</p></div></div></details>
+  <details id="admin-section-users" class="admin-panel admin-accordion"><summary><span><small>04 · COMMUNAUTÉ</small><strong>Joueurs et activité récente</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content">
     <section class="admin-subpanel"><h3>Audit des avatars</h3><p class="muted">Comparaison par identifiant et version du pack. Les anciens profils sans version sont classés « pack non vérifié » ; ils ne sont pas déclarés anciens sans preuve.</p><div id="admin-avatar-report" class="admin-usernames"></div></section>
     <section class="admin-subpanel"><h3>Comptes créés · pseudos</h3><p class="muted">Uniquement les pseudos enregistrés sur le site, sans e-mail ni identifiant.</p><div id="admin-usernames" class="admin-usernames"></div></section>
     <section class="admin-subpanel"><h3>Flux récent · réponses anonymisées</h3><p class="muted">Actualisation automatique toutes les 30 secondes. Aucun nom ni identifiant individuel.</p><div id="admin-recent-activity" class="admin-recent-activity"></div></section>
   </div></details>
-  <details id="admin-section-forms" class="admin-panel admin-accordion"><summary><span><small>04 · FORMULAIRES</small><strong>Réponses Google Forms</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content">
+  <details id="admin-section-forms" class="admin-panel admin-accordion"><summary><span><small>05 · FORMULAIRES</small><strong>Réponses Google Forms</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content">
     <div class="admin-integration-card"><div><span class="admin-integration-icon">✉</span><div><h3>Formulaire d'avis et de suggestions</h3><p class="muted">Accède aux réponses envoyées par les utilisateurs et à leur feuille Google Sheets associée.</p></div></div><div class="admin-integration-links"><a class="admin-external-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfS-4ObZ1SUjEytiJVGJdCp8PRtnJfkU8rn3FEqvkAHOM_7uw/edit#responses" target="_blank" rel="noopener noreferrer">Ouvrir Google Forms <span>↗</span></a><a class="admin-external-link" href="https://docs.google.com/spreadsheets/d/162Nw8wWZ0eNzZ5j6PYGwR8sbYmlInYi5Fx7a6Q_BR6I/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Ouvrir la feuille de réponses <span>↗</span></a></div></div>
     <p class="admin-integration-note">La feuille s'ouvre dans Google Sheets. Les réponses ne sont pas encore importées ni affichées directement dans cette page d'administration ; leur consultation nécessite un accès au document Google.</p>
   </div></details>
-  <details id="admin-section-analytics" class="admin-panel admin-accordion"><summary><span><small>05 · AUDIENCE</small><strong>Google Analytics 4</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content">
+  <details id="admin-section-analytics" class="admin-panel admin-accordion"><summary><span><small>06 · AUDIENCE</small><strong>Google Analytics 4</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content">
     <div class="admin-integration-card"><div><span class="admin-integration-icon">◷</span><div><h3>Flux de données · Kimatsu</h3><p class="muted">Google Analytics 4 · statistiques de fréquentation du site de révision.</p></div></div><a class="admin-external-link" href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener noreferrer">Ouvrir Google Analytics <span>↗</span></a></div>
     <dl class="admin-integration-metadata"><div><dt>Nom du flux</dt><dd>Kimatsu</dd></div><div><dt>URL du flux</dt><dd><a href="https://kentakamonkai.github.io/shinkanzen-n2-quiz/" target="_blank" rel="noopener noreferrer">kentakamonkai.github.io/shinkanzen-n2-quiz/</a></dd></div><div><dt>ID du flux</dt><dd>16437866904</dd></div><div><dt>ID de mesure</dt><dd><code>G-WERZH827WT</code></dd></div></dl>
     <p class="admin-integration-note">Le site envoie désormais ses événements au flux Kimatsu avec l'identifiant de mesure indiqué ci-dessus. Les métriques détaillées (visiteurs, sessions, pages consultées, pays, appareils, etc.) ne sont pas récupérées dans cette page statique : elles restent consultables dans Google Analytics. Aucune donnée de fréquentation n'est simulée ici.</p>
@@ -655,7 +658,7 @@
 <script src="n3-prompt-translations-i18n.js?v=20261203-n3-allblocks1"></script>
 <script src="n3-manual-prompt-translations-fr.js?v=20261204-n3-manual-prompts-fr1"></script>
 
-<script src="app.js?v=20261204-vocab-hints-syntax-fix2"></script>
+<script src="app.js?v=20261204-phase4-monitor1"></script>
 <script src="n3.js?v=20261204-manual-prompts-fr1"></script>
 <script src="n2.js?v=20261202-live-localization1"></script>
 <script src="kanji-study-data.js?v=20261203-report-es-translation1"></script>
@@ -669,7 +672,7 @@
 <script src="onboarding.js?v=20261204-onboarding-rollback1"></script>
 <script src="settings-sharing.js?v=20261203-settings-share1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="collective-sync.js?v=20261204-avatar-audit2"></script>
+<script src="collective-sync.js?v=20261204-phase4-monitor1"></script>
 <script src="collective-dashboard.js?v=20261130-localizationfix1"></script>
 <script src="theme-betsu-data.js?v=20261202-glossfix1"></script>
 <script src="contextual-dictionary-data.js?v=20261203-phase2-data1"></script>
@@ -677,11 +680,11 @@
 <script src="theme-betsu.js?v=20261202-live-localization1"></script>
 <script src="music-challenges.js?v=20261201-music1"></script>
 <script src="random-all-quiz.js?v=20261202-answer-audit1"></script>
-<script src="admin.js?v=20261204-avatar-audit3"></script>
+<script src="admin.js?v=20261204-phase4-monitor1"></script>
 <script src="admin-design-lab.js?v=20261204-title-lab1"></script>
-<script src="pwa.js?v=20261203-install-notice1"></script>
+<script src="pwa.js?v=20261204-phase4-monitor1"></script>
 <script src="study-companion.js?v=20261202-companion4"></script>
 <script src="live-localization.js?v=20261202-live-localization2"></script>
-<script src="update-manager.js?v=20261203-auto-update4"></script>
+<script src="update-manager.js?v=20261204-phase4-monitor1"></script>
 </body>
 </html>

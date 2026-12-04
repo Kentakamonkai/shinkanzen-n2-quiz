@@ -1,8 +1,9 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v14";
+const CACHE_NAME = "akamonkai-study-pwa-v15";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./error-monitor.js",
   "./update-manager.js",
   "./n2-extra-questions.js",
   "./n3-generated-explanations-i18n.js",
@@ -65,11 +66,18 @@ const APP_SHELL = [
   "./assets/panda-chibi-worried.svg",
   "./assets/app-icon.svg"
 ];
+function reportWorkerError(error, resource) {
+  const payload = { type: "akamonkai-sw-error", errorName: error && error.name ? String(error.name) : "ServiceWorkerError", resource: String(resource || "service-worker.js").split("?")[0].slice(0, 120) };
+  self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(clients => clients.forEach(client => client.postMessage(payload))).catch(() => {});
+}
+self.addEventListener("error", event => reportWorkerError(event.error, "service-worker.js"));
+self.addEventListener("unhandledrejection", event => reportWorkerError(event.reason, "service-worker.js"));
+
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()).catch(error => { reportWorkerError(error, "app-shell-cache"); throw error; }));
 });
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim()).catch(error => { reportWorkerError(error, "cache-activation"); throw error; }));
 });
 self.addEventListener("fetch", event => {
   const request = event.request;
@@ -80,8 +88,8 @@ self.addEventListener("fetch", event => {
     try {
       const response = await fetch(request);
       if (response && response.ok) {
-        const cache = await caches.open(CACHE_NAME);
-        cache.put(request, response.clone()).catch(() => {});
+        const cache = await caches.open(CACHE_NAME).catch(error => { reportWorkerError(error, "cache-open"); throw error; });
+        cache.put(request, response.clone()).catch(error => reportWorkerError(error, "cache-write"));
       }
       return response;
     } catch (error) {
