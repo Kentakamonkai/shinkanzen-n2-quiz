@@ -976,6 +976,27 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#admin-question-reports")).toContainText("Option B");
 });
 
+test("primary back buttons return to the dashboard from every core study screen", async ({ page }) => {
+  await prepare(page);
+  const routes = [
+    ["#dashboard-sessions-btn", "#screen-sessions", "#sessions-back"],
+    ["#dashboard-countdown-btn", "#screen-countdown", "#countdown-back"],
+    ["#dashboard-mistakes-btn", "#screen-mistakes", "#mistakes-back"],
+    ["#settings-open", "#screen-settings", "#settings-back"],
+    ["#dashboard-start", "#screen-n2-world", "#n2-world-back"],
+    ["#dashboard-n3-open", "#screen-n3-world", "#n3-world-back"],
+    ["#dashboard-vocabulary", "#screen-vocabulary", "#vocabulary-back"]
+  ];
+
+  for (const [openButton, screen, backButton] of routes) {
+    await page.locator(openButton).click();
+    await expect(page.locator(screen)).toHaveClass(/active/);
+    await expect(page.locator(backButton)).toBeVisible();
+    await page.locator(backButton).click();
+    await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+  }
+});
+
 test("first-time player creation selects an avatar and persists the profile", async ({ page }) => {
   await prepareFirstTime(page);
   await page.locator("#onboarding-intro-next").click();
