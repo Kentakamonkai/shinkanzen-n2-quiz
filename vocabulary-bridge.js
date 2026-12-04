@@ -87,7 +87,20 @@
     });
   };
   const restartLabels={vi:"Bắt đầu lại phiên","zh-CN":"重新开始本次练习","zh-TW":"重新開始本次練習",ko:"세션 다시 시작",es:"Reiniciar la sesión",it:"Ricomincia la sessione",ne:"सत्र फेरि सुरु गर्नुहोस्",my:"လေ့ကျင့်မှုကို ပြန်စပါ",fr:"Recommencer la session",en:"Restart session",be:"Пачаць сесію нанова"};
-  window.VOCABULARY_UI_LABELS=Object.fromEntries(Object.entries(labels).map(([language,l])=>[language,{subject:l.subject,choose:l.choose,restart:restartLabels[language]}]));
+  const categoryCopy={
+    vi:{all:"Tất cả các tuần",w1:"Chỉ tuần 1",w2:"Chỉ tuần 2",w3:"Chỉ tuần 3",w12:"Tuần 1 + 2",w23:"Tuần 2 + 3",custom:"Các ngày đã chọn"},
+    "zh-CN":{all:"全部周次",w1:"仅第1周",w2:"仅第2周",w3:"仅第3周",w12:"第1周＋第2周",w23:"第2周＋第3周",custom:"自选日期"},
+    "zh-TW":{all:"所有週次",w1:"僅第1週",w2:"僅第2週",w3:"僅第3週",w12:"第1週＋第2週",w23:"第2週＋第3週",custom:"自選日期"},
+    ko:{all:"전체 주차",w1:"1주차",w2:"2주차",w3:"3주차",w12:"1·2주차",w23:"2·3주차",custom:"선택한 날짜"},
+    es:{all:"Todas las semanas",w1:"Solo semana 1",w2:"Solo semana 2",w3:"Solo semana 3",w12:"Semanas 1 + 2",w23:"Semanas 2 + 3",custom:"Días seleccionados"},
+    it:{all:"Tutte le settimane",w1:"Solo settimana 1",w2:"Solo settimana 2",w3:"Solo settimana 3",w12:"Settimane 1 + 2",w23:"Settimane 2 + 3",custom:"Giorni selezionati"},
+    ne:{all:"सबै हप्ता",w1:"पहिलो हप्ता",w2:"दोस्रो हप्ता",w3:"तेस्रो हप्ता",w12:"पहिलो + दोस्रो हप्ता",w23:"दोस्रो + तेस्रो हप्ता",custom:"छानिएका दिन"},
+    my:{all:"အပတ်အားလုံး",w1:"ပထမအပတ်",w2:"ဒုတိယအပတ်",w3:"တတိယအပတ်",w12:"ပထမ + ဒုတိယအပတ်",w23:"ဒုတိယ + တတိယအပတ်",custom:"ရွေးထားသောရက်များ"},
+    fr:{all:"Toutes les semaines",w1:"Semaine 1 uniquement",w2:"Semaine 2 uniquement",w3:"Semaine 3 uniquement",w12:"Semaines 1 + 2",w23:"Semaines 2 + 3",custom:"Jours sélectionnés"},
+    en:{all:"All weeks",w1:"Week 1 only",w2:"Week 2 only",w3:"Week 3 only",w12:"Weeks 1 + 2",w23:"Weeks 2 + 3",custom:"Selected days"},
+    be:{all:"Усе тыдні",w1:"Толькі 1-ы тыдзень",w2:"Толькі 2-і тыдзень",w3:"Толькі 3-і тыдзень",w12:"1-ы + 2-і тыдні",w23:"2-і + 3-і тыдні",custom:"Выбраныя дні"}
+  };
+  window.VOCABULARY_UI_LABELS=Object.fromEntries(Object.entries(labels).map(([language,l])=>[language,{subject:l.subject,choose:l.choose,restart:restartLabels[language],categories:categoryCopy[language],week:ui[language].week,custom:categoryCopy[language].custom}]));
   document.getElementById("dashboard-vocabulary")?.addEventListener("click",()=>{
     window.ACTIVE_QUIZ_DATA=data;applyLabels();screen("vocabulary");
   });
