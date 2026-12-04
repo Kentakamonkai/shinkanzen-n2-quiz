@@ -99,6 +99,7 @@
       }
     } catch (error) {
       // Network failures are expected while offline; retry on the next interval or tab focus.
+      if (navigator.onLine) window.errorMonitor?.capture("pwa_update_error", error?.name || "UpdateCheckError", { resource: "index.html" });
       console.debug("[Update manager] Check skipped:", error.message);
     } finally {
       checking = false;
@@ -138,6 +139,7 @@
       }
     } catch (error) {
       if (status) status.textContent = text.failed;
+      if (navigator.onLine) window.errorMonitor?.capture("pwa_update_error", error?.name || "ManualUpdateCheckError", { resource: "index.html" });
       console.debug("[Update manager] Manual check skipped:", error.message);
     } finally {
       if (button) button.disabled = false;
