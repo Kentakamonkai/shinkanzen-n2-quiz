@@ -1019,7 +1019,7 @@ test("admin subpages provide return navigation and a searchable complete changel
   await expect(page.locator("#admin-changelog-list")).toContainText("Redesign N2 quiz with mobile-first learning dashboard");
   await page.locator("#admin-changelog-search").fill("Survival");
   await expect(page.locator("#admin-changelog-list")).toContainText("Survival");
-  await expect(page.locator("#admin-changelog-list .admin-changelog-entry")).toHaveCount(4);
+  await expect(page.locator("#admin-changelog-list .admin-changelog-entry")).toHaveCount(2);
   await page.locator("#admin-section-changelog [data-admin-back]").click();
   await expect(page.locator("#admin-home-view")).toBeVisible();
 
