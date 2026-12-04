@@ -52,6 +52,14 @@ test("client error monitor stores sanitized metadata, not raw error content", ()
   assert.equal("stack" in queue[0], false);
   assert.equal("message" in queue[0], false);
   assert.equal(JSON.stringify(queue).includes("private-value"), false);
+
+  window.errorMonitor.capture("supabase_sync_error", "HTTP500", {
+    resource: "https://project.supabase.co/rest/v1/player_profiles/9d2e6b4f?select=nickname"
+  });
+  const afterSupabase = JSON.parse(values.get("shinkanzen-client-errors-v1"));
+  assert.equal(afterSupabase[1].resource, "supabase-rest");
+  assert.equal(JSON.stringify(afterSupabase).includes("9d2e6b4f"), false);
+  assert.equal(JSON.stringify(afterSupabase).includes("nickname"), false);
 });
 
 test("client error monitor rejects unknown event types", () => {
