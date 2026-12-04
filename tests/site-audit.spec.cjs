@@ -963,3 +963,55 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#admin-question-reports")).toContainText("Option B");
 });
 
+test("avatar controls are localized, keyboard accessible and respect reduced motion", async ({ page }) => {
+  await prepare(page);
+  const dashboardAvatar = page.locator("#dashboard-avatar");
+  await expect(dashboardAvatar).toHaveAttribute("role", "button");
+  await expect(dashboardAvatar).toHaveAttribute("tabindex", "0");
+  await expect(dashboardAvatar).toHaveAttribute("aria-label", "Animer l’avatar du joueur");
+
+  await dashboardAvatar.click();
+  await expect.poll(() => dashboardAvatar.locator(".avatar-3d").getAttribute("class"))
+    .toContain("avatar-click-replay");
+
+  await dashboardAvatar.focus();
+  await page.keyboard.press("Enter");
+  await expect.poll(() => dashboardAvatar.locator(".avatar-3d").getAttribute("class"))
+    .toContain("avatar-click-replay");
+
+  await page.locator("#dashboard-profile-btn").click();
+  const profileAvatar = page.locator("#profile-avatar");
+  await expect(profileAvatar).toHaveAttribute("role", "button");
+  await profileAvatar.focus();
+  await page.keyboard.press("Space");
+  await expect.poll(() => profileAvatar.locator(".avatar-3d").getAttribute("class"))
+    .toContain("avatar-click-replay");
+
+  const labels = {
+    fr: "Animer l’avatar du joueur",
+    en: "Animate player avatar",
+    vi: "Tạo hoạt ảnh cho nhân vật",
+    "zh-CN": "播放玩家角色动画",
+    "zh-TW": "播放玩家角色動畫",
+    ko: "플레이어 캐릭터 애니메이션",
+    es: "Animar el avatar del jugador",
+    it: "Anima l'avatar del giocatore",
+    ne: "खेलाडीको अवतार चलाउनुहोस्",
+    my: "ကစားသမားရုပ်ပုံကို လှုပ်ရှားစေပါ",
+    be: "Анімаваць аватар гульца"
+  };
+  await page.locator("#settings-open").click();
+  for (const [language, label] of Object.entries(labels)) {
+    await page.locator("#settings-language-select").selectOption(language);
+    await expect(dashboardAvatar).toHaveAttribute("aria-label", label);
+    await expect(profileAvatar).toHaveAttribute("aria-label", label);
+    await expect(dashboardAvatar).toHaveAttribute("title", /.+/);
+  }
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await dashboardAvatar.click();
+  const animationName = await dashboardAvatar.locator(".avatar-3d .avatar-emoji")
+    .evaluate(element => getComputedStyle(element).animationName);
+  expect(animationName).toBe("none");
+});
+
