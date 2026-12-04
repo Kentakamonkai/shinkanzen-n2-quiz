@@ -709,16 +709,21 @@ test("automatic update manager is loaded and checks the published page without c
 });
 
 
-test("settings includes a manual site update control", async ({ page }) => {
+test("manual site update button checks the published version and reports its status", async ({ page }) => {
   await prepare(page);
   await page.locator("#settings-open").click();
   await expect(page.locator("#screen-settings")).toHaveClass(/active/);
-  await expect(page.locator("#settings-update-btn")).toBeVisible();
-  await expect(page.locator("#settings-update-status")).toHaveAttribute("aria-live", "polite");
+  const updateButton = page.locator("#settings-update-btn");
+  const status = page.locator("#settings-update-status");
+  await expect(updateButton).toBeVisible();
+  await expect(status).toHaveAttribute("aria-live", "polite");
   const updateManagerLoaded = await page.evaluate(() =>
     [...document.scripts].some(script => script.src.includes("update-manager.js"))
   );
   expect(updateManagerLoaded).toBe(true);
+
+  await updateButton.click();
+  await expect(status).toContainText("Le site est à jour.", { timeout: 15_000 });
 });
 
 
