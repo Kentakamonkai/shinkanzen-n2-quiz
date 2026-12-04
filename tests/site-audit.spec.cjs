@@ -981,6 +981,78 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#admin-question-reports")).toContainText("Option B");
 });
 
+test("admin login rejects an incorrect code, refreshes on demand and locks cleanly", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.__adminRefreshCalls = 0;
+    const rows = async () => [];
+    window.collectiveSync = {
+      getOverview: async () => { window.__adminRefreshCalls += 1; return { participants: 2, total_answers: 4, correct_answers: 3, completed_sessions: 1 }; },
+      getWeakPoints: rows,
+      getSubjectStats: rows,
+      getDailyStats: rows,
+      getRecentActivity: rows,
+      getPlayerStats: rows,
+      getQuestionReports: rows
+    };
+  });
+
+  await page.locator("#admin-open").click();
+  await expect(page.locator("#screen-admin")).toHaveClass(/active/);
+  await page.locator("#admin-password").fill("0000");
+  await page.locator("#admin-login-form button[type=submit]").click();
+  await expect(page.locator("#admin-login-error")).toHaveText("Mot de passe incorrect.");
+  await expect(page.locator("#admin-dashboard")).toHaveClass(/hidden/);
+  expect(await page.evaluate(() => window.__adminRefreshCalls)).toBe(0);
+
+  await page.locator("#admin-password").fill("0705");
+  await page.locator("#admin-login-form button[type=submit]").click();
+  await expect(page.locator("#admin-dashboard")).not.toHaveClass(/hidden/);
+  await expect(page.locator("#admin-last-updated")).toContainText("Mis à jour");
+  expect(await page.evaluate(() => window.__adminRefreshCalls)).toBe(1);
+
+  await page.locator("#admin-refresh").click();
+  await expect.poll(() => page.evaluate(() => window.__adminRefreshCalls)).toBe(2);
+  await page.locator("#admin-lock").click();
+  await expect(page.locator("#admin-dashboard")).toHaveClass(/hidden/);
+  await expect(page.locator("#admin-login-panel")).not.toHaveClass(/hidden/);
+  await expect(page.locator("#admin-password")).toHaveValue("");
+  await page.locator("#admin-back").click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+});
+
+test("admin design lab favorites persist and its back button restores the dashboard", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    const rows = async () => [];
+    window.collectiveSync = {
+      getOverview: async () => ({}), getWeakPoints: rows, getSubjectStats: rows,
+      getDailyStats: rows, getRecentActivity: rows, getPlayerStats: rows, getQuestionReports: rows
+    };
+  });
+  await page.locator("#admin-open").click();
+  await page.locator("#admin-password").fill("0705");
+  await page.locator("#admin-login-form button[type=submit]").click();
+  await expect(page.locator("#admin-dashboard")).not.toHaveClass(/hidden/);
+
+  await page.locator("#admin-lab-open").click();
+  await expect(page.locator("#admin-main-view")).toHaveClass(/hidden/);
+  await expect(page.locator("#admin-lab-view")).not.toHaveClass(/hidden/);
+  const favorite = page.locator("#admin-player-card-experiments [data-favorite]").first();
+  const favoriteId = await favorite.getAttribute("data-favorite");
+  await favorite.click();
+  await expect(favorite).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("kimatsu-design-lab-favorites-v1") || "[]"))).toContain(favoriteId);
+
+  await page.locator("#admin-lab-back").click();
+  await expect(page.locator("#admin-main-view")).not.toHaveClass(/hidden/);
+  await page.locator("#admin-lab-open").click();
+  await expect(page.locator(`#admin-player-card-experiments [data-favorite="${favoriteId}"]`)).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#admin-lab-back").click();
+  await page.locator("#admin-back").click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+});
+
 test("PWA install button invokes the browser install prompt once", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
