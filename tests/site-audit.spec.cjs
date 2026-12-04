@@ -1016,6 +1016,7 @@ test("admin subpages provide return navigation and a searchable complete changel
   await expect(page.locator("#admin-section-changelog")).toBeVisible();
   await expect(page.locator("#admin-changelog-count")).toHaveText("60 / 60 mises à jour documentées");
   await expect(page.locator("#admin-changelog-list .admin-changelog-entry")).toHaveCount(60);
+  await expect(page.locator('#admin-changelog-list a[href$="/pull/61"]')).toHaveCount(1);
   await expect(page.locator("#admin-changelog-list")).toContainText("Redesign N2 quiz with mobile-first learning dashboard");
   await page.locator("#admin-changelog-search").fill("Survival");
   await expect(page.locator("#admin-changelog-list")).toContainText("Survival");
