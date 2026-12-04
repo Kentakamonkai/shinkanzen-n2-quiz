@@ -23,13 +23,14 @@ This document describes the current repository checks. A checked-in test is evid
 - [x] Browser audit checks JavaScript boot errors, failed local assets, navigation, player persistence, settings, PWA installation/update controls, offline collective outbox behavior, mistake aggregation, admin interactions, and design-lab persistence.
 - [x] Browser audit checks contextual dictionary content, locale rendering, overlap handling, focus restoration, and mobile/desktop fit.
 - [x] Browser tests verify that Playwright sessions do not send requests to the configured Supabase project.
-- [ ] Phase 5 adds a static regression check that every local script referenced by `index.html` exists and is included in the Service Worker app-shell cache.
+- [x] Static regression checks verify every local script referenced by `index.html` exists and is included in the Service Worker app-shell cache.
 
 ### GitHub Actions
 
 - `.github/workflows/required-quality-gate.yml`: syntax + unit tests + full Playwright audit.
 - `.github/workflows/site-visual-audit.yml`: full browser, responsive, and visual audit.
 - `.github/workflows/n2-localization.yml`: syntax and N2 localization regression.
+- `.github/workflows/post-deploy-smoke.yml`: after GitHub Pages deployment, compares the public `app-version` marker with the source commit and checks core assets return HTTP 200; can also be run manually.
 
 ## Module inventory
 
@@ -50,7 +51,7 @@ This document describes the current repository checks. A checked-in test is evid
 
 ## Manual / external verification still required
 
-- [ ] Verify the deployed GitHub Pages commit matches the intended `main` commit after merge.
+- [x] Automated post-deployment smoke test compares the published `app-version` marker against the source commit and checks core assets; GitHub deployment metadata and real-device rendering still require separate review.
 - [ ] Open the public site in desktop Chrome and a real mobile browser; verify dashboard, N2, N3, vocabulary, テーマ別, 漢字, and result/history screens.
 - [ ] Install and launch the PWA on a real Android device and verify update behavior across an app-shell version change.
 - [ ] Confirm Supabase production policies and migrations independently in the intended project before changing backend configuration.
