@@ -127,6 +127,6 @@
     show(/iPhone|iPad|iPod/i.test(navigator.userAgent) ? c.ios : /Android/i.test(navigator.userAgent) ? c.android : c.other);
   });
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => console.warn("[PWA] Service worker registration failed", error)));
+    window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => { window.errorMonitor?.capture("pwa_update_error", error?.name || "ServiceWorkerRegistrationError", { resource: "service-worker.js" }); console.warn("[PWA] Service worker registration failed", error); }));
   }
 })();
