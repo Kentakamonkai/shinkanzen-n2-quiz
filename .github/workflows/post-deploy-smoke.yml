@@ -1,6 +1,7 @@
 name: Post-deployment public smoke test
 
 on:
+  deployment_status:
   workflow_run:
     workflows: ["pages build and deployment"]
     types: [completed]
@@ -11,19 +12,20 @@ permissions:
   contents: read
 
 concurrency:
-  group: public-smoke-${{ github.event.workflow_run.head_sha || github.sha }}
+  group: public-smoke-${{ github.event.workflow_run.head_sha || github.event.deployment.sha || github.sha }}
   cancel-in-progress: true
 
 jobs:
   public-smoke:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     name: Verify deployed Pages version and core assets
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Confirm Pages deployment succeeded
-        if: github.event_name == 'workflow_run'
+      - name: Confirm deployment succeeded
+        if: github.event_name == 'workflow_run' || github.event_name == 'deployment_status'
         env:
-          DEPLOYMENT_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          DEPLOYMENT_CONCLUSION: ${{ github.event.workflow_run.conclusion || github.event.deployment_status.state }}
         run: |
           if [ "$DEPLOYMENT_CONCLUSION" != "success" ]; then
             echo "::error::GitHub Pages deployment concluded with $DEPLOYMENT_CONCLUSION"
@@ -33,7 +35,7 @@ jobs:
       - name: Check out the source commit being verified
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ github.event.workflow_run.head_sha || github.event.deployment.sha || github.sha }}
 
       - name: Compare deployed app version with source
         env:
