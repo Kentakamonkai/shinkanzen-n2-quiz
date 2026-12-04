@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - name: Check syntax of every JavaScript file
         run: node tests/check-syntax.cjs
       - name: Run N2 localization regression tests
