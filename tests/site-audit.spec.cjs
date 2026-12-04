@@ -1288,6 +1288,7 @@ test("saved session details, resume and delete controls stay functional", async 
       modeLabel: "Classique",
       experienceMode: "classic",
       order: [0],
+      index: 0,
       answers: {},
       fifties: 0,
       usedFifty: {}
