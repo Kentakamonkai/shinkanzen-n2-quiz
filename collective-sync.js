@@ -21,6 +21,8 @@
       getPlayerNicknames: noData,
       getPlayerStats: noData,
       reportQuestion: async () => false,
+      reportClientError: async () => false,
+      getAdminClientErrors: noData,
       getQuestionReports: noData,
       invokePush: async () => false
     };
@@ -66,6 +68,7 @@
       return created.data.session;
     })().catch(function (error) {
       identityPromise = null;
+      window.errorMonitor?.capture("supabase_sync_error", error?.name || "AuthError");
       throw error;
     });
     return identityPromise;
@@ -141,6 +144,7 @@
           writeOutbox(latest.filter(item => item.id !== task.id));
           retryDelay = 2000;
         } catch (error) {
+          window.errorMonitor?.capture("supabase_sync_error", error?.name || "SyncError");
           console.warn("[Collective sync] Queued event will be retried.", task.type, error);
           scheduleFlush(retryDelay);
           retryDelay = Math.min(MAX_RETRY_MS, retryDelay * 2);
@@ -220,10 +224,30 @@
       lastAvatarCatalogVersion = catalogVersion;
       return true;
     } catch (error) {
+      window.errorMonitor?.capture("player_profile_error", error?.name || "ProfileSyncError");
       console.warn("[Collective sync] Player profile was not synced.", error);
       return false;
     }
   }
+  async function reportClientError(payload) {
+    try {
+      await ensureIdentity();
+      const response = await getClient().rpc("record_client_error", { p_event: payload });
+      if (response.error) throw response.error;
+      return response.data === true;
+    } catch (error) {
+      console.warn("[Client error monitor] Event could not be submitted.", error?.name || "MonitoringError");
+      return false;
+    }
+  }
+
+  async function getAdminClientErrors(adminCode) {
+    await ensureIdentity();
+    const response = await getClient().rpc("get_admin_client_errors", { p_admin_code: String(adminCode || "") });
+    if (response.error) throw response.error;
+    return Array.isArray(response.data) ? response.data : [];
+  }
+
   async function getPlayerAvatars(adminCode) {
     await ensureIdentity();
     const response = await getClient().rpc("get_admin_player_avatars", { p_admin_code: String(adminCode || "") });
@@ -305,6 +329,7 @@
       scheduleFlush(0);
       return true;
     }).catch(function (error) {
+      window.errorMonitor?.capture("supabase_sync_error", error?.name || "AuthError");
       console.warn("[Collective sync] Connection unavailable; local study still works.", error);
       return false;
     }),
@@ -322,6 +347,8 @@
     getPlayerStats,
     getPlayerAvatars,
     reportQuestion,
+    reportClientError,
+    getAdminClientErrors,
     getQuestionReports,
     invokePush: async function (action, payload) {
       await ensureIdentity();
