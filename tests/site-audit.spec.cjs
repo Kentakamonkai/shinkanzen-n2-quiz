@@ -991,7 +991,7 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await page.locator("#admin-section-users [data-admin-back]").click();
 
   await page.locator('[data-admin-open="reports"]').click();
-  await page.locator("#admin-section-reports details > summary").click();
+  await page.locator("#admin-section-reports > details > summary").click();
   await page.locator("#admin-question-reports details summary").first().click();
   await expect(page.locator("#admin-question-reports")).toContainText("Audit report detail");
   await expect(page.locator("#admin-question-reports")).toContainText("Audit prompt");
