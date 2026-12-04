@@ -976,6 +976,21 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#admin-question-reports")).toContainText("Option B");
 });
 
+test("PWA install button invokes the browser install prompt once", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.__pwaInstallPromptCalls = 0;
+    const event = new Event("beforeinstallprompt", { cancelable: true });
+    event.prompt = async () => { window.__pwaInstallPromptCalls += 1; };
+    event.userChoice = Promise.resolve({ outcome: "accepted" });
+    window.dispatchEvent(event);
+  });
+
+  await page.locator("#pwa-install-btn").click();
+  await expect.poll(() => page.evaluate(() => window.__pwaInstallPromptCalls)).toBe(1);
+  await expect(page.locator("#pwa-install-help")).toContainText("L’application est installée");
+});
+
 test("settings share buttons trigger exactly one native action", async ({ page }) => {
   await page.addInitScript(() => {
     window.__clipboardWrites = [];
