@@ -1038,6 +1038,8 @@ test("admin design lab favorites persist and its back button restores the dashbo
   await page.locator("#admin-lab-open").click();
   await expect(page.locator("#admin-main-view")).toHaveClass(/hidden/);
   await expect(page.locator("#admin-lab-view")).not.toHaveClass(/hidden/);
+  await expect(page.locator(".admin-lab-categories button")).toHaveCount(0);
+  await expect(page.locator(".admin-lab-category")).toHaveAttribute("aria-current", "page");
   const favorite = page.locator("#admin-player-card-experiments [data-favorite]").first();
   const favoriteId = await favorite.getAttribute("data-favorite");
   await favorite.click();
