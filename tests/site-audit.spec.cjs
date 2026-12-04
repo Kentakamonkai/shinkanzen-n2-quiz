@@ -93,7 +93,10 @@ async function prepareFirstTime(page) {
   await page.addInitScript(() => {
     localStorage.setItem("shinkanzenN2Language", "fr");
     localStorage.setItem("n2-experience-mode-v1", "personalized");
-    localStorage.removeItem("n2-player-profile-v1");
+    if (!sessionStorage.getItem("n2-first-time-setup-seeded")) {
+      localStorage.removeItem("n2-player-profile-v1");
+      sessionStorage.setItem("n2-first-time-setup-seeded", "true");
+    }
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-onboarding-intro")).toHaveClass(/active/, { timeout: 20_000 });
