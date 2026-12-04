@@ -11,16 +11,18 @@ async function prepare(page) {
   await page.addInitScript(() => {
     localStorage.setItem("shinkanzenN2Language", "fr");
     localStorage.setItem("n2-experience-mode-v1", "personalized");
-    localStorage.setItem("n2-player-profile-v1", JSON.stringify({
-      name: "Audit Playwright",
-      avatarId: 4,
-      xp: 0,
-      xpByDay: {},
-      completed: [],
-      earned: [],
-      title: "Débutant",
-      setupComplete: true
-    }));
+    if (!localStorage.getItem("n2-player-profile-v1")) {
+      localStorage.setItem("n2-player-profile-v1", JSON.stringify({
+        name: "Audit Playwright",
+        avatarId: 4,
+        xp: 0,
+        xpByDay: {},
+        completed: [],
+        earned: [],
+        title: "Débutant",
+        setupComplete: true
+      }));
+    }
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
