@@ -654,6 +654,27 @@ test("contextual dictionary visual fit is verified for every locale on desktop a
 });
 
 
+test("player nickname and avatar survive settings changes and a full reload", async ({ page }) => {
+  await prepare(page);
+  const before = await page.evaluate(() => JSON.parse(localStorage.getItem("n2-player-profile-v1") || "{}"));
+  await page.locator("#settings-open").click();
+  await page.locator("#settings-name-input").fill("PWA Player Persisted");
+  await page.locator("#settings-save-profile").click();
+  await expect(page.locator("#dashboard-greeting")).toContainText("PWA Player Persisted");
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("n2-player-profile-v1") || "{}"));
+  expect(saved.name).toBe("PWA Player Persisted");
+  expect(saved.avatarId).toBe(before.avatarId);
+  expect(saved.setupComplete).toBe(true);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await expect(page.locator("#dashboard-greeting")).toContainText("PWA Player Persisted");
+  await page.locator("#dashboard-profile-btn").click();
+  await expect(page.locator("#profile-name")).toHaveText("PWA Player Persisted");
+  const avatar = await page.locator("#profile-avatar .avatar-emoji").textContent();
+  expect(avatar).toBeTruthy();
+});
+
 test("automatic update manager is loaded and checks the published page without cache", async ({ page }) => {
   const updateChecks = [];
   page.on("request", request => {
