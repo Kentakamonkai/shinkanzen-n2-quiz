@@ -563,7 +563,28 @@ function renderDecemberExamMessage(){
  const copy={fr:["Aujourd’hui, c’est le grand jour.","Respire, fais confiance à tout le travail accompli et donne le meilleur de toi-même. 頑張って！"],en:["Today is the day.","Take a breath, trust the work you’ve put in, and give it your best. 頑張って！"],vi:["Hôm nay là ngày quan trọng!","Hãy bình tĩnh, tin vào những nỗ lực của mình và cố gắng hết sức nhé. 頑張って！"],"zh-CN":["今天就是考试日！","深呼吸，相信自己一直以来的努力，发挥出最好的水平。頑張って！"],"zh-TW":["今天就是考試日！","深呼吸，相信自己一路以來的努力，盡力發揮吧。頑張って！"],ko:["오늘은 시험 당일!","심호흡하고 지금까지의 노력을 믿으며 최선을 다하세요. 頑張って！"],es:["Hoy es el gran día.","Respira, confía en todo el trabajo que has hecho y da lo mejor de ti. 頑張って！"],it:["Oggi è il grande giorno.","Respira, fidati del lavoro che hai fatto e dai il meglio di te. 頑張って！"],ne:["आज ठूलो दिन हो!","शान्त रहनुहोस्, अहिलेसम्म गरेको मेहनतमा विश्वास गर्नुहोस् र आफ्नो उत्कृष्ट प्रयास गर्नुहोस्। 頑張って！"],my:["ဒီနေ့က အရေးကြီးတဲ့နေ့ပါ!","အသက်ကိုဖြည်းဖြည်းရှူပြီး ကြိုးစားထားသမျှကို ယုံကြည်ကာ အကောင်းဆုံးလုပ်ဆောင်ပါ။ 頑張って！"],be:["Сёння важны дзень!","Зрабі глыбокі ўдых, павер у сваю працу і пакажы ўсё, на што здольны. 頑張って！"]};
  const text=copy[state.lang]||copy.en;$("december-exam-title").textContent=text[0];$("december-exam-copy").textContent=text[1];
 }
-function renderSmartReviewStatus(){const repeated=collectMistakeNotebook(false).filter(item=>item.count>=2),ready=repeated.length>=3;const lock=$("smart-lock"),desc=$("smart-mode-description"),status=$("dashboard-smart-status");document.querySelectorAll("[data-mode=smart]").forEach(button=>{button.classList.toggle("is-locked",!ready);button.setAttribute("aria-disabled",String(!ready));});if(lock)lock.textContent=ready?"›":"🔒";if(desc)desc.textContent=ready?"25 questions ciblées sur tes thèmes les plus ratés.":"Débloqué après 3 notions ratées au moins deux fois chacune.";if(status)status.textContent=ready?repeated.length+" notions récurrentes à retravailler":"Verrouillé · 3 notions récurrentes requises.";}
+const SMART_REVIEW_COPY={
+ fr:{ready:"25 questions ciblées sur tes thèmes les plus ratés.",locked:"Débloqué après 3 notions ratées au moins deux fois chacune.",count:"notions récurrentes à retravailler",status:"Verrouillé · 3 notions récurrentes requises."},
+ en:{ready:"25 questions focused on your most frequently missed topics.",locked:"Unlock after missing at least 3 topics twice each.",count:"recurring topics to review",status:"Locked · 3 recurring topics required."},
+ vi:{ready:"25 câu hỏi tập trung vào những chủ điểm bạn thường trả lời sai nhất.",locked:"Mở khóa sau khi bạn trả lời sai ít nhất 3 chủ điểm, mỗi chủ điểm từ 2 lần trở lên.",count:"chủ điểm lặp lại cần ôn tập",status:"Đã khóa · Cần có 3 chủ điểm sai lặp lại."},
+ "zh-CN":{ready:"25道题，重点练习你最常答错的知识点。",locked:"至少有3个知识点各答错2次后即可解锁。",count:"个反复出错、需要复习的知识点",status:"已锁定 · 需要3个反复出错的知识点。"},
+ "zh-TW":{ready:"25題，重點練習你最常答錯的知識點。",locked:"至少有3個知識點各答錯2次後即可解鎖。",count:"個反覆答錯、需要複習的知識點",status:"已鎖定 · 需要3個反覆答錯的知識點。"},
+ ko:{ready:"가장 자주 틀린 주제를 집중적으로 연습하는 25문제입니다.",locked:"주제 3개 이상을 각각 2회 이상 틀리면 잠금이 해제됩니다.",count:"개의 반복 오답 주제를 복습할 수 있습니다",status:"잠김 · 반복 오답 주제 3개가 필요합니다."},
+ es:{ready:"25 preguntas centradas en los temas que más sueles fallar.",locked:"Se desbloquea al fallar al menos 3 temas dos veces cada uno.",count:"temas recurrentes para repasar",status:"Bloqueado · Se necesitan 3 temas con errores recurrentes."},
+ it:{ready:"25 domande mirate sugli argomenti che sbagli più spesso.",locked:"Si sblocca dopo aver sbagliato almeno 3 argomenti per 2 volte ciascuno.",count:"argomenti ricorrenti da ripassare",status:"Bloccato · Servono 3 argomenti con errori ricorrenti."},
+ ne:{ready:"तपाईंले सबैभन्दा धेरै गल्ती गरेका विषयमा केन्द्रित २५ प्रश्न।",locked:"कम्तीमा ३ वटा विषयमा प्रत्येकमा २ पटक गल्ती गरेपछि खुल्छ।",count:"पुनरावृत्ति भएका विषयहरू दोहोर्‍याउन बाँकी छन्",status:"बन्द छ · ३ वटा दोहोरिएका गल्ती भएका विषय आवश्यक छन्।"},
+ my:{ready:"မကြာခဏ မှားလေ့ရှိသော အကြောင်းအရာများကို အဓိကထားသည့် မေးခွန်း ၂၅ ခု။",locked:"အကြောင်းအရာ အနည်းဆုံး ၃ ခုစီတွင် ၂ ကြိမ်စီ မှားပြီးနောက် ဖွင့်နိုင်ပါမည်။",count:"ထပ်ခါတလဲလဲ မှားသော အကြောင်းအရာများကို ပြန်လည်လေ့ကျင့်ရန်",status:"လော့ခ်ချထားသည် · ထပ်ခါတလဲလဲ မှားသော အကြောင်းအရာ ၃ ခု လိုအပ်သည်။"},
+ be:{ready:"25 пытанняў па тэмах, у якіх ты часцей за ўсё памыляешся.",locked:"Адкрыецца пасля двух памылак у кожнай з як мінімум 3 тэм.",count:"тэм з паўторнымі памылкамі для паўтарэння",status:"Заблакавана · Патрэбныя 3 тэмы з паўторнымі памылкамі."}
+};
+function renderSmartReviewStatus(){
+ const repeated=collectMistakeNotebook(false).filter(item=>item.count>=2),ready=repeated.length>=3;
+ const copy=SMART_REVIEW_COPY[state.lang]||SMART_REVIEW_COPY.en;
+ const lock=$("smart-lock"),desc=$("smart-mode-description"),status=$("dashboard-smart-status");
+ document.querySelectorAll("[data-mode=smart]").forEach(button=>{button.classList.toggle("is-locked",!ready);button.setAttribute("aria-disabled",String(!ready));});
+ if(lock)lock.textContent=ready?"›":"🔒";
+ if(desc)desc.textContent=ready?copy.ready:copy.locked;
+ if(status)status.textContent=ready?repeated.length+" "+copy.count:copy.status;
+}
 function renderTraining(){renderSmartReviewStatus();}
 function sessionQuizBank(session){
  if(String(session.subjectId||"").startsWith("theme-betsu-"))return {questions:Array.isArray(session.themeQuestionBank)?session.themeQuestionBank:[]};
@@ -1181,7 +1202,7 @@ function startSession(mode="classic",customOrder=null,customSize=null){
   stopBossClock();
   const bank=window.ACTIVE_QUIZ_DATA||DATA;
   if(bank===DATA&&(!Array.isArray(bank.questions)||bank.questions.length<100)){alert(t("questionBankError"));return;}
-  if(bank!==DATA&&!bank.questions.length){alert("Aucune question de vocabulaire disponible.");return;}
+  if(bank!==DATA&&!bank.questions.length){alert(t("questionBankError"));return;}
   const isVocabulary=bank===window.VOCABULARY_QUIZ_DATA;
   const isRandomAll=!!bank._randomAll;
   const isBossMixed=mode==="boss"||bank===BOSS_QUIZ_DATA;
