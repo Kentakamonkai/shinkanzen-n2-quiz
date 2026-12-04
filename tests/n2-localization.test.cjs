@@ -190,7 +190,7 @@ test("Taiwan Traditional Chinese uses OpenCC phrase conversion with an offline f
   assert.ok(explanationSource.includes('Converter({from:"cn",to:"twp"})'));
   assert.ok(explanationSource.includes("N2_TO_TRAD[ch]||ch"));
   assert.equal(Object.keys(explanationWindow.N2_QUESTION_EXPLANATIONS["zh-TW"]).length, 41);
-  assert.match(serviceWorkerSource, /const CACHE_NAME\\s*=\\s*"akamonkai-study-pwa-v\\d+"/);
+  assert.match(serviceWorkerSource, /const CACHE_NAME\s*=\s*"akamonkai-study-pwa-v\d+"/);
 });
 
 test("chapter 4 wording and translations preserve the intended grammar meanings", () => {
