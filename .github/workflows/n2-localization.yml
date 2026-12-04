@@ -17,6 +17,9 @@ on:
   pull_request:
     paths:
       - "app.js"
+      - "**/*.js"
+      - "**/*.cjs"
+      - "package.json"
       - "n2-extra-questions.js"
       - "question-explanations.js"
       - "question-translations.js"
