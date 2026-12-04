@@ -1,0 +1,118 @@
+name: Emergency rollback PR
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_sha:
+        description: Full 40-character commit SHA on main to revert
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: emergency-rollback-main
+  cancel-in-progress: false
+
+jobs:
+  prepare-rollback:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out main history
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Validate target and create revert commit
+        id: revert
+        env:
+          TARGET_SHA: ${{ inputs.target_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$TARGET_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            echo "::error::Enter the full 40-character commit SHA."
+            exit 1
+          fi
+
+          git fetch origin main
+          git checkout -B main origin/main
+          TARGET_SHA="$(printf '%s' "$TARGET_SHA" | tr '[:upper:]' '[:lower:]')"
+          if ! git cat-file -e "${TARGET_SHA}^{commit}"; then
+            echo "::error::The target SHA is not a commit available in this repository."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "$TARGET_SHA" origin/main; then
+            echo "::error::The target commit is not an ancestor of current main."
+            exit 1
+          fi
+          if [[ "$TARGET_SHA" == "$(git rev-parse HEAD)" ]]; then
+            echo "::error::Cannot revert the current main tip through this workflow."
+            exit 1
+          fi
+
+          branch="rollback-${TARGET_SHA:0:12}-${GITHUB_RUN_ID}"
+          git switch -c "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          read -r -a commit_parts <<< "$(git rev-list --parents -n 1 "$TARGET_SHA")"
+          if (( ${#commit_parts[@]} > 2 )); then
+            git revert --no-edit -m 1 "$TARGET_SHA"
+          else
+            git revert --no-edit "$TARGET_SHA"
+          fi
+
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "target_sha=$TARGET_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Install dependencies and run regression tests
+        run: |
+          npm install
+          npm test
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run full browser and responsive audit
+        run: npm run test:visual
+
+      - name: Push rollback branch
+        env:
+          BRANCH: ${{ steps.revert.outputs.branch }}
+        run: git push --set-upstream origin "$BRANCH"
+
+      - name: Open draft rollback pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.revert.outputs.branch }}
+          TARGET_SHA: ${{ steps.revert.outputs.target_sha }}
+        run: |
+          set -euo pipefail
+          gh pr create \
+            --repo "$GITHUB_REPOSITORY" \
+            --base main \
+            --head "$BRANCH" \
+            --draft \
+            --title "Emergency rollback: ${TARGET_SHA:0:12}" \
+            --body "This draft PR reverts commit `$TARGET_SHA` from main.\n\nThe rollback workflow ran `npm test` and the full Playwright browser/responsive audit against the reverted tree before opening this PR. It also dispatches the standard quality-gate and visual-audit workflows against this branch. Review those checks and the revert diff, then mark ready and merge through the normal protected process. GitHub Pages will redeploy after merge.\n\nThis source rollback does not modify or restore Supabase production data or learner records.\n\nWorkflow run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+      - name: Dispatch standard PR checks for rollback branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.revert.outputs.branch }}
+        run: |
+          set -euo pipefail
+          gh workflow run required-quality-gate.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+          gh workflow run site-visual-audit.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
