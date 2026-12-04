@@ -2810,8 +2810,8 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
 .admin-lab-heading h2{margin:4px 0 7px;font:700 clamp(25px,4vw,34px)/1.1 var(--display-font);color:#102746}
 .admin-lab-heading .muted{max-width:620px;margin:0}
 .admin-lab-categories{display:flex;gap:8px;margin:0 0 20px}
-.admin-lab-categories button{border:1px solid #b7cbe0;border-radius:10px;padding:10px 14px;background:#102b4a;color:#f4f8ff;font-weight:800;font-size:12px}
-.admin-lab-categories button span{margin-left:8px;color:#e5c36a;font-size:10px}
+.admin-lab-category{display:inline-flex;align-items:center;border:1px solid #b7cbe0;border-radius:10px;padding:10px 14px;background:#102b4a;color:#f4f8ff;font-weight:800;font-size:12px}
+.admin-lab-category>span{margin-left:8px;color:#e5c36a;font-size:10px}
 .admin-lab-category-intro{display:flex;align-items:center;gap:12px;padding:13px 15px;margin-bottom:18px;border:1px solid #c7d5e4;border-radius:13px;background:linear-gradient(110deg,#edf4fb,#fff)}
 .admin-lab-category-mark{font:800 25px/1 var(--ui-font);color:#c69b42}
 .admin-lab-category-intro strong{font-size:12px;letter-spacing:.13em;color:#14375c}
