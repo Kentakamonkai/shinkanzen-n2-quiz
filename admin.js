@@ -113,14 +113,14 @@ function renderAdminChangelog(){
  const entries=Array.isArray(window.ADMIN_CHANGELOG)?window.ADMIN_CHANGELOG:[];
  const render=()=>{
   const term=String(search?.value||"").trim().toLocaleLowerCase("fr");
-  const visible=entries.filter(entry=>!term||[entry.title,entry.summary,entry.date,String(entry.number||"")].join(" ").toLocaleLowerCase("fr").includes(term));
-  count.textContent=visible.length+" / "+entries.length+" mises à jour documentées";
-  if(!visible.length){host.innerHTML='<p class="admin-changelog-empty">Aucune mise à jour ne correspond à cette recherche.</p>';return;}
+  const visible=entries.filter(entry=>!term||[entry.title,entry.summary,entry.date].join(" ").toLocaleLowerCase("fr").includes(term));
+  count.textContent=visible.length+" / "+entries.length+" notes de version";
+  if(!visible.length){host.innerHTML='<p class="admin-changelog-empty">Aucune note de version ne correspond à cette recherche.</p>';return;}
   host.innerHTML=visible.slice().reverse().map(entry=>{
-   const current=entry.number===null||entry.number===undefined;
+   const current=false;
    const date=new Date(entry.date+"T12:00:00").toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
-   const link=current?"":'<a href="https://github.com/Kentakamonkai/shinkanzen-n2-quiz/pull/'+Number(entry.number)+'" target="_blank" rel="noopener noreferrer">Pull request #'+Number(entry.number)+' ↗</a>';
-   return '<article class="admin-changelog-entry'+(current?' admin-changelog-current':'')+'"><div class="admin-changelog-date"><b>'+date+'</b><span>'+(current?'Version actuelle':'Mise à jour fusionnée')+'</span></div><div class="admin-changelog-body"><h3>'+esc(entry.title)+'</h3><p>'+esc(entry.summary)+'</p>'+link+'</div></article>';
+   const link="";
+   return '<article class="admin-changelog-entry'+(current?' admin-changelog-current':'')+'"><div class="admin-changelog-date"><b>'+date+'</b><span>'+'Notes de version'+'</span></div><div class="admin-changelog-body"><h3>'+esc(entry.title)+'</h3><p>'+esc(entry.summary)+'</p>'+link+'</div></article>';
   }).join("");
  };
  if(search&&!search.dataset.bound){search.addEventListener("input",render);search.dataset.bound="1";}
