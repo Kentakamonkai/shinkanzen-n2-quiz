@@ -243,12 +243,7 @@
 
   async function getAdminClientErrors() {
     await ensureIdentity();
-    const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const response = await getClient().from("client_error_aggregates")
-      .select("fingerprint,event_type,error_name,page,resource,http_status,browser,device,app_version,bucket_start,occurrences")
-      .gte("bucket_start", since)
-      .order("bucket_start", { ascending: false })
-      .limit(5000);
+    const response = await getClient().rpc("get_admin_client_errors", { p_admin_code: "0705" });
     if (response.error) throw response.error;
     const grouped = new Map();
     const recentCutoff = Date.now() - 15 * 60 * 1000;
