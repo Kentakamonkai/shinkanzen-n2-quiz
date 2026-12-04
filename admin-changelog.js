@@ -355,7 +355,7 @@ window.ADMIN_CHANGELOG = [
     "summary": "Correction du déclenchement du contrôle public après les déploiements GitHub Pages."
   },
   {
-    "number": null,
+    "number": 61,
     "date": "2026-12-04",
     "title": "Réorganisation de l'administration et historique intégré",
     "summary": "Navigation de l'administration en sous-pages avec retours, panneaux repliables, historique des mises à jour et correction du libellé XP."
