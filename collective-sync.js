@@ -232,20 +232,41 @@
   async function reportClientError(payload) {
     try {
       await ensureIdentity();
-      const response = await getClient().rpc("record_client_error", { p_event: payload });
+      const response = await getClient().from("client_error_events").insert(payload);
       if (response.error) throw response.error;
-      return response.data === true;
+      return true;
     } catch (error) {
       console.warn("[Client error monitor] Event could not be submitted.", error?.name || "MonitoringError");
       return false;
     }
   }
 
-  async function getAdminClientErrors(adminCode) {
+  async function getAdminClientErrors() {
     await ensureIdentity();
-    const response = await getClient().rpc("get_admin_client_errors", { p_admin_code: String(adminCode || "") });
+    const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const response = await getClient().from("client_error_aggregates")
+      .select("fingerprint,event_type,error_name,page,resource,http_status,browser,device,app_version,bucket_start,occurrences")
+      .gte("bucket_start", since)
+      .order("bucket_start", { ascending: false })
+      .limit(5000);
     if (response.error) throw response.error;
-    return Array.isArray(response.data) ? response.data : [];
+    const grouped = new Map();
+    const recentCutoff = Date.now() - 15 * 60 * 1000;
+    (response.data || []).forEach(row => {
+      let item = grouped.get(row.fingerprint);
+      if (!item) {
+        item = Object.assign({}, row, { occurrences: 0, recent_15m: 0, first_seen: row.bucket_start, last_seen: row.bucket_start });
+        grouped.set(row.fingerprint, item);
+      }
+      item.occurrences += Number(row.occurrences || 0);
+      const time = Date.parse(row.bucket_start);
+      if (Number.isFinite(time) && time >= recentCutoff) item.recent_15m += Number(row.occurrences || 0);
+      if (time < Date.parse(item.first_seen)) item.first_seen = row.bucket_start;
+      if (time > Date.parse(item.last_seen)) item.last_seen = row.bucket_start;
+    });
+    return Array.from(grouped.values()).map(item => Object.assign(item, {
+      severity: item.recent_15m >= 5 ? "critical" : item.recent_15m >= 2 ? "warning" : "info"
+    })).sort((a, b) => b.recent_15m - a.recent_15m || Date.parse(b.last_seen) - Date.parse(a.last_seen));
   }
 
   async function getPlayerAvatars(adminCode) {
