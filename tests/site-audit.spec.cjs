@@ -998,6 +998,40 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#admin-question-reports")).toContainText("Option A");
   await expect(page.locator("#admin-question-reports")).toContainText("Option B");
 });
+test("admin subpages provide return navigation and a searchable complete changelog", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    const rows = async () => [];
+    window.collectiveSync = {
+      getOverview: async () => ({}), getWeakPoints: rows, getSubjectStats: rows,
+      getDailyStats: rows, getRecentActivity: rows, getPlayerStats: rows, getQuestionReports: rows
+    };
+  });
+  await page.locator("#admin-open").click();
+  await page.locator("#admin-password").fill("0705");
+  await page.locator("#admin-login-form button[type=submit]").click();
+  await expect(page.locator("#admin-home-view")).toBeVisible();
+
+  await page.locator('[data-admin-open="changelog"]').click();
+  await expect(page.locator("#admin-section-changelog")).toBeVisible();
+  await expect(page.locator("#admin-changelog-count")).toHaveText("60 / 60 mises à jour documentées");
+  await expect(page.locator("#admin-changelog-list .admin-changelog-entry")).toHaveCount(60);
+  await expect(page.locator("#admin-changelog-list")).toContainText("Redesign N2 quiz with mobile-first learning dashboard");
+  await page.locator("#admin-changelog-search").fill("Survival");
+  await expect(page.locator("#admin-changelog-list")).toContainText("Survival");
+  await expect(page.locator("#admin-changelog-list .admin-changelog-entry")).toHaveCount(4);
+  await page.locator("#admin-section-changelog [data-admin-back]").click();
+  await expect(page.locator("#admin-home-view")).toBeVisible();
+
+  await page.locator('[data-admin-open="lab"]').click();
+  await expect(page.locator("#admin-main-view")).toHaveClass(/hidden/);
+  await expect(page.locator("#admin-lab-view")).toBeVisible();
+  await page.locator("#admin-lab-back").click();
+  await expect(page.locator("#admin-main-view")).toBeVisible();
+  await page.locator("#admin-back").click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+});
+
 test("admin login rejects an incorrect code, refreshes on demand and locks cleanly", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
