@@ -1273,3 +1273,138 @@ test("kanji question reports submit the current word context exactly once", asyn
   expect(report.issue_details).toBe("Lecture à vérifier");
 });
 
+test("saved session details, resume and delete controls stay functional", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify([{
+      sessionId: "audit-secondary-session-actions",
+      subjectId: "grammar-n2",
+      subjectLabel: "文法 N2",
+      createdAt: "2026-12-04T09:00:00.000Z",
+      updatedAt: "2026-12-04T09:05:00.000Z",
+      completed: false,
+      paused: false,
+      mode: "classic",
+      modeLabel: "Classique",
+      experienceMode: "classic",
+      order: [0],
+      answers: {},
+      fifties: 0,
+      usedFifty: {}
+    }]));
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="audit-secondary-session-actions"])');
+  await expect(card).toBeVisible();
+  await card.locator('[data-action="view-details"]').click();
+  await expect(page.locator("#screen-result")).toHaveClass(/active/);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const resumedCard = page.locator('.saved-session:has([data-id="audit-secondary-session-actions"])');
+  await resumedCard.locator('[data-action="resume"]').click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).not.toBeEmpty();
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  page.once("dialog", dialog => dialog.accept());
+  await page.locator('[data-action="delete"][data-id="audit-secondary-session-actions"]').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]").length)).toBe(0);
+  await expect(page.locator("#sessions-list")).toContainText("Aucune session");
+});
+
+test("mistake notebook search and subject filters update the visible results", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    const question = window.GRAMMAR_QUIZ_DATA.questions[0];
+    const wrong = question.answer === 0 ? 1 : 0;
+    localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify([{
+      sessionId: "audit-secondary-mistake-controls",
+      subjectId: "grammar-n2",
+      subjectLabel: "文法 N2",
+      createdAt: "2026-12-04T08:00:00.000Z",
+      updatedAt: "2026-12-04T08:05:00.000Z",
+      completed: true,
+      mode: "classic",
+      experienceMode: "classic",
+      order: [0],
+      answers: { "0": wrong },
+      fifties: 0,
+      usedFifty: {}
+    }]));
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-mistakes-btn").click();
+  const cards = page.locator("#mistake-notebook-list .mistake-notebook-card");
+  await expect(cards).toHaveCount(1);
+  const title = (await cards.first().locator("h2").innerText()).trim();
+  await page.locator("#mistake-notebook-search").fill(title);
+  await expect(cards).toHaveCount(1);
+  await page.locator("#mistake-notebook-search").fill("aucun-resultat-audit");
+  await expect(cards).toHaveCount(0);
+  await page.locator("#mistake-notebook-search").fill("");
+  await page.locator('[data-mistake-filter="kanji"]').click();
+  await expect(cards).toHaveCount(0);
+  await expect(page.locator('[data-mistake-filter="kanji"]')).toHaveAttribute("aria-pressed", "true");
+  await page.locator('[data-mistake-filter="grammar"]').click();
+  await expect(cards).toHaveCount(1);
+  await expect(page.locator('[data-mistake-filter="grammar"]')).toHaveAttribute("aria-pressed", "true");
+});
+
+test("collective dashboard refresh reloads figures and back navigation returns home", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.__collectiveRefreshCount = 0;
+    window.collectiveSync = {
+      ready: Promise.resolve(true),
+      getOverview: async () => {
+        window.__collectiveRefreshCount += 1;
+        return { participants: 2, total_answers: 4, correct_answers: 3, my_answers: 2, completed_sessions: 1 };
+      },
+      getWeakPoints: async () => [],
+      getSubjectStats: async () => []
+    };
+  });
+  await page.locator("#dashboard-collective-btn").click();
+  await expect(page.locator("#screen-collective")).toHaveClass(/active/);
+  await expect.poll(() => page.evaluate(() => window.__collectiveRefreshCount)).toBe(1);
+  await expect(page.locator("#collective-participants")).toHaveText("2");
+  await page.locator("#collective-refresh").click();
+  await expect.poll(() => page.evaluate(() => window.__collectiveRefreshCount)).toBe(2);
+  await page.locator("#collective-back").click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+});
+
+test("theme-by-theme question reports submit the active question context once", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.__submittedQuestionReports = [];
+    window.collectiveSync = {
+      reportQuestion: async payload => {
+        window.__submittedQuestionReports.push(payload);
+        return true;
+      }
+    };
+  });
+  page.on("dialog", async dialog => {
+    if (dialog.type() === "prompt") await dialog.accept("Question thématique à corriger");
+    else await dialog.accept();
+  });
+  await page.locator("#dashboard-theme-betsu").click();
+  await page.locator("[data-theme-cat='grammar']").click();
+  await page.locator("[data-theme-ch='all']").click();
+  await page.locator("#theme-selection-start").click();
+  await expect(page.locator("#theme-practice-panel")).toBeVisible();
+  await page.locator("#theme-report-question-btn").click();
+  await expect.poll(() => page.evaluate(() => window.__submittedQuestionReports.length)).toBe(1);
+  const report = await page.evaluate(() => window.__submittedQuestionReports[0]);
+  expect(report.subject_id).toContain("theme-betsu");
+  expect(report.question_prompt).not.toBe("");
+  expect(report.issue_details).toBe("Question thématique à corriger");
+});
