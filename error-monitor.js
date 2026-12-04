@@ -82,7 +82,8 @@
   function capture(type, errorName, details) {
     if (!ALLOWED_TYPES.has(type)) return;
     const info = details || {};
-    const name = String(errorName || "Error").replace(/[^a-zA-Z0-9 _.-]/g, "").slice(0, 60) || "Error";
+    const candidateName = String(errorName || "Error");
+    const name = /^[A-Za-z][A-Za-z0-9]{0,39}$/.test(candidateName) ? candidateName : "Error";
     const page = activePage();
     const resource = resourceLabel(info.resource || "");
     const status = Number.isInteger(Number(info.status)) && Number(info.status) >= 100 && Number(info.status) <= 599 ? Number(info.status) : null;
