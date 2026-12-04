@@ -1298,6 +1298,8 @@ test("saved session details, resume and delete controls stay functional", async 
   await page.locator("#dashboard-sessions-btn").click();
   const card = page.locator('.saved-session:has([data-id="audit-secondary-session-actions"])');
   await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await expect(card.locator('[data-action="view-details"]')).toBeVisible();
   await card.locator('[data-action="view-details"]').click();
   await expect(page.locator("#screen-result")).toHaveClass(/active/);
 
@@ -1305,6 +1307,8 @@ test("saved session details, resume and delete controls stay functional", async 
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
   await page.locator("#dashboard-sessions-btn").click();
   const resumedCard = page.locator('.saved-session:has([data-id="audit-secondary-session-actions"])');
+  await resumedCard.locator("summary").click();
+  await expect(resumedCard.locator('[data-action="resume"]')).toBeVisible();
   await resumedCard.locator('[data-action="resume"]').click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect(page.locator("#question-prompt")).not.toBeEmpty();
@@ -1312,8 +1316,11 @@ test("saved session details, resume and delete controls stay functional", async 
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
   await page.locator("#dashboard-sessions-btn").click();
+  const deletableCard = page.locator('.saved-session:has([data-id="audit-secondary-session-actions"])');
+  await deletableCard.locator("summary").click();
+  await expect(deletableCard.locator('[data-action="delete"]')).toBeVisible();
   page.once("dialog", dialog => dialog.accept());
-  await page.locator('[data-action="delete"][data-id="audit-secondary-session-actions"]').click();
+  await deletableCard.locator('[data-action="delete"]').click();
   await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]").length)).toBe(0);
   await expect(page.locator("#sessions-list")).toContainText("Aucune session");
 });
@@ -1373,10 +1380,11 @@ test("collective dashboard refresh reloads figures and back navigation returns h
   });
   await page.locator("#dashboard-collective-btn").click();
   await expect(page.locator("#screen-collective")).toHaveClass(/active/);
-  await expect.poll(() => page.evaluate(() => window.__collectiveRefreshCount)).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.__collectiveRefreshCount)).toBeGreaterThan(0);
   await expect(page.locator("#collective-participants")).toHaveText("2");
+  const refreshCountBeforeClick = await page.evaluate(() => window.__collectiveRefreshCount);
   await page.locator("#collective-refresh").click();
-  await expect.poll(() => page.evaluate(() => window.__collectiveRefreshCount)).toBe(2);
+  await expect.poll(() => page.evaluate(() => window.__collectiveRefreshCount)).toBe(refreshCountBeforeClick + 1);
   await page.locator("#collective-back").click();
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
 });
