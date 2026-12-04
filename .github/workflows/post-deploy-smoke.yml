@@ -1,0 +1,76 @@
+name: Post-deployment public smoke test
+
+on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-smoke-${{ github.event.workflow_run.head_sha || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  public-smoke:
+    name: Verify deployed Pages version and core assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Confirm Pages deployment succeeded
+        if: github.event_name == 'workflow_run'
+        env:
+          DEPLOYMENT_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          if [ "$DEPLOYMENT_CONCLUSION" != "success" ]; then
+            echo "::error::GitHub Pages deployment concluded with $DEPLOYMENT_CONCLUSION"
+            exit 1
+          fi
+
+      - name: Check out the source commit being verified
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Compare deployed app version with source
+        env:
+          SITE_URL: https://kentakamonkai.github.io/shinkanzen-n2-quiz/
+        run: |
+          expected=$(grep -oE '<meta name="app-version" content="[^"]+"' index.html | head -n 1 | sed -E 's/.*content="([^"]+)"/\1/')
+          if [ -z "$expected" ]; then
+            echo "::error::Source index.html has no app-version meta marker"
+            exit 1
+          fi
+
+          deployed=""
+          for attempt in $(seq 1 12); do
+            if curl -fsSL --connect-timeout 10 --max-time 30 "$SITE_URL" -o "$RUNNER_TEMP/deployed-index.html"; then
+              deployed=$(grep -oE '<meta name="app-version" content="[^"]+"' "$RUNNER_TEMP/deployed-index.html" | head -n 1 | sed -E 's/.*content="([^"]+)"/\1/')
+              if [ "$deployed" = "$expected" ]; then
+                break
+              fi
+            fi
+            echo "Waiting for Pages propagation ($attempt/12); source=$expected deployed=${deployed:-missing}"
+            sleep 10
+          done
+
+          if [ "$deployed" != "$expected" ]; then
+            echo "::error::Published app version does not match source commit. Expected '$expected', got '${deployed:-missing}'."
+            exit 1
+          fi
+
+          grep -q '<title>.*期末テスト.*</title>' "$RUNNER_TEMP/deployed-index.html"
+          echo "Verified deployed app-version: $deployed"
+
+      - name: Verify critical public assets return HTTP 200
+        env:
+          SITE_URL: https://kentakamonkai.github.io/shinkanzen-n2-quiz/
+        run: |
+          for asset in styles.css app.js error-monitor.js n2.js n3.js kanji-study.js vocabulary.js theme-betsu.js service-worker.js manifest.webmanifest assets/app-icon.svg; do
+            curl -fsSL --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 10 --max-time 30 "$SITE_URL$asset" -o "$RUNNER_TEMP/asset"
+            test -s "$RUNNER_TEMP/asset"
+            echo "OK $asset"
+          done
