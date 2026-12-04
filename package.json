@@ -4,7 +4,7 @@
   "scripts": {
     "test:visual": "playwright test",
     "check:syntax": "node tests/check-syntax.cjs",
-    "test:unit": "node --test tests/n2-localization.test.cjs",
+    "test:unit": "node --test tests/*.test.cjs",
     "test": "npm run check:syntax && npm run test:unit"
   },
   "devDependencies": {
