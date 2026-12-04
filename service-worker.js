@@ -3,6 +3,7 @@ const CACHE_NAME = "akamonkai-study-pwa-v14";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./error-monitor.js",
   "./update-manager.js",
   "./n2-extra-questions.js",
   "./n3-generated-explanations-i18n.js",
