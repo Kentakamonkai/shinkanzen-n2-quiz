@@ -11,7 +11,7 @@ This repository is published through GitHub Pages. The rollback workflow creates
 5. If those tests pass, it pushes a rollback branch, opens a **draft** pull request, and dispatches the standard quality gate and visual audit on that branch.
 6. Review the revert diff and wait for both dispatched checks to succeed. Then mark the PR ready and merge it using the repository's normal protections. GitHub Pages deploys the new `main` revision after the merge.
 
-For a merge commit, the workflow reverts against first parent (`-m 1)), which keeps the mainline history. If the revert conflicts or produces no changes, the workflow stops instead of forcing a rollback.
+For a merge commit, the workflow reverts against first parent (`-m 1`), which keeps the mainline history. If the revert conflicts or produces no changes, the workflow stops instead of forcing a rollback.
 
 ## Important limits
 
