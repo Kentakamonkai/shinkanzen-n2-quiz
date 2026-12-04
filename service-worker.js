@@ -88,7 +88,7 @@ self.addEventListener("fetch", event => {
     try {
       const response = await fetch(request);
       if (response && response.ok) {
-        const cache = await caches.open(CACHE_NAME);
+        const cache = await caches.open(CACHE_NAME).catch(error => { reportWorkerError(error, "cache-open"); throw error; });
         cache.put(request, response.clone()).catch(error => reportWorkerError(error, "cache-write"));
       }
       return response;
