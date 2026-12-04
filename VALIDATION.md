@@ -1,81 +1,62 @@
-# Validation record
+# Validation record — Phase 5 global reliability audit
 
-Updated: 2026-12-02
+Updated: 2026-12-04
 
-## Automated source and data checks
+## Scope and safety
 
-- [x] `app.js`, `data.js`, `question-translations.js`, and `question-explanations.js` parse without JavaScript syntax errors.
-- [x] All interface keys used by `data-i18n` and literal `t(...)` calls are present in all 11 selectable language dictionaries.
-- [x] Missing interface text falls back to French / English rather than rendering a raw internal key such as `questionCount`.
-- [x] All four accessibility / validation labels (question range, question bank error, home panda description, panda description) have localized values in all 11 languages.
-- [x] Native names appear in the language selector for all 11 languages.
-- [x] Every static element ID referenced by `app.js` exists in `index.html`; no duplicate IDs were found.
-- [x] The five loaded asset URLs in `index.html` use the same cache version.
-- [x] Exactly 200 question records and 41 grammar records.
-- [x] Chapter split: 26 / 26 / 24 / 24 / 24 / 26 / 26 / 24.
-- [x] Exactly four answer options per question; every answer index is between 0 and 3.
-- [x] Every question references an existing grammar entry; all 200 prompts are unique.
-- [x] All 200 quiz question translations exist in each of the 11 languages.
-- [x] All 41 glossary entries have explanations in all 11 languages.
-- [x] The 41 N2 grammar patterns have contextual explanations in all 11 languages (French in `app.js`; the other ten languages in `question-explanations.js`).
-- [x] The 15 review examples in chapters 6–8 have translations in the original nine languages; all 41 examples have English and Belarusian translations.
-- [x] Saved-session UI and group labels exist for Japanese and all 11 selectable languages.
-- [x] English and Belarusian saved-session group labels are not overwritten by the session-text dictionaries.
-- [x] The quick-reference area checks grammar forms across all eight chapters and shows matching forms found in the question or answer choices.
+This document describes the current repository checks. A checked-in test is evidence that a regression check exists; it is not evidence that a fresh run passed. The current Phase 5 pull request's GitHub Actions results are the source of truth for the latest run.
 
-## Project identity
+- No learner records or Supabase production data are fixtures for destructive tests.
+- Browser tests seed isolated Playwright localStorage and guard against automated browsers contacting Supabase.
+- Translation expansion is outside the Phase 5 technical scope.
+- Public deployment and real-device PWA installation require separate verification; local CI is not proof of either.
 
-- Target class: 赤門会
-- Target exam date: 2026-12-09
-- Current subject: 文法 N2
+## Current automated checks
 
-## Grammar scope
+### Source and data checks
 
-The chapter/grammar scope follows the publisher's official contents page:
-https://www.3anet.co.jp/np/books/3602/
+- [x] Every `.js`, `.cjs`, and `.mjs` file is included in the syntax-check walk (excluding generated and dependency folders).
+- [x] Node test runner executes `tests/*.test.cjs`.
+- [x] N2 localization regression validates 240 additional questions, 11 locales, explanations, base translations, and selected grammar corrections.
+- [x] Browser audit checks N2 and N3 quiz launch, vocabulary selection, テーマ別 practice, kanji data coverage, kanji answer/review/mastery paths, and question reporting.
+- [x] Browser audit checks responsive layouts at 1920, 1366, 768, and 390 CSS pixels.
+- [x] Browser audit checks JavaScript boot errors, failed local assets, navigation, player persistence, settings, PWA installation/update controls, offline collective outbox behavior, mistake aggregation, admin interactions, and design-lab persistence.
+- [x] Browser audit checks contextual dictionary content, locale rendering, overlap handling, focus restoration, and mobile/desktop fit.
+- [x] Browser tests verify that Playwright sessions do not send requests to the configured Supabase project.
+- [ ] Phase 5 adds a static regression check that every local script referenced by `index.html` exists and is included in the Service Worker app-shell cache.
 
-The data file contains 41 grammar forms across lessons 1–8:
+### GitHub Actions
 
-1. Lesson 1: ～際（に）; ～に際して・～にあたって; ～たとたん（に）; ～（か）と思うと・～（か）と思ったら; ～か～ないかのうちに
-2. Lesson 2: ～最中だ; ～うちに; ～ばかりだ・～一方だ; ～（よ）うとしている; ～つつある; ～つつ
-3. Lesson 3: ～てはじめて; ～上（で）; ～次第; ～て以来・～てこのかた; ～てからでないと・～てからでなければ
-4. Lesson 4: ～をはじめ（として）; ～からして; ～にわたって; ～を通じて・～を通して; ～限り; ～だけ
-5. Lesson 5: ～に限り; ～限り（は）; ～限りでは; ～に限って
-6. Lesson 6: ～に限らず; ～のみならず; ～ばかりか; ～はもとより; ～上（に）
-7. Lesson 7: ～に関して; ～をめぐって; ～にかけては; ～に対して; ～にこたえて
-8. Lesson 8: ～をもとに（して）; ～に基づいて; ～に沿って; ～のもとで・～のもとに; ～向けだ
+- `.github/workflows/required-quality-gate.yml`: syntax + unit tests + full Playwright audit.
+- `.github/workflows/site-visual-audit.yml`: full browser, responsive, and visual audit.
+- `.github/workflows/n2-localization.yml`: syntax and N2 localization regression.
 
-All quiz sentences and answer choices are newly written for practice and are not copied from the textbook.
+## Module inventory
 
-## Feature implementation
+| Area | Current implementation / automated coverage |
+|---|---|
+| N2 grammar | 200 base questions + 240 additional questions; 41 grammar IDs; translation regression |
+| N3 grammar | 560-question bank; browser launch and question rendering |
+| 漢字 | Step 1 and Step 2 data; six-range selection; answer, review, mistake, and mastery checks |
+| Vocabulary | Day selector and session controls; shared history / mistake aggregation checks |
+| テーマ別 | Category, chapter selection, and practice launch |
+| Mini-games | Present in the application; coverage is distributed across general navigation, progression, and shared-state tests |
+| Player profile | First-time setup, avatar, nickname, persistence, settings, and reload checks |
+| Progress and mistakes | Session aggregation, mistake notebook, XP/reward paths, and saved data checks |
+| Collective features | Offline outbox, reconnection flush, automated-browser guard, aggregate dashboard |
+| Admin | Login rejection, refresh, lock behavior, design-lab persistence |
+| PWA | Install prompt, update checks, cache lifecycle, app-shell asset list |
+| Error monitoring | Client reporting implementation and Supabase-side access controls; live end-to-end incident simulation remains environment-dependent |
 
-- [x] Language selection followed by subject selection.
-- [x] Review accordions for all eight chapters and all 41 grammar forms.
-- [x] Japanese-only questions and answer choices; localized interface and explanations in 11 languages.
-- [x] Question counter, question-type prompt, navigation, pause / resume, restart warning, and result screens use localized text.
-- [x] Language selector shows native-language names; accessible labels and panda image descriptions are localized.
-- [x] 50/50 and 「わからない」 answer controls.
-- [x] Answer feedback shows the correct answer, the translated question, and a grammar explanation.
-- [x] The quick-reference panel shows grammar patterns found in the question and choices, across chapters 1–8.
-- [x] Pixel-art mascot, speech bubble, and different moods.
-- [x] Multiple automatic session saves, timestamped at session creation, with progress and completed-session charts / review points.
-- [x] Saved-session headings, descriptions, dates, progress labels, results, review points, and actions default to Japanese and switch to the selected language across all 11 locales.
-- [x] Older single-session local progress can be migrated into the new save list.
-- [x] 50/50 use is tracked and does not reduce the score.
+## Manual / external verification still required
 
-## Important limits
+- [ ] Verify the deployed GitHub Pages commit matches the intended `main` commit after merge.
+- [ ] Open the public site in desktop Chrome and a real mobile browser; verify dashboard, N2, N3, vocabulary, テーマ別, 漢字, and result/history screens.
+- [ ] Install and launch the PWA on a real Android device and verify update behavior across an app-shell version change.
+- [ ] Confirm Supabase production policies and migrations independently in the intended project before changing backend configuration.
+- [ ] Have Japanese-language educators review question validity, distractors, readings, and grammar explanations.
+- [ ] Have qualified reviewers check translations before wide classroom distribution.
 
-- Saves are stored in `localStorage` on the current browser/device. There is no account or cloud synchronization.
-- For the nine original interface languages, localized translations of the review examples are available for chapters 6–8 only. English and Belarusian have translations for all 41 review examples.
-- The interface and question translations are study aids, not certified translations. Native-speaker / teacher review is recommended before wide classroom distribution.
+## Interpretation
 
-## Still to verify manually
-
-- [ ] Confirm the public GitHub Pages deployment and visually inspect the home, subject, review, quiz, pause, and result screens.
-- [ ] Change through all 11 languages and inspect long labels, buttons, validation messages, and saved-session headings.
-- [ ] Test question-number navigation, including directly opening question 62 and entering invalid values.
-- [ ] Test 「わからない」 and 50/50.
-- [ ] Complete a session, return home, and confirm its timestamp, score, chapter graph, and review points appear in the save list.
-- [ ] Start a second session and confirm both sessions remain available.
-- [ ] Close and reopen the browser to confirm localStorage resume.
-- [ ] Have Japanese grammar distinctions, distractors, and localized texts reviewed by a Japanese-language teacher / native-language reviewers.
+A green CI run establishes that the configured tests passed for that commit in GitHub's runner. It does not prove that every possible learning path is defect-free, that every translation is pedagogically correct, or that a live GitHub Pages / Android / iOS deployment has been manually verified.
