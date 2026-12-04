@@ -960,10 +960,16 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await page.locator("#admin-password").fill("0705");
   await page.locator("#admin-login-form button[type=submit]").click();
   await expect(page.locator("#admin-dashboard")).not.toHaveClass(/hidden/);
+
+  await page.locator('[data-admin-open="overview"]').click();
   for (const value of ["3", "20", "75 %", "7"]) await expect(page.locator("#admin-kpis")).toContainText(value);
-  await page.locator("#admin-section-users summary").click();
-  await page.locator("#admin-section-reports > summary").click();
-  await page.locator("#admin-question-reports details summary").first().click();
+  await page.locator("#admin-section-overview [data-admin-back]").click();
+
+  await page.locator('[data-admin-open="learning"]').click();
+  const learningPanels = page.locator("#admin-section-learning details");
+  await learningPanels.nth(0).locator("summary").click();
+  await learningPanels.nth(1).locator("summary").click();
+  await learningPanels.nth(2).locator("summary").click();
   await expect(page.locator("#admin-subject-stats")).toContainText("N2 · 文法");
   await expect(page.locator("#admin-subject-stats")).toContainText("10 réponses");
   await expect(page.locator("#admin-subject-stats")).toContainText("3 participants");
@@ -972,15 +978,26 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#admin-weak-questions")).toContainText("8 tentatives");
   await expect(page.locator("#admin-weak-questions")).toContainText("62.5 %");
   await expect(page.locator("#admin-daily-chart")).toContainText("20");
+  await page.locator("#admin-section-learning [data-admin-back]").click();
+
+  await page.locator('[data-admin-open="users"]').click();
+  const userPanels = page.locator("#admin-section-users details");
+  await userPanels.nth(0).locator("summary").click();
+  await userPanels.nth(1).locator("summary").click();
+  await userPanels.nth(2).locator("summary").click();
   await expect(page.locator("#admin-usernames")).toContainText("Audit Demo");
   for (const value of ["5", "4", "2"]) await expect(page.locator("#admin-usernames")).toContainText(value);
   await expect(page.locator("#admin-recent-activity")).toContainText("Incorrecte");
+  await page.locator("#admin-section-users [data-admin-back]").click();
+
+  await page.locator('[data-admin-open="reports"]').click();
+  await page.locator("#admin-section-reports details > summary").click();
+  await page.locator("#admin-question-reports details summary").first().click();
   await expect(page.locator("#admin-question-reports")).toContainText("Audit report detail");
   await expect(page.locator("#admin-question-reports")).toContainText("Audit prompt");
   await expect(page.locator("#admin-question-reports")).toContainText("Option A");
   await expect(page.locator("#admin-question-reports")).toContainText("Option B");
 });
-
 test("admin login rejects an incorrect code, refreshes on demand and locks cleanly", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
