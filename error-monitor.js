@@ -71,7 +71,10 @@
     const page = activePage();
     const resource = fileName(info.resource || "");
     const status = Number.isInteger(Number(info.status)) && Number(info.status) >= 100 && Number(info.status) <= 599 ? Number(info.status) : null;
-    const fingerprint = hash([type, name, page, resource, status || ""].join("|"));
+    const browser = browserInfo();
+    const device = deviceInfo();
+    const appVersion = document.querySelector('meta[name="app-version"]')?.content || "unknown";
+    const fingerprint = hash([type, name, page, resource, status || "", browser, device, appVersion].join("|"));
     const now = Date.now();
     const queue = readQueue();
     const previous = queue.find(item => item.fingerprint === fingerprint && now - item.clientTime < DEDUPE_MS);
@@ -82,9 +85,9 @@
       page,
       resource,
       http_status: status,
-      browser: browserInfo(),
-      device: deviceInfo(),
-      app_version: document.querySelector('meta[name="app-version"]')?.content || "unknown",
+      browser,
+      device,
+      app_version: appVersion,
       fingerprint,
       clientTime: now
     });
