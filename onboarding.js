@@ -287,7 +287,6 @@ function applyOnboardingTranslations(){
  set(".player-preview-kicker",extra.partner);
 
  const avatarCatalog=$("avatar-catalog");if(avatarCatalog)avatarCatalog.setAttribute("aria-label",extra.catalog);
- const dashboardAvatar=$("dashboard-avatar");if(dashboardAvatar)dashboardAvatar.setAttribute("aria-label",extra.profileKicker);
  set(".character-hero-kicker span:first-child",extra.profileKicker);
  set(".featured-title-copy small",extra.equipped);
  set(".avatar-catalog-heading strong",extra.catalog);
