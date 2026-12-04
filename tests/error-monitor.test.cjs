@@ -33,7 +33,7 @@ test("client error monitor stores sanitized metadata, not raw error content", ()
   };
   vm.runInNewContext(source, {
     window, document, navigator, localStorage,
-    location: { href: "https://example.test/app/", pathname: "/app/" },
+    location: { href: "https://example.test/app/", pathname: "/app/", origin: "https://example.test" },
     URL, Set, Date, Math, Number, String, JSON, Promise
   });
 
@@ -71,7 +71,7 @@ test("client error monitor rejects unknown event types", () => {
   const localStorage = { getItem() { return null; }, setItem(key, value) { values.set(key, value); } };
   vm.runInNewContext(source, {
     window, document, navigator, localStorage,
-    location: { href: "https://example.test/", pathname: "/" },
+    location: { href: "https://example.test/", pathname: "/", origin: "https://example.test" },
     URL, Set, Date, Math, Number, String, JSON, Promise
   });
   window.errorMonitor.capture("raw_user_content", "Error");
