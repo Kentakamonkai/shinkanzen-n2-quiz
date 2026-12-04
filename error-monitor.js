@@ -33,6 +33,7 @@
   }
 
   function fileName(value) {
+    if (!value) return "";
     try {
       const url = new URL(String(value || ""), location.href);
       const parts = url.pathname.split("/").filter(Boolean);
