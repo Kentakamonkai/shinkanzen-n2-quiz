@@ -948,6 +948,7 @@ function translateUi(){
   if(homePanda)homePanda.alt=t("homePandaAlt");
   if(quizPanda)quizPanda.alt=t("pandaAlt");
   if(pausePanda)pausePanda.alt=t("pandaAlt");
+  if(typeof updateAvatarAccessibilityLabels==="function")updateAvatarAccessibilityLabels();
   window.N3Study?.translate?.();
 }
 function setAppLanguage(code){
@@ -2162,18 +2163,38 @@ function resumeSession(id){
   renderQuestion();screen(state.paused?"pause":"quiz");
 }
 
+const AVATAR_ACCESSIBILITY_COPY={
+ fr:{label:"Animer l’avatar du joueur",title:"Clique pour animer ton avatar"},
+ en:{label:"Animate player avatar",title:"Click to animate your avatar"},
+ vi:{label:"Tạo hoạt ảnh cho nhân vật",title:"Nhấn để tạo hoạt ảnh cho nhân vật"},
+ "zh-CN":{label:"播放玩家角色动画",title:"点击播放角色动画"},
+ "zh-TW":{label:"播放玩家角色動畫",title:"點擊播放角色動畫"},
+ ko:{label:"플레이어 캐릭터 애니메이션",title:"클릭하여 캐릭터 애니메이션 재생"},
+ es:{label:"Animar el avatar del jugador",title:"Haz clic para animar tu avatar"},
+ it:{label:"Anima l'avatar del giocatore",title:"Fai clic per animare il tuo avatar"},
+ ne:{label:"खेलाडीको अवतार चलाउनुहोस्",title:"अवतार चलाउन क्लिक गर्नुहोस्"},
+ my:{label:"ကစားသမားရုပ်ပုံကို လှုပ်ရှားစေပါ",title:"ရုပ်ပုံကို လှုပ်ရှားစေရန် နှိပ်ပါ"},
+ be:{label:"Анімаваць аватар гульца",title:"Націсніце, каб анімаваць аватар"}
+};
+function updateAvatarAccessibilityLabels(){
+ const copy=AVATAR_ACCESSIBILITY_COPY[state.lang]||AVATAR_ACCESSIBILITY_COPY.fr;
+ ["dashboard-avatar","profile-avatar"].forEach(id=>{
+  const container=$(id);if(!container)return;
+  container.setAttribute("aria-label",copy.label);
+  container.setAttribute("title",copy.title);
+ });
+}
 ["dashboard-avatar","profile-avatar"].forEach(id=>{
  const container=$(id);if(!container)return;
  container.classList.add("avatar-interactive");
  container.setAttribute("role","button");
  container.setAttribute("tabindex","0");
- container.setAttribute("aria-label","Animer l’avatar du joueur");
- container.setAttribute("title","Clique pour animer ton avatar");
  container.addEventListener("click",()=>playAvatarClickMotion(container));
  container.addEventListener("keydown",event=>{
   if(event.key==="Enter"||event.key===" "){event.preventDefault();playAvatarClickMotion(container);}
  });
 });
+updateAvatarAccessibilityLabels();
 /* N3 study world: selection and quiz are managed by n3.js. */
 const n3SelectedBlocks=new Set();
 function renderN3Selection(){if(window.N3Study)window.N3Study.renderSelection();}

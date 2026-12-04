@@ -89,6 +89,19 @@ test("N2 extra grammar corrections preserve the target forms and all 11 translat
   }
 });
 
+async function prepareFirstTime(page) {
+  await page.addInitScript(() => {
+    localStorage.setItem("shinkanzenN2Language", "fr");
+    localStorage.setItem("n2-experience-mode-v1", "personalized");
+    if (!sessionStorage.getItem("n2-first-time-setup-seeded")) {
+      localStorage.removeItem("n2-player-profile-v1");
+      sessionStorage.setItem("n2-first-time-setup-seeded", "true");
+    }
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-onboarding-intro")).toHaveClass(/active/, { timeout: 20_000 });
+}
+
 async function screenshot(page, name) {
   await page.screenshot({
     path: `artifacts/site-audit/${name}.png`,
@@ -696,16 +709,21 @@ test("automatic update manager is loaded and checks the published page without c
 });
 
 
-test("settings includes a manual site update control", async ({ page }) => {
+test("manual site update button checks the published version and reports its status", async ({ page }) => {
   await prepare(page);
   await page.locator("#settings-open").click();
   await expect(page.locator("#screen-settings")).toHaveClass(/active/);
-  await expect(page.locator("#settings-update-btn")).toBeVisible();
-  await expect(page.locator("#settings-update-status")).toHaveAttribute("aria-live", "polite");
+  const updateButton = page.locator("#settings-update-btn");
+  const status = page.locator("#settings-update-status");
+  await expect(updateButton).toBeVisible();
+  await expect(status).toHaveAttribute("aria-live", "polite");
   const updateManagerLoaded = await page.evaluate(() =>
     [...document.scripts].some(script => script.src.includes("update-manager.js"))
   );
   expect(updateManagerLoaded).toBe(true);
+
+  await updateButton.click();
+  await expect(status).toContainText("Le site est à jour.", { timeout: 15_000 });
 });
 
 
@@ -961,5 +979,297 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#admin-question-reports")).toContainText("Audit prompt");
   await expect(page.locator("#admin-question-reports")).toContainText("Option A");
   await expect(page.locator("#admin-question-reports")).toContainText("Option B");
+});
+
+test("admin login rejects an incorrect code, refreshes on demand and locks cleanly", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.__adminRefreshCalls = 0;
+    const rows = async () => [];
+    window.collectiveSync = {
+      getOverview: async () => { window.__adminRefreshCalls += 1; return { participants: 2, total_answers: 4, correct_answers: 3, completed_sessions: 1 }; },
+      getWeakPoints: rows,
+      getSubjectStats: rows,
+      getDailyStats: rows,
+      getRecentActivity: rows,
+      getPlayerStats: rows,
+      getQuestionReports: rows
+    };
+  });
+
+  await page.locator("#admin-open").click();
+  await expect(page.locator("#screen-admin")).toHaveClass(/active/);
+  await page.locator("#admin-password").fill("0000");
+  await page.locator("#admin-login-form button[type=submit]").click();
+  await expect(page.locator("#admin-login-error")).toHaveText("Mot de passe incorrect.");
+  await expect(page.locator("#admin-dashboard")).toHaveClass(/hidden/);
+  expect(await page.evaluate(() => window.__adminRefreshCalls)).toBe(0);
+
+  await page.locator("#admin-password").fill("0705");
+  await page.locator("#admin-login-form button[type=submit]").click();
+  await expect(page.locator("#admin-dashboard")).not.toHaveClass(/hidden/);
+  await expect(page.locator("#admin-last-updated")).toContainText("Mis à jour");
+  expect(await page.evaluate(() => window.__adminRefreshCalls)).toBe(1);
+
+  await page.locator("#admin-refresh").click();
+  await expect.poll(() => page.evaluate(() => window.__adminRefreshCalls)).toBe(2);
+  await page.locator("#admin-lock").click();
+  await expect(page.locator("#admin-dashboard")).toHaveClass(/hidden/);
+  await expect(page.locator("#admin-login-panel")).not.toHaveClass(/hidden/);
+  await expect(page.locator("#admin-password")).toHaveValue("");
+  await page.locator("#admin-back").click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+});
+
+test("admin design lab favorites persist and its back button restores the dashboard", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    const rows = async () => [];
+    window.collectiveSync = {
+      getOverview: async () => ({}), getWeakPoints: rows, getSubjectStats: rows,
+      getDailyStats: rows, getRecentActivity: rows, getPlayerStats: rows, getQuestionReports: rows
+    };
+  });
+  await page.locator("#admin-open").click();
+  await page.locator("#admin-password").fill("0705");
+  await page.locator("#admin-login-form button[type=submit]").click();
+  await expect(page.locator("#admin-dashboard")).not.toHaveClass(/hidden/);
+
+  await page.locator("#admin-lab-open").click();
+  await expect(page.locator("#admin-main-view")).toHaveClass(/hidden/);
+  await expect(page.locator("#admin-lab-view")).not.toHaveClass(/hidden/);
+  await expect(page.locator(".admin-lab-categories button")).toHaveCount(0);
+  await expect(page.locator(".admin-lab-category")).toHaveAttribute("aria-current", "page");
+  const favorite = page.locator("#admin-player-card-experiments [data-favorite]").first();
+  const favoriteId = await favorite.getAttribute("data-favorite");
+  await favorite.click();
+  await expect(favorite).toHaveAttribute("aria-pressed", "true");
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("kimatsu-design-lab-favorites-v1") || "[]"))).toContain(favoriteId);
+
+  await page.locator("#admin-lab-back").click();
+  await expect(page.locator("#admin-main-view")).not.toHaveClass(/hidden/);
+  await page.locator("#admin-lab-open").click();
+  await expect(page.locator(`#admin-player-card-experiments [data-favorite="${favoriteId}"]`)).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#admin-lab-back").click();
+  await page.locator("#admin-back").click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+});
+
+test("PWA install button invokes the browser install prompt once", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.__pwaInstallPromptCalls = 0;
+    const event = new Event("beforeinstallprompt", { cancelable: true });
+    event.prompt = async () => { window.__pwaInstallPromptCalls += 1; };
+    event.userChoice = Promise.resolve({ outcome: "accepted" });
+    window.dispatchEvent(event);
+  });
+
+  await page.locator("#pwa-install-btn").click();
+  await expect.poll(() => page.evaluate(() => window.__pwaInstallPromptCalls)).toBe(1);
+  await expect(page.locator("#pwa-install-help")).toContainText("L’application est installée");
+});
+
+test("settings share buttons trigger exactly one native action", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__clipboardWrites = [];
+    window.__shareCalls = 0;
+    Object.defineProperty(window, "isSecureContext", { configurable: true, value: true });
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: async value => { window.__clipboardWrites.push(value); } }
+    });
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: async () => { window.__shareCalls += 1; }
+    });
+  });
+  await prepare(page);
+  await page.locator("#settings-open").click();
+
+  await page.locator("#settings-copy-link").click();
+  await expect.poll(() => page.evaluate(() => window.__clipboardWrites.length)).toBe(1);
+  await expect(page.locator("#settings-share-status")).toContainText("Lien copié");
+
+  await page.locator("#settings-share-native").click();
+  await expect.poll(() => page.evaluate(() => window.__shareCalls)).toBe(1);
+});
+
+test("primary back buttons return to the dashboard from every core study screen", async ({ page }) => {
+  await prepare(page);
+  const routes = [
+    ["#dashboard-sessions-btn", "#screen-sessions", "#sessions-back"],
+    ["#dashboard-countdown-btn", "#screen-countdown", "#countdown-back"],
+    ["#dashboard-mistakes-btn", "#screen-mistakes", "#mistakes-back"],
+    ["#settings-open", "#screen-settings", "#settings-back"],
+    ["#dashboard-start", "#screen-n2-world", "#n2-world-back"],
+    ["#dashboard-n3-open", "#screen-n3-world", "#n3-world-back"],
+    ["#dashboard-vocabulary", "#screen-vocabulary", "#vocabulary-back"]
+  ];
+
+  for (const [openButton, screen, backButton] of routes) {
+    await page.locator(openButton).click();
+    await expect(page.locator(screen)).toHaveClass(/active/);
+    await expect(page.locator(backButton)).toBeVisible();
+    await page.locator(backButton).click();
+    await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+  }
+});
+
+test("first-time player creation selects an avatar and persists the profile", async ({ page }) => {
+  await prepareFirstTime(page);
+  await page.locator("#onboarding-intro-next").click();
+  await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
+  await expect(page.locator("[data-avatar-id]")).toHaveCount(20);
+
+  const create = page.locator("#avatar-create-confirm");
+  await expect(create).toBeDisabled();
+  await page.locator("[data-avatar-id=\"5\"]").click();
+  await expect(page.locator("[data-avatar-id=\"5\"]")).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#onboarding-name").fill("Phase 3 QA");
+  await expect(create).toBeEnabled();
+  await create.click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("n2-player-profile-v1")));
+  expect(saved.name).toBe("Phase 3 QA");
+  expect(saved.avatarId).toBe(5);
+  expect(saved.setupComplete).toBe(true);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await expect(page.locator("#dashboard-avatar")).toBeVisible();
+  await expect(page.locator("#dashboard-avatar")).toHaveAttribute("aria-label", "Animer l’avatar du joueur");
+});
+
+test("avatar controls are localized, keyboard accessible and respect reduced motion", async ({ page }) => {
+  await prepare(page);
+  const dashboardAvatar = page.locator("#dashboard-avatar");
+  await expect(dashboardAvatar).toHaveAttribute("role", "button");
+  await expect(dashboardAvatar).toHaveAttribute("tabindex", "0");
+  await expect(dashboardAvatar).toHaveAttribute("aria-label", "Animer l’avatar du joueur");
+
+  await dashboardAvatar.click();
+  await expect.poll(() => dashboardAvatar.locator(".avatar-3d").getAttribute("class"))
+    .toContain("avatar-click-replay");
+
+  await dashboardAvatar.focus();
+  await page.keyboard.press("Enter");
+  await expect.poll(() => dashboardAvatar.locator(".avatar-3d").getAttribute("class"))
+    .toContain("avatar-click-replay");
+
+  await page.locator("#dashboard-profile-btn").click();
+  const profileAvatar = page.locator("#profile-avatar");
+  await expect(profileAvatar).toHaveAttribute("role", "button");
+  await profileAvatar.focus();
+  await page.keyboard.press("Space");
+  await expect.poll(() => profileAvatar.locator(".avatar-3d").getAttribute("class"))
+    .toContain("avatar-click-replay");
+
+  const labels = {
+    fr: "Animer l’avatar du joueur",
+    en: "Animate player avatar",
+    vi: "Tạo hoạt ảnh cho nhân vật",
+    "zh-CN": "播放玩家角色动画",
+    "zh-TW": "播放玩家角色動畫",
+    ko: "플레이어 캐릭터 애니메이션",
+    es: "Animar el avatar del jugador",
+    it: "Anima l'avatar del giocatore",
+    ne: "खेलाडीको अवतार चलाउनुहोस्",
+    my: "ကစားသမားရုပ်ပုံကို လှုပ်ရှားစေပါ",
+    be: "Анімаваць аватар гульца"
+  };
+  await page.locator("#settings-open").click();
+  for (const [language, label] of Object.entries(labels)) {
+    await page.locator("#settings-language-select").selectOption(language);
+    await expect(dashboardAvatar).toHaveAttribute("aria-label", label);
+    await expect(profileAvatar).toHaveAttribute("aria-label", label);
+    await expect(dashboardAvatar).toHaveAttribute("title", /.+/);
+  }
+
+  await page.locator("#global-home-btn").click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await dashboardAvatar.click();
+  const animationName = await dashboardAvatar.locator(".avatar-3d .avatar-emoji")
+    .evaluate(element => getComputedStyle(element).animationName);
+  expect(animationName).toBe("none");
+});
+
+test("N2 question reports submit the current question context exactly once", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.__submittedQuestionReports = [];
+    window.collectiveSync = { reportQuestion: async payload => { window.__submittedQuestionReports.push(payload); return true; } };
+  });
+  page.on("dialog", async dialog => {
+    if (dialog.type() === "prompt") await dialog.accept("Erreur de formulation à vérifier");
+    else await dialog.accept();
+  });
+
+  await page.locator("#dashboard-start").click();
+  await page.locator("[data-n2-block='1']").click();
+  await page.locator("#n2-start-test").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await page.locator("#report-question-btn").click();
+
+  await expect.poll(() => page.evaluate(() => window.__submittedQuestionReports.length)).toBe(1);
+  const report = await page.evaluate(() => window.__submittedQuestionReports[0]);
+  expect(report.subject_id).toBe("grammar-n2");
+  expect(report.question_prompt).not.toBe("");
+  expect(report.question_choices.length).toBeGreaterThan(1);
+  expect(report.issue_details).toBe("Erreur de formulation à vérifier");
+});
+
+test("N3 question reports submit the current question context exactly once", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.__submittedQuestionReports = [];
+    window.collectiveSync = { reportQuestion: async payload => { window.__submittedQuestionReports.push(payload); return true; } };
+  });
+  page.on("dialog", async dialog => {
+    if (dialog.type() === "prompt") await dialog.accept("Traduction à vérifier");
+    else await dialog.accept();
+  });
+
+  await page.locator("#dashboard-n3-open").click();
+  await page.locator("[data-n3-block='1']").click();
+  await page.locator("#n3-start-test").click();
+  await expect(page.locator("#screen-n3-quiz")).toHaveClass(/active/);
+  await page.locator("#n3-report-question-btn").click();
+
+  await expect.poll(() => page.evaluate(() => window.__submittedQuestionReports.length)).toBe(1);
+  const report = await page.evaluate(() => window.__submittedQuestionReports[0]);
+  expect(report.subject_id).toBe("n3-grammar");
+  expect(report.question_prompt).not.toBe("");
+  expect(report.question_choices.length).toBeGreaterThan(1);
+  expect(report.issue_details).toBe("Traduction à vérifier");
+});
+
+test("kanji question reports submit the current word context exactly once", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.__submittedQuestionReports = [];
+    window.collectiveSync = { reportQuestion: async payload => { window.__submittedQuestionReports.push(payload); return true; } };
+  });
+  page.on("dialog", async dialog => {
+    if (dialog.type() === "confirm") await dialog.accept();
+    else if (dialog.type() === "prompt") await dialog.accept("Lecture à vérifier");
+    else await dialog.accept();
+  });
+
+  await page.locator("#dashboard-kanji").click();
+  await page.locator("[data-range='0']").click();
+  await page.locator("#kanji-start-selected").click();
+  await expect(page.locator("#kanji-report-question-btn")).toBeVisible();
+  await page.locator("#kanji-report-question-btn").click();
+
+  await expect.poll(() => page.evaluate(() => window.__submittedQuestionReports.length)).toBe(1);
+  const report = await page.evaluate(() => window.__submittedQuestionReports[0]);
+  expect(report.subject_id).toBe("kanji");
+  expect(report.question_prompt).not.toBe("");
+  expect(report.question_choices.length).toBeGreaterThan(1);
+  expect(report.issue_details).toBe("Lecture à vérifier");
 });
 
