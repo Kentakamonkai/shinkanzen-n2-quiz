@@ -26,8 +26,66 @@
   };
   const lang=()=>document.getElementById("language-select")?.value||"fr";
   const L=()=>labels[lang()]||labels.fr;
+  const ui={
+    vi:{intro:"Chọn chính xác những ngày muốn ôn tập và tạo bài luyện tập.",selectAll:"Chọn tất cả",clearAll:"Bỏ chọn tất cả",week:"Tuần",day:"Ngày",questions:"câu hỏi",selected:"ngày đã chọn",format:"ĐỊNH DẠNG BÀI LUYỆN",countTitle:"Số câu hỏi",countHelp:"Chọn độ dài bài luyện tập.",start:"Bắt đầu"},
+    "zh-CN":{intro:"准确选择要复习的日期并创建练习。",selectAll:"全选",clearAll:"取消全选",week:"第",day:"第",questions:"道题",selected:"天已选",format:"练习形式",countTitle:"题目数量",countHelp:"选择练习长度。",start:"开始"},
+    "zh-TW":{intro:"選擇要複習的日期並建立練習。",selectAll:"全選",clearAll:"取消全選",week:"第",day:"第",questions:"題",selected:"天已選",format:"練習形式",countTitle:"題目數量",countHelp:"選擇練習長度。",start:"開始"},
+    ko:{intro:"복습할 날짜를 선택하고 학습 세션을 구성하세요.",selectAll:"전체 선택",clearAll:"전체 해제",week:"주차",day:"일차",questions:"문제",selected:"일 선택됨",format:"학습 세션 형식",countTitle:"문제 수",countHelp:"연습할 문제 수를 선택하세요.",start:"시작"},
+    es:{intro:"Selecciona los días que quieres repasar y prepara tu sesión.",selectAll:"Seleccionar todo",clearAll:"Deseleccionar todo",week:"Semana",day:"Día",questions:"preguntas",selected:"días seleccionados",format:"FORMATO DE SESIÓN",countTitle:"Número de preguntas",countHelp:"Elige la duración de tu práctica.",start:"Empezar"},
+    it:{intro:"Seleziona i giorni da ripassare e prepara la tua sessione.",selectAll:"Seleziona tutto",clearAll:"Deseleziona tutto",week:"Settimana",day:"Giorno",questions:"domande",selected:"giorni selezionati",format:"FORMATO DELLA SESSIONE",countTitle:"Numero di domande",countHelp:"Scegli la durata dell'esercitazione.",start:"Inizia"},
+    ne:{intro:"पुनरावृत्ति गर्न चाहेका दिन छानेर अभ्यास सत्र तयार गर्नुहोस्।",selectAll:"सबै छान्नुहोस्",clearAll:"सबै हटाउनुहोस्",week:"हप्ता",day:"दिन",questions:"प्रश्न",selected:"दिन छानिएका",format:"अभ्यास सत्रको ढाँचा",countTitle:"प्रश्न संख्या",countHelp:"अभ्यासको लम्बाइ छान्नुहोस्।",start:"सुरु गर्नुहोस्"},
+    my:{intro:"ပြန်လည်လေ့လာလိုသော ရက်များကို ရွေးချယ်ပြီး လေ့ကျင့်မှုကို စီစဉ်ပါ။",selectAll:"အားလုံးရွေးရန်",clearAll:"အားလုံးဖြုတ်ရန်",week:"အပတ်",day:"ရက်",questions:"မေးခွန်း",selected:"ရက် ရွေးထားသည်",format:"လေ့ကျင့်မှု ပုံစံ",countTitle:"မေးခွန်းအရေအတွက်",countHelp:"လေ့ကျင့်မည့် အရှည်ကို ရွေးပါ။",start:"စတင်ရန်"},
+    fr:{intro:"Choisis précisément les jours à réviser et compose ta session.",selectAll:"Tout sélectionner",clearAll:"Tout désélectionner",week:"Semaine",day:"Jour",questions:"questions",selected:"jours sélectionnés",format:"FORMAT DE SESSION",countTitle:"Nombre de questions",countHelp:"Choisis la longueur de ton entraînement.",start:"Commencer"},
+    en:{intro:"Select the days you want to review and build your session.",selectAll:"Select all",clearAll:"Clear selection",week:"Week",day:"Day",questions:"questions",selected:"days selected",format:"SESSION FORMAT",countTitle:"Number of questions",countHelp:"Choose the length of your practice session.",start:"Start"},
+    be:{intro:"Выберы дні для паўтарэння і складзі вучэбную сесію.",selectAll:"Выбраць усё",clearAll:"Зняць выбар",week:"Тыдзень",day:"Дзень",questions:"пытанняў",selected:"дзён выбрана",format:"ФАРМАТ СЕСІІ",countTitle:"Колькасць пытанняў",countHelp:"Выберы працягласць практыкавання.",start:"Пачаць"}
+  };
+  const U=()=>ui[lang()]||ui.fr;
+
   const dayKeys=[...new Set(data.questions.map(q=>q.week+"-"+q.day))].sort((a,b)=>{const [aw,ad]=a.split("-").map(Number),[bw,bd]=b.split("-").map(Number);return aw-bw||ad-bd;});const selectedDays=new Set();let questionCount=25;
-  const applyLabels=()=>{const l=L(),set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};set("vocabulary-kicker","語彙 · "+l.subject);set("vocabulary-heading",l.title);set("vocabulary-intro","Choisis précisément les jours à réviser et compose ta session.");set("vocabulary-back",l.back);const grid=document.getElementById("vocabulary-categories"),host=document.getElementById("vocabulary-day-selector");if(!grid||!host)return;grid.innerHTML="";host.innerHTML='<div class="vocab-selection-tools"><button type="button" id="vocab-select-all">Tout sélectionner</button><button type="button" id="vocab-clear-all">Tout désélectionner</button></div>'+[1,2,3].map(week=>{const days=dayKeys.filter(k=>Number(k.split("-")[0])===week);return '<section class="vocab-week-panel"><h2>Semaine '+week+'</h2><div class="vocab-day-grid">'+days.map(key=>{const [w,d]=key.split("-").map(Number),count=data.questions.filter(q=>q.week===w&&q.day===d).length,active=selectedDays.has(key);return '<button type="button" class="vocab-day-card'+(active?' selected':'')+'" data-vocab-day="'+key+'" aria-pressed="'+active+'"><strong>Day '+d+'</strong><small>'+count+' questions</small></button>';}).join("")+'</div></section>';}).join("")+'<div class="n2-session-panel"><div class="n2-session-copy"><p class="n2-section-kicker">FORMAT DE SESSION</p><h2>Nombre de questions</h2><p>Choisis la longueur de ton entraînement.</p></div><div class="n2-size-options">'+[25,50,75,100].map(n=>'<button type="button" data-vocab-size="'+n+'" class="'+(questionCount===n?'selected':'')+'"><strong>'+n+'</strong></button>').join("")+'</div><div class="vocab-selection-footer"><p>'+selectedDays.size+' jours sélectionnés</p><button id="vocab-start" class="n2-start-btn" type="button" '+(selectedDays.size?'':'disabled')+'>Commencer · '+questionCount+' questions →</button></div></div>';host.querySelectorAll("[data-vocab-day]").forEach(btn=>btn.addEventListener("click",()=>{const k=btn.dataset.vocabDay;selectedDays.has(k)?selectedDays.delete(k):selectedDays.add(k);applyLabels();}));host.querySelector("#vocab-select-all")?.addEventListener("click",()=>{dayKeys.forEach(k=>selectedDays.add(k));applyLabels();});host.querySelector("#vocab-clear-all")?.addEventListener("click",()=>{selectedDays.clear();applyLabels();});host.querySelectorAll("[data-vocab-size]").forEach(btn=>btn.addEventListener("click",()=>{questionCount=Number(btn.dataset.vocabSize);applyLabels();}));host.querySelector("#vocab-start")?.addEventListener("click",()=>{const pool=data.questions.map((q,i)=>({q,index:i})).filter(x=>selectedDays.has(x.q.week+"-"+x.q.day)).map(x=>x.index);if(!pool.length)return;window.ACTIVE_QUIZ_DATA=data;window.ACTIVE_VOCABULARY_LABEL=l.subject;window.ACTIVE_VOCABULARY_CATEGORY=[...selectedDays].join(",");const selector=document.getElementById("language-select");if(selector)window.ACTIVE_VOCABULARY_LANGUAGE=selector.value||"fr";startSession("classic",pool,Math.min(questionCount,pool.length));});};
+  const applyLabels=()=>{
+    const l=L(),u=U(),set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+    set("vocabulary-kicker","語彙 · "+l.subject);
+    set("vocabulary-heading",l.title);
+    set("vocabulary-intro",u.intro);
+    set("vocabulary-back",l.back);
+    const grid=document.getElementById("vocabulary-categories"),host=document.getElementById("vocabulary-day-selector");
+    if(!grid||!host)return;
+    grid.innerHTML="";
+    const weekSections=[1,2,3].map(week=>{
+      const days=dayKeys.filter(key=>Number(key.split("-")[0])===week);
+      const cards=days.map(key=>{
+        const [w,d]=key.split("-").map(Number);
+        const count=data.questions.filter(q=>q.week===w&&q.day===d).length;
+        const active=selectedDays.has(key);
+        const dayLabel=u.day+d+(lang().startsWith("zh")?"天":"");
+        return "<button type=\"button\" class=\"vocab-day-card"+(active?" selected":"")+"\" data-vocab-day=\""+key+"\" aria-pressed=\""+active+"\"><strong>"+dayLabel+"</strong><small>"+count+" "+u.questions+"</small></button>";
+      }).join("");
+      const weekLabel=u.week+(lang().startsWith("zh")?week+"週":" "+week);
+      return "<section class=\"vocab-week-panel\"><h2>"+weekLabel+"</h2><div class=\"vocab-day-grid\">"+cards+"</div></section>";
+    }).join("");
+    const sizeOptions=[25,50,75,100].map(n=>"<button type=\"button\" data-vocab-size=\""+n+"\" class=\""+(questionCount===n?"selected":"")+"\"><strong>"+n+"</strong></button>").join("");
+    host.innerHTML="<div class=\"vocab-selection-tools\"><button type=\"button\" id=\"vocab-select-all\">"+u.selectAll+"</button><button type=\"button\" id=\"vocab-clear-all\">"+u.clearAll+"</button></div>"+weekSections+
+      "<div class=\"n2-session-panel\"><div class=\"n2-session-copy\"><p class=\"n2-section-kicker\">"+u.format+"</p><h2>"+u.countTitle+"</h2><p>"+u.countHelp+"</p></div><div class=\"n2-size-options\">"+sizeOptions+
+      "</div><div class=\"vocab-selection-footer\"><p>"+selectedDays.size+" "+u.selected+"</p><button id=\"vocab-start\" class=\"n2-start-btn\" type=\"button\" "+(selectedDays.size?"":"disabled")+">"+u.start+" · "+questionCount+" "+u.questions+" →</button></div></div>";
+    host.querySelectorAll("[data-vocab-day]").forEach(btn=>btn.addEventListener("click",()=>{
+      const key=btn.dataset.vocabDay;
+      selectedDays.has(key)?selectedDays.delete(key):selectedDays.add(key);
+      applyLabels();
+    }));
+    host.querySelector("#vocab-select-all")?.addEventListener("click",()=>{dayKeys.forEach(key=>selectedDays.add(key));applyLabels();});
+    host.querySelector("#vocab-clear-all")?.addEventListener("click",()=>{selectedDays.clear();applyLabels();});
+    host.querySelectorAll("[data-vocab-size]").forEach(btn=>btn.addEventListener("click",()=>{questionCount=Number(btn.dataset.vocabSize);applyLabels();}));
+    host.querySelector("#vocab-start")?.addEventListener("click",()=>{
+      const pool=data.questions.map((q,index)=>({q,index})).filter(item=>selectedDays.has(item.q.week+"-"+item.q.day)).map(item=>item.index);
+      if(!pool.length)return;
+      window.ACTIVE_QUIZ_DATA=data;
+      window.ACTIVE_VOCABULARY_LABEL=l.subject;
+      window.ACTIVE_VOCABULARY_CATEGORY=[...selectedDays].join(",");
+      const selector=document.getElementById("language-select");
+      if(selector)window.ACTIVE_VOCABULARY_LANGUAGE=selector.value||"fr";
+      startSession("classic",pool,Math.min(questionCount,pool.length));
+    });
+  };
   const restartLabels={vi:"Bắt đầu lại phiên","zh-CN":"重新开始本次练习","zh-TW":"重新開始本次練習",ko:"세션 다시 시작",es:"Reiniciar la sesión",it:"Ricomincia la sessione",ne:"सत्र फेरि सुरु गर्नुहोस्",my:"လေ့ကျင့်မှုကို ပြန်စပါ",fr:"Recommencer la session",en:"Restart session",be:"Пачаць сесію нанова"};
   window.VOCABULARY_UI_LABELS=Object.fromEntries(Object.entries(labels).map(([language,l])=>[language,{subject:l.subject,choose:l.choose,restart:restartLabels[language]}]));
   document.getElementById("dashboard-vocabulary")?.addEventListener("click",()=>{
