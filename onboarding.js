@@ -837,7 +837,4 @@ window.applyOnboardingTranslations=function(){if(typeof originalApplyV2==="funct
 syncV2GameCopy();
 
 
-};
-renderSettingsShareCopy();
-
 })();
