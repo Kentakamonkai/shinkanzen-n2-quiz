@@ -1,12 +1,11 @@
 -- Privacy-conscious client error monitoring.
--- Raw events are visible only to their submitting account; the dashboard reads
--- a separate aggregate table that contains no user identifiers or user content.
+-- The ingest trigger validates and aggregates events but returns NULL, so raw
+-- browser events are never persisted. The dashboard reads only anonymized counts.
 
 create schema if not exists private;
 revoke all on schema private from public, anon, authenticated;
 
 create table if not exists public.client_error_events (
-  id bigint generated always as identity primary key,
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   event_type text not null check (event_type in (
     'javascript_error', 'unhandled_rejection', 'resource_load_failure',
@@ -39,6 +38,13 @@ create table if not exists public.client_error_aggregates (
   primary key (fingerprint, bucket_start)
 );
 
+create table if not exists private.client_error_rate_limits (
+  user_id uuid not null,
+  window_start timestamptz not null,
+  events integer not null default 0,
+  primary key (user_id, window_start)
+);
+
 alter table public.client_error_events enable row level security;
 alter table public.client_error_aggregates enable row level security;
 
@@ -48,7 +54,7 @@ grant insert (
   browser, device, app_version, fingerprint
 ) on public.client_error_events to authenticated;
 
-create policy "Learners can submit their own technical events"
+create policy "Authenticated learners can submit technical events"
   on public.client_error_events
   for insert to authenticated
   with check (user_id = (select auth.uid()));
@@ -61,40 +67,44 @@ create policy "Authenticated users can read anonymized technical aggregates"
   for select to authenticated
   using (true);
 
-create index if not exists client_error_events_user_created_idx
-  on public.client_error_events (user_id, created_at desc);
+revoke all on table private.client_error_rate_limits from public, anon, authenticated;
+
 create index if not exists client_error_aggregates_bucket_idx
   on public.client_error_aggregates (bucket_start desc);
 
-create or replace function private.enforce_client_error_rate_limit()
+create or replace function private.ingest_client_error()
 returns trigger
 language plpgsql
 security definer
 set search_path = ''
 as $$
+declare
+  v_user_id uuid := auth.uid();
+  v_window timestamptz := date_trunc('minute', now());
+  v_recent integer;
 begin
-  if auth.uid() is null or new.user_id is distinct from auth.uid() then
+  if v_user_id is null or new.user_id is distinct from v_user_id then
     raise exception 'Authentication required';
   end if;
-  if (
-    select count(*)
-    from public.client_error_events e
-    where e.user_id = auth.uid()
-      and e.created_at > now() - interval '15 minutes'
-  ) >= 30 then
+
+  delete from private.client_error_rate_limits
+  where window_start < now() - interval '30 minutes';
+
+  select coalesce(sum(l.events), 0)::integer
+    into v_recent
+  from private.client_error_rate_limits l
+  where l.user_id = v_user_id
+    and l.window_start >= now() - interval '15 minutes';
+
+  if v_recent >= 30 then
     raise exception 'Client error reporting rate limit exceeded';
   end if;
-  return new;
-end;
-$$;
 
-create or replace function private.aggregate_client_error()
-returns trigger
-language plpgsql
-security definer
-set search_path = ''
-as $$
-begin
+  insert into private.client_error_rate_limits (user_id, window_start, events)
+  values (v_user_id, v_window, 1)
+  on conflict (user_id, window_start) do update
+    set events = private.client_error_rate_limits.events + 1;
+
   insert into public.client_error_aggregates (
     fingerprint, event_type, error_name, page, resource, http_status,
     browser, device, app_version, bucket_start, occurrences
@@ -105,24 +115,20 @@ begin
   )
   on conflict (fingerprint, bucket_start) do update
     set occurrences = public.client_error_aggregates.occurrences + 1;
-  return new;
+
+  -- Do not persist the raw event row; only the anonymized aggregate survives.
+  return null;
 end;
 $$;
 
-revoke all on function private.enforce_client_error_rate_limit() from public, anon, authenticated;
-revoke all on function private.aggregate_client_error() from public, anon, authenticated;
+revoke all on function private.ingest_client_error() from public, anon, authenticated;
 
-drop trigger if exists client_error_rate_limit on public.client_error_events;
-create trigger client_error_rate_limit
+drop trigger if exists client_error_ingest on public.client_error_events;
+create trigger client_error_ingest
   before insert on public.client_error_events
-  for each row execute function private.enforce_client_error_rate_limit();
-
-drop trigger if exists client_error_aggregate on public.client_error_events;
-create trigger client_error_aggregate
-  after insert on public.client_error_events
-  for each row execute function private.aggregate_client_error();
+  for each row execute function private.ingest_client_error();
 
 comment on table public.client_error_events is
-  'Raw technical telemetry. No raw messages, stack traces, query strings, IP addresses, nicknames or learner content.';
+  'Transient ingestion surface. A private trigger aggregates and discards each raw event; no raw browser event is stored.';
 comment on table public.client_error_aggregates is
-  'Anonymized minute-bucket aggregates used by the technical monitoring dashboard.';
+  'Anonymized minute-bucket aggregates only; no user identifiers or learner content.';
