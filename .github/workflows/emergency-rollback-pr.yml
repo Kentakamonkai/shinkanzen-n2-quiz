@@ -100,13 +100,22 @@ jobs:
           TARGET_SHA: ${{ steps.revert.outputs.target_sha }}
         run: |
           set -euo pipefail
+          cat > "$RUNNER_TEMP/rollback-pr-body.md" <<EOF
+          This draft PR reverts commit $TARGET_SHA from main.
+
+          The rollback workflow ran npm test and the full Playwright browser/responsive audit against the reverted tree before opening this PR. It also dispatches the standard quality-gate and visual-audit workflows against this branch. Review those checks and the revert diff, then mark ready and merge through the normal protected process. GitHub Pages will redeploy after merge.
+
+          This source rollback does not modify or restore Supabase production data or learner records.
+
+          Workflow run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID
+          EOF
           gh pr create \
             --repo "$GITHUB_REPOSITORY" \
             --base main \
             --head "$BRANCH" \
             --draft \
             --title "Emergency rollback: ${TARGET_SHA:0:12}" \
-            --body "This draft PR reverts commit `$TARGET_SHA` from main.\n\nThe rollback workflow ran `npm test` and the full Playwright browser/responsive audit against the reverted tree before opening this PR. It also dispatches the standard quality-gate and visual-audit workflows against this branch. Review those checks and the revert diff, then mark ready and merge through the normal protected process. GitHub Pages will redeploy after merge.\n\nThis source rollback does not modify or restore Supabase production data or learner records.\n\nWorkflow run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            --body-file "$RUNNER_TEMP/rollback-pr-body.md"
 
       - name: Dispatch standard PR checks for rollback branch
         env:
