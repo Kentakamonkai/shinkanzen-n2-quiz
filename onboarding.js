@@ -389,7 +389,6 @@ $("avatar-create-confirm").addEventListener("click",()=>{
  input.setCustomValidity("");
  player.name=name;player.avatarId=window.selectedAvatarId;player.avatarCatalogVersion=window.AVATAR_CATALOG_VERSION;player.setupComplete=true;savePlayer();renderDashboard();screen("dashboard");
 });
-$("global-home-btn").addEventListener("click",()=>screen("dashboard"));
 $("dashboard-profile-btn").addEventListener("click",()=>screen("profile"));
 $("dashboard-mistakes-btn").addEventListener("click",()=>screen("mistakes"));
 $("settings-language-select").addEventListener("change",event=>{
@@ -415,7 +414,7 @@ buildLanguageOptions();
 $("settings-open").addEventListener("click",renderSettingsValues);
 if(localStorage.getItem(LANGUAGE_PREF_KEY)&&ONBOARDING_LANGS.includes(localStorage.getItem(LANGUAGE_PREF_KEY)))state.lang=localStorage.getItem(LANGUAGE_PREF_KEY);
 else state.lang="fr";
-translateUi();renderSettingsValues();renderThemeSettingCopy();applySiteTheme(localStorage.getItem(SITE_THEME_KEY)||"classic");
+translateUi();renderSettingsValues();renderThemeSettingCopy();applySiteTheme(localStorage.getItem(SITE_THEME_KEY)||"classic");updateAvatar();
 const firstScreen=!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language":(!player.setupComplete?"onboarding-intro":"dashboard");
 // Initial screen selection is deferred until all onboarding constants are initialized.
 
@@ -748,7 +747,9 @@ function renderProfile(){
 }
 window.renderProfileV2=renderProfile;
 window.addEventListener("kanji-study-session-saved",()=>renderProfile());
-// Initial screen rendering is deferred until every navigation handler has been registered.
+// Safe to translate and select the initial screen now: all reward and language constants are initialized.
+applyOnboardingTranslations();
+screen(firstScreen);
 
 
 /* V2 interactions: mode explainer, countdown, player avatar and stats shortcut */
@@ -876,10 +877,5 @@ $("settings-share-native")?.addEventListener("click",async()=>{
 const originalApplySettingsShare=window.applyOnboardingTranslations;
 window.applyOnboardingTranslations=function(){if(typeof originalApplySettingsShare==="function")originalApplySettingsShare();renderSettingsShareCopy();};
 renderSettingsShareCopy();
-
-// Render only after all controls are wired. A rendering error must not disable navigation.
-try { applyOnboardingTranslations(); } catch(error) { console.error("Onboarding translation failed",error); }
-try { screen(firstScreen); } catch(error) { console.error("Initial screen render failed",error); document.getElementById("screen-dashboard")?.classList.add("active"); }
-try { updateAvatar(); } catch(error) { console.error("Avatar render failed",error); const host=document.getElementById("dashboard-avatar"); if(host&&!host.querySelector(".avatar-emoji")) host.innerHTML='<span class="avatar-emoji">🐼</span>'; }
 
 })();
