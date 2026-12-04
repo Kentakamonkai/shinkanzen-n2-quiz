@@ -1197,3 +1197,79 @@ test("avatar controls are localized, keyboard accessible and respect reduced mot
   expect(animationName).toBe("none");
 });
 
+test("N2 question reports submit the current question context exactly once", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.__submittedQuestionReports = [];
+    window.collectiveSync = { reportQuestion: async payload => { window.__submittedQuestionReports.push(payload); return true; } };
+  });
+  page.on("dialog", async dialog => {
+    if (dialog.type() === "prompt") await dialog.accept("Erreur de formulation à vérifier");
+    else await dialog.accept();
+  });
+
+  await page.locator("#dashboard-start").click();
+  await page.locator("[data-n2-block='1']").click();
+  await page.locator("#n2-start-test").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await page.locator("#report-question-btn").click();
+
+  await expect.poll(() => page.evaluate(() => window.__submittedQuestionReports.length)).toBe(1);
+  const report = await page.evaluate(() => window.__submittedQuestionReports[0]);
+  expect(report.subject_id).toBe("grammar-n2");
+  expect(report.question_prompt).not.toBe("");
+  expect(report.question_choices.length).toBeGreaterThan(1);
+  expect(report.issue_details).toBe("Erreur de formulation à vérifier");
+});
+
+test("N3 question reports submit the current question context exactly once", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.__submittedQuestionReports = [];
+    window.collectiveSync = { reportQuestion: async payload => { window.__submittedQuestionReports.push(payload); return true; } };
+  });
+  page.on("dialog", async dialog => {
+    if (dialog.type() === "prompt") await dialog.accept("Traduction à vérifier");
+    else await dialog.accept();
+  });
+
+  await page.locator("#dashboard-n3-open").click();
+  await page.locator("[data-n3-block='1']").click();
+  await page.locator("#n3-start-test").click();
+  await expect(page.locator("#screen-n3-quiz")).toHaveClass(/active/);
+  await page.locator("#n3-report-question-btn").click();
+
+  await expect.poll(() => page.evaluate(() => window.__submittedQuestionReports.length)).toBe(1);
+  const report = await page.evaluate(() => window.__submittedQuestionReports[0]);
+  expect(report.subject_id).toBe("n3-grammar");
+  expect(report.question_prompt).not.toBe("");
+  expect(report.question_choices.length).toBeGreaterThan(1);
+  expect(report.issue_details).toBe("Traduction à vérifier");
+});
+
+test("kanji question reports submit the current word context exactly once", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.__submittedQuestionReports = [];
+    window.collectiveSync = { reportQuestion: async payload => { window.__submittedQuestionReports.push(payload); return true; } };
+  });
+  page.on("dialog", async dialog => {
+    if (dialog.type() === "confirm") await dialog.accept();
+    else if (dialog.type() === "prompt") await dialog.accept("Lecture à vérifier");
+    else await dialog.accept();
+  });
+
+  await page.locator("#dashboard-kanji").click();
+  await page.locator("[data-range='0']").click();
+  await page.locator("#kanji-start-selected").click();
+  await expect(page.locator("#kanji-report-question-btn")).toBeVisible();
+  await page.locator("#kanji-report-question-btn").click();
+
+  await expect.poll(() => page.evaluate(() => window.__submittedQuestionReports.length)).toBe(1);
+  const report = await page.evaluate(() => window.__submittedQuestionReports[0]);
+  expect(report.subject_id).toBe("kanji");
+  expect(report.question_prompt).not.toBe("");
+  expect(report.question_choices.length).toBeGreaterThan(1);
+  expect(report.issue_details).toBe("Lecture à vérifier");
+});
+
