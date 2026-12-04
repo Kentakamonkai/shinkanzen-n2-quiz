@@ -9,7 +9,7 @@ const AVATARS=[
 ];
 window.AVATAR_CATALOG=AVATARS;
 window.AVATAR_CATALOG_VERSION="2026-12-pack-v1";
-const ONBOARDING_LANGS=["vi","zh-CN","zh-TW","ko","es","it","ne","my","fr","en","be"];
+const LANGS=["vi","zh-CN","zh-TW","ko","es","it","ne","my","fr","en","be"];
 const FLAGS={"vi":"🇻🇳","zh-CN":"🇨🇳","zh-TW":"🇹🇼","ko":"🇰🇷","es":"🇨🇱","it":"🇮🇹","ne":"🇳🇵","my":"🇲🇲","fr":"🇫🇷","en":"🇬🇧","be":"🇧🇾"};
 const NAMES={"vi":"Tiếng Việt","zh-CN":"简体中文","zh-TW":"繁體中文（台灣）","ko":"한국어","es":"Español (Chile)","it":"Italiano","ne":"नेपाली","my":"မြန်မာ","fr":"Français","en":"English","be":"Беларуская"};
 const D={
@@ -336,8 +336,8 @@ window.applyOnboardingTranslations=applyOnboardingTranslations;
 function buildLanguageOptions(){
  const grid=$("onboarding-language-grid"),select=$("settings-language-select");
  const flag=code=>'<img class="lang-flag" src="https://flagcdn.com/w40/'+(FLAG_CODES[code]||"fr")+'.png" alt="'+(NAMES[code]||code)+' flag" loading="lazy">';
- if(grid)grid.innerHTML=ONBOARDING_LANGS.map(code=>'<button class="language-choice" type="button" data-onboarding-lang="'+code+'"><span>'+flag(code)+'</span><strong>'+NAMES[code]+'</strong><b>→</b></button>').join("");
- if(select)select.innerHTML=ONBOARDING_LANGS.map(code=>'<option value="'+code+'">'+NAMES[code]+'</option>').join("");
+ if(grid)grid.innerHTML=LANGS.map(code=>'<button class="language-choice" type="button" data-onboarding-lang="'+code+'"><span>'+flag(code)+'</span><strong>'+NAMES[code]+'</strong><b>→</b></button>').join("");
+ if(select)select.innerHTML=LANGS.map(code=>'<option value="'+code+'">'+NAMES[code]+'</option>').join("");
   updateLanguageFlag(select?.value||state.lang);
 }
 function renderAvatarCatalog(){
@@ -368,7 +368,7 @@ function renderSettingsValues(){
  if(name)name.value=player.name||"";
 }
 function chooseLanguage(code){
- if(!ONBOARDING_LANGS.includes(code))return;
+ if(!LANGS.includes(code))return;
  state.lang=code;
  if(typeof window.setAppLanguage==="function")window.setAppLanguage(code);
  applyOnboardingTranslations();
@@ -389,10 +389,11 @@ $("avatar-create-confirm").addEventListener("click",()=>{
  input.setCustomValidity("");
  player.name=name;player.avatarId=window.selectedAvatarId;player.avatarCatalogVersion=window.AVATAR_CATALOG_VERSION;player.setupComplete=true;savePlayer();renderDashboard();screen("dashboard");
 });
+$("global-home-btn").addEventListener("click",()=>screen("dashboard"));
 $("dashboard-profile-btn").addEventListener("click",()=>screen("profile"));
 $("dashboard-mistakes-btn").addEventListener("click",()=>screen("mistakes"));
 $("settings-language-select").addEventListener("change",event=>{
- const code=event.target.value;if(!ONBOARDING_LANGS.includes(code))return;
+ const code=event.target.value;if(!LANGS.includes(code))return;
  updateLanguageFlag(code);
  state.lang=code;
  if(typeof window.setAppLanguage==="function")window.setAppLanguage(code);
@@ -412,9 +413,9 @@ $("settings-save-profile").addEventListener("click",()=>{
 const oldProfileEdit=$("avatar-edit-toggle");if(oldProfileEdit)oldProfileEdit.classList.add("hidden");
 buildLanguageOptions();
 $("settings-open").addEventListener("click",renderSettingsValues);
-if(localStorage.getItem(LANGUAGE_PREF_KEY)&&ONBOARDING_LANGS.includes(localStorage.getItem(LANGUAGE_PREF_KEY)))state.lang=localStorage.getItem(LANGUAGE_PREF_KEY);
+if(localStorage.getItem(LANGUAGE_PREF_KEY)&&LANGS.includes(localStorage.getItem(LANGUAGE_PREF_KEY)))state.lang=localStorage.getItem(LANGUAGE_PREF_KEY);
 else state.lang="fr";
-translateUi();renderSettingsValues();renderThemeSettingCopy();applySiteTheme(localStorage.getItem(SITE_THEME_KEY)||"classic");updateAvatar();
+translateUi();renderSettingsValues();renderThemeSettingCopy();applySiteTheme(localStorage.getItem(SITE_THEME_KEY)||"classic");
 const firstScreen=!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language":(!player.setupComplete?"onboarding-intro":"dashboard");
 // Initial screen selection is deferred until all onboarding constants are initialized.
 
@@ -747,9 +748,7 @@ function renderProfile(){
 }
 window.renderProfileV2=renderProfile;
 window.addEventListener("kanji-study-session-saved",()=>renderProfile());
-// Safe to translate and select the initial screen now: all reward and language constants are initialized.
-applyOnboardingTranslations();
-screen(firstScreen);
+// Initial screen rendering is deferred until every navigation handler has been registered.
 
 
 /* V2 interactions: mode explainer, countdown, player avatar and stats shortcut */
@@ -877,5 +876,10 @@ $("settings-share-native")?.addEventListener("click",async()=>{
 const originalApplySettingsShare=window.applyOnboardingTranslations;
 window.applyOnboardingTranslations=function(){if(typeof originalApplySettingsShare==="function")originalApplySettingsShare();renderSettingsShareCopy();};
 renderSettingsShareCopy();
+
+// Render only after all controls are wired. A rendering error must not disable navigation.
+try { applyOnboardingTranslations(); } catch(error) { console.error("Onboarding translation failed",error); }
+try { screen(firstScreen); } catch(error) { console.error("Initial screen render failed",error); document.getElementById("screen-dashboard")?.classList.add("active"); }
+try { updateAvatar(); } catch(error) { console.error("Avatar render failed",error); const host=document.getElementById("dashboard-avatar"); if(host&&!host.querySelector(".avatar-emoji")) host.innerHTML='<span class="avatar-emoji">🐼</span>'; }
 
 })();
