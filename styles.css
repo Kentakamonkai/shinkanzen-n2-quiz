@@ -3031,3 +3031,22 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
 .lab-variant-26 .lab-title:before{content:"◆";color:#fff0b6;font-size:8px;text-shadow:0 0 6px #fff2}
 .lab-variant-26 .lab-title:after{content:"✦";margin-left:2px;color:#fff0b6;font-size:8px;text-shadow:0 0 6px #fff2}
 @media(max-width:480px){.lab-title{max-width:100%;font-size:8px}.lab-variant-22 .lab-title{font-size:9px}}
+
+
+/* Phase 4 · privacy-conscious technical monitoring */
+.admin-monitor-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.admin-monitor-summary>span{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line,#e5e5e5);border-radius:14px;background:var(--panel,#fff)}
+.admin-monitor-summary b{font-size:22px;font-variant-numeric:tabular-nums}
+.admin-monitor-summary small,.admin-client-error-meta{color:var(--muted,#777);font-size:12px}
+.admin-client-error-list{display:grid;gap:10px}
+.admin-client-error{padding:14px 16px;border:1px solid var(--line,#e5e5e5);border-left:4px solid #94a3b8;border-radius:14px;background:var(--panel,#fff)}
+.admin-client-error.warning{border-left-color:#d49a35}
+.admin-client-error.critical{border-left-color:#d45b5b}
+.admin-client-error-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-client-error-heading strong{overflow-wrap:anywhere}
+.admin-client-error-heading span{font-size:10px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.admin-client-error p{margin:7px 0;font-size:13px;overflow-wrap:anywhere}
+.admin-client-error>small{display:block;color:var(--muted,#777);font-size:12px}
+.admin-client-error-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:9px}
+.admin-monitor-empty{padding:14px;border:1px dashed var(--line,#e5e5e5);border-radius:12px;color:var(--muted,#777);font-size:13px;line-height:1.6}
+@media(max-width:560px){.admin-monitor-summary{grid-template-columns:1fr 1fr}.admin-monitor-summary>span:first-child{grid-column:1/-1}.admin-client-error-heading{align-items:flex-start;flex-direction:column;gap:5px}}
