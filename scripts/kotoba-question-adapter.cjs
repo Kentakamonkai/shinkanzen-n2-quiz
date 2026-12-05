@@ -6,6 +6,27 @@ function isObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
+function importLocaleMap(target, source, options, fieldName) {
+  if (source !== undefined && !isObject(source)) {
+    throw new TypeError("Legacy " + fieldName + " must be a locale-keyed object");
+  }
+  for (const [locale, value] of Object.entries(source || {})) {
+    if (!LOCALES.includes(locale)) throw new TypeError("Unsupported translation locale: " + locale);
+    if (Object.prototype.hasOwnProperty.call(target, locale)) {
+      throw new TypeError("Duplicate prompt translation locale across legacy fields: " + locale);
+    }
+    if (typeof value !== "string" || !value.trim()) continue;
+    target[locale] = {
+      prompt: value,
+      status: "needs_review",
+      provenance: {
+        source: options.sourceFile || "legacy import",
+        notes: "Imported from " + fieldName + " without linguistic verification; review against the Japanese source before publication."
+      }
+    };
+  }
+}
+
 function adaptLegacyQuestion(question, options = {}) {
   if (!isObject(question)) throw new TypeError("Legacy question must be an object");
   const id = typeof question.id === "string" ? question.id.trim() : "";
@@ -16,27 +37,14 @@ function adaptLegacyQuestion(question, options = {}) {
   if (!Number.isInteger(answerIndex) || answerIndex < 0 || answerIndex >= question.choices.length) {
     throw new RangeError("Legacy answer index does not reference a choice");
   }
-  if (question.translations !== undefined && !isObject(question.translations)) {
-    throw new TypeError("Legacy translations must be a locale-keyed object");
-  }
 
   const choices = question.choices.map((text, index) => {
     if (typeof text !== "string" || !text.trim()) throw new TypeError("Legacy choices must be non-empty strings");
     return { id: id + ":choice:" + String(index + 1).padStart(2, "0"), text };
   });
   const translations = {};
-  for (const [locale, value] of Object.entries(question.translations || {})) {
-    if (!LOCALES.includes(locale)) throw new TypeError("Unsupported translation locale: " + locale);
-    if (typeof value !== "string" || !value.trim()) continue;
-    translations[locale] = {
-      prompt: value,
-      status: "needs_review",
-      provenance: {
-        source: options.sourceFile || "legacy import",
-        notes: "Imported without linguistic verification; review against the Japanese source before publication."
-      }
-    };
-  }
+  importLocaleMap(translations, question.translations, options, "translations");
+  importLocaleMap(translations, question.promptTranslations, options, "promptTranslations");
 
   const record = {
     schemaVersion: 1,
@@ -56,6 +64,7 @@ function adaptLegacyQuestion(question, options = {}) {
   };
   if (question.grammar) record.category = String(question.grammar);
   if (Number.isInteger(question.ch) && question.ch > 0) record.chapter = question.ch;
+  if (question.block !== undefined) record.category = record.category || String(question.block);
   return record;
 }
 
