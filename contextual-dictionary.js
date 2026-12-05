@@ -46,7 +46,10 @@
     modal = document.createElement("div");
     modal.className = "context-dictionary-backdrop";
     modal.hidden = true;
-    modal.innerHTML = '<section class="context-dictionary-dialog" role="dialog" aria-modal="true" aria-labelledby="context-dictionary-term"><button class="context-dictionary-close" type="button" aria-label="Close">×</button><p class="context-dictionary-kicker">Contextual dictionary</p><h2 id="context-dictionary-term"></h2><p class="context-dictionary-reading"></p><div class="context-dictionary-definition"></div></section>';
+    modal.innerHTML = '<section class="context-dictionary-dialog" role="dialog" aria-modal="true" aria-labelledby="context-dictionary-term"><button class="context-dictionary-close" type="button">×</button><p class="context-dictionary-kicker"></p><h2 id="context-dictionary-term"></h2><p class="context-dictionary-reading"></p><div class="context-dictionary-definition"></div></section>';
+    const initialLabels = languageLabels[currentLanguage()] || languageLabels.en;
+    modal.querySelector(".context-dictionary-close").setAttribute("aria-label", initialLabels.close);
+    modal.querySelector(".context-dictionary-kicker").textContent = initialLabels.title;
     document.body.appendChild(modal);
     modal.addEventListener("click", event => {
       if (event.target === modal || event.target.closest?.(".context-dictionary-close")) close();
