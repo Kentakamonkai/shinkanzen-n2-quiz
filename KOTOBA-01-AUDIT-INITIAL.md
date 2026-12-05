@@ -148,6 +148,9 @@ Constats sur le feedback :
 | KOT-003 | Haute | Traductions des énoncés N3 manuels non trouvées hors français | 107 IDs dans le dictionnaire français ; absence de dictionnaires parallèles dans les fichiers examinés | Inventorier couverture réelle par langue ; traduire/revoir ou bloquer la langue non couverte |
 | KOT-004 | Moyenne à haute | Mapping N3 généré couplé à la convention ID/modèle/variante | Calcul du templateIndex dans `n3.js` | Vérifier chaque bloc/variante et créer tests d'alignement |
 | KOT-005 | À confirmer | Anciennes banques N3 dans le moteur générique potentiellement traitées comme N2 | `n3-grammar` vs branche `n3` de `localizedTranslation()` | Reproduire sur sessions historiques et Smart Review avant correction |
+| KOT-006 | Haute | Banque vocabulaire sans traduction de prompt/choix dans les fichiers de questions | 606 questions dans 18 fichiers ; aucun champ `translations`, `translationIndex` ou `promptTranslations` ; dictionnaire de définitions séparé | Cartographier les écrans/feedback et définir la couverture attendue par langue ; vérifier les 248 clés du dictionnaire de définitions |
+| KOT-007 | Moyenne | Identifiants de progression kanji dépendants de l'ordre du tableau | `rows()` attribue `kanji-row-${i}` ; 773 entrées sans ID permanent ; traductions d'exemples quasi absentes | Vérifier impact des réordonnancements sur progression sauvegardée ; inventorier les exemples par langue |
+| KOT-008 | Haute | Feedback テーマ別 sans traduction localisée garantie | 218 entrées sources ; générateurs construisent `meaning`/`form` mais feedback ne lit que `translations[lang]` ou `translation` | Reproduire pour vocabulaire, grammaire et kanji dans chaque langue ; quantifier les feedbacks vides et la couverture réelle |
 
 Aucune traduction individuelle n'est déclarée fausse sur la seule base de ces constats structurels. Les erreurs sémantiques doivent être établies par comparaison avec le japonais.
 
@@ -157,7 +160,8 @@ Aucune traduction individuelle n'est déclarée fausse sur la seule base de ces 
 2. Produire un contrôle automatique des trous, doublons, index invalides, traductions identiques suspectes et divergences de longueur.
 3. Échantillonner puis vérifier les 240 traductions N2 supplémentaires, en étendant la revue linguistique à la totalité des entrées.
 4. Établir les effectifs exacts des questions N3 générées et manuelles, par bloc et par langue.
-5. Auditer les banques de vocabulaire, kanji et thème-betsu, puis les parcours random-all, sessions sauvegardées, Boss, Survival et Smart Review.
+5. Terminer les contrôles de couverture des 248 définitions localisées du vocabulaire ; cartographier les écrans de feedback vocabulaire, kanji et thème-betsu.
+6. Tracer les parcours random-all, sessions sauvegardées, Boss, Survival, Smart Review, historique et reprise pour tous les modules.
 6. Inspecter les tests visuels et les chemins d'historique afin de ne manquer aucun écran qui réaffiche une question.
 7. Publier un inventaire final chiffré et un registre d'anomalies reproductibles.
 
