@@ -12,7 +12,10 @@ const app = read("app.js");
 
 function loadSelection(history = {}) {
   const start = app.indexOf("const QUESTION_REVIEW_DAY=");
-  const end = app.indexOf("\n\n\nfunction allSessions()", start);
+  const end = app.indexOf("
+
+
+function allSessions()", start);
   assert.notEqual(start, -1, "shared question review engine exists");
   assert.notEqual(end, -1, "shared question review engine has a clear end");
   const source = app.slice(start, end);
@@ -122,11 +125,13 @@ test("legacy history without a timestamp is treated as due instead of sliding fo
 });
 
 test("Smart Review no longer pads a small pool by recycling its questions", () => {
-  assert.match(app, /const questions=window\.studyQuestionSelection\?\.uniqueQuestions\(pool\)\|\|pool;/);\n  assert.match(app, /studyQuestionSelection\?\.selectQuestions\(questions,"smart-review",25\)/);
+  assert.match(app, /const questions=window\.studyQuestionSelection\?\.uniqueQuestions\(pool\)\|\|pool;/);
+  assert.match(app, /studyQuestionSelection\?\.selectQuestions\(questions,"smart-review",25\)/);
   assert.doesNotMatch(app, /while\(questions\.length<25\)questions\.push\(\{\.\.\.shuffled\[questions\.length%shuffled\.length\]\}\)/);
 });
 
 test("N2 and Random All apply the shared duplicate guard before creating a run", () => {
   assert.match(read("n2.js"), /uniqueIndices\(pool,DATA\.questions\)/);
-  assert.match(read("random-all-quiz.js"), /studyQuestionSelection\?\.questionKey\(q\)/);\n  assert.match(read("random-all-quiz.js"), /studyQuestionSelection\?\.selectQuestions\(all,"random-all",count\)/);
+  assert.match(read("random-all-quiz.js"), /studyQuestionSelection\?\.questionKey\(q\)/);
+  assert.match(read("random-all-quiz.js"), /studyQuestionSelection\?\.selectQuestions\(all,"random-all",count\)/);
 });
