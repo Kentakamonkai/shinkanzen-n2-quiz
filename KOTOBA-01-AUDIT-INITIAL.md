@@ -54,7 +54,7 @@ Le dépôt contient aussi des tests de sélection, de localisation et d'audit vi
 
 ### 2.4 N3 manuel : couverture des traductions d'énoncés
 
-- `n3-manual-data.js` contient les questions manuelles et des explications localisées.
+- `n3-manual-data.js` contient les questions manuelles et des explications localisées ; la recherche intégrale du fichier n'y trouve aucun champ `promptTranslations`, `promptTranslation` ou `translations`.
 - `n3-manual-prompt-translations-fr.js` contient 107 entrées indexées par ID `n3-manual-NNN`.
 - `n3.js` ajoute ces traductions au champ `promptTranslations.fr` des questions manuelles.
 - Le feedback N3 lit `promptTranslations[locale]`, puis affiche un message d'attente lorsque la traduction manque.
