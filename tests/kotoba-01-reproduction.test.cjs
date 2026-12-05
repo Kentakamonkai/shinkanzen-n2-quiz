@@ -126,11 +126,12 @@ function loadN3Data() {
   const end = engine.indexOf(marker);
   assert.notEqual(end, -1, "N3 localization prelude exists");
   vm.runInContext(engine.slice(0, end) + "\n})();", context, { filename: "n3.js localization prelude" });
-  return window.N3_QUIZ_DATA.questions;
+  return { questions: window.N3_QUIZ_DATA.questions, promptI18n: window.N3_PROMPT_TRANSLATIONS_I18N };
 }
 
 test("EXHAUSTIVE STRUCTURAL CHECK: every generated N3 question has a non-empty prompt translation in all 11 locales", () => {
-  const questions = loadN3Data().filter(q => q.source === "new");
+  const loaded = loadN3Data();
+  const questions = loaded.questions.filter(q => q.source === "new");
   assert.equal(questions.length, 293, "293 generated variants survive the source-level duplicate filter");
   const ids = new Set();
   for (const q of questions) {
@@ -147,12 +148,33 @@ test("EXHAUSTIVE STRUCTURAL CHECK: every generated N3 question has a non-empty p
     assert.ok(match, "unrecognized generated ID: " + q.id);
     const sequence = Number(match[2]) - 1;
     assert.ok(sequence >= 0);
-    assert.ok(sequence < 45, "sequence exceeds the 15-template block: " + q.id);
+    assert.ok(sequence < (match[1] === "J" ? 93 : 45), "sequence exceeds the source block: " + q.id);
+    const templateIndex = Math.floor(sequence / 3);
+    const variant = sequence % 3;
+    for (const locale of locales) {
+      let expected;
+      if (match[1] === "1") {
+        expected = loaded.promptI18n.block1[templateIndex][locale];
+        const replacement = loaded.promptI18n.replacements[String(templateIndex + 1)] || {};
+        const localeIndex = locales.indexOf(locale);
+        for (const key of Object.keys(replacement).filter(key => !/[23]$/.test(key))) {
+          const variantKey = variant === 0 ? key : key + String(variant + 1);
+          const values = replacement[variantKey] || replacement[key];
+          const value = values?.[localeIndex] ?? values?.[0] ?? "";
+          expected = expected.replaceAll("{" + key + "}", value);
+        }
+      } else {
+        expected = loaded.promptI18n.blocks[match[1]][templateIndex][locale];
+        const pair = loaded.promptI18n.variantAB?.[locale]?.[variant];
+        if (match[1] === "4" && pair) expected = expected.replaceAll("A", pair[0]).replaceAll("B", pair[1]);
+      }
+      assert.equal(q.promptTranslations[locale], expected, q.id + " / " + locale + " maps to its exact source model and variant");
+    }
   }
 });
 
 test("EXHAUSTIVE STRUCTURAL CHECK: all 107 manual N3 questions map to exactly one French prompt translation", () => {
-  const questions = loadN3Data().filter(q => q.source === "manual");
+  const questions = loadN3Data().questions.filter(q => q.source === "manual");
   const window = {};
   vm.runInNewContext(fs.readFileSync(path.join(root, "n3-manual-prompt-translations-fr.js"), "utf8"), { window });
   const map = window.N3_MANUAL_PROMPT_TRANSLATIONS_FR;
