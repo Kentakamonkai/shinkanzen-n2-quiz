@@ -29,7 +29,7 @@ be:{introKicker:"期末テスト · 中級1",introTitle:"Падрыхтуйся 
 const PAGE_TEXT={
 fr:{
 dashboardProgress:"Progression et stats",dashboardSessions:"Sessions enregistrées",dashboardCountdown:"Compte à rebours",
-progressEyebrow:"TON PARCOURS",progressIntro:"Une vue claire de tes résultats par matière et de tes habitudes de révision.",progressSubjects:"Résultats par matière",progressModes:"Répartition par mode de jeu",progressChapters:"Grammaire N2 · résultats par chapitre",
+progressEyebrow:"TON PARCOURS",progressIntro:"Une vue claire de tes résultats par matière et de tes habitudes de révision.",progressSubjects:"Résultats par matière",progressModes:"Répartition par mode de jeu",progressChapters:"文法N2 · résultats par chapitre",
 sessionsEyebrow:"TON HISTORIQUE",sessionsTitle:"Sessions enregistrées",sessionsIntro:"Toutes tes sessions, terminées ou en cours, avec les scores et le détail de chaque erreur.",
 countdownEyebrow:"MISSION // 期末テスト",countdownTitle:"Le compte à rebours final",countdownSubtitle:"中級1 · Mercredi 9 décembre 2026 · 13:30 (Japon)",days:"JOURS",hours:"HEURES",minutes:"MINUTES",seconds:"SECONDES",countdownMotivation:"Chaque minute compte. Révise intelligemment, pas dans la panique.",countdownBack:"Retour à l'accueil",countdownDone:"L'heure de l'examen est arrivée.",countdownGoodLuck:"Bonne chance !",
 navMain:"Navigation principale",navSessions:"Sessions",navStats:"Stats",
@@ -42,7 +42,7 @@ sessionsErrorTitle:"Erreurs détaillées",sessionsNotAnswered:"Non répondu",ses
 },
 en:{
 dashboardProgress:"Progress & stats",dashboardSessions:"Saved sessions",dashboardCountdown:"Countdown",
-progressEyebrow:"YOUR PROGRESS",progressIntro:"A clear overview of your results by subject and your study habits.",progressSubjects:"Results by subject",progressModes:"Results by game mode",progressChapters:"N2 grammar · results by chapter",
+progressEyebrow:"YOUR PROGRESS",progressIntro:"A clear overview of your results by subject and your study habits.",progressSubjects:"Results by subject",progressModes:"Results by game mode",progressChapters:"文法N2 · results by chapter",
 sessionsEyebrow:"YOUR HISTORY",sessionsTitle:"Saved sessions",sessionsIntro:"All your sessions, completed or in progress, with scores and details of each mistake.",
 countdownEyebrow:"MISSION // 期末テスト",countdownTitle:"The final countdown",countdownSubtitle:"中級1 · Wednesday, December 9, 2026 · 1:30 PM (Japan)",days:"DAYS",hours:"HOURS",minutes:"MINUTES",seconds:"SECONDS",countdownMotivation:"Every minute counts. Study smart, not in a panic.",countdownBack:"Back to home",countdownDone:"Exam time has arrived.",countdownGoodLuck:"Good luck!",
 navMain:"Main navigation",navSessions:"Sessions",navStats:"Stats",
@@ -55,7 +55,7 @@ sessionsErrorTitle:"Detailed errors",sessionsNotAnswered:"Not answered",sessions
 },
 vi:{
 dashboardProgress:"Tiến độ và thống kê",dashboardSessions:"Các buổi đã lưu",dashboardCountdown:"Đếm ngược",
-progressEyebrow:"TIẾN ĐỘ CỦA BẠN",progressIntro:"Tổng quan kết quả theo môn học và thói quen ôn tập.",progressSubjects:"Kết quả theo môn học",progressModes:"Kết quả theo chế độ chơi",progressChapters:"Ngữ pháp N2 · kết quả theo bài",
+progressEyebrow:"TIẾN ĐỘ CỦA BẠN",progressIntro:"Tổng quan kết quả theo môn học và thói quen ôn tập.",progressSubjects:"Kết quả theo môn học",progressModes:"Kết quả theo chế độ chơi",progressChapters:"文法N2 · kết quả theo bài",
 sessionsEyebrow:"LỊCH SỬ CỦA BẠN",sessionsTitle:"Các buổi học đã lưu",sessionsIntro:"Tất cả buổi học đã hoàn thành hoặc đang thực hiện, kèm điểm số và chi tiết lỗi.",
 countdownEyebrow:"NHIỆM VỤ // 期末テスト",countdownTitle:"Đếm ngược đến kỳ thi",countdownSubtitle:"中級1 · Thứ Tư, ngày 9 tháng 12 năm 2026 · 13:30 (Nhật Bản)",days:"NGÀY",hours:"GIỜ",minutes:"PHÚT",seconds:"GIÂY",countdownMotivation:"Mỗi phút đều quan trọng. Hãy ôn tập thông minh, đừng hoảng loạn.",countdownBack:"Về trang chủ",countdownDone:"Đã đến giờ thi.",countdownGoodLuck:"Chúc may mắn!",
 navMain:"Điều hướng chính",navSessions:"Lịch sử",navStats:"Thống kê",
@@ -68,7 +68,7 @@ sessionsErrorTitle:"Chi tiết lỗi",sessionsNotAnswered:"Chưa trả lời",se
 },
 "zh-CN":{
 dashboardProgress:"学习进度与统计",dashboardSessions:"已保存的练习",dashboardCountdown:"考试倒计时",
-progressEyebrow:"学习进度",progressIntro:"清晰查看各科成绩和复习习惯。",progressSubjects:"各科成绩",progressModes:"各游戏模式成绩",progressChapters:"N2语法 · 各课成绩",
+progressEyebrow:"学习进度",progressIntro:"清晰查看各科成绩和复习习惯。",progressSubjects:"各科成绩",progressModes:"各游戏模式成绩",progressChapters:"文法N2 · 各课成绩",
 sessionsEyebrow:"学习记录",sessionsTitle:"已保存的练习",sessionsIntro:"查看所有已完成或进行中的练习、分数以及错误详情。",
 countdownEyebrow:"任务 // 期末テスト",countdownTitle:"期末考试倒计时",countdownSubtitle:"中級1 · 2026年12月9日 星期三 · 13:30（日本时间）",days:"天",hours:"小时",minutes:"分钟",seconds:"秒",countdownMotivation:"每一分钟都很重要。合理复习，不必慌张。",countdownBack:"返回首页",countdownDone:"考试时间到了。",countdownGoodLuck:"祝你好运！",
 navMain:"主导航",navSessions:"记录",navStats:"统计",
@@ -81,7 +81,7 @@ sessionsErrorTitle:"错误详情",sessionsNotAnswered:"未作答",sessionsUnavai
 },
 "zh-TW":{
 dashboardProgress:"學習進度與統計",dashboardSessions:"已儲存的練習",dashboardCountdown:"考試倒數",
-progressEyebrow:"學習進度",progressIntro:"清楚查看各科成績與複習習慣。",progressSubjects:"各科成績",progressModes:"各遊戲模式成績",progressChapters:"N2文法 · 各課成績",
+progressEyebrow:"學習進度",progressIntro:"清楚查看各科成績與複習習慣。",progressSubjects:"各科成績",progressModes:"各遊戲模式成績",progressChapters:"文法N2 · 各課成績",
 sessionsEyebrow:"學習紀錄",sessionsTitle:"已儲存的練習",sessionsIntro:"查看所有已完成或進行中的練習、分數及錯誤詳情。",
 countdownEyebrow:"任務 // 期末テスト",countdownTitle:"期末考試倒數",countdownSubtitle:"中級1 · 2026年12月9日 星期三 · 13:30（日本時間）",days:"天",hours:"小時",minutes:"分鐘",seconds:"秒",countdownMotivation:"每一分鐘都很重要。聰明複習，不必慌張。",countdownBack:"返回首頁",countdownDone:"考試時間到了。",countdownGoodLuck:"祝你好運！",
 navMain:"主要導覽",navSessions:"紀錄",navStats:"統計",
@@ -94,7 +94,7 @@ sessionsErrorTitle:"錯誤詳情",sessionsNotAnswered:"未作答",sessionsUnavai
 },
 ko:{
 dashboardProgress:"학습 진행 및 통계",dashboardSessions:"저장된 학습 기록",dashboardCountdown:"시험 카운트다운",
-progressEyebrow:"학습 진행 상황",progressIntro:"과목별 결과와 학습 습관을 한눈에 확인하세요.",progressSubjects:"과목별 결과",progressModes:"게임 모드별 결과",progressChapters:"N2 문법 · 단원별 결과",
+progressEyebrow:"학습 진행 상황",progressIntro:"과목별 결과와 학습 습관을 한눈에 확인하세요.",progressSubjects:"과목별 결과",progressModes:"게임 모드별 결과",progressChapters:"文法N2 · 단원별 결과",
 sessionsEyebrow:"학습 기록",sessionsTitle:"저장된 학습 기록",sessionsIntro:"완료했거나 진행 중인 모든 학습 세션과 점수 및 오답 세부 정보를 확인하세요.",
 countdownEyebrow:"미션 // 期末テスト",countdownTitle:"시험 카운트다운",countdownSubtitle:"中級1 · 2026년 12월 9일 수요일 · 13:30 (일본)",days:"일",hours:"시간",minutes:"분",seconds:"초",countdownMotivation:"매 순간이 중요합니다. 조급해하지 말고 현명하게 복습하세요.",countdownBack:"홈으로 돌아가기",countdownDone:"시험 시간이 되었습니다.",countdownGoodLuck:"행운을 빕니다!",
 navMain:"주요 메뉴",navSessions:"세션",navStats:"통계",
@@ -107,7 +107,7 @@ sessionsErrorTitle:"오답 세부 정보",sessionsNotAnswered:"미응답",sessio
 },
 es:{
 dashboardProgress:"Progreso y estadísticas",dashboardSessions:"Sesiones guardadas",dashboardCountdown:"Cuenta atrás",
-progressEyebrow:"TU PROGRESO",progressIntro:"Consulta claramente tus resultados por materia y tus hábitos de estudio.",progressSubjects:"Resultados por materia",progressModes:"Resultados por modo de juego",progressChapters:"Gramática N2 · resultados por capítulo",
+progressEyebrow:"TU PROGRESO",progressIntro:"Consulta claramente tus resultados por materia y tus hábitos de estudio.",progressSubjects:"Resultados por materia",progressModes:"Resultados por modo de juego",progressChapters:"文法N2 · resultados por capítulo",
 sessionsEyebrow:"TU HISTORIAL",sessionsTitle:"Sesiones guardadas",sessionsIntro:"Todas tus sesiones, terminadas o en curso, con puntuaciones y detalles de cada error.",
 countdownEyebrow:"MISIÓN // 期末テスト",countdownTitle:"La cuenta atrás final",countdownSubtitle:"中級1 · Miércoles 9 de diciembre de 2026 · 13:30 (Japón)",days:"DÍAS",hours:"HORAS",minutes:"MINUTOS",seconds:"SEGUNDOS",countdownMotivation:"Cada minuto cuenta. Repasa con inteligencia y sin agobios.",countdownBack:"Volver al inicio",countdownDone:"Ha llegado la hora del examen.",countdownGoodLuck:"¡Buena suerte!",
 navMain:"Navegación principal",navSessions:"Sesiones",navStats:"Estadísticas",
@@ -120,7 +120,7 @@ sessionsErrorTitle:"Errores detallados",sessionsNotAnswered:"Sin responder",sess
 },
 it:{
 dashboardProgress:"Progressi e statistiche",dashboardSessions:"Sessioni salvate",dashboardCountdown:"Conto alla rovescia",
-progressEyebrow:"I TUOI PROGRESSI",progressIntro:"Una panoramica chiara dei risultati per materia e delle tue abitudini di studio.",progressSubjects:"Risultati per materia",progressModes:"Risultati per modalità di gioco",progressChapters:"Grammatica N2 · risultati per capitolo",
+progressEyebrow:"I TUOI PROGRESSI",progressIntro:"Una panoramica chiara dei risultati per materia e delle tue abitudini di studio.",progressSubjects:"Risultati per materia",progressModes:"Risultati per modalità di gioco",progressChapters:"文法N2 · risultati per capitolo",
 sessionsEyebrow:"LA TUA CRONOLOGIA",sessionsTitle:"Sessioni salvate",sessionsIntro:"Tutte le sessioni, completate o in corso, con punteggi e dettagli di ogni errore.",
 countdownEyebrow:"MISSIONE // 期末テスト",countdownTitle:"Il conto alla rovescia finale",countdownSubtitle:"中級1 · Mercoledì 9 dicembre 2026 · 13:30 (Giappone)",days:"GIORNI",hours:"ORE",minutes:"MINUTI",seconds:"SECONDI",countdownMotivation:"Ogni minuto conta. Ripassa con metodo, senza farti prendere dal panico.",countdownBack:"Torna alla home",countdownDone:"È arrivato il momento dell'esame.",countdownGoodLuck:"In bocca al lupo!",
 navMain:"Navigazione principale",navSessions:"Sessioni",navStats:"Statistiche",
@@ -133,7 +133,7 @@ sessionsErrorTitle:"Errori dettagliati",sessionsNotAnswered:"Senza risposta",ses
 },
 ne:{
 dashboardProgress:"प्रगति र तथ्याङ्क",dashboardSessions:"सुरक्षित सत्रहरू",dashboardCountdown:"परीक्षा काउन्टडाउन",
-progressEyebrow:"तपाईंको प्रगति",progressIntro:"विषयअनुसार नतिजा र अध्ययन गर्ने बानीको स्पष्ट अवलोकन।",progressSubjects:"विषयअनुसार नतिजा",progressModes:"खेल मोडअनुसार नतिजा",progressChapters:"N2 व्याकरण · पाठअनुसार नतिजा",
+progressEyebrow:"तपाईंको प्रगति",progressIntro:"विषयअनुसार नतिजा र अध्ययन गर्ने बानीको स्पष्ट अवलोकन।",progressSubjects:"विषयअनुसार नतिजा",progressModes:"खेल मोडअनुसार नतिजा",progressChapters:"文法N2 · पाठअनुसार नतिजा",
 sessionsEyebrow:"तपाईंको इतिहास",sessionsTitle:"सुरक्षित सत्रहरू",sessionsIntro:"पूरा भएका वा जारी रहेका सबै सत्र, अङ्क र गल्तीहरूको विवरण।",
 countdownEyebrow:"मिसन // 期末テスト",countdownTitle:"अन्तिम परीक्षा काउन्टडाउन",countdownSubtitle:"中級1 · बुधबार, ९ डिसेम्बर २०२६ · १३:३० (जापान)",days:"दिन",hours:"घण्टा",minutes:"मिनेट",seconds:"सेकेन्ड",countdownMotivation:"हरेक मिनेट महत्त्वपूर्ण छ। आत्तिनु होइन, योजनाबद्ध रूपमा पढ्नुहोस्।",countdownBack:"गृहपृष्ठमा फर्कनुहोस्",countdownDone:"परीक्षाको समय आएको छ।",countdownGoodLuck:"शुभकामना!",
 navMain:"मुख्य नेभिगेसन",navSessions:"सत्रहरू",navStats:"तथ्याङ्क",
@@ -146,7 +146,7 @@ sessionsErrorTitle:"गल्तीहरूको विवरण",sessionsNotA
 },
 my:{
 dashboardProgress:"တိုးတက်မှုနှင့် စာရင်းအင်း",dashboardSessions:"သိမ်းထားသော လေ့လာမှုများ",dashboardCountdown:"စာမေးပွဲအချိန်ရေတွက်",
-progressEyebrow:"သင်၏တိုးတက်မှု",progressIntro:"ဘာသာရပ်အလိုက် ရလဒ်များနှင့် လေ့လာမှုအလေ့အထများကို ရှင်းလင်းစွာကြည့်ပါ။",progressSubjects:"ဘာသာရပ်အလိုက် ရလဒ်",progressModes:"ဂိမ်းမုဒ်အလိုက် ရလဒ်",progressChapters:"N2 သဒ္ဒါ · အခန်းအလိုက် ရလဒ်",
+progressEyebrow:"သင်၏တိုးတက်မှု",progressIntro:"ဘာသာရပ်အလိုက် ရလဒ်များနှင့် လေ့လာမှုအလေ့အထများကို ရှင်းလင်းစွာကြည့်ပါ။",progressSubjects:"ဘာသာရပ်အလိုက် ရလဒ်",progressModes:"ဂိမ်းမုဒ်အလိုက် ရလဒ်",progressChapters:"文法N2 · အခန်းအလိုက် ရလဒ်",
 sessionsEyebrow:"သင်၏မှတ်တမ်း",sessionsTitle:"သိမ်းထားသော လေ့လာမှုများ",sessionsIntro:"ပြီးဆုံးပြီး သို့မဟုတ် ဆက်လက်လုပ်ဆောင်နေသော လေ့လာမှုများ၊ ရမှတ်များနှင့် အမှားအသေးစိတ်များ။",
 countdownEyebrow:"မစ်ရှင် // 期末テスト",countdownTitle:"စာမေးပွဲအတွက် အချိန်ရေတွက်",countdownSubtitle:"中級1 · ၂၀၂၆ ဒီဇင်ဘာ ၉ ရက် ဗုဒ္ဓဟူးနေ့ · ၁၃:၃၀ (ဂျပန်)",days:"ရက်",hours:"နာရီ",minutes:"မိနစ်",seconds:"စက္ကန့်",countdownMotivation:"မိနစ်တိုင်း အရေးကြီးသည်။ စိတ်မပူဘဲ စနစ်တကျ ပြန်လည်လေ့လာပါ။",countdownBack:"ပင်မစာမျက်နှာသို့",countdownDone:"စာမေးပွဲအချိန် ရောက်ပါပြီ။",countdownGoodLuck:"ကံကောင်းပါစေ!",
 navMain:"အဓိက လမ်းညွှန်",navSessions:"လေ့လာမှုများ",navStats:"စာရင်းအင်း",
@@ -159,7 +159,7 @@ sessionsErrorTitle:"အမှားအသေးစိတ်",sessionsNotAnswered
 },
 be:{
 dashboardProgress:"Прагрэс і статыстыка",dashboardSessions:"Захаваныя сесіі",dashboardCountdown:"Адлік да экзамену",
-progressEyebrow:"ТВОЙ ПРАГРЭС",progressIntro:"Агляд вынікаў па прадметах і звычак паўтарэння.",progressSubjects:"Вынікі па прадметах",progressModes:"Вынікі па гульнявых рэжымах",progressChapters:"Граматыка N2 · вынікі па раздзелах",
+progressEyebrow:"ТВОЙ ПРАГРЭС",progressIntro:"Агляд вынікаў па прадметах і звычак паўтарэння.",progressSubjects:"Вынікі па прадметах",progressModes:"Вынікі па гульнявых рэжымах",progressChapters:"文法N2 · вынікі па раздзелах",
 sessionsEyebrow:"ТВАЯ ГІСТОРЫЯ",sessionsTitle:"Захаваныя сесіі",sessionsIntro:"Усе завершаныя і бягучыя сесіі, вынікі і падрабязнасці памылак.",
 countdownEyebrow:"МІСІЯ // 期末テスト",countdownTitle:"Фінальны адлік",countdownSubtitle:"中級1 · Серада, 9 снежня 2026 г. · 13:30 (Японія)",days:"ДЗЁН",hours:"ГАДЗІН",minutes:"ХВІЛІН",seconds:"СЕКУНД",countdownMotivation:"Кожная хвіліна важная. Паўтарай разумна і без панікі.",countdownBack:"Вярнуцца на галоўную",countdownDone:"Час экзамену настаў.",countdownGoodLuck:"Поспехаў!",
 navMain:"Галоўная навігацыя",navSessions:"Сесіі",navStats:"Статыстыка",
