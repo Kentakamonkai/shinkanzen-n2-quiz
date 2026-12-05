@@ -26,6 +26,18 @@ function validateQuestionRecord(record) {
   if (record.reading !== undefined && (typeof record.reading !== "string" || !record.reading.trim())) add("$.reading", "must be a non-empty string when provided");
   if (record.step !== undefined && ![1, 2].includes(record.step)) add("$.step", "must be 1 or 2 when provided");
   if (record.number !== undefined && (!Number.isInteger(record.number) || record.number < 1 || record.number > 250)) add("$.number", "must be an integer from 1 to 250 when provided");
+  if (record.themeCategory !== undefined && !["vocabulary", "grammar", "kanji"].includes(record.themeCategory)) add("$.themeCategory", "must be vocabulary, grammar, or kanji when provided");
+  if (record.grammarName !== undefined && (typeof record.grammarName !== "string" || !record.grammarName.trim())) add("$.grammarName", "must be a non-empty string when provided");
+  if (record.form !== undefined && (typeof record.form !== "string" || !record.form.trim())) add("$.form", "must be a non-empty string when provided");
+  if (record.group !== undefined && !["A", "B"].includes(record.group)) add("$.group", "must be A or B when provided");
+  if (record.module === "テーマ別") {
+    if (!["vocabulary", "grammar", "kanji"].includes(record.themeCategory)) add("$.themeCategory", "theme-betsu records require a valid themeCategory");
+    if (record.category !== record.themeCategory) add("$.category", "must match themeCategory for theme-betsu records");
+    if (!Number.isInteger(record.chapter) || record.chapter < 1 || record.chapter > 5) add("$.chapter", "theme-betsu records require chapter 1 through 5");
+    if (record.themeCategory === "vocabulary" && (typeof record.term !== "string" || !record.term.trim())) add("$.term", "theme-betsu vocabulary requires term");
+    if (record.themeCategory === "grammar" && (typeof record.grammarName !== "string" || !record.grammarName.trim() || typeof record.form !== "string" || !record.form.trim())) add("$.grammarName", "theme-betsu grammar requires grammarName and form");
+    if (record.themeCategory === "kanji" && (typeof record.word !== "string" || !record.word.trim() || typeof record.reading !== "string" || !record.reading.trim() || !["A", "B"].includes(record.group))) add("$.word", "theme-betsu kanji requires word, reading, and group A/B");
+  }
   if (record.module === "漢字") {
     if (typeof record.kanji !== "string" || !record.kanji.trim()) add("$.kanji", "kanji records require a non-empty kanji field");
     if (typeof record.word !== "string" || !record.word.trim()) add("$.word", "kanji records require a non-empty word field");
