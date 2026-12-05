@@ -29,7 +29,7 @@ be:{introKicker:"期末テスト · 中級1",introTitle:"Падрыхтуйся 
 const PAGE_TEXT={
 fr:{
 dashboardProgress:"Progression et stats",dashboardSessions:"Sessions enregistrées",dashboardCountdown:"Compte à rebours",
-progressEyebrow:"TON PARCOURS",progressIntro:"Une vue claire de tes résultats par matière et de tes habitudes de révision.",progressSubjects:"Résultats par matière",progressModes:"Répartition par mode de jeu",progressChapters:"Grammaire N2 · résultats par chapitre",
+progressEyebrow:"TON PARCOURS",progressIntro:"Une vue claire de tes résultats par matière et de tes habitudes de révision.",progressSubjects:"Résultats par matière",progressModes:"Répartition par mode de jeu",progressChapters:"文法N2 · résultats par chapitre",
 sessionsEyebrow:"TON HISTORIQUE",sessionsTitle:"Sessions enregistrées",sessionsIntro:"Toutes tes sessions, terminées ou en cours, avec les scores et le détail de chaque erreur.",
 countdownEyebrow:"MISSION // 期末テスト",countdownTitle:"Le compte à rebours final",countdownSubtitle:"中級1 · Mercredi 9 décembre 2026 · 13:30 (Japon)",days:"JOURS",hours:"HEURES",minutes:"MINUTES",seconds:"SECONDES",countdownMotivation:"Chaque minute compte. Révise intelligemment, pas dans la panique.",countdownBack:"Retour à l'accueil",countdownDone:"L'heure de l'examen est arrivée.",countdownGoodLuck:"Bonne chance !",
 navMain:"Navigation principale",navSessions:"Sessions",navStats:"Stats",
@@ -37,12 +37,12 @@ kpiAccuracy:"Réussite globale",kpiCorrect:"bonnes réponses sur",kpiCompleted:"
 gameExplainKicker:"GAGNE DE L’XP · C’EST SIMPLE",gameXpRules:"Chaque bonne réponse : +8 XP",
 modeClassicTitle:"Révision classique",modeBossTitle:"Boss",modeSurvivalTitle:"Survival",modeSmartTitle:"Smart Review",modeTimedTitle:"Time Attack",
 modeClassicDesc:"Réponds à 25 questions tirées au hasard parmi les 100 questions de grammaire N2. Tu peux avancer à ton rythme et consulter les explications.",modeBossDesc:"Un mélange aléatoire de toutes les notions de grammaire N2.",modeSurvivalDesc:"Le Survival contient 100 questions et s’arrête à ta première mauvaise réponse ou question passée. Pour un perfect clear, réussis les 100 questions sans erreur ni passage : bonus spécial garanti de +100 XP, en plus des XP habituels. Le bonus de série vaut +2 XP toutes les 5 bonnes réponses (maximum +20 XP).",modeSmartDesc:"Une sélection de questions basée sur les notions qui te posent le plus de difficultés.",modeSmartLocked:"Ce mode cible tes points faibles. Il se débloque après 3 sessions terminées et 30 réponses.",modeTimedDesc:"Tu disposes de 5 minutes pour répondre au maximum de questions.",
-gameChooseContent:"Choisis le contenu",gameMixed:"Tout mélangé",gameGrammarN2:"Grammaire N2",gameN3Coming:"Grammaire N3 — bientôt disponible",gameVocabComing:"Vocabulaire",gameKanjiComing:"漢字 — bientôt disponible",gameBack:"Retour",gameStart:"Commencer",smartLockedAlert:"Smart Review se débloque après 3 sessions terminées et 30 réponses.",smartMoreSessionsAlert:"Continue quelques sessions pour identifier tes points faibles.",gameChooseChallenge:"Choisis ton défi.",
+gameChooseContent:"Choisis le contenu",gameMixed:"Tout mélangé",gameGrammarN2:"文法N2",gameN3Coming:"文法N3",gameVocabComing:"語彙",gameKanjiComing:"漢字",gameBack:"Retour",gameStart:"Commencer",smartLockedAlert:"Smart Review se débloque après 3 sessions terminées et 30 réponses.",smartMoreSessionsAlert:"Continue quelques sessions pour identifier tes points faibles.",gameChooseChallenge:"Choisis ton défi.",
 sessionsErrorTitle:"Erreurs détaillées",sessionsNotAnswered:"Non répondu",sessionsUnavailable:"Réponse indisponible",sessionsYourAnswer:"Ta réponse :",sessionsCorrectAnswer:"Bonne réponse :",sessionsNoErrors:"Aucune erreur dans cette session.",sessionsProvisional:"score provisoire",sessionsAccuracyProvisional:"de réussite provisoire",sessionsQuestions:"questions",sessionsPerfect:"Session parfaite"
 },
 en:{
 dashboardProgress:"Progress & stats",dashboardSessions:"Saved sessions",dashboardCountdown:"Countdown",
-progressEyebrow:"YOUR PROGRESS",progressIntro:"A clear overview of your results by subject and your study habits.",progressSubjects:"Results by subject",progressModes:"Results by game mode",progressChapters:"N2 grammar · results by chapter",
+progressEyebrow:"YOUR PROGRESS",progressIntro:"A clear overview of your results by subject and your study habits.",progressSubjects:"Results by subject",progressModes:"Results by game mode",progressChapters:"文法N2 · results by chapter",
 sessionsEyebrow:"YOUR HISTORY",sessionsTitle:"Saved sessions",sessionsIntro:"All your sessions, completed or in progress, with scores and details of each mistake.",
 countdownEyebrow:"MISSION // 期末テスト",countdownTitle:"The final countdown",countdownSubtitle:"中級1 · Wednesday, December 9, 2026 · 1:30 PM (Japan)",days:"DAYS",hours:"HOURS",minutes:"MINUTES",seconds:"SECONDS",countdownMotivation:"Every minute counts. Study smart, not in a panic.",countdownBack:"Back to home",countdownDone:"Exam time has arrived.",countdownGoodLuck:"Good luck!",
 navMain:"Main navigation",navSessions:"Sessions",navStats:"Stats",
@@ -50,12 +50,12 @@ kpiAccuracy:"Overall accuracy",kpiCorrect:"correct answers out of",kpiCompleted:
 gameExplainKicker:"EARN XP · IT’S SIMPLE",gameXpRules:"Every correct answer: +8 XP",
 modeClassicTitle:"Classic review",modeBossTitle:"Boss",modeSurvivalTitle:"Survival",modeSmartTitle:"Smart Review",modeTimedTitle:"Time Attack",
 modeClassicDesc:"Answer 25 randomly selected questions from the 100-question N2 grammar bank at your own pace and check the explanations.",modeBossDesc:"A random mix of all N2 grammar topics.",modeSurvivalDesc:"Survival has 100 questions and ends at your first incorrect or skipped answer. Answer all 100 correctly without skipping for a guaranteed special +100 XP perfect-clear bonus, on top of the usual XP. The streak bonus is +2 XP for every 5 correct answers (up to +20 XP).",modeSmartDesc:"A set of questions selected from the topics you find most difficult.",modeSmartLocked:"This mode targets your weak points. It unlocks after 3 completed sessions and 30 answers.",modeTimedDesc:"You have 5 minutes to answer as many questions as possible.",
-gameChooseContent:"Choose your content",gameMixed:"Mixed questions",gameGrammarN2:"N2 grammar",gameN3Coming:"N3 grammar — coming soon",gameVocabComing:"Vocabulary",gameKanjiComing:"漢字 — coming soon",gameBack:"Back",gameStart:"Start",smartLockedAlert:"Smart Review unlocks after 3 completed sessions and 30 answers.",smartMoreSessionsAlert:"Complete a few more sessions to identify your weak points.",gameChooseChallenge:"Choose your challenge.",
+gameChooseContent:"Choose your content",gameMixed:"Mixed questions",gameGrammarN2:"文法N2",gameN3Coming:"文法N3",gameVocabComing:"語彙",gameKanjiComing:"漢字",gameBack:"Back",gameStart:"Start",smartLockedAlert:"Smart Review unlocks after 3 completed sessions and 30 answers.",smartMoreSessionsAlert:"Complete a few more sessions to identify your weak points.",gameChooseChallenge:"Choose your challenge.",
 sessionsErrorTitle:"Detailed errors",sessionsNotAnswered:"Not answered",sessionsUnavailable:"Answer unavailable",sessionsYourAnswer:"Your answer:",sessionsCorrectAnswer:"Correct answer:",sessionsNoErrors:"No mistakes in this session.",sessionsProvisional:"provisional score",sessionsAccuracyProvisional:"provisional accuracy",sessionsQuestions:"questions",sessionsPerfect:"Perfect session"
 },
 vi:{
 dashboardProgress:"Tiến độ và thống kê",dashboardSessions:"Các buổi đã lưu",dashboardCountdown:"Đếm ngược",
-progressEyebrow:"TIẾN ĐỘ CỦA BẠN",progressIntro:"Tổng quan kết quả theo môn học và thói quen ôn tập.",progressSubjects:"Kết quả theo môn học",progressModes:"Kết quả theo chế độ chơi",progressChapters:"Ngữ pháp N2 · kết quả theo bài",
+progressEyebrow:"TIẾN ĐỘ CỦA BẠN",progressIntro:"Tổng quan kết quả theo môn học và thói quen ôn tập.",progressSubjects:"Kết quả theo môn học",progressModes:"Kết quả theo chế độ chơi",progressChapters:"文法N2 · kết quả theo bài",
 sessionsEyebrow:"LỊCH SỬ CỦA BẠN",sessionsTitle:"Các buổi học đã lưu",sessionsIntro:"Tất cả buổi học đã hoàn thành hoặc đang thực hiện, kèm điểm số và chi tiết lỗi.",
 countdownEyebrow:"NHIỆM VỤ // 期末テスト",countdownTitle:"Đếm ngược đến kỳ thi",countdownSubtitle:"中級1 · Thứ Tư, ngày 9 tháng 12 năm 2026 · 13:30 (Nhật Bản)",days:"NGÀY",hours:"GIỜ",minutes:"PHÚT",seconds:"GIÂY",countdownMotivation:"Mỗi phút đều quan trọng. Hãy ôn tập thông minh, đừng hoảng loạn.",countdownBack:"Về trang chủ",countdownDone:"Đã đến giờ thi.",countdownGoodLuck:"Chúc may mắn!",
 navMain:"Điều hướng chính",navSessions:"Lịch sử",navStats:"Thống kê",
@@ -63,12 +63,12 @@ kpiAccuracy:"Tỷ lệ chính xác",kpiCorrect:"câu đúng trên tổng số",k
 gameExplainKicker:"KIẾM XP · THẬT ĐƠN GIẢN",gameXpRules:"Mỗi câu trả lời đúng: +8 XP",
 modeClassicTitle:"Ôn tập cổ điển",modeBossTitle:"Boss",modeSurvivalTitle:"Survival",modeSmartTitle:"Smart Review",modeTimedTitle:"Time Attack",
 modeClassicDesc:"Trả lời 25 câu hỏi ngẫu nhiên được chọn từ ngân hàng 100 câu ngữ pháp N2 và xem phần giải thích.",modeBossDesc:"Kết hợp ngẫu nhiên tất cả các chủ điểm ngữ pháp N2.",modeSurvivalDesc:"Survival có 100 câu và kết thúc khi bạn trả lời sai hoặc bỏ qua câu đầu tiên. Trả lời đúng cả 100 câu, không bỏ qua câu nào để nhận chắc chắn thưởng đặc biệt +100 XP, ngoài XP thông thường. Thưởng chuỗi: +2 XP mỗi 5 câu đúng, tối đa +20 XP.",modeSmartDesc:"Các câu hỏi được chọn dựa trên những phần bạn còn yếu.",modeSmartLocked:"Chế độ này tập trung vào điểm yếu của bạn. Mở khóa sau 3 buổi hoàn thành và 30 câu trả lời.",modeTimedDesc:"Bạn có 5 phút để trả lời càng nhiều câu càng tốt.",
-gameChooseContent:"Chọn nội dung",gameMixed:"Trộn tất cả",gameGrammarN2:"Ngữ pháp N2",gameN3Coming:"Ngữ pháp N3 — sắp ra mắt",gameVocabComing:"Từ vựng",gameKanjiComing:"漢字 — sắp ra mắt",gameBack:"Quay lại",gameStart:"Bắt đầu",smartLockedAlert:"Smart Review mở khóa sau 3 buổi hoàn thành và 30 câu trả lời.",smartMoreSessionsAlert:"Hãy hoàn thành thêm vài buổi để xác định điểm yếu.",gameChooseChallenge:"Chọn thử thách của bạn.",
+gameChooseContent:"Chọn nội dung",gameMixed:"Trộn tất cả",gameGrammarN2:"文法N2",gameN3Coming:"文法N3",gameVocabComing:"語彙",gameKanjiComing:"漢字",gameBack:"Quay lại",gameStart:"Bắt đầu",smartLockedAlert:"Smart Review mở khóa sau 3 buổi hoàn thành và 30 câu trả lời.",smartMoreSessionsAlert:"Hãy hoàn thành thêm vài buổi để xác định điểm yếu.",gameChooseChallenge:"Chọn thử thách của bạn.",
 sessionsErrorTitle:"Chi tiết lỗi",sessionsNotAnswered:"Chưa trả lời",sessionsUnavailable:"Không có câu trả lời",sessionsYourAnswer:"Câu trả lời của bạn:",sessionsCorrectAnswer:"Đáp án đúng:",sessionsNoErrors:"Không có lỗi trong buổi này.",sessionsProvisional:"điểm tạm tính",sessionsAccuracyProvisional:"tỷ lệ đúng tạm tính",sessionsQuestions:"câu hỏi",sessionsPerfect:"Buổi hoàn hảo"
 },
 "zh-CN":{
 dashboardProgress:"学习进度与统计",dashboardSessions:"已保存的练习",dashboardCountdown:"考试倒计时",
-progressEyebrow:"学习进度",progressIntro:"清晰查看各科成绩和复习习惯。",progressSubjects:"各科成绩",progressModes:"各游戏模式成绩",progressChapters:"N2语法 · 各课成绩",
+progressEyebrow:"学习进度",progressIntro:"清晰查看各科成绩和复习习惯。",progressSubjects:"各科成绩",progressModes:"各游戏模式成绩",progressChapters:"文法N2 · 各课成绩",
 sessionsEyebrow:"学习记录",sessionsTitle:"已保存的练习",sessionsIntro:"查看所有已完成或进行中的练习、分数以及错误详情。",
 countdownEyebrow:"任务 // 期末テスト",countdownTitle:"期末考试倒计时",countdownSubtitle:"中級1 · 2026年12月9日 星期三 · 13:30（日本时间）",days:"天",hours:"小时",minutes:"分钟",seconds:"秒",countdownMotivation:"每一分钟都很重要。合理复习，不必慌张。",countdownBack:"返回首页",countdownDone:"考试时间到了。",countdownGoodLuck:"祝你好运！",
 navMain:"主导航",navSessions:"记录",navStats:"统计",
@@ -76,12 +76,12 @@ kpiAccuracy:"总体正确率",kpiCorrect:"道题答对，共",kpiCompleted:"已�
 gameExplainKicker:"赚取 XP · 规则很简单",gameXpRules:"每答对一题：+8 XP",
 modeClassicTitle:"经典复习",modeBossTitle:"Boss挑战",modeSurvivalTitle:"生存模式",modeSmartTitle:"智能复习",modeTimedTitle:"限时挑战",
 modeClassicDesc:"从 100 道 N2 语法题中随机抽取 25 道作答，并查看讲解。",modeBossDesc:"随机混合所有 N2 语法知识点。",modeSurvivalDesc:"生存模式共 100 题，第一次答错或跳过题目时结束。若 100 题全部答对且没有跳题，即可保证额外获得 +100 XP 完美通关奖励。连续答对奖励为每 5 题 +2 XP，最多 +20 XP。",modeSmartDesc:"根据你较薄弱的语法知识点选择题目。",modeSmartLocked:"此模式针对薄弱项目。完成 3 次练习并回答 30 题后解锁。",modeTimedDesc:"你有 5 分钟时间，尽可能多地回答问题。",
-gameChooseContent:"选择题目内容",gameMixed:"混合题目",gameGrammarN2:"N2语法",gameN3Coming:"N3语法 — 即将开放",gameVocabComing:"词汇",gameKanjiComing:"漢字 — 即将开放",gameBack:"返回",gameStart:"开始",smartLockedAlert:"完成 3 次练习并回答 30 题后即可解锁 Smart Review。",smartMoreSessionsAlert:"再完成几次练习，以便识别你的薄弱点。",gameChooseChallenge:"选择挑战。",
+gameChooseContent:"选择题目内容",gameMixed:"混合题目",gameGrammarN2:"文法N2",gameN3Coming:"文法N3",gameVocabComing:"語彙",gameKanjiComing:"漢字",gameBack:"返回",gameStart:"开始",smartLockedAlert:"完成 3 次练习并回答 30 题后即可解锁 Smart Review。",smartMoreSessionsAlert:"再完成几次练习，以便识别你的薄弱点。",gameChooseChallenge:"选择挑战。",
 sessionsErrorTitle:"错误详情",sessionsNotAnswered:"未作答",sessionsUnavailable:"无法获取答案",sessionsYourAnswer:"你的答案：",sessionsCorrectAnswer:"正确答案：",sessionsNoErrors:"本次练习没有错误。",sessionsProvisional:"暂时得分",sessionsAccuracyProvisional:"暂时正确率",sessionsQuestions:"题",sessionsPerfect:"完美练习"
 },
 "zh-TW":{
 dashboardProgress:"學習進度與統計",dashboardSessions:"已儲存的練習",dashboardCountdown:"考試倒數",
-progressEyebrow:"學習進度",progressIntro:"清楚查看各科成績與複習習慣。",progressSubjects:"各科成績",progressModes:"各遊戲模式成績",progressChapters:"N2文法 · 各課成績",
+progressEyebrow:"學習進度",progressIntro:"清楚查看各科成績與複習習慣。",progressSubjects:"各科成績",progressModes:"各遊戲模式成績",progressChapters:"文法N2 · 各課成績",
 sessionsEyebrow:"學習紀錄",sessionsTitle:"已儲存的練習",sessionsIntro:"查看所有已完成或進行中的練習、分數及錯誤詳情。",
 countdownEyebrow:"任務 // 期末テスト",countdownTitle:"期末考試倒數",countdownSubtitle:"中級1 · 2026年12月9日 星期三 · 13:30（日本時間）",days:"天",hours:"小時",minutes:"分鐘",seconds:"秒",countdownMotivation:"每一分鐘都很重要。聰明複習，不必慌張。",countdownBack:"返回首頁",countdownDone:"考試時間到了。",countdownGoodLuck:"祝你好運！",
 navMain:"主要導覽",navSessions:"紀錄",navStats:"統計",
@@ -89,12 +89,12 @@ kpiAccuracy:"整體正確率",kpiCorrect:"題答對，共",kpiCompleted:"已完�
 gameExplainKicker:"賺取 XP · 規則很簡單",gameXpRules:"每答對一題：+8 XP",
 modeClassicTitle:"經典複習",modeBossTitle:"Boss挑戰",modeSurvivalTitle:"生存模式",modeSmartTitle:"智慧複習",modeTimedTitle:"限時挑戰",
 modeClassicDesc:"從 100 道 N2 文法題中隨機抽取 25 道作答，並查看解說。",modeBossDesc:"隨機混合所有 N2 文法項目。",modeSurvivalDesc:"生存模式共 100 題，第一次答錯或跳過題目時結束。若 100 題全部答對且沒有跳題，即可保證額外獲得 +100 XP 完美通關獎勵。連續答對獎勵為每 5 題 +2 XP，最多 +20 XP。",modeSmartDesc:"根據你較弱的文法項目挑選題目。",modeSmartLocked:"此模式針對弱項。完成 3 次練習並回答 30 題後解鎖。",modeTimedDesc:"你有 5 分鐘時間，盡可能回答更多題目。",
-gameChooseContent:"選擇題目內容",gameMixed:"混合題目",gameGrammarN2:"N2文法",gameN3Coming:"N3文法 — 即將開放",gameVocabComing:"詞彙",gameKanjiComing:"漢字 — 即將開放",gameBack:"返回",gameStart:"開始",smartLockedAlert:"完成 3 次練習並回答 30 題後即可解鎖 Smart Review。",smartMoreSessionsAlert:"再完成幾次練習，以便找出你的弱項。",gameChooseChallenge:"選擇你的挑戰。",
+gameChooseContent:"選擇題目內容",gameMixed:"混合題目",gameGrammarN2:"文法N2",gameN3Coming:"文法N3",gameVocabComing:"語彙",gameKanjiComing:"漢字",gameBack:"返回",gameStart:"開始",smartLockedAlert:"完成 3 次練習並回答 30 題後即可解鎖 Smart Review。",smartMoreSessionsAlert:"再完成幾次練習，以便找出你的弱項。",gameChooseChallenge:"選擇你的挑戰。",
 sessionsErrorTitle:"錯誤詳情",sessionsNotAnswered:"未作答",sessionsUnavailable:"無法取得答案",sessionsYourAnswer:"你的答案：",sessionsCorrectAnswer:"正確答案：",sessionsNoErrors:"本次練習沒有錯誤。",sessionsProvisional:"暫時計分",sessionsAccuracyProvisional:"暫時正確率",sessionsQuestions:"題",sessionsPerfect:"完美練習"
 },
 ko:{
 dashboardProgress:"학습 진행 및 통계",dashboardSessions:"저장된 학습 기록",dashboardCountdown:"시험 카운트다운",
-progressEyebrow:"학습 진행 상황",progressIntro:"과목별 결과와 학습 습관을 한눈에 확인하세요.",progressSubjects:"과목별 결과",progressModes:"게임 모드별 결과",progressChapters:"N2 문법 · 단원별 결과",
+progressEyebrow:"학습 진행 상황",progressIntro:"과목별 결과와 학습 습관을 한눈에 확인하세요.",progressSubjects:"과목별 결과",progressModes:"게임 모드별 결과",progressChapters:"文法N2 · 단원별 결과",
 sessionsEyebrow:"학습 기록",sessionsTitle:"저장된 학습 기록",sessionsIntro:"완료했거나 진행 중인 모든 학습 세션과 점수 및 오답 세부 정보를 확인하세요.",
 countdownEyebrow:"미션 // 期末テスト",countdownTitle:"시험 카운트다운",countdownSubtitle:"中級1 · 2026년 12월 9일 수요일 · 13:30 (일본)",days:"일",hours:"시간",minutes:"분",seconds:"초",countdownMotivation:"매 순간이 중요합니다. 조급해하지 말고 현명하게 복습하세요.",countdownBack:"홈으로 돌아가기",countdownDone:"시험 시간이 되었습니다.",countdownGoodLuck:"행운을 빕니다!",
 navMain:"주요 메뉴",navSessions:"세션",navStats:"통계",
@@ -102,12 +102,12 @@ kpiAccuracy:"전체 정답률",kpiCorrect:"개 정답 / 전체",kpiCompleted:"�
 gameExplainKicker:"XP 획득 · 간단한 규칙",gameXpRules:"정답 하나당 +8 XP",
 modeClassicTitle:"클래식 복습",modeBossTitle:"Boss",modeSurvivalTitle:"Survival",modeSmartTitle:"Smart Review",modeTimedTitle:"Time Attack",
 modeClassicDesc:"N2 문법 100문제 중 무작위로 선정된 25문제에 답하고 해설을 확인하세요.",modeBossDesc:"모든 N2 문법 항목을 무작위로 섞어 출제합니다.",modeSurvivalDesc:"Survival은 100문제로 구성되며 처음 오답을 내거나 문제를 건너뛰면 종료됩니다. 100문제를 모두 맞히고 건너뛰지 않으면 일반 XP 외에 특별 보너스 +100 XP를 확정으로 받습니다. 연속 정답 보너스는 5문제마다 +2 XP, 최대 +20 XP입니다.",modeSmartDesc:"어려움을 느끼는 문법 항목을 중심으로 문제를 선택합니다.",modeSmartLocked:"약점을 집중 연습하는 모드입니다. 세션 3회 완료 및 30문제 답변 후 잠금 해제됩니다.",modeTimedDesc:"5분 동안 최대한 많은 문제에 답하세요.",
-gameChooseContent:"문제 범위를 선택하세요",gameMixed:"전체 혼합",gameGrammarN2:"N2 문법",gameN3Coming:"N3 문법 — 준비 중",gameVocabComing:"어휘",gameKanjiComing:"漢字 — 준비 중",gameBack:"뒤로",gameStart:"시작",smartLockedAlert:"세션 3회 완료 및 30문제 답변 후 Smart Review가 잠금 해제됩니다.",smartMoreSessionsAlert:"약점을 파악할 수 있도록 몇 개의 세션을 더 완료하세요.",gameChooseChallenge:"도전을 선택하세요.",
+gameChooseContent:"문제 범위를 선택하세요",gameMixed:"전체 혼합",gameGrammarN2:"文法N2",gameN3Coming:"文法N3",gameVocabComing:"語彙",gameKanjiComing:"漢字",gameBack:"뒤로",gameStart:"시작",smartLockedAlert:"세션 3회 완료 및 30문제 답변 후 Smart Review가 잠금 해제됩니다.",smartMoreSessionsAlert:"약점을 파악할 수 있도록 몇 개의 세션을 더 완료하세요.",gameChooseChallenge:"도전을 선택하세요.",
 sessionsErrorTitle:"오답 세부 정보",sessionsNotAnswered:"미응답",sessionsUnavailable:"답변을 확인할 수 없음",sessionsYourAnswer:"내 답변:",sessionsCorrectAnswer:"정답:",sessionsNoErrors:"이 세션에는 오답이 없습니다.",sessionsProvisional:"임시 점수",sessionsAccuracyProvisional:"임시 정답률",sessionsQuestions:"문항",sessionsPerfect:"완벽한 세션"
 },
 es:{
 dashboardProgress:"Progreso y estadísticas",dashboardSessions:"Sesiones guardadas",dashboardCountdown:"Cuenta atrás",
-progressEyebrow:"TU PROGRESO",progressIntro:"Consulta claramente tus resultados por materia y tus hábitos de estudio.",progressSubjects:"Resultados por materia",progressModes:"Resultados por modo de juego",progressChapters:"Gramática N2 · resultados por capítulo",
+progressEyebrow:"TU PROGRESO",progressIntro:"Consulta claramente tus resultados por materia y tus hábitos de estudio.",progressSubjects:"Resultados por materia",progressModes:"Resultados por modo de juego",progressChapters:"文法N2 · resultados por capítulo",
 sessionsEyebrow:"TU HISTORIAL",sessionsTitle:"Sesiones guardadas",sessionsIntro:"Todas tus sesiones, terminadas o en curso, con puntuaciones y detalles de cada error.",
 countdownEyebrow:"MISIÓN // 期末テスト",countdownTitle:"La cuenta atrás final",countdownSubtitle:"中級1 · Miércoles 9 de diciembre de 2026 · 13:30 (Japón)",days:"DÍAS",hours:"HORAS",minutes:"MINUTOS",seconds:"SEGUNDOS",countdownMotivation:"Cada minuto cuenta. Repasa con inteligencia y sin agobios.",countdownBack:"Volver al inicio",countdownDone:"Ha llegado la hora del examen.",countdownGoodLuck:"¡Buena suerte!",
 navMain:"Navegación principal",navSessions:"Sesiones",navStats:"Estadísticas",
@@ -115,12 +115,12 @@ kpiAccuracy:"Acierto global",kpiCorrect:"respuestas correctas de",kpiCompleted:"
 gameExplainKicker:"GANA XP · ASÍ DE FÁCIL",gameXpRules:"Cada respuesta correcta: +8 XP",
 modeClassicTitle:"Repaso clásico",modeBossTitle:"Boss",modeSurvivalTitle:"Survival",modeSmartTitle:"Smart Review",modeTimedTitle:"Time Attack",
 modeClassicDesc:"Responde a 25 preguntas elegidas al azar entre las 100 de gramática N2 y consulta las explicaciones.",modeBossDesc:"Una mezcla aleatoria de todos los temas de gramática N2.",modeSurvivalDesc:"Survival tiene 100 preguntas y termina al primer error o pregunta omitida. Si aciertas las 100 sin omitir ninguna, recibirás un bonus especial garantizado de +100 XP, además del XP habitual. El bonus de racha es de +2 XP cada 5 aciertos, hasta +20 XP.",modeSmartDesc:"Preguntas seleccionadas a partir de los temas que más te cuestan.",modeSmartLocked:"Este modo trabaja tus puntos débiles. Se desbloquea tras 3 sesiones completadas y 30 respuestas.",modeTimedDesc:"Tienes 5 minutos para responder tantas preguntas como puedas.",
-gameChooseContent:"Elige el contenido",gameMixed:"Todo mezclado",gameGrammarN2:"Gramática N2",gameN3Coming:"Gramática N3 — próximamente",gameVocabComing:"Vocabulario",gameKanjiComing:"漢字 — próximamente",gameBack:"Volver",gameStart:"Empezar",smartLockedAlert:"Smart Review se desbloquea tras 3 sesiones completadas y 30 respuestas.",smartMoreSessionsAlert:"Completa algunas sesiones más para identificar tus puntos débiles.",gameChooseChallenge:"Elige tu desafío.",
+gameChooseContent:"Elige el contenido",gameMixed:"Todo mezclado",gameGrammarN2:"文法N2",gameN3Coming:"文法N3",gameVocabComing:"語彙",gameKanjiComing:"漢字",gameBack:"Volver",gameStart:"Empezar",smartLockedAlert:"Smart Review se desbloquea tras 3 sesiones completadas y 30 respuestas.",smartMoreSessionsAlert:"Completa algunas sesiones más para identificar tus puntos débiles.",gameChooseChallenge:"Elige tu desafío.",
 sessionsErrorTitle:"Errores detallados",sessionsNotAnswered:"Sin responder",sessionsUnavailable:"Respuesta no disponible",sessionsYourAnswer:"Tu respuesta:",sessionsCorrectAnswer:"Respuesta correcta:",sessionsNoErrors:"No hay errores en esta sesión.",sessionsProvisional:"puntuación provisional",sessionsAccuracyProvisional:"aciertos provisionales",sessionsQuestions:"preguntas",sessionsPerfect:"Sesión perfecta"
 },
 it:{
 dashboardProgress:"Progressi e statistiche",dashboardSessions:"Sessioni salvate",dashboardCountdown:"Conto alla rovescia",
-progressEyebrow:"I TUOI PROGRESSI",progressIntro:"Una panoramica chiara dei risultati per materia e delle tue abitudini di studio.",progressSubjects:"Risultati per materia",progressModes:"Risultati per modalità di gioco",progressChapters:"Grammatica N2 · risultati per capitolo",
+progressEyebrow:"I TUOI PROGRESSI",progressIntro:"Una panoramica chiara dei risultati per materia e delle tue abitudini di studio.",progressSubjects:"Risultati per materia",progressModes:"Risultati per modalità di gioco",progressChapters:"文法N2 · risultati per capitolo",
 sessionsEyebrow:"LA TUA CRONOLOGIA",sessionsTitle:"Sessioni salvate",sessionsIntro:"Tutte le sessioni, completate o in corso, con punteggi e dettagli di ogni errore.",
 countdownEyebrow:"MISSIONE // 期末テスト",countdownTitle:"Il conto alla rovescia finale",countdownSubtitle:"中級1 · Mercoledì 9 dicembre 2026 · 13:30 (Giappone)",days:"GIORNI",hours:"ORE",minutes:"MINUTI",seconds:"SECONDI",countdownMotivation:"Ogni minuto conta. Ripassa con metodo, senza farti prendere dal panico.",countdownBack:"Torna alla home",countdownDone:"È arrivato il momento dell'esame.",countdownGoodLuck:"In bocca al lupo!",
 navMain:"Navigazione principale",navSessions:"Sessioni",navStats:"Statistiche",
@@ -128,12 +128,12 @@ kpiAccuracy:"Precisione complessiva",kpiCorrect:"risposte corrette su",kpiComple
 gameExplainKicker:"GUADAGNA XP · È SEMPLICE",gameXpRules:"Ogni risposta corretta: +8 XP",
 modeClassicTitle:"Ripasso classico",modeBossTitle:"Boss",modeSurvivalTitle:"Survival",modeSmartTitle:"Smart Review",modeTimedTitle:"Time Attack",
 modeClassicDesc:"Rispondi a 25 domande scelte casualmente tra le 100 di grammatica N2 e consulta le spiegazioni.",modeBossDesc:"Un mix casuale di tutti gli argomenti di grammatica N2.",modeSurvivalDesc:"Survival contiene 100 domande e termina al primo errore o alla prima domanda saltata. Se rispondi correttamente a tutte e 100 senza saltarne nessuna, ricevi un bonus speciale garantito di +100 XP, oltre agli XP abituali. Bonus serie: +2 XP ogni 5 risposte corrette, fino a +20 XP.",modeSmartDesc:"Domande selezionate in base agli argomenti che trovi più difficili.",modeSmartLocked:"Questa modalità si concentra sui tuoi punti deboli. Si sblocca dopo 3 sessioni completate e 30 risposte.",modeTimedDesc:"Hai 5 minuti per rispondere al maggior numero possibile di domande.",
-gameChooseContent:"Scegli il contenuto",gameMixed:"Tutto misto",gameGrammarN2:"Grammatica N2",gameN3Coming:"Grammatica N3 — prossimamente",gameVocabComing:"Vocabolario",gameKanjiComing:"漢字 — prossimamente",gameBack:"Indietro",gameStart:"Inizia",smartLockedAlert:"Smart Review si sblocca dopo 3 sessioni completate e 30 risposte.",smartMoreSessionsAlert:"Completa qualche altra sessione per individuare i tuoi punti deboli.",gameChooseChallenge:"Scegli la tua sfida.",
+gameChooseContent:"Scegli il contenuto",gameMixed:"Tutto misto",gameGrammarN2:"文法N2",gameN3Coming:"文法N3",gameVocabComing:"語彙",gameKanjiComing:"漢字",gameBack:"Indietro",gameStart:"Inizia",smartLockedAlert:"Smart Review si sblocca dopo 3 sessioni completate e 30 risposte.",smartMoreSessionsAlert:"Completa qualche altra sessione per individuare i tuoi punti deboli.",gameChooseChallenge:"Scegli la tua sfida.",
 sessionsErrorTitle:"Errori dettagliati",sessionsNotAnswered:"Senza risposta",sessionsUnavailable:"Risposta non disponibile",sessionsYourAnswer:"La tua risposta:",sessionsCorrectAnswer:"Risposta corretta:",sessionsNoErrors:"Nessun errore in questa sessione.",sessionsProvisional:"punteggio provvisorio",sessionsAccuracyProvisional:"precisione provvisoria",sessionsQuestions:"domande",sessionsPerfect:"Sessione perfetta"
 },
 ne:{
 dashboardProgress:"प्रगति र तथ्याङ्क",dashboardSessions:"सुरक्षित सत्रहरू",dashboardCountdown:"परीक्षा काउन्टडाउन",
-progressEyebrow:"तपाईंको प्रगति",progressIntro:"विषयअनुसार नतिजा र अध्ययन गर्ने बानीको स्पष्ट अवलोकन।",progressSubjects:"विषयअनुसार नतिजा",progressModes:"खेल मोडअनुसार नतिजा",progressChapters:"N2 व्याकरण · पाठअनुसार नतिजा",
+progressEyebrow:"तपाईंको प्रगति",progressIntro:"विषयअनुसार नतिजा र अध्ययन गर्ने बानीको स्पष्ट अवलोकन।",progressSubjects:"विषयअनुसार नतिजा",progressModes:"खेल मोडअनुसार नतिजा",progressChapters:"文法N2 · पाठअनुसार नतिजा",
 sessionsEyebrow:"तपाईंको इतिहास",sessionsTitle:"सुरक्षित सत्रहरू",sessionsIntro:"पूरा भएका वा जारी रहेका सबै सत्र, अङ्क र गल्तीहरूको विवरण।",
 countdownEyebrow:"मिसन // 期末テスト",countdownTitle:"अन्तिम परीक्षा काउन्टडाउन",countdownSubtitle:"中級1 · बुधबार, ९ डिसेम्बर २०२६ · १३:३० (जापान)",days:"दिन",hours:"घण्टा",minutes:"मिनेट",seconds:"सेकेन्ड",countdownMotivation:"हरेक मिनेट महत्त्वपूर्ण छ। आत्तिनु होइन, योजनाबद्ध रूपमा पढ्नुहोस्।",countdownBack:"गृहपृष्ठमा फर्कनुहोस्",countdownDone:"परीक्षाको समय आएको छ।",countdownGoodLuck:"शुभकामना!",
 navMain:"मुख्य नेभिगेसन",navSessions:"सत्रहरू",navStats:"तथ्याङ्क",
@@ -141,12 +141,12 @@ kpiAccuracy:"समग्र शुद्धता",kpiCorrect:"मध्ये 
 gameExplainKicker:"XP कमाउनुहोस् · सजिलो नियम",gameXpRules:"प्रत्येक सही उत्तर: +8 XP",
 modeClassicTitle:"सामान्य अभ्यास",modeBossTitle:"Boss",modeSurvivalTitle:"Survival",modeSmartTitle:"Smart Review",modeTimedTitle:"Time Attack",
 modeClassicDesc:"N2 व्याकरणका 100 प्रश्नबाट अनियमित रूपमा छानिएका 25 प्रश्नको उत्तर दिनुहोस् र व्याख्या हेर्नुहोस्।",modeBossDesc:"N2 व्याकरणका सबै विषयहरूबाट अनियमित मिश्रण।",modeSurvivalDesc:"Survival मा 100 प्रश्न छन् र पहिलो गलत वा छोडिएको उत्तरपछि समाप्त हुन्छ। सबै 100 प्रश्न सही र कुनै नछोडी पूरा गरेमा सामान्य XP का अतिरिक्त निश्चित +100 XP बोनस पाइन्छ। प्रत्येक 5 सही उत्तरमा +2 XP, अधिकतम +20 XP।",modeSmartDesc:"तपाईंलाई कठिन लागेका विषयका प्रश्नहरू छानिन्छन्।",modeSmartLocked:"यो मोड कमजोर पक्षमा केन्द्रित छ। 3 सत्र पूरा गरी 30 उत्तर दिएपछि खुल्छ।",modeTimedDesc:"5 मिनेटमा सकेसम्म धेरै प्रश्नको उत्तर दिनुहोस्।",
-gameChooseContent:"सामग्री छान्नुहोस्",gameMixed:"सबै मिसाएर",gameGrammarN2:"N2 व्याकरण",gameN3Coming:"N3 व्याकरण — चाँडै आउँदैछ",gameVocabComing:"शब्दावली",gameKanjiComing:"漢字 — चाँडै आउँदैछ",gameBack:"पछाडि",gameStart:"सुरु गर्नुहोस्",smartLockedAlert:"3 सत्र पूरा गरी 30 उत्तर दिएपछि Smart Review खुल्छ।",smartMoreSessionsAlert:"कमजोर पक्ष पत्ता लगाउन केही थप सत्र पूरा गर्नुहोस्।",gameChooseChallenge:"आफ्नो चुनौती छान्नुहोस्।",
+gameChooseContent:"सामग्री छान्नुहोस्",gameMixed:"सबै मिसाएर",gameGrammarN2:"文法N2",gameN3Coming:"文法N3",gameVocabComing:"語彙",gameKanjiComing:"漢字",gameBack:"पछाडि",gameStart:"सुरु गर्नुहोस्",smartLockedAlert:"3 सत्र पूरा गरी 30 उत्तर दिएपछि Smart Review खुल्छ।",smartMoreSessionsAlert:"कमजोर पक्ष पत्ता लगाउन केही थप सत्र पूरा गर्नुहोस्।",gameChooseChallenge:"आफ्नो चुनौती छान्नुहोस्।",
 sessionsErrorTitle:"गल्तीहरूको विवरण",sessionsNotAnswered:"उत्तर नदिएको",sessionsUnavailable:"उत्तर उपलब्ध छैन",sessionsYourAnswer:"तपाईंको उत्तर:",sessionsCorrectAnswer:"सही उत्तर:",sessionsNoErrors:"यस सत्रमा कुनै गल्ती छैन।",sessionsProvisional:"अस्थायी अङ्क",sessionsAccuracyProvisional:"अस्थायी शुद्धता",sessionsQuestions:"प्रश्न",sessionsPerfect:"पूर्ण सत्र"
 },
 my:{
 dashboardProgress:"တိုးတက်မှုနှင့် စာရင်းအင်း",dashboardSessions:"သိမ်းထားသော လေ့လာမှုများ",dashboardCountdown:"စာမေးပွဲအချိန်ရေတွက်",
-progressEyebrow:"သင်၏တိုးတက်မှု",progressIntro:"ဘာသာရပ်အလိုက် ရလဒ်များနှင့် လေ့လာမှုအလေ့အထများကို ရှင်းလင်းစွာကြည့်ပါ။",progressSubjects:"ဘာသာရပ်အလိုက် ရလဒ်",progressModes:"ဂိမ်းမုဒ်အလိုက် ရလဒ်",progressChapters:"N2 သဒ္ဒါ · အခန်းအလိုက် ရလဒ်",
+progressEyebrow:"သင်၏တိုးတက်မှု",progressIntro:"ဘာသာရပ်အလိုက် ရလဒ်များနှင့် လေ့လာမှုအလေ့အထများကို ရှင်းလင်းစွာကြည့်ပါ။",progressSubjects:"ဘာသာရပ်အလိုက် ရလဒ်",progressModes:"ဂိမ်းမုဒ်အလိုက် ရလဒ်",progressChapters:"文法N2 · အခန်းအလိုက် ရလဒ်",
 sessionsEyebrow:"သင်၏မှတ်တမ်း",sessionsTitle:"သိမ်းထားသော လေ့လာမှုများ",sessionsIntro:"ပြီးဆုံးပြီး သို့မဟုတ် ဆက်လက်လုပ်ဆောင်နေသော လေ့လာမှုများ၊ ရမှတ်များနှင့် အမှားအသေးစိတ်များ။",
 countdownEyebrow:"မစ်ရှင် // 期末テスト",countdownTitle:"စာမေးပွဲအတွက် အချိန်ရေတွက်",countdownSubtitle:"中級1 · ၂၀၂၆ ဒီဇင်ဘာ ၉ ရက် ဗုဒ္ဓဟူးနေ့ · ၁၃:၃၀ (ဂျပန်)",days:"ရက်",hours:"နာရီ",minutes:"မိနစ်",seconds:"စက္ကန့်",countdownMotivation:"မိနစ်တိုင်း အရေးကြီးသည်။ စိတ်မပူဘဲ စနစ်တကျ ပြန်လည်လေ့လာပါ။",countdownBack:"ပင်မစာမျက်နှာသို့",countdownDone:"စာမေးပွဲအချိန် ရောက်ပါပြီ။",countdownGoodLuck:"ကံကောင်းပါစေ!",
 navMain:"အဓိက လမ်းညွှန်",navSessions:"လေ့လာမှုများ",navStats:"စာရင်းအင်း",
@@ -154,12 +154,12 @@ kpiAccuracy:"စုစုပေါင်း မှန်ကန်မှု",kpiC
 gameExplainKicker:"XP ရယူရန် · လွယ်ကူသောစည်းမျဉ်း",gameXpRules:"အဖြေမှန်တစ်ခုလျှင် +8 XP",
 modeClassicTitle:"ပုံမှန်ပြန်လည်လေ့လာခြင်း",modeBossTitle:"Boss",modeSurvivalTitle:"Survival",modeSmartTitle:"Smart Review",modeTimedTitle:"Time Attack",
 modeClassicDesc:"N2 သဒ္ဒါမေးခွန်း 100 ခုထဲမှ ကျပန်းရွေးထားသော 25 ခုကို ဖြေပြီး ရှင်းလင်းချက်များကို ကြည့်ပါ။",modeBossDesc:"N2 သဒ္ဒါအကြောင်းအရာအားလုံးကို ကျပန်းရောနှောထားသည်။",modeSurvivalDesc:"Survival တွင် မေးခွန်း 100 ခုရှိပြီး ပထမဆုံးမှားခြင်း သို့မဟုတ် ကျော်ခြင်းတွင် ရပ်သည်။ 100 ခုလုံးကို မမှားဘဲ မကျော်ဘဲ ဖြေဆိုပါက ပုံမှန် XP အပြင် အပို +100 XP ရရှိမည်။ အဖြေမှန် 5 ခုတိုင်း +2 XP၊ အများဆုံး +20 XP။",modeSmartDesc:"သင့်အတွက် ခက်ခဲသော သဒ္ဒါအကြောင်းအရာများမှ မေးခွန်းများကို ရွေးထားသည်။",modeSmartLocked:"ဤမုဒ်သည် အားနည်းသောအပိုင်းများကို လေ့ကျင့်ပေးသည်။ လေ့လာမှု 3 ကြိမ်ပြီး အဖြေ 30 ခုဖြေပြီးနောက် ဖွင့်မည်။",modeTimedDesc:"5 မိနစ်အတွင်း မေးခွန်းများကို တတ်နိုင်သမျှ ဖြေဆိုပါ။",
-gameChooseContent:"အကြောင်းအရာကို ရွေးပါ",gameMixed:"အားလုံးရောနှော",gameGrammarN2:"N2 သဒ္ဒါ",gameN3Coming:"N3 သဒ္ဒါ — မကြာမီ",gameVocabComing:"ဝေါဟာရ",gameKanjiComing:"漢字 — မကြာမီ",gameBack:"နောက်သို့",gameStart:"စတင်ရန်",smartLockedAlert:"လေ့လာမှု 3 ကြိမ်ပြီး အဖြေ 30 ခုဖြေပြီးနောက် Smart Review ဖွင့်မည်။",smartMoreSessionsAlert:"အားနည်းသောအပိုင်းများကို သိရှိရန် လေ့လာမှုအချို့ ထပ်လုပ်ပါ။",gameChooseChallenge:"စိန်ခေါ်မှုကို ရွေးပါ။",
+gameChooseContent:"အကြောင်းအရာကို ရွေးပါ",gameMixed:"အားလုံးရောနှော",gameGrammarN2:"文法N2",gameN3Coming:"文法N3",gameVocabComing:"語彙",gameKanjiComing:"漢字",gameBack:"နောက်သို့",gameStart:"စတင်ရန်",smartLockedAlert:"လေ့လာမှု 3 ကြိမ်ပြီး အဖြေ 30 ခုဖြေပြီးနောက် Smart Review ဖွင့်မည်။",smartMoreSessionsAlert:"အားနည်းသောအပိုင်းများကို သိရှိရန် လေ့လာမှုအချို့ ထပ်လုပ်ပါ။",gameChooseChallenge:"စိန်ခေါ်မှုကို ရွေးပါ။",
 sessionsErrorTitle:"အမှားအသေးစိတ်",sessionsNotAnswered:"မဖြေဆိုရသေး",sessionsUnavailable:"အဖြေမရနိုင်ပါ",sessionsYourAnswer:"သင်၏အဖြေ:",sessionsCorrectAnswer:"အဖြေမှန်:",sessionsNoErrors:"ဤလေ့လာမှုတွင် အမှားမရှိပါ။",sessionsProvisional:"ယာယီရမှတ်",sessionsAccuracyProvisional:"ယာယီမှန်ကန်မှု",sessionsQuestions:"မေးခွန်း",sessionsPerfect:"ပြီးပြည့်စုံသော လေ့လာမှု"
 },
 be:{
 dashboardProgress:"Прагрэс і статыстыка",dashboardSessions:"Захаваныя сесіі",dashboardCountdown:"Адлік да экзамену",
-progressEyebrow:"ТВОЙ ПРАГРЭС",progressIntro:"Агляд вынікаў па прадметах і звычак паўтарэння.",progressSubjects:"Вынікі па прадметах",progressModes:"Вынікі па гульнявых рэжымах",progressChapters:"Граматыка N2 · вынікі па раздзелах",
+progressEyebrow:"ТВОЙ ПРАГРЭС",progressIntro:"Агляд вынікаў па прадметах і звычак паўтарэння.",progressSubjects:"Вынікі па прадметах",progressModes:"Вынікі па гульнявых рэжымах",progressChapters:"文法N2 · вынікі па раздзелах",
 sessionsEyebrow:"ТВАЯ ГІСТОРЫЯ",sessionsTitle:"Захаваныя сесіі",sessionsIntro:"Усе завершаныя і бягучыя сесіі, вынікі і падрабязнасці памылак.",
 countdownEyebrow:"МІСІЯ // 期末テスト",countdownTitle:"Фінальны адлік",countdownSubtitle:"中級1 · Серада, 9 снежня 2026 г. · 13:30 (Японія)",days:"ДЗЁН",hours:"ГАДЗІН",minutes:"ХВІЛІН",seconds:"СЕКУНД",countdownMotivation:"Кожная хвіліна важная. Паўтарай разумна і без панікі.",countdownBack:"Вярнуцца на галоўную",countdownDone:"Час экзамену настаў.",countdownGoodLuck:"Поспехаў!",
 navMain:"Галоўная навігацыя",navSessions:"Сесіі",navStats:"Статыстыка",
@@ -167,7 +167,7 @@ kpiAccuracy:"Агульная дакладнасць",kpiCorrect:"правіль
 gameExplainKicker:"ZDOBYWAJ XP · TO PROSTE",gameXpRules:"За кожны правільны адказ: +8 XP",
 modeClassicTitle:"Класічнае паўтарэнне",modeBossTitle:"Boss",modeSurvivalTitle:"Survival",modeSmartTitle:"Smart Review",modeTimedTitle:"Time Attack",
 modeClassicDesc:"Адкажы на 25 выпадкова выбраных пытанняў з банка 100 пытанняў граматыкі N2 і праглядзі тлумачэнні.",modeBossDesc:"Выпадковая сумесь усіх тэм граматыкі N2.",modeSurvivalDesc:"У Survival 100 пытанняў; рэжым завяршаецца пасля першай памылкі або прапуску. Калі правільна адказаць на ўсе 100 і нічога не прапусціць, гарантавана атрымаеш дадатковыя +100 XP. Бонус серыі: +2 XP за кожныя 5 правільных адказаў, максімум +20 XP.",modeSmartDesc:"Пытанні выбіраюцца з тэм, якія даюцца табе найцяжэй.",modeSmartLocked:"Гэты рэжым дапамагае прапрацаваць слабыя месцы. Адкрыецца пасля 3 завершаных сесій і 30 адказаў.",modeTimedDesc:"За 5 хвілін адкажы на як мага большую колькасць пытанняў.",
-gameChooseContent:"Выберы змест",gameMixed:"Усё разам",gameGrammarN2:"Граматыка N2",gameN3Coming:"Граматыка N3 — хутка",gameVocabComing:"Слоўнік",gameKanjiComing:"漢字 — хутка",gameBack:"Назад",gameStart:"Пачаць",smartLockedAlert:"Smart Review адкрыецца пасля 3 завершаных сесій і 30 адказаў.",smartMoreSessionsAlert:"Завяршы яшчэ некалькі сесій, каб вызначыць слабыя месцы.",gameChooseChallenge:"Выберы свой выклік.",
+gameChooseContent:"Выберы змест",gameMixed:"Усё разам",gameGrammarN2:"文法N2",gameN3Coming:"文法N3",gameVocabComing:"語彙",gameKanjiComing:"漢字",gameBack:"Назад",gameStart:"Пачаць",smartLockedAlert:"Smart Review адкрыецца пасля 3 завершаных сесій і 30 адказаў.",smartMoreSessionsAlert:"Завяршы яшчэ некалькі сесій, каб вызначыць слабыя месцы.",gameChooseChallenge:"Выберы свой выклік.",
 sessionsErrorTitle:"Падрабязнасці памылак",sessionsNotAnswered:"Без адказу",sessionsUnavailable:"Адказ недаступны",sessionsYourAnswer:"Твой адказ:",sessionsCorrectAnswer:"Правільны адказ:",sessionsNoErrors:"У гэтай сесіі няма памылак.",sessionsProvisional:"папярэдні вынік",sessionsAccuracyProvisional:"папярэдняя дакладнасць",sessionsQuestions:"пытанняў",sessionsPerfect:"Ідэальная сесія"
 }
 };
@@ -773,7 +773,7 @@ function showGameExplanation(mode){
    if(mode==="boss"){
     window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
     window.ACTIVE_VOCABULARY_CATEGORY=null;
-    window.ACTIVE_VOCABULARY_LABEL="文法 N2";
+    window.ACTIVE_VOCABULARY_LABEL="文法N2";
     startSession("boss",shuffle(DATA.questions.map((_,i)=>i)).slice(0,20));
    }else if(mode==="timed"){
     const subject=backdrop.querySelector("#time-subject")?.value||"grammar-n2";
@@ -781,12 +781,12 @@ function showGameExplanation(mode){
     if(!bank||!Array.isArray(bank.questions)||!bank.questions.length){alert("Aucune question disponible pour ce contenu.");return;}
     window.ACTIVE_QUIZ_DATA=bank;
     window.ACTIVE_VOCABULARY_CATEGORY=vocabulary?"all":null;
-    window.ACTIVE_VOCABULARY_LABEL=vocabulary?((window.VOCABULARY_UI_LABELS?.[state.lang]?.subject)||"語彙"):"文法 N2";
+    window.ACTIVE_VOCABULARY_LABEL=vocabulary?((window.VOCABULARY_UI_LABELS?.[state.lang]?.subject)||"語彙"):"文法N2";
     state.vocabularyCategory=vocabulary?"all":null;
     const order=shuffle(bank.questions.map((_,i)=>i));
     startSession("timed",order);
    }else if(mode==="smart"){startSelectedMode("smart");}else if(mode==="classic"){window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;startSession("classic");}
-   else if(mode==="survival"){const bank=window.GRAMMAR_QUIZ_DATA;if(!bank||!Array.isArray(bank.questions)||!bank.questions.length){alert("Aucune question disponible pour Survival.");return;}window.ACTIVE_QUIZ_DATA=bank;window.ACTIVE_VOCABULARY_CATEGORY=null;window.ACTIVE_VOCABULARY_LABEL="文法 N2";startSession("survival",shuffle(bank.questions.map((_,i)=>i)).slice(0,100));}
+   else if(mode==="survival"){const bank=window.GRAMMAR_QUIZ_DATA;if(!bank||!Array.isArray(bank.questions)||!bank.questions.length){alert("Aucune question disponible pour Survival.");return;}window.ACTIVE_QUIZ_DATA=bank;window.ACTIVE_VOCABULARY_CATEGORY=null;window.ACTIVE_VOCABULARY_LABEL="文法N2";startSession("survival",shuffle(bank.questions.map((_,i)=>i)).slice(0,100));}
    else startSession(mode,shuffle(DATA.questions.map((_,i)=>i)));
   };
 }

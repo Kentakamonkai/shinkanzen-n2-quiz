@@ -11,9 +11,12 @@
   let checking = false;
   let notice = null;
 
+  const SUPPORTED_LANGUAGES = ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"];
   const language = () => {
-    const lang = document.documentElement.lang || "fr";
-    return ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"].includes(lang) ? lang : "fr";
+    let saved = "";
+    try { saved = localStorage.getItem("shinkanzenN2Language") || ""; } catch (_) {}
+    const lang = saved || document.documentElement.lang || "fr";
+    return SUPPORTED_LANGUAGES.includes(lang) ? lang : "fr";
   };
 
   const messages = {
@@ -107,18 +110,31 @@
   }
 
   const manualMessages = {
-    fr: {checking: "Vérification des mises à jour…", current: "Le site est à jour.", update: "Mise à jour disponible. Rechargement…", failed: "Vérification impossible. Réessaie lorsque tu es connecté."},
-    en: {checking: "Checking for updates…", current: "The site is up to date.", update: "Update found. Reloading…", failed: "Could not check. Try again when online."},
-    vi: {checking: "Đang kiểm tra cập nhật…", current: "Trang web đã được cập nhật.", update: "Có bản cập nhật. Đang tải lại…", failed: "Không thể kiểm tra. Hãy thử lại khi có mạng."},
-    "zh-CN": {checking: "正在检查更新…", current: "网站已是最新版本。", update: "发现更新，正在重新加载…", failed: "无法检查更新，请联网后重试。"},
-    "zh-TW": {checking: "正在檢查更新…", current: "網站已是最新版本。", update: "發現更新，正在重新載入…", failed: "無法檢查更新，請連線後重試。"},
-    ko: {checking: "업데이트 확인 중…", current: "사이트가 최신 버전입니다.", update: "업데이트가 있습니다. 다시 불러옵니다…", failed: "확인할 수 없습니다. 인터넷 연결 후 다시 시도하세요."},
-    es: {checking: "Buscando actualizaciones…", current: "El sitio está actualizado.", update: "Actualización disponible. Recargando…", failed: "No se pudo comprobar. Inténtalo cuando tengas conexión."},
-    it: {checking: "Controllo aggiornamenti…", current: "Il sito è aggiornato.", update: "Aggiornamento disponibile. Ricaricamento…", failed: "Impossibile verificare. Riprova quando sei online."},
-    ne: {checking: "अपडेट जाँच्दै…", current: "साइट अद्यावधिक छ।", update: "अपडेट उपलब्ध छ। पुनः लोड हुँदैछ…", failed: "जाँच गर्न सकिएन। इन्टरनेट भएपछि फेरि प्रयास गर्नुहोस्।"},
-    my: {checking: "အပ်ဒိတ်စစ်ဆေးနေသည်…", current: "ဆိုက်သည် နောက်ဆုံးဗားရှင်းဖြစ်သည်။", update: "အပ်ဒိတ်ရှိသည်။ ပြန်လည်ဖွင့်နေသည်…", failed: "စစ်ဆေးမရပါ။ အင်တာနက်ရရှိချိန်တွင် ထပ်ကြိုးစားပါ။"},
-    be: {checking: "Праверка абнаўленняў…", current: "Сайт абноўлены.", update: "Даступнае абнаўленне. Перазагрузка…", failed: "Не ўдалося праверыць. Паспрабуйце зноў пры падключэнні."}
+    fr: {button: "Mettre à jour le site", checking: "Vérification des mises à jour…", current: "Le site est à jour.", update: "Mise à jour disponible. Rechargement…", failed: "Vérification impossible. Réessaie lorsque tu es connecté."},
+    en: {button: "Update site", checking: "Checking for updates…", current: "The site is up to date.", update: "Update found. Reloading…", failed: "Could not check. Try again when online."},
+    vi: {button: "Cập nhật trang web", checking: "Đang kiểm tra cập nhật…", current: "Trang web đã được cập nhật.", update: "Có bản cập nhật. Đang tải lại…", failed: "Không thể kiểm tra. Hãy thử lại khi có mạng."},
+    "zh-CN": {button: "更新网站", checking: "正在检查更新…", current: "网站已是最新版本。", update: "发现更新，正在重新加载…", failed: "无法检查更新，请联网后重试。"},
+    "zh-TW": {button: "更新網站", checking: "正在檢查更新…", current: "網站已是最新版本。", update: "發現更新，正在重新載入…", failed: "無法檢查更新，請連線後重試。"},
+    ko: {button: "사이트 업데이트", checking: "업데이트 확인 중…", current: "사이트가 최신 버전입니다.", update: "업데이트가 있습니다. 다시 불러옵니다…", failed: "확인할 수 없습니다. 인터넷 연결 후 다시 시도하세요."},
+    es: {button: "Actualizar el sitio", checking: "Buscando actualizaciones…", current: "El sitio está actualizado.", update: "Actualización disponible. Recargando…", failed: "No se pudo comprobar. Inténtalo cuando tengas conexión."},
+    it: {button: "Aggiorna il sito", checking: "Controllo aggiornamenti…", current: "Il sito è aggiornato.", update: "Aggiornamento disponibile. Ricaricamento…", failed: "Impossibile verificare. Riprova quando sei online."},
+    ne: {button: "वेबसाइट अपडेट गर्नुहोस्", checking: "अपडेट जाँच्दै…", current: "साइट अद्यावधिक छ।", update: "अपडेट उपलब्ध छ। पुनः लोड हुँदैछ…", failed: "जाँच गर्न सकिएन। इन्टरनेट भएपछि फेरि प्रयास गर्नुहोस्।"},
+    my: {button: "ဝဘ်ဆိုက်ကို အပ်ဒိတ်လုပ်ရန်", checking: "အပ်ဒိတ်စစ်ဆေးနေသည်…", current: "ဆိုက်သည် နောက်ဆုံးဗားရှင်းဖြစ်သည်။", update: "အပ်ဒိတ်ရှိသည်။ ပြန်လည်ဖွင့်နေသည်…", failed: "စစ်ဆေးမရပါ။ အင်တာနက်ရရှိချိန်တွင် ထပ်ကြိုးစားပါ။"},
+    be: {button: "Абнавіць сайт", checking: "Праверка абнаўленняў…", current: "Сайт абноўлены.", update: "Даступнае абнаўленне. Перазагрузка…", failed: "Не ўдалося праверыць. Паспрабуйце зноў пры падключэнні."}
   };
+
+  function updateButtonLabel() {
+    const button = document.getElementById("settings-update-btn");
+    const copy = manualMessages[language()] || manualMessages.fr;
+    if (button && !button.disabled) button.textContent = copy.button;
+  }
+
+  updateButtonLabel();
+  const languageObserver = new MutationObserver(updateButtonLabel);
+  languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  window.addEventListener("storage", event => {
+    if (event.key === "shinkanzenN2Language") updateButtonLabel();
+  });
 
   async function manualUpdate() {
     const status = document.getElementById("settings-update-status");
@@ -143,6 +159,7 @@
       console.debug("[Update manager] Manual check skipped:", error.message);
     } finally {
       if (button) button.disabled = false;
+      updateButtonLabel();
     }
   }
 

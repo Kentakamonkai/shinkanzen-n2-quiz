@@ -129,7 +129,7 @@
     const h2=$("screen-n3-world")?.querySelector(".n3-selection-heading h2");if(h2)h2.textContent=t.choose;
     const desc=$("screen-n3-world")?.querySelector(".n3-selection-heading p:not(.eyebrow)");if(desc)desc.textContent=questionCountText(t.selectHelp);
     const counter=$("n3-selected-count")?.nextElementSibling;if(counter)counter.textContent="/ 9 "+t.selected;
-    const kicker=$("screen-n3-world")?.querySelector(".n3-world-kicker");if(kicker)kicker.textContent=({fr:"新完全マスター // GRAMMAIRE N3",en:"新完全マスター // N3 GRAMMAR",vi:"新完全マスター // NGỮ PHÁP N3","zh-CN":"新完全マスター // N3语法","zh-TW":"新完全マスター // N3文法",ko:"新完全マスター // N3 문법",es:"新完全マスター // GRAMÁTICA N3",it:"新完全マスター // GRAMMATICA N3",ne:"新完全マスター // N3 व्याकरण",my:"新完全マスター // N3 သဒ္ဒါ",be:"新完全マスター // ГРАМАТЫКА N3"})[lang()];
+    const kicker=$("screen-n3-world")?.querySelector(".n3-world-kicker");if(kicker)kicker.textContent=({fr:"新完全マスター // 文法N3",en:"新完全マスター // 文法N3",vi:"新完全マスター // 文法N3","zh-CN":"新完全マスター // 文法N3","zh-TW":"新完全マスター // 文法N3",ko:"新完全マスター // 文法N3",es:"新完全マスター // 文法N3",it:"新完全マスター // 文法N3",ne:"新完全マスター // 文法N3",my:"新完全マスター // 文法N3",be:"新完全マスター // 文法N3"})[lang()];
     const quizSource=$("n3-quiz-source");if(quizSource)quizSource.textContent=t.source;
     const foot=$("n3-quiz-footnote");if(foot)foot.textContent=questionCountText(t.footnote);
     const sizeLabel=$("n3-session-size-label");if(sizeLabel)sizeLabel.textContent=({fr:"QUESTIONS PAR SESSION",en:"QUESTIONS PER SESSION",vi:"SỐ CÂU MỖI LƯỢT","zh-CN":"每次测验题数","zh-TW":"每次測驗題數",ko:"세션당 문제 수",es:"PREGUNTAS POR SESIÓN",it:"DOMANDE PER SESSIONE",ne:"प्रति सत्र प्रश्न",my:"တစ်ကြိမ်လျှင် မေးခွန်း",be:"ПЫТАННІ ЗА СЕСІЮ"})[lang()]||"QUESTIONS PER SESSION";
