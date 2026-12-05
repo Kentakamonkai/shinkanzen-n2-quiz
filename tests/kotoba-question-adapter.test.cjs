@@ -73,3 +73,41 @@ test("adapted collections remain structurally valid and preserve question IDs", 
   assert.deepEqual(records.map(record => record.id), ["n2-extra-02-031", "n2-extra-02-032"]);
   assert.deepEqual(validateQuestionCollection(records), []);
 });
+
+test("N3 promptTranslations are imported by exact locale as needs_review", () => {
+  const promptTranslations = Object.fromEntries(LOCALES.map(locale => [locale, "prompt-" + locale]));
+  const record = adaptLegacyQuestion(legacyQuestion({
+    translations: undefined,
+    promptTranslations,
+    id: "n3-1-new-001",
+    ch: undefined,
+    grammar: undefined
+  }), { module: "文法N3", sourceFile: "n3.js" });
+  assert.equal(record.module, "文法N3");
+  assert.deepEqual(Object.keys(record.translations).sort(), LOCALES.slice().sort());
+  for (const locale of LOCALES) {
+    assert.equal(record.translations[locale].prompt, "prompt-" + locale);
+    assert.equal(record.translations[locale].status, "needs_review");
+    assert.match(record.translations[locale].provenance.notes, /promptTranslations/);
+  }
+  assert.deepEqual(validateQuestionRecord(record), []);
+});
+
+test("N3 manual French-only prompt translations remain French-only without fabricated locales", () => {
+  const record = adaptLegacyQuestion(legacyQuestion({
+    translations: undefined,
+    promptTranslations: { fr: "Traduction française" },
+    id: "n3-manual-001"
+  }), { module: "文法N3", sourceFile: "n3.js" });
+  assert.deepEqual(Object.keys(record.translations), ["fr"]);
+  assert.equal(record.translations.fr.prompt, "Traduction française");
+  assert.equal(record.translations.fr.status, "needs_review");
+  assert.deepEqual(validateQuestionRecord(record), []);
+});
+
+test("adapter rejects duplicate locale values across translations and promptTranslations", () => {
+  assert.throws(() => adaptLegacyQuestion(legacyQuestion({
+    translations: { fr: "ancienne" },
+    promptTranslations: { fr: "nouvelle" }
+  })), /Duplicate prompt translation locale/);
+});
