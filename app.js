@@ -621,7 +621,7 @@ function createSmartReviewBank(){
  });
  if(!pool.length)return null;
  const questions=window.studyQuestionSelection?.uniqueQuestions(pool)||pool;
- return {questions:shuffle(questions).slice(0,25)};
+ return {questions:window.studyQuestionSelection?.selectQuestions(questions,"smart-review",25)||shuffle(questions).slice(0,25)};
 }
 function localDateKey(date){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");}
 function renderDashboard(){
