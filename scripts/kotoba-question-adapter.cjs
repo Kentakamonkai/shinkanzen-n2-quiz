@@ -49,8 +49,9 @@ function importExplanationMap(target, source, options, fieldName) {
 
 function adaptLegacyQuestion(question, options = {}) {
   if (!isObject(question)) throw new TypeError("Legacy question must be an object");
-  const id = typeof question.id === "string" ? question.id.trim() : "";
-  if (!id) throw new TypeError("Legacy question must have a stable ID");
+  const sourceId = typeof question.id === "string" ? question.id.trim() : "";
+  if (!sourceId) throw new TypeError("Legacy question must have a stable ID");
+  const id = sourceId.toLowerCase();
   if (typeof question.prompt !== "string" || !question.prompt.trim()) throw new TypeError("Legacy question must have a Japanese prompt");
   if (!Array.isArray(question.choices) || question.choices.length < 2) throw new TypeError("Legacy choice question must have at least two choices");
   const answerIndex = question.answer;
@@ -83,7 +84,7 @@ function adaptLegacyQuestion(question, options = {}) {
     status: "draft",
     provenance: {
       sourceFile: options.sourceFile || "legacy data",
-      sourceId: id,
+      sourceId,
       notes: "Adapted from a legacy runtime question; imported translations and explanations remain unverified."
     },
     translations
