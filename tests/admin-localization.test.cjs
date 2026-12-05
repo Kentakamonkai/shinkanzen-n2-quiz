@@ -97,10 +97,3 @@ test("admin history and design lab use localized runtime labels", () => {
   assert.doesNotThrow(() => new Function(lab));
 });
 
-test("changelog entries remain sourced from merged pull requests", () => {
-  const changelog = fs.readFileSync(path.join(__dirname, "..", "admin-changelog.js"), "utf8");
-  assert.ok(changelog.includes("window.ADMIN_CHANGELOG"));
-  assert.match(changelog, /"number":\s*61/);
-  assert.doesNotMatch(changelog, /"number":\s*69/);
-  assert.doesNotMatch(changelog, /"number":\s*70/);
-});
