@@ -10,48 +10,107 @@ const root = path.resolve(__dirname, "..");
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 const app = read("app.js");
 
-function loadSelection() {
-  const start = app.indexOf("function questionRunKey(question){");
+function loadSelection(history = {}) {
+  const start = app.indexOf("const QUESTION_REVIEW_DAY=");
   const end = app.indexOf("\n\n\nfunction allSessions()", start);
-  assert.notEqual(start, -1, "shared question selection helper exists");
-  assert.notEqual(end, -1, "shared question selection helper has a clear end");
+  assert.notEqual(start, -1, "shared question review engine exists");
+  assert.notEqual(end, -1, "shared question review engine has a clear end");
   const source = app.slice(start, end);
   const window = {};
+  const player = { questionHistory: history };
   const sandbox = {
     window,
-    player: { questionHistory: {} },
+    player,
     shuffle: (items) => items.slice().reverse(),
-    questionReviewKey: (question) => String(question.id || question.prompt),
-    questionReviewRank: () => 0,
-    recordQuestionAttempt: () => {}
+    savePlayer: () => {}
   };
   vm.runInNewContext(source, sandbox);
-  return window.studyQuestionSelection;
+  return { selection: window.studyQuestionSelection, player };
 }
 
+const makeQuestion = (id, prompt = "電車が（　）", choices = ["来る", "行く", "見る", "食べる"], answer = 0) => ({
+  id, prompt, choices, answer, kind: "blank", _sourceSubject: "grammar"
+});
+
 test("shared selection removes identical prompts even when their IDs differ", () => {
-  const selection = loadSelection();
-  const first = { id: "first", prompt: "電車が（　）", choices: ["来る", "行く", "見る", "食べる"], answer: 0, kind: "blank" };
+  const { selection } = loadSelection();
+  const first = makeQuestion("first");
   const duplicate = { ...first, id: "second" };
-  const distinct = { id: "third", prompt: "雨が（　）", choices: ["降る", "行く", "見る", "食べる"], answer: 0, kind: "blank" };
+  const distinct = makeQuestion("third", "雨が（　）", ["降る", "行く", "見る", "食べる"]);
   assert.equal(selection.uniqueQuestions([first, duplicate, distinct]).length, 2);
 });
 
 test("shared selection recognizes duplicates when answer choices are reordered", () => {
-  const selection = loadSelection();
-  const first = { id: "first", prompt: "彼は学生（　）", choices: ["です", "ます", "でした", "だ"], answer: 0, kind: "blank" };
-  const duplicate = { id: "second", prompt: "彼は学生（　）", choices: ["だ", "でした", "です", "ます"], answer: 2, kind: "blank" };
+  const { selection } = loadSelection();
+  const first = makeQuestion("first", "彼は学生（　）", ["です", "ます", "でした", "だ"], 0);
+  const duplicate = makeQuestion("second", "彼は学生（　）", ["だ", "でした", "です", "ます"], 2);
   assert.equal(selection.selectQuestions([first, duplicate], "n2", 100).length, 1);
 });
 
 test("index selection returns unique bank positions and preserves the first occurrence", () => {
-  const selection = loadSelection();
+  const { selection } = loadSelection();
   const bank = [
-    { id: "a", prompt: "同じ質問", choices: ["正解", "違う1", "違う2", "違う3"], answer: 0 },
-    { id: "b", prompt: "同じ質問", choices: ["違う3", "正解", "違う2", "違う1"], answer: 1 },
-    { id: "c", prompt: "別の質問", choices: ["正解", "違う1", "違う2", "違う3"], answer: 0 }
+    makeQuestion("a", "同じ質問", ["正解", "違う1", "違う2", "違う3"], 0),
+    makeQuestion("b", "同じ質問", ["違う3", "正解", "違う2", "違う1"], 1),
+    makeQuestion("c", "別の質問", ["正解", "違う1", "違う2", "違う3"], 0)
   ];
   assert.deepEqual(Array.from(selection.uniqueIndices([0, 1, 2], bank)), [0, 2]);
+});
+
+test("a correctly answered question is deferred behind unseen questions", () => {
+  const { selection } = loadSelection();
+  const learned = makeQuestion("learned");
+  const unseen = makeQuestion("unseen", "雨が（　）", ["降る", "行く", "見る", "食べる"]);
+  selection.recordAttempt(learned, "grammar-n2", true);
+  const chosen = selection.selectQuestions([learned, unseen], "grammar-n2", 1);
+  assert.equal(chosen[0].id, "unseen");
+  assert.ok(selection.getReviewState(learned, "grammar-n2").dueAt > Date.now());
+});
+
+test("incorrect answers become the highest-priority relearning items", () => {
+  const { selection } = loadSelection();
+  const failed = makeQuestion("failed");
+  const unseen = makeQuestion("unseen", "雨が（　）", ["降る", "行く", "見る", "食べる"]);
+  selection.recordAttempt(failed, "grammar-n2", false);
+  const chosen = selection.selectQuestions([unseen, failed], "grammar-n2", 1);
+  assert.equal(chosen[0].id, "failed");
+  assert.equal(selection.getReviewState(failed, "grammar-n2").repetitions, 0);
+});
+
+test("successful repetitions use expanding 1, 3, and 7 day intervals", () => {
+  const { selection } = loadSelection();
+  const question = makeQuestion("spaced");
+  for (const interval of [1, 3, 7]) {
+    selection.recordAttempt(question, "grammar-n2", true);
+    const state = selection.getReviewState(question, "grammar-n2");
+    assert.equal(state.intervalDays, interval);
+    assert.equal(state.repetitions, [1, 3, 7].indexOf(interval) + 1);
+  }
+});
+
+test("a lapse resets the interval and makes the question due again", () => {
+  const { selection } = loadSelection();
+  const question = makeQuestion("lapse");
+  selection.recordAttempt(question, "grammar-n2", true);
+  selection.recordAttempt(question, "grammar-n2", true);
+  selection.recordAttempt(question, "grammar-n2", false);
+  const state = selection.getReviewState(question, "grammar-n2");
+  assert.equal(state.repetitions, 0);
+  assert.equal(state.intervalDays, 0);
+  assert.ok(state.dueAt <= Date.now());
+  assert.equal(state.lastCorrect, false);
+});
+
+test("legacy per-source history remains available during migration", () => {
+  const question = makeQuestion("legacy-question");
+  const legacyKey = "grammar-n2:legacy-question";
+  const { selection } = loadSelection({
+    [legacyKey]: { seen: 4, correct: 3, incorrect: 1, lastCorrect: true, updatedAt: Date.now() - 10 * 86400000 }
+  });
+  const state = selection.getReviewState(question, "grammar-n2");
+  assert.equal(state.repetitions, 3);
+  assert.equal(state.intervalDays, 7);
+  assert.ok(state.dueAt < Date.now());
 });
 
 test("Smart Review no longer pads a small pool by recycling its questions", () => {
