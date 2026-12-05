@@ -423,15 +423,32 @@ function questionReviewRank(history){
  if(incorrect===0&&correct>0)return 100000+correct;
  return 100+(incorrect*10);
 }
+function questionRunKey(question){
+ if(!question||typeof question!=="object")return "";
+ const normalize=value=>String(value==null?"":value).normalize("NFKC").replace(/\\s+/g," ").trim();
+ const prompt=normalize(question.prompt||question.term||question.word||question.kanji||"");
+ const choices=Array.isArray(question.choices)?question.choices.map(normalize).filter(Boolean):[];
+ const answer=Number.isInteger(question.answer)&&choices.length?normalize(choices[question.answer]):normalize(question.answer||question.reading||question.correct||"");
+ if(!prompt&&!answer)return "";
+ return JSON.stringify([prompt,answer,normalize(question.kind||question.type||""),choices.slice().sort()]);
+}
+function uniqueQuestionEntries(entries){
+ const seen=new Set(),unique=[];
+ entries.forEach(entry=>{const key=questionRunKey(entry.question);if(!key||seen.has(key))return;seen.add(key);unique.push(entry);});
+ return unique;
+}
 function prioritizeQuestionIndices(indices,questions,subjectId,limit){
- const history=player.questionHistory||{};
- return shuffle(indices).sort((a,b)=>{
-  const ha=history[questionReviewKey(questions[a],subjectId)],hb=history[questionReviewKey(questions[b],subjectId)];
+ const history=player.questionHistory||{},unique=uniqueQuestionEntries(indices.map(index=>({index,question:questions[index]})));
+ return shuffle(unique).sort((a,b)=>{
+  const ha=history[questionReviewKey(a.question,subjectId)],hb=history[questionReviewKey(b.question,subjectId)];
   return questionReviewRank(ha)-questionReviewRank(hb);
- }).slice(0,limit);
+ }).slice(0,limit).map(item=>item.index);
 }
 window.studyQuestionSelection={
- selectQuestions(pool,subjectId,limit){const indexed=pool.map((question,index)=>({question,index}));return shuffle(indexed).sort((a,b)=>{
+ questionKey:questionRunKey,
+ uniqueIndices(indices,questions){return uniqueQuestionEntries(indices.map(index=>({index,question:questions[index]}))).map(item=>item.index);},
+ uniqueQuestions(pool){return uniqueQuestionEntries(pool.map((question,index)=>({question,index}))).map(item=>item.question);},
+ selectQuestions(pool,subjectId,limit){const indexed=uniqueQuestionEntries(pool.map((question,index)=>({question,index})));return shuffle(indexed).sort((a,b)=>{
   const history=player.questionHistory||{},ha=history[questionReviewKey(a.question,subjectId)],hb=history[questionReviewKey(b.question,subjectId)];
   return questionReviewRank(ha)-questionReviewRank(hb);
  }).slice(0,limit).map(item=>item.question);},
@@ -553,9 +570,8 @@ function createSmartReviewBank(){
   });
  });
  if(!pool.length)return null;
- const shuffled=shuffle(pool),questions=[];
- while(questions.length<25)questions.push({...shuffled[questions.length%shuffled.length]});
- return {questions};
+ const questions=window.studyQuestionSelection?.uniqueQuestions(pool)||pool;
+ return {questions:shuffle(questions).slice(0,25)};
 }
 function localDateKey(date){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");}
 function renderDashboard(){
