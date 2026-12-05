@@ -1102,7 +1102,7 @@ function n3RecordAsSession(record){
  if(!record||!record.id||!Array.isArray(record.questions))return null;
  const questions=record.questions.map((question,index)=>({...question,id:String(question.id||"n3-"+index),_sourceSubject:"n3-grammar"}));
  const answers=record.answers&&typeof record.answers==="object"?{...record.answers}:{},completed=!!(record.completed||record.completedAt);
- return {sessionId:String(record.id),subjectId:"n3-grammar",subjectLabel:progressCopy().grammar+" N3",createdAt:record.startedAt||record.updatedAt||new Date().toISOString(),updatedAt:record.updatedAt||record.completedAt||record.startedAt||new Date().toISOString(),completed,mode:"classic",modeLabel:progressCopy().grammar+" N3",experienceMode:"n3",n3Blocks:Array.isArray(record.blocks)?record.blocks:[],order:questions.map((_,index)=>index),answers,n3QuestionBank:questions,fifties:0,usedFifty:{}};
+ return {sessionId:String(record.id),subjectId:"n3-grammar",subjectLabel:"文法N3",createdAt:record.startedAt||record.updatedAt||new Date().toISOString(),updatedAt:record.updatedAt||record.completedAt||record.startedAt||new Date().toISOString(),completed,mode:"classic",modeLabel:"文法N3",experienceMode:"n3",n3Blocks:Array.isArray(record.blocks)?record.blocks:[],order:questions.map((_,index)=>index),answers,n3QuestionBank:questions,fifties:0,usedFifty:{}};
 }
 function syncN3StudyRecord(record){
  const session=n3RecordAsSession(record);if(!session)return;
@@ -1273,7 +1273,7 @@ function renderSaves(){
     const completed=!!session.completed,pct=answered&&total?Math.round(answered/total*100):0;
     const status=completed?labels.completed:labels.inProgress;
     const subtype=String(session.subjectId||"").startsWith("theme-betsu-")?(({vocab:"言葉",grammar:"文法",kanji:"漢字"})[session.themeCategory]||"")+" · "+(Number(session.themeChapter)===0?"第1～5課":"第"+(Number(session.themeChapter)||1)+"課"):(session.subjectId==="n3-grammar"?(session.n3Blocks||[]).map(block=>block==="J"?progressCopy().supplement+" J":progressCopy().chapter+" "+block).join(" · "):(session.subjectId==="vocabulary"?(categoryNames.categories?.[session.vocabularyCategory||"all"]||(session.vocabularyCategory?.includes("-")?categoryNames.custom:null)||fallback[session.vocabularyCategory||"all"]||categoryNames.subject||"Vocabulary"):(session.subjectId==="kanji"?(session.kanjiSessionType==="errors"?"間違えた漢字":"選択した範囲"):"")));
-    const sessionTitle=String(session.subjectId||"").startsWith("theme-betsu-")?"テーマ別":(session.subjectId==="n3-grammar"?progressCopy().grammar+" N3":(session.subjectId==="grammar-n2"||session.subjectId==="n2-grammar"?progressCopy().grammar+" N2":(session.subjectId==="kanji"?"漢字":(session.subjectId==="vocabulary"?progressCopy().vocabulary:(session.subjectId==="boss-mix"||session.subjectId==="smart-review"||session.mode!=="classic"?(state.lang==="fr"?"Mini-jeu":state.lang==="en"?"Mini-game":({vi:"Trò chơi mini","zh-CN":"小游戏","zh-TW":"小遊戲",ko:"미니 게임",es:"Minijuego",it:"Minigioco",ne:"मिनी खेल",my:"မီနီဂိမ်း",be:"Міні-гульня"}[state.lang]||"Mini-game")):"N2")))));
+    const sessionTitle=String(session.subjectId||"").startsWith("theme-betsu-")?"テーマ別":(session.subjectId==="n3-grammar"?"文法N3":(session.subjectId==="grammar-n2"||session.subjectId==="n2-grammar"?"文法N2":(session.subjectId==="kanji"?"漢字":(session.subjectId==="vocabulary"?progressCopy().vocabulary:(session.subjectId==="boss-mix"||session.subjectId==="smart-review"||session.mode!=="classic"?(state.lang==="fr"?"Mini-jeu":state.lang==="en"?"Mini-game":({vi:"Trò chơi mini","zh-CN":"小游戏","zh-TW":"小遊戲",ko:"미니 게임",es:"Minijuego",it:"Minigioco",ne:"मिनी खेल",my:"မီနီဂိမ်း",be:"Міні-гульня"}[state.lang]||"Mini-game")):"N2")))));
     const mode=session.subjectId==="kanji"?"漢字":(modes[session.mode]||session.modeLabel||modes.classic);
     const score=legacyKanji?"—":(snap.score+"/"+snap.answered+" · "+snap.accuracy+"%");
     const buttons='<button data-action="view-details" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.viewDetails||labels.viewResults)+'</button>'+(completed||session.subjectId==="kanji"?"":'<button data-action="resume" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.resume)+'</button>')+'<button class="delete-save" data-action="delete" data-id="'+escapeHtml(session.sessionId)+'">'+escapeHtml(labels.delete)+'</button>';
@@ -2273,9 +2273,9 @@ function resumeSession(id){
   const selectedLanguage=$("language-select").value||state.lang||"fr";
   window.ACTIVE_QUIZ_DATA=sessionQuizBank(session);
   window.ACTIVE_VOCABULARY_CATEGORY=session.vocabularyCategory||"all";
-  window.ACTIVE_VOCABULARY_LABEL=session.subjectLabel||"語彙";
+  window.ACTIVE_VOCABULARY_LABEL="語彙";
   state={...session,lang:selectedLanguage};
-  if(state.subjectId==="vocabulary")state.subjectLabel=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[selectedLanguage]&&window.VOCABULARY_UI_LABELS[selectedLanguage].subject)||"語彙";
+  if(state.subjectId==="vocabulary")state.subjectLabel="語彙";
   savesUseJapanese=false;
   $("language-select").value=state.lang;translateUi();updateHomePandaLine();renderSaves();
   if(state.completed){const result=calculateResults();state.result=result;saveSession();renderResult(result);screen("result");return;}
