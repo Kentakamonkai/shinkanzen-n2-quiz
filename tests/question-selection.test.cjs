@@ -113,6 +113,14 @@ test("legacy per-source history remains available during migration", () => {
   assert.ok(state.dueAt < Date.now());
 });
 
+test("legacy history without a timestamp is treated as due instead of sliding forward", () => {
+  const question = makeQuestion("legacy-no-date");
+  const { selection } = loadSelection({
+    "grammar-n2:legacy-no-date": { seen: 2, correct: 2, incorrect: 0, lastCorrect: true }
+  });
+  assert.ok(selection.getReviewState(question, "grammar-n2").dueAt <= Date.now());
+});
+
 test("Smart Review no longer pads a small pool by recycling its questions", () => {
   assert.match(app, /const questions=window\.studyQuestionSelection\?\.uniqueQuestions\(pool\)\|\|pool;/);\n  assert.match(app, /studyQuestionSelection\?\.selectQuestions\(questions,"smart-review",25\)/);
   assert.doesNotMatch(app, /while\(questions\.length<25\)questions\.push\(\{\.\.\.shuffled\[questions\.length%shuffled\.length\]\}\)/);
