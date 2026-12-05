@@ -133,7 +133,8 @@ const ADMIN_COPY={
     "streamUrl": "URL luồng",
     "streamId": "ID luồng",
     "measurementId": "ID đo lường",
-    "unavailable": "không khả dụng"
+    "unavailable": "không khả dụng",
+    "version": "Phiên bản"
   },
   "zh-CN": {
     "adminEyebrow": "管理后台",
@@ -264,7 +265,8 @@ const ADMIN_COPY={
     "streamUrl": "数据流网址",
     "streamId": "数据流 ID",
     "measurementId": "衡量 ID",
-    "unavailable": "不可用"
+    "unavailable": "不可用",
+    "version": "版本"
   },
   "zh-TW": {
     "adminEyebrow": "管理後台",
@@ -395,7 +397,8 @@ const ADMIN_COPY={
     "streamUrl": "資料串流網址",
     "streamId": "資料串流 ID",
     "measurementId": "評估 ID",
-    "unavailable": "無法使用"
+    "unavailable": "無法使用",
+    "version": "版本"
   },
   "ko": {
     "adminEyebrow": "관리",
@@ -526,7 +529,8 @@ const ADMIN_COPY={
     "streamUrl": "스트림 URL",
     "streamId": "스트림 ID",
     "measurementId": "측정 ID",
-    "unavailable": "사용할 수 없음"
+    "unavailable": "사용할 수 없음",
+    "version": "버전"
   },
   "es": {
     "adminEyebrow": "ADMINISTRACIÓN",
@@ -657,7 +661,8 @@ const ADMIN_COPY={
     "streamUrl": "URL del flujo",
     "streamId": "ID del flujo",
     "measurementId": "ID de medición",
-    "unavailable": "no disponible"
+    "unavailable": "no disponible",
+    "version": "Versión"
   },
   "it": {
     "adminEyebrow": "AMMINISTRAZIONE",
@@ -788,7 +793,8 @@ const ADMIN_COPY={
     "streamUrl": "URL del flusso",
     "streamId": "ID del flusso",
     "measurementId": "ID di misurazione",
-    "unavailable": "non disponibile"
+    "unavailable": "non disponibile",
+    "version": "Versione"
   },
   "ne": {
     "adminEyebrow": "प्रशासन",
@@ -919,7 +925,8 @@ const ADMIN_COPY={
     "streamUrl": "स्ट्रिम URL",
     "streamId": "स्ट्रिम ID",
     "measurementId": "मापन ID",
-    "unavailable": "उपलब्ध छैन"
+    "unavailable": "उपलब्ध छैन",
+    "version": "संस्करण"
   },
   "my": {
     "adminEyebrow": "စီမံခန့်ခွဲမှု",
@@ -1050,7 +1057,8 @@ const ADMIN_COPY={
     "streamUrl": "စီးကြောင်း URL",
     "streamId": "စီးကြောင်း ID",
     "measurementId": "တိုင်းတာမှု ID",
-    "unavailable": "မရနိုင်ပါ"
+    "unavailable": "မရနိုင်ပါ",
+    "version": "ဗားရှင်း"
   },
   "fr": {
     "adminEyebrow": "ADMINISTRATION",
@@ -1181,7 +1189,8 @@ const ADMIN_COPY={
     "streamUrl": "URL du flux",
     "streamId": "ID du flux",
     "measurementId": "ID de mesure",
-    "unavailable": "indisponible"
+    "unavailable": "indisponible",
+    "version": "Version"
   },
   "en": {
     "adminEyebrow": "ADMINISTRATION",
@@ -1312,7 +1321,8 @@ const ADMIN_COPY={
     "streamUrl": "Stream URL",
     "streamId": "Stream ID",
     "measurementId": "Measurement ID",
-    "unavailable": "unavailable"
+    "unavailable": "unavailable",
+    "version": "Version"
   },
   "be": {
     "adminEyebrow": "АДМІНІСТРАВАННЕ",
@@ -1443,19 +1453,19 @@ const ADMIN_COPY={
     "streamUrl": "URL патоку",
     "streamId": "ID патоку",
     "measurementId": "ID вымярэння",
-    "unavailable": "недаступна"
+    "unavailable": "недаступна",
+    "version": "Версія"
   }
 };
 const ADMIN_LOCALES={"vi":"vi-VN","zh-CN":"zh-CN","zh-TW":"zh-TW","ko":"ko-KR","es":"es-ES","it":"it-IT","ne":"ne-NP","my":"my-MM","fr":"fr-FR","en":"en-US","be":"be-BY"};
 function adminLang(){try{const code=localStorage.getItem("shinkanzenN2Language")||"fr";return ADMIN_COPY[code]?code:"fr";}catch(e){return "fr";}}
 function adminText(key,values={}){const lang=adminLang(),template=ADMIN_COPY[lang]?.[key]||ADMIN_COPY.en[key]||key;return String(template).replace(/\{(\w+)\}/g,(_,name)=>String(values[name]??""));}
 function adminLocale(){return ADMIN_LOCALES[adminLang()]||"fr-FR";}
-function translateAdminStatic(){document.querySelectorAll("[data-admin-i18n]").forEach(node=>{const key=node.dataset.adminI18n;if(ADMIN_COPY[adminLang()]?.[key])const textNode=Array.from(node.childNodes).find(child=>child.nodeType===3);if(textNode)textNode.nodeValue=adminText(key);else node.textContent=adminText(key);});document.querySelectorAll("[data-admin-i18n-placeholder]").forEach(node=>node.setAttribute("placeholder",adminText(node.dataset.adminI18nPlaceholder)));document.querySelectorAll("[data-admin-i18n-aria]").forEach(node=>node.setAttribute("aria-label",adminText(node.dataset.adminI18nAria)));}
+function translateAdminStatic(){document.querySelectorAll("[data-admin-i18n]").forEach(node=>{const key=node.dataset.adminI18n;if(ADMIN_COPY[adminLang()]?.[key]){const textNode=Array.from(node.childNodes).find(child=>child.nodeType===3);if(textNode)textNode.nodeValue=adminText(key);else node.textContent=adminText(key);}});document.querySelectorAll("[data-admin-i18n-placeholder]").forEach(node=>node.setAttribute("placeholder",adminText(node.dataset.adminI18nPlaceholder)));document.querySelectorAll("[data-admin-i18n-aria]").forEach(node=>node.setAttribute("aria-label",adminText(node.dataset.adminI18nAria)));}
 const names={"grammar-n2":"N2 · 文法","vocabulary":"語彙","boss-mix":"N2 + 語彙","kanji":"漢字","smart-review":"Smart Review","theme-betsu-vocab":"テーマ別 · 言葉","theme-betsu-grammar":"テーマ別 · 文法","theme-betsu-kanji":"テーマ別 · 漢字"};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=v=>Number(v||0).toLocaleString(adminLocale());
 const subject=id=>names[id]||id||adminText("unknown");
-const ADMIN_PANDA_LINES={"vi":"Thử cũng khá đấy!","zh-CN":"试得不错！","zh-TW":"試得不錯！","ko":"제법인데요!","es":"¡Buen intento!","it":"Bel tentativo!","ne":"राम्रो प्रयास!","my":"ကြိုးစားမှုကောင်းပါတယ်!","fr":"Bien essayé !","en":"Nice try!","be":"ভালো চেষ্টা!"};
 function adminPandaLine(){return adminText("pandaNiceTry");}
 function show(name){if(name==="admin")translateAdminStatic();document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$("screen-"+name).classList.add("active");const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",name==="dashboard"&&document.body.classList.contains("personalized-mode"));if(name==="dashboard")document.querySelectorAll("#mobile-nav button").forEach(b=>b.classList.toggle("active",b.dataset.screen==="dashboard"));window.scrollTo({top:0,behavior:"smooth"});}
 function renderOverview(o){const total=Number(o?.total_answers||0),correct=Number(o?.correct_answers||0);const rate=total?Math.round(correct/total*100):0;const data=[[adminText("participants"),o?.participants||0],[adminText("answersRecorded"),total],[adminText("successRate"),rate," %"],[adminText("completedSessions"),o?.completed_sessions||0]];$("admin-kpis").innerHTML=data.map(([l,v,suffix=""])=>'<article class="admin-kpi"><small>'+esc(l)+'</small><strong>'+esc(fmt(v)+suffix)+'</strong></article>').join("");}
@@ -1544,7 +1554,7 @@ function renderClientErrors(rows){
   const last=x.last_seen?new Date(x.last_seen).toLocaleString(adminLocale()):adminText("dateUnknown");
   const status=x.http_status?" · HTTP "+fmt(x.http_status):"";
   const resource=x.resource?'<small>'+adminText("resource")+' : '+esc(x.resource)+'</small>':"";
-  return '<article class="admin-client-error '+severity+'"><div class="admin-client-error-heading"><strong>'+esc(x.event_type)+' · '+esc(x.error_name)+'</strong><span>'+esc(severity==="critical"?adminText("severityCritical"):severity==="warning"?adminText("severityWarning"):adminText("severityInfo"))+'</span></div><p>'+esc(x.page)+status+'</p>'+resource+'<div class="admin-client-error-meta"><span>'+fmt(x.occurrences)+' occurrence(s) · '+fmt(x.recent_15m)+' / 15 min</span><span>'+esc(x.browser)+' · '+esc(x.device)+'</span><span>Version '+esc(x.app_version)+'</span><span>'+adminText("lastOccurrence")+' : '+esc(last)+'</span></div></article>';
+  return '<article class="admin-client-error '+severity+'"><div class="admin-client-error-heading"><strong>'+esc(x.event_type)+' · '+esc(x.error_name)+'</strong><span>'+esc(severity==="critical"?adminText("severityCritical"):severity==="warning"?adminText("severityWarning"):adminText("severityInfo"))+'</span></div><p>'+esc(x.page)+status+'</p>'+resource+'<div class="admin-client-error-meta"><span>'+fmt(x.occurrences)+' occurrence(s) · '+fmt(x.recent_15m)+' / 15 min</span><span>'+esc(x.browser)+' · '+esc(x.device)+'</span><span>'+adminText("version")+' '+esc(x.app_version)+'</span><span>'+adminText("lastOccurrence")+' : '+esc(last)+'</span></div></article>';
  }).join("");
  el.innerHTML=summary+'<div class="admin-client-error-list">'+cards+'</div>';
 }
