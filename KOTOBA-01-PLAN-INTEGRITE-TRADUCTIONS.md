@@ -156,7 +156,7 @@ Mettre à jour ce tableau à chaque session. Une étape ne devient « terminée 
 
 | Étape | Statut initial | Preuve / notes |
 |---|---|---|
-| 1. Audit exhaustif | En cours | [Rapport d'audit du 2026-12-05](KOTOBA-01-AUDIT-INITIAL.md) — N2/N3 partiels ; inventaire statique vocabulaire (606), kanji (773) et テーマ別 (218) ajouté. Parcours transversaux, vérifications linguistiques exhaustives et contrôles de couverture restent à faire. Branche de travail : `audit/kotoba-01-vocabulary-kanji-theme`. |
+| 1. Audit exhaustif | En cours | [Rapport d'audit du 2026-12-05](KOTOBA-01-AUDIT-INITIAL.md) — N2/N3 partiels ; inventaire statique vocabulaire (606), kanji (773) et テーマ別 (218) ajouté. Parcours transversaux examinés statiquement : défaut de reconstruction des sessions random-all (KOT-009), feedback générique N3/thème/kanji incomplet dans random-all (KOT-010), et exemple japonais présenté comme traduction FR dans le Boss kanji (KOT-011). Reprise/historique et Smart Review héritent du risque random-all. Tests non exécutés ; vérifications linguistiques exhaustives et quantification des feedbacks restent à faire. Branche de travail : `audit/kotoba-01-vocabulary-kanji-theme` ; dernière mise à jour documentaire : audit transversal du 2026-12-05. |
 | 2. Modèle canonique | À faire | — |
 | 3. Moteur d'affichage | À faire | — |
 | 4. Correction des données | À faire | — |
