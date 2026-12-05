@@ -8,6 +8,7 @@ Statut: artefact canonique structurel créé; validation linguistique non effect
 - 293 questions générées et conservées par le runtime N3.
 - 107 questions manuelles, identifiées par leurs IDs historiques.
 - 400 IDs de questions uniques et permanents dans l'artefact.
+- IDs canoniques en minuscules, conformes au schéma; les IDs historiques exacts sont conservés dans `provenance.sourceId` (notamment le bloc `J`).
 - IDs de choix déterministes; la réponse correcte référence un `choiceId`.
 - Prompts générés importés dans les 11 langues.
 - Prompts manuels importés uniquement en français; aucune autre langue n'est fabriquée.
