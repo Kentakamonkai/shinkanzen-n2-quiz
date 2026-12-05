@@ -219,3 +219,25 @@ test("EXHAUSTIVE STRUCTURAL CHECK: all 200 N2 base questions map to all 11 trans
     }
   }
 });
+
+
+test("REPRO KOT-006: vocabulary feedback falls back for the identified missing hint definition", () => {
+  const hint = "動作や体の動きを表す表現を選ぶ。";
+  const term = "相手をにらむ";
+  const hintStart = app.indexOf("const VOCABULARY_HINT_DEFINITIONS = {");
+  assert.notEqual(hintStart, -1);
+  const hintEnd = app.indexOf("\n};", hintStart);
+  assert.notEqual(hintEnd, -1);
+  const hintDictionarySource = app.slice(hintStart, hintEnd);
+  assert.ok(!hintDictionarySource.includes(JSON.stringify(hint)), "the identified hint unexpectedly has a dictionary entry");
+  assert.ok(!/["']相手をにらむ["']\s*:/.test(app), "the identified term unexpectedly has a direct vocabulary entry");
+  const fallback = "Définition non disponible pour cette entrée.";
+  const sandbox = {
+    state: { lang: "fr" },
+    PANDA_VOCAB: {},
+    VOCABULARY_HINT_DEFINITIONS: {},
+    VOCAB_DEFINITION_FALLBACK: { fr: fallback }
+  };
+  vm.runInNewContext(extractFunction("localizedVocabularyDefinition"), sandbox);
+  assert.equal(sandbox.localizedVocabularyDefinition({ id: "w3d3_001", term, hint }), fallback);
+});
