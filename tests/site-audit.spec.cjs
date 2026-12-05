@@ -974,7 +974,7 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#admin-subject-stats")).toContainText("10 réponses");
   await expect(page.locator("#admin-subject-stats")).toContainText("3 participants");
   await expect(page.locator("#admin-subject-stats")).toContainText("20.0 % Erreurs");
-  await expect(page.locator("#admin-weak-questions")).toContainText("5 erreurs");
+  await expect(page.locator("#admin-weak-questions")).toContainText("5 Erreurs");
   await expect(page.locator("#admin-weak-questions")).toContainText("8 tentatives");
   await expect(page.locator("#admin-weak-questions")).toContainText("62.5 %");
   await expect(page.locator("#admin-daily-chart")).toContainText("20");
