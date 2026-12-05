@@ -247,7 +247,9 @@ test("KOT-VERIFY-006 kanji: all 773 rows are inventoried; Step 2 has no translat
   assert.equal(step2.length, 738);
   assert.equal(step2.filter(x => x.translations && Object.keys(x.translations).length).length, 0);
   assert.equal(step2.filter(x => x.id).length, 0);
-  const translatedStep1 = rows.filter(x => Number(x.step) === 1 && x.translations);\n  assert.equal(translatedStep1.length, 1);\n  assert.deepEqual(Object.keys(translatedStep1[0].translations), ["es"]);
+  const translatedStep1 = rows.filter(x => Number(x.step) === 1 && x.translations);
+  assert.equal(translatedStep1.length, 1);
+  assert.deepEqual(Object.keys(translatedStep1[0].translations), ["es"]);
   assert.ok(read("kanji-study.js").includes('__studyId="kanji-row-"+i'));
 });
 
