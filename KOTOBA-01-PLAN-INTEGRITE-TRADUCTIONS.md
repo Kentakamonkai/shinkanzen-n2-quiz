@@ -1,0 +1,180 @@
+# KOToba-01 — Intégrité des traductions et fiabilité des questions
+
+**Nom du chantier :** KOToba-01 (*Question & Output Translation Assurance*)  
+**Dépôt :** Kentakamonkai/shinkanzen-n2-quiz  
+**Statut initial :** À faire. Ce document est le registre maître persistant ; aucune étape n'est réputée terminée sans preuve (rapport, test, validation ou commit).
+
+## Objectif
+
+Pour chaque question proposée sur le site, garantir que la traduction affichée dans la langue choisie est bien celle de cette question, traduit fidèlement le japonais source et reste correctement associée à ses choix, sa réponse correcte et son explication, dans tous les modules, modes et parcours (y compris révision, Boss, Survival, sessions restaurées et historique).
+
+La couverture doit être mesurée par question et par langue réellement disponible. Les langues de l'interface ne sont pas nécessairement toutes couvertes par chaque question. Une traduction manquante doit être signalée ou bloquée, jamais remplacée silencieusement par celle d'une autre question ou langue.
+
+**Critère fondamental :** aucune traduction n'est déclarée vérifiée/publiable avant contrôle linguistique par rapport à la phrase japonaise. Les tests techniques prouvent l'association, pas la justesse du sens.
+
+## Périmètre à auditer
+
+Inventorier toutes les banques et sources de questions/traductions : N2, N3, données principales, supplémentaires et manuelles, grammaire, vocabulaire, kanji et tout autre module qui traduit une phrase. Cartographier chaque mode et chaque écran qui affiche question, choix, correction, explication ou historique.
+
+Les pistes déjà évoquées dans les échanges — notamment `app.js`, `n2.js`, `n3.js`, `n2-extra-questions.js`, `createSmartReviewBank()`, `startSelectedMode("boss")`, les traductions indexées par position et une possible différence `n3` / `n3-grammar` — doivent être revalidées dans le code actuel. Ce ne sont pas des conclusions d'audit certifiées.
+
+## Les neuf étapes obligatoires
+
+### 1. Audit exhaustif et cartographie
+- Identifier tous les fichiers, banques, formats et points d'entrée qui créent, filtrent, trient, mélangent, copient, restaurent ou affichent des questions.
+- Tracer le parcours de la donnée de la source à l'écran, pour chaque module et mode, y compris changement de langue et reprise de session.
+- Inventorier pour chaque question : ID, niveau/module, catégorie, japonais source, traductions par langue, choix, réponse correcte, explication, provenance et statut.
+- Détecter les traductions décalées, absentes, dupliquées, attribuées à la mauvaise question, dans la mauvaise langue ; vérifier choix, corrigé, explications, doublons et IDs.
+- Produire un rapport chiffré par banque, module et langue, avec liste des anomalies (ID + fichier + type).
+**Livrable :** rapport d'audit initial, inventaire complet et registre des anomalies.
+
+**Premier rapport de travail (audit partiel, 2026-12-05) :** [KOTOBA-01-AUDIT-INITIAL.md](KOTOBA-01-AUDIT-INITIAL.md). Le rapport identifie les structures N2/N3 et les premiers risques ; l'audit exhaustif reste en cours.
+
+### 2. Modèle de données canonique
+- Définir un schéma commun, versionné, adapté aux structures réellement présentes.
+- Donner à chaque question un ID permanent et unique, indépendant de sa position dans un tableau.
+- Donner un ID stable à chaque choix ; référencer la bonne réponse par ID de choix, jamais par index visuel.
+- Associer les traductions à l'ID de question et au code de langue ; bannir les tableaux parallèles dépendant de l'ordre.
+- Séparer source japonaise, traduction de question, traductions des choix et explications localisées.
+- Prévoir provenance, statut de revue, version du schéma, compatibilité et stratégie de migration.
+**Livrable :** schéma documenté et plan de migration approuvé.
+
+Exemple conceptuel à adapter, pas à appliquer aveuglément :
+```json
+{
+  "id": "n2-grammar-000123",
+  "schemaVersion": 1,
+  "source": { "language": "ja", "question": "日本語の問題文" },
+  "choices": [{ "id": "a", "text": "選択肢A" }, { "id": "b", "text": "選択肢B" }],
+  "correctChoiceId": "b",
+  "translations": {
+    "fr": {
+      "question": "Traduction vérifiée",
+      "choices": { "a": "Choix A", "b": "Choix B" },
+      "explanation": "Explication vérifiée",
+      "status": "verified"
+    }
+  },
+  "status": "reviewed"
+}
+```
+
+### 3. Fiabilisation du moteur d'affichage
+- Centraliser la résolution question/traduction par ID stable dans un seul mécanisme.
+- Éliminer les associations reposant seulement sur les index de tableaux.
+- Préserver ensemble les données liées lors des tris, mélanges, filtres, sélections aléatoires et créations de banques.
+- Utiliser ce mécanisme dans tous les modes, corrections, historiques et sessions restaurées.
+- Normaliser les identifiants de modules/catégories par correspondance explicite et testée (vérifier notamment toute variante telle que `n3` / `n3-grammar`).
+- Définir un fallback sûr et explicite si la traduction manque (source japonaise avec indication, ou langue non proposée) ; jamais une traduction d'une autre question.
+- Tester changement de langue en cours de session et reprise d'une session existante.
+**Livrable :** moteur centralisé et suppression des chemins d'affichage fragiles.
+
+### 4. Correction de 100 % des données existantes
+- Sauvegarder les données initiales et conserver la traçabilité des corrections.
+- Migrer les banques sans perdre IDs, choix, réponses, explications ou provenance.
+- Réassocier chaque traduction à la bonne source en examinant son contenu et sa provenance, pas seulement l'ordre des tableaux.
+- Contrôler linguistiquement chaque traduction dans chaque langue effectivement proposée pour cette question : sens, nuance, négation, condition, temps, registre et contexte grammatical.
+- Contrôler aussi les choix, le corrigé et les explications.
+- Ne pas inventer de traduction manquante : la marquer « à traduire / à vérifier » et ne pas la publier dans cette langue.
+- Faire valider les cas ambigus par une personne compétente ; noter statut, date et trace de validation.
+- Effectuer une seconde passe après migration et correction.
+**Livrable :** banques corrigées, registre de changements et matrice de validation question × langue.
+
+### 5. Validation permanente des données
+Créer un validateur à l'import, en développement et dans la CI. Vérifier au minimum :
+- IDs de questions/choix présents et uniques ;
+- référence de bonne réponse existante parmi les choix ;
+- champs obligatoires et conformité au schéma ;
+- codes et structures de langues valides ;
+- aucune traduction orpheline ou associée à un ID inconnu ;
+- aucun fallback silencieux vers une autre question/langue ;
+- doublons exacts et suspects signalés ;
+- statut de revue compatible avec publication ;
+- références de modules/catégories cohérentes.
+Définir un cycle de vie explicite (par exemple `draft` → `needs_review` → `verified` → `published`, avec rejet/correction). Seules les traductions vérifiées peuvent être publiées dans leur langue.
+**Livrable :** validateur, règles de publication et rapport de couverture.
+
+### 6. Tests de non-régression
+- Tests unitaires du résolveur et du validateur ; tests de migration sur chaque format de banque.
+- Tests de tri, mélange, filtrage, sélection aléatoire et Smart Review.
+- Tests spécifiques Boss, Survival, quiz chronométrés et autres modes spéciaux.
+- Tests de reprise de session, historique, changement de langue et traduction absente.
+- Tests d'intégration prouvant que question, choix, bonne réponse et explication appartiennent à la même question.
+- Tests de bout en bout pour chaque module et parcours d'affichage.
+- Cas pièges : traductions volontairement distinctes, ordre permuté, éléments filtrés, IDs de modules proches.
+- Vérifier que les tests échouent lorsqu'une mauvaise association est injectée.
+**Livrable :** tests automatisés exécutés en CI et couverture documentée.
+
+### 7. Déploiement sécurisé
+- Travailler sur une branche dédiée, sans écraser directement la production.
+- Sauvegarder données et commit de départ ; tester migration en préproduction.
+- Exécuter tous les tests et faire une revue manuelle représentative.
+- Déployer progressivement si possible ; surveiller erreurs, traductions manquantes/rejetées et retours.
+- Documenter le rollback (code et données).
+- Vérifier le site publié et les caches PWA/service worker pour éviter une ancienne version.
+**Livrable :** rapport de déploiement, vérification en production et procédure de retour arrière.
+
+### 8. Prévention des régressions futures
+- Toute nouvelle question utilise le schéma canonique et un ID stable.
+- Toute traduction est liée par ID et code de langue.
+- Rendre le validateur obligatoire avant publication ; empêcher les contournements.
+- Intégrer contrôles et tests au workflow de contribution/CI.
+- Documenter création, traduction, relecture, correction et publication.
+- Rendre visibles les traductions manquantes et statuts de revue dans l'outil d'administration si pertinent.
+- Permettre le signalement d'une erreur avec référence précise de question.
+**Livrable :** procédure de contribution, contrôles CI et mécanisme de signalement.
+
+### 9. Audit final et clôture
+- Rejouer l'audit exhaustif après les corrections.
+- Vérifier 100 % des questions publiées et 100 % de leurs traductions effectivement proposées dans chaque langue.
+- Vérifier la couverture de tous les modules et modes par les tests pertinents.
+- Confirmer qu'aucune association fragile par index ne subsiste dans les parcours concernés.
+- Confirmer qu'une traduction absente ne peut pas afficher le texte d'une autre question.
+- Comparer avant/après : banques, questions, traductions par langue, anomalies détectées/corrigées et exceptions.
+- Obtenir la validation linguistique compétente ; distinguer preuves techniques et linguistiques.
+- Publier rapport final, commits, limites résiduelles et décision de clôture.
+**Livrable :** rapport final et preuves satisfaisant les critères d'acceptation.
+
+## Critères d'acceptation
+
+- [ ] Toutes les banques et tous les modules concernés sont inventoriés.
+- [ ] Chaque question publiée possède un ID stable et unique.
+- [ ] Chaque traduction affichée est associée par ID, jamais par simple position.
+- [ ] Chaque traduction proposée a été vérifiée linguistiquement face au japonais.
+- [ ] Choix, bonne réponse et explication appartiennent à la même question.
+- [ ] Tous les modes, changements de langue et reprises de session sont testés.
+- [ ] Une traduction absente ne peut jamais afficher celle d'une autre question.
+- [ ] Validateur et tests passent dans la CI.
+- [ ] Sauvegarde et rollback sont documentés.
+- [ ] Rapport final avec chiffres, preuves et limites est publié.
+
+**Cible : zéro erreur d'association et 100 % des traductions proposées contrôlées.** Ne pas prétendre à une garantie au-delà du périmètre effectivement audité ; déclarer toute limite.
+
+## Tableau de suivi persistant
+
+Mettre à jour ce tableau à chaque session. Une étape ne devient « terminée » qu'avec une preuve ou un lien vers un commit.
+
+| Étape | Statut initial | Preuve / notes |
+|---|---|---|
+| 1. Audit exhaustif | En cours | [Rapport initial du 2026-12-05](KOTOBA-01-AUDIT-INITIAL.md) — cartographie N2/N3 partielle ; vocabulaire, kanji, thème-betsu et parcours complets à auditer |
+| 2. Modèle canonique | À faire | — |
+| 3. Moteur d'affichage | À faire | — |
+| 4. Correction des données | À faire | — |
+| 5. Validation permanente | À faire | — |
+| 6. Tests de non-régression | À faire | — |
+| 7. Déploiement sécurisé | À faire | — |
+| 8. Prévention | À faire | — |
+| 9. Vérification finale | À faire | — |
+
+## Règles de reprise (à lire au début de chaque nouvelle session)
+
+1. Lire ce fichier en entier avant de commencer.
+2. Vérifier l'état réel du dépôt, la branche et les commits récents ; ne pas se fier au seul résumé d'une conversation.
+3. Lire/mettre à jour le tableau de suivi et identifier la prochaine action concrète.
+4. Respecter les neuf étapes et documenter toute modification d'ordre.
+5. Ne jamais déclarer une banque, une traduction ou une étape vérifiée sans preuve.
+6. Conserver dans le dépôt rapports, scripts de migration, tests et décisions.
+7. En cas de doute linguistique, noter « à vérifier » plutôt que deviner.
+8. À la fin de chaque session, noter fichiers modifiés, tests et résultats, commit et prochaine étape.
+
+**Ce document est la référence persistante du chantier et prévaut sur les résumés de conversation.** En cas de divergence, vérifier le code et l'historique Git, puis documenter la décision ici.
