@@ -69,6 +69,66 @@ Le dépôt contient aussi des tests de sélection, de localisation et d'audit vi
 
 **Risque latent :** si une question N3 issue d'une ancienne session ou d'une banque N3 est réaffichée par le moteur générique, elle peut ne pas être reconnue comme N3 et tomber dans le chemin des traductions N2 indexées. Le quiz N3 autonome possède son propre mécanisme de feedback ; ce constat doit être testé sur les parcours historiques concernés avant d'être qualifié de défaut utilisateur actuel.
 
+
+## 2.6 Vocabulaire : questions de quiz et dictionnaire de définitions distinct
+
+Inspection des 18 fichiers de banques quotidiennes/hebdomadaires :
+
+| Semaine | Fichiers | Questions comptées |
+|---|---:|---:|
+| 1 | 6 | 191 |
+| 2 | 6 | 167 |
+| 3 | 6 | 248 |
+| **Total** | **18** | **606** |
+
+- Les questions portent des IDs du type `w1d1_001`, `w2d4_026`, etc.
+- Les fichiers de questions examinés ne contiennent pas de champs `translations`, `translationIndex` ou `promptTranslations`.
+- `vocabulary-bridge.js` mélange les choix de façon déterministe à partir de l'ID et du texte du choix, puis recalcule l'index de la bonne réponse à partir du choix marqué correct. Ce mécanisme conserve l'association choix/réponse lors de ce mélange ; il ne crée pas de traduction de l'énoncé.
+- `vocabulary-definitions.js` contient 248 définitions françaises individuelles. `vocabulary-definitions-i18n.js` est un dictionnaire distinct indexé par terme japonais, avec 11 langues déclarées dans l'ordre `vi, zh-CN, zh-TW, ko, es, it, ne, my, fr, en, be`.
+
+**Distinction importante :** les définitions localisées du dictionnaire ne sont pas des traductions des 606 énoncés de quiz. Les fichiers des questions n'exposent pas de traduction de prompt ni de choix. Il s'agit d'une lacune de couverture à qualifier selon les langues et les écrans réellement proposés, pas d'une preuve de traduction erronée. La couverture exacte des 248 clés et leur correspondance avec la banque de définitions reste à contrôler.
+
+## 2.7 Kanji : exemples japonais, traductions quasi absentes et identifiants dépendants de l'ordre
+
+Les fichiers examinés contiennent :
+- Étape 1 : 35 entrées mot/exemple dans `kanji-study-data.js`.
+- Étape 2 : 738 entrées dans les trois fichiers segmentés (`1-90` : 268 ; `91-190` : 319 ; `191-250` : 151).
+- Total constaté : **773 entrées mot/exemple**.
+
+Constats techniques :
+- Les données reposent sur `step`, `number`, `kanji`, `word`, `reading` et `example`, sans ID permanent dans les objets examinés.
+- Une seule propriété `translations` a été repérée dans les données Step 1 (traduction espagnole d'un exemple). Aucune propriété de traduction n'a été repérée dans les trois fichiers Step 2.
+- Dans `kanji-study.js`, `rows()` attribue à chaque entrée un identifiant `__studyId = "kanji-row-" + i`, calculé à partir de sa position dans le tableau. `key()` privilégie cet identifiant avant la clé composite historique. Une insertion ou réorganisation peut donc déplacer les clés de progression sauvegardées dans le navigateur.
+- L'écran de révision affiche l'exemple japonais `x.example`. Les textes d'interface sont localisés, mais cela ne constitue pas une traduction des exemples.
+
+**Qualification :** risque structurel confirmé pour la stabilité des identifiants de progression ; couverture de traduction des exemples pratiquement absente dans les données examinées. Aucun défaut d'association de traduction à une autre question n'est démontré à ce stade.
+
+## 2.8 テーマ別 : données sources francophones, mais feedback sans traduction localisée garantie
+
+Le fichier `theme-betsu-data.js` contient trois collections :
+- Vocabulaire : 109 entrées.
+- Grammaire : 21 entrées.
+- Kanji : 88 entrées.
+- Total : **218 entrées sources**.
+
+Les données comprennent notamment des mots japonais, lectures, gloses françaises, formes grammaticales et exemples japonais. Les questions sont construites dynamiquement dans `theme-betsu.js` à partir de ces données.
+
+Constats sur le feedback :
+- Le moteur n'affiche une traduction de phrase que si l'objet généré possède `q.translations[lang()]` ou `q.translation`.
+- Les objets de questions construits à partir des sources vocabulaire/grammaire observées transportent notamment `meaning`, `form`, `example`, mais pas de dictionnaire de traduction de phrase par langue.
+- Le feedback n'utilise pas `q.meaning` comme traduction de secours ; la glose française de la source ne garantit donc pas qu'une traduction apparaisse dans le feedback.
+- Le signalement d'une question envoie également une valeur `translation` vide lorsque ces champs sont absents.
+
+**Qualification :** lacune de couverture/localisation du feedback à confirmer sur les trois catégories et les langues réellement proposées. Il ne s'agit pas encore d'une preuve de traduction fausse ou décalée.
+
+## 2.9 Portée de cette passe et limites
+
+- Les volumes ci-dessus sont des comptages statiques des fichiers de données identifiés sur `main`, pas une mesure de toutes les questions effectivement chargées en production.
+- Les parcours de reprise, historique, Smart Review et random-all ne sont pas encore tracés de bout en bout pour ces trois modules.
+- Aucun test automatisé n'a été exécuté pendant cette passe.
+- Aucune donnée pédagogique ni aucun moteur n'a été modifié ; seuls les documents d'audit sont prévus dans la branche de travail.
+
+
 ## 3. Tests existants et limites observées
 
 - `tests/n2-localization.test.cjs` : contrôle la couverture structurelle des 240 questions supplémentaires dans 11 langues, les 200 entrées de chaque tableau N2 de base, et quelques exemples ciblés.
