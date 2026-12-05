@@ -18,6 +18,9 @@ function validateQuestionRecord(record) {
   if (record.schemaVersion !== 1) add("$.schemaVersion", "must equal 1");
   if (typeof record.id !== "string" || !ID_PATTERN.test(record.id)) add("$.id", "must be a stable non-empty lowercase ID");
   if (typeof record.module !== "string" || !record.module.trim()) add("$.module", "must be a non-empty string");
+  if (record.term !== undefined && (typeof record.term !== "string" || !record.term.trim())) add("$.term", "must be a non-empty string when provided");
+  if (record.week !== undefined && (!Number.isInteger(record.week) || record.week < 1 || record.week > 3)) add("$.week", "must be an integer from 1 to 3 when provided");
+  if (record.day !== undefined && (!Number.isInteger(record.day) || record.day < 1 || record.day > 6)) add("$.day", "must be an integer from 1 to 6 when provided");
   if (!KINDS.has(record.kind)) add("$.kind", "must be choice, text, reading, or flashcard");
   if (!isObject(record.source) || record.source.language !== "ja" || typeof record.source.prompt !== "string" || !record.source.prompt.trim()) {
     add("$.source", "must contain a non-empty Japanese prompt and language 'ja'");
