@@ -349,7 +349,11 @@ Aucune traduction individuelle n'est déclarée fausse sur la seule base de ces 
 2. Produire un contrôle automatique des trous, doublons, index invalides, traductions identiques suspectes et divergences de longueur.
 3. Échantillonner puis vérifier les 240 traductions N2 supplémentaires, en étendant la revue linguistique à la totalité des entrées.
 4. Établir les effectifs exacts des questions N3 générées et manuelles, par bloc et par langue.
-5. Terminer la vérification linguistique des définitions vocabulaire et décider si une traduction complète des énoncés est requise ; corriger le fallback de `w3d3_001`.\n6. Vérifier exhaustivement l'alignement N3 généré par ID, modèle, variante et langue ; planifier les traductions de prompts N3 manuels hors français.\n7. Tracer les parcours random-all, sessions sauvegardées, Boss, Survival, Smart Review, historique et reprise pour les banques encore non couvertes.\n8. Inspecter les tests visuels et les chemins d'historique afin de ne manquer aucun écran qui réaffiche une question.\n9. Publier un inventaire final chiffré et un registre d'anomalies reproductibles.
+5. Terminer la vérification linguistique des définitions vocabulaire et décider si une traduction complète des énoncés est requise ; corriger le fallback de `w3d3_001`.
+6. Vérifier exhaustivement l'alignement N3 généré par ID, modèle, variante et langue ; planifier les traductions de prompts N3 manuels hors français.
+7. Tracer les parcours random-all, sessions sauvegardées, Boss, Survival, Smart Review, historique et reprise pour les banques encore non couvertes.
+8. Inspecter les tests visuels et les chemins d'historique afin de ne manquer aucun écran qui réaffiche une question.
+9. Publier un inventaire final chiffré et un registre d'anomalies reproductibles.
 
 ## 6. Conclusion provisoire
 
