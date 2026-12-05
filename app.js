@@ -657,7 +657,7 @@ function renderDecemberExamMessage(){
  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
  const value=Object.fromEntries(parts.map(part=>[part.type,part.value]));
  const show=value.year==="2026"&&value.month==="12"&&value.day==="09"&&Number(value.hour)>=5&&Number(value.hour)<12;
- panel.classList.toggle("hidden",!show);if(!show)return;
+ panel.hidden=!show;panel.classList.toggle("hidden",!show);if(!show)return;
  const copy={fr:["Aujourd’hui, c’est le grand jour.","Respire, fais confiance à tout le travail accompli et donne le meilleur de toi-même. 頑張って！"],en:["Today is the day.","Take a breath, trust the work you’ve put in, and give it your best. 頑張って！"],vi:["Hôm nay là ngày quan trọng!","Hãy bình tĩnh, tin vào những nỗ lực của mình và cố gắng hết sức nhé. 頑張って！"],"zh-CN":["今天就是考试日！","深呼吸，相信自己一直以来的努力，发挥出最好的水平。頑張って！"],"zh-TW":["今天就是考試日！","深呼吸，相信自己一路以來的努力，盡力發揮吧。頑張って！"],ko:["오늘은 시험 당일!","심호흡하고 지금까지의 노력을 믿으며 최선을 다하세요. 頑張って！"],es:["Hoy es el gran día.","Respira, confía en todo el trabajo que has hecho y da lo mejor de ti. 頑張って！"],it:["Oggi è il grande giorno.","Respira, fidati del lavoro che hai fatto e dai il meglio di te. 頑張って！"],ne:["आज ठूलो दिन हो!","शान्त रहनुहोस्, अहिलेसम्म गरेको मेहनतमा विश्वास गर्नुहोस् र आफ्नो उत्कृष्ट प्रयास गर्नुहोस्। 頑張って！"],my:["ဒီနေ့က အရေးကြီးတဲ့နေ့ပါ!","အသက်ကိုဖြည်းဖြည်းရှူပြီး ကြိုးစားထားသမျှကို ယုံကြည်ကာ အကောင်းဆုံးလုပ်ဆောင်ပါ။ 頑張って！"],be:["Сёння важны дзень!","Зрабі глыбокі ўдых, павер у сваю працу і пакажы ўсё, на што здольны. 頑張って！"]};
  const text=copy[state.lang]||copy.en;$("december-exam-title").textContent=text[0];$("december-exam-copy").textContent=text[1];
 }
