@@ -88,7 +88,7 @@ function loadLegacyQuestions() {
     const day = match?.[2] ? Number(match[2]) : match?.[3] ? Number(match[3]) : 1;
     sourceByDay.set(week + "-" + day, fileName);
   });
-  return questions.map(question => ({
+  return Array.from(questions, question => ({
     ...question,
     _sourceFile: sourceByDay.get(question.week + "-" + question.day)
   }));
@@ -113,7 +113,7 @@ function buildVocabularyCanonical(questions = loadLegacyQuestions(), dictionarie
     throw new Error("Unexpected vocabulary inventory: expected exactly 606 questions");
   }
   const seenSourceIds = new Set();
-  const records = questions.map(question => {
+  const records = Array.from(questions, question => {
     if (!question.id || seenSourceIds.has(question.id)) throw new Error("Missing or duplicate vocabulary source ID: " + question.id);
     seenSourceIds.add(question.id);
     if (!Number.isInteger(question.week) || question.week < 1 || question.week > 3 ||
