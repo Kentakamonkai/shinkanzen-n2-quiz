@@ -262,7 +262,8 @@ test("KOT-VERIFY-007 theme-betsu: source counts are 109/21/88 and generated prom
   assert.equal(d.kanji.length, 88);
   const builder = fn(read("theme-betsu.js"), "makeQuestions");
   assert.ok(!builder.includes("translations:"));
-  assert.ok(!builder.includes("promptTranslations:"));\n  assert.ok(fn(read("theme-betsu.js"), "check").includes("q.translations[lang()]"));
+  assert.ok(!builder.includes("promptTranslations:"));
+  assert.ok(fn(read("theme-betsu.js"), "check").includes("q.translations[lang()]"));
 });
 
 test("KOT-VERIFY-008 random-all: session reconstruction returns N2 bank instead of mixed bank", () => {
@@ -275,7 +276,8 @@ test("KOT-VERIFY-008 random-all: session reconstruction returns N2 bank instead 
   assert.notEqual(got.questions[0].id, mixed.questions[0].id);
   const start = fn(app, "startSession");
   assert.ok(start.includes('subjectId:isRandomAll?"random-all"'));
-  assert.ok(!start.includes("randomAllQuestionBank"));\n  for (const name of ["resumeSession","viewSessionResults","initializeQuestionHistory"]) assert.ok(fn(app,name).includes("sessionQuizBank(session)"), name);
+  assert.ok(!start.includes("randomAllQuestionBank"));
+  for (const name of ["resumeSession","viewSessionResults","initializeQuestionHistory"]) assert.ok(fn(app,name).includes("sessionQuizBank(session)"), name);
 });
 
 test("KOT-VERIFY-009 generic feedback: N3 promptTranslations are ignored for random-all and legacy n3-grammar", () => {
@@ -285,7 +287,11 @@ test("KOT-VERIFY-009 generic feedback: N3 promptTranslations are ignored for ran
   });
   vm.runInContext(fn(app,"localizedTranslation"),ctx);
   ctx.q = {_sourceSubject:"n3",promptTranslations:{fr:"Traduction N3 correcte"}};
-  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");\n  ctx.q = {_sourceSubject:"theme-betsu-grammar",prompt:"日本語の文"};\n  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");\n  assert.ok(fn(app,"showAnswer").includes("localizedTranslation(question)"));\n  assert.ok(fn(app,"showAnswer").includes("localizedVocabularyDefinition(question)"));
+  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
+  ctx.q = {_sourceSubject:"theme-betsu-grammar",prompt:"日本語の文"};
+  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
+  assert.ok(fn(app,"showAnswer").includes("localizedTranslation(question)"));
+  assert.ok(fn(app,"showAnswer").includes("localizedVocabularyDefinition(question)"));
   const legacy = {_sourceSubject:"n3-grammar",promptTranslations:{fr:"Traduction N3 correcte"}};
   const legacyCtx = vm.createContext({window:{N2_QUESTION_TRANSLATIONS:{fr:["Traduction N2 index 0"]},ACTIVE_QUIZ_DATA:{questions:[legacy]}},DATA:n2,
     state:{lang:"fr"},q:legacy,t:k=>k==="translationUnavailable"?"[translation unavailable]":k,isVocabularyQuestion:()=>false,localizedVocabularyDefinition:()=>""
