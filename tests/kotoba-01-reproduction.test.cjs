@@ -221,21 +221,36 @@ test("EXHAUSTIVE STRUCTURAL CHECK: all 200 N2 base questions map to all 11 trans
 });
 
 
-test("REPRO KOT-006: vocabulary feedback falls back for the identified missing hint definition", () => {
+test("REPRO KOT-006: vocabulary resolver suppresses an existing generic-hint definition", () => {
   const hint = "動作や体の動きを表す表現を選ぶ。";
   const term = "相手をにらむ";
-  const hintStart = app.indexOf("const VOCABULARY_HINT_DEFINITIONS = {");
-  assert.notEqual(hintStart, -1);
-  const hintEnd = app.indexOf("\n};", hintStart);
-  assert.notEqual(hintEnd, -1);
-  const hintDictionarySource = app.slice(hintStart, hintEnd);
-  assert.ok(!hintDictionarySource.includes(JSON.stringify(hint)), "the identified hint unexpectedly has a dictionary entry");
-  assert.ok(!/["']相手をにらむ["']\s*:/.test(app), "the identified term unexpectedly has a direct vocabulary entry");
+  const marker = "const VOCABULARY_HINT_DEFINITIONS = ";
+  const assignment = app.indexOf(marker);
+  assert.notEqual(assignment, -1);
+  const opening = app.indexOf("{", assignment);
+  let depth = 0, quote = null, escaped = false;
+  let end = -1;
+  for (let i = opening; i < app.length; i++) {
+    const c = app[i];
+    if (quote) {
+      if (escaped) escaped = false;
+      else if (c === "\\\\") escaped = true;
+      else if (c === quote) quote = null;
+      continue;
+    }
+    if (c === '"' || c === "'") { quote = c; continue; }
+    if (c === "{") depth++;
+    else if (c === "}" && --depth === 0) { end = i + 1; break; }
+  }
+  assert.notEqual(end, -1);
+  const hints = vm.runInNewContext("(" + app.slice(opening, end) + ")");
+  assert.ok(hints[hint]?.fr, "the hint definition should exist in the source dictionary");
+  assert.ok(!/["']相手をにらむ["']\\s*:/.test(app), "the identified term unexpectedly has a direct vocabulary entry");
   const fallback = "Définition non disponible pour cette entrée.";
   const sandbox = {
     state: { lang: "fr" },
     PANDA_VOCAB: {},
-    VOCABULARY_HINT_DEFINITIONS: {},
+    VOCABULARY_HINT_DEFINITIONS: hints,
     VOCAB_DEFINITION_FALLBACK: { fr: fallback }
   };
   vm.runInNewContext(extractFunction("localizedVocabularyDefinition"), sandbox);
