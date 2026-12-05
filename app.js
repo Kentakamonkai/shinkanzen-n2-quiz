@@ -518,10 +518,12 @@ function initializeQuestionHistory(){
   const bank=sessionQuizBank(session),questions=bank.questions||[],order=session.order||[];
   Object.entries(session.answers||{}).sort((a,b)=>Number(a[0])-Number(b[0])).forEach(([position,value])=>{
    const q=questions[order[Number(position)]];if(!q)return;
-   const key=questionReviewKey(q,session.subjectId);
-   const entry=normalizeQuestionReviewEntry(history[key]||{seen:0,correct:0,incorrect:0,wrongStreak:0});
-   const correct=Number(value)>=0&&Number(value)===Number(q.answer);
-   updateQuestionReviewEntry(entry,correct,new Date(session.updatedAt||session.createdAt||Date.now()).getTime());
+   const key=questionReviewKey(q,session.subjectId),existing=history[key];
+   const entry=normalizeQuestionReviewEntry(existing||{seen:0,correct:0,incorrect:0,wrongStreak:0});
+   if(!existing){
+    const correct=Number(value)>=0&&Number(value)===Number(q.answer);
+    updateQuestionReviewEntry(entry,correct,new Date(session.updatedAt||session.createdAt||Date.now()).getTime());
+   }
    history[key]=entry;
   });
  });
