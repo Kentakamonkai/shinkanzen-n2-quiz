@@ -4,7 +4,7 @@
   if (!bank || !Array.isArray(bank.questions)) return;
 
   const corrections = {
-    "n2-extra-04-095": {
+    "n2-extra-04-094": {
       prompt: "この会社では、若い社員（　　　）、多くの人が新しい企画に参加している。",
       translations: {
         fr: "Dans cette entreprise, de nombreuses personnes, à commencer par les jeunes employés, participent à de nouveaux projets.",
@@ -20,7 +20,7 @@
         be: "У гэтай кампаніі многія людзі, пачынаючы з маладых супрацоўнікаў, удзельнічаюць у новых праектах."
       }
     },
-    "n2-extra-04-121": {
+    "n2-extra-04-120": {
       prompt: "好きな（　　　）取ってください。",
       translations: {
         fr: "Prenez-en autant que vous le souhaitez.",
@@ -36,7 +36,7 @@
         be: "Бярыце столькі, колькі хочаце."
       }
     },
-    "n2-extra-07-198": {
+    "n2-extra-07-197": {
       prompt: "計算の速さ（　　　）、彼はクラスで一番だ。",
       translations: {
         fr: "En matière de rapidité de calcul, il est le meilleur de la classe.",

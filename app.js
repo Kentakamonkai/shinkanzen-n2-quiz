@@ -2040,7 +2040,16 @@ function questionExplanation(question){
   if(state.lang==="fr")return WHY_FR[id]||question.hint||(explanations&&explanations[id])||"Le sens de la phrase correspond à cette construction grammaticale.";
   return (explanations&&explanations[id])||t("whyContext")+" "+localizedGloss(id)+".";
 }
+function canonicalQuestionTranslation(question,locale,unavailable){
+  if(!question||question.schemaVersion!==1)return null;
+  const translation=question.translations&&question.translations[locale];
+  if(!translation||translation.status!=="verified")return unavailable;
+  const value=question.kind==="flashcard"?translation.definition:translation.prompt;
+  return typeof value==="string"&&value.trim()?value:unavailable;
+}
 function localizedTranslation(question,questionIndex){
+  const canonical=canonicalQuestionTranslation(question,state.lang,t("translationUnavailable"));
+  if(canonical!==null)return canonical;
   const activeBank=window.ACTIVE_QUIZ_DATA||DATA;
   const source=String(question&&question._sourceSubject||"");
   if(source==="n3")return question.translations?.[state.lang]||question.translation?.[state.lang]||(state.lang==="fr"?question.translation:"")||t("translationUnavailable");

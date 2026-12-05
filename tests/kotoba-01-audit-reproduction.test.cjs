@@ -4,6 +4,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const { test } = require("node:test");
+const { adaptLegacyCollection } = require("../scripts/kotoba-question-adapter.cjs");
+const { validateQuestionCollection } = require("../scripts/kotoba-question-validator.cjs");
 const root = path.resolve(__dirname, "..");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
 const locales = ["vi","zh-CN","zh-TW","ko","es","it","ne","my","fr","en","be"];
@@ -73,7 +75,7 @@ test("KOT-VERIFY-001 N2 base: 200 question indexes map bijectively to 11 complet
   }
 });
 
-test("KOT-VERIFY-002 N2 extra: runtime IDs are shifted by one, causing cross-question translations and missing final entries", () => {
+test("KOT-VERIFY-002 N2 extra: all 240 stable IDs resolve to their own translations", () => {
   const window = {};
   const ctx = vm.createContext({ window });
   vm.runInContext(read("data.js"), ctx);
@@ -89,33 +91,40 @@ test("KOT-VERIFY-002 N2 extra: runtime IDs are shifted by one, causing cross-que
     const marker = chapter === 1 ? "const EXTRA_TRANSLATIONS" : "const EXTRA_TRANSLATIONS_" + chapter;
     dictionaries[chapter] = assignment(source, marker);
   }
-  const corrected = new Set(["n2-extra-04-095","n2-extra-04-121","n2-extra-07-198"]);
-  const mismatches = [], missing = [];
+  const corrected = new Set(["n2-extra-04-094","n2-extra-04-120","n2-extra-07-197"]);
+  let mismatches = 0;
   for (let chapter = 1; chapter <= 8; chapter++) {
     const group = qs.filter(q => Number(q.ch) === chapter);
     assert.equal(group.length, 30, "chapter " + chapter);
     group.forEach((q, index) => {
       const expectedId = "n2-extra-" + String(chapter).padStart(2,"0") + "-" +
         String((chapter - 1) * 30 + index + 1).padStart(3,"0");
-      assert.ok(dictionaries[chapter][expectedId], "missing expected dictionary key " + expectedId);
-      if (corrected.has(q.id)) return;
+      assert.equal(q.id, expectedId, "stable ID for chapter " + chapter + " index " + index);
       const expected = dictionaries[chapter][expectedId];
-      if (!q.translations || locales.some(lang => !(q.translations[lang] || "").trim())) missing.push(q.id);
-      if (JSON.stringify(q.translations) !== JSON.stringify(expected)) mismatches.push(q.id);
+      assert.ok(expected, "missing translation source " + expectedId);
+      assert.ok(q.translations && locales.every(lang => typeof q.translations[lang] === "string" && q.translations[lang].trim()), "missing locale for " + q.id);
+      if (!corrected.has(q.id)) {
+        assert.deepEqual(JSON.parse(JSON.stringify(q.translations)), expected, "translation association for " + q.id);
+      }
     });
   }
-  assert.equal(mismatches.length, 237, "unexpected number of runtime question/translation mismatches");
-  const nonEmptyMismatches = mismatches.filter(id => !missing.includes(id));
-  assert.equal(nonEmptyMismatches.length, 230, "non-empty cross-question translation count");
-  assert.deepEqual(missing.sort(), [
-    "n2-extra-01-031","n2-extra-02-061","n2-extra-03-091",
-    "n2-extra-05-151","n2-extra-06-181","n2-extra-07-211","n2-extra-08-241"
-  ]);
-  const first = qs.find(q => q.id === "n2-extra-01-002");
+  assert.equal(corrected.size, 3);
+  const canonical = adaptLegacyCollection(qs, { sourceFile: "n2-extra-questions.js" });
+  assert.equal(canonical.length, 240);
+  assert.deepEqual(validateQuestionCollection(canonical), []);
+  for (const record of canonical) {
+    assert.equal(record.status, "draft");
+    assert.ok(Object.values(record.translations).every(translation => translation.status === "needs_review"));
+    const original = qs.find(question => question.id === record.id);
+    assert.equal(record.answer.choiceId, record.choices[original.answer].id);
+  }
+  const first = qs.find(q => q.id === "n2-extra-01-001");
   assert.match(first.prompt, /出発/);
-  assert.match(first.translations.fr, /entrer/);
-  assert.match(source, /let nextId=1/);
+  assert.match(first.translations.fr, /départ/);
+  assert.match(source, /let nextId=0/);
   assert.match(source, /String\(\+\+nextId\)/);
+  const corrections = window.N2_EXTRA_QUESTION_CORRECTIONS;
+  assert.deepEqual(Array.from(corrections).sort(), Array.from(corrected).sort());
 });
 
 test("KOT-VERIFY-003 N3: every generated question variant has all 11 prompt translations; manual prompt IDs match French dictionary", () => {
@@ -286,6 +295,7 @@ test("KOT-VERIFY-009 generic feedback: N3 promptTranslations are ignored for ran
   const ctx = vm.createContext({window:{N2_QUESTION_TRANSLATIONS:{fr:["Traduction N2 index 0"]},ACTIVE_QUIZ_DATA:n2},DATA:n2,
     state:{lang:"fr"},t:k=>k==="translationUnavailable"?"[translation unavailable]":k,isVocabularyQuestion:()=>false,localizedVocabularyDefinition:()=>""
   });
+  vm.runInContext(fn(app,"canonicalQuestionTranslation"),ctx);
   vm.runInContext(fn(app,"localizedTranslation"),ctx);
   ctx.q = {_sourceSubject:"n3",promptTranslations:{fr:"Traduction N3 correcte"}};
   assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
@@ -297,6 +307,7 @@ test("KOT-VERIFY-009 generic feedback: N3 promptTranslations are ignored for ran
   const legacyCtx = vm.createContext({window:{N2_QUESTION_TRANSLATIONS:{fr:["Traduction N2 index 0"]},ACTIVE_QUIZ_DATA:{questions:[legacy]}},DATA:n2,
     state:{lang:"fr"},q:legacy,t:k=>k==="translationUnavailable"?"[translation unavailable]":k,isVocabularyQuestion:()=>false,localizedVocabularyDefinition:()=>""
   });
+  vm.runInContext(fn(app,"canonicalQuestionTranslation"),legacyCtx);
   vm.runInContext(fn(app,"localizedTranslation"),legacyCtx);
   assert.equal(vm.runInContext("localizedTranslation(q)",legacyCtx),"Traduction N2 index 0");
 });
@@ -305,6 +316,7 @@ test("KOT-VERIFY-010 Boss kanji: Japanese example is returned as French translat
   const n2 = {questions:[]};
   const ctx = vm.createContext({window:{N2_QUESTION_TRANSLATIONS:{fr:[]},ACTIVE_QUIZ_DATA:n2},DATA:n2,state:{lang:"fr"},
     t:k=>k==="translationUnavailable"?"[translation unavailable]":k,isVocabularyQuestion:()=>false,localizedVocabularyDefinition:()=>""});
+  vm.runInNewContext(fn(app,"canonicalQuestionTranslation"),ctx);
   vm.runInNewContext(fn(app,"localizedTranslation"),ctx);
   ctx.q = {_sourceSubject:"kanji",meaning:"飛行機が下降する。",example:"飛行機が下降する。"};
   assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"飛行機が下降する。");
