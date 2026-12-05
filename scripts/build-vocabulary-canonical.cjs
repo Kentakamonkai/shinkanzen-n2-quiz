@@ -32,7 +32,7 @@ function extractObject(source, marker, occurrence = "first") {
     const character = source[index];
     if (quote) {
       if (escaped) escaped = false;
-      else if (character === "\\\\") escaped = true;
+      else if (character === "\\") escaped = true;
       else if (character === quote) quote = null;
       continue;
     }
@@ -186,7 +186,7 @@ function buildVocabularyCanonical(questions = loadLegacyQuestions(), dictionarie
 }
 
 function serialize(records) {
-  return JSON.stringify(records, null, 2) + "\\n";
+  return JSON.stringify(records, null, 2) + "\n";
 }
 
 function writeOrCheck(mode) {
@@ -194,16 +194,16 @@ function writeOrCheck(mode) {
   if (mode === "--write") {
     fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
     fs.writeFileSync(OUTPUT, generated, "utf8");
-    process.stdout.write("Wrote data/kotoba-vocabulary.v1.json\\n");
+    process.stdout.write("Wrote data/kotoba-vocabulary.v1.json\n");
     return;
   }
   const current = fs.readFileSync(OUTPUT, "utf8");
   if (current !== generated) {
-    process.stderr.write("Canonical vocabulary data is stale. Run: node scripts/build-vocabulary-canonical.cjs --write\\n");
+    process.stderr.write("Canonical vocabulary data is stale. Run: node scripts/build-vocabulary-canonical.cjs --write\n");
     process.exitCode = 1;
     return;
   }
-  process.stdout.write("Canonical vocabulary data matches the legacy runtime sources.\\n");
+  process.stdout.write("Canonical vocabulary data matches the legacy runtime sources.\n");
 }
 
 if (require.main === module) {
