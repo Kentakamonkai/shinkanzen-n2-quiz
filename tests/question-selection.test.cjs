@@ -88,6 +88,17 @@ test("successful repetitions use expanding 1, 3, and 7 day intervals", () => {
   }
 });
 
+test("the hidden shadow score rises with correct answers and falls after mistakes", () => {
+  const { selection } = loadSelection();
+  const question = makeQuestion("shadow-score");
+  selection.recordAttempt(question, "grammar-n2", true);
+  assert.equal(selection.getReviewState(question, "grammar-n2").shadowScore, 15);
+  selection.recordAttempt(question, "grammar-n2", true);
+  assert.equal(selection.getReviewState(question, "grammar-n2").shadowScore, 30);
+  selection.recordAttempt(question, "grammar-n2", false);
+  assert.equal(selection.getReviewState(question, "grammar-n2").shadowScore, 5);
+});
+
 test("a lapse resets the interval and makes the question due again", () => {
   const { selection } = loadSelection();
   const question = makeQuestion("lapse");
