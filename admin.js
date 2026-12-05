@@ -117,7 +117,10 @@ const ADMIN_COPY={
     "dateUnknown": "Date inconnue",
     "severityCritical": "CRITIQUE",
     "severityWarning": "À SURVEILLER",
-    "severityInfo": "INFO"
+    "severityInfo": "INFO",
+    "questionNotFound": "Không tìm thấy câu hỏi trong ngân hàng hiện tại",
+    "refreshing": "Đang làm mới…",
+    "answerCount": "câu trả lời"
   },
   "zh-CN": {
     "adminEyebrow": "管理后台",
@@ -232,7 +235,10 @@ const ADMIN_COPY={
     "dateUnknown": "日期未知",
     "severityCritical": "严重",
     "severityWarning": "警告",
-    "severityInfo": "信息"
+    "severityInfo": "信息",
+    "questionNotFound": "当前题库中找不到此题",
+    "refreshing": "正在刷新…",
+    "answerCount": "个回答"
   },
   "zh-TW": {
     "adminEyebrow": "管理後台",
@@ -347,7 +353,10 @@ const ADMIN_COPY={
     "dateUnknown": "日期未知",
     "severityCritical": "嚴重",
     "severityWarning": "警告",
-    "severityInfo": "資訊"
+    "severityInfo": "資訊",
+    "questionNotFound": "目前題庫中找不到此題",
+    "refreshing": "正在重新整理…",
+    "answerCount": "個回答"
   },
   "ko": {
     "adminEyebrow": "관리",
@@ -424,7 +433,7 @@ const ADMIN_COPY={
     "successRate": "정답률",
     "completedSessions": "완료된 세션",
     "answers": "답변",
-    "attempts": "시도",
+    "attempts": "회 시도",
     "errors": "오답",
     "noActivityDate": "활동 없음",
     "lastActivity": "최근 활동",
@@ -462,7 +471,10 @@ const ADMIN_COPY={
     "dateUnknown": "날짜 알 수 없음",
     "severityCritical": "심각",
     "severityWarning": "주의",
-    "severityInfo": "정보"
+    "severityInfo": "정보",
+    "questionNotFound": "현재 문제 은행에서 질문을 찾을 수 없습니다",
+    "refreshing": "새로고침 중…",
+    "answerCount": "개 답변"
   },
   "es": {
     "adminEyebrow": "ADMINISTRACIÓN",
@@ -577,7 +589,10 @@ const ADMIN_COPY={
     "dateUnknown": "Fecha desconocida",
     "severityCritical": "CRÍTICO",
     "severityWarning": "VIGILAR",
-    "severityInfo": "INFO"
+    "severityInfo": "INFO",
+    "questionNotFound": "Pregunta no encontrada en el banco actual",
+    "refreshing": "Actualizando…",
+    "answerCount": "respuestas"
   },
   "it": {
     "adminEyebrow": "AMMINISTRAZIONE",
@@ -692,7 +707,10 @@ const ADMIN_COPY={
     "dateUnknown": "Data sconosciuta",
     "severityCritical": "CRITICO",
     "severityWarning": "ATTENZIONE",
-    "severityInfo": "INFO"
+    "severityInfo": "INFO",
+    "questionNotFound": "Domanda non trovata nel database attuale",
+    "refreshing": "Aggiornamento…",
+    "answerCount": "risposte"
   },
   "ne": {
     "adminEyebrow": "प्रशासन",
@@ -807,7 +825,10 @@ const ADMIN_COPY={
     "dateUnknown": "अज्ञात मिति",
     "severityCritical": "गम्भीर",
     "severityWarning": "निगरानी आवश्यक",
-    "severityInfo": "जानकारी"
+    "severityInfo": "जानकारी",
+    "questionNotFound": "हालको प्रश्न बैंकमा प्रश्न फेला परेन",
+    "refreshing": "ताजा गर्दै…",
+    "answerCount": "उत्तरहरू"
   },
   "my": {
     "adminEyebrow": "စီမံခန့်ခွဲမှု",
@@ -922,7 +943,10 @@ const ADMIN_COPY={
     "dateUnknown": "ရက်စွဲမသိ",
     "severityCritical": "အရေးကြီး",
     "severityWarning": "စောင့်ကြည့်ရန်",
-    "severityInfo": "အချက်အလက်"
+    "severityInfo": "အချက်အလက်",
+    "questionNotFound": "လက်ရှိမေးခွန်းစာရင်းတွင် မေးခွန်းမတွေ့ပါ",
+    "refreshing": "ပြန်လည်စတင်နေသည်…",
+    "answerCount": "အဖြေများ"
   },
   "fr": {
     "adminEyebrow": "ADMINISTRATION",
@@ -1037,7 +1061,10 @@ const ADMIN_COPY={
     "dateUnknown": "Date inconnue",
     "severityCritical": "CRITIQUE",
     "severityWarning": "À SURVEILLER",
-    "severityInfo": "INFO"
+    "severityInfo": "INFO",
+    "questionNotFound": "Question non retrouvée dans la banque actuelle",
+    "refreshing": "Actualisation…",
+    "answerCount": "réponses"
   },
   "en": {
     "adminEyebrow": "ADMINISTRATION",
@@ -1152,7 +1179,10 @@ const ADMIN_COPY={
     "dateUnknown": "Unknown date",
     "severityCritical": "CRITICAL",
     "severityWarning": "WARNING",
-    "severityInfo": "INFO"
+    "severityInfo": "INFO",
+    "questionNotFound": "Question not found in the current bank",
+    "refreshing": "Refreshing…",
+    "answerCount": "answers"
   },
   "be": {
     "adminEyebrow": "АДМІНІСТРАВАННЕ",
@@ -1267,12 +1297,15 @@ const ADMIN_COPY={
     "dateUnknown": "Невядомая дата",
     "severityCritical": "КРЫТЫЧНА",
     "severityWarning": "УВАГА",
-    "severityInfo": "ІНФА"
+    "severityInfo": "ІНФА",
+    "questionNotFound": "Пытанне не знойдзена ў бягучым банку",
+    "refreshing": "Абнаўленне…",
+    "answerCount": "адказаў"
   }
 };
 const ADMIN_LOCALES={"vi":"vi-VN","zh-CN":"zh-CN","zh-TW":"zh-TW","ko":"ko-KR","es":"es-ES","it":"it-IT","ne":"ne-NP","my":"my-MM","fr":"fr-FR","en":"en-US","be":"be-BY"};
 function adminLang(){try{const code=localStorage.getItem("shinkanzenN2Language")||"fr";return ADMIN_COPY[code]?code:"fr";}catch(e){return "fr";}}
-function adminText(key,values={}){const lang=adminLang(),template=ADMIN_COPY[lang]?.[key]||ADMIN_COPY.en[key]||key;return String(template).replace(/\\{(\\w+)\\}/g,(_,name)=>String(values[name]??""));}
+function adminText(key,values={}){const lang=adminLang(),template=ADMIN_COPY[lang]?.[key]||ADMIN_COPY.en[key]||key;return String(template).replace(/\{(\w+)\}/g,(_,name)=>String(values[name]??""));}
 function adminLocale(){return ADMIN_LOCALES[adminLang()]||"fr-FR";}
 function translateAdminStatic(){document.querySelectorAll("[data-admin-i18n]").forEach(node=>{const key=node.dataset.adminI18n;if(ADMIN_COPY[adminLang()]?.[key])node.textContent=adminText(key);});document.querySelectorAll("[data-admin-i18n-placeholder]").forEach(node=>node.setAttribute("placeholder",adminText(node.dataset.adminI18nPlaceholder)));document.querySelectorAll("[data-admin-i18n-aria]").forEach(node=>node.setAttribute("aria-label",adminText(node.dataset.adminI18nAria)));}
 const names={"grammar-n2":"N2 · 文法","vocabulary":"語彙","boss-mix":"N2 + 語彙","kanji":"漢字","smart-review":"Smart Review","theme-betsu-vocab":"テーマ別 · 言葉","theme-betsu-grammar":"テーマ別 · 文法","theme-betsu-kanji":"テーマ別 · 漢字"};
@@ -1323,7 +1356,7 @@ function renderQuestionReports(rows){
   const date=x.created_at?new Date(x.created_at).toLocaleString(adminLocale()):adminText("dateUnknown");
   const choices=Array.isArray(x.question_choices)?x.question_choices:[];
   const choicesHtml=choices.map((v,i)=>esc("ABCD"[i]+". "+v)).join("<br>");
-  return '<details class="admin-report-card"><summary><strong>'+esc(x.issue_details||"Signalement")+'</strong><small>'+esc(subject(x.subject_id))+' · '+esc(date)+'</small></summary><div class="admin-report-detail"><p><b>'+adminText("question")+'</b><br>'+esc(x.question_prompt)+'</p><p><b>'+adminText("choices")+'</b><br>'+choicesHtml+'</p><p><b>'+adminText("correctAnswer")+'</b><br>'+esc(x.correct_answer)+'</p><p><b>'+adminText("selectedAnswer")+'</b><br>'+esc(x.selected_answer)+'</p><p><b>'+adminText("displayedTranslation")+'</b><br>'+esc(x.translation)+'</p><p><b>'+adminText("languagePosition")+'</b><br>'+esc(x.language)+' · '+esc(x.question_number)+'</p><p><b>'+adminText("identifier")+'</b><br>'+esc(x.question_key)+'</p><p><b>'+adminText("session")+'</b><br>'+esc(x.session_id)+'</p><p><b>'+adminText("browser")+'</b><br>'+esc(x.browser_info)+'</p></div></details>';
+  return '<details class="admin-report-card"><summary><strong>'+esc(x.issue_details||adminText("problemReports"))+'</strong><small>'+esc(subject(x.subject_id))+' · '+esc(date)+'</small></summary><div class="admin-report-detail"><p><b>'+adminText("question")+'</b><br>'+esc(x.question_prompt)+'</p><p><b>'+adminText("choices")+'</b><br>'+choicesHtml+'</p><p><b>'+adminText("correctAnswer")+'</b><br>'+esc(x.correct_answer)+'</p><p><b>'+adminText("selectedAnswer")+'</b><br>'+esc(x.selected_answer)+'</p><p><b>'+adminText("displayedTranslation")+'</b><br>'+esc(x.translation)+'</p><p><b>'+adminText("languagePosition")+'</b><br>'+esc(x.language)+' · '+esc(x.question_number)+'</p><p><b>'+adminText("identifier")+'</b><br>'+esc(x.question_key)+'</p><p><b>'+adminText("session")+'</b><br>'+esc(x.session_id)+'</p><p><b>'+adminText("browser")+'</b><br>'+esc(x.browser_info)+'</p></div></details>';
  }).join("");
 }
 function renderUsers(rows){
@@ -1331,7 +1364,7 @@ function renderUsers(rows){
  if(!rows?.length){el.textContent=adminText("noUsers");return;}
  const sortedRows=[...rows].sort((a,b)=>Number(b?.total_answers||0)-Number(a?.total_answers||0));
  el.innerHTML='<div class="admin-usernames-list">'+sortedRows.map(x=>{
-  const nickname=typeof x==="string"?x:(x.nickname||"Joueur");
+  const nickname=typeof x==="string"?x:(x.nickname||adminText("players"));
   const total=Number(x.total_answers||0),correct=Number(x.correct_answers||0),wrong=Number(x.incorrect_answers||0);
   const rate=total?Math.round(correct/total*100):0;
   const sessions=Number(x.completed_sessions||0);
@@ -1339,7 +1372,7 @@ function renderUsers(rows){
   return '<article class="admin-player-card"><div class="admin-player-heading"><strong>'+esc(nickname)+'</strong><span>'+rate+' % de réussite</span></div><div class="admin-player-stats"><span><b>'+fmt(total)+'</b><small>'+adminText("questionsAnswered")+'</small></span><span><b>'+fmt(correct)+'</b><small>'+adminText("correct")+'</small></span><span><b>'+fmt(wrong)+'</b><small>'+adminText("incorrect")+'</small></span><span><b>'+fmt(sessions)+'</b><small>'+adminText("completedSessions")+'</small></span></div><div class="admin-player-footer"><span>'+adminText("lastActivity")+'</span><time>'+esc(last)+'</time></div><p class="admin-player-note">'+adminText("xpNotSynced")+'</p></article>';
  }).join("")+'</div>';
 }
-function renderActivity(rows){const el=$("admin-recent-activity");if(!rows?.length){el.textContent=adminText("noRecent");return;}el.innerHTML=rows.map(x=>{const d=new Date(x.created_at),result=x.is_correct?'<strong class="admin-correct">'+adminText("correct")+'</strong>':'<strong class="admin-wrong">'+adminText("incorrect")+'</strong>';return '<div class="admin-activity-row"><span>'+esc(d.toLocaleString("fr-FR"))+'</span><span>'+esc(subject(x.subject_id))+' · '+esc(x.question_key||"")+'</span>'+result+'</div>';}).join("");}
+function renderActivity(rows){const el=$("admin-recent-activity");if(!rows?.length){el.textContent=adminText("noRecent");return;}el.innerHTML=rows.map(x=>{const d=new Date(x.created_at),result=x.is_correct?'<strong class="admin-correct">'+adminText("correct")+'</strong>':'<strong class="admin-wrong">'+adminText("incorrect")+'</strong>';return '<div class="admin-activity-row"><span>'+esc(d.toLocaleString(adminLocale()))+'</span><span>'+esc(subject(x.subject_id))+' · '+esc(x.question_key||"")+'</span>'+result+'</div>';}).join("");}
 function renderAvatarReport(rows){
  const el=$("admin-avatar-report");if(!el)return;
  const currentVersion="2026-12-pack-v1",catalogSize=20;
@@ -1356,7 +1389,7 @@ function renderAvatarReport(rows){
   if(x.avatar_catalog_version&&x.avatar_catalog_version!=="legacy-unknown")return adminText("avatarOther")+" · "+x.avatar_catalog_version+" · #"+x.avatar_id;
   return adminText("avatarUnverified")+" · #"+x.avatar_id;
  };
- el.innerHTML='<div class="admin-avatar-summary"><span><b>'+fmt(current.length)+'</b><small>'+adminText("avatarCurrent")+'</small></span><span><b>'+fmt(unverified.length)+'</b><small>'+adminText("avatarUnverified")+'</small></span><span><b>'+fmt(different.length+invalid.length)+'</b><small>'+adminText("avatarOther")+' / '+adminText("avatarInvalid")+'</small></span><span><b>'+fmt(waiting.length)+'</b><small>'+adminText("avatarWaiting")+'</small></span></div><div class="admin-usernames-list">'+rows.map(x=>'<article class="admin-player-card"><div class="admin-player-heading"><strong>'+esc(x.nickname||"Joueur")+'</strong><span>'+esc(status(x))+'</span></div><div class="admin-player-footer"><span>'+adminText("lastSync")+'</span><time>'+esc(x.updated_at?new Date(x.updated_at).toLocaleString(adminLocale()):adminText("unknown"))+'</time></div></article>').join("")+'</div>';
+ el.innerHTML='<div class="admin-avatar-summary"><span><b>'+fmt(current.length)+'</b><small>'+adminText("avatarCurrent")+'</small></span><span><b>'+fmt(unverified.length)+'</b><small>'+adminText("avatarUnverified")+'</small></span><span><b>'+fmt(different.length+invalid.length)+'</b><small>'+adminText("avatarOther")+' / '+adminText("avatarInvalid")+'</small></span><span><b>'+fmt(waiting.length)+'</b><small>'+adminText("avatarWaiting")+'</small></span></div><div class="admin-usernames-list">'+rows.map(x=>'<article class="admin-player-card"><div class="admin-player-heading"><strong>'+esc(x.nickname||adminText("players"))+'</strong><span>'+esc(status(x))+'</span></div><div class="admin-player-footer"><span>'+adminText("lastSync")+'</span><time>'+esc(x.updated_at?new Date(x.updated_at).toLocaleString(adminLocale()):adminText("unknown"))+'</time></div></article>').join("")+'</div>';
 }
 function renderClientErrors(rows){
  const el=$("admin-client-errors");if(!el)return;
