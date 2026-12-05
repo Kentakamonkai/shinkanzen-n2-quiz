@@ -114,11 +114,11 @@ test("legacy per-source history remains available during migration", () => {
 });
 
 test("Smart Review no longer pads a small pool by recycling its questions", () => {
-  assert.match(app, /const questions=window\.studyQuestionSelection\?\.uniqueQuestions\(pool\)\|\|pool;\s*return \{questions:shuffle\(questions\)\.slice\(0,25\)\};/);
+  assert.match(app, /const questions=window\.studyQuestionSelection\?\.uniqueQuestions\(pool\)\|\|pool;/);\n  assert.match(app, /studyQuestionSelection\?\.selectQuestions\(questions,"smart-review",25\)/);
   assert.doesNotMatch(app, /while\(questions\.length<25\)questions\.push\(\{\.\.\.shuffled\[questions\.length%shuffled\.length\]\}\)/);
 });
 
 test("N2 and Random All apply the shared duplicate guard before creating a run", () => {
   assert.match(read("n2.js"), /uniqueIndices\(pool,DATA\.questions\)/);
-  assert.match(read("random-all-quiz.js"), /studyQuestionSelection\?\.questionKey\(q\)/);
+  assert.match(read("random-all-quiz.js"), /studyQuestionSelection\?\.questionKey\(q\)/);\n  assert.match(read("random-all-quiz.js"), /studyQuestionSelection\?\.selectQuestions\(all,"random-all",count\)/);
 });
