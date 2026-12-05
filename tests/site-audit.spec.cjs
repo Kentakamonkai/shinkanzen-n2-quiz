@@ -1470,3 +1470,83 @@ test("theme-by-theme question reports submit the active question context once", 
   expect(report.question_prompt).not.toBe("");
   expect(report.issue_details).toBe("Question thématique à corriger");
 });
+
+
+test("KOToba-01 cross-module translation defects reproduce in the real browser runtime", async ({ page }) => {
+  await prepare(page);
+  const result = await page.evaluate(() => {
+    const mixedBank = {
+      _randomAll: true,
+      questions: [
+        {
+          id: "audit-mixed-n3",
+          _sourceSubject: "n3",
+          prompt: "日本語の問題文",
+          choices: ["選択肢A", "選択肢B"],
+          answer: 0,
+          promptTranslations: { fr: "Traduction N3 attendue" },
+          translationIndex: -1
+        },
+        {
+          id: "audit-mixed-kanji",
+          _sourceSubject: "kanji",
+          prompt: "日本語の問題文",
+          choices: ["選択肢A", "選択肢B"],
+          answer: 0,
+          meaning: "日本語の例文",
+          translationIndex: -1
+        }
+      ]
+    };
+    window.ACTIVE_QUIZ_DATA = mixedBank;
+    window.startSession("classic", [0, 1], 2);
+    const saved = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]")
+      .find(session => session.subjectId === "random-all");
+    const restored = window.sessionQuizBank(saved);
+    const n3Translation = window.localizedTranslation(mixedBank.questions[0]);
+    const bossTranslation = window.localizedTranslation({
+      id: "audit-boss-kanji",
+      _sourceSubject: "kanji",
+      meaning: "彼は毎朝駅まで歩いている。"
+    });
+    const themeTranslation = window.localizedTranslation({
+      id: "audit-theme-grammar",
+      _sourceSubject: "theme-betsu-grammar",
+      meaning: "Glose française disponible"
+    });
+    const legacyQuestion = {
+      id: "audit-legacy-n3",
+      _sourceSubject: "n3-grammar",
+      promptTranslations: { fr: "Traduction N3 attendue" },
+      translationIndex: -1
+    };
+    const legacyBank = window.sessionQuizBank({
+      subjectId: "n3-grammar",
+      n3QuestionBank: [legacyQuestion],
+      order: [0]
+    });
+    const legacyTranslation = window.localizedTranslation(legacyBank.questions[0]);
+    return {
+      savedSubject: saved?.subjectId,
+      savedMixedBank: Boolean(saved?.randomAllQuestionBank),
+      restoredIsN2: restored === window.GRAMMAR_QUIZ_DATA,
+      restoredQuestionIds: restored.questions.slice(0, 2).map(question => question.id),
+      expectedMixedIds: mixedBank.questions.map(question => question.id),
+      n3Translation,
+      bossTranslation,
+      themeTranslation,
+      legacySource: legacyBank.questions[0]._sourceSubject,
+      legacyTranslation
+    };
+  });
+
+  expect(result.savedSubject).toBe("random-all");
+  expect(result.savedMixedBank).toBe(false);
+  expect(result.restoredIsN2).toBe(true);
+  expect(result.restoredQuestionIds).not.toEqual(result.expectedMixedIds);
+  expect(result.n3Translation).toBe("La traduction n’est pas disponible dans cette langue.");
+  expect(result.bossTranslation).toBe("彼は毎朝駅まで歩いている。");
+  expect(result.themeTranslation).toBe("La traduction n’est pas disponible dans cette langue.");
+  expect(result.legacySource).toBe("n3-grammar");
+  expect(result.legacyTranslation).toBe("La traduction n’est pas disponible dans cette langue.");
+});
