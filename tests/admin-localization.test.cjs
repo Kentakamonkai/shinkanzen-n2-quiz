@@ -76,3 +76,30 @@ test("admin language follows the app language preference", () => {
 test("admin script remains syntactically valid", () => {
   assert.doesNotThrow(() => new Function(adminSource));
 });
+
+test("admin history and design lab copy covers all 11 locales", () => {
+  const extra = extractJsonAssignment(adminSource, "const ADMIN_EXTRA_COPY=");
+  const expected = ["historyCount","historyEmpty","currentVersion","mergedUpdate","pullRequest","prototype","keep","kept","countdown","independentAccess","profile","stats","sessions","errors","level","exp","rank","playerId"].sort();
+  assert.deepEqual(Object.keys(extra).sort(), [...locales].sort());
+  for (const locale of locales) {
+    assert.deepEqual(Object.keys(extra[locale]).sort(), expected, locale + " extra key parity");
+    for (const [key, value] of Object.entries(extra[locale])) assert.ok(value.trim(), locale + " / " + key);
+  }
+});
+
+test("admin history and design lab use localized runtime labels", () => {
+  const lab = fs.readFileSync(path.join(__dirname, "..", "admin-design-lab.js"), "utf8");
+  for (const key of ["historyCount","historyEmpty","currentVersion","mergedUpdate","pullRequest"]) assert.ok(adminSource.includes('adminText("' + key + '"'));
+  for (const key of ["prototype","keep","kept","countdown","independentAccess","profile","stats","sessions","errors","level","exp","rank","playerId"]) assert.ok(lab.includes('tr("' + key + '"'));
+  assert.ok(adminSource.includes("window.adminTranslate=adminText"));
+  assert.ok(adminSource.includes("toLocaleDateString(adminLocale()"));
+  assert.doesNotThrow(() => new Function(lab));
+});
+
+test("changelog entries remain sourced from merged pull requests", () => {
+  const changelog = fs.readFileSync(path.join(__dirname, "..", "admin-changelog.js"), "utf8");
+  assert.ok(changelog.includes("window.ADMIN_CHANGELOG"));
+  assert.match(changelog, /"number":\s*61/);
+  assert.doesNotMatch(changelog, /"number":\s*69/);
+  assert.doesNotMatch(changelog, /"number":\s*70/);
+});
