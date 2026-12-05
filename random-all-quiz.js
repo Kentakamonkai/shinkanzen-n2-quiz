@@ -105,7 +105,7 @@
   function start(){
     const all=collectQuestions();
     if(all.length<count){alert(tr().notEnough.replace("{n}",String(all.length)));return;}
-    const chosen=shuffle(all).slice(0,count);
+    const chosen=window.studyQuestionSelection?.selectQuestions(all,"random-all",count)||shuffle(all).slice(0,count);
     const bank={questions:chosen,_randomAll:true};
     window.ACTIVE_QUIZ_DATA=bank;
     if(typeof window.startSession!=="function"){alert(tr().unavailable);return;}
