@@ -1,10 +1,12 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v17";
+const CACHE_NAME = "akamonkai-study-pwa-v18";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./error-monitor.js",
   "./update-manager.js",
+  "./course-structure.js",
+  "./course-structure.css",
   "./n2-extra-questions.js",
   "./n3-generated-explanations-i18n.js",
   "./n3-prompt-translations-i18n.js",
