@@ -236,6 +236,57 @@ Inspection complémentaire du dossier `tests/` et des tests les plus proches du 
 
 **Conclusion :** il existe des tests de démarrage et de quelques cas ciblés, mais pas de preuve de non-régression transversale pour random-all/Boss/Survival, ni de test exhaustif de l'alignement des traductions N3 générées et manuelles. Aucun de ces tests n'a été exécuté pendant cette session ; l'inventaire décrit leur contenu statique.
 
+
+## 2.12 Quantification détaillée du feedback vocabulaire, N3 et kanji
+
+### A. Vocabulaire : la définition est généralement localisée, mais le prompt ne l'est pas
+
+Contrôle croisé des 18 fichiers de banque avec les ressources de définition et le résolveur `localizedVocabularyDefinition()` dans `app.js` :
+
+- Les 18 fichiers contiennent **606 questions** et l'inventaire source recense **603 termes distincts**.
+- `vocabulary-definitions.js` et `vocabulary-definitions-i18n.js` ont chacun **248 clés** ; les clés correspondent exactement. Chaque entrée i18n possède 11 valeurs de langue.
+- `app.js` ajoute 20 entrées de vocabulaire intégrées ; 2 recoupent les clés i18n. Les 18 autres reçoivent également des valeurs anglaise et biélorusse par `PANDA_VOCAB_EN_BE`.
+- `VOCABULARY_HINT_DEFINITIONS` contient **366 définitions de hint**, chacune renseignée dans les 11 langues.
+- En suivant l'ordre réel du résolveur (définition par terme, puis définition par hint), les 606 questions se répartissent ainsi :
+  - **250 occurrences** utilisent une définition localisée par terme ;
+  - **355 occurrences** utilisent une définition localisée par hint ;
+  - **1 occurrence** tombe sur le message générique « définition non disponible » : `w3d3_001`, terme `相手をにらむ`, hint `動作や体の動きを表す表現を選ぶ。`.
+- Le fait que certains termes ne figurent pas dans le dictionnaire par terme ne signifie donc pas automatiquement que leur feedback est vide : le dictionnaire des hints couvre la majorité de ces cas. Les 605 définitions obtenues sont structurellement disponibles dans les 11 langues ; leur fidélité linguistique n'a pas été contrôlée.
+
+**Limite importante :** le bloc de feedback vocabulaire présente une **définition du terme**, pas une traduction complète de l'énoncé japonais. Les 606 objets de questions n'ont pas de champ de traduction du prompt ou des choix. La couverture de définition (605/606) ne doit pas être présentée comme une couverture de traduction de phrase.
+
+### B. N3 généré : couverture structurelle des modèles de traduction
+
+- `n3-prompt-translations-i18n.js` contient 15 modèles dans `block1` et 136 modèles dans `blocks`, soit **151 modèles de traduction** recensés.
+- Chacun de ces modèles possède une entrée dans les 11 langues.
+- Les 24 tableaux de remplacement de `replacements` examinés contiennent chacun 11 valeurs, dans l'ordre des langues utilisé par `n3.js`.
+- Le moteur calcule le modèle et la variante depuis l'ID de question ; les questions générées sont créées en trois variantes par modèle.
+
+**Conclusion limitée :** la couverture des ressources de traduction des modèles est complète structurellement pour les 11 langues dans les sections examinées. Cela ne prouve pas encore que chaque ID généré pointe vers le bon modèle après déduplication, ni que chaque phrase est linguistiquement fidèle. Il faut un test exhaustif ID × variante × langue.
+
+### C. N3 manuel : les 107 traductions françaises sont bien alignées par ID
+
+- `n3-manual-data.js` contient **107 questions manuelles**.
+- `n3-manual-prompt-translations-fr.js` contient exactement **107 clés** ; les 107 IDs correspondent aux 107 questions, sans ID manquant ni clé supplémentaire.
+- Les énoncés disposent donc d'une traduction française dédiée pour chaque question manuelle.
+- Les 107 objets possèdent également une explication française dans `explanation` et des explications dans les 10 autres langues via `explanations`.
+
+**Limite :** les explications traduites ne sont pas des traductions des énoncés. Pour les 10 langues autres que le français, le feedback de traduction de phrase reste indisponible sur ces 107 questions.
+
+### D. Kanji : couverture des exemples
+
+- Les **773 entrées** mot/exemple comportent une seule propriété `translations` dans les données : une traduction espagnole pour un exemple de Step 1.
+- Aucun champ de traduction n'a été repéré dans les trois fichiers Step 2.
+- Le module d'étude affiche l'exemple japonais ; il ne dispose pas d'une couverture multilingue des exemples.
+- Le signalement de question tente de lire `current.translations[language]` ou `current.meaning`, mais ces champs sont généralement absents.
+
+Le risque d'ID de progression fondé sur la position du tableau reste distinct de cette lacune de traduction.
+
+### E. Dictionnaire contextuel : ressource séparée
+
+`contextual-dictionary-data.js` contient 48 entrées et annonce 11 langues. Les métadonnées précisent que cette ressource n'est pas intégrée aux exercices à ce stade. La première relecture éditoriale est documentée, mais les traductions dans plusieurs langues nécessitent encore une validation native. Elle ne peut donc pas être considérée comme un correctif déjà disponible pour le feedback des quiz.
+
+
 ## 3. Tests existants et limites observées
 
 - `tests/n2-localization.test.cjs` : contrôle la couverture structurelle des 240 questions supplémentaires dans 11 langues, les 200 entrées de chaque tableau N2 de base, et quelques exemples ciblés.
@@ -252,12 +303,15 @@ Inspection complémentaire du dossier `tests/` et des tests les plus proches du 
 |---|---|---|---|---|
 | KOT-001 | Haute | N2 de base dépend de tableaux parallèles | `translationIndex` dans `data.js`, tableaux dans `question-translations.js` | Comparer 200 questions et traductions dans les 11 langues ; ajouter une preuve d'alignement |
 | KOT-002 | Haute | Tests N2 de base insuffisants pour garantir l'alignement intégral | Test de taille 200 + quelques assertions ciblées | Test exhaustif par identifiant/index et revue linguistique |
-| KOT-003 | Haute | Traductions des énoncés N3 manuels non trouvées hors français | 107 IDs dans le dictionnaire français ; absence de dictionnaires parallèles dans les fichiers examinés | Inventorier couverture réelle par langue ; traduire/revoir ou bloquer la langue non couverte |
-| KOT-004 | Moyenne à haute | Mapping N3 généré couplé à la convention ID/modèle/variante | Calcul du templateIndex dans `n3.js` | Vérifier chaque bloc/variante et créer tests d'alignement |
+| KOT-003 | Haute | Traductions des énoncés N3 manuels absentes hors français | 107/107 IDs ont une traduction FR alignée ; les explications sont localisées dans les 10 autres langues, mais les prompts ne le sont pas | Ajouter/valider les traductions de prompt dans les langues proposées ou les bloquer explicitement |
+| KOT-004 | Moyenne à haute | Mapping N3 généré couplé à la convention ID/modèle/variante | 151 modèles de traduction recensés (15 block1 + 136 autres), chacun présent dans 11 langues ; 24 tableaux de remplacement ont 11 valeurs | Tester exhaustivement chaque ID généré, variante et langue après génération/déduplication ; revue linguistique |
 | KOT-005 | À confirmer | Anciennes banques N3 dans le moteur générique potentiellement traitées comme N2 | `n3-grammar` vs branche `n3` de `localizedTranslation()` | Reproduire sur sessions historiques et Smart Review avant correction |
-| KOT-006 | Haute | Banque vocabulaire sans traduction de prompt/choix dans les fichiers de questions | 606 questions dans 18 fichiers ; aucun champ `translations`, `translationIndex` ou `promptTranslations` ; dictionnaire de définitions séparé | Cartographier les écrans/feedback et définir la couverture attendue par langue ; vérifier les 248 clés du dictionnaire de définitions |
-| KOT-007 | Moyenne | Identifiants de progression kanji dépendants de l'ordre du tableau | `rows()` attribue `kanji-row-${i}` ; 773 entrées sans ID permanent ; traductions d'exemples quasi absentes | Vérifier impact des réordonnancements sur progression sauvegardée ; inventorier les exemples par langue |
-| KOT-008 | Haute | Feedback テーマ別 sans traduction localisée garantie | 218 entrées sources ; générateurs construisent `meaning`/`form` mais feedback ne lit que `translations[lang]` ou `translation` | Reproduire pour vocabulaire, grammaire et kanji dans chaque langue ; quantifier les feedbacks vides et la couverture réelle |\n| KOT-009 | Critique | Sessions random-all reconstruites avec la mauvaise banque | `startSession()` sauvegarde `subjectId: random-all` sans banque ; `sessionQuizBank()` ne gère pas ce sujet et retombe sur N2 | Préserver une banque mixte versionnée par session et tester reprise, résultats, historique, carnet d'erreurs et Smart Review |\n| KOT-010 | Haute | Feedback N3 et テーマ別/kanji incohérent dans random-all | Le resolver générique ne lit pas `promptTranslations` pour `_sourceSubject: n3` ; les autres types ne fournissent pas les champs attendus | Définir un contrat de traduction par source et tester chaque famille/langue en random-all |\n| KOT-011 | Haute | Feedback Boss kanji affiche un exemple japonais comme traduction FR | Générateur Boss affecte `meaning: row.example` ; resolver kanji renvoie `meaning` comme fallback français | Séparer explicitement exemple, glose et traduction ; test de contenu par source et langue |
+| KOT-006 | Haute | Feedback vocabulaire : définition localisée, mais pas traduction du prompt ; une définition manque | 606 questions ; 250 définitions par terme + 355 par hint ; une question `w3d3_001` utilise le fallback générique ; aucun champ de traduction de prompt/choix | Décider si le feedback doit traduire la phrase entière ; compléter `w3d3_001` et ajouter un contrôle de couverture par question/langue |
+| KOT-007 | Moyenne | Identifiants de progression kanji dépendants de l'ordre et exemples non traduits | `rows()` attribue `kanji-row-` + index ; 773 entrées sans ID permanent ; une seule traduction espagnole d'exemple en Step 1, aucune dans Step 2 | Stabiliser les IDs sans dépendre de l'ordre ; définir la couverture de traduction des exemples et vérifier les données sauvegardées |
+| KOT-008 | Haute | Feedback テーマ別 sans traduction localisée | Les objets générés pour vocabulaire, grammaire et kanji ne portent ni `translations` ni `translation` ; le feedback ne lit que ces champs | Définir et ajouter les traductions par catégorie/langue ; tester les feedbacks réellement rendus |
+| KOT-009 | Critique | Sessions random-all reconstruites avec la mauvaise banque | `startSession()` sauvegarde `subjectId: random-all` sans banque ; `sessionQuizBank()` ne gère pas ce sujet et retombe sur N2 | Préserver une banque mixte versionnée par session et tester reprise, résultats, historique, carnet d'erreurs et Smart Review |
+| KOT-010 | Haute | Feedback N3 et familles thème/kanji incohérent dans random-all | Le résolveur générique ne lit pas `promptTranslations` pour `_sourceSubject: n3` ; thème vocabulaire ne fournit qu'une glose française, thème grammaire/kanji aucun prompt traduit | Définir un contrat de traduction par source et tester chaque famille/langue en random-all |
+| KOT-011 | Haute | Feedback Boss kanji affiche un exemple japonais comme traduction FR | Générateur Boss affecte `meaning: row.example` ; résolveur kanji renvoie `meaning` comme fallback français | Séparer explicitement exemple, glose et traduction ; test de contenu par source et langue |
 
 Aucune traduction individuelle n'est déclarée fausse sur la seule base de ces constats structurels. Les erreurs sémantiques doivent être établies par comparaison avec le japonais.
 
@@ -267,10 +321,7 @@ Aucune traduction individuelle n'est déclarée fausse sur la seule base de ces 
 2. Produire un contrôle automatique des trous, doublons, index invalides, traductions identiques suspectes et divergences de longueur.
 3. Échantillonner puis vérifier les 240 traductions N2 supplémentaires, en étendant la revue linguistique à la totalité des entrées.
 4. Établir les effectifs exacts des questions N3 générées et manuelles, par bloc et par langue.
-5. Terminer les contrôles de couverture des 248 définitions localisées du vocabulaire ; cartographier les écrans de feedback vocabulaire, kanji et thème-betsu.
-6. Tracer les parcours random-all, sessions sauvegardées, Boss, Survival, Smart Review, historique et reprise pour tous les modules.
-6. Inspecter les tests visuels et les chemins d'historique afin de ne manquer aucun écran qui réaffiche une question.
-7. Publier un inventaire final chiffré et un registre d'anomalies reproductibles.
+5. Terminer la vérification linguistique des définitions vocabulaire et décider si une traduction complète des énoncés est requise ; corriger le fallback de `w3d3_001`.\n6. Vérifier exhaustivement l'alignement N3 généré par ID, modèle, variante et langue ; planifier les traductions de prompts N3 manuels hors français.\n7. Tracer les parcours random-all, sessions sauvegardées, Boss, Survival, Smart Review, historique et reprise pour les banques encore non couvertes.\n8. Inspecter les tests visuels et les chemins d'historique afin de ne manquer aucun écran qui réaffiche une question.\n9. Publier un inventaire final chiffré et un registre d'anomalies reproductibles.
 
 ## 6. Conclusion provisoire
 
