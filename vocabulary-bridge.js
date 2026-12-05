@@ -60,7 +60,7 @@
         const dayLabel=u.day+d+(lang().startsWith("zh")?"天":"");
         return "<button type=\"button\" class=\"vocab-day-card"+(active?" selected":"")+"\" data-vocab-day=\""+key+"\" aria-pressed=\""+active+"\"><strong>"+dayLabel+"</strong><small>"+count+" "+u.questions+"</small></button>";
       }).join("");
-      const weekLabel=u.week+(lang().startsWith("zh")?week+"週":" "+week);
+      const weekLabel=u.week+(lang()==="zh-CN"?week+"周":(lang()==="zh-TW"?week+"週":" "+week));
       return "<section class=\"vocab-week-panel\"><h2>"+weekLabel+"</h2><div class=\"vocab-day-grid\">"+cards+"</div></section>";
     }).join("");
     const sizeOptions=[25,50,75,100].map(n=>"<button type=\"button\" data-vocab-size=\""+n+"\" class=\""+(questionCount===n?"selected":"")+"\"><strong>"+n+"</strong></button>").join("");
