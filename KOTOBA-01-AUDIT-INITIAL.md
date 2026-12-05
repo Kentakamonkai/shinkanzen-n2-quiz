@@ -257,8 +257,9 @@ Contrôle croisé des 18 fichiers de banque avec les ressources de définition e
 
 ### B. N3 généré : couverture structurelle des modèles de traduction
 
-- `n3-prompt-translations-i18n.js` contient 15 modèles dans `block1` et 136 modèles dans `blocks`, soit **151 modèles de traduction** recensés.
-- Chacun de ces modèles possède une entrée dans les 11 langues.
+- `n3-data.js` contient **151 modèles** : 15 dans chacun des blocs 1 à 8, et 31 dans le bloc J.
+- `n3-prompt-translations-i18n.js` contient exactement les mêmes effectifs : 15 modèles dans `block1`, puis 15 modèles pour chacun des blocs 2 à 8 et 31 pour J, soit **151 modèles de traduction** alignés en volume par bloc.
+- Chacun de ces modèles possède une entrée dans les 11 langues. Trois variantes sont générées par modèle : 453 questions générées, auxquelles s'ajoutent les 107 questions manuelles (560 au total).
 - Les 24 tableaux de remplacement de `replacements` examinés contiennent chacun 11 valeurs, dans l'ordre des langues utilisé par `n3.js`.
 - Le moteur calcule le modèle et la variante depuis l'ID de question ; les questions générées sont créées en trois variantes par modèle.
 
@@ -316,7 +317,7 @@ Le risque d'ID de progression fondé sur la position du tableau reste distinct d
 | KOT-001 | Haute | N2 de base dépend de tableaux parallèles | 200 appels à `q()` ; `translationIndex` séquentiel ; 11 tableaux de 200 entrées sans vide ni doublon exact ; première comparaison FR sans décalage global évident | Comparer les 200 paires dans les 11 langues ; revue linguistique et test d'alignement permanent |
 | KOT-002 | Haute | Tests N2 de base insuffisants pour garantir l'alignement intégral | Test de taille 200 + quelques assertions ciblées ; première lecture des 200 paires FR non certifiante | Ajouter un test exhaustif d'association et une validation linguistique question par question |
 | KOT-003 | Haute | Traductions des énoncés N3 manuels absentes hors français | 107/107 IDs ont une traduction FR alignée ; les explications sont localisées dans les 10 autres langues, mais les prompts ne le sont pas | Ajouter/valider les traductions de prompt dans les langues proposées ou les bloquer explicitement |
-| KOT-004 | Moyenne à haute | Mapping N3 généré couplé à la convention ID/modèle/variante | 151 modèles de traduction recensés (15 block1 + 136 autres), chacun présent dans 11 langues ; 24 tableaux de remplacement ont 11 valeurs | Tester exhaustivement chaque ID généré, variante et langue après génération/déduplication ; revue linguistique |
+| KOT-004 | Moyenne à haute | Mapping N3 généré couplé à la convention ID/modèle/variante | 151 modèles de données et 151 modèles de traduction alignés par bloc (15 × blocs 1–8 ; 31 × J), chacun présent dans 11 langues ; 453 variantes générées ; 24 tableaux de remplacement ont 11 valeurs | Tester exhaustivement chaque ID généré, variante et langue après génération/déduplication ; revue linguistique |
 | KOT-005 | À confirmer | Anciennes banques N3 dans le moteur générique potentiellement traitées comme N2 | `n3-grammar` vs branche `n3` de `localizedTranslation()` | Reproduire sur sessions historiques et Smart Review avant correction |
 | KOT-006 | Haute | Feedback vocabulaire : définition localisée, mais pas traduction du prompt ; une définition manque | 606 questions ; 250 définitions par terme + 355 par hint ; une question `w3d3_001` utilise le fallback générique ; aucun champ de traduction de prompt/choix | Décider si le feedback doit traduire la phrase entière ; compléter `w3d3_001` et ajouter un contrôle de couverture par question/langue |
 | KOT-007 | Moyenne | Identifiants de progression kanji dépendants de l'ordre et exemples non traduits | `rows()` attribue `kanji-row-` + index ; 773 entrées sans ID permanent ; une seule traduction espagnole d'exemple en Step 1, aucune dans Step 2 | Stabiliser les IDs sans dépendre de l'ordre ; définir la couverture de traduction des exemples et vérifier les données sauvegardées |
