@@ -1497,7 +1497,7 @@ function adminText(key,values={}){const lang=adminLang(),template=ADMIN_EXTRA_CO
 function adminLocale(){return ADMIN_LOCALES[adminLang()]||"fr-FR";}
 window.adminTranslate=adminText;window.adminLocale=adminLocale;
 function translateAdminStatic(){document.querySelectorAll("[data-admin-i18n]").forEach(node=>{const key=node.dataset.adminI18n;if(ADMIN_COPY[adminLang()]?.[key]){const textNode=Array.from(node.childNodes).find(child=>child.nodeType===3);if(textNode)textNode.nodeValue=adminText(key);else node.textContent=adminText(key);}});document.querySelectorAll("[data-admin-i18n-placeholder]").forEach(node=>node.setAttribute("placeholder",adminText(node.dataset.adminI18nPlaceholder)));document.querySelectorAll("[data-admin-i18n-aria]").forEach(node=>node.setAttribute("aria-label",adminText(node.dataset.adminI18nAria)));}
-const names={"grammar-n2":"N2 · 文法","vocabulary":"語彙","boss-mix":"N2 + 語彙","kanji":"漢字","smart-review":"Smart Review","theme-betsu-vocab":"テーマ別 · 言葉","theme-betsu-grammar":"テーマ別 · 文法","theme-betsu-kanji":"テーマ別 · 漢字"};
+const names={"grammar-n2":"文法N2","n2-grammar":"文法N2","n3-grammar":"文法N3","vocabulary":"語彙","kanji":"漢字","theme-betsu":"テーマ別","theme-betsu-vocab":"テーマ別","theme-betsu-grammar":"テーマ別","theme-betsu-kanji":"テーマ別","boss-mix":"Boss","smart-review":"Smart Review"};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=v=>Number(v||0).toLocaleString(adminLocale());
 const subject=id=>names[id]||id||adminText("unknown");
