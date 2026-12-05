@@ -131,7 +131,7 @@ function loadN3Data() {
 
 test("EXHAUSTIVE STRUCTURAL CHECK: every generated N3 question has a non-empty prompt translation in all 11 locales", () => {
   const questions = loadN3Data().filter(q => q.source === "new");
-  assert.equal(questions.length, 453);
+  assert.equal(questions.length, 293, "293 generated variants survive the source-level duplicate filter");
   const ids = new Set();
   for (const q of questions) {
     assert.ok(!ids.has(q.id), "duplicate generated ID: " + q.id);
@@ -146,16 +146,16 @@ test("EXHAUSTIVE STRUCTURAL CHECK: every generated N3 question has a non-empty p
     const match = q.id.match(/^n3-([1-8]|J)-new-(\d+)$/);
     assert.ok(match, "unrecognized generated ID: " + q.id);
     const sequence = Number(match[2]) - 1;
-    assert.equal(Math.floor(sequence / 3), Math.floor(sequence / 3));
     assert.ok(sequence >= 0);
+    assert.ok(sequence < 45, "sequence exceeds the 15-template block: " + q.id);
   }
 });
 
 test("EXHAUSTIVE STRUCTURAL CHECK: all 107 manual N3 questions map to exactly one French prompt translation", () => {
   const questions = loadN3Data().filter(q => q.source === "manual");
-  const translations = {};
-  vm.runInNewContext(fs.readFileSync(path.join(root, "n3-manual-prompt-translations-fr.js"), "utf8"), { window: translations });
-  const map = translations.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR;
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(path.join(root, "n3-manual-prompt-translations-fr.js"), "utf8"), { window });
+  const map = window.N3_MANUAL_PROMPT_TRANSLATIONS_FR;
   assert.equal(questions.length, 107);
   assert.equal(Object.keys(map).length, 107);
   const ids = new Set(questions.map(q => q.id));
