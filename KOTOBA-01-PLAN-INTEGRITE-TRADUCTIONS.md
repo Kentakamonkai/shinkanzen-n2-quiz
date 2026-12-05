@@ -2,7 +2,7 @@
 
 **Nom du chantier :** KOToba-01 (*Question & Output Translation Assurance*)  
 **Dépôt :** Kentakamonkai/shinkanzen-n2-quiz  
-**Statut initial :** À faire. Ce document est le registre maître persistant ; aucune étape n'est réputée terminée sans preuve (rapport, test, validation ou commit).
+**Statut actuel :** Chantier en cours (phase 2). Ce document est le registre maître persistant ; aucune étape n'est réputée terminée sans preuve (rapport, test, validation ou commit).
 
 ## Objectif
 
@@ -157,9 +157,9 @@ Mettre à jour ce tableau à chaque session. Une étape ne devient « terminée 
 | Étape | Statut initial | Preuve / notes |
 |---|---|---|
 | 1. Audit exhaustif | Terminé (inventaire structurel et anomalies reproductibles) | [Rapport final de phase 1](docs/KOToba-01-phase-1-final-audit.md) — N2 de base : 200 index alignés sur 11 langues ; N2 supplémentaire : 240 questions, 237 associations erronées détectées (230 traductions non vides mais croisées, 7 absentes), hors 3 IDs déjà corrigés ; N3 : 293 questions générées vérifiées et 107 manuelles dont les prompts sont traduits en français uniquement ; vocabulaire : 606 questions, définitions spécifiques pour 604/606 ; kanji : 773 entrées, Step 2 sans IDs permanents ni cartes de traduction ; テーマ別 : 218 entrées sources, prompts générés sans traductions localisées ; défauts transversaux random-all, N3 générique, Boss kanji et Smart Review reproduits. Tests de caractérisation et reproduction navigateur fusionnés dans `main` (PR #87 et #88). La validation linguistique exhaustive reste à effectuer à l'étape 4. |
-| 2. Modèle canonique | En cours | Schéma v1 documenté dans [docs/KOTOBA-01-CANONICAL-SCHEMA.md](docs/KOTOBA-01-CANONICAL-SCHEMA.md) et [schemas/kotoba-question.schema.json](schemas/kotoba-question.schema.json). Validateur structurel et tests initiaux ajoutés (`scripts/kotoba-question-validator.cjs`, `tests/kotoba-question-validator.test.cjs`). PR de fondation ouverte en brouillon : [PR #89](https://github.com/Kentakamonkai/shinkanzen-n2-quiz/pull/89). Schéma v1, validateur, tests d'invariants et premier résolveur d'affichage canonique par locale/statut sont en place. Les anciens formats restent inchangés et passent par leur branche historique. Les tests du résolveur canonique et la compatibilité complète sont en cours de validation CI ; la migration banque par banque reste à réaliser. |
+| 2. Modèle canonique | En cours | Schéma v1, validateur structurel, tests d'invariants et premier résolveur canonique fusionnés dans `main` via PR #89 (commit `325e37f`). La migration de 文法N2 de base est préparée dans [docs/KOTOBA-01-N2-BASE-MIGRATION.md](docs/KOTOBA-01-N2-BASE-MIGRATION.md) avec artefact versionné, générateur déterministe et tests de cohérence. Les autres banques et l'intégration du moteur restent à migrer. |
 | 3. Moteur d'affichage | À faire | — |
-| 4. Correction des données | En cours | Première correction concrète de 文法N2 supplémentaire : le compteur `nextId` commençait à 1 puis était pré-incrémenté, décalant les 240 IDs d'une position. Initialisation corrigée à 0 ; trois corrections manuelles déplacées avec leurs questions (04-095→04-094, 04-121→04-120, 07-198→07-197). Le test de caractérisation est devenu un test d'association exhaustive des 240 questions aux dictionnaires des huit chapitres et des 11 langues. CI à confirmer avant de déclarer cette banque corrigée. |
+| 4. Correction des données | En cours | 文法N2 supplémentaire : décalage structurel des 240 IDs corrigé et contrôlé par test exhaustif des associations vers les 11 dictionnaires; les traductions manquantes restent à traiter et la revue linguistique n'est pas faite. 文法N2 de base : 200 questions et 2 200 traductions importées dans un artefact canonique, toutes les traductions conservées en `needs_review`; validation linguistique non effectuée. Voir [docs/KOTOBA-01-N2-BASE-MIGRATION.md](docs/KOTOBA-01-N2-BASE-MIGRATION.md). |
 | 5. Validation permanente | À faire | — |
 | 6. Tests de non-régression | À faire | — |
 | 7. Déploiement sécurisé | À faire | — |
@@ -176,5 +176,7 @@ Mettre à jour ce tableau à chaque session. Une étape ne devient « terminée 
 6. Conserver dans le dépôt rapports, scripts de migration, tests et décisions.
 7. En cas de doute linguistique, noter « à vérifier » plutôt que deviner.
 8. À la fin de chaque session, noter fichiers modifiés, tests et résultats, commit et prochaine étape.
+
+**Historique phase 2 (2026-12-05) :** PR #89 fusionnée dans `main` (squash commit `325e37f3e2671328ef0984df88bd14c5f1918ac7`); contrôles CI `Required quality gate`, `Full site visual and functional audit` et `N2 localization regression` tous réussis avant fusion. La branche suivante `kotoba-01/phase-2-n2-base-migration` ajoute la migration canonique de 文法N2 de base; elle n'est pas encore fusionnée.
 
 **Ce document est la référence persistante du chantier et prévaut sur les résumés de conversation.** En cas de divergence, vérifier le code et l'historique Git, puis documenter la décision ici.
