@@ -85,7 +85,7 @@
   }
   if(source==="vocabulary"||!source){const bank=window.VOCABULARY_QUIZ_DATA,q=bank&&bank.questions&&bank.questions.find(item=>String(item.id||"")===raw);if(q)name=q.term||q.word||q.name||raw;}
   if(source==="kanji"){const rows=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[],item=rows.find(entry=>String(entry.id||entry.__studyId||[entry.step,entry.number,entry.word,entry.example].join("|"))===raw);if(item)name=(item.word||raw)+(item.kanji?" · "+item.kanji:"");}
-  const labels={"n3-grammar":"N3 · 文法","grammar":"N2 · 文法","vocabulary":"語彙","theme-betsu-vocab":"テーマ別 · 言葉","theme-betsu-grammar":"テーマ別 · 文法","theme-betsu-kanji":"テーマ別 · 漢字","kanji":"漢字"};
+  const labels={"n3-grammar":"文法N3","grammar":"文法N2","vocabulary":"語彙","theme-betsu-vocab":"テーマ別","theme-betsu-grammar":"テーマ別","theme-betsu-kanji":"テーマ別","kanji":"漢字"};
   return labels[source]?labels[source]+" · "+name:name;
  }
  async function load(){
