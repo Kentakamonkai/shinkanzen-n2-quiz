@@ -20,7 +20,7 @@
  const lang=()=>{try{return typeof state!=="undefined"&&state.lang?state.lang:($("language-select")?.value||"fr");}catch(e){return $("language-select")?.value||"fr";}};
  const tr=()=>LANG[lang()]||LANG.en;
  const setText=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
- const indices=()=>DATA.questions.map((q,i)=>({q,i})).filter(x=>selected.has(Number(x.q.ch))).map(x=>x.i);
+ const indices=()=>{const pool=DATA.questions.map((q,i)=>({q,i})).filter(x=>selected.has(Number(x.q.ch))).map(x=>x.i);return window.studyQuestionSelection?.uniqueIndices(pool,DATA.questions)||pool;};
  function chapterLabel(n){const l=lang();if(l==="fr")return "Chapitre "+n;if(l==="zh-CN"||l==="zh-TW")return "第"+n+"课";if(l==="ko")return n+"과";if(l==="vi")return "Bài "+n;if(l==="ne")return n+" अध्याय";if(l==="my")return "အခန်း "+n;if(l==="be")return "Раздзел "+n;if(l==="es")return "Capítulo "+n;if(l==="it")return "Capitolo "+n;return "Chapter "+n;}
  function render(){
   const t=tr();document.querySelectorAll("[data-n2-text]").forEach(el=>{const k=el.dataset.n2Text;if(t[k])el.textContent=t[k];});

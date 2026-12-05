@@ -60,7 +60,7 @@
     const out=[],seen=new Set();
     function add(q){
       if(!q||!q.prompt||!Array.isArray(q.choices)||q.choices.length!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3)return;
-      const key=String(q.id||q.prompt)+"|"+q.prompt;
+      const key=window.studyQuestionSelection?.questionKey(q)||String(q.prompt).normalize("NFKC").replace(/\\s+/g," ").trim()+"|"+String(q.answer);
       if(seen.has(key))return;seen.add(key);
       out.push({...q,choices:q.choices.map(String),_sourceSubject:q._sourceSubject||"grammar"});
     }
@@ -105,7 +105,7 @@
   function start(){
     const all=collectQuestions();
     if(all.length<count){alert(tr().notEnough.replace("{n}",String(all.length)));return;}
-    const chosen=shuffle(all).slice(0,count);
+    const chosen=window.studyQuestionSelection?.selectQuestions(all,"random-all",count)||shuffle(all).slice(0,count);
     const bank={questions:chosen,_randomAll:true};
     window.ACTIVE_QUIZ_DATA=bank;
     if(typeof window.startSession!=="function"){alert(tr().unavailable);return;}

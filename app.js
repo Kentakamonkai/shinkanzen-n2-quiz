@@ -397,43 +397,113 @@ window.claimCollectiveReward=(id,amount)=>{
  return true;
 };
 function awardThemeAnswerXP(){addExperience(1);savePlayer();renderDashboard();}
+const QUESTION_REVIEW_DAY=24*60*60*1000;
+function questionRunKey(question){
+ if(!question||typeof question!=="object")return "";
+ const normalize=value=>String(value==null?"":value).normalize("NFKC").replace(/\s+/g," ").trim();
+ const prompt=normalize(question.prompt||question.term||question.word||question.kanji||"");
+ const choices=Array.isArray(question.choices)?question.choices.map(normalize).filter(Boolean):[];
+ const answer=Number.isInteger(question.answer)&&choices.length?normalize(choices[question.answer]):normalize(question.answer!=null?question.answer:(question.reading||question.correct||""));
+ if(!prompt&&!answer&&!question.id)return "";
+ const identity=prompt||("id:"+normalize(question.id||""));
+ return JSON.stringify([identity,answer,normalize(question.kind||question.type||""),choices.slice().sort()]);
+}
 function questionReviewKey(question,subjectId){
+ const hasSemanticPrompt=!!(question&&(question.prompt||question.term||question.word||question.kanji));
+ const fingerprint=questionRunKey(question);
+ if(fingerprint&&hasSemanticPrompt)return "review:"+fingerprint;
+ return legacyQuestionReviewKey(question,subjectId);
+}
+function legacyQuestionReviewKey(question,subjectId){
  let source=String(question&&question._sourceSubject||"");
  if(source==="grammar")source="grammar-n2";
- if(!source)source=String(subjectId||"")==="vocabulary"||isVocabularyQuestion(question)?"vocabulary":(String(subjectId||"").startsWith("theme-betsu-")?String(subjectId):(subjectId==="kanji"?"kanji":"grammar-n2"));
+ if(!source){
+  const subject=String(subjectId||"");
+  source=subject==="vocabulary"?"vocabulary":(subject.startsWith("theme-betsu-")?subject:(subject==="kanji"?"kanji":(subject==="n3-grammar"?"n3-grammar":"grammar-n2")));
+ }
  const identity=String(question&&(question.id||question.term||question.prompt)||"unknown").normalize("NFKC").trim();
  return source+":"+identity;
+}
+function normalizeQuestionReviewEntry(history){
+ if(!history)return null;
+ if(Number(history.scheduleVersion)===2)return history;
+ const correct=Number(history.correct)||0,incorrect=Number(history.incorrect)||0;
+ const lastCorrect=history.lastCorrect===true;
+ const repetitions=lastCorrect?Math.max(1,Math.min(3,correct)):0;
+ const intervalDays=lastCorrect?(repetitions===1?1:(repetitions===2?3:7)):0;
+ const updatedAt=Number(history.updatedAt)||0;
+ history.repetitions=repetitions;
+ history.intervalDays=intervalDays;
+ history.easeFactor=Number.isFinite(Number(history.easeFactor))?Math.max(1.3,Number(history.easeFactor)):2.5;
+ history.lapses=Number(history.lapses)||incorrect;
+ history.shadowScore=Number.isFinite(Number(history.shadowScore))?Math.max(0,Math.min(100,Number(history.shadowScore))):Math.max(0,Math.min(100,correct*15-incorrect*25));
+ history.dueAt=lastCorrect?updatedAt+intervalDays*QUESTION_REVIEW_DAY:0;
+ history.scheduleVersion=2;
+ return history;
+}
+function getQuestionReviewHistory(question,subjectId){
+ const history=player.questionHistory||{},key=questionReviewKey(question,subjectId);
+ const legacyKey=legacyQuestionReviewKey(question,subjectId);
+ return normalizeQuestionReviewEntry(history[key]||history[legacyKey]||null);
+}
+function updateQuestionReviewEntry(entry,wasCorrect,now){
+ entry.seen=(Number(entry.seen)||0)+1;
+ entry.correct=Number(entry.correct)||0;entry.incorrect=Number(entry.incorrect)||0;
+ entry.wrongStreak=Number.isFinite(Number(entry.wrongStreak))?Number(entry.wrongStreak):(entry.lastCorrect===false?1:0);
+ entry.easeFactor=Number.isFinite(Number(entry.easeFactor))?Math.max(1.3,Number(entry.easeFactor)):2.5;
+ entry.repetitions=Number(entry.repetitions)||0;
+ entry.intervalDays=Number(entry.intervalDays)||0;
+ entry.lapses=Number(entry.lapses)||0;
+ if(wasCorrect){
+  entry.correct++;entry.lastCorrect=true;entry.wrongStreak=0;entry.repetitions++;
+  entry.shadowScore=Math.min(100,(Number(entry.shadowScore)||0)+15);
+  entry.intervalDays=entry.repetitions===1?1:(entry.repetitions===2?3:(entry.repetitions===3?7:Math.max(1,Math.round(entry.intervalDays*entry.easeFactor))));
+  entry.easeFactor=Math.min(3,entry.easeFactor+0.05);
+  entry.dueAt=now+entry.intervalDays*QUESTION_REVIEW_DAY;
+ }else{
+  entry.incorrect++;entry.lastCorrect=false;entry.wrongStreak++;entry.repetitions=0;entry.intervalDays=0;
+  entry.easeFactor=Math.max(1.3,entry.easeFactor-0.2);entry.lapses++;entry.shadowScore=Math.max(0,(Number(entry.shadowScore)||0)-25);entry.dueAt=now;
+ }
+ entry.scheduleVersion=2;entry.updatedAt=now;
+ return entry;
 }
 function recordQuestionAttempt(question,subjectId,wasCorrect){
  if(!question)return;
  if(!player.questionHistory||typeof player.questionHistory!=="object")player.questionHistory={};
- const key=questionReviewKey(question,subjectId),previous=player.questionHistory[key]||{seen:0,correct:0,incorrect:0,wrongStreak:0};
- previous.seen=(Number(previous.seen)||0)+1;
- previous.correct=Number(previous.correct)||0;previous.incorrect=Number(previous.incorrect)||0;
- previous.wrongStreak=Number.isFinite(Number(previous.wrongStreak))?Number(previous.wrongStreak):(previous.lastCorrect===false?1:0);
- if(wasCorrect){previous.correct++;previous.lastCorrect=true;previous.wrongStreak=0;}
- else{previous.incorrect++;previous.lastCorrect=false;previous.wrongStreak++;}
- previous.updatedAt=Date.now();player.questionHistory[key]=previous;savePlayer();
+ const key=questionReviewKey(question,subjectId),legacyKey=legacyQuestionReviewKey(question,subjectId);
+ const previous=normalizeQuestionReviewEntry(player.questionHistory[key]||player.questionHistory[legacyKey]||{seen:0,correct:0,incorrect:0,wrongStreak:0});
+ updateQuestionReviewEntry(previous,!!wasCorrect,Date.now());
+ player.questionHistory[key]=previous;savePlayer();
 }
-function questionReviewRank(history){
- if(!history)return 0;
- const incorrect=Number(history.incorrect)||0,correct=Number(history.correct)||0;
- const streak=Number.isFinite(Number(history.wrongStreak))?Number(history.wrongStreak):(history.lastCorrect===false?1:0);
- if(history.lastCorrect===false)return -1000-(streak*100)-(incorrect*10);
- if(incorrect===0&&correct>0)return 100000+correct;
- return 100+(incorrect*10);
+function questionReviewRank(history,now=Date.now()){
+ if(!history)return -500000000;
+ const entry=normalizeQuestionReviewEntry(history);
+ if(entry.lastCorrect===false)return -1000000000-(Number(entry.wrongStreak)||0)*1000-(Number(entry.incorrect)||0);
+ const mastery=Math.max(0,Math.min(100,Number(entry.shadowScore)||0));
+ if((Number(entry.dueAt)||0)<=now)return -200000000+(Number(entry.dueAt)||0)/100000+mastery*1000;
+ return 100000000+Math.min(3650,Math.max(0,(Number(entry.dueAt)-now)/QUESTION_REVIEW_DAY))*100+mastery*1000+(Number(entry.repetitions)||0);
+}
+function uniqueQuestionEntries(entries){
+ const seen=new Set(),unique=[];
+ entries.forEach(entry=>{const key=questionRunKey(entry.question)||("id:"+String(entry.question&&entry.question.id||""));if(!key||seen.has(key))return;seen.add(key);unique.push(entry);});
+ return unique;
 }
 function prioritizeQuestionIndices(indices,questions,subjectId,limit){
- const history=player.questionHistory||{};
- return shuffle(indices).sort((a,b)=>{
-  const ha=history[questionReviewKey(questions[a],subjectId)],hb=history[questionReviewKey(questions[b],subjectId)];
+ const unique=uniqueQuestionEntries(indices.map(index=>({index,question:questions[index]})));
+ return shuffle(unique).sort((a,b)=>{
+  const ha=getQuestionReviewHistory(a.question,subjectId),hb=getQuestionReviewHistory(b.question,subjectId);
   return questionReviewRank(ha)-questionReviewRank(hb);
- }).slice(0,limit);
+ }).slice(0,limit).map(item=>item.index);
 }
 window.studyQuestionSelection={
- selectQuestions(pool,subjectId,limit){const indexed=pool.map((question,index)=>({question,index}));return shuffle(indexed).sort((a,b)=>{
-  const history=player.questionHistory||{},ha=history[questionReviewKey(a.question,subjectId)],hb=history[questionReviewKey(b.question,subjectId)];
-  return questionReviewRank(ha)-questionReviewRank(hb);
+ questionKey:questionRunKey,
+ reviewKey:questionReviewKey,
+ getReviewState(question,subjectId){return getQuestionReviewHistory(question,subjectId);},
+ reviewRank:questionReviewRank,
+ uniqueIndices(indices,questions){return uniqueQuestionEntries(indices.map(index=>({index,question:questions[index]}))).map(item=>item.index);},
+ uniqueQuestions(pool){return uniqueQuestionEntries(pool.map((question,index)=>({question,index}))).map(item=>item.question);},
+ selectQuestions(pool,subjectId,limit){const indexed=uniqueQuestionEntries(pool.map((question,index)=>({question,index})));return shuffle(indexed).sort((a,b)=>{
+  return questionReviewRank(getQuestionReviewHistory(a.question,subjectId))-questionReviewRank(getQuestionReviewHistory(b.question,subjectId));
  }).slice(0,limit).map(item=>item.question);},
  recordAttempt:recordQuestionAttempt
 };
@@ -441,19 +511,23 @@ window.studyQuestionSelection={
 
 function allSessions(){return loadSessions();}
 function initializeQuestionHistory(){
- if(player.questionHistoryInitialized)return;
- const history={};
+ if(Number(player.questionHistorySchemaVersion)===2)return;
+ const history={...(player.questionHistory||{})};
  const sessions=loadSessions().slice().sort((a,b)=>new Date(a.createdAt||0)-new Date(b.createdAt||0));
  sessions.forEach(session=>{
   const bank=sessionQuizBank(session),questions=bank.questions||[],order=session.order||[];
   Object.entries(session.answers||{}).sort((a,b)=>Number(a[0])-Number(b[0])).forEach(([position,value])=>{
    const q=questions[order[Number(position)]];if(!q)return;
-   const key=questionReviewKey(q,session.subjectId),entry=history[key]||{seen:0,correct:0,incorrect:0,lastCorrect:false,wrongStreak:0};
-   const correct=Number(value)>=0&&Number(value)===Number(q.answer);
-   entry.seen++;if(correct){entry.correct++;entry.wrongStreak=0;}else{entry.incorrect++;entry.wrongStreak=(Number(entry.wrongStreak)||0)+1;}entry.lastCorrect=correct;history[key]=entry;
+   const key=questionReviewKey(q,session.subjectId),existing=history[key];
+   const entry=normalizeQuestionReviewEntry(existing||{seen:0,correct:0,incorrect:0,wrongStreak:0});
+   if(!existing){
+    const correct=Number(value)>=0&&Number(value)===Number(q.answer);
+    updateQuestionReviewEntry(entry,correct,new Date(session.updatedAt||session.createdAt||Date.now()).getTime());
+   }
+   history[key]=entry;
   });
  });
- player.questionHistory=history;player.questionHistoryInitialized=true;savePlayer();
+ player.questionHistory=history;player.questionHistoryInitialized=true;player.questionHistorySchemaVersion=2;savePlayer();
 }
 window.themeBetsuBridge={
  awardAnswerXP:awardThemeAnswerXP,
@@ -553,9 +627,8 @@ function createSmartReviewBank(){
   });
  });
  if(!pool.length)return null;
- const shuffled=shuffle(pool),questions=[];
- while(questions.length<25)questions.push({...shuffled[questions.length%shuffled.length]});
- return {questions};
+ const questions=window.studyQuestionSelection?.uniqueQuestions(pool)||pool;
+ return {questions:window.studyQuestionSelection?.selectQuestions(questions,"smart-review",25)||shuffle(questions).slice(0,25)};
 }
 function localDateKey(date){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");}
 function renderDashboard(){
