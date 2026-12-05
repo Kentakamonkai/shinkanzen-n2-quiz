@@ -66,11 +66,11 @@ function adaptLegacyQuestion(question, options = {}) {
   importLocaleMap(translations, question.translations, options, "translations");
   importLocaleMap(translations, question.promptTranslations, options, "promptTranslations");
 
-  if (typeof question.explanation === "string" && question.explanation.trim()) {
+  importExplanationMap(translations, question.ruleTranslations, options, "ruleTranslations");
+  if (typeof question.explanation === "string" && question.explanation.trim() && !translations.fr?.explanation) {
     importExplanationMap(translations, { fr: question.explanation }, options, "explanation");
   }
   importExplanationMap(translations, question.explanations, options, "explanations");
-  importExplanationMap(translations, question.ruleTranslations, options, "ruleTranslations");
 
   const record = {
     schemaVersion: 1,
