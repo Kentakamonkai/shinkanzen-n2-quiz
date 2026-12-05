@@ -1017,7 +1017,7 @@ test("admin subpages provide return navigation and a searchable complete changel
   await expect(page.locator("#admin-changelog-count")).toHaveText("22 / 22 notes de version");
   await expect(page.locator("#admin-changelog-list .admin-changelog-entry")).toHaveCount(22);
   await expect(page.locator("#admin-changelog-list")).toContainText("Bienvenue dans ton espace de révision");
-  await expect(page.locator("#admin-changelog-list a[href*="/pull/"]")).toHaveCount(0);
+  await expect(page.locator('#admin-changelog-list a[href*="/pull/"]')).toHaveCount(0);
   await expect(page.locator("#admin-changelog-list")).not.toContainText("workflow");
   await page.locator("#admin-changelog-search").fill("plus de 600 questions");
   await expect(page.locator("#admin-changelog-list")).toContainText("plus de 600 questions");
