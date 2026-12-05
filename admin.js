@@ -1607,7 +1607,7 @@ function renderAdminChangelog(){
  const entries=Array.isArray(window.ADMIN_CHANGELOG)?window.ADMIN_CHANGELOG:[];
  const render=()=>{
   const term=String(search?.value||"").trim().toLocaleLowerCase();
-  const visible=entries.filter(entry=>!term||[entry.title,entry.summary,entry.date,String(entry.number||"")].join(" ").toLocaleLowerCase("fr").includes(term));
+  const visible=entries.filter(entry=>!term||[entry.title,entry.summary,entry.date,String(entry.number||"")].join(" ").toLocaleLowerCase().includes(term));
   count.textContent=visible.length+" / "+entries.length+" "+adminText("historyCount");
   if(!visible.length){host.innerHTML='<p class="admin-changelog-empty">'+adminText("historyEmpty")+'</p>';return;}
   host.innerHTML=visible.slice().reverse().map(entry=>{
