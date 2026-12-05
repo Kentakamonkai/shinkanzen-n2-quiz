@@ -118,6 +118,7 @@ const context = vm.createContext({
   localizedGloss: (id) => id
 });
 vm.runInContext(extractFunction(appSource, "questionExplanation"), context);
+vm.runInContext(extractFunction(appSource, "canonicalQuestionTranslation"), context);
 vm.runInContext(extractFunction(appSource, "localizedTranslation"), context);
 
 test("all eight chapters contain 30 extra questions", () => {
