@@ -434,6 +434,7 @@ function normalizeQuestionReviewEntry(history){
  history.intervalDays=intervalDays;
  history.easeFactor=Number.isFinite(Number(history.easeFactor))?Math.max(1.3,Number(history.easeFactor)):2.5;
  history.lapses=Number(history.lapses)||incorrect;
+ history.shadowScore=Number.isFinite(Number(history.shadowScore))?Math.max(0,Math.min(100,Number(history.shadowScore))):Math.max(0,Math.min(100,correct*15-incorrect*25));
  history.dueAt=lastCorrect?updatedAt+intervalDays*QUESTION_REVIEW_DAY:0;
  history.scheduleVersion=2;
  return history;
@@ -453,12 +454,13 @@ function updateQuestionReviewEntry(entry,wasCorrect,now){
  entry.lapses=Number(entry.lapses)||0;
  if(wasCorrect){
   entry.correct++;entry.lastCorrect=true;entry.wrongStreak=0;entry.repetitions++;
+  entry.shadowScore=Math.min(100,(Number(entry.shadowScore)||0)+15);
   entry.intervalDays=entry.repetitions===1?1:(entry.repetitions===2?3:(entry.repetitions===3?7:Math.max(1,Math.round(entry.intervalDays*entry.easeFactor))));
   entry.easeFactor=Math.min(3,entry.easeFactor+0.05);
   entry.dueAt=now+entry.intervalDays*QUESTION_REVIEW_DAY;
  }else{
   entry.incorrect++;entry.lastCorrect=false;entry.wrongStreak++;entry.repetitions=0;entry.intervalDays=0;
-  entry.easeFactor=Math.max(1.3,entry.easeFactor-0.2);entry.lapses++;entry.dueAt=now;
+  entry.easeFactor=Math.max(1.3,entry.easeFactor-0.2);entry.lapses++;entry.shadowScore=Math.max(0,(Number(entry.shadowScore)||0)-25);entry.dueAt=now;
  }
  entry.scheduleVersion=2;entry.updatedAt=now;
  return entry;
@@ -475,8 +477,9 @@ function questionReviewRank(history,now=Date.now()){
  if(!history)return -500000000;
  const entry=normalizeQuestionReviewEntry(history);
  if(entry.lastCorrect===false)return -1000000000-(Number(entry.wrongStreak)||0)*1000-(Number(entry.incorrect)||0);
- if((Number(entry.dueAt)||0)<=now)return -200000000+(Number(entry.dueAt)||0)/100000;
- return 100000000+Math.min(3650,Math.max(0,(Number(entry.dueAt)-now)/QUESTION_REVIEW_DAY))*100+(Number(entry.repetitions)||0);
+ const mastery=Math.max(0,Math.min(100,Number(entry.shadowScore)||0));
+ if((Number(entry.dueAt)||0)<=now)return -200000000+(Number(entry.dueAt)||0)/100000+mastery*1000;
+ return 100000000+Math.min(3650,Math.max(0,(Number(entry.dueAt)-now)/QUESTION_REVIEW_DAY))*100+mastery*1000+(Number(entry.repetitions)||0);
 }
 function uniqueQuestionEntries(entries){
  const seen=new Set(),unique=[];
