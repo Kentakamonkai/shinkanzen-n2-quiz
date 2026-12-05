@@ -21,6 +21,18 @@ function validateQuestionRecord(record) {
   if (record.term !== undefined && (typeof record.term !== "string" || !record.term.trim())) add("$.term", "must be a non-empty string when provided");
   if (record.week !== undefined && (!Number.isInteger(record.week) || record.week < 1 || record.week > 3)) add("$.week", "must be an integer from 1 to 3 when provided");
   if (record.day !== undefined && (!Number.isInteger(record.day) || record.day < 1 || record.day > 6)) add("$.day", "must be an integer from 1 to 6 when provided");
+  if (record.kanji !== undefined && (typeof record.kanji !== "string" || !record.kanji.trim())) add("$.kanji", "must be a non-empty string when provided");
+  if (record.word !== undefined && (typeof record.word !== "string" || !record.word.trim())) add("$.word", "must be a non-empty string when provided");
+  if (record.reading !== undefined && (typeof record.reading !== "string" || !record.reading.trim())) add("$.reading", "must be a non-empty string when provided");
+  if (record.step !== undefined && ![1, 2].includes(record.step)) add("$.step", "must be 1 or 2 when provided");
+  if (record.number !== undefined && (!Number.isInteger(record.number) || record.number < 1 || record.number > 250)) add("$.number", "must be an integer from 1 to 250 when provided");
+  if (record.module === "漢字") {
+    if (typeof record.kanji !== "string" || !record.kanji.trim()) add("$.kanji", "kanji records require a non-empty kanji field");
+    if (typeof record.word !== "string" || !record.word.trim()) add("$.word", "kanji records require a non-empty word field");
+    if (typeof record.reading !== "string" || !record.reading.trim()) add("$.reading", "kanji records require a non-empty reading field");
+    if (![1, 2].includes(record.step)) add("$.step", "kanji records require step 1 or 2");
+    if (!Number.isInteger(record.number) || record.number < 1 || record.number > (record.step === 1 ? 11 : 250)) add("$.number", "kanji records require a valid step number");
+  }
   if (!KINDS.has(record.kind)) add("$.kind", "must be choice, text, reading, or flashcard");
   if (!isObject(record.source) || record.source.language !== "ja" || typeof record.source.prompt !== "string" || !record.source.prompt.trim()) {
     add("$.source", "must contain a non-empty Japanese prompt and language 'ja'");
