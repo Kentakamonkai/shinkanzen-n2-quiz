@@ -28,6 +28,8 @@ Les pistes déjà évoquées dans les échanges — notamment `app.js`, `n2.js`,
 - Produire un rapport chiffré par banque, module et langue, avec liste des anomalies (ID + fichier + type).
 **Livrable :** rapport d'audit initial, inventaire complet et registre des anomalies.
 
+**Premier rapport de travail (audit partiel, 2026-12-05) :** [KOTOBA-01-AUDIT-INITIAL.md](KOTOBA-01-AUDIT-INITIAL.md). Le rapport identifie les structures N2/N3 et les premiers risques ; l'audit exhaustif reste en cours.
+
 ### 2. Modèle de données canonique
 - Définir un schéma commun, versionné, adapté aux structures réellement présentes.
 - Donner à chaque question un ID permanent et unique, indépendant de sa position dans un tableau.
@@ -154,7 +156,7 @@ Mettre à jour ce tableau à chaque session. Une étape ne devient « terminée 
 
 | Étape | Statut initial | Preuve / notes |
 |---|---|---|
-| 1. Audit exhaustif | À faire | — |
+| 1. Audit exhaustif | En cours | [Rapport initial du 2026-12-05](KOTOBA-01-AUDIT-INITIAL.md) — cartographie N2/N3 partielle ; vocabulaire, kanji, thème-betsu et parcours complets à auditer |
 | 2. Modèle canonique | À faire | — |
 | 3. Moteur d'affichage | À faire | — |
 | 4. Correction des données | À faire | — |
