@@ -6,24 +6,44 @@ function isObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-function importLocaleMap(target, source, options, fieldName) {
-  if (source !== undefined && !isObject(source)) {
-    throw new TypeError("Legacy " + fieldName + " must be a locale-keyed object");
-  }
-  for (const [locale, value] of Object.entries(source || {})) {
-    if (!LOCALES.includes(locale)) throw new TypeError("Unsupported translation locale: " + locale);
-    if (Object.prototype.hasOwnProperty.call(target, locale)) {
-      throw new TypeError("Duplicate prompt translation locale across legacy fields: " + locale);
-    }
-    if (typeof value !== "string" || !value.trim()) continue;
+function ensureLocale(target, locale, options, fieldName) {
+  if (!LOCALES.includes(locale)) throw new TypeError("Unsupported translation locale: " + locale);
+  if (!target[locale]) {
     target[locale] = {
-      prompt: value,
       status: "needs_review",
       provenance: {
         source: options.sourceFile || "legacy import",
         notes: "Imported from " + fieldName + " without linguistic verification; review against the Japanese source before publication."
       }
     };
+  }
+  return target[locale];
+}
+
+function importLocaleMap(target, source, options, fieldName) {
+  if (source !== undefined && !isObject(source)) {
+    throw new TypeError("Legacy " + fieldName + " must be a locale-keyed object");
+  }
+  for (const [locale, value] of Object.entries(source || {})) {
+    if (Object.prototype.hasOwnProperty.call(target, locale)) {
+      throw new TypeError("Duplicate prompt translation locale across legacy fields: " + locale);
+    }
+    if (typeof value !== "string" || !value.trim()) continue;
+    ensureLocale(target, locale, options, fieldName).prompt = value;
+  }
+}
+
+function importExplanationMap(target, source, options, fieldName) {
+  if (source !== undefined && !isObject(source)) {
+    throw new TypeError("Legacy " + fieldName + " must be a locale-keyed object");
+  }
+  for (const [locale, value] of Object.entries(source || {})) {
+    if (typeof value !== "string" || !value.trim()) continue;
+    const entry = ensureLocale(target, locale, options, fieldName);
+    if (entry.explanation && entry.explanation !== value) {
+      throw new TypeError("Conflicting explanation translation for locale: " + locale);
+    }
+    entry.explanation = value;
   }
 }
 
@@ -46,6 +66,12 @@ function adaptLegacyQuestion(question, options = {}) {
   importLocaleMap(translations, question.translations, options, "translations");
   importLocaleMap(translations, question.promptTranslations, options, "promptTranslations");
 
+  if (typeof question.explanation === "string" && question.explanation.trim()) {
+    importExplanationMap(translations, { fr: question.explanation }, options, "explanation");
+  }
+  importExplanationMap(translations, question.explanations, options, "explanations");
+  importExplanationMap(translations, question.ruleTranslations, options, "ruleTranslations");
+
   const record = {
     schemaVersion: 1,
     id,
@@ -58,13 +84,16 @@ function adaptLegacyQuestion(question, options = {}) {
     provenance: {
       sourceFile: options.sourceFile || "legacy data",
       sourceId: id,
-      notes: "Adapted from a legacy runtime question; not yet approved for canonical publication."
+      notes: "Adapted from a legacy runtime question; imported translations and explanations remain unverified."
     },
     translations
   };
   if (question.grammar) record.category = String(question.grammar);
   if (Number.isInteger(question.ch) && question.ch > 0) record.chapter = question.ch;
-  if (question.block !== undefined) record.category = record.category || String(question.block);
+  if (question.block !== undefined) {
+    record.chapter = String(question.block);
+    record.category = record.category || "block-" + String(question.block);
+  }
   return record;
 }
 
