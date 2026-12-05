@@ -60,11 +60,11 @@ test("automated browsers are excluded from collective sync and never contact Sup
 test("N2 extra grammar corrections preserve the target forms and all 11 translations", async ({ page }) => {
   await prepare(page);
   const audit = await page.evaluate(() => {
-    const ids = ["n2-extra-04-095", "n2-extra-04-121", "n2-extra-07-198"];
+    const ids = ["n2-extra-04-094", "n2-extra-04-120", "n2-extra-07-197"];
     const expected = {
-      "n2-extra-04-095": { grammar: "wo_hajime", prompt: "この会社では、若い社員（　　　）、多くの人が新しい企画に参加している。", answer: "をはじめ" },
-      "n2-extra-04-121": { grammar: "dake", prompt: "好きな（　　　）取ってください。", answer: "だけ" },
-      "n2-extra-07-198": { grammar: "ni_kakete", prompt: "計算の速さ（　　　）、彼はクラスで一番だ。", answer: "にかけては" }
+      "n2-extra-04-094": { grammar: "wo_hajime", prompt: "この会社では、若い社員（　　　）、多くの人が新しい企画に参加している。", answer: "をはじめ" },
+      "n2-extra-04-120": { grammar: "dake", prompt: "好きな（　　　）取ってください。", answer: "だけ" },
+      "n2-extra-07-197": { grammar: "ni_kakete", prompt: "計算の速さ（　　　）、彼はクラスで一番だ。", answer: "にかけては" }
     };
     const locales = ["vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "fr", "en", "be"];
     return ids.map(id => {
