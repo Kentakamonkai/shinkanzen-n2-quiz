@@ -167,6 +167,21 @@
       "additionalProperties": {
         "$ref": "#/$defs/localeTranslation"
       }
+    },
+    "term": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional lexical headword or expression for vocabulary records."
+    },
+    "week": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "day": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
     }
   },
   "$defs": {
