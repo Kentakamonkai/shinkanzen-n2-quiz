@@ -19,7 +19,7 @@ function extractJsonAssignment(source, marker) {
     const char = source[index];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === "\\\\") escaped = true;
+      else if (char === "\\") escaped = true;
       else if (char === '"') quote = false;
       continue;
     }
@@ -48,7 +48,7 @@ test("runtime copy contains all 11 supported locales with identical keys", () =>
 });
 
 test("runtime placeholders are consistent across every locale", () => {
-  const placeholders = (value) => [...value.matchAll(new RegExp("\\\\{(\\\\w+)\\\\}", "g"))].map((match) => match[1]).sort();
+  const placeholders = (value) => [...value.matchAll(new RegExp("\\{(\\w+)\\}", "g"))].map((match) => match[1]).sort();
   const expectedKeys = Object.keys(copy.fr).sort();
   for (const locale of locales) {
     for (const key of expectedKeys) {
