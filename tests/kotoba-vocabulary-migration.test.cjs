@@ -39,7 +39,7 @@ test("all 11 locales preserve exactly 604 non-generic definitions as needs_revie
 test("the two source entries without specific definitions remain untranslated", () => {
   const records = buildVocabularyCanonical();
   const missing = records.filter(record => Object.keys(record.translations).length === 0);
-  assert.deepEqual(missing.map(record => record.id), ["w3d3_001", "w3d4_006"]);
+  assert.deepEqual(Array.from(missing, record => record.id), ["w3d3_001", "w3d4_006"]);
   for (const record of missing) {
     assert.ok(record.explanationSource);
     assert.ok(Object.values(record.translations).every(value => value.definition !== record.explanationSource));
