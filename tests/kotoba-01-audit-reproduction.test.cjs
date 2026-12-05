@@ -41,6 +41,20 @@ function assignment(source, marker) {
   }
   throw new Error("cannot parse assignment " + marker);
 }
+function declaration(source, marker) {
+  const start = source.indexOf(marker);
+  assert.notEqual(start, -1, "missing declaration " + marker);
+  const open = source.indexOf("{", start);
+  let depth = 0, quote = null, escaped = false;
+  for (let i = open; i < source.length; i++) {
+    const ch = source[i];
+    if (quote) { if (escaped) escaped = false; else if (ch === "\\\\") escaped = true; else if (ch === quote) quote = null; continue; }
+    if (ch === '"' || ch === "'") { quote = ch; continue; }
+    if (ch === "{") depth++;
+    else if (ch === "}" && --depth === 0) return source.slice(start, i + 1) + ";";
+  }
+  throw new Error("cannot extract declaration " + marker);
+}
 const app = read("app.js");
 
 test("KOT-VERIFY-001 N2 base: 200 question indexes map bijectively to 11 complete translation arrays", () => {
@@ -119,9 +133,35 @@ test("KOT-VERIFY-003 N3: every generated question variant has all 11 prompt tran
   const manual = qs.filter(q => q.source === "manual");
   assert.equal(generated.length, 293);
   assert.equal(manual.length, 107);
+  const i18n = window.N3_PROMPT_TRANSLATIONS_I18N;
+  const n3Locales = ["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"];
   for (const q of generated) {
     assert.deepEqual(Object.keys(q.promptTranslations || {}).sort(), locales.slice().sort(), q.id);
-    for (const lang of locales) assert.ok(q.promptTranslations[lang] && q.promptTranslations[lang].trim(), q.id + " / " + lang);
+    const match = q.id.match(/^n3-(1|[2-8]|J)-new-(\\d+)$/);
+    assert.ok(match, q.id);
+    const block = match[1], sequence = Number(match[2]) - 1;
+    const templateIndex = Math.floor(sequence / 3), variant = sequence % 3;
+    for (const lang of n3Locales) {
+      assert.ok(q.promptTranslations[lang] && q.promptTranslations[lang].trim(), q.id + " / " + lang);
+      let expected = "";
+      if (block === "1") {
+        const base = i18n.block1[templateIndex];
+        const replacements = i18n.replacements[String(templateIndex + 1)] || {};
+        expected = base?.[lang] || "";
+        Object.keys(replacements).filter(key => !/[23]$/.test(key)).forEach(key => {
+          const variantKey = variant === 0 ? key : key + String(variant + 1);
+          const values = replacements[variantKey] || replacements[key];
+          const value = values?.[n3Locales.indexOf(lang)] ?? values?.[0] ?? "";
+          expected = expected.replaceAll("{" + key + "}", value);
+        });
+      } else {
+        const base = i18n.blocks[block]?.[templateIndex];
+        expected = base?.[lang] || "";
+        const pair = i18n.variantAB?.[lang]?.[variant];
+        if (block === "4" && pair) expected = expected.replaceAll("A", pair[0]).replaceAll("B", pair[1]);
+      }
+      assert.equal(q.promptTranslations[lang], expected, q.id + " / " + lang + " ID-to-template mapping");
+    }
   }
   const map = window.N3_MANUAL_PROMPT_TRANSLATIONS_FR;
   assert.deepEqual(Object.keys(map).sort(), Array.from(manual, q => q.id).sort());
@@ -150,19 +190,50 @@ test("KOT-VERIFY-004 vocabulary: all 606 questions have unique IDs and valid cho
   }
 });
 
-test("KOT-VERIFY-005 vocabulary: the known missing definition is w3d3_001, and the resolver skips its generic hint", () => {
+test("KOT-VERIFY-005 vocabulary: exhaustive definition resolution covers 605/606 questions in all 11 locales", () => {
   const window = {};
-  const ctx = vm.createContext({ window });
+  const ctx = vm.createContext({ window, state: { lang: "fr" } });
+  for (const marker of ["const PANDA_VOCAB", "const VOCABULARY_HINT_DEFINITIONS", "const VOCAB_DEFINITION_FALLBACK", "const PANDA_VOCAB_EN_BE"]) {
+    vm.runInContext(declaration(app, marker), ctx);
+  }
+  vm.runInContext('Object.entries(PANDA_VOCAB_EN_BE).forEach(([word,values])=>{if(PANDA_VOCAB[word]){PANDA_VOCAB[word].meaning.en=values[0];PANDA_VOCAB[word].meaning.be=values[1];}});', ctx);
+  vm.runInContext(read("vocabulary-definitions.js"), ctx);
+  vm.runInContext(read("vocabulary-definitions-i18n.js"), ctx);
+  vm.runInContext(fn(app, "localizedVocabularyDefinition"), ctx);
+
   const files = ["vocabulary.js","vocabulary-day2.js","vocabulary-day3.js","vocabulary-day4.js","vocabulary-day5.js","vocabulary-day6.js",
     "vocabulary-week2-day1.js","vocabulary-week2-day2.js","vocabulary-week2-day3.js","vocabulary-week2-day4.js","vocabulary-week2-day5.js","vocabulary-week2-day6.js",
     "vocabulary-week3-day1.js","vocabulary-week3-day2.js","vocabulary-week3-day3.js","vocabulary-week3-day4.js","vocabulary-week3-day5.js","vocabulary-week3-day6.js"];
   for (const file of files) vm.runInContext(read(file), ctx);
-  const q = window.VOCABULARY_QUIZ_DATA.questions.find(x => x.id === "w3d3_001");
-  assert.ok(q);
-  assert.equal(q.term, "相手をにらむ");
-  assert.equal(q.hint, "動作や体の動きを表す表現を選ぶ。");
-  assert.ok(app.includes("動作や体の動きを表す表現"));
-  assert.ok(app.includes("return VOCAB_DEFINITION_FALLBACK[state.lang]||VOCAB_DEFINITION_FALLBACK.fr"));
+  const qs = window.VOCABULARY_QUIZ_DATA.questions;
+  const panda = vm.runInContext("PANDA_VOCAB", ctx);
+  const hints = vm.runInContext("VOCABULARY_HINT_DEFINITIONS", ctx);
+  const fallback = vm.runInContext("VOCAB_DEFINITION_FALLBACK", ctx);
+  const resolver = vm.runInContext("localizedVocabularyDefinition", ctx);
+  assert.equal(qs.length, 606);
+  const fallbackByLocale = {};
+  for (const lang of locales) {
+    ctx.state.lang = lang;
+    let byTerm = 0, byHint = 0;
+    const missing = [];
+    for (const q of qs) {
+      const aliases = String(q.term || "").split(/[／/｜]/).map(x => x.trim()).filter(Boolean);
+      const entry = aliases.map(alias => panda[alias]).find(Boolean) || null;
+      const hint = String(q.hint || "");
+      const genericHint = /文脈に合う性格・人物の特徴|文脈に合う様子・状態|動作や体の動き|気持ちや態度|人との関係や態度|体調や健康に関する表現/.test(hint);
+      const hintEntry = !genericHint ? hints[hint] : null;
+      let expected;
+      if (entry && entry.meaning && entry.meaning[lang]) { byTerm++; expected = entry.meaning[lang]; }
+      else if (hintEntry && hintEntry[lang]) { byHint++; expected = hintEntry[lang]; }
+      else { missing.push(q.id); expected = fallback[lang] || fallback.fr; }
+      assert.equal(resolver(q), expected, q.id + " / " + lang);
+      assert.ok(typeof resolver(q) === "string" && resolver(q).trim(), q.id + " / " + lang + " empty display");
+    }
+    fallbackByLocale[lang] = missing.sort();
+    assert.deepEqual(missing.sort(), ["w3d3_001"], lang + " fallback IDs");
+    assert.equal(byTerm + byHint, 605, lang + " localized definitions");
+  }
+  assert.equal(fallbackByLocale.fr[0], "w3d3_001");
 });
 
 test("KOT-VERIFY-006 kanji: all 773 rows are inventoried; Step 2 has no translations or permanent IDs", () => {
@@ -175,7 +246,7 @@ test("KOT-VERIFY-006 kanji: all 773 rows are inventoried; Step 2 has no translat
   const step2 = rows.filter(x => Number(x.step) === 2);
   assert.equal(step2.length, 738);
   assert.equal(step2.filter(x => x.translations && Object.keys(x.translations).length).length, 0);
-  assert.equal(step2.filter(x => x.id).length, 0);
+  assert.equal(step2.filter(x => x.id).length, 0);\n  const translatedStep1 = rows.filter(x => Number(x.step) === 1 && x.translations);\n  assert.equal(translatedStep1.length, 1);\n  assert.deepEqual(Object.keys(translatedStep1[0].translations), ["es"]);
   assert.ok(read("kanji-study.js").includes('__studyId="kanji-row-"+i'));
 });
 
@@ -188,7 +259,7 @@ test("KOT-VERIFY-007 theme-betsu: source counts are 109/21/88 and generated prom
   assert.equal(d.kanji.length, 88);
   const builder = fn(read("theme-betsu.js"), "makeQuestions");
   assert.ok(!builder.includes("translations:"));
-  assert.ok(!builder.includes("promptTranslations:"));
+  assert.ok(!builder.includes("promptTranslations:"));\n  assert.ok(fn(read("theme-betsu.js"), "check").includes("q.translations[lang()]"));
 });
 
 test("KOT-VERIFY-008 random-all: session reconstruction returns N2 bank instead of mixed bank", () => {
@@ -201,7 +272,7 @@ test("KOT-VERIFY-008 random-all: session reconstruction returns N2 bank instead 
   assert.notEqual(got.questions[0].id, mixed.questions[0].id);
   const start = fn(app, "startSession");
   assert.ok(start.includes('subjectId:isRandomAll?"random-all"'));
-  assert.ok(!start.includes("randomAllQuestionBank"));
+  assert.ok(!start.includes("randomAllQuestionBank"));\n  for (const name of ["resumeSession","viewSessionResults","initializeQuestionHistory"]) assert.ok(fn(app,name).includes("sessionQuizBank(session)"), name);
 });
 
 test("KOT-VERIFY-009 generic feedback: N3 promptTranslations are ignored for random-all and legacy n3-grammar", () => {
@@ -211,7 +282,7 @@ test("KOT-VERIFY-009 generic feedback: N3 promptTranslations are ignored for ran
   });
   vm.runInContext(fn(app,"localizedTranslation"),ctx);
   ctx.q = {_sourceSubject:"n3",promptTranslations:{fr:"Traduction N3 correcte"}};
-  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
+  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");\n  ctx.q = {_sourceSubject:"theme-betsu-grammar",prompt:"日本語の文"};\n  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");\n  assert.ok(fn(app,"showAnswer").includes("localizedTranslation(question)"));\n  assert.ok(fn(app,"showAnswer").includes("localizedVocabularyDefinition(question)"));
   const legacy = {_sourceSubject:"n3-grammar",promptTranslations:{fr:"Traduction N3 correcte"}};
   const legacyCtx = vm.createContext({window:{N2_QUESTION_TRANSLATIONS:{fr:["Traduction N2 index 0"]},ACTIVE_QUIZ_DATA:{questions:[legacy]}},DATA:n2,
     state:{lang:"fr"},q:legacy,t:k=>k==="translationUnavailable"?"[translation unavailable]":k,isVocabularyQuestion:()=>false,localizedVocabularyDefinition:()=>""
