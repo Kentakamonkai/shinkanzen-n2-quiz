@@ -4,6 +4,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const { test } = require("node:test");
+const { adaptLegacyCollection } = require("../scripts/kotoba-question-adapter.cjs");
+const { validateQuestionCollection } = require("../scripts/kotoba-question-validator.cjs");
 const root = path.resolve(__dirname, "..");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
 const locales = ["vi","zh-CN","zh-TW","ko","es","it","ne","my","fr","en","be"];
@@ -107,6 +109,14 @@ test("KOT-VERIFY-002 N2 extra: all 240 stable IDs resolve to their own translati
     });
   }
   assert.equal(corrected.size, 3);
+  const canonical = adaptLegacyCollection(qs, { sourceFile: "n2-extra-questions.js" });
+  assert.equal(canonical.length, 240);
+  assert.deepEqual(validateQuestionCollection(canonical), []);
+  for (const record of canonical) {
+    assert.equal(record.status, "draft");
+    assert.ok(Object.values(record.translations).every(translation => translation.status === "needs_review"));
+    assert.equal(record.answer.choiceId, record.choices[record.choices.findIndex(choice => choice.text === qs.find(question => question.id === record.id).choices[qs.find(question => question.id === record.id).answer])].id);
+  }
   const first = qs.find(q => q.id === "n2-extra-01-001");
   assert.match(first.prompt, /出発/);
   assert.match(first.translations.fr, /départ/);
