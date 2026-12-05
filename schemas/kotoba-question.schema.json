@@ -244,6 +244,34 @@
             "explanation"
           ]
         }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "provenance"
+            ],
+            "properties": {
+              "provenance": {
+                "required": [
+                  "source",
+                  "reviewedAt",
+                  "reviewer"
+                ]
+              }
+            }
+          }
+        }
       ]
     }
   },
