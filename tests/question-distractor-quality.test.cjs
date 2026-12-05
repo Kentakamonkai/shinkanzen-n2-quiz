@@ -54,6 +54,26 @@ test("N3 and vocabulary question banks keep four distinct, valid answer choices"
   }
 });
 
+
+test("N3 completion questions use phrase continuations rather than unrelated grammar targets", () => {
+  const questions = extractObjectQuestions(read("n3-manual-data.js"));
+  const completionMarkers = /(?:からでないと|からでなければ|てはじめて|たばかり|に限る|に対して|反面|一方で|というより|かわりに|以上|せいで|ために|によって|さえ|たとえ|にあたって|に関して|によると|わけでは|とは限らない|ことはない|ほど|くらいなら|ついでに|にとって|おかげで|せいか)/;
+  const unrelatedGrammar = /(?:次第|限り|以来|最中|一方|に際して|にあたって|に沿って|に基づいて|をめぐって|にこたえて|に限り|に限って|をはじめ|のみならず|ばかりか|つつ|とたん|うちに|に対して|に関して|にかけては|を通じて|をもとに|上で|はじめて)/;
+  const completionQuestions = questions.filter((question) => {
+    const gap = question.prompt.indexOf("( )");
+    return gap > 0 && completionMarkers.test(question.prompt.slice(0, gap));
+  });
+  assert.ok(completionQuestions.length > 0, "N3 should retain its grammar-in-context completion questions");
+  for (const question of completionQuestions) {
+    assert.equal(question.choices.length, 4, question.prompt);
+    assert.ok(question.answer >= 0 && question.answer < question.choices.length, question.prompt);
+    for (let index = 0; index < question.choices.length; index += 1) {
+      if (index === question.answer || question.choices[index] === "どれも適切ではない") continue;
+      assert.doesNotMatch(question.choices[index], unrelatedGrammar, question.prompt + " must not switch to another grammar target");
+    }
+  }
+});
+
 test("Theme Betsu never pads a short option pool by duplicating the correct answer", () => {
   const source = read("theme-betsu.js");
   assert.match(source, /return values\.length===4\?shuffle\(values\):\[\];/);
