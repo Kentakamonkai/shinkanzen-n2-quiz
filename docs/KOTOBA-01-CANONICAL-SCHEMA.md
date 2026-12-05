@@ -74,6 +74,21 @@ Cet exemple illustre la structure ; il ne certifie pas une traduction réelle de
 - Les données manquantes restent absentes ; aucune traduction ne doit être fabriquée automatiquement.
 - Toute migration doit comparer le nombre d'entrées, les IDs, les choix, la bonne réponse, les explications et les traductions avant/après.
 
+## Plan de migration par banque
+
+| Banque | État historique confirmé | Migration canonique prévue | Garde-fou spécifique |
+|---|---|---|---|
+| 文法N2 de base | 200 questions ; `translationIndex` et 11 tableaux de traductions parallèles | Attribuer un ID permanent explicite à chaque question ; convertir les index de réponse en IDs de choix ; importer les traductions à partir d'une table de correspondance gelée et contrôlée | Refuser toute migration si le nombre d'entrées, l'ordre source ou les 11 longueurs ne correspondent pas à l'inventaire validé |
+| 文法N2 supplémentaire | 240 questions avec IDs `n2-extra-CC-NNN` ; dictionnaires en huit blocs ; audit de phase 1 : 237 associations erronées (230 croisées, 7 absentes) | Conserver les IDs de question seulement après vérification de leur stabilité ; reconstruire les associations à partir du prompt japonais et de la provenance des traductions, jamais par simple décalage de clés | Les sept traductions absentes restent absentes ; les 230 associations croisées sont mises en quarantaine jusqu'à correction |
+| 文法N3 généré | IDs produits par bloc/modèle/variante ; prompts localisés par tableaux et conventions d'ID | Figer chaque question générée avec un ID persistant ; enregistrer le modèle et la variante comme provenance ; importer les locales une par une | Le dédoublonnage ne doit pas recalculer ni réattribuer un ID existant |
+| 文法N3 manuel | 107 questions à IDs `n3-manual-NNN` ; prompts traduits en français ; explications présentes dans 11 langues | Conserver les IDs manuels ; importer le français en `needs_review` ; ne pas fabriquer les dix autres traductions de prompt | Une explication localisée ne vaut pas traduction du prompt |
+| 語彙 | 606 questions avec réponses et choix structurés ; 604 définitions spécifiques localisées dans l'inventaire final | Créer des IDs permanents pour les entrées sans identifiant explicite ; modéliser le contenu comme question/flashcard selon le parcours réel ; séparer définition et traduction du prompt | Les deux entrées sans définition spécifique restent non publiables dans les langues concernées jusqu'à correction |
+| 漢字 | 773 lignes ; Step 2 sans IDs permanents ni cartes de traduction ; une seule carte Step 1 localisée en espagnol | Créer un ID par ligne lexicale persistante ; utiliser `kind: "flashcard"` ou `reading` selon l'interaction ; conserver kanji, mot, lecture et exemple dans la source/provenance | Ne pas déduire un ID à partir de la position du tableau ou du seul kanji, car plusieurs mots peuvent partager le même kanji |
+| テーマ別 | 218 entrées sources ; questions générées à l'exécution avec IDs hashés depuis le contenu ; prompts localisés absents | Introduire des IDs persistants au niveau de la source et les propager aux questions générées ; ajouter les traductions uniquement après revue | Une modification de formulation ne doit pas créer une nouvelle identité sans migration explicite ni réutiliser une traduction ancienne |
+| Modes transversaux | Sessions mixtes, Boss, Survival, Smart Review et historique reconstruisent/collent des banques de formats différents | Stocker l'ID de question et le module source ; résoudre l'enregistrement canonique au rendu ; garder un snapshot de compatibilité pour les anciennes sessions | Une restauration doit retrouver la banque d'origine ; aucune résolution par index d'une autre banque |
+
+Ce tableau est un plan de migration dérivé de l'inventaire de phase 1. Il ne signifie pas que les données sont déjà migrées ni que les traductions sont validées linguistiquement.
+
 ## Limites de validation
 
 Le schéma et le validateur structurel peuvent prouver l'unicité, la cohérence des références et la présence de métadonnées. Ils ne peuvent pas prouver qu'une traduction correspond au sens du japonais. Cette validation nécessite une revue linguistique documentée.
