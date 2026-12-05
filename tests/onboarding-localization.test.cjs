@@ -10,9 +10,9 @@ const root = path.resolve(__dirname, "..");
 const source = fs.readFileSync(path.join(root, "onboarding.js"), "utf8");
 const locales = ["vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "fr", "en", "be"];
 
-function extractOnboardingDictionary() {
-  const marker = source.indexOf("const D=");
-  assert.notEqual(marker, -1, "Missing onboarding dictionary");
+function extractDictionary(name) {
+  const marker = source.indexOf("const " + name + "=");
+  assert.notEqual(marker, -1, "Missing " + name + " dictionary");
   const opening = source.indexOf("{", marker);
   let depth = 0;
   let quote = null;
@@ -38,21 +38,28 @@ function extractOnboardingDictionary() {
       }
     }
   }
-  throw new Error("Could not extract onboarding dictionary");
+  throw new Error("Could not extract " + name + " dictionary");
 }
 
-const dictionary = extractOnboardingDictionary();
+const dictionary = extractDictionary("D");
+const pageText = extractDictionary("PAGE_TEXT");
 
-test("onboarding dictionary contains all 11 supported locales", () => {
-  assert.deepEqual(Object.keys(dictionary).sort(), [...locales].sort());
-});
+for (const [name, entries] of [["onboarding", dictionary], ["page text", pageText]]) {
+  test(name + " dictionary contains all 11 supported locales", () => {
+    assert.deepEqual(Object.keys(entries).sort(), [...locales].sort());
+  });
 
-test("all onboarding locales expose the same translation keys", () => {
-  const expected = Object.keys(dictionary.fr).sort();
-  for (const locale of locales) {
-    assert.deepEqual(Object.keys(dictionary[locale]).sort(), expected, locale + " key parity");
-  }
-});
+  test(name + " locales expose identical, non-empty string keys", () => {
+    const expected = Object.keys(entries.fr).sort();
+    for (const locale of locales) {
+      assert.deepEqual(Object.keys(entries[locale]).sort(), expected, locale + " key parity");
+      for (const key of expected) {
+        assert.equal(typeof entries[locale][key], "string", locale + "." + key + " must be a string");
+        assert.ok(entries[locale][key].trim(), locale + "." + key + " must not be empty");
+      }
+    }
+  });
+}
 
 test("notification setting is translated exactly once in every locale", () => {
   const occurrences = source.match(/blockNotifications\s*:/g) || [];
@@ -67,4 +74,9 @@ test("notification setting is translated exactly once in every locale", () => {
   assert.equal(dictionary["zh-TW"].blockNotifications, "封鎖應用程式通知");
   assert.equal(dictionary.ne.blockNotifications, "एपका सूचनाहरू रोक्नुहोस्");
   assert.equal(dictionary.fr.blockNotifications, "Bloquer les notifications de l’application");
+});
+
+test("Italian onboarding navigation and nickname labels are localized", () => {
+  assert.equal(dictionary.it.nickname, "Soprannome");
+  assert.equal(dictionary.it.navHome, "Inizio");
 });
