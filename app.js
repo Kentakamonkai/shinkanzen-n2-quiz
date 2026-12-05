@@ -404,12 +404,14 @@ function questionRunKey(question){
  const prompt=normalize(question.prompt||question.term||question.word||question.kanji||"");
  const choices=Array.isArray(question.choices)?question.choices.map(normalize).filter(Boolean):[];
  const answer=Number.isInteger(question.answer)&&choices.length?normalize(choices[question.answer]):normalize(question.answer!=null?question.answer:(question.reading||question.correct||""));
- if(!prompt&&!answer)return "";
- return JSON.stringify([prompt,answer,normalize(question.kind||question.type||""),choices.slice().sort()]);
+ if(!prompt&&!answer&&!question.id)return "";
+ const identity=prompt||("id:"+normalize(question.id||""));
+ return JSON.stringify([identity,answer,normalize(question.kind||question.type||""),choices.slice().sort()]);
 }
 function questionReviewKey(question,subjectId){
+ const hasSemanticPrompt=!!(question&&(question.prompt||question.term||question.word||question.kanji));
  const fingerprint=questionRunKey(question);
- if(fingerprint)return "review:"+fingerprint;
+ if(fingerprint&&hasSemanticPrompt)return "review:"+fingerprint;
  return legacyQuestionReviewKey(question,subjectId);
 }
 function legacyQuestionReviewKey(question,subjectId){
