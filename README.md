@@ -75,6 +75,11 @@ GitHub Actionsでは、必須品質ゲート、サイト監査、N2ローカラ�
 - `tests/` — 自動テスト
 - `VALIDATION.md` — 検証範囲と確認状況
 
+## 品質改善プロジェクト
+
+- **KOToba-01 — Intégrité des traductions et fiabilité des questions :** [plan maître, neuf étapes, critères d'acceptation et suivi persistant](KOTOBA-01-PLAN-INTEGRITE-TRADUCTIONS.md).
+- Ce chantier vise à garantir l'association correcte entre chaque question japonaise et ses traductions, choix, réponses et explications, dans tous les modules et modes. Le document maître doit être lu au début de chaque reprise et mis à jour avec les preuves d'avancement.
+
 ## 教材上の注意
 
 問題文・解説・翻訳は学習補助です。公式教材の代替や、教師・専門家による校閲済み教材として保証するものではありません。授業で広く利用する前に、教師・母語話者による内容確認を推奨します。
