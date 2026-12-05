@@ -284,6 +284,7 @@ test("KOT-VERIFY-009 generic feedback: N3 promptTranslations are ignored for ran
   const ctx = vm.createContext({window:{N2_QUESTION_TRANSLATIONS:{fr:["Traduction N2 index 0"]},ACTIVE_QUIZ_DATA:n2},DATA:n2,
     state:{lang:"fr"},t:k=>k==="translationUnavailable"?"[translation unavailable]":k,isVocabularyQuestion:()=>false,localizedVocabularyDefinition:()=>""
   });
+  vm.runInContext(fn(app,"canonicalQuestionTranslation"),ctx);
   vm.runInContext(fn(app,"localizedTranslation"),ctx);
   ctx.q = {_sourceSubject:"n3",promptTranslations:{fr:"Traduction N3 correcte"}};
   assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
@@ -295,6 +296,7 @@ test("KOT-VERIFY-009 generic feedback: N3 promptTranslations are ignored for ran
   const legacyCtx = vm.createContext({window:{N2_QUESTION_TRANSLATIONS:{fr:["Traduction N2 index 0"]},ACTIVE_QUIZ_DATA:{questions:[legacy]}},DATA:n2,
     state:{lang:"fr"},q:legacy,t:k=>k==="translationUnavailable"?"[translation unavailable]":k,isVocabularyQuestion:()=>false,localizedVocabularyDefinition:()=>""
   });
+  vm.runInContext(fn(app,"canonicalQuestionTranslation"),legacyCtx);
   vm.runInContext(fn(app,"localizedTranslation"),legacyCtx);
   assert.equal(vm.runInContext("localizedTranslation(q)",legacyCtx),"Traduction N2 index 0");
 });
@@ -303,6 +305,7 @@ test("KOT-VERIFY-010 Boss kanji: Japanese example is returned as French translat
   const n2 = {questions:[]};
   const ctx = vm.createContext({window:{N2_QUESTION_TRANSLATIONS:{fr:[]},ACTIVE_QUIZ_DATA:n2},DATA:n2,state:{lang:"fr"},
     t:k=>k==="translationUnavailable"?"[translation unavailable]":k,isVocabularyQuestion:()=>false,localizedVocabularyDefinition:()=>""});
+  vm.runInNewContext(fn(app,"canonicalQuestionTranslation"),ctx);
   vm.runInNewContext(fn(app,"localizedTranslation"),ctx);
   ctx.q = {_sourceSubject:"kanji",meaning:"飛行機が下降する。",example:"飛行機が下降する。"};
   assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"飛行機が下降する。");
