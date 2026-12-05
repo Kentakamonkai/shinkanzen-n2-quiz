@@ -19,17 +19,17 @@
   };
 
   const noticeCopy = {
-    fr:{title:"Un accès plus simple à tes révisions",body:"Ajoute le site à l’écran d’accueil de ton téléphone pour l’ouvrir comme une application. Tes progrès restent enregistrés : installer le raccourci ne les efface pas.",action:"Comment faire ?",modalTitle:"Ajouter le site à ton téléphone",saved:"Tes données restent enregistrées sur ce navigateur et cet appareil. Le raccourci ouvre le même espace de révision ; il ne crée pas une nouvelle progression.",install:"Ajouter / installer",close:"Fermer"},
-    en:{title:"A quicker way to reach your study app",body:"Add this site to your phone’s home screen and open it like an app. Your progress stays saved: adding the shortcut will not erase it.",action:"How do I do that?",modalTitle:"Add the site to your phone",saved:"Your data stays saved in this browser on this device. The shortcut opens the same study space; it does not create a separate progress record.",install:"Add / install",close:"Close"},
-    vi:{title:"Truy cập ứng dụng học tập nhanh hơn",body:"Thêm trang web vào màn hình chính để mở như một ứng dụng. Tiến độ học tập vẫn được lưu; việc tạo lối tắt không xóa dữ liệu.",action:"Cách thực hiện",modalTitle:"Thêm trang web vào điện thoại",saved:"Dữ liệu vẫn được lưu trong trình duyệt trên thiết bị này. Lối tắt mở cùng một không gian học tập, không tạo tiến độ mới.",install:"Thêm / cài đặt",close:"Đóng"},
-    "zh-CN":{title:"更方便地打开学习应用",body:"将本网站添加到手机主屏幕，就能像应用一样打开。学习进度会继续保存；创建快捷方式不会删除数据。",action:"查看添加方法",modalTitle:"将网站添加到手机",saved:"学习数据仍保存在此设备的浏览器中。快捷方式打开的是同一个学习空间，不会创建另一份学习进度。",install:"添加 / 安装",close:"关闭"},
-    "zh-TW":{title:"更方便地開啟學習應用程式",body:"將本網站加入手機主畫面，就能像應用程式一樣開啟。學習進度會繼續保存；建立捷徑不會刪除資料。",action:"查看加入方式",modalTitle:"將網站加入手機",saved:"學習資料仍保存在此裝置的瀏覽器中。捷徑會開啟同一個學習空間，不會建立另一份學習進度。",install:"加入 / 安裝",close:"關閉"},
-    ko:{title:"학습 앱을 더 빠르게 열어 보세요",body:"이 사이트를 휴대전화 홈 화면에 추가하면 앱처럼 열 수 있어요. 바로가기를 추가해도 학습 기록은 삭제되지 않고 그대로 저장됩니다.",action:"추가 방법 보기",modalTitle:"휴대전화에 사이트 추가하기",saved:"학습 데이터는 이 기기의 브라우저에 계속 저장됩니다. 바로가기는 같은 학습 공간을 열며 새로운 기록을 만들지 않습니다.",install:"추가 / 설치",close:"닫기"},
-    es:{title:"Accede a tus repasos más fácilmente",body:"Añade este sitio a la pantalla de inicio de tu móvil para abrirlo como una aplicación. Tu progreso seguirá guardado: crear el acceso directo no borra tus datos.",action:"¿Cómo se hace?",modalTitle:"Añadir el sitio a tu móvil",saved:"Tus datos siguen guardados en el navegador de este dispositivo. El acceso directo abre el mismo espacio de estudio; no crea un progreso nuevo.",install:"Añadir / instalar",close:"Cerrar"},
-    it:{title:"Accedi più facilmente alle tue sessioni",body:"Aggiungi questo sito alla schermata Home del telefono per aprirlo come un'app. I tuoi progressi restano salvati: creare il collegamento non cancella i dati.",action:"Come si fa?",modalTitle:"Aggiungere il sito al telefono",saved:"I dati restano salvati nel browser di questo dispositivo. Il collegamento apre lo stesso spazio di studio e non crea un nuovo percorso.",install:"Aggiungi / installa",close:"Chiudi"},
-    ne:{title:"अध्ययन एप अझ सजिलै खोल्नुहोस्",body:"यो वेबसाइटलाई फोनको होम स्क्रिनमा थप्नुहोस् र एपजस्तै खोल्नुहोस्। तपाईंको प्रगति सुरक्षित रहन्छ; सर्टकट थप्दा डाटा मेटिँदैन।",action:"कसरी थप्ने?",modalTitle:"फोनमा वेबसाइट थप्नुहोस्",saved:"तपाईंको डाटा यही उपकरणको ब्राउजरमा सुरक्षित रहन्छ। सर्टकटले उही अध्ययन स्थान खोल्छ, नयाँ प्रगति बनाउँदैन।",install:"थप्नुहोस् / स्थापना गर्नुहोस्",close:"बन्द गर्नुहोस्"},
-    my:{title:"လေ့လာရေးအက်ပ်ကို ပိုမိုလွယ်ကူစွာ ဖွင့်ပါ",body:"ဤဝဘ်ဆိုက်ကို ဖုန်း၏ ပင်မမျက်နှာပြင်တွင် ထည့်ပြီး အက်ပ်ကဲ့သို့ ဖွင့်နိုင်ပါသည်။ သင်၏တိုးတက်မှုကို ဆက်လက်သိမ်းဆည်းထားမည်ဖြစ်ပြီး shortcut ထည့်ခြင်းကြောင့် ဒေတာမပျက်ပါ။",action:"ထည့်သွင်းနည်း",modalTitle:"ဖုန်းတွင် ဝဘ်ဆိုက်ထည့်ရန်",saved:"ဒေတာများသည် ဤစက်၏ browser ထဲတွင် ဆက်လက်သိမ်းဆည်းထားမည်ဖြစ်သည်။ Shortcut သည် တူညီသောလေ့လာရေးနေရာကို ဖွင့်ပေးပြီး မှတ်တမ်းအသစ် မဖန်တီးပါ။",install:"ထည့်ရန် / Install",close:"ပိတ်ရန်"},
-    be:{title:"Адкрывай вучэбны сайт хутчэй",body:"Дадай сайт на галоўны экран тэлефона, каб адкрываць яго як праграму. Твой прагрэс застанецца захаваным: ярлык не выдаляе даныя.",action:"Як гэта зрабіць?",modalTitle:"Дадаць сайт на тэлефон",saved:"Даныя застаюцца ў браўзеры на гэтай прыладзе. Ярлык адкрывае тую ж вучэбную прастору і не стварае асобны прагрэс.",install:"Дадаць / усталяваць",close:"Закрыць"}
+    fr:{kicker:"ACCÈS RAPIDE",title:"Un accès plus simple à tes révisions",body:"Ajoute le site à l’écran d’accueil de ton téléphone pour l’ouvrir comme une application. Tes progrès restent enregistrés : installer le raccourci ne les efface pas.",action:"Comment faire ?",modalTitle:"Ajouter le site à ton téléphone",saved:"Tes données restent enregistrées sur ce navigateur et cet appareil. Le raccourci ouvre le même espace de révision ; il ne crée pas une nouvelle progression.",install:"Ajouter / installer",close:"Fermer"},
+    en:{kicker:"QUICK ACCESS",title:"A quicker way to reach your study app",body:"Add this site to your phone’s home screen and open it like an app. Your progress stays saved: adding the shortcut will not erase it.",action:"How do I do that?",modalTitle:"Add the site to your phone",saved:"Your data stays saved in this browser on this device. The shortcut opens the same study space; it does not create a separate progress record.",install:"Add / install",close:"Close"},
+    vi:{kicker:"TRUY CẬP NHANH",title:"Truy cập ứng dụng học tập nhanh hơn",body:"Thêm trang web vào màn hình chính để mở như một ứng dụng. Tiến độ học tập vẫn được lưu; việc tạo lối tắt không xóa dữ liệu.",action:"Cách thực hiện",modalTitle:"Thêm trang web vào điện thoại",saved:"Dữ liệu vẫn được lưu trong trình duyệt trên thiết bị này. Lối tắt mở cùng một không gian học tập, không tạo tiến độ mới.",install:"Thêm / cài đặt",close:"Đóng"},
+    "zh-CN":{kicker:"快捷访问",title:"更方便地打开学习应用",body:"将本网站添加到手机主屏幕，就能像应用一样打开。学习进度会继续保存；创建快捷方式不会删除数据。",action:"查看添加方法",modalTitle:"将网站添加到手机",saved:"学习数据仍保存在此设备的浏览器中。快捷方式打开的是同一个学习空间，不会创建另一份学习进度。",install:"添加 / 安装",close:"关闭"},
+    "zh-TW":{kicker:"快速存取",title:"更方便地開啟學習應用程式",body:"將本網站加入手機主畫面，就能像應用程式一樣開啟。學習進度會繼續保存；建立捷徑不會刪除資料。",action:"查看加入方式",modalTitle:"將網站加入手機",saved:"學習資料仍保存在此裝置的瀏覽器中。捷徑會開啟同一個學習空間，不會建立另一份學習進度。",install:"加入 / 安裝",close:"關閉"},
+    ko:{kicker:"빠른 실행",title:"학습 앱을 더 빠르게 열어 보세요",body:"이 사이트를 휴대전화 홈 화면에 추가하면 앱처럼 열 수 있어요. 바로가기를 추가해도 학습 기록은 삭제되지 않고 그대로 저장됩니다.",action:"추가 방법 보기",modalTitle:"휴대전화에 사이트 추가하기",saved:"학습 데이터는 이 기기의 브라우저에 계속 저장됩니다. 바로가기는 같은 학습 공간을 열며 새로운 기록을 만들지 않습니다.",install:"추가 / 설치",close:"닫기"},
+    es:{kicker:"ACCESO RÁPIDO",title:"Accede a tus repasos más fácilmente",body:"Añade este sitio a la pantalla de inicio de tu móvil para abrirlo como una aplicación. Tu progreso seguirá guardado: crear el acceso directo no borra tus datos.",action:"¿Cómo se hace?",modalTitle:"Añadir el sitio a tu móvil",saved:"Tus datos siguen guardados en el navegador de este dispositivo. El acceso directo abre el mismo espacio de estudio; no crea un progreso nuevo.",install:"Añadir / instalar",close:"Cerrar"},
+    it:{kicker:"ACCESSO RAPIDO",title:"Accedi più facilmente alle tue sessioni",body:"Aggiungi questo sito alla schermata Home del telefono per aprirlo come un'app. I tuoi progressi restano salvati: creare il collegamento non cancella i dati.",action:"Come si fa?",modalTitle:"Aggiungere il sito al telefono",saved:"I dati restano salvati nel browser di questo dispositivo. Il collegamento apre lo stesso spazio di studio e non crea un nuovo percorso.",install:"Aggiungi / installa",close:"Chiudi"},
+    ne:{kicker:"छिटो पहुँच",title:"अध्ययन एप अझ सजिलै खोल्नुहोस्",body:"यो वेबसाइटलाई फोनको होम स्क्रिनमा थप्नुहोस् र एपजस्तै खोल्नुहोस्। तपाईंको प्रगति सुरक्षित रहन्छ; सर्टकट थप्दा डाटा मेटिँदैन।",action:"कसरी थप्ने?",modalTitle:"फोनमा वेबसाइट थप्नुहोस्",saved:"तपाईंको डाटा यही उपकरणको ब्राउजरमा सुरक्षित रहन्छ। सर्टकटले उही अध्ययन स्थान खोल्छ, नयाँ प्रगति बनाउँदैन।",install:"थप्नुहोस् / स्थापना गर्नुहोस्",close:"बन्द गर्नुहोस्"},
+    my:{kicker:"အမြန်ဝင်ရန်",title:"လေ့လာရေးအက်ပ်ကို ပိုမိုလွယ်ကူစွာ ဖွင့်ပါ",body:"ဤဝဘ်ဆိုက်ကို ဖုန်း၏ ပင်မမျက်နှာပြင်တွင် ထည့်ပြီး အက်ပ်ကဲ့သို့ ဖွင့်နိုင်ပါသည်။ သင်၏တိုးတက်မှုကို ဆက်လက်သိမ်းဆည်းထားမည်ဖြစ်ပြီး shortcut ထည့်ခြင်းကြောင့် ဒေတာမပျက်ပါ။",action:"ထည့်သွင်းနည်း",modalTitle:"ဖုန်းတွင် ဝဘ်ဆိုက်ထည့်ရန်",saved:"ဒေတာများသည် ဤစက်၏ browser ထဲတွင် ဆက်လက်သိမ်းဆည်းထားမည်ဖြစ်သည်။ Shortcut သည် တူညီသောလေ့လာရေးနေရာကို ဖွင့်ပေးပြီး မှတ်တမ်းအသစ် မဖန်တီးပါ။",install:"ထည့်ရန် / Install",close:"ပိတ်ရန်"},
+    be:{kicker:"ХУТКІ ДОСТУП",title:"Адкрывай вучэбны сайт хутчэй",body:"Дадай сайт на галоўны экран тэлефона, каб адкрываць яго як праграму. Твой прагрэс застанецца захаваным: ярлык не выдаляе даныя.",action:"Як гэта зрабіць?",modalTitle:"Дадаць сайт на тэлефон",saved:"Даныя застаюцца ў браўзеры на гэтай прыладзе. Ярлык адкрывае тую ж вучэбную прастору і не стварае асобны прагрэс.",install:"Дадаць / усталяваць",close:"Закрыць"}
   };
   const noticeText = () => noticeCopy[language()] || noticeCopy.fr;
   function buildInstallNotice() {
@@ -39,18 +39,20 @@
     const card = document.createElement("section");
     card.id = "pwa-install-notice";
     card.className = "pwa-install-notice";
-    card.innerHTML = '<span class="pwa-notice-icon" aria-hidden="true">↗</span><div class="pwa-notice-copy"><strong id="pwa-notice-title"></strong><p id="pwa-notice-body"></p></div><button id="pwa-notice-open" type="button"></button><button id="pwa-notice-dismiss" type="button" aria-label="Dismiss">×</button>';
+    card.innerHTML = '<span class="pwa-notice-icon" aria-hidden="true">↗</span><div class="pwa-notice-copy"><strong id="pwa-notice-title"></strong><p id="pwa-notice-body"></p></div><button id="pwa-notice-open" type="button"></button><button id="pwa-notice-dismiss" type="button" >×</button>';
     header.insertAdjacentElement("afterend", card);
     const modal = document.createElement("div");
     modal.id = "pwa-notice-modal";
     modal.className = "pwa-notice-modal";
     modal.hidden = true;
-    modal.innerHTML = '<section class="pwa-notice-dialog" role="dialog" aria-modal="true" aria-labelledby="pwa-notice-modal-title"><button id="pwa-notice-close" class="pwa-notice-close" type="button" aria-label="Close">×</button><p class="pwa-notice-kicker">QUICK ACCESS</p><h2 id="pwa-notice-modal-title"></h2><p id="pwa-notice-guide"></p><p id="pwa-notice-saved" class="pwa-notice-saved"></p><button id="pwa-notice-install" class="primary-btn" type="button"></button></section>';
+    modal.innerHTML = '<section class="pwa-notice-dialog" role="dialog" aria-modal="true" aria-labelledby="pwa-notice-modal-title"><button id="pwa-notice-close" class="pwa-notice-close" type="button" >×</button><p class="pwa-notice-kicker" id="pwa-notice-kicker"></p><h2 id="pwa-notice-modal-title"></h2><p id="pwa-notice-guide"></p><p id="pwa-notice-saved" class="pwa-notice-saved"></p><button id="pwa-notice-install" class="primary-btn" type="button"></button></section>';
     document.body.appendChild(modal);
     const close = () => { modal.hidden = true; };
     const open = () => {
       const c = noticeText(), ua = navigator.userAgent;
       document.getElementById("pwa-notice-modal-title").textContent = c.modalTitle;
+      document.getElementById("pwa-notice-kicker").textContent = c.kicker;
+      document.getElementById("pwa-notice-close").setAttribute("aria-label", c.close);
       document.getElementById("pwa-notice-guide").textContent = /iPhone|iPad|iPod/i.test(ua) ? text().ios : /Android/i.test(ua) ? text().android : text().other;
       document.getElementById("pwa-notice-saved").textContent = c.saved;
       document.getElementById("pwa-notice-install").textContent = c.install;
@@ -65,6 +67,7 @@
     const refreshNotice = () => {
       const c = noticeText();
       document.getElementById("pwa-notice-title").textContent = c.title;
+      document.getElementById("pwa-notice-kicker").textContent = c.kicker;
       document.getElementById("pwa-notice-body").textContent = c.body;
       document.getElementById("pwa-notice-open").textContent = c.action;
       document.getElementById("pwa-notice-dismiss").setAttribute("aria-label", c.close);
@@ -92,7 +95,7 @@
       const close = document.createElement("button");
       close.type = "button";
       close.className = "pwa-install-close";
-      close.textContent = ({fr:"Fermer",en:"Close",vi:"Đóng","zh-CN":"关闭","zh-TW":"關閉",ko:"닫기",es:"Cerrar",it:"Chiudi",ne:"बन्द गर्नुहोस्",my:"ပိတ်ရန်",be:"Закрыць"})[language()] || "Fermer";
+      close.textContent = noticeText().close;
       close.addEventListener("click", () => { help.hidden = true; help.classList.remove("is-modal"); help.removeAttribute("aria-modal"); });
       help.appendChild(close);
     } else {
