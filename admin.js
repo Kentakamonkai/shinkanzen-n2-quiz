@@ -1606,15 +1606,15 @@ function renderAdminChangelog(){
  if(!host||!count)return;
  const entries=Array.isArray(window.ADMIN_CHANGELOG)?window.ADMIN_CHANGELOG:[];
  const render=()=>{
-  const term=String(search?.value||"").trim().toLocaleLowerCase("fr");
+  const term=String(search?.value||"").trim().toLocaleLowerCase();
   const visible=entries.filter(entry=>!term||[entry.title,entry.summary,entry.date,String(entry.number||"")].join(" ").toLocaleLowerCase("fr").includes(term));
-  count.textContent=visible.length+" / "+entries.length+" mises à jour documentées";
-  if(!visible.length){host.innerHTML='<p class="admin-changelog-empty">Aucune mise à jour ne correspond à cette recherche.</p>';return;}
+  count.textContent=visible.length+" / "+entries.length+" "+adminText("historyCount");
+  if(!visible.length){host.innerHTML='<p class="admin-changelog-empty">'+adminText("historyEmpty")+'</p>';return;}
   host.innerHTML=visible.slice().reverse().map(entry=>{
    const current=entry.number===null||entry.number===undefined;
-   const date=new Date(entry.date+"T12:00:00").toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
-   const link=current?"":'<a href="https://github.com/Kentakamonkai/shinkanzen-n2-quiz/pull/'+Number(entry.number)+'" target="_blank" rel="noopener noreferrer">Pull request #'+Number(entry.number)+' ↗</a>';
-   return '<article class="admin-changelog-entry'+(current?' admin-changelog-current':'')+'"><div class="admin-changelog-date"><b>'+date+'</b><span>'+(current?'Version actuelle':'Mise à jour fusionnée')+'</span></div><div class="admin-changelog-body"><h3>'+esc(entry.title)+'</h3><p>'+esc(entry.summary)+'</p>'+link+'</div></article>';
+   const date=new Date(entry.date+"T12:00:00").toLocaleDateString(adminLocale(),{day:"2-digit",month:"long",year:"numeric"});
+   const link=current?"":'<a href="https://github.com/Kentakamonkai/shinkanzen-n2-quiz/pull/'+Number(entry.number)+'" target="_blank" rel="noopener noreferrer">'+adminText("pullRequest")+' #'+Number(entry.number)+' ↗</a>';
+   return '<article class="admin-changelog-entry'+(current?' admin-changelog-current':'')+'"><div class="admin-changelog-date"><b>'+date+'</b><span>'+(current?adminText('currentVersion'):adminText('mergedUpdate'))+'</span></div><div class="admin-changelog-body"><h3>'+esc(entry.title)+'</h3><p>'+esc(entry.summary)+'</p>'+link+'</div></article>';
   }).join("");
  };
  if(search&&!search.dataset.bound){search.addEventListener("input",render);search.dataset.bound="1";}
