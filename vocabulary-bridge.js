@@ -100,7 +100,20 @@
     en:{all:"All weeks",w1:"Week 1 only",w2:"Week 2 only",w3:"Week 3 only",w12:"Weeks 1 + 2",w23:"Weeks 2 + 3",custom:"Selected days"},
     be:{all:"Усе тыдні",w1:"Толькі 1-ы тыдзень",w2:"Толькі 2-і тыдзень",w3:"Толькі 3-і тыдзень",w12:"1-ы + 2-і тыдні",w23:"2-і + 3-і тыдні",custom:"Выбраныя дні"}
   };
-  window.VOCABULARY_UI_LABELS=Object.fromEntries(Object.entries(labels).map(([language,l])=>[language,{subject:l.subject,choose:l.choose,restart:restartLabels[language],categories:categoryCopy[language],week:ui[language].week,custom:categoryCopy[language].custom}]));
+  const resultCopy={
+    vi:{title:"Kết quả từ vựng",partial:"Kết quả từ vựng tạm thời",weeks:"Kết quả theo tuần"},
+    "zh-CN":{title:"词汇学习结果",partial:"词汇阶段性结果",weeks:"每周学习结果"},
+    "zh-TW":{title:"詞彙學習結果",partial:"詞彙階段性結果",weeks:"每週學習結果"},
+    ko:{title:"어휘 학습 결과",partial:"어휘 중간 결과",weeks:"주차별 결과"},
+    es:{title:"Resultados de vocabulario",partial:"Resultados provisionales de vocabulario",weeks:"Resultados por semana"},
+    it:{title:"Risultati di vocabolario",partial:"Risultati provvisori di vocabolario",weeks:"Risultati per settimana"},
+    ne:{title:"शब्दावलीको नतिजा",partial:"शब्दावलीको प्रारम्भिक नतिजा",weeks:"हप्ताअनुसार नतिजा"},
+    my:{title:"ဝေါဟာရလေ့လာမှု ရလဒ်",partial:"ဝေါဟာရလေ့လာမှု ယာယီရလဒ်",weeks:"အပတ်အလိုက် ရလဒ်"},
+    fr:{title:"Bilan du vocabulaire",partial:"Bilan provisoire du vocabulaire",weeks:"Résultats par semaine"},
+    en:{title:"Vocabulary results",partial:"Interim vocabulary results",weeks:"Results by week"},
+    be:{title:"Вынікі вывучэння лексікі",partial:"Папярэднія вынікі вывучэння лексікі",weeks:"Вынікі па тыднях"}
+  };
+  window.VOCABULARY_UI_LABELS=Object.fromEntries(Object.entries(labels).map(([language,l])=>[language,{subject:l.subject,choose:l.choose,restart:restartLabels[language],categories:categoryCopy[language],week:ui[language].week,custom:categoryCopy[language].custom,resultTitle:resultCopy[language].title,partialResultTitle:resultCopy[language].partial,resultsByWeek:resultCopy[language].weeks}]));
   document.getElementById("dashboard-vocabulary")?.addEventListener("click",()=>{
     window.ACTIVE_QUIZ_DATA=data;applyLabels();screen("vocabulary");
   });
