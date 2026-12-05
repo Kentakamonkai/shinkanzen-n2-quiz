@@ -300,6 +300,21 @@ Le risque d'ID de progression fondé sur la position du tableau reste distinct d
 **Conclusion provisoire :** la structure N2 de base est cohérente en volume et en ordre pour le français lors de cette première passe. Le risque de dépendance aux tableaux parallèles demeure, et l'audit sémantique des 11 langues n'est pas terminé.
 
 
+
+## 2.14 N2 supplémentaire : association par ID et tests de couverture existants
+
+Lecture de `n2-extra-questions.js`, `n2-extra-question-corrections.js` et `tests/n2-localization.test.cjs` :
+
+- Le générateur construit **240 questions**, réparties en 8 chapitres de 30 questions.
+- Les traductions sont stockées dans des dictionnaires par chapitre et associées à des IDs déterministes de type `n2-extra-CC-NNN`.
+- Le test reconstruit les 240 questions à partir des sources et vérifie, pour chacune, une traduction et une explication non vides dans les **11 langues** ; il rejette aussi le fallback `translationUnavailable`.
+- Le test vérifie en plus 24 questions (première, quinzième et trentième de chaque chapitre) dans le parcours de bloc de réponse, et confirme que `showAnswer()` appelle bien les fonctions de traduction et d'explication.
+- Trois corrections du chapitre 4 font l'objet d'assertions sémantiques ciblées, notamment en français, chinois simplifié, chinois traditionnel et vietnamien.
+- Le même test contrôle les 200 entrées des 11 tableaux N2 de base et un cas français ciblé à l'index 87.
+
+**Limite :** ce test apporte une bonne preuve de présence et d'association par ID pour les 240 questions supplémentaires. Il ne valide pas linguistiquement les 2 640 traductions question × langue ; seules quelques corrections ciblées font l'objet d'assertions sémantiques. Le test n'a pas été exécuté manuellement pendant cette session.
+
+
 ## 3. Tests existants et limites observées
 
 - `tests/n2-localization.test.cjs` : contrôle la couverture structurelle des 240 questions supplémentaires dans 11 langues, les 200 entrées de chaque tableau N2 de base, et quelques exemples ciblés.
