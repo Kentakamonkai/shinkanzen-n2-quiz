@@ -946,7 +946,7 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await expect(page.locator("#collective-sessions")).toHaveText("7");
   await page.locator("#screen-collective details").nth(0).locator("summary").click();
   const subjects = await page.locator("#collective-subject-stats").innerText();
-  expect(subjects).toContain("Grammaire N2");
+  expect(subjects).toContain("文法N2");
   expect(subjects).toContain("80 %");
   expect(subjects).toContain("8 / 10");
   expect(subjects).toContain("3 sessions");
@@ -970,7 +970,7 @@ test("collective and admin dashboards display controlled aggregate figures consi
   await learningPanels.nth(0).locator("summary").click();
   await learningPanels.nth(1).locator("summary").click();
   await learningPanels.nth(2).locator("summary").click();
-  await expect(page.locator("#admin-subject-stats")).toContainText("N2 · 文法");
+  await expect(page.locator("#admin-subject-stats")).toContainText("文法N2");
   await expect(page.locator("#admin-subject-stats")).toContainText("10 réponses");
   await expect(page.locator("#admin-subject-stats")).toContainText("3 participants");
   await expect(page.locator("#admin-subject-stats")).toContainText("20.0 % Erreurs");
