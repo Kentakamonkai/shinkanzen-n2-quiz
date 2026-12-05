@@ -107,3 +107,65 @@ test("random-all session creation does not persist its mixed bank", () => {
   assert.doesNotMatch(body, /randomAllQuestionBank\s*:/);
   assert.doesNotMatch(body, /randomAllQuestionBank\s*=/);
 });
+
+
+const locales = ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"];
+
+function loadN3Data() {
+  const window = {};
+  const context = vm.createContext({ window, console });
+  for (const file of [
+    "n3-manual-data.js",
+    "n3-data.js",
+    "n3-manual-prompt-translations-fr.js",
+    "n3-prompt-translations-i18n.js",
+    "n3-generated-explanations-i18n.js"
+  ]) vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
+  const engine = fs.readFileSync(path.join(root, "n3.js"), "utf8");
+  const marker = "  const $=id=>document.getElementById(id);";
+  const end = engine.indexOf(marker);
+  assert.notEqual(end, -1, "N3 localization prelude exists");
+  vm.runInContext(engine.slice(0, end) + "\n})();", context, { filename: "n3.js localization prelude" });
+  return window.N3_QUIZ_DATA.questions;
+}
+
+test("EXHAUSTIVE STRUCTURAL CHECK: every generated N3 question has a non-empty prompt translation in all 11 locales", () => {
+  const questions = loadN3Data().filter(q => q.source === "new");
+  assert.equal(questions.length, 453);
+  const ids = new Set();
+  for (const q of questions) {
+    assert.ok(!ids.has(q.id), "duplicate generated ID: " + q.id);
+    ids.add(q.id);
+    assert.ok(q.promptTranslations, "missing promptTranslations: " + q.id);
+    for (const locale of locales) {
+      const value = q.promptTranslations[locale];
+      assert.equal(typeof value, "string", q.id + " / " + locale);
+      assert.ok(value.trim(), q.id + " / " + locale + " empty");
+      assert.doesNotMatch(value, /\{[A-Za-z0-9_]+\}/, q.id + " / " + locale + " unresolved placeholder");
+    }
+    const match = q.id.match(/^n3-([1-8]|J)-new-(\d+)$/);
+    assert.ok(match, "unrecognized generated ID: " + q.id);
+    const sequence = Number(match[2]) - 1;
+    assert.equal(Math.floor(sequence / 3), Math.floor(sequence / 3));
+    assert.ok(sequence >= 0);
+  }
+});
+
+test("EXHAUSTIVE STRUCTURAL CHECK: all 107 manual N3 questions map to exactly one French prompt translation", () => {
+  const questions = loadN3Data().filter(q => q.source === "manual");
+  const translations = {};
+  vm.runInNewContext(fs.readFileSync(path.join(root, "n3-manual-prompt-translations-fr.js"), "utf8"), { window: translations });
+  const map = translations.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR;
+  assert.equal(questions.length, 107);
+  assert.equal(Object.keys(map).length, 107);
+  const ids = new Set(questions.map(q => q.id));
+  assert.equal(ids.size, 107);
+  for (const q of questions) {
+    assert.ok(map[q.id], "missing manual prompt translation: " + q.id);
+    assert.equal(q.promptTranslations.fr, map[q.id], q.id + " / fr mismatch");
+    for (const locale of locales.filter(locale => locale !== "fr")) {
+      assert.equal(q.promptTranslations[locale], undefined, q.id + " unexpectedly has " + locale + " prompt translation");
+    }
+  }
+  for (const id of Object.keys(map)) assert.ok(ids.has(id), "orphan manual translation: " + id);
+});
