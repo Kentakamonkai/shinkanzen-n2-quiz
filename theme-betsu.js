@@ -46,7 +46,7 @@ function renderChapterSelection(){
 function grammarExamplePrompt(){return ({fr:"Choisis une phrase qui illustre cette notion :",en:"Choose a sentence that illustrates this grammar point:",vi:"Chọn câu minh họa điểm ngữ pháp này:", "zh-CN":"选择一个体现该语法点的句子：","zh-TW":"選擇一個呈現此文法項目的句子：",ko:"이 문법 항목을 보여 주는 문장을 고르세요:",es:"Elige una frase que ilustre este punto gramatical:",it:"Scegli una frase che illustri questo punto grammaticale:",ne:"यो व्याकरण बुँदा देखाउने वाक्य छान्नुहोस्:",my:"ဤသဒ္ဒါအချက်ကို ဖော်ပြသော ဝါကျကို ရွေးပါ:",be:"Выберы сказ, які ілюструе гэтую граматычную тэму:"})[lang()]||"Choose a sentence that illustrates this grammar point:";}
 function grammarSelectPrompt(){return ({fr:"Quelle phrase correspond à cette notion ?",en:"Which sentence matches this grammar point?",vi:"Câu nào phù hợp với điểm ngữ pháp này?","zh-CN":"哪句话符合这个语法点？","zh-TW":"哪個句子符合這個文法項目？",ko:"어느 문장이 이 문법 항목에 해당하나요?",es:"¿Qué frase corresponde a este punto gramatical?",it:"Quale frase corrisponde a questo punto grammaticale?",ne:"कुन वाक्य यो व्याकरण बुँदासँग मिल्छ?",my:"မည်သည့်ဝါကျသည် ဤသဒ္ဒါအချက်နှင့် ကိုက်ညီသနည်း?",be:"Які сказ адпавядае гэтай граматычнай тэме?"})[lang()]||"Which sentence matches this grammar point?";}
 function grammarIdentifyPrompt(){return ({fr:"Identifie la notion grammaticale utilisée :",en:"Identify the grammar point used:",vi:"Xác định điểm ngữ pháp được sử dụng:","zh-CN":"指出这里使用的语法点：","zh-TW":"指出這裡使用的文法項目：",ko:"사용된 문법 항목을 고르세요:",es:"Identifica el punto gramatical utilizado:",it:"Individua il punto grammaticale utilizzato:",ne:"प्रयोग गरिएको व्याकरण बुँदा पहिचान गर्नुहोस्:",my:"အသုံးပြုထားသော သဒ္ဒါအချက်ကို ဖော်ထုတ်ပါ:",be:"Вызнач граматычную тэму, якая тут выкарыстоўваецца:"})[lang()]||"Identify the grammar point used:";}
-function choiceSet(answer,distractors){const values=[...new Set([answer,...shuffle(distractors).filter(x=>x&&x!==answer)])].slice(0,4);while(values.length<4)values.push(answer);return shuffle(values);}
+function choiceSet(answer,distractors){const values=[...new Set([answer,...shuffle(distractors).filter(x=>x&&x!==answer)])].slice(0,4);return values.length===4?shuffle(values):[];}
 const GAP_TARGETS={
 "～ようになる／～なくなる":["ようになりました","読めなくなってきました","運動するようになりました"],
 "～がる":["会いたがっています","ほしがっていた"],
@@ -183,7 +183,7 @@ const USAGE_SENTENCES={
   "信じる": "彼は約束を守る人だから、私は彼の言葉を（　）。"
 };
 function makeQuestions(){
-if(category==="vocab"){const words=D.vocabulary.filter(x=>selectedChapters.has(x[0]));return shuffle(words.map(w=>{const answer=w[1]==="それほど～ない"?"それほど":w[1].replace(/^～/,"");const choices=choiceSet(answer,words.filter(x=>x!==w).map(x=>x[1]==="それほど～ない"?"それほど":x[1].replace(/^～/,"")));return {type:"choice",prompt:USAGE_SENTENCES[w[1]],label:L().vocabBlankLabel,answer,choices,term:w[1],meaning:w[3]||"",chapter:w[0]};}));}
+if(category==="vocab"){const words=D.vocabulary.filter(x=>selectedChapters.has(x[0]));return shuffle(words.map(w=>{const answer=w[1]==="それほど～ない"?"それほど":w[1].replace(/^～/,"");const choices=choiceSet(answer,words.filter(x=>x!==w).map(x=>x[1]==="それほど～ない"?"それほど":x[1].replace(/^～/,"")));return {type:"choice",prompt:USAGE_SENTENCES[w[1]],label:L().vocabBlankLabel,answer,choices,term:w[1],meaning:w[3]||"",chapter:w[0]};}).filter(q=>q.choices.length===4));}
 if(category==="grammar"){
 const gs=D.grammar.filter(x=>selectedChapters.has(x[0])),out=[];
 gs.forEach(g=>{
@@ -193,7 +193,7 @@ if(!examples.length)return;
 for(const source of examples){
 const target=source.target;
 
-out.push({type:"choice",prompt:source.sentence.replace(target,"（　）"),label:L().grammarBlankLabel,answer:target,choices:choiceSet(target,gs.filter(x=>x!==g).flatMap(x=>GAP_TARGETS[x[1]]||[])),grammarName:g[1],meaning:g[2],form:g[3],example:source.sentence,chapter:g[0]});
+const choices=choiceSet(target,gs.filter(x=>x!==g).flatMap(x=>GAP_TARGETS[x[1]]||[]));if(choices.length!==4)return;out.push({type:"choice",prompt:source.sentence.replace(target,"（　）"),label:L().grammarBlankLabel,answer:target,choices,grammarName:g[1],meaning:g[2],form:g[3],example:source.sentence,chapter:g[0]});
 }
 });
 return shuffle(out);
