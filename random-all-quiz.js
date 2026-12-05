@@ -2,17 +2,17 @@
 (() => {
   const $ = id => document.getElementById(id);
   const copy = {
-    fr:{kicker:"LUCKY MIX · ぜんぶランダム",title:"Le grand mélange",lead:"Toutes les matières dans un seul défi surprise !",label:"Combien de questions ?",hint:"Un nouveau tirage à chaque partie.",start:"Lancer le défi",note:"Questions mélangées de toutes les matières"},
-    en:{kicker:"LUCKY MIX · ぜんぶランダム",title:"The big mix",lead:"Every subject in one happy surprise challenge!",label:"How many questions?",hint:"A fresh draw every time.",start:"Start the challenge",note:"Questions mixed from every subject"},
-    vi:{kicker:"LUCKY MIX · ぜんぶランダム",title:"Thử thách trộn ngẫu nhiên",lead:"Tất cả môn học trong một thử thách bất ngờ!",label:"Bạn muốn bao nhiêu câu?",hint:"Mỗi lần chơi là một lượt chọn mới.",start:"Bắt đầu thử thách",note:"Câu hỏi được trộn từ mọi môn"},
-    "zh-CN":{kicker:"LUCKY MIX · ぜんぶランダム",title:"随机大混合",lead:"所有科目合在一起，开启惊喜挑战！",label:"想做多少道题？",hint:"每次都会重新随机抽题。",start:"开始挑战",note:"题目来自所有科目"},
-    "zh-TW":{kicker:"LUCKY MIX · ぜんぶランダム",title:"隨機大混合",lead:"所有科目一起來，開啟驚喜挑戰！",label:"想做幾題？",hint:"每次都會重新隨機抽題。",start:"開始挑戰",note:"題目來自所有科目"},
-    ko:{kicker:"LUCKY MIX · ぜんぶランダム",title:"랜덤 믹스 챌린지",lead:"모든 과목을 한 번에 즐기는 깜짝 도전!",label:"몇 문제를 풀까요?",hint:"시작할 때마다 새롭게 뽑아요.",start:"도전 시작",note:"모든 과목에서 무작위 출제"},
-    es:{kicker:"LUCKY MIX · ぜんぶランダム",title:"La gran mezcla",lead:"¡Todas las materias en un reto sorpresa!",label:"¿Cuántas preguntas?",hint:"Una selección nueva cada vez.",start:"Empezar el reto",note:"Preguntas mezcladas de todas las materias"},
-    it:{kicker:"LUCKY MIX · ぜんぶランダム",title:"Il grande mix",lead:"Tutte le materie in una sfida a sorpresa!",label:"Quante domande?",hint:"Una nuova selezione ogni volta.",start:"Inizia la sfida",note:"Domande mescolate da tutte le materie"},
-    ne:{kicker:"LUCKY MIX · ぜんぶランダム",title:"र्‍यान्डम मिक्स चुनौती",lead:"सबै विषय एकै रमाइलो चुनौतीमा!",label:"कति प्रश्न चाहनुहुन्छ?",hint:"हरेक पटक नयाँ प्रश्न छनोट हुन्छ।",start:"चुनौती सुरु गर्नुहोस्",note:"सबै विषयबाट मिसाइएका प्रश्नहरू"},
-    my:{kicker:"LUCKY MIX · ぜんぶランダム",title:"ကျပန်း မစ်စ် စိန်ခေါ်မှု",lead:"ဘာသာရပ်အားလုံးကို စိန်ခေါ်မှုတစ်ခုထဲမှာ!",label:"မေးခွန်း ဘယ်နှခု?",hint:"တစ်ကြိမ်စီမှာ အသစ်ပြန်ရွေးပါတယ်။",start:"စိန်ခေါ်မှု စတင်ရန်",note:"ဘာသာရပ်အားလုံးမှ မေးခွန်းများ"},
-    be:{kicker:"LUCKY MIX · ぜんぶランダム",title:"Вялікая выпадковая сумесь",lead:"Усе прадметы ў адным сюрпрызным заданні!",label:"Колькі пытанняў?",hint:"Кожны раз — новая выбарка.",start:"Пачаць заданне",note:"Пытанні з усіх прадметаў"}
+    fr:{kicker:"LUCKY MIX · ぜんぶランダム",title:"Le grand mélange",lead:"Toutes les matières dans un seul défi surprise !",label:"Combien de questions ?",hint:"Un nouveau tirage à chaque partie.",start:"Lancer le défi",note:"Questions mélangées de toutes les matières",notEnough:"Seules {n} questions sont disponibles pour le moment.",unavailable:"Impossible de démarrer le quiz pour le moment."},
+    en:{kicker:"LUCKY MIX · ぜんぶランダム",title:"The big mix",lead:"Every subject in one happy surprise challenge!",label:"How many questions?",hint:"A fresh draw every time.",start:"Start the challenge",note:"Questions mixed from every subject",notEnough:"Only {n} questions are currently available.",unavailable:"The quiz could not be started. Please try again."},
+    vi:{kicker:"LUCKY MIX · ぜんぶランダム",title:"Thử thách trộn ngẫu nhiên",lead:"Tất cả môn học trong một thử thách bất ngờ!",label:"Bạn muốn bao nhiêu câu?",hint:"Mỗi lần chơi là một lượt chọn mới.",start:"Bắt đầu thử thách",note:"Câu hỏi được trộn từ mọi môn",notEnough:"Hiện chỉ có {n} câu hỏi khả dụng.",unavailable:"Không thể bắt đầu bài kiểm tra lúc này. Vui lòng thử lại."},
+    "zh-CN":{kicker:"LUCKY MIX · ぜんぶランダム",title:"随机大混合",lead:"所有科目合在一起，开启惊喜挑战！",label:"想做多少道题？",hint:"每次都会重新随机抽题。",start:"开始挑战",note:"题目来自所有科目",notEnough:"目前只有 {n} 道题可用。",unavailable:"暂时无法开始测验，请重试。"},
+    "zh-TW":{kicker:"LUCKY MIX · ぜんぶランダム",title:"隨機大混合",lead:"所有科目一起來，開啟驚喜挑戰！",label:"想做幾題？",hint:"每次都會重新隨機抽題。",start:"開始挑戰",note:"題目來自所有科目",notEnough:"目前只有 {n} 題可用。",unavailable:"目前無法開始測驗，請稍後再試。"},
+    ko:{kicker:"LUCKY MIX · ぜんぶランダム",title:"랜덤 믹스 챌린지",lead:"모든 과목을 한 번에 즐기는 깜짝 도전!",label:"몇 문제를 풀까요?",hint:"시작할 때마다 새롭게 뽑아요.",start:"도전 시작",note:"모든 과목에서 무작위 출제",notEnough:"현재 사용할 수 있는 문제는 {n}개뿐입니다.",unavailable:"퀴즈를 시작할 수 없습니다. 다시 시도해 주세요."},
+    es:{kicker:"LUCKY MIX · ぜんぶランダム",title:"La gran mezcla",lead:"¡Todas las materias en un reto sorpresa!",label:"¿Cuántas preguntas?",hint:"Una selección nueva cada vez.",start:"Empezar el reto",note:"Preguntas mezcladas de todas las materias",notEnough:"Por ahora solo hay {n} preguntas disponibles.",unavailable:"No se pudo iniciar el cuestionario. Inténtalo de nuevo."},
+    it:{kicker:"LUCKY MIX · ぜんぶランダム",title:"Il grande mix",lead:"Tutte le materie in una sfida a sorpresa!",label:"Quante domande?",hint:"Una nuova selezione ogni volta.",start:"Inizia la sfida",note:"Domande mescolate da tutte le materie",notEnough:"Al momento sono disponibili solo {n} domande.",unavailable:"Impossibile avviare il quiz. Riprova."},
+    ne:{kicker:"LUCKY MIX · ぜんぶランダム",title:"र्‍यान्डम मिक्स चुनौती",lead:"सबै विषय एकै रमाइलो चुनौतीमा!",label:"कति प्रश्न चाहनुहुन्छ?",hint:"हरेक पटक नयाँ प्रश्न छनोट हुन्छ।",start:"चुनौती सुरु गर्नुहोस्",note:"सबै विषयबाट मिसाइएका प्रश्नहरू",notEnough:"अहिले {n} वटा प्रश्न मात्र उपलब्ध छन्।",unavailable:"अहिले क्विज सुरु गर्न सकिएन। फेरि प्रयास गर्नुहोस्।"},
+    my:{kicker:"LUCKY MIX · ぜんぶランダム",title:"ကျပန်း မစ်စ် စိန်ခေါ်မှု",lead:"ဘာသာရပ်အားလုံးကို စိန်ခေါ်မှုတစ်ခုထဲမှာ!",label:"မေးခွန်း ဘယ်နှခု?",hint:"တစ်ကြိမ်စီမှာ အသစ်ပြန်ရွေးပါတယ်။",start:"စိန်ခေါ်မှု စတင်ရန်",note:"ဘာသာရပ်အားလုံးမှ မေးခွန်းများ",notEnough:"လက်ရှိတွင် မေးခွန်း {n} ခုသာ ရရှိနိုင်ပါသည်။",unavailable:"မေးခွန်းဖြေဆိုမှုကို စတင်၍မရပါ။ ထပ်မံကြိုးစားပါ။"},
+    be:{kicker:"LUCKY MIX · ぜんぶランダム",title:"Вялікая выпадковая сумесь",lead:"Усе прадметы ў адным сюрпрызным заданні!",label:"Колькі пытанняў?",hint:"Кожны раз — новая выбарка.",start:"Пачаць заданне",note:"Пытанні з усіх прадметаў",notEnough:"Зараз даступна толькі {n} пытанняў.",unavailable:"Не ўдалося пачаць тэст. Паспрабуй яшчэ раз."}
   };
   let count = 30;
   const shuffle = list => {
@@ -104,11 +104,11 @@
   }
   function start(){
     const all=collectQuestions();
-    if(all.length<count){alert("現在利用できる問題は"+all.length+"問です。");return;}
+    if(all.length<count){alert(tr().notEnough.replace("{n}",String(all.length)));return;}
     const chosen=shuffle(all).slice(0,count);
     const bank={questions:chosen,_randomAll:true};
     window.ACTIVE_QUIZ_DATA=bank;
-    if(typeof window.startSession!=="function"){alert("クイズを開始できませんでした。");return;}
+    if(typeof window.startSession!=="function"){alert(tr().unavailable);return;}
     window.startSession("random-all",chosen.map((_,i)=>i),count);
   }
   $("random-all-counts")?.addEventListener("click",event=>{
