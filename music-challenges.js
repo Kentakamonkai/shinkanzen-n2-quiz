@@ -62,6 +62,8 @@
     body.append(make("p", "music-challenge-lyric", song.line));
     const choices = make("div", "music-challenge-choices");
     const feedback = make("p", "music-challenge-feedback");
+    feedback.setAttribute("role", "status");
+    feedback.setAttribute("aria-live", "polite");
     feedback.hidden = true;
     song.options.forEach(option => {
       const button = make("button", "music-challenge-choice", option);
