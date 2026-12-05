@@ -1,6 +1,6 @@
 # KOToba-01 — Correction structurelle de 文法N2 supplémentaire
 
-**Statut :** correctif implémenté sur la branche de phase 2 ; validation CI en cours.  
+**Statut :** correctif structurel fusionné dans `main` ; la migration canonique associée est documentée dans [KOTOBA-01-N2-EXTRA-MIGRATION.md](KOTOBA-01-N2-EXTRA-MIGRATION.md).  
 **Portée :** alignement des 240 questions générées avec les dictionnaires de traduction des huit chapitres.
 
 ## Cause racine
@@ -27,7 +27,7 @@ Le test vérifie pour chaque question que :
 4. hors les trois corrections manuelles documentées, l'objet de traductions chargé est identique à l'entrée du dictionnaire associée à cet ID ;
 5. les trois corrections manuelles sont appliquées aux IDs corrigés.
 
-La régression dédiée N2 et le jeu de tests unitaires complet ont réussi sur le commit `2f41636`. L'audit navigateur était encore en cours au moment de la rédaction.
+La régression dédiée N2 et le jeu de tests unitaires complet ont réussi sur le commit `2f41636`. Le code actuellement sur `main` génère les IDs `001` à `240` et expose 240 entrées avec 11 traductions non vides chacune. Le test de migration canonique dédié vérifie aussi la reproduction de l'artefact.
 
 ## Limite
 
