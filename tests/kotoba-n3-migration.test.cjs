@@ -46,6 +46,8 @@ test("canonical N3 IDs, choice IDs and answer references are stable and valid", 
     assert.equal(new Set(choiceIds).size, choiceIds.length);
     assert.ok(choiceIds.includes(record.answer.choiceId), "answer does not reference a choice: " + record.id);
     assert.equal(record.module, "文法N3");
+    assert.ok(!/[A-Z]/.test(record.id), "canonical ID must satisfy lowercase schema pattern");
+    assert.ok(record.provenance.sourceId, "legacy source ID must remain traceable");
     assert.equal(record.status, "draft");
   }
 });
