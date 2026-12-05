@@ -104,7 +104,7 @@ test("KOT-VERIFY-002 N2 extra: runtime IDs are shifted by one, causing cross-que
       if (JSON.stringify(q.translations) !== JSON.stringify(expected)) mismatches.push(q.id);
     });
   }
-  assert.equal(mismatches.length, 237, "unexpected number of runtime question/translation mismatches");
+  assert.equal(mismatches.length, 237, "unexpected number of runtime question/translation mismatches");\n  const nonEmptyMismatches = mismatches.filter(id => !missing.includes(id));\n  assert.equal(nonEmptyMismatches.length, 230, "non-empty cross-question translation count");
   assert.deepEqual(missing.sort(), [
     "n2-extra-01-031","n2-extra-02-061","n2-extra-03-091",
     "n2-extra-05-151","n2-extra-06-181","n2-extra-07-211","n2-extra-08-241"
@@ -233,7 +233,7 @@ test("KOT-VERIFY-005 vocabulary: exhaustive definition resolution covers 605/606
     assert.deepEqual(missing.sort(), ["w3d3_001"], lang + " fallback IDs");
     assert.equal(byTerm + byHint, 605, lang + " localized definitions");
   }
-  assert.equal(fallbackByLocale.fr[0], "w3d3_001");
+  console.log("[KOT-VERIFY] vocabulary definitions by locale", JSON.stringify(fallbackByLocale));\n  assert.deepEqual(fallbackByLocale.fr.missing, ["w3d3_001"]);
 });
 
 test("KOT-VERIFY-006 kanji: all 773 rows are inventoried; Step 2 has no translations or permanent IDs", () => {
