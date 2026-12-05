@@ -105,3 +105,27 @@ test("rejects published records without any verified translation", () => {
   delete record.translations.fr.provenance;
   assert.ok(validateQuestionRecord(record).length > 0);
 });
+
+
+test("validates theme-betsu category-specific metadata", () => {
+  const record = {
+    schemaVersion: 1,
+    id: "theme-kanji-ch1-example",
+    module: "テーマ別",
+    category: "kanji",
+    themeCategory: "kanji",
+    chapter: 1,
+    kind: "text",
+    source: { language: "ja", prompt: "始める" },
+    choices: [],
+    answer: { text: "はじめる" },
+    status: "draft",
+    translations: {},
+    word: "始める",
+    reading: "はじめる",
+    group: "A"
+  };
+  assert.deepEqual(validateQuestionRecord(record), []);
+  record.group = "C";
+  assert.ok(validateQuestionRecord(record).some(error => error.path === "$.group"));
+});
