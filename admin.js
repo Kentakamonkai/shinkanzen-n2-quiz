@@ -134,7 +134,9 @@ const ADMIN_COPY={
     "streamId": "ID luồng",
     "measurementId": "ID đo lường",
     "unavailable": "không khả dụng",
-    "version": "Phiên bản"
+    "version": "Phiên bản",
+    "resultsCategory": "KẾT QUẢ",
+    "weakCategory": "ĐIỂM YẾU"
   },
   "zh-CN": {
     "adminEyebrow": "管理后台",
@@ -266,7 +268,9 @@ const ADMIN_COPY={
     "streamId": "数据流 ID",
     "measurementId": "衡量 ID",
     "unavailable": "不可用",
-    "version": "版本"
+    "version": "版本",
+    "resultsCategory": "结果",
+    "weakCategory": "薄弱点"
   },
   "zh-TW": {
     "adminEyebrow": "管理後台",
@@ -398,7 +402,9 @@ const ADMIN_COPY={
     "streamId": "資料串流 ID",
     "measurementId": "評估 ID",
     "unavailable": "無法使用",
-    "version": "版本"
+    "version": "版本",
+    "resultsCategory": "結果",
+    "weakCategory": "弱點"
   },
   "ko": {
     "adminEyebrow": "관리",
@@ -530,7 +536,9 @@ const ADMIN_COPY={
     "streamId": "스트림 ID",
     "measurementId": "측정 ID",
     "unavailable": "사용할 수 없음",
-    "version": "버전"
+    "version": "버전",
+    "resultsCategory": "결과",
+    "weakCategory": "취약점"
   },
   "es": {
     "adminEyebrow": "ADMINISTRACIÓN",
@@ -662,7 +670,9 @@ const ADMIN_COPY={
     "streamId": "ID del flujo",
     "measurementId": "ID de medición",
     "unavailable": "no disponible",
-    "version": "Versión"
+    "version": "Versión",
+    "resultsCategory": "RESULTADOS",
+    "weakCategory": "PUNTOS DÉBILES"
   },
   "it": {
     "adminEyebrow": "AMMINISTRAZIONE",
@@ -794,7 +804,9 @@ const ADMIN_COPY={
     "streamId": "ID del flusso",
     "measurementId": "ID di misurazione",
     "unavailable": "non disponibile",
-    "version": "Versione"
+    "version": "Versione",
+    "resultsCategory": "RISULTATI",
+    "weakCategory": "PUNTI DEBOLI"
   },
   "ne": {
     "adminEyebrow": "प्रशासन",
@@ -926,7 +938,9 @@ const ADMIN_COPY={
     "streamId": "स्ट्रिम ID",
     "measurementId": "मापन ID",
     "unavailable": "उपलब्ध छैन",
-    "version": "संस्करण"
+    "version": "संस्करण",
+    "resultsCategory": "नतिजा",
+    "weakCategory": "कमजोर पक्ष"
   },
   "my": {
     "adminEyebrow": "စီမံခန့်ခွဲမှု",
@@ -1058,7 +1072,9 @@ const ADMIN_COPY={
     "streamId": "စီးကြောင်း ID",
     "measurementId": "တိုင်းတာမှု ID",
     "unavailable": "မရနိုင်ပါ",
-    "version": "ဗားရှင်း"
+    "version": "ဗားရှင်း",
+    "resultsCategory": "ရလဒ်များ",
+    "weakCategory": "အားနည်းချက်များ"
   },
   "fr": {
     "adminEyebrow": "ADMINISTRATION",
@@ -1190,7 +1206,9 @@ const ADMIN_COPY={
     "streamId": "ID du flux",
     "measurementId": "ID de mesure",
     "unavailable": "indisponible",
-    "version": "Version"
+    "version": "Version",
+    "resultsCategory": "RÉSULTATS",
+    "weakCategory": "POINTS FAIBLES"
   },
   "en": {
     "adminEyebrow": "ADMINISTRATION",
@@ -1322,7 +1340,9 @@ const ADMIN_COPY={
     "streamId": "Stream ID",
     "measurementId": "Measurement ID",
     "unavailable": "unavailable",
-    "version": "Version"
+    "version": "Version",
+    "resultsCategory": "RESULTS",
+    "weakCategory": "WEAK POINTS"
   },
   "be": {
     "adminEyebrow": "АДМІНІСТРАВАННЕ",
@@ -1454,7 +1474,9 @@ const ADMIN_COPY={
     "streamId": "ID патоку",
     "measurementId": "ID вымярэння",
     "unavailable": "недаступна",
-    "version": "Версія"
+    "version": "Версія",
+    "resultsCategory": "ВЫНІКІ",
+    "weakCategory": "СЛАБЫЯ МЕСЦЫ"
   }
 };
 const ADMIN_LOCALES={"vi":"vi-VN","zh-CN":"zh-CN","zh-TW":"zh-TW","ko":"ko-KR","es":"es-ES","it":"it-IT","ne":"ne-NP","my":"my-MM","fr":"fr-FR","en":"en-US","be":"be-BY"};
