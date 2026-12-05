@@ -1,0 +1,73 @@
+"use strict";
+
+const { LOCALES } = require("./kotoba-question-validator.cjs");
+
+function isObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function adaptLegacyQuestion(question, options = {}) {
+  if (!isObject(question)) throw new TypeError("Legacy question must be an object");
+  const id = typeof question.id === "string" ? question.id.trim() : "";
+  if (!id) throw new TypeError("Legacy question must have a stable ID");
+  if (typeof question.prompt !== "string" || !question.prompt.trim()) throw new TypeError("Legacy question must have a Japanese prompt");
+  if (!Array.isArray(question.choices) || question.choices.length < 2) throw new TypeError("Legacy choice question must have at least two choices");
+  const answerIndex = question.answer;
+  if (!Number.isInteger(answerIndex) || answerIndex < 0 || answerIndex >= question.choices.length) {
+    throw new RangeError("Legacy answer index does not reference a choice");
+  }
+  if (question.translations !== undefined && !isObject(question.translations)) {
+    throw new TypeError("Legacy translations must be a locale-keyed object");
+  }
+
+  const choices = question.choices.map((text, index) => {
+    if (typeof text !== "string" || !text.trim()) throw new TypeError("Legacy choices must be non-empty strings");
+    return { id: id + ":choice:" + String(index + 1).padStart(2, "0"), text };
+  });
+  const translations = {};
+  for (const [locale, value] of Object.entries(question.translations || {})) {
+    if (!LOCALES.includes(locale)) throw new TypeError("Unsupported translation locale: " + locale);
+    if (typeof value !== "string" || !value.trim()) continue;
+    translations[locale] = {
+      prompt: value,
+      status: "needs_review",
+      provenance: {
+        source: options.sourceFile || "legacy import",
+        notes: "Imported without linguistic verification; review against the Japanese source before publication."
+      }
+    };
+  }
+
+  const record = {
+    schemaVersion: 1,
+    id,
+    module: options.module || "文法N2",
+    kind: "choice",
+    source: { language: "ja", prompt: question.prompt },
+    choices,
+    answer: { choiceId: choices[answerIndex].id },
+    status: "draft",
+    provenance: {
+      sourceFile: options.sourceFile || "legacy data",
+      sourceId: id,
+      notes: "Adapted from a legacy runtime question; not yet approved for canonical publication."
+    },
+    translations
+  };
+  if (question.grammar) record.category = String(question.grammar);
+  if (Number.isInteger(question.ch) && question.ch > 0) record.chapter = question.ch;
+  return record;
+}
+
+function adaptLegacyCollection(questions, options = {}) {
+  if (!Array.isArray(questions)) throw new TypeError("Legacy question collection must be an array");
+  const seen = new Set();
+  return questions.map(question => {
+    const record = adaptLegacyQuestion(question, options);
+    if (seen.has(record.id)) throw new TypeError("Duplicate legacy question ID: " + record.id);
+    seen.add(record.id);
+    return record;
+  });
+}
+
+module.exports = { adaptLegacyQuestion, adaptLegacyCollection };
