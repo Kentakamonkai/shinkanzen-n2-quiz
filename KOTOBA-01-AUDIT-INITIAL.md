@@ -315,6 +315,19 @@ Lecture de `n2-extra-questions.js`, `n2-extra-question-corrections.js` et `tests
 **Limite :** ce test apporte une bonne preuve de présence et d'association par ID pour les 240 questions supplémentaires. Il ne valide pas linguistiquement les 2 640 traductions question × langue ; seules quelques corrections ciblées font l'objet d'assertions sémantiques. Le test n'a pas été exécuté manuellement pendant cette session.
 
 
+
+## 2.15 Résultats CI observés pendant l'audit
+
+Sur le commit `d120c4fa79bc15b7db6075f27f5ae5012c8ec7dd` de la PR #86 :
+
+- Le job `quality-gate` a terminé avec succès l'étape **Run syntax and unit regression checks**.
+- Au moment du contrôle, l'installation de Chromium était encore en cours ; les étapes de navigateur et d'audit responsive n'avaient pas commencé.
+- Le workflow `browser-audit` avait également terminé la préparation initiale et était en cours d'installation de Chromium ; l'audit navigateur restait en attente.
+- Aucun résultat de statut combiné n'était encore publié.
+
+**Portée :** la réussite de l'étape syntaxe/tests unitaires est une preuve CI positive. Elle ne signifie pas que l'audit visuel/fonctionnel complet est terminé. Aucun test n'a été lancé manuellement dans l'environnement de cette session.
+
+
 ## 3. Tests existants et limites observées
 
 - `tests/n2-localization.test.cjs` : contrôle la couverture structurelle des 240 questions supplémentaires dans 11 langues, les 200 entrées de chaque tableau N2 de base, et quelques exemples ciblés.
