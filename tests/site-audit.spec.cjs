@@ -1014,13 +1014,14 @@ test("admin subpages provide return navigation and a searchable complete changel
 
   await page.locator('[data-admin-open="changelog"]').click();
   await expect(page.locator("#admin-section-changelog")).toBeVisible();
-  await expect(page.locator("#admin-changelog-count")).toHaveText("60 / 60 mises à jour documentées");
-  await expect(page.locator("#admin-changelog-list .admin-changelog-entry")).toHaveCount(60);
-  await expect(page.locator('#admin-changelog-list a[href$="/pull/61"]')).toHaveCount(1);
-  await expect(page.locator("#admin-changelog-list")).toContainText("Redesign N2 quiz with mobile-first learning dashboard");
-  await page.locator("#admin-changelog-search").fill("Survival");
-  await expect(page.locator("#admin-changelog-list")).toContainText("Survival");
-  await expect(page.locator("#admin-changelog-list .admin-changelog-entry")).toHaveCount(2);
+  await expect(page.locator("#admin-changelog-count")).toHaveText("22 / 22 notes de version");
+  await expect(page.locator("#admin-changelog-list .admin-changelog-entry")).toHaveCount(22);
+  await expect(page.locator("#admin-changelog-list")).toContainText("Bienvenue dans ton espace de révision");
+  await expect(page.locator('#admin-changelog-list a[href*="/pull/"]')).toHaveCount(0);
+  await expect(page.locator("#admin-changelog-list")).not.toContainText("workflow");
+  await page.locator("#admin-changelog-search").fill("plus de 600 questions");
+  await expect(page.locator("#admin-changelog-list")).toContainText("plus de 600 questions");
+  await expect(page.locator("#admin-changelog-list .admin-changelog-entry")).toHaveCount(1);
   await page.locator("#admin-section-changelog [data-admin-back]").click();
   await expect(page.locator("#admin-home-view")).toBeVisible();
 

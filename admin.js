@@ -62,9 +62,9 @@ const ADMIN_COPY={
     "analyticsHelp": "Google Analytics 4 · thống kê truy cập trang ôn tập.",
     "openAnalytics": "Mở Google Analytics",
     "analyticsNote": "Trang web gửi sự kiện đến luồng Kimatsu. Số liệu chi tiết (khách truy cập, phiên, trang, quốc gia, thiết bị...) có thể xem trong Google Analytics; chúng không được mô phỏng ở đây.",
-    "historyLead": "Tất cả thay đổi được ghi nhận kể từ khi tạo bảng điều khiển tùy chỉnh.",
+    "historyLead": "Các điểm mới và thay đổi quan trọng của trang web, được trình bày dưới dạng ghi chú phiên bản.",
     "historySearch": "Tìm tính năng hoặc bản sửa lỗi…",
-    "historyNote": "Lịch sử dựa trên yêu cầu và pull request đã hợp nhất trong kho GitHub. Các yêu cầu bị hủy hoặc thay thế không được tính là bản cập nhật đã phát hành.",
+    "historyNote": "Phần này tóm tắt các tính năng và cải tiến đã được đưa lên trang web.",
     "noActivity": "Không có hoạt động kể từ ngày 29 tháng 11.",
     "noSubject": "Chưa có thống kê theo môn học.",
     "noWeak": "Chưa ghi nhận lỗi chung.",
@@ -197,9 +197,9 @@ const ADMIN_COPY={
     "analyticsHelp": "Google Analytics 4 · 复习网站访问统计。",
     "openAnalytics": "打开 Google Analytics",
     "analyticsNote": "网站会向 Kimatsu 数据流发送事件。详细指标（访客、会话、页面、国家、设备等）请在 Google Analytics 中查看；此处不会模拟这些数据。",
-    "historyLead": "自定义仪表板创建以来记录的所有更新。",
+    "historyLead": "以版本说明的形式展示网站的重要新功能与改进。",
     "historySearch": "搜索功能或修复…",
-    "historyNote": "历史记录依据 GitHub 仓库中已合并的请求和拉取请求。已放弃或被替代的请求不计为已发布更新。",
+    "historyNote": "这里汇总了已在网站上线的功能与改进。",
     "noActivity": "自 11 月 29 日以来没有活动。",
     "noSubject": "暂无科目统计。",
     "noWeak": "尚未记录集体错题。",
@@ -332,9 +332,9 @@ const ADMIN_COPY={
     "analyticsHelp": "Google Analytics 4 · 複習網站流量統計。",
     "openAnalytics": "開啟 Google Analytics",
     "analyticsNote": "網站會將事件傳送至 Kimatsu 資料串流。詳細指標（訪客、工作階段、頁面、國家、裝置等）請至 Google Analytics 查看；此處不會模擬這些資料。",
-    "historyLead": "自訂儀表板建立以來記錄的所有更新。",
+    "historyLead": "以版本說明的形式呈現網站的重要新功能與改進。",
     "historySearch": "搜尋功能或修正…",
-    "historyNote": "歷史紀錄依據 GitHub 儲存庫中已合併的需求與 PR。已放棄或被取代的需求不列為已發布更新。",
+    "historyNote": "這裡整理了已在網站上線的功能與改進。",
     "noActivity": "自 11 月 29 日以來沒有活動。",
     "noSubject": "尚無科目統計。",
     "noWeak": "尚未記錄集體錯題。",
@@ -467,9 +467,9 @@ const ADMIN_COPY={
     "analyticsHelp": "Google Analytics 4 · 복습 사이트 방문 통계.",
     "openAnalytics": "Google Analytics 열기",
     "analyticsNote": "사이트는 Kimatsu 스트림으로 이벤트를 전송합니다. 방문자, 세션, 페이지, 국가, 기기 등의 상세 지표는 Google Analytics에서 확인할 수 있으며 여기서는 시뮬레이션하지 않습니다.",
-    "historyLead": "사용자 지정 대시보드 생성 이후 기록된 모든 변경 사항.",
+    "historyLead": "사이트의 주요 새 기능과 개선 사항을 버전 노트 형식으로 소개합니다.",
     "historySearch": "기능 또는 수정 사항 검색…",
-    "historyNote": "기록은 GitHub 저장소에 병합된 요청과 PR을 기준으로 합니다. 취소되거나 대체된 요청은 배포된 업데이트로 계산하지 않습니다.",
+    "historyNote": "이 페이지에는 사이트에 적용된 기능과 개선 사항이 요약되어 있습니다.",
     "noActivity": "11월 29일 이후 활동이 없습니다.",
     "noSubject": "과목별 통계가 없습니다.",
     "noWeak": "공동 오답이 기록되지 않았습니다.",
@@ -602,9 +602,9 @@ const ADMIN_COPY={
     "analyticsHelp": "Google Analytics 4 · estadísticas de visitas al sitio de estudio.",
     "openAnalytics": "Abrir Google Analytics",
     "analyticsNote": "El sitio envía eventos al flujo Kimatsu. Las métricas detalladas (visitantes, sesiones, páginas, países, dispositivos, etc.) se consultan en Google Analytics; aquí no se simulan.",
-    "historyLead": "Todos los cambios documentados desde la creación del panel personalizado.",
+    "historyLead": "Las principales novedades y mejoras del sitio, presentadas como notas de versión.",
     "historySearch": "Buscar una función o una corrección…",
-    "historyNote": "El historial se basa en solicitudes y pull requests fusionadas en GitHub. Las solicitudes abandonadas o sustituidas no cuentan como actualizaciones publicadas.",
+    "historyNote": "Aquí se resumen las funciones y mejoras que ya están disponibles en el sitio.",
     "noActivity": "No hay actividad desde el 29 de noviembre.",
     "noSubject": "No hay estadísticas por materia.",
     "noWeak": "No hay errores colectivos registrados.",
@@ -737,9 +737,9 @@ const ADMIN_COPY={
     "analyticsHelp": "Google Analytics 4 · statistiche di accesso al sito di ripasso.",
     "openAnalytics": "Apri Google Analytics",
     "analyticsNote": "Il sito invia eventi al flusso Kimatsu. Le metriche dettagliate (visitatori, sessioni, pagine, paesi, dispositivi, ecc.) sono consultabili in Google Analytics e non vengono simulate qui.",
-    "historyLead": "Tutte le modifiche documentate dalla creazione della dashboard personalizzata.",
+    "historyLead": "Le principali novità e i miglioramenti del sito, presentati come note di rilascio.",
     "historySearch": "Cerca una funzione o una correzione…",
-    "historyNote": "La cronologia si basa su richieste e pull request unite nel repository GitHub. Le richieste abbandonate o sostituite non sono considerate aggiornamenti pubblicati.",
+    "historyNote": "Qui sono riassunte le funzionalità e i miglioramenti già disponibili sul sito.",
     "noActivity": "Nessuna attività dal 29 novembre.",
     "noSubject": "Nessuna statistica per materia.",
     "noWeak": "Nessun errore collettivo registrato.",
@@ -872,9 +872,9 @@ const ADMIN_COPY={
     "analyticsHelp": "Google Analytics 4 · पुनरावृत्ति साइट भ्रमण तथ्याङ्क।",
     "openAnalytics": "Google Analytics खोल्नुहोस्",
     "analyticsNote": "साइटले Kimatsu स्ट्रिममा घटना पठाउँछ। विस्तृत मेट्रिकहरू (आगन्तुक, सत्र, पृष्ठ, देश, उपकरण आदि) Google Analytics मा हेर्न सकिन्छ; यहाँ नक्कल गरिँदैन।",
-    "historyLead": "अनुकूलित ड्यासबोर्ड बनेदेखि अभिलेख गरिएका सबै परिवर्तनहरू।",
+    "historyLead": "वेबसाइटका मुख्य नयाँ सुविधा र सुधारहरू रिलिज नोटका रूपमा प्रस्तुत गरिएका छन्।",
     "historySearch": "सुविधा वा सुधार खोज्नुहोस्…",
-    "historyNote": "इतिहास GitHub भण्डारमा मर्ज गरिएका अनुरोध र pull request मा आधारित छ। रद्द वा प्रतिस्थापन गरिएका अनुरोधहरू प्रकाशित अपडेट मानिँदैनन्।",
+    "historyNote": "यसमा वेबसाइटमा उपलब्ध गराइएका सुविधा र सुधारहरूको सारांश छ।",
     "noActivity": "नोभेम्बर २९ देखि कुनै गतिविधि छैन।",
     "noSubject": "विषयअनुसार तथ्याङ्क उपलब्ध छैन।",
     "noWeak": "सामूहिक गल्ती रेकर्ड गरिएको छैन।",
@@ -1007,9 +1007,9 @@ const ADMIN_COPY={
     "analyticsHelp": "Google Analytics 4 · ပြန်လည်လေ့လာရေးဆိုက် လာရောက်မှုစာရင်း။",
     "openAnalytics": "Google Analytics ဖွင့်ရန်",
     "analyticsNote": "ဝဘ်ဆိုက်သည် Kimatsu စီးကြောင်းသို့ ဖြစ်ရပ်များပေးပို့သည်။ အသေးစိတ်ကိန်းဂဏန်းများကို Google Analytics တွင်ကြည့်နိုင်ပြီး ဤနေရာတွင် အတုဖန်တီးမထားပါ။",
-    "historyLead": "စိတ်ကြိုက်ဒက်ရှ်ဘုတ် ဖန်တီးပြီးကတည်းက မှတ်တမ်းတင်ထားသော ပြောင်းလဲမှုအားလုံး။",
+    "historyLead": "ဝဘ်ဆိုက်၏ အရေးကြီးသော လုပ်ဆောင်ချက်အသစ်များနှင့် တိုးတက်မှုများကို ဗားရှင်းမှတ်တမ်းအဖြစ် ဖော်ပြထားသည်။",
     "historySearch": "လုပ်ဆောင်ချက် သို့မဟုတ် ပြင်ဆင်ချက် ရှာရန်…",
-    "historyNote": "မှတ်တမ်းသည် GitHub repository တွင် ပေါင်းစည်းထားသော တောင်းဆိုမှုများနှင့် pull request များကို အခြေခံသည်။ စွန့်လွှတ်ထားသော သို့မဟုတ် အစားထိုးထားသော တောင်းဆိုမှုများကို ထုတ်ဝေပြီးသော အပ်ဒိတ်ဟု မတွက်ပါ။",
+    "historyNote": "ဤနေရာတွင် ဝဘ်ဆိုက်တွင် အသုံးပြုနိုင်ပြီဖြစ်သော လုပ်ဆောင်ချက်များနှင့် တိုးတက်မှုများကို အကျဉ်းချုပ်ထားသည်။",
     "noActivity": "နိုဝင်ဘာ ၂၉ ရက်မှစ၍ လုပ်ဆောင်ချက်မရှိပါ။",
     "noSubject": "ဘာသာရပ်အလိုက် စာရင်းအင်းမရှိပါ။",
     "noWeak": "စုပေါင်းအမှားများ မှတ်တမ်းမရှိပါ။",
@@ -1142,9 +1142,9 @@ const ADMIN_COPY={
     "analyticsHelp": "Google Analytics 4 · statistiques de fréquentation du site de révision.",
     "openAnalytics": "Ouvrir Google Analytics",
     "analyticsNote": "Le site envoie ses événements au flux Kimatsu. Les métriques détaillées (visiteurs, sessions, pages consultées, pays, appareils, etc.) restent consultables dans Google Analytics ; elles ne sont pas simulées ici.",
-    "historyLead": "Toutes les évolutions documentées depuis la création du tableau de bord personnalisé.",
+    "historyLead": "Les nouveautés et améliorations importantes du site, présentées sous forme de notes de version.",
     "historySearch": "Rechercher une fonctionnalité ou une correction…",
-    "historyNote": "L'historique est établi à partir des demandes et des pull requests fusionnées dans le dépôt GitHub. Les demandes abandonnées ou remplacées ne sont pas comptées comme des mises à jour publiées.",
+    "historyNote": "Cette page résume les fonctionnalités et améliorations désormais disponibles sur le site.",
     "noActivity": "Aucune activité disponible depuis le 29 novembre.",
     "noSubject": "Aucune statistique par matière.",
     "noWeak": "Aucune erreur collective enregistrée.",
@@ -1277,9 +1277,9 @@ const ADMIN_COPY={
     "analyticsHelp": "Google Analytics 4 · study site traffic statistics.",
     "openAnalytics": "Open Google Analytics",
     "analyticsNote": "The site sends events to the Kimatsu stream. Detailed metrics (visitors, sessions, pages, countries, devices, etc.) remain available in Google Analytics; they are not simulated here.",
-    "historyLead": "All documented changes since the custom dashboard was created.",
+    "historyLead": "The site's key new features and improvements, presented as release notes.",
     "historySearch": "Search for a feature or a fix…",
-    "historyNote": "History is based on requests and pull requests merged into the GitHub repository. Abandoned or superseded requests are not counted as released updates.",
+    "historyNote": "This page summarizes the features and improvements now available on the site.",
     "noActivity": "No activity available since November 29.",
     "noSubject": "No subject statistics available.",
     "noWeak": "No collective mistakes recorded.",
@@ -1412,9 +1412,9 @@ const ADMIN_COPY={
     "analyticsHelp": "Google Analytics 4 · статыстыка наведвання сайта для паўтарэння.",
     "openAnalytics": "Адкрыць Google Analytics",
     "analyticsNote": "Сайт адпраўляе падзеі ў паток Kimatsu. Падрабязныя паказчыкі (наведвальнікі, сеансы, старонкі, краіны, прылады і г.д.) даступныя ў Google Analytics; тут яны не мадэлююцца.",
-    "historyLead": "Усе задакументаваныя змены з моманту стварэння карыстальніцкай панэлі.",
+    "historyLead": "Асноўныя новыя магчымасці і паляпшэнні сайта ў выглядзе нататак да выпуску.",
     "historySearch": "Пошук функцыі або выпраўлення…",
-    "historyNote": "Гісторыя заснавана на запытах і pull request, аб'яднаных у рэпазіторыі GitHub. Адхіленыя або замененыя запыты не лічацца апублікаванымі абнаўленнямі.",
+    "historyNote": "На гэтай старонцы сабраны асноўныя функцыі і паляпшэнні, даступныя на сайце.",
     "noActivity": "З 29 лістапада актыўнасці няма.",
     "noSubject": "Статыстыка па прадметах адсутнічае.",
     "noWeak": "Агульныя памылкі не зафіксаваныя.",
@@ -1492,7 +1492,7 @@ const ADMIN_COPY={
 };
 const ADMIN_LOCALES={"vi":"vi-VN","zh-CN":"zh-CN","zh-TW":"zh-TW","ko":"ko-KR","es":"es-ES","it":"it-IT","ne":"ne-NP","my":"my-MM","fr":"fr-FR","en":"en-US","be":"be-BY"};
 function adminLang(){try{const code=localStorage.getItem("shinkanzenN2Language")||"fr";return ADMIN_COPY[code]?code:"fr";}catch(e){return "fr";}}
-const ADMIN_EXTRA_COPY={"vi":{"historyCount":"bản cập nhật được ghi lại","historyEmpty":"Không có bản cập nhật nào phù hợp với tìm kiếm này.","currentVersion":"Phiên bản hiện tại","mergedUpdate":"Bản cập nhật đã hợp nhất","pullRequest":"Pull request","prototype":"BẢN THỬ NGHIỆM","keep":"Lưu lại","kept":"Đã lưu","countdown":"ĐẾM NGƯỢC","independentAccess":"TRUY CẬP ĐỘC LẬP","profile":"Hồ sơ","stats":"Thống kê","sessions":"Phiên học","errors":"Lỗi","level":"CẤP ĐỘ","exp":"KINH NGHIỆM","rank":"HẠNG","playerId":"MÃ NGƯỜI CHƠI"},"zh-CN":{"historyCount":"条已记录的更新","historyEmpty":"没有符合此搜索条件的更新。","currentVersion":"当前版本","mergedUpdate":"已合并的更新","pullRequest":"拉取请求","prototype":"原型","keep":"收藏","kept":"已收藏","countdown":"倒计时","independentAccess":"独立访问","profile":"个人资料","stats":"统计","sessions":"学习记录","errors":"错误","level":"等级","exp":"经验值","rank":"排名","playerId":"玩家编号"},"zh-TW":{"historyCount":"項已記錄的更新","historyEmpty":"沒有符合此搜尋條件的更新。","currentVersion":"目前版本","mergedUpdate":"已合併的更新","pullRequest":"提取要求","prototype":"原型","keep":"收藏","kept":"已收藏","countdown":"倒數計時","independentAccess":"獨立存取","profile":"個人資料","stats":"統計","sessions":"學習紀錄","errors":"錯誤","level":"等級","exp":"經驗值","rank":"排名","playerId":"玩家編號"},"ko":{"historyCount":"개의 업데이트 기록","historyEmpty":"검색 조건에 맞는 업데이트가 없습니다.","currentVersion":"현재 버전","mergedUpdate":"병합된 업데이트","pullRequest":"풀 리퀘스트","prototype":"프로토타입","keep":"저장","kept":"저장됨","countdown":"카운트다운","independentAccess":"독립 접근","profile":"프로필","stats":"통계","sessions":"학습 세션","errors":"오류","level":"레벨","exp":"경험치","rank":"등급","playerId":"플레이어 ID"},"es":{"historyCount":"actualizaciones documentadas","historyEmpty":"No hay actualizaciones que coincidan con la búsqueda.","currentVersion":"Versión actual","mergedUpdate":"Actualización fusionada","pullRequest":"Pull request","prototype":"PROTOTIPO","keep":"Guardar","kept":"Guardada","countdown":"CUENTA ATRÁS","independentAccess":"ACCESO INDEPENDIENTE","profile":"Perfil","stats":"Estadísticas","sessions":"Sesiones","errors":"Errores","level":"NIVEL","exp":"EXP","rank":"RANGO","playerId":"ID DE JUGADOR"},"it":{"historyCount":"aggiornamenti documentati","historyEmpty":"Nessun aggiornamento corrisponde alla ricerca.","currentVersion":"Versione attuale","mergedUpdate":"Aggiornamento unito","pullRequest":"Pull request","prototype":"PROTOTIPO","keep":"Salva","kept":"Salvata","countdown":"CONTO ALLA ROVESCIA","independentAccess":"ACCESSO INDIPENDENTE","profile":"Profilo","stats":"Statistiche","sessions":"Sessioni","errors":"Errori","level":"LIVELLO","exp":"EXP","rank":"GRADO","playerId":"ID GIOCATORE"},"ne":{"historyCount":"अभिलेखित अद्यावधिकहरू","historyEmpty":"यस खोजसँग मिल्ने कुनै अद्यावधिक छैन।","currentVersion":"हालको संस्करण","mergedUpdate":"मर्ज गरिएको अद्यावधिक","pullRequest":"पुल अनुरोध","prototype":"प्रोटोटाइप","keep":"सुरक्षित गर्नुहोस्","kept":"सुरक्षित गरियो","countdown":"उल्टो गन्ती","independentAccess":"स्वतन्त्र पहुँच","profile":"प्रोफाइल","stats":"तथ्याङ्क","sessions":"अध्ययन सत्र","errors":"त्रुटिहरू","level":"स्तर","exp":"अनुभव","rank":"श्रेणी","playerId":"खेलाडी ID"},"my":{"historyCount":"ခု မှတ်တမ်းတင်ထားသော အပ်ဒိတ်များ","historyEmpty":"ဤရှာဖွေမှုနှင့် ကိုက်ညီသော အပ်ဒိတ်မရှိပါ။","currentVersion":"လက်ရှိဗားရှင်း","mergedUpdate":"ပေါင်းစည်းပြီးသော အပ်ဒိတ်","pullRequest":"Pull request","prototype":"နမူနာပုံစံ","keep":"သိမ်းရန်","kept":"သိမ်းပြီး","countdown":"အချိန်နောက်ပြန်ရေတွက်ခြင်း","independentAccess":"သီးခြားဝင်ရောက်ခွင့်","profile":"ပရိုဖိုင်","stats":"စာရင်းအင်း","sessions":"လေ့လာမှုအစီအစဉ်များ","errors":"အမှားများ","level":"အဆင့်","exp":"အတွေ့အကြုံ","rank":"အဆင့်သတ်မှတ်ချက်","playerId":"ကစားသမား ID"},"fr":{"historyCount":"mises à jour documentées","historyEmpty":"Aucune mise à jour ne correspond à cette recherche.","currentVersion":"Version actuelle","mergedUpdate":"Mise à jour fusionnée","pullRequest":"Pull request","prototype":"PROTOTYPE","keep":"À garder","kept":"Gardée","countdown":"COMPTE À REBOURS","independentAccess":"ACCÈS INDÉPENDANT","profile":"Profil","stats":"Stats","sessions":"Sessions","errors":"Erreurs","level":"NIVEAU","exp":"EXP","rank":"RANG","playerId":"ID JOUEUR"},"en":{"historyCount":"documented updates","historyEmpty":"No updates match this search.","currentVersion":"Current version","mergedUpdate":"Merged update","pullRequest":"Pull request","prototype":"PROTOTYPE","keep":"Save","kept":"Saved","countdown":"COUNTDOWN","independentAccess":"INDEPENDENT ACCESS","profile":"Profile","stats":"Stats","sessions":"Sessions","errors":"Errors","level":"LEVEL","exp":"EXP","rank":"RANK","playerId":"PLAYER ID"},"be":{"historyCount":"задакументаваных абнаўленняў","historyEmpty":"Няма абнаўленняў, якія адпавядаюць пошуку.","currentVersion":"Бягучая версія","mergedUpdate":"Аб'яднанае абнаўленне","pullRequest":"Pull request","prototype":"ПРАТЫП","keep":"Захаваць","kept":"Захавана","countdown":"АДЛІК ЧАСУ","independentAccess":"АСОБНЫ ДОСТУП","profile":"Профіль","stats":"Статыстыка","sessions":"Сесіі","errors":"Памылкі","level":"УЗРОВЕНЬ","exp":"ДОСВЕД","rank":"РАНГ","playerId":"ID ГУЛЬЦА"}};
+const ADMIN_EXTRA_COPY={"vi":{"historyCount":"ghi chú cập nhật","historyEmpty":"Không có ghi chú phiên bản nào phù hợp với tìm kiếm này。","currentVersion":"Phiên bản hiện tại","mergedUpdate":"Bản cập nhật đã hợp nhất","pullRequest":"Pull request","prototype":"BẢN THỬ NGHIỆM","keep":"Lưu lại","kept":"Đã lưu","countdown":"ĐẾM NGƯỢC","independentAccess":"TRUY CẬP ĐỘC LẬP","profile":"Hồ sơ","stats":"Thống kê","sessions":"Phiên học","errors":"Lỗi","level":"CẤP ĐỘ","exp":"KINH NGHIỆM","rank":"HẠNG","playerId":"MÃ NGƯỜI CHƠI","releaseNote":"Ghi chú phiên bản"},"zh-CN":{"historyCount":"条版本说明","historyEmpty":"没有符合此搜索条件的版本说明。","currentVersion":"当前版本","mergedUpdate":"已合并的更新","pullRequest":"拉取请求","prototype":"原型","keep":"收藏","kept":"已收藏","countdown":"倒计时","independentAccess":"独立访问","profile":"个人资料","stats":"统计","sessions":"学习记录","errors":"错误","level":"等级","exp":"经验值","rank":"排名","playerId":"玩家编号","releaseNote":"版本说明"},"zh-TW":{"historyCount":"則版本說明","historyEmpty":"沒有符合此搜尋條件的版本說明。","currentVersion":"目前版本","mergedUpdate":"已合併的更新","pullRequest":"提取要求","prototype":"原型","keep":"收藏","kept":"已收藏","countdown":"倒數計時","independentAccess":"獨立存取","profile":"個人資料","stats":"統計","sessions":"學習紀錄","errors":"錯誤","level":"等級","exp":"經驗值","rank":"排名","playerId":"玩家編號","releaseNote":"版本說明"},"ko":{"historyCount":"개의 버전 노트","historyEmpty":"검색 조건에 맞는 버전 노트가 없습니다.","currentVersion":"현재 버전","mergedUpdate":"병합된 업데이트","pullRequest":"풀 리퀘스트","prototype":"프로토타입","keep":"저장","kept":"저장됨","countdown":"카운트다운","independentAccess":"독립 접근","profile":"프로필","stats":"통계","sessions":"학습 세션","errors":"오류","level":"레벨","exp":"경험치","rank":"등급","playerId":"플레이어 ID","releaseNote":"버전 노트"},"es":{"historyCount":"notas de versión","historyEmpty":"No hay notas de versión que coincidan con la búsqueda.","currentVersion":"Versión actual","mergedUpdate":"Actualización fusionada","pullRequest":"Pull request","prototype":"PROTOTIPO","keep":"Guardar","kept":"Guardada","countdown":"CUENTA ATRÁS","independentAccess":"ACCESO INDEPENDIENTE","profile":"Perfil","stats":"Estadísticas","sessions":"Sesiones","errors":"Errores","level":"NIVEL","exp":"EXP","rank":"RANGO","playerId":"ID DE JUGADOR","releaseNote":"Notas de versión"},"it":{"historyCount":"note di rilascio","historyEmpty":"Nessuna nota di rilascio corrisponde alla ricerca.","currentVersion":"Versione attuale","mergedUpdate":"Aggiornamento unito","pullRequest":"Pull request","prototype":"PROTOTIPO","keep":"Salva","kept":"Salvata","countdown":"CONTO ALLA ROVESCIA","independentAccess":"ACCESSO INDIPENDENTE","profile":"Profilo","stats":"Statistiche","sessions":"Sessioni","errors":"Errori","level":"LIVELLO","exp":"EXP","rank":"GRADO","playerId":"ID GIOCATORE","releaseNote":"Note di rilascio"},"ne":{"historyCount":"रिलिज नोटहरू","historyEmpty":"यस खोजसँग मिल्ने कुनै रिलिज नोट छैन।","currentVersion":"हालको संस्करण","mergedUpdate":"मर्ज गरिएको अद्यावधिक","pullRequest":"पुल अनुरोध","prototype":"प्रोटोटाइप","keep":"सुरक्षित गर्नुहोस्","kept":"सुरक्षित गरियो","countdown":"उल्टो गन्ती","independentAccess":"स्वतन्त्र पहुँच","profile":"प्रोफाइल","stats":"तथ्याङ्क","sessions":"अध्ययन सत्र","errors":"त्रुटिहरू","level":"स्तर","exp":"अनुभव","rank":"श्रेणी","playerId":"खेलाडी ID","releaseNote":"रिलिज नोट"},"my":{"historyCount":"ဗားရှင်းမှတ်တမ်းများ","historyEmpty":"ဤရှာဖွေမှုနှင့် ကိုက်ညီသော ဗားရှင်းမှတ်တမ်းမရှိပါ။","currentVersion":"လက်ရှိဗားရှင်း","mergedUpdate":"ပေါင်းစည်းပြီးသော အပ်ဒိတ်","pullRequest":"Pull request","prototype":"နမူနာပုံစံ","keep":"သိမ်းရန်","kept":"သိမ်းပြီး","countdown":"အချိန်နောက်ပြန်ရေတွက်ခြင်း","independentAccess":"သီးခြားဝင်ရောက်ခွင့်","profile":"ပရိုဖိုင်","stats":"စာရင်းအင်း","sessions":"လေ့လာမှုအစီအစဉ်များ","errors":"အမှားများ","level":"အဆင့်","exp":"အတွေ့အကြုံ","rank":"အဆင့်သတ်မှတ်ချက်","playerId":"ကစားသမား ID","releaseNote":"ဗားရှင်းမှတ်တမ်း"},"fr":{"historyCount":"notes de version","historyEmpty":"Aucune note de version ne correspond à cette recherche.","currentVersion":"Version actuelle","mergedUpdate":"Mise à jour fusionnée","pullRequest":"Pull request","prototype":"PROTOTYPE","keep":"À garder","kept":"Gardée","countdown":"COMPTE À REBOURS","independentAccess":"ACCÈS INDÉPENDANT","profile":"Profil","stats":"Stats","sessions":"Sessions","errors":"Erreurs","level":"NIVEAU","exp":"EXP","rank":"RANG","playerId":"ID JOUEUR","releaseNote":"Notes de version"},"en":{"historyCount":"release notes","historyEmpty":"No release notes match this search.","currentVersion":"Current version","mergedUpdate":"Merged update","pullRequest":"Pull request","prototype":"PROTOTYPE","keep":"Save","kept":"Saved","countdown":"COUNTDOWN","independentAccess":"INDEPENDENT ACCESS","profile":"Profile","stats":"Stats","sessions":"Sessions","errors":"Errors","level":"LEVEL","exp":"EXP","rank":"RANK","playerId":"PLAYER ID","releaseNote":"Release notes"},"be":{"historyCount":"нататак да выпуску","historyEmpty":"Няма нататак да выпуску, якія адпавядаюць пошуку.","currentVersion":"Бягучая версія","mergedUpdate":"Аб'яднанае абнаўленне","pullRequest":"Pull request","prototype":"ПРАТЫП","keep":"Захаваць","kept":"Захавана","countdown":"АДЛІК ЧАСУ","independentAccess":"АСОБНЫ ДОСТУП","profile":"Профіль","stats":"Статыстыка","sessions":"Сесіі","errors":"Памылкі","level":"УЗРОВЕНЬ","exp":"ДОСВЕД","rank":"РАНГ","playerId":"ID ГУЛЬЦА","releaseNote":"Нататкі да выпуску"}};
 function adminText(key,values={}){const lang=adminLang(),template=ADMIN_EXTRA_COPY[lang]?.[key]||ADMIN_COPY[lang]?.[key]||ADMIN_EXTRA_COPY.en[key]||ADMIN_COPY.en[key]||key;return String(template).replace(/\{(\w+)\}/g,(_,name)=>String(values[name]??""));}
 function adminLocale(){return ADMIN_LOCALES[adminLang()]||"fr-FR";}
 window.adminTranslate=adminText;window.adminLocale=adminLocale;
@@ -1607,14 +1607,12 @@ function renderAdminChangelog(){
  const entries=Array.isArray(window.ADMIN_CHANGELOG)?window.ADMIN_CHANGELOG:[];
  const render=()=>{
   const term=String(search?.value||"").trim().toLocaleLowerCase();
-  const visible=entries.filter(entry=>!term||[entry.title,entry.summary,entry.date,String(entry.number||"")].join(" ").toLocaleLowerCase().includes(term));
+  const visible=entries.filter(entry=>!term||[entry.title,entry.summary,entry.date].join(" ").toLocaleLowerCase().includes(term));
   count.textContent=visible.length+" / "+entries.length+" "+adminText("historyCount");
   if(!visible.length){host.innerHTML='<p class="admin-changelog-empty">'+adminText("historyEmpty")+'</p>';return;}
   host.innerHTML=visible.slice().reverse().map(entry=>{
-   const current=entry.number===null||entry.number===undefined;
    const date=new Date(entry.date+"T12:00:00").toLocaleDateString(adminLocale(),{day:"2-digit",month:"long",year:"numeric"});
-   const link=current?"":'<a href="https://github.com/Kentakamonkai/shinkanzen-n2-quiz/pull/'+Number(entry.number)+'" target="_blank" rel="noopener noreferrer">'+adminText("pullRequest")+' #'+Number(entry.number)+' ↗</a>';
-   return '<article class="admin-changelog-entry'+(current?' admin-changelog-current':'')+'"><div class="admin-changelog-date"><b>'+date+'</b><span>'+(current?adminText('currentVersion'):adminText('mergedUpdate'))+'</span></div><div class="admin-changelog-body"><h3>'+esc(entry.title)+'</h3><p>'+esc(entry.summary)+'</p>'+link+'</div></article>';
+   return '<article class="admin-changelog-entry"><div class="admin-changelog-date"><b>'+date+'</b><span>'+adminText("releaseNote")+'</span></div><div class="admin-changelog-body"><h3>'+esc(entry.title)+'</h3><p>'+esc(entry.summary)+'</p></div></article>';
   }).join("");
  };
  if(search&&!search.dataset.bound){search.addEventListener("input",render);search.dataset.bound="1";}
