@@ -121,7 +121,94 @@ Constats sur le feedback :
 
 **Qualification :** lacune de couverture/localisation du feedback à confirmer sur les trois catégories et les langues réellement proposées. Il ne s'agit pas encore d'une preuve de traduction fausse ou décalée.
 
-## 2.9 Portée de cette passe et limites
+
+## 2.9 Parcours transversaux : mélange, Boss, Smart Review, sessions et historique
+
+**Référence examinée :** fichiers actuels de la branche `main` consultés le 2026-12-05 : `app.js`, `random-all-quiz.js`, `n3.js`, `vocabulary-bridge.js`, `theme-betsu.js`, `kanji-study.js`. Cette passe est une lecture statique des flux ; elle ne constitue pas une reproduction navigateur.
+
+### A. Random-all : la session ne conserve pas sa banque de questions
+
+- `random-all-quiz.js` construit une banque mixte à partir des banques N2, N3, vocabulaire, テーマ別 et kanji. Il copie les objets avec spread, puis les transmet à `startSession()`.
+- `startSession()` marque la session `subjectId: "random-all"`, mais ne sauvegarde pas de propriété `randomAllQuestionBank` (contrairement à `smartQuestionBank` et `bossQuestionBank`).
+- `sessionQuizBank()` ne possède aucune branche `random-all`. Pour une session de ce type, la fonction retombe donc sur `GRAMMAR_QUIZ_DATA`.
+- `resumeSession()`, `viewSessionResults()`, `initializeQuestionHistory()` et les traitements qui appellent `sessionQuizBank()` reconstruisent la banque à partir de cette fonction.
+
+**Défaut structurel confirmé :** après sauvegarde, une session random-all peut être relue avec la banque N2 classique alors que ses indices `order` correspondent à la banque mixte. La question, sa réponse, son feedback et l'historique peuvent alors viser un autre objet. L'impact exact dépend des indices et des sessions existantes, mais le défaut de reconstruction est établi par le code. Le même défaut peut contaminer les données exploitées ensuite par le carnet d'erreurs et Smart Review.
+
+### B. Random-all : plusieurs familles de traductions ne sont pas résolues par le feedback générique
+
+- Les questions N3 copiées par `random-all-quiz.js` reçoivent `_sourceSubject: "n3"`. Leurs objets conservent `promptTranslations`, mais `localizedTranslation()` dans `app.js` ne consulte que `translations[lang]` ou `translation[lang]` pour cette source. Le feedback générique n'utilise donc pas la traduction de prompt N3 dédiée.
+- Les questions générées depuis la grammaire テーマ別 ont `_sourceSubject: "theme-betsu-grammar"`, mais la construction observée ne leur ajoute pas de traduction localisée de phrase.
+- Les questions kanji テーマ別 et kanji-study sont marquées `kanji`, sans traduction de prompt ; le résolveur ne peut pas produire une traduction de phrase à partir de ces champs.
+- Les questions vocabulaire テーマ別 transportent la glose dans `meaning` et `translation`. Le résolveur ne la renvoie comme secours que pour le français. Il s'agit d'une définition du terme, pas nécessairement de la traduction de l'énoncé japonais.
+
+**Conclusion :** le mélange conserve généralement les propriétés de l'objet source, mais le moteur de feedback n'interprète pas uniformément les différents champs. L'absence de traduction dans le feedback de ces familles est une lacune confirmée par le chemin de résolution ; l'exact contenu présenté doit être quantifié par langue lors de la passe de couverture.
+
+### C. Boss : choix/réponse conservés, mais contenu de traduction kanji mal typé
+
+- `startSelectedMode("boss")` génère les questions kanji à partir de `KANJI_STUDY_DATA`, mélange les lectures et recalcule `answer` à partir de la position de la lecture correcte : l'association choix/réponse est conservée dans ce générateur.
+- Les questions reçoivent `_sourceSubject: "kanji"` et `meaning: row.example`.
+- Pour la source `kanji`, `localizedTranslation()` renvoie `question.meaning` comme secours en français.
+
+**Défaut confirmé :** dans le feedback du Boss en français, le champ affiché sous « traduction » peut contenir l'exemple japonais `row.example`, et non une traduction française. Dans les autres langues, le résolveur retombe sur le message de traduction indisponible. Le problème concerne le typage/routage du champ, pas une permutation des choix.
+
+### D. Smart Review : copie des objets, mais dépendance à l'historique des sessions
+
+- `createSmartReviewBank()` récupère les sessions via `allSessions()`, puis reconstruit chaque banque avec `sessionQuizBank(session)`.
+- Les objets sélectionnés sont copiés avec spread, en conservant leurs propriétés de traduction et leur source.
+- Pour les sessions random-all, le défaut décrit en A signifie que la collecte peut associer les réponses enregistrées à des questions N2 différentes de celles réellement posées.
+
+**Conclusion :** le clonage Smart Review ne supprime pas à lui seul les propriétés de traduction ; le risque majeur est en amont, dans la reconstruction des banques historiques random-all. Ce chemin doit être corrigé et couvert par un test d'intégration avant de considérer Smart Review fiable pour ces sessions.
+
+### E. Boss, Survival, modes chronométrés et session générique
+
+- Boss conserve une copie de sa banque dans `bossQuestionBank`, et `sessionQuizBank()` la réutilise : les objets, IDs, sources et propriétés de traduction sont conservés lors de la reprise.
+- Survival et les modes chronométrés utilisent le même moteur générique et la banque active ; le feedback appelle `localizedTranslation(question)` sur l'objet courant. Aucun mécanisme séparé de traduction n'a été observé dans ces modes.
+- Le mode Survival termine la session après une mauvaise réponse, mais ce flux ne change pas le résolveur de traduction.
+
+**Limite :** la conservation structurelle des objets ne prouve pas que leurs traductions sont justes ou présentes. Les défauts propres à chaque famille de source restent applicables dans Boss, Survival et les modes chronométrés.
+
+### F. Sessions N3 autonomes : les données de traduction sont préservées
+
+- Le feedback autonome N3 lit `promptTranslations[locale]`, `ruleTranslations[locale]` et `contextTranslations[locale]`.
+- `saveSession()` sauvegarde les objets complets de `sessionQuestions` avec spread et `_sourceSubject: "n3-grammar"`.
+- `resumeSession()` restaure les objets complets et leur marque à nouveau `_sourceSubject: "n3-grammar"`.
+
+**Conclusion :** le parcours N3 autonome conserve les champs de traduction à la sauvegarde et à la reprise. En revanche, le dictionnaire dédié des questions manuelles identifié plus haut reste français uniquement ; les autres langues affichent le message de traduction en attente lorsque `promptTranslations[locale]` est absent. Le défaut de résolution N3 générique reste un problème distinct du quiz autonome.
+
+### G. テーマ別 : les sessions gardent une banque propre
+
+- `theme-betsu.js` construit des IDs déterministes à partir de la catégorie, du chapitre, du prompt et de la réponse.
+- Le module crée `themeBank` avec les choix, la bonne réponse, les champs source et `_sourceSubject`, puis met à jour cette banque avec les choix/réponses après validation.
+- `themeBetsuBridge.save()` conserve `themeQuestionBank` dans la session ; `sessionQuizBank()` sait relire les sessions `theme-betsu-*`.
+
+**Conclusion :** le parcours de sauvegarde/historique de テーマ別 conserve la banque de questions. La lacune de traduction du feedback signalée en 2.8 demeure : la persistance n'ajoute pas les traductions absentes.
+
+### H. Vocabulaire : mélange des choix
+
+- `vocabulary-bridge.js` associe chaque choix à un booléen `correct`, trie ces objets de façon déterministe, puis recalcule `question.answer` depuis l'élément correct.
+- Le mélange conserve donc l'association entre les choix et la bonne réponse dans le parcours examiné.
+- Le feedback générique des questions vocabulaire utilise le dictionnaire de définitions localisées, pas une traduction du prompt.
+
+**Conclusion :** pas de perte d'association choix/réponse démontrée dans ce mélange ; définition localisée et traduction de question restent deux ressources distinctes.
+
+### Synthèse de cette passe
+
+| Parcours | Conservation des objets/champs | Risque confirmé |
+|---|---|---|
+| N2 classique / sélection générique | Objet courant et `translationIndex` conservés | Dépendance des traductions N2 de base à des tableaux parallèles |
+| Random-all | Objets conservés pendant la partie, banque non sauvegardée dans la session | **Banque incorrecte lors de la reprise/historique ; feedback N3 et familles thème/kanji incomplet ou mal typé** |
+| Smart Review | Copies d'objets complètes | Dépend de `sessionQuizBank()` ; risque de sessions random-all mal reconstruites |
+| Boss | `bossQuestionBank` conservée | **Exemple japonais utilisé comme traduction française pour les questions kanji** |
+| Survival / chronométré | Banque active conservée en mémoire, moteur générique | Hérite des lacunes du résolveur de chaque source |
+| N3 autonome | Questions complètes sauvegardées/restaurées | Traductions des questions manuelles absentes hors FR |
+| テーマ別 | `themeQuestionBank` conservée | Traduction de phrase absente pour plusieurs types de questions |
+| Vocabulaire | Mélange des choix avec indicateur correct | Pas de perte choix/réponse démontrée ; définition ≠ traduction du prompt |
+
+**Tests :** aucune exécution de test ni reproduction dans un navigateur pendant cette passe. Les constats ci-dessus proviennent de la lecture statique des fonctions et de leurs appels. Il faudra ajouter des tests de reconstruction random-all et du feedback Boss/kanji avant toute correction.
+
+
+## 2.10 Portée de cette passe et limites
 
 - Les volumes ci-dessus sont des comptages statiques des fichiers de données identifiés sur `main`, pas une mesure de toutes les questions effectivement chargées en production.
 - Les parcours de reprise, historique, Smart Review et random-all ne sont pas encore tracés de bout en bout pour ces trois modules.
@@ -150,7 +237,7 @@ Constats sur le feedback :
 | KOT-005 | À confirmer | Anciennes banques N3 dans le moteur générique potentiellement traitées comme N2 | `n3-grammar` vs branche `n3` de `localizedTranslation()` | Reproduire sur sessions historiques et Smart Review avant correction |
 | KOT-006 | Haute | Banque vocabulaire sans traduction de prompt/choix dans les fichiers de questions | 606 questions dans 18 fichiers ; aucun champ `translations`, `translationIndex` ou `promptTranslations` ; dictionnaire de définitions séparé | Cartographier les écrans/feedback et définir la couverture attendue par langue ; vérifier les 248 clés du dictionnaire de définitions |
 | KOT-007 | Moyenne | Identifiants de progression kanji dépendants de l'ordre du tableau | `rows()` attribue `kanji-row-${i}` ; 773 entrées sans ID permanent ; traductions d'exemples quasi absentes | Vérifier impact des réordonnancements sur progression sauvegardée ; inventorier les exemples par langue |
-| KOT-008 | Haute | Feedback テーマ別 sans traduction localisée garantie | 218 entrées sources ; générateurs construisent `meaning`/`form` mais feedback ne lit que `translations[lang]` ou `translation` | Reproduire pour vocabulaire, grammaire et kanji dans chaque langue ; quantifier les feedbacks vides et la couverture réelle |
+| KOT-008 | Haute | Feedback テーマ別 sans traduction localisée garantie | 218 entrées sources ; générateurs construisent `meaning`/`form` mais feedback ne lit que `translations[lang]` ou `translation` | Reproduire pour vocabulaire, grammaire et kanji dans chaque langue ; quantifier les feedbacks vides et la couverture réelle |\n| KOT-009 | Critique | Sessions random-all reconstruites avec la mauvaise banque | `startSession()` sauvegarde `subjectId: random-all` sans banque ; `sessionQuizBank()` ne gère pas ce sujet et retombe sur N2 | Préserver une banque mixte versionnée par session et tester reprise, résultats, historique, carnet d'erreurs et Smart Review |\n| KOT-010 | Haute | Feedback N3 et テーマ別/kanji incohérent dans random-all | Le resolver générique ne lit pas `promptTranslations` pour `_sourceSubject: n3` ; les autres types ne fournissent pas les champs attendus | Définir un contrat de traduction par source et tester chaque famille/langue en random-all |\n| KOT-011 | Haute | Feedback Boss kanji affiche un exemple japonais comme traduction FR | Générateur Boss affecte `meaning: row.example` ; resolver kanji renvoie `meaning` comme fallback français | Séparer explicitement exemple, glose et traduction ; test de contenu par source et langue |
 
 Aucune traduction individuelle n'est déclarée fausse sur la seule base de ces constats structurels. Les erreurs sémantiques doivent être établies par comparaison avec le japonais.
 
