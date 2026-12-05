@@ -120,7 +120,20 @@ const ADMIN_COPY={
     "severityInfo": "INFO",
     "questionNotFound": "Không tìm thấy câu hỏi trong ngân hàng hiện tại",
     "refreshing": "Đang làm mới…",
-    "answerCount": "câu trả lời"
+    "answerCount": "câu trả lời",
+    "formsCategory": "BIỂU MẪU",
+    "responsesGoogle": "Câu trả lời Google Forms",
+    "usersCategory": "NGƯỜI DÙNG",
+    "monitor7d": "GIÁM SÁT · 7 NGÀY",
+    "avatarsCategory": "AVATAR",
+    "profilesCategory": "HỒ SƠ",
+    "activityCategory": "HOẠT ĐỘNG",
+    "audienceCategory": "ĐỐI TƯỢNG",
+    "streamName": "Tên luồng",
+    "streamUrl": "URL luồng",
+    "streamId": "ID luồng",
+    "measurementId": "ID đo lường",
+    "unavailable": "không khả dụng"
   },
   "zh-CN": {
     "adminEyebrow": "管理后台",
@@ -238,7 +251,20 @@ const ADMIN_COPY={
     "severityInfo": "信息",
     "questionNotFound": "当前题库中找不到此题",
     "refreshing": "正在刷新…",
-    "answerCount": "个回答"
+    "answerCount": "个回答",
+    "formsCategory": "表单",
+    "responsesGoogle": "Google Forms 答复",
+    "usersCategory": "用户",
+    "monitor7d": "监控 · 7 天",
+    "avatarsCategory": "头像",
+    "profilesCategory": "个人资料",
+    "activityCategory": "活动",
+    "audienceCategory": "受众",
+    "streamName": "数据流名称",
+    "streamUrl": "数据流网址",
+    "streamId": "数据流 ID",
+    "measurementId": "衡量 ID",
+    "unavailable": "不可用"
   },
   "zh-TW": {
     "adminEyebrow": "管理後台",
@@ -356,7 +382,20 @@ const ADMIN_COPY={
     "severityInfo": "資訊",
     "questionNotFound": "目前題庫中找不到此題",
     "refreshing": "正在重新整理…",
-    "answerCount": "個回答"
+    "answerCount": "個回答",
+    "formsCategory": "表單",
+    "responsesGoogle": "Google Forms 回覆",
+    "usersCategory": "使用者",
+    "monitor7d": "監控 · 7 天",
+    "avatarsCategory": "頭像",
+    "profilesCategory": "個人資料",
+    "activityCategory": "活動",
+    "audienceCategory": "受眾",
+    "streamName": "資料串流名稱",
+    "streamUrl": "資料串流網址",
+    "streamId": "資料串流 ID",
+    "measurementId": "評估 ID",
+    "unavailable": "無法使用"
   },
   "ko": {
     "adminEyebrow": "관리",
@@ -474,7 +513,20 @@ const ADMIN_COPY={
     "severityInfo": "정보",
     "questionNotFound": "현재 문제 은행에서 질문을 찾을 수 없습니다",
     "refreshing": "새로고침 중…",
-    "answerCount": "개 답변"
+    "answerCount": "개 답변",
+    "formsCategory": "양식",
+    "responsesGoogle": "Google Forms 응답",
+    "usersCategory": "사용자",
+    "monitor7d": "모니터링 · 7일",
+    "avatarsCategory": "아바타",
+    "profilesCategory": "프로필",
+    "activityCategory": "활동",
+    "audienceCategory": "잠재고객",
+    "streamName": "스트림 이름",
+    "streamUrl": "스트림 URL",
+    "streamId": "스트림 ID",
+    "measurementId": "측정 ID",
+    "unavailable": "사용할 수 없음"
   },
   "es": {
     "adminEyebrow": "ADMINISTRACIÓN",
@@ -592,7 +644,20 @@ const ADMIN_COPY={
     "severityInfo": "INFO",
     "questionNotFound": "Pregunta no encontrada en el banco actual",
     "refreshing": "Actualizando…",
-    "answerCount": "respuestas"
+    "answerCount": "respuestas",
+    "formsCategory": "FORMULARIOS",
+    "responsesGoogle": "Respuestas de Google Forms",
+    "usersCategory": "USUARIOS",
+    "monitor7d": "SUPERVISIÓN · 7 DÍAS",
+    "avatarsCategory": "AVATARES",
+    "profilesCategory": "PERFILES",
+    "activityCategory": "ACTIVIDAD",
+    "audienceCategory": "AUDIENCIA",
+    "streamName": "Nombre del flujo",
+    "streamUrl": "URL del flujo",
+    "streamId": "ID del flujo",
+    "measurementId": "ID de medición",
+    "unavailable": "no disponible"
   },
   "it": {
     "adminEyebrow": "AMMINISTRAZIONE",
@@ -710,7 +775,20 @@ const ADMIN_COPY={
     "severityInfo": "INFO",
     "questionNotFound": "Domanda non trovata nel database attuale",
     "refreshing": "Aggiornamento…",
-    "answerCount": "risposte"
+    "answerCount": "risposte",
+    "formsCategory": "MODULI",
+    "responsesGoogle": "Risposte di Google Forms",
+    "usersCategory": "UTENTI",
+    "monitor7d": "MONITORAGGIO · 7 GIORNI",
+    "avatarsCategory": "AVATAR",
+    "profilesCategory": "PROFILI",
+    "activityCategory": "ATTIVITÀ",
+    "audienceCategory": "PUBBLICO",
+    "streamName": "Nome del flusso",
+    "streamUrl": "URL del flusso",
+    "streamId": "ID del flusso",
+    "measurementId": "ID di misurazione",
+    "unavailable": "non disponibile"
   },
   "ne": {
     "adminEyebrow": "प्रशासन",
@@ -828,7 +906,20 @@ const ADMIN_COPY={
     "severityInfo": "जानकारी",
     "questionNotFound": "हालको प्रश्न बैंकमा प्रश्न फेला परेन",
     "refreshing": "ताजा गर्दै…",
-    "answerCount": "उत्तरहरू"
+    "answerCount": "उत्तरहरू",
+    "formsCategory": "फारामहरू",
+    "responsesGoogle": "Google Forms उत्तरहरू",
+    "usersCategory": "प्रयोगकर्ताहरू",
+    "monitor7d": "निगरानी · ७ दिन",
+    "avatarsCategory": "अवतार",
+    "profilesCategory": "प्रोफाइल",
+    "activityCategory": "गतिविधि",
+    "audienceCategory": "दर्शक",
+    "streamName": "स्ट्रिमको नाम",
+    "streamUrl": "स्ट्रिम URL",
+    "streamId": "स्ट्रिम ID",
+    "measurementId": "मापन ID",
+    "unavailable": "उपलब्ध छैन"
   },
   "my": {
     "adminEyebrow": "စီမံခန့်ခွဲမှု",
@@ -946,7 +1037,20 @@ const ADMIN_COPY={
     "severityInfo": "အချက်အလက်",
     "questionNotFound": "လက်ရှိမေးခွန်းစာရင်းတွင် မေးခွန်းမတွေ့ပါ",
     "refreshing": "ပြန်လည်စတင်နေသည်…",
-    "answerCount": "အဖြေများ"
+    "answerCount": "အဖြေများ",
+    "formsCategory": "ဖောင်များ",
+    "responsesGoogle": "Google Forms အဖြေများ",
+    "usersCategory": "အသုံးပြုသူများ",
+    "monitor7d": "စောင့်ကြည့်မှု · ၇ ရက်",
+    "avatarsCategory": "ကိုယ်ပွားများ",
+    "profilesCategory": "ပရိုဖိုင်များ",
+    "activityCategory": "လုပ်ဆောင်ချက်",
+    "audienceCategory": "ပရိသတ်",
+    "streamName": "စီးကြောင်းအမည်",
+    "streamUrl": "စီးကြောင်း URL",
+    "streamId": "စီးကြောင်း ID",
+    "measurementId": "တိုင်းတာမှု ID",
+    "unavailable": "မရနိုင်ပါ"
   },
   "fr": {
     "adminEyebrow": "ADMINISTRATION",
@@ -1064,7 +1168,20 @@ const ADMIN_COPY={
     "severityInfo": "INFO",
     "questionNotFound": "Question non retrouvée dans la banque actuelle",
     "refreshing": "Actualisation…",
-    "answerCount": "réponses"
+    "answerCount": "réponses",
+    "formsCategory": "FORMULAIRES",
+    "responsesGoogle": "Réponses Google Forms",
+    "usersCategory": "UTILISATEURS",
+    "monitor7d": "SURVEILLANCE · 7 JOURS",
+    "avatarsCategory": "AVATARS",
+    "profilesCategory": "PROFILS",
+    "activityCategory": "ACTIVITÉ",
+    "audienceCategory": "AUDIENCE",
+    "streamName": "Nom du flux",
+    "streamUrl": "URL du flux",
+    "streamId": "ID du flux",
+    "measurementId": "ID de mesure",
+    "unavailable": "indisponible"
   },
   "en": {
     "adminEyebrow": "ADMINISTRATION",
@@ -1182,7 +1299,20 @@ const ADMIN_COPY={
     "severityInfo": "INFO",
     "questionNotFound": "Question not found in the current bank",
     "refreshing": "Refreshing…",
-    "answerCount": "answers"
+    "answerCount": "answers",
+    "formsCategory": "FORMS",
+    "responsesGoogle": "Google Forms responses",
+    "usersCategory": "USERS",
+    "monitor7d": "MONITORING · 7 DAYS",
+    "avatarsCategory": "AVATARS",
+    "profilesCategory": "PROFILES",
+    "activityCategory": "ACTIVITY",
+    "audienceCategory": "AUDIENCE",
+    "streamName": "Stream name",
+    "streamUrl": "Stream URL",
+    "streamId": "Stream ID",
+    "measurementId": "Measurement ID",
+    "unavailable": "unavailable"
   },
   "be": {
     "adminEyebrow": "АДМІНІСТРАВАННЕ",
@@ -1300,18 +1430,31 @@ const ADMIN_COPY={
     "severityInfo": "ІНФА",
     "questionNotFound": "Пытанне не знойдзена ў бягучым банку",
     "refreshing": "Абнаўленне…",
-    "answerCount": "адказаў"
+    "answerCount": "адказаў",
+    "formsCategory": "ФОРМЫ",
+    "responsesGoogle": "Адказы Google Forms",
+    "usersCategory": "КАРЫСТАЛЬНІКІ",
+    "monitor7d": "МАНІТОРЫНГ · 7 ДЗЁН",
+    "avatarsCategory": "АВАТАРЫ",
+    "profilesCategory": "ПРОФІЛІ",
+    "activityCategory": "АКТЫЎНАСЦЬ",
+    "audienceCategory": "АЎДЫТОРЫЯ",
+    "streamName": "Назва патоку",
+    "streamUrl": "URL патоку",
+    "streamId": "ID патоку",
+    "measurementId": "ID вымярэння",
+    "unavailable": "недаступна"
   }
 };
 const ADMIN_LOCALES={"vi":"vi-VN","zh-CN":"zh-CN","zh-TW":"zh-TW","ko":"ko-KR","es":"es-ES","it":"it-IT","ne":"ne-NP","my":"my-MM","fr":"fr-FR","en":"en-US","be":"be-BY"};
 function adminLang(){try{const code=localStorage.getItem("shinkanzenN2Language")||"fr";return ADMIN_COPY[code]?code:"fr";}catch(e){return "fr";}}
 function adminText(key,values={}){const lang=adminLang(),template=ADMIN_COPY[lang]?.[key]||ADMIN_COPY.en[key]||key;return String(template).replace(/\{(\w+)\}/g,(_,name)=>String(values[name]??""));}
 function adminLocale(){return ADMIN_LOCALES[adminLang()]||"fr-FR";}
-function translateAdminStatic(){document.querySelectorAll("[data-admin-i18n]").forEach(node=>{const key=node.dataset.adminI18n;if(ADMIN_COPY[adminLang()]?.[key])node.textContent=adminText(key);});document.querySelectorAll("[data-admin-i18n-placeholder]").forEach(node=>node.setAttribute("placeholder",adminText(node.dataset.adminI18nPlaceholder)));document.querySelectorAll("[data-admin-i18n-aria]").forEach(node=>node.setAttribute("aria-label",adminText(node.dataset.adminI18nAria)));}
+function translateAdminStatic(){document.querySelectorAll("[data-admin-i18n]").forEach(node=>{const key=node.dataset.adminI18n;if(ADMIN_COPY[adminLang()]?.[key])const textNode=Array.from(node.childNodes).find(child=>child.nodeType===3);if(textNode)textNode.nodeValue=adminText(key);else node.textContent=adminText(key);});document.querySelectorAll("[data-admin-i18n-placeholder]").forEach(node=>node.setAttribute("placeholder",adminText(node.dataset.adminI18nPlaceholder)));document.querySelectorAll("[data-admin-i18n-aria]").forEach(node=>node.setAttribute("aria-label",adminText(node.dataset.adminI18nAria)));}
 const names={"grammar-n2":"N2 · 文法","vocabulary":"語彙","boss-mix":"N2 + 語彙","kanji":"漢字","smart-review":"Smart Review","theme-betsu-vocab":"テーマ別 · 言葉","theme-betsu-grammar":"テーマ別 · 文法","theme-betsu-kanji":"テーマ別 · 漢字"};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=v=>Number(v||0).toLocaleString(adminLocale());
-const subject=id=>names[id]||id||"Inconnue";
+const subject=id=>names[id]||id||adminText("unknown");
 const ADMIN_PANDA_LINES={"vi":"Thử cũng khá đấy!","zh-CN":"试得不错！","zh-TW":"試得不錯！","ko":"제법인데요!","es":"¡Buen intento!","it":"Bel tentativo!","ne":"राम्रो प्रयास!","my":"ကြိုးစားမှုကောင်းပါတယ်!","fr":"Bien essayé !","en":"Nice try!","be":"ভালো চেষ্টা!"};
 function adminPandaLine(){return adminText("pandaNiceTry");}
 function show(name){if(name==="admin")translateAdminStatic();document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$("screen-"+name).classList.add("active");const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",name==="dashboard"&&document.body.classList.contains("personalized-mode"));if(name==="dashboard")document.querySelectorAll("#mobile-nav button").forEach(b=>b.classList.toggle("active",b.dataset.screen==="dashboard"));window.scrollTo({top:0,behavior:"smooth"});}
@@ -1405,7 +1548,7 @@ function renderClientErrors(rows){
  }).join("");
  el.innerHTML=summary+'<div class="admin-client-error-list">'+cards+'</div>';
 }
-async function refresh(){renderAdminChangelog();const status=$("admin-last-updated"),error=$("admin-data-error");status.textContent=adminText("refreshing");error.textContent="";const api=window.collectiveSync;if(!api){error.textContent=adminText("serviceUnavailable");return;}const jobs=[["overview",()=>api.getOverview()],["weak",()=>api.getWeakPoints(50)],["subjects",()=>api.getSubjectStats()],["daily",()=>api.getDailyStats(90)],["activity",()=>api.getRecentActivity(30)],["users",()=>api.getPlayerStats("0705")],["reports",()=>api.getQuestionReports("0705")],["avatars",()=>typeof api.getPlayerAvatars==="function"?api.getPlayerAvatars("0705"):[]],["errors",()=>api.getAdminClientErrors()]];const results=await Promise.all(jobs.map(async([key,load])=>{try{return {key,data:await load()};}catch(e){return {key,error:e};}}));const errors=[];for(const x of results){if(x.error){errors.push(x.key+": "+(x.error.message||"indisponible"));continue;}if(x.key==="overview")renderOverview(x.data);if(x.key==="weak")renderWeak(x.data);if(x.key==="subjects")renderSubjects(x.data);if(x.key==="daily")renderDaily(x.data);if(x.key==="activity")renderActivity(x.data);if(x.key==="users")renderUsers(x.data);if(x.key==="reports")renderQuestionReports(x.data);if(x.key==="avatars")renderAvatarReport(x.data);if(x.key==="errors")renderClientErrors(x.data);}if(errors.length)error.textContent=adminText("migrationHint")+" "+errors.join(" · ");status.textContent=adminText("updatedAt")+" "+new Date().toLocaleTimeString(adminLocale())+" · "+adminText("updateEvery");}
+async function refresh(){renderAdminChangelog();const status=$("admin-last-updated"),error=$("admin-data-error");status.textContent=adminText("refreshing");error.textContent="";const api=window.collectiveSync;if(!api){error.textContent=adminText("serviceUnavailable");return;}const jobs=[["overview",()=>api.getOverview()],["weak",()=>api.getWeakPoints(50)],["subjects",()=>api.getSubjectStats()],["daily",()=>api.getDailyStats(90)],["activity",()=>api.getRecentActivity(30)],["users",()=>api.getPlayerStats("0705")],["reports",()=>api.getQuestionReports("0705")],["avatars",()=>typeof api.getPlayerAvatars==="function"?api.getPlayerAvatars("0705"):[]],["errors",()=>api.getAdminClientErrors()]];const results=await Promise.all(jobs.map(async([key,load])=>{try{return {key,data:await load()};}catch(e){return {key,error:e};}}));const errors=[];for(const x of results){if(x.error){errors.push(x.key+": "+(x.error.message||adminText("unavailable")));continue;}if(x.key==="overview")renderOverview(x.data);if(x.key==="weak")renderWeak(x.data);if(x.key==="subjects")renderSubjects(x.data);if(x.key==="daily")renderDaily(x.data);if(x.key==="activity")renderActivity(x.data);if(x.key==="users")renderUsers(x.data);if(x.key==="reports")renderQuestionReports(x.data);if(x.key==="avatars")renderAvatarReport(x.data);if(x.key==="errors")renderClientErrors(x.data);}if(errors.length)error.textContent=adminText("migrationHint")+" "+errors.join(" · ");status.textContent=adminText("updatedAt")+" "+new Date().toLocaleTimeString(adminLocale())+" · "+adminText("updateEvery");}
 function lock(){unlocked=false;showAdminHome();if(timer){clearInterval(timer);timer=null;}$("admin-dashboard").classList.add("hidden");$("admin-login-panel").classList.remove("hidden");$("admin-password").value="";$("admin-login-error").textContent="";const surprise=$("admin-panda-surprise");if(surprise){surprise.hidden=true;surprise.classList.remove("is-visible","panda-jumpscare");$("admin-login-panel")?.classList.remove("panda-shake");}}
 $("admin-open")?.addEventListener("click",()=>{lock();show("admin");});
 $("admin-login-form")?.addEventListener("submit",e=>{e.preventDefault();if($("admin-password").value===CODE){unlocked=true;$("admin-login-panel").classList.add("hidden");$("admin-dashboard").classList.remove("hidden");refresh();if(timer)clearInterval(timer);timer=setInterval(()=>{if(unlocked&&$("screen-admin").classList.contains("active"))refresh();},30000);}else{$("admin-login-error").textContent=adminText("wrongPassword");const surprise=$("admin-panda-surprise");if(surprise){surprise.querySelector("span").textContent=adminPandaLine();surprise.hidden=false;surprise.classList.remove("is-visible","panda-jumpscare");const panel=$("admin-login-panel");panel?.classList.remove("panda-shake");void surprise.offsetWidth;requestAnimationFrame(()=>{surprise.classList.add("is-visible","panda-jumpscare");panel?.classList.add("panda-shake");});setTimeout(()=>panel?.classList.remove("panda-shake"),650);}$("admin-password").select();}});
