@@ -1548,5 +1548,5 @@ test("KOToba-01 cross-module translation defects reproduce in the real browser r
   expect(result.bossTranslation).toBe("彼は毎朝駅まで歩いている。");
   expect(result.themeTranslation).toBe("La traduction n’est pas disponible dans cette langue.");
   expect(result.legacySource).toBe("n3-grammar");
-  expect(result.legacyTranslation).toBe("translationUnavailable");
+  expect(result.legacyTranslation).toBe("La traduction n’est pas disponible dans cette langue.");
 });
