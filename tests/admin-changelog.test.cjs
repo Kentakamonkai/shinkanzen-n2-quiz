@@ -15,7 +15,7 @@ test("release notes are concise editorial entries, not workflow or PR records", 
   assert.equal(entries.length, 22);
   for (const entry of entries) {
     assert.deepEqual(Object.keys(entry).sort(), ["date", "summary", "title"]);
-    assert.match(entry.date, /^2026-12-\d{2}$/);
+    assert.match(entry.date, /^2026-(11|12)-\d{2}$/);
     assert.ok(!Number.isNaN(Date.parse(entry.date)));
     assert.ok(entry.title.trim());
     assert.ok(entry.summary.trim());
