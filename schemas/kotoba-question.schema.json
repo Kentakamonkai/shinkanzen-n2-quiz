@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kentakamonkai.github.io/shinkanzen-n2-quiz/schemas/kotoba-question.schema.json",
+  "$id": "urn:kotoba-01:question:v1",
   "title": "KOToba-01 canonical question record",
   "description": "Version 1 canonical record. Stable question and choice IDs are independent of array positions. Translation status is tracked separately for each locale.",
   "type": "object",
