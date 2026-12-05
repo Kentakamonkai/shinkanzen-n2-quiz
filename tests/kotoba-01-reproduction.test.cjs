@@ -42,6 +42,7 @@ function loadResolver(lang = "fr") {
     isVocabularyQuestion: () => false,
     localizedVocabularyDefinition: () => "definition"
   };
+  vm.runInNewContext(extractFunction("canonicalQuestionTranslation"), sandbox);
   vm.runInNewContext(extractFunction("localizedTranslation"), sandbox);
   return sandbox.localizedTranslation;
 }
