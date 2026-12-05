@@ -104,7 +104,9 @@ test("KOT-VERIFY-002 N2 extra: runtime IDs are shifted by one, causing cross-que
       if (JSON.stringify(q.translations) !== JSON.stringify(expected)) mismatches.push(q.id);
     });
   }
-  assert.equal(mismatches.length, 237, "unexpected number of runtime question/translation mismatches");\n  const nonEmptyMismatches = mismatches.filter(id => !missing.includes(id));\n  assert.equal(nonEmptyMismatches.length, 230, "non-empty cross-question translation count");
+  assert.equal(mismatches.length, 237, "unexpected number of runtime question/translation mismatches");
+  const nonEmptyMismatches = mismatches.filter(id => !missing.includes(id));
+  assert.equal(nonEmptyMismatches.length, 230, "non-empty cross-question translation count");
   assert.deepEqual(missing.sort(), [
     "n2-extra-01-031","n2-extra-02-061","n2-extra-03-091",
     "n2-extra-05-151","n2-extra-06-181","n2-extra-07-211","n2-extra-08-241"
@@ -137,7 +139,7 @@ test("KOT-VERIFY-003 N3: every generated question variant has all 11 prompt tran
   const n3Locales = ["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"];
   for (const q of generated) {
     assert.deepEqual(Object.keys(q.promptTranslations || {}).sort(), locales.slice().sort(), q.id);
-    const match = q.id.match(/^n3-(1|[2-8]|J)-new-(\\d+)$/);
+    const match = q.id.match(/^n3-(1|[2-8]|J)-new-(\d+)$/);
     assert.ok(match, q.id);
     const block = match[1], sequence = Number(match[2]) - 1;
     const templateIndex = Math.floor(sequence / 3), variant = sequence % 3;
@@ -233,7 +235,8 @@ test("KOT-VERIFY-005 vocabulary: exhaustive definition resolution covers 605/606
     assert.deepEqual(missing.sort(), ["w3d3_001"], lang + " fallback IDs");
     assert.equal(byTerm + byHint, 605, lang + " localized definitions");
   }
-  console.log("[KOT-VERIFY] vocabulary definitions by locale", JSON.stringify(fallbackByLocale));\n  assert.deepEqual(fallbackByLocale.fr.missing, ["w3d3_001"]);
+  console.log("[KOT-VERIFY] vocabulary definitions by locale", JSON.stringify(fallbackByLocale));
+  assert.deepEqual(fallbackByLocale.fr.missing, ["w3d3_001"]);
 });
 
 test("KOT-VERIFY-006 kanji: all 773 rows are inventoried; Step 2 has no translations or permanent IDs", () => {
