@@ -12,10 +12,7 @@ const app = read("app.js");
 
 function loadSelection(history = {}) {
   const start = app.indexOf("const QUESTION_REVIEW_DAY=");
-  const end = app.indexOf("
-
-
-function allSessions()", start);
+  const end = app.indexOf("\n\n\nfunction allSessions()", start);
   assert.notEqual(start, -1, "shared question review engine exists");
   assert.notEqual(end, -1, "shared question review engine has a clear end");
   const source = app.slice(start, end);
