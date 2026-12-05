@@ -287,6 +287,18 @@ Le risque d'ID de progression fondé sur la position du tableau reste distinct d
 `contextual-dictionary-data.js` contient 48 entrées et annonce 11 langues. Les métadonnées précisent que cette ressource n'est pas intégrée aux exercices à ce stade. La première relecture éditoriale est documentée, mais les traductions dans plusieurs langues nécessitent encore une validation native. Elle ne peut donc pas être considérée comme un correctif déjà disponible pour le feedback des quiz.
 
 
+
+## 2.13 Première comparaison des 200 traductions N2 de base en français
+
+- Le constructeur `q(...)` de `data.js` attribue `translationIndex: questionTranslationIndex++` ; 200 appels au constructeur sont présents dans la banque.
+- `question-translations.js` contient 11 tableaux de 200 chaînes chacun. Dans chaque langue, aucune chaîne vide ni répétition exacte n'a été détectée par contrôle statique.
+- Une première comparaison visuelle des **200 énoncés japonais avec les 200 traductions françaises au même index** n'a pas révélé de décalage global, ni de traduction manifestement issue d'une autre question.
+- Certaines traductions de fragments japonais complètent la phrase en français avec le contexte implicite ; cela peut être approprié, mais leur fidélité et leur nuance doivent encore être validées.
+- Cette lecture ne constitue pas une validation linguistique certifiée et ne couvre pas encore les 10 autres langues.
+
+**Conclusion provisoire :** la structure N2 de base est cohérente en volume et en ordre pour le français lors de cette première passe. Le risque de dépendance aux tableaux parallèles demeure, et l'audit sémantique des 11 langues n'est pas terminé.
+
+
 ## 3. Tests existants et limites observées
 
 - `tests/n2-localization.test.cjs` : contrôle la couverture structurelle des 240 questions supplémentaires dans 11 langues, les 200 entrées de chaque tableau N2 de base, et quelques exemples ciblés.
@@ -301,8 +313,8 @@ Le risque d'ID de progression fondé sur la position du tableau reste distinct d
 
 | ID | Priorité | Sujet | Preuve actuelle | Action nécessaire |
 |---|---|---|---|---|
-| KOT-001 | Haute | N2 de base dépend de tableaux parallèles | `translationIndex` dans `data.js`, tableaux dans `question-translations.js` | Comparer 200 questions et traductions dans les 11 langues ; ajouter une preuve d'alignement |
-| KOT-002 | Haute | Tests N2 de base insuffisants pour garantir l'alignement intégral | Test de taille 200 + quelques assertions ciblées | Test exhaustif par identifiant/index et revue linguistique |
+| KOT-001 | Haute | N2 de base dépend de tableaux parallèles | 200 appels à `q()` ; `translationIndex` séquentiel ; 11 tableaux de 200 entrées sans vide ni doublon exact ; première comparaison FR sans décalage global évident | Comparer les 200 paires dans les 11 langues ; revue linguistique et test d'alignement permanent |
+| KOT-002 | Haute | Tests N2 de base insuffisants pour garantir l'alignement intégral | Test de taille 200 + quelques assertions ciblées ; première lecture des 200 paires FR non certifiante | Ajouter un test exhaustif d'association et une validation linguistique question par question |
 | KOT-003 | Haute | Traductions des énoncés N3 manuels absentes hors français | 107/107 IDs ont une traduction FR alignée ; les explications sont localisées dans les 10 autres langues, mais les prompts ne le sont pas | Ajouter/valider les traductions de prompt dans les langues proposées ou les bloquer explicitement |
 | KOT-004 | Moyenne à haute | Mapping N3 généré couplé à la convention ID/modèle/variante | 151 modèles de traduction recensés (15 block1 + 136 autres), chacun présent dans 11 langues ; 24 tableaux de remplacement ont 11 valeurs | Tester exhaustivement chaque ID généré, variante et langue après génération/déduplication ; revue linguistique |
 | KOT-005 | À confirmer | Anciennes banques N3 dans le moteur générique potentiellement traitées comme N2 | `n3-grammar` vs branche `n3` de `localizedTranslation()` | Reproduire sur sessions historiques et Smart Review avant correction |
@@ -317,7 +329,7 @@ Aucune traduction individuelle n'est déclarée fausse sur la seule base de ces 
 
 ## 5. Prochaines actions pour terminer l'étape 1
 
-1. Examiner les 200 questions N2 de base et leurs 11 tableaux de traduction en conservant les paires exactes.
+1. Étendre la comparaison des 200 questions N2 de base aux 10 autres langues ; faire valider linguistiquement les 2 200 paires question × langue.
 2. Produire un contrôle automatique des trous, doublons, index invalides, traductions identiques suspectes et divergences de longueur.
 3. Échantillonner puis vérifier les 240 traductions N2 supplémentaires, en étendant la revue linguistique à la totalité des entrées.
 4. Établir les effectifs exacts des questions N3 générées et manuelles, par bloc et par langue.
