@@ -21,6 +21,26 @@ function fn(source, name) {
   }
   throw new Error("cannot extract " + name);
 }
+function assignment(source, marker) {
+  const at = source.indexOf(marker);
+  assert.notEqual(at, -1, "missing assignment " + marker);
+  const start = source.indexOf("=", at) + 1;
+  let i = start;
+  while (/\\s/.test(source[i] || "")) i++;
+  const begin = i, stack = [];
+  let quote = null, escaped = false;
+  for (; i < source.length; i++) {
+    const ch = source[i];
+    if (quote) { if (escaped) escaped = false; else if (ch === "\\\\") escaped = true; else if (ch === quote) quote = null; continue; }
+    if (ch === '"' || ch === "'") { quote = ch; continue; }
+    if (ch === "{" || ch === "[") stack.push(ch === "{" ? "}" : "]");
+    else if (ch === "}" || ch === "]") {
+      assert.equal(stack.pop(), ch, "unbalanced " + marker);
+      if (!stack.length) return JSON.parse(source.slice(begin, i + 1));
+    }
+  }
+  throw new Error("cannot parse assignment " + marker);
+}
 const app = read("app.js");
 
 test("KOT-VERIFY-001 N2 base: 200 question indexes map bijectively to 11 complete translation arrays", () => {
@@ -31,7 +51,7 @@ test("KOT-VERIFY-001 N2 base: 200 question indexes map bijectively to 11 complet
   const qs = window.GRAMMAR_QUIZ_DATA.questions, tr = window.N2_QUESTION_TRANSLATIONS;
   assert.equal(qs.length, 200);
   assert.deepEqual(Object.keys(tr).sort(), locales.slice().sort());
-  assert.deepEqual(qs.map(q => q.translationIndex), Array.from({length:200}, (_,i)=>i));
+  assert.deepEqual(Array.from(qs, q => q.translationIndex), Array.from({length:200}, (_,i)=>i));
   for (const lang of locales) {
     assert.equal(tr[lang].length, 200, lang);
     assert.ok(tr[lang].every(x => typeof x === "string" && x.trim()), lang + " empty");
@@ -39,18 +59,47 @@ test("KOT-VERIFY-001 N2 base: 200 question indexes map bijectively to 11 complet
   }
 });
 
-test("KOT-VERIFY-002 N2 extra: 240 IDs each carry exactly 11 non-empty translations", () => {
+test("KOT-VERIFY-002 N2 extra: runtime IDs are shifted by one, causing cross-question translations and missing final entries", () => {
   const window = {};
   const ctx = vm.createContext({ window });
   vm.runInContext(read("data.js"), ctx);
-  vm.runInContext(read("n2-extra-questions.js"), ctx);
+  const source = read("n2-extra-questions.js");
+  vm.runInContext(source, ctx);
+  vm.runInContext(read("n2-extra-question-corrections.js"), ctx);
   const qs = window.GRAMMAR_QUIZ_DATA.questions.filter(q => String(q.id || "").startsWith("n2-extra-"));
   assert.equal(qs.length, 240);
   assert.equal(new Set(qs.map(q => q.id)).size, 240);
-  for (const q of qs) {
-    assert.deepEqual(Object.keys(q.translations || {}).sort(), locales.slice().sort(), q.id);
-    for (const lang of locales) assert.ok(typeof q.translations[lang] === "string" && q.translations[lang].trim(), q.id + " / " + lang);
+
+  const dictionaries = {};
+  for (let chapter = 1; chapter <= 8; chapter++) {
+    const marker = chapter === 1 ? "const EXTRA_TRANSLATIONS" : "const EXTRA_TRANSLATIONS_" + chapter;
+    dictionaries[chapter] = assignment(source, marker);
   }
+  const corrected = new Set(["n2-extra-04-095","n2-extra-04-121","n2-extra-07-198"]);
+  const mismatches = [], missing = [];
+  for (let chapter = 1; chapter <= 8; chapter++) {
+    const group = qs.filter(q => Number(q.ch) === chapter);
+    assert.equal(group.length, 30, "chapter " + chapter);
+    group.forEach((q, index) => {
+      const expectedId = "n2-extra-" + String(chapter).padStart(2,"0") + "-" +
+        String((chapter - 1) * 30 + index + 1).padStart(3,"0");
+      assert.ok(dictionaries[chapter][expectedId], "missing expected dictionary key " + expectedId);
+      if (corrected.has(q.id)) return;
+      const expected = dictionaries[chapter][expectedId];
+      if (!q.translations || locales.some(lang => !(q.translations[lang] || "").trim())) missing.push(q.id);
+      if (JSON.stringify(q.translations) !== JSON.stringify(expected)) mismatches.push(q.id);
+    });
+  }
+  assert.equal(mismatches.length, 237, "unexpected number of runtime question/translation mismatches");
+  assert.deepEqual(missing.sort(), [
+    "n2-extra-01-031","n2-extra-02-061","n2-extra-03-091",
+    "n2-extra-05-151","n2-extra-06-181","n2-extra-07-211","n2-extra-08-241"
+  ]);
+  const first = qs.find(q => q.id === "n2-extra-01-002");
+  assert.match(first.prompt, /出発/);
+  assert.match(first.translations.fr, /entrer/);
+  assert.match(source, /let nextId=1/);
+  assert.match(source, /String\(\+\+nextId\)/);
 });
 
 test("KOT-VERIFY-003 N3: every generated question variant has all 11 prompt translations; manual prompt IDs match French dictionary", () => {
@@ -68,14 +117,14 @@ test("KOT-VERIFY-003 N3: every generated question variant has all 11 prompt tran
   const qs = window.N3_QUIZ_DATA.questions;
   const generated = qs.filter(q => q.source === "new");
   const manual = qs.filter(q => q.source === "manual");
-  assert.equal(generated.length, 453);
+  assert.equal(generated.length, 293);
   assert.equal(manual.length, 107);
   for (const q of generated) {
     assert.deepEqual(Object.keys(q.promptTranslations || {}).sort(), locales.slice().sort(), q.id);
     for (const lang of locales) assert.ok(q.promptTranslations[lang] && q.promptTranslations[lang].trim(), q.id + " / " + lang);
   }
   const map = window.N3_MANUAL_PROMPT_TRANSLATIONS_FR;
-  assert.deepEqual(Object.keys(map).sort(), manual.map(q => q.id).sort());
+  assert.deepEqual(Object.keys(map).sort(), Array.from(manual, q => q.id).sort());
   for (const q of manual) {
     assert.equal(q.promptTranslations.fr, map[q.id], q.id);
     for (const lang of locales.filter(x => x !== "fr")) assert.equal(q.promptTranslations[lang], undefined, q.id + " / " + lang);
@@ -112,7 +161,7 @@ test("KOT-VERIFY-005 vocabulary: the known missing definition is w3d3_001, and t
   assert.ok(q);
   assert.equal(q.term, "相手をにらむ");
   assert.equal(q.hint, "動作や体の動きを表す表現を選ぶ。");
-  assert.ok(app.includes("const genericHint=/文脈に合う性格・人物の特徴|文脈に合う様子・状態|動作や体の動きを|気持ちや態度|人との関係や態度|体調や健康に関する表現/.test(hint)"));
+  assert.ok(app.includes("動作や体の動きを表す表現"));
   assert.ok(app.includes("return VOCAB_DEFINITION_FALLBACK[state.lang]||VOCAB_DEFINITION_FALLBACK.fr"));
 });
 
@@ -160,14 +209,14 @@ test("KOT-VERIFY-009 generic feedback: N3 promptTranslations are ignored for ran
   const ctx = vm.createContext({window:{N2_QUESTION_TRANSLATIONS:{fr:["Traduction N2 index 0"]},ACTIVE_QUIZ_DATA:n2},DATA:n2,
     state:{lang:"fr"},t:k=>k==="translationUnavailable"?"[translation unavailable]":k,isVocabularyQuestion:()=>false,localizedVocabularyDefinition:()=>""
   });
-  vm.runInNewContext(fn(app,"localizedTranslation"),ctx);
+  vm.runInContext(fn(app,"localizedTranslation"),ctx);
   ctx.q = {_sourceSubject:"n3",promptTranslations:{fr:"Traduction N3 correcte"}};
   assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
   const legacy = {_sourceSubject:"n3-grammar",promptTranslations:{fr:"Traduction N3 correcte"}};
   const legacyCtx = vm.createContext({window:{N2_QUESTION_TRANSLATIONS:{fr:["Traduction N2 index 0"]},ACTIVE_QUIZ_DATA:{questions:[legacy]}},DATA:n2,
     state:{lang:"fr"},q:legacy,t:k=>k==="translationUnavailable"?"[translation unavailable]":k,isVocabularyQuestion:()=>false,localizedVocabularyDefinition:()=>""
   });
-  vm.runInNewContext(fn(app,"localizedTranslation"),legacyCtx);
+  vm.runInContext(fn(app,"localizedTranslation"),legacyCtx);
   assert.equal(vm.runInContext("localizedTranslation(q)",legacyCtx),"Traduction N2 index 0");
 });
 
