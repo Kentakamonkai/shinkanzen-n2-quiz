@@ -159,6 +159,7 @@
       console.debug("[Update manager] Manual check skipped:", error.message);
     } finally {
       if (button) button.disabled = false;
+      updateButtonLabel();
     }
   }
 
