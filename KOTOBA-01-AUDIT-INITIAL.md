@@ -216,6 +216,26 @@ Constats sur le feedback :
 - Aucune donnée pédagogique ni aucun moteur n'a été modifié ; seuls les documents d'audit sont prévus dans la branche de travail.
 
 
+
+## 2.11 Vérification ciblée de l'inventaire des tests transversaux
+
+Inspection complémentaire du dossier `tests/` et des tests les plus proches du périmètre :
+
+- `tests/app-runtime-localization.test.cjs` vérifie principalement des clés de libellés runtime, résultats et messages. Il ne teste pas l'association question/traduction.
+- `tests/global-localization-audit.test.cjs` vérifie des libellés localisés de modes (dont random-all et Boss), pas la reconstruction de leurs banques ni leur feedback.
+- `tests/question-selection.test.cjs` vérifie notamment le garde-fou anti-doublons et la sélection random-all/Smart Review. Il ne vérifie pas la persistance des objets ni l'association traduction/réponse après sélection.
+- `tests/site-audit.spec.cjs` contient des scénarios N3 (sélection et démarrage), un scénario ciblé sur trois questions N2 supplémentaires et leurs 11 traductions, et un scénario générique de reprise/commandes de session. La recherche dans ce fichier ne trouve pas de scénario dédié à random-all, Boss ou Survival.
+- Les autres fichiers de tests recensés couvrent syntaxe, intégrité de projet, distracteurs, interfaces secondaires, PWA, administration et localisation d'interface ; aucun nom de test identifié ne cible explicitement la reconstruction des banques random-all.
+
+### N3 généré : couverture de code, pas preuve de qualité
+
+- Le code de `n3.js` applique des traductions aux questions générées des blocs 2 à 8 et J à partir de `promptI18n.blocks`, de la séquence et de la variante ; il crée ensuite des traductions de contexte dans les 11 langues déclarées.
+- Le bloc 1 possède un chemin séparé avec ses propres modèles et remplacements.
+- Le feedback N3 lit bien ces champs dédiés. Toutefois, aucun test recensé ne valide exhaustivement chaque ID généré, chaque variante, chaque locale, ni la fidélité linguistique du résultat.
+- Pour les questions manuelles, le code ajoute le dictionnaire `N3_MANUAL_PROMPT_TRANSLATIONS_FR` dans `promptTranslations.fr`. Les traductions de prompts manuels restent donc couvertes en français uniquement dans ce chemin.
+
+**Conclusion :** il existe des tests de démarrage et de quelques cas ciblés, mais pas de preuve de non-régression transversale pour random-all/Boss/Survival, ni de test exhaustif de l'alignement des traductions N3 générées et manuelles. Aucun de ces tests n'a été exécuté pendant cette session ; l'inventaire décrit leur contenu statique.
+
 ## 3. Tests existants et limites observées
 
 - `tests/n2-localization.test.cjs` : contrôle la couverture structurelle des 240 questions supplémentaires dans 11 langues, les 200 entrées de chaque tableau N2 de base, et quelques exemples ciblés.
