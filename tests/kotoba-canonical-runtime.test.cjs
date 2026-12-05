@@ -13,20 +13,8 @@ function extractFunction(source, name) {
   assert.notEqual(start, -1, "missing function " + name);
   const open = source.indexOf("{", start);
   let depth = 0;
-  let quote = null;
-  let escaped = false;
   for (let i = open; i < source.length; i++) {
     const char = source[i];
-    if (quote) {
-      if (escaped) escaped = false;
-      else if (char === "\\\\") escaped = true;
-      else if (char === quote) quote = null;
-      continue;
-    }
-    if (char === '"' || char === "'") {
-      quote = char;
-      continue;
-    }
     if (char === "{") depth++;
     else if (char === "}" && --depth === 0) return source.slice(start, i + 1);
   }
