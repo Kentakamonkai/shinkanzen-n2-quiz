@@ -182,6 +182,33 @@
       "type": "integer",
       "minimum": 1,
       "maximum": 6
+    },
+    "kanji": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Kanji character or character form associated with a kanji study record."
+    },
+    "word": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Japanese lexical item studied in a kanji flashcard."
+    },
+    "reading": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Japanese reading of the lexical item."
+    },
+    "step": {
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 250
     }
   },
   "$defs": {
