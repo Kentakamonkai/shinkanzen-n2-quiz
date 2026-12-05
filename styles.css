@@ -2058,7 +2058,7 @@ body[data-theme="retro"] .revision-tile,body[data-theme="retro"] .player-summary
 body[data-theme="retro"] button,body[data-theme="retro"] .revision-tile{image-rendering:pixelated}
 .theme-setting-field small{font-size:10px;font-weight:500;color:var(--muted)}
 .december-exam-message{display:flex;align-items:center;gap:16px;margin:0 0 22px;padding:20px 22px;border:1px solid #d8bd83;border-radius:18px;background:radial-gradient(circle at 95% 5%,rgba(255,224,148,.35),transparent 35%),linear-gradient(120deg,#fff6df,#f4e6c6);color:#493b28;box-shadow:0 12px 28px rgba(123,91,42,.12)}
-.december-exam-message.hidden{display:none}
+.december-exam-message.hidden,.december-exam-message[hidden]{display:none!important}
 .december-message-mark{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:15px;background:#e7c982;color:#fff;font-size:25px}
 .december-message-kicker{margin:0 0 5px;font-size:9px;font-weight:900;letter-spacing:.18em;color:#92723b}
 .december-exam-message h2{margin:0 0 5px;font:700 20px var(--display-font)}
