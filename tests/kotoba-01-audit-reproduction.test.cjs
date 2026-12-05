@@ -115,7 +115,8 @@ test("KOT-VERIFY-002 N2 extra: all 240 stable IDs resolve to their own translati
   for (const record of canonical) {
     assert.equal(record.status, "draft");
     assert.ok(Object.values(record.translations).every(translation => translation.status === "needs_review"));
-    assert.equal(record.answer.choiceId, record.choices[record.choices.findIndex(choice => choice.text === qs.find(question => question.id === record.id).choices[qs.find(question => question.id === record.id).answer])].id);
+    const original = qs.find(question => question.id === record.id);
+    assert.equal(record.answer.choiceId, record.choices[original.answer].id);
   }
   const first = qs.find(q => q.id === "n2-extra-01-001");
   assert.match(first.prompt, /出発/);
