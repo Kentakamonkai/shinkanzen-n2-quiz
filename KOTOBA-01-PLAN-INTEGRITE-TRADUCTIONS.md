@@ -156,7 +156,7 @@ Mettre à jour ce tableau à chaque session. Une étape ne devient « terminée 
 
 | Étape | Statut initial | Preuve / notes |
 |---|---|---|
-| 1. Audit exhaustif | En cours | [Rapport initial du 2026-12-05](KOTOBA-01-AUDIT-INITIAL.md) — cartographie N2/N3 partielle ; vocabulaire, kanji, thème-betsu et parcours complets à auditer |
+| 1. Audit exhaustif | En cours | [Rapport d'audit du 2026-12-05](KOTOBA-01-AUDIT-INITIAL.md) — N2/N3 partiels ; inventaire statique vocabulaire (606), kanji (773) et テーマ別 (218) ajouté. Parcours transversaux, vérifications linguistiques exhaustives et contrôles de couverture restent à faire. Branche de travail : `audit/kotoba-01-vocabulary-kanji-theme`. |
 | 2. Modèle canonique | À faire | — |
 | 3. Moteur d'affichage | À faire | — |
 | 4. Correction des données | À faire | — |
