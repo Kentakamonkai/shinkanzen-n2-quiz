@@ -1544,7 +1544,7 @@ test("KOToba-01 cross-module translation defects reproduce in the real browser r
   expect(result.savedMixedBank).toBe(false);
   expect(result.restoredIsN2).toBe(true);
   expect(result.restoredQuestionIds).not.toEqual(result.expectedMixedIds);
-  expect(result.n3Translation).toBe("translationUnavailable");
+  expect(result.n3Translation).toBe("La traduction n’est pas disponible dans cette langue.");
   expect(result.bossTranslation).toBe("彼は毎朝駅まで歩いている。");
   expect(result.themeTranslation).toBe("translationUnavailable");
   expect(result.legacySource).toBe("n3-grammar");
