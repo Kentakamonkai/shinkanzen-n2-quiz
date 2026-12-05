@@ -136,7 +136,8 @@ const ADMIN_COPY={
     "unavailable": "không khả dụng",
     "version": "Phiên bản",
     "resultsCategory": "KẾT QUẢ",
-    "weakCategory": "ĐIỂM YẾU"
+    "weakCategory": "ĐIỂM YẾU",
+    "participantsCount": "người tham gia"
   },
   "zh-CN": {
     "adminEyebrow": "管理后台",
@@ -270,7 +271,8 @@ const ADMIN_COPY={
     "unavailable": "不可用",
     "version": "版本",
     "resultsCategory": "结果",
-    "weakCategory": "薄弱点"
+    "weakCategory": "薄弱点",
+    "participantsCount": "参与者"
   },
   "zh-TW": {
     "adminEyebrow": "管理後台",
@@ -404,7 +406,8 @@ const ADMIN_COPY={
     "unavailable": "無法使用",
     "version": "版本",
     "resultsCategory": "結果",
-    "weakCategory": "弱點"
+    "weakCategory": "弱點",
+    "participantsCount": "參與者"
   },
   "ko": {
     "adminEyebrow": "관리",
@@ -538,7 +541,8 @@ const ADMIN_COPY={
     "unavailable": "사용할 수 없음",
     "version": "버전",
     "resultsCategory": "결과",
-    "weakCategory": "취약점"
+    "weakCategory": "취약점",
+    "participantsCount": "참여자"
   },
   "es": {
     "adminEyebrow": "ADMINISTRACIÓN",
@@ -672,7 +676,8 @@ const ADMIN_COPY={
     "unavailable": "no disponible",
     "version": "Versión",
     "resultsCategory": "RESULTADOS",
-    "weakCategory": "PUNTOS DÉBILES"
+    "weakCategory": "PUNTOS DÉBILES",
+    "participantsCount": "participantes"
   },
   "it": {
     "adminEyebrow": "AMMINISTRAZIONE",
@@ -806,7 +811,8 @@ const ADMIN_COPY={
     "unavailable": "non disponibile",
     "version": "Versione",
     "resultsCategory": "RISULTATI",
-    "weakCategory": "PUNTI DEBOLI"
+    "weakCategory": "PUNTI DEBOLI",
+    "participantsCount": "partecipanti"
   },
   "ne": {
     "adminEyebrow": "प्रशासन",
@@ -940,7 +946,8 @@ const ADMIN_COPY={
     "unavailable": "उपलब्ध छैन",
     "version": "संस्करण",
     "resultsCategory": "नतिजा",
-    "weakCategory": "कमजोर पक्ष"
+    "weakCategory": "कमजोर पक्ष",
+    "participantsCount": "सहभागीहरू"
   },
   "my": {
     "adminEyebrow": "စီမံခန့်ခွဲမှု",
@@ -1074,7 +1081,8 @@ const ADMIN_COPY={
     "unavailable": "မရနိုင်ပါ",
     "version": "ဗားရှင်း",
     "resultsCategory": "ရလဒ်များ",
-    "weakCategory": "အားနည်းချက်များ"
+    "weakCategory": "အားနည်းချက်များ",
+    "participantsCount": "ပါဝင်သူများ"
   },
   "fr": {
     "adminEyebrow": "ADMINISTRATION",
@@ -1208,7 +1216,8 @@ const ADMIN_COPY={
     "unavailable": "indisponible",
     "version": "Version",
     "resultsCategory": "RÉSULTATS",
-    "weakCategory": "POINTS FAIBLES"
+    "weakCategory": "POINTS FAIBLES",
+    "participantsCount": "participants"
   },
   "en": {
     "adminEyebrow": "ADMINISTRATION",
@@ -1342,7 +1351,8 @@ const ADMIN_COPY={
     "unavailable": "unavailable",
     "version": "Version",
     "resultsCategory": "RESULTS",
-    "weakCategory": "WEAK POINTS"
+    "weakCategory": "WEAK POINTS",
+    "participantsCount": "participants"
   },
   "be": {
     "adminEyebrow": "АДМІНІСТРАВАННЕ",
@@ -1476,7 +1486,8 @@ const ADMIN_COPY={
     "unavailable": "недаступна",
     "version": "Версія",
     "resultsCategory": "ВЫНІКІ",
-    "weakCategory": "СЛАБЫЯ МЕСЦЫ"
+    "weakCategory": "СЛАБЫЯ МЕСЦЫ",
+    "participantsCount": "удзельнікі"
   }
 };
 const ADMIN_LOCALES={"vi":"vi-VN","zh-CN":"zh-CN","zh-TW":"zh-TW","ko":"ko-KR","es":"es-ES","it":"it-IT","ne":"ne-NP","my":"my-MM","fr":"fr-FR","en":"en-US","be":"be-BY"};
@@ -1492,7 +1503,7 @@ function adminPandaLine(){return adminText("pandaNiceTry");}
 function show(name){if(name==="admin")translateAdminStatic();document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$("screen-"+name).classList.add("active");const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",name==="dashboard"&&document.body.classList.contains("personalized-mode"));if(name==="dashboard")document.querySelectorAll("#mobile-nav button").forEach(b=>b.classList.toggle("active",b.dataset.screen==="dashboard"));window.scrollTo({top:0,behavior:"smooth"});}
 function renderOverview(o){const total=Number(o?.total_answers||0),correct=Number(o?.correct_answers||0);const rate=total?Math.round(correct/total*100):0;const data=[[adminText("participants"),o?.participants||0],[adminText("answersRecorded"),total],[adminText("successRate"),rate," %"],[adminText("completedSessions"),o?.completed_sessions||0]];$("admin-kpis").innerHTML=data.map(([l,v,suffix=""])=>'<article class="admin-kpi"><small>'+esc(l)+'</small><strong>'+esc(fmt(v)+suffix)+'</strong></article>').join("");}
 function renderDaily(rows){const el=$("admin-daily-chart");const counts=new Map((rows||[]).map(x=>[String(x.day).slice(0,10),Number(x.answers||0)]));const start=new Date("2026-11-29T12:00:00");const end=new Date();end.setHours(12,0,0,0);const days=[];for(const d=new Date(start);d<=end;d.setDate(d.getDate()+1)){const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");days.push({key,date:new Date(d),answers:counts.get(key)||0});}if(!days.length){el.textContent=adminText("noActivity");return;}const max=Math.max(1,...days.map(x=>x.answers));el.innerHTML=days.map(x=>{const h=x.answers?Math.max(4,x.answers/max*100):0;return '<div class="admin-day-bar" title="'+esc(x.date.toLocaleDateString(adminLocale())+": "+fmt(x.answers)+" "+adminText("answers"))+'"><span class="admin-day-value">'+fmt(x.answers)+'</span><i style="height:'+h+'%"></i><small>'+esc(x.date.toLocaleDateString(adminLocale(),{day:"2-digit",month:"2-digit"}))+'</small></div>';}).join("");}
-function renderSubjects(rows){const el=$("admin-subject-stats");if(!rows?.length){el.textContent=adminText("noSubject");return;}el.innerHTML=rows.map(x=>{const r=Number(x.error_rate||0);return '<div class="admin-subject-row"><strong>'+esc(subject(x.subject_id))+'</strong><span>'+fmt(x.attempts)+' '+adminText("answers")+'</span><span>'+fmt(x.participants)+' '+adminText("participants")+'</span><span>'+r.toFixed(1)+' % '+adminText("errors")+'</span><div class="admin-rate-track"><i style="width:'+Math.max(0,Math.min(100,r))+'%"></i></div></div>';}).join("");}
+function renderSubjects(rows){const el=$("admin-subject-stats");if(!rows?.length){el.textContent=adminText("noSubject");return;}el.innerHTML=rows.map(x=>{const r=Number(x.error_rate||0);return '<div class="admin-subject-row"><strong>'+esc(subject(x.subject_id))+'</strong><span>'+fmt(x.attempts)+' '+adminText("answers")+'</span><span>'+fmt(x.participants)+' '+adminText("participantsCount")+'</span><span>'+r.toFixed(1)+' % '+adminText("errors")+'</span><div class="admin-rate-track"><i style="width:'+Math.max(0,Math.min(100,r))+'%"></i></div></div>';}).join("");}
 function questionLookup(){
  const map=new Map();
  const add=(source,q)=>{
