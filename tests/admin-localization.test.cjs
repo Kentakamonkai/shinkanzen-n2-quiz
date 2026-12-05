@@ -80,7 +80,7 @@ test("admin script remains syntactically valid", () => {
 
 test("admin history and design lab copy covers all 11 locales", () => {
   const extra = extractJsonAssignment(adminSource, "const ADMIN_EXTRA_COPY=");
-  const expected = ["historyCount","historyEmpty","currentVersion","mergedUpdate","pullRequest","prototype","keep","kept","countdown","independentAccess","profile","stats","sessions","errors","level","exp","rank","playerId"].sort();
+  const expected = ["historyCount","historyEmpty","currentVersion","mergedUpdate","pullRequest","releaseNote","prototype","keep","kept","countdown","independentAccess","profile","stats","sessions","errors","level","exp","rank","playerId"].sort();
   assert.deepEqual(Object.keys(extra).sort(), [...locales].sort());
   for (const locale of locales) {
     assert.deepEqual(Object.keys(extra[locale]).sort(), expected, locale + " extra key parity");
