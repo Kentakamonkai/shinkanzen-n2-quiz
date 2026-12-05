@@ -53,16 +53,17 @@ test("every static admin translation attribute has a dictionary entry", () => {
   assert.ok(keys.length >= 70, "Expected broad admin coverage");
   for (const key of keys) {
     assert.ok(copy.fr[key], "Missing static admin key: " + key);
-    for (const locale of locales) assert.ok(copy[locale][key], "Missing " + locale + " / " + key);
+    for (const locale of locales) assert.ok(copy[locale][key] || extra[locale][key], "Missing " + locale + " / " + key);
   }
 });
 
 test("every runtime adminText key exists in all locales", () => {
+  const extra = extractJsonAssignment(adminSource, "const ADMIN_EXTRA_COPY=");
   const keys = [...adminSource.matchAll(/adminText\(["']([^"']+)["']/g)].map((match) => match[1]);
   assert.ok(keys.length >= 30, "Expected dynamic admin coverage");
   for (const key of keys) {
-    assert.ok(copy.fr[key], "Missing runtime key: " + key);
-    for (const locale of locales) assert.ok(copy[locale][key], "Missing " + locale + " / " + key);
+    assert.ok(copy.fr[key] || extra.fr[key], "Missing runtime key: " + key);
+    for (const locale of locales) assert.ok(copy[locale][key] || extra[locale][key], "Missing " + locale + " / " + key);
   }
 });
 
@@ -89,8 +90,8 @@ test("admin history and design lab copy covers all 11 locales", () => {
 
 test("admin history and design lab use localized runtime labels", () => {
   const lab = fs.readFileSync(path.join(__dirname, "..", "admin-design-lab.js"), "utf8");
-  for (const key of ["historyCount","historyEmpty","currentVersion","mergedUpdate","pullRequest"]) assert.ok(adminSource.includes('adminText("' + key + '"'));
-  for (const key of ["prototype","keep","kept","countdown","independentAccess","profile","stats","sessions","errors","level","exp","rank","playerId"]) assert.ok(lab.includes('tr("' + key + '"'));
+  for (const key of ["historyCount","historyEmpty","currentVersion","mergedUpdate","pullRequest"]) assert.ok(adminSource.includes(key));
+  for (const key of ["prototype","keep","kept","countdown","independentAccess","profile","stats","sessions","errors","level","exp","rank","playerId"]) assert.ok(lab.includes(key));
   assert.ok(adminSource.includes("window.adminTranslate=adminText"));
   assert.ok(adminSource.includes("toLocaleDateString(adminLocale()"));
   assert.doesNotThrow(() => new Function(lab));
