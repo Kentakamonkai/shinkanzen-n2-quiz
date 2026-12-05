@@ -549,8 +549,8 @@ function renderDashboard(){
  if(goal>=10&&player.dailyMissionRewardDate!==today){player.dailyMissionRewardAmount=addExperience(20);player.dailyMissionRewardDate=today;savePlayer();}
  
  const level=playerLevel();$("dashboard-greeting").textContent=player.name||"Player";const honor=$("dashboard-honorary-title");if(honor)honor.textContent=player.title||"Débutant";const notebookButton=$("dashboard-mistakes-btn"),notebookCopy=MISTAKE_NOTEBOOK_COPY[state.lang]||MISTAKE_NOTEBOOK_COPY.fr,frequentMistakesLabel=({fr:"Erreurs fréquentes",en:"Frequent mistakes",vi:"Lỗi thường gặp","zh-CN":"常见错误","zh-TW":"常見錯誤",ko:"자주 하는 실수",es:"Errores frecuentes",it:"Errori frequenti",ne:"बारम्बार हुने गल्तीहरू",my:"မကြာခဏမှားသောအချက်များ",be:"Частыя памылкі"})[state.lang]||"Frequent mistakes";if(notebookButton){const label=notebookButton.querySelector("span");if(label)label.textContent=frequentMistakesLabel;}document.querySelectorAll("[data-mistake-nav]").forEach(node=>node.textContent=notebookCopy.nav);
- updateMobileNavLabels();$("dashboard-level").textContent="Niveau "+level.level;$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
- $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?(player.dailyMissionRewardAmount>0?"Défi terminé · +"+player.dailyMissionRewardAmount+" XP gagnés":"Défi terminé."):"Encore "+(10-goal)+" réponse(s) pour terminer ton défi.";
+ updateMobileNavLabels();$("dashboard-level").textContent=appCopy("level",{level:level.level});$("dashboard-xp").textContent=player.xp+" XP";const xpFill=$("dashboard-xp-fill");if(xpFill)xpFill.style.width=(level.within/level.needed*100)+"%";updateAvatar();
+ $("daily-mission-count").textContent=goal+"/10";$("daily-mission-fill").style.width=(goal*10)+"%";$("daily-mission-status").textContent=goal>=10?(player.dailyMissionRewardAmount>0?appCopy("dailyDoneReward",{xp:player.dailyMissionRewardAmount}):appCopy("dailyDone")):appCopy("dailyRemaining",{count:10-goal});
  renderSmartReviewStatus();
  renderDecemberExamMessage();
 }
@@ -922,8 +922,8 @@ function startTimeAttackClock(){if(modeTimer)clearInterval(modeTimer);if(!state.
 function startSelectedMode(mode){
  activeMode=mode||"classic";
  window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
- if(activeMode==="smart"){if(!smartUnlocked()){renderSmartReviewStatus();return;}const smartBank=createSmartReviewBank();if(!smartBank){alert("Aucune erreur personnelle n’a encore été enregistrée. Termine une session avec quelques réponses incorrectes pour activer Smart Review.");return;}window.ACTIVE_QUIZ_DATA=smartBank;startSession("smart",shuffle(smartBank.questions.map((_,i)=>i)).slice(0,25));return;}
- if(activeMode==="boss"){const rows=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[];const readings=[...new Set(rows.map(row=>String(row.reading||"").trim()).filter(Boolean))];const kanjiQuestions=rows.filter(row=>row.word&&row.reading).map((row,index)=>{const wrong=shuffle(readings.filter(value=>value!==row.reading)).slice(0,3);if(wrong.length!==3)return null;const choices=shuffle([row.reading,...wrong]);return {id:"boss-kanji-"+index,_sourceSubject:"kanji",kind:"kanji-reading",prompt:"「"+row.word+"」の読み方として正しいものはどれですか。",choices,answer:choices.indexOf(row.reading),term:row.word,grammar:row.kanji,meaning:row.example||"漢字の読み方を確認しましょう。",hint:row.reading,reading:row.reading,example:row.example};}).filter(Boolean);const pool=[...DATA.questions.map(q=>({...q,_sourceSubject:"grammar"})),...(window.VOCABULARY_QUIZ_DATA?.questions||[]).map(q=>({...q,_sourceSubject:"vocabulary"})),...kanjiQuestions];if(pool.length<20){alert("Il n’y a pas assez de questions disponibles pour lancer le Boss.");return;}const groups={grammar:pool.filter(q=>q._sourceSubject==="grammar"),vocabulary:pool.filter(q=>q._sourceSubject==="vocabulary"),kanji:pool.filter(q=>q._sourceSubject==="kanji")};const quotas={grammar:7,vocabulary:7,kanji:6};const selected=Object.keys(quotas).flatMap(id=>shuffle(groups[id]).slice(0,Math.min(quotas[id],groups[id].length)));if(selected.length<20){const used=new Set(selected);selected.push(...shuffle(pool.filter(q=>!used.has(q))).slice(0,20-selected.length));}if(selected.length<20){alert("Il n’y a pas assez de questions disponibles pour lancer le Boss.");return;}const finalQuestions=shuffle(selected).slice(0,20);window.ACTIVE_QUIZ_DATA={questions:finalQuestions};startSession("boss",finalQuestions.map((_,i)=>i));}
+ if(activeMode==="smart"){if(!smartUnlocked()){renderSmartReviewStatus();return;}const smartBank=createSmartReviewBank();if(!smartBank){alert(appCopy("smartNoErrors"));return;}window.ACTIVE_QUIZ_DATA=smartBank;startSession("smart",shuffle(smartBank.questions.map((_,i)=>i)).slice(0,25));return;}
+ if(activeMode==="boss"){const rows=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[];const readings=[...new Set(rows.map(row=>String(row.reading||"").trim()).filter(Boolean))];const kanjiQuestions=rows.filter(row=>row.word&&row.reading).map((row,index)=>{const wrong=shuffle(readings.filter(value=>value!==row.reading)).slice(0,3);if(wrong.length!==3)return null;const choices=shuffle([row.reading,...wrong]);return {id:"boss-kanji-"+index,_sourceSubject:"kanji",kind:"kanji-reading",prompt:"「"+row.word+"」の読み方として正しいものはどれですか。",choices,answer:choices.indexOf(row.reading),term:row.word,grammar:row.kanji,meaning:row.example||"漢字の読み方を確認しましょう。",hint:row.reading,reading:row.reading,example:row.example};}).filter(Boolean);const pool=[...DATA.questions.map(q=>({...q,_sourceSubject:"grammar"})),...(window.VOCABULARY_QUIZ_DATA?.questions||[]).map(q=>({...q,_sourceSubject:"vocabulary"})),...kanjiQuestions];if(pool.length<20){alert(appCopy("bossNotEnough"));return;}const groups={grammar:pool.filter(q=>q._sourceSubject==="grammar"),vocabulary:pool.filter(q=>q._sourceSubject==="vocabulary"),kanji:pool.filter(q=>q._sourceSubject==="kanji")};const quotas={grammar:7,vocabulary:7,kanji:6};const selected=Object.keys(quotas).flatMap(id=>shuffle(groups[id]).slice(0,Math.min(quotas[id],groups[id].length)));if(selected.length<20){const used=new Set(selected);selected.push(...shuffle(pool.filter(q=>!used.has(q))).slice(0,20-selected.length));}if(selected.length<20){alert("Il n’y a pas assez de questions disponibles pour lancer le Boss.");return;}const finalQuestions=shuffle(selected).slice(0,20);window.ACTIVE_QUIZ_DATA={questions:finalQuestions};startSession("boss",finalQuestions.map((_,i)=>i));}
  else if(activeMode==="timed")startSession("timed",shuffle(DATA.questions.map((_,i)=>i)).slice(0,10));
  else startSession(activeMode,shuffle(DATA.questions.map((_,i)=>i)));
 }
@@ -1973,7 +1973,7 @@ function showAnswer(choice,restoring){
   });
   const vocabularyQuestion=isVocabularyQuestion(question);
   const grammar=vocabularyQuestion?null:getGrammar(question.grammar);
-  const selected=timedOut?"Temps écoulé":(didSkip?t("notAnswered"):question.choices[choice]);
+  const selected=timedOut?appCopy("timedOut"):(didSkip?t("notAnswered"):question.choices[choice]);
   const right=question.choices[question.answer];
   const message=didSkip?pickLocalizedPanda("skip"):(correct?pickLocalizedPanda("happy"):pickLocalizedPanda("sad"));
   const detailParts=[];
@@ -2057,7 +2057,7 @@ function calculateResults(){
       questionIndex:questionIndex,
       prompt:question.prompt||"",
       sentence:completedSentence(question),
-      wrong:selected===-1?null:(selected===-2?"Temps écoulé":(question.choices&&question.choices[selected]!=null?question.choices[selected]:null)),
+      wrong:selected===-1?null:(selected===-2?appCopy("timedOut"):(question.choices&&question.choices[selected]!=null?question.choices[selected]:null)),
       correct:question.choices&&question.choices[question.answer]!=null?question.choices[question.answer]:null,
       grammar:question.grammar||question.term,
       skipped:selected===-1&&!(state.boss?.expired||[]).includes(position),
@@ -2073,10 +2073,10 @@ function calculateResults(){
 }
 function renderResult(result){
   const partial=!state.completed;
-  const bossSummary=document.getElementById("boss-result-summary");if(bossSummary){bossSummary.classList.toggle("hidden",state.mode!=="boss");if(state.mode==="boss"){const b=state.boss||{};bossSummary.innerHTML="<strong>"+(b.won?"Boss vaincu !":"Combat terminé")+"</strong><span>Boss : "+Math.max(0,b.hp??70)+"/70 PV</span><span>Cœurs : "+(b.hearts??3)+"/3</span><span>"+(b.won?"+15 XP de défi":"Bonus de victoire non obtenu")+"</span>";}}
+  const bossSummary=document.getElementById("boss-result-summary");if(bossSummary){bossSummary.classList.toggle("hidden",state.mode!=="boss");if(state.mode==="boss"){const b=state.boss||{};bossSummary.innerHTML="<strong>"+(b.won?appCopy("bossDefeated"):appCopy("battleFinished"))+"</strong><span>"+appCopy("bossLabel")+" : "+Math.max(0,b.hp??70)+"/70 HP</span><span>"+appCopy("heartsLabel")+" : "+(b.hearts??3)+"/3</span><span>"+(b.won?appCopy("bossVictoryReward"):appCopy("bossNoVictoryReward"))+"</span>";}}
   $("result-page-eyebrow").textContent=partial?t("progressReviewEyebrow"):t("finished");
-  $("result-page-title").textContent=state.subjectId==="n3-grammar"?(partial?"N3 · Bilan provisoire":"N3 · Bilan de la session"):(state.subjectId==="kanji"?(state.lang==="fr"?"Bilan de la session 漢字":"漢字 study summary"):(state.subjectId==="vocabulary"?(partial?(window.VOCABULARY_UI_LABELS?.[state.lang]?.partialResultTitle||"Interim vocabulary results"):(window.VOCABULARY_UI_LABELS?.[state.lang]?.resultTitle||"Vocabulary results")):(state.subjectId==="boss-mix"?(partial?"Bilan provisoire du Boss mode":"Bilan du Boss mode"):(partial?t("progressReviewTitle"):t("resultTitle")))));
-  const chapterHeading=document.querySelector("#screen-result .result-panel h2");if(chapterHeading&&state.subjectId==="kanji")chapterHeading.textContent=state.lang==="fr"?"Résultats par étape":"Results by step";else if(chapterHeading&&state.subjectId==="n3-grammar")chapterHeading.textContent="Résultats par chapitre";else if(chapterHeading&&state.subjectId==="vocabulary")chapterHeading.textContent=window.VOCABULARY_UI_LABELS?.[state.lang]?.resultsByWeek||"Results by week";else if(chapterHeading&&state.subjectId==="boss-mix")chapterHeading.textContent="Résultats par matière";
+  $("result-page-title").textContent=state.subjectId==="n3-grammar"?(partial?appCopy("n3PartialTitle"):appCopy("n3FinalTitle")):(state.subjectId==="kanji"?appCopy("kanjiResultTitle"):(state.subjectId==="vocabulary"?(partial?(window.VOCABULARY_UI_LABELS?.[state.lang]?.partialResultTitle||"Interim vocabulary results"):(window.VOCABULARY_UI_LABELS?.[state.lang]?.resultTitle||"Vocabulary results")):(state.subjectId==="boss-mix"?(partial?appCopy("bossPartialTitle"):appCopy("bossFinalTitle")):(partial?t("progressReviewTitle"):t("resultTitle")))));
+  const chapterHeading=document.querySelector("#screen-result .result-panel h2");if(chapterHeading&&state.subjectId==="kanji")chapterHeading.textContent=appCopy("kanjiStepResults");else if(chapterHeading&&state.subjectId==="n3-grammar")chapterHeading.textContent=appCopy("n3ChapterResults");else if(chapterHeading&&state.subjectId==="vocabulary")chapterHeading.textContent=window.VOCABULARY_UI_LABELS?.[state.lang]?.resultsByWeek||"Results by week";else if(chapterHeading&&state.subjectId==="boss-mix")chapterHeading.textContent=appCopy("bossSubjectResults");
   if(state.subjectId==="vocabulary")$("result-restart").textContent=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].restart)||"Recommencer la session";
   if(state.subjectId==="grammar-n2")$("result-restart").textContent=({fr:"Refaire 25 questions",en:"Retry 25 questions",vi:"Làm lại 25 câu hỏi","zh-CN":"重新答25道题","zh-TW":"重新作答25題",ko:"25문제 다시 풀기",es:"Repetir 25 preguntas",it:"Ripeti 25 domande",ne:"२५ प्रश्न फेरि गर्नुहोस्",my:"မေးခွန်း ၂၅ ခု ပြန်ဖြေပါ",be:"Паўтарыць 25 пытанняў"})[state.lang]||"Retry 25 questions";
   const retryCount=state.order.length||0;
@@ -2321,6 +2321,269 @@ Object.entries(UI_PATCHES).forEach(([lang,translations])=>Object.assign(UI[lang]
 const UI_ACCESSIBILITY_PATCHES = {"vi":{"jumpInvalid":"Vui lòng nhập số từ 1 đến 100.","questionBankError":"Không thể tải bộ câu hỏi. Vui lòng tải lại trang.","homePandaAlt":"Chú gấu trúc pixel chào đón người học.","pandaAlt":"Nhân vật gấu trúc pixel."},"zh-CN":{"jumpInvalid":"请输入1到100之间的数字。","questionBankError":"题库无法使用，请重新加载页面。","homePandaAlt":"欢迎学习者的像素风熊猫。","pandaAlt":"像素风熊猫角色。"},"zh-TW":{"jumpInvalid":"請輸入1到100之間的數字。","questionBankError":"題庫無法使用，請重新載入頁面。","homePandaAlt":"歡迎學習者的像素風熊貓。","pandaAlt":"像素風熊貓角色。"},"ko":{"jumpInvalid":"1부터 100 사이의 숫자를 입력하세요.","questionBankError":"문제 은행을 불러올 수 없습니다. 페이지를 새로고침하세요.","homePandaAlt":"학습자를 반기는 픽셀 아트 판다.","pandaAlt":"픽셀 아트 판다 캐릭터."},"es":{"jumpInvalid":"Introduce un número del 1 al 100.","questionBankError":"No se puede cargar el banco de preguntas. Recarga la página.","homePandaAlt":"Panda pixelado que da la bienvenida a los estudiantes.","pandaAlt":"Personaje de panda en pixel art."},"it":{"jumpInvalid":"Inserisci un numero da 1 a 100.","questionBankError":"La banca dati delle domande non è disponibile. Ricarica la pagina.","homePandaAlt":"Panda in pixel art che dà il benvenuto agli studenti.","pandaAlt":"Mascotte panda in pixel art."},"ne":{"jumpInvalid":"कृपया १ देखि १०० सम्मको सङ्ख्या लेख्नुहोस्।","questionBankError":"प्रश्नहरूको सूची उपलब्ध छैन। कृपया पृष्ठ फेरि लोड गर्नुहोस्।","homePandaAlt":"विद्यार्थीहरूलाई स्वागत गर्ने पिक्सेल कला पाण्डा।","pandaAlt":"पिक्सेल कला पाण्डा पात्र।"},"my":{"jumpInvalid":"၁ မှ ၁၀၀ အတွင်း နံပါတ်တစ်ခု ထည့်ပါ။","questionBankError":"မေးခွန်းစာရင်းကို ဖွင့်မရပါ။ စာမျက်နှာကို ပြန်ဖွင့်ပါ။","homePandaAlt":"သင်ယူသူများကို ကြိုဆိုနေသော pixel art ပန်ဒါ။","pandaAlt":"Pixel art ပန်ဒါဇာတ်ကောင်။"},"fr":{"jumpInvalid":"Entre un numéro entre 1 et 100.","questionBankError":"La banque de questions est indisponible. Recharge la page.","homePandaAlt":"Petit panda en pixel art qui accueille les élèves.","pandaAlt":"Mascotte panda en pixel art."},"en":{"jumpInvalid":"Enter a number from 1 to 100.","questionBankError":"The question bank is unavailable. Please reload the page.","homePandaAlt":"Pixel-art panda welcoming learners.","pandaAlt":"Pixel-art panda mascot."},"be":{"jumpInvalid":"Увядзі лік ад 1 да 100.","questionBankError":"Банк пытанняў недаступны. Калі ласка, перазагрузі старонку.","homePandaAlt":"Панда ў піксельным стылі, якая вітае вучняў.","pandaAlt":"Панда-маскот у піксельным стылі."}};
 Object.entries(UI_ACCESSIBILITY_PATCHES).forEach(([lang,translations])=>Object.assign(UI[lang],translations));
 
+
+
+// Runtime copy for dashboard missions, game alerts and mixed-mode results.
+const APP_RUNTIME_COPY={
+  "fr": {
+    "level": "Niveau {level}",
+    "dailyDoneReward": "Défi terminé · +{xp} XP gagnés",
+    "dailyDone": "Défi terminé.",
+    "dailyRemaining": "Encore {count} réponse(s) pour terminer ton défi.",
+    "smartNoErrors": "Aucune erreur personnelle n’a encore été enregistrée. Termine une session avec quelques réponses incorrectes pour activer Smart Review.",
+    "bossNotEnough": "Il n’y a pas assez de questions disponibles pour lancer le Boss.",
+    "timedOut": "Temps écoulé",
+    "bossDefeated": "Boss vaincu !",
+    "battleFinished": "Combat terminé",
+    "bossLabel": "Boss",
+    "heartsLabel": "Cœurs",
+    "bossVictoryReward": "+15 XP de défi",
+    "bossNoVictoryReward": "Bonus de victoire non obtenu",
+    "kanjiResultTitle": "Bilan de la session 漢字",
+    "kanjiStepResults": "Résultats par étape",
+    "n3PartialTitle": "N3 · Bilan provisoire",
+    "n3FinalTitle": "N3 · Bilan de la session",
+    "n3ChapterResults": "Résultats par chapitre",
+    "bossPartialTitle": "Bilan provisoire du Boss mode",
+    "bossFinalTitle": "Bilan du Boss mode",
+    "bossSubjectResults": "Résultats par matière"
+  },
+  "en": {
+    "level": "Level {level}",
+    "dailyDoneReward": "Challenge complete · +{xp} XP earned",
+    "dailyDone": "Challenge complete.",
+    "dailyRemaining": "{count} more answer(s) to complete your challenge.",
+    "smartNoErrors": "No personal mistakes have been recorded yet. Complete a session with a few incorrect answers to unlock Smart Review.",
+    "bossNotEnough": "There are not enough questions available to start the Boss challenge.",
+    "timedOut": "Time is up",
+    "bossDefeated": "Boss defeated!",
+    "battleFinished": "Battle finished",
+    "bossLabel": "Boss",
+    "heartsLabel": "Hearts",
+    "bossVictoryReward": "+15 challenge XP",
+    "bossNoVictoryReward": "Victory bonus not earned",
+    "kanjiResultTitle": "漢字 session summary",
+    "kanjiStepResults": "Results by step",
+    "n3PartialTitle": "N3 · Interim results",
+    "n3FinalTitle": "N3 · Session results",
+    "n3ChapterResults": "Results by chapter",
+    "bossPartialTitle": "Boss mode · Interim results",
+    "bossFinalTitle": "Boss mode · Results",
+    "bossSubjectResults": "Results by subject"
+  },
+  "vi": {
+    "level": "Cấp độ {level}",
+    "dailyDoneReward": "Hoàn thành thử thách · nhận +{xp} XP",
+    "dailyDone": "Đã hoàn thành thử thách.",
+    "dailyRemaining": "Còn {count} câu trả lời nữa để hoàn thành thử thách.",
+    "smartNoErrors": "Chưa ghi nhận lỗi cá nhân nào. Hãy hoàn thành một buổi học với một vài câu trả lời sai để mở khóa Smart Review.",
+    "bossNotEnough": "Không đủ câu hỏi để bắt đầu thử thách Boss.",
+    "timedOut": "Hết giờ",
+    "bossDefeated": "Đã đánh bại Boss!",
+    "battleFinished": "Trận đấu kết thúc",
+    "bossLabel": "Boss",
+    "heartsLabel": "Tim",
+    "bossVictoryReward": "+15 XP thử thách",
+    "bossNoVictoryReward": "Chưa nhận được thưởng chiến thắng",
+    "kanjiResultTitle": "Tổng kết buổi học 漢字",
+    "kanjiStepResults": "Kết quả theo bước",
+    "n3PartialTitle": "N3 · Kết quả tạm thời",
+    "n3FinalTitle": "N3 · Tổng kết buổi học",
+    "n3ChapterResults": "Kết quả theo bài",
+    "bossPartialTitle": "Boss mode · Kết quả tạm thời",
+    "bossFinalTitle": "Boss mode · Kết quả",
+    "bossSubjectResults": "Kết quả theo môn"
+  },
+  "zh-CN": {
+    "level": "等级 {level}",
+    "dailyDoneReward": "挑战完成 · 获得 +{xp} XP",
+    "dailyDone": "挑战已完成。",
+    "dailyRemaining": "还需回答 {count} 题即可完成挑战。",
+    "smartNoErrors": "目前还没有记录到个人错题。完成一次包含几道错题的练习，即可启用 Smart Review。",
+    "bossNotEnough": "可用题目不足，无法开始 Boss 挑战。",
+    "timedOut": "时间到",
+    "bossDefeated": "击败 Boss！",
+    "battleFinished": "战斗结束",
+    "bossLabel": "Boss",
+    "heartsLabel": "生命",
+    "bossVictoryReward": "+15 挑战 XP",
+    "bossNoVictoryReward": "未获得胜利奖励",
+    "kanjiResultTitle": "漢字学习总结",
+    "kanjiStepResults": "各阶段结果",
+    "n3PartialTitle": "N3 · 阶段性结果",
+    "n3FinalTitle": "N3 · 本次学习总结",
+    "n3ChapterResults": "各课成绩",
+    "bossPartialTitle": "Boss 模式 · 阶段性结果",
+    "bossFinalTitle": "Boss 模式 · 结果",
+    "bossSubjectResults": "各科目结果"
+  },
+  "zh-TW": {
+    "level": "等級 {level}",
+    "dailyDoneReward": "挑戰完成 · 獲得 +{xp} XP",
+    "dailyDone": "挑戰已完成。",
+    "dailyRemaining": "還需回答 {count} 題即可完成挑戰。",
+    "smartNoErrors": "目前尚未記錄個人錯題。完成一場包含幾題錯題的練習，即可啟用 Smart Review。",
+    "bossNotEnough": "可用題目不足，無法開始 Boss 挑戰。",
+    "timedOut": "時間到",
+    "bossDefeated": "擊敗 Boss！",
+    "battleFinished": "戰鬥結束",
+    "bossLabel": "Boss",
+    "heartsLabel": "生命",
+    "bossVictoryReward": "+15 挑戰 XP",
+    "bossNoVictoryReward": "未獲得勝利獎勵",
+    "kanjiResultTitle": "漢字學習總結",
+    "kanjiStepResults": "各階段結果",
+    "n3PartialTitle": "N3 · 階段性結果",
+    "n3FinalTitle": "N3 · 本次學習總結",
+    "n3ChapterResults": "各課成績",
+    "bossPartialTitle": "Boss 模式 · 階段性結果",
+    "bossFinalTitle": "Boss 模式 · 結果",
+    "bossSubjectResults": "各科目結果"
+  },
+  "ko": {
+    "level": "레벨 {level}",
+    "dailyDoneReward": "도전 완료 · +{xp} XP 획득",
+    "dailyDone": "도전을 완료했습니다.",
+    "dailyRemaining": "도전을 완료하려면 {count}개 답변이 더 필요합니다.",
+    "smartNoErrors": "아직 기록된 개인 오답이 없습니다. 몇 문제를 틀린 학습 세션을 완료하면 Smart Review가 활성화됩니다.",
+    "bossNotEnough": "Boss 도전을 시작하기에 문제가 부족합니다.",
+    "timedOut": "시간 종료",
+    "bossDefeated": "Boss를 물리쳤습니다!",
+    "battleFinished": "전투 종료",
+    "bossLabel": "Boss",
+    "heartsLabel": "하트",
+    "bossVictoryReward": "도전 보너스 +15 XP",
+    "bossNoVictoryReward": "승리 보너스를 획득하지 못했습니다",
+    "kanjiResultTitle": "漢字 학습 결과",
+    "kanjiStepResults": "단계별 결과",
+    "n3PartialTitle": "N3 · 중간 결과",
+    "n3FinalTitle": "N3 · 학습 결과",
+    "n3ChapterResults": "과별 결과",
+    "bossPartialTitle": "Boss 모드 · 중간 결과",
+    "bossFinalTitle": "Boss 모드 · 결과",
+    "bossSubjectResults": "과목별 결과"
+  },
+  "es": {
+    "level": "Nivel {level}",
+    "dailyDoneReward": "Reto completado · +{xp} XP obtenidos",
+    "dailyDone": "Reto completado.",
+    "dailyRemaining": "Te faltan {count} respuesta(s) para completar el reto.",
+    "smartNoErrors": "Todavía no se han registrado errores personales. Completa una sesión con algunas respuestas incorrectas para activar Smart Review.",
+    "bossNotEnough": "No hay suficientes preguntas para iniciar el reto del Boss.",
+    "timedOut": "Se acabó el tiempo",
+    "bossDefeated": "¡Boss derrotado!",
+    "battleFinished": "Combate terminado",
+    "bossLabel": "Boss",
+    "heartsLabel": "Corazones",
+    "bossVictoryReward": "+15 XP de desafío",
+    "bossNoVictoryReward": "No se obtuvo la bonificación por victoria",
+    "kanjiResultTitle": "Resumen de la sesión 漢字",
+    "kanjiStepResults": "Resultados por etapa",
+    "n3PartialTitle": "N3 · Resultados provisionales",
+    "n3FinalTitle": "N3 · Resumen de la sesión",
+    "n3ChapterResults": "Resultados por capítulo",
+    "bossPartialTitle": "Boss mode · Resultados provisionales",
+    "bossFinalTitle": "Boss mode · Resultados",
+    "bossSubjectResults": "Resultados por materia"
+  },
+  "it": {
+    "level": "Livello {level}",
+    "dailyDoneReward": "Sfida completata · +{xp} XP ottenuti",
+    "dailyDone": "Sfida completata.",
+    "dailyRemaining": "Ti mancano {count} risposte per completare la sfida.",
+    "smartNoErrors": "Non sono ancora stati registrati errori personali. Completa una sessione con alcune risposte errate per attivare Smart Review.",
+    "bossNotEnough": "Non ci sono abbastanza domande per avviare la sfida Boss.",
+    "timedOut": "Tempo scaduto",
+    "bossDefeated": "Boss sconfitto!",
+    "battleFinished": "Combattimento terminato",
+    "bossLabel": "Boss",
+    "heartsLabel": "Cuori",
+    "bossVictoryReward": "+15 XP sfida",
+    "bossNoVictoryReward": "Bonus vittoria non ottenuto",
+    "kanjiResultTitle": "Riepilogo della sessione 漢字",
+    "kanjiStepResults": "Risultati per fase",
+    "n3PartialTitle": "N3 · Risultati provvisori",
+    "n3FinalTitle": "N3 · Riepilogo della sessione",
+    "n3ChapterResults": "Risultati per capitolo",
+    "bossPartialTitle": "Boss mode · Risultati provvisori",
+    "bossFinalTitle": "Boss mode · Risultati",
+    "bossSubjectResults": "Risultati per materia"
+  },
+  "ne": {
+    "level": "स्तर {level}",
+    "dailyDoneReward": "चुनौती पूरा भयो · +{xp} XP प्राप्त",
+    "dailyDone": "चुनौती पूरा भयो।",
+    "dailyRemaining": "चुनौती पूरा गर्न अझै {count} उत्तर चाहिन्छ।",
+    "smartNoErrors": "अहिलेसम्म व्यक्तिगत गल्तीहरू रेकर्ड भएका छैनन्। Smart Review खोल्न केही गलत उत्तरसहितको अभ्यास सत्र पूरा गर्नुहोस्।",
+    "bossNotEnough": "Boss चुनौती सुरु गर्न पर्याप्त प्रश्नहरू उपलब्ध छैनन्।",
+    "timedOut": "समय सकियो",
+    "bossDefeated": "Boss पराजित भयो!",
+    "battleFinished": "लडाइँ समाप्त भयो",
+    "bossLabel": "Boss",
+    "heartsLabel": "मुटु",
+    "bossVictoryReward": "+15 चुनौती XP",
+    "bossNoVictoryReward": "जितको बोनस प्राप्त भएन",
+    "kanjiResultTitle": "漢字 अध्ययन सत्रको सारांश",
+    "kanjiStepResults": "चरणअनुसार नतिजा",
+    "n3PartialTitle": "N3 · अन्तरिम नतिजा",
+    "n3FinalTitle": "N3 · अध्ययन सत्रको नतिजा",
+    "n3ChapterResults": "पाठअनुसार नतिजा",
+    "bossPartialTitle": "Boss मोड · अन्तरिम नतिजा",
+    "bossFinalTitle": "Boss मोड · नतिजा",
+    "bossSubjectResults": "विषयअनुसार नतिजा"
+  },
+  "my": {
+    "level": "အဆင့် {level}",
+    "dailyDoneReward": "စိန်ခေါ်မှု ပြီးဆုံးပါပြီ · +{xp} XP ရရှိ",
+    "dailyDone": "စိန်ခေါ်မှု ပြီးဆုံးပါပြီ။",
+    "dailyRemaining": "စိန်ခေါ်မှု ပြီးဆုံးရန် အဖြေ {count} ခု ထပ်လိုပါသည်။",
+    "smartNoErrors": "ကိုယ်ပိုင်အမှားများကို မမှတ်တမ်းတင်ရသေးပါ။ Smart Review ကို ဖွင့်ရန် အဖြေမှားအချို့ပါဝင်သော လေ့ကျင့်မှုတစ်ခုကို ပြီးဆုံးပါ။",
+    "bossNotEnough": "Boss စိန်ခေါ်မှု စတင်ရန် မေးခွန်း မလုံလောက်ပါ။",
+    "timedOut": "အချိန်ကုန်သွားပါပြီ",
+    "bossDefeated": "Boss ကို အနိုင်ယူပြီးပါပြီ!",
+    "battleFinished": "တိုက်ပွဲပြီးဆုံးပါပြီ",
+    "bossLabel": "Boss",
+    "heartsLabel": "အသက်",
+    "bossVictoryReward": "+15 စိန်ခေါ်မှု XP",
+    "bossNoVictoryReward": "အနိုင်ရဆု မရရှိပါ",
+    "kanjiResultTitle": "漢字 လေ့လာမှုအနှစ်ချုပ်",
+    "kanjiStepResults": "အဆင့်အလိုက်ရလဒ်",
+    "n3PartialTitle": "N3 · ကြားဖြတ်ရလဒ်",
+    "n3FinalTitle": "N3 · လေ့လာမှုအနှစ်ချုပ်",
+    "n3ChapterResults": "အခန်းအလိုက်ရလဒ်",
+    "bossPartialTitle": "Boss မုဒ် · ကြားဖြတ်ရလဒ်",
+    "bossFinalTitle": "Boss မုဒ် · ရလဒ်",
+    "bossSubjectResults": "ဘာသာရပ်အလိုက်ရလဒ်"
+  },
+  "be": {
+    "level": "Узровень {level}",
+    "dailyDoneReward": "Заданне выканана · атрымана +{xp} XP",
+    "dailyDone": "Заданне выканана.",
+    "dailyRemaining": "Каб выканаць заданне, трэба адказаць яшчэ на {count} пытанняў.",
+    "smartNoErrors": "Асабістыя памылкі пакуль не запісаныя. Каб адкрыць Smart Review, завяршы сесію з некалькімі няправільнымі адказамі.",
+    "bossNotEnough": "Недастаткова пытанняў, каб пачаць выпрабаванне з Босам.",
+    "timedOut": "Час скончыўся",
+    "bossDefeated": "Бос пераможаны!",
+    "battleFinished": "Бітва завершана",
+    "bossLabel": "Бос",
+    "heartsLabel": "Жыцці",
+    "bossVictoryReward": "+15 XP за выпрабаванне",
+    "bossNoVictoryReward": "Бонус за перамогу не атрыманы",
+    "kanjiResultTitle": "Вынік занятку 漢字",
+    "kanjiStepResults": "Вынікі па этапах",
+    "n3PartialTitle": "N3 · Прамежкавыя вынікі",
+    "n3FinalTitle": "N3 · Вынік занятку",
+    "n3ChapterResults": "Вынікі па раздзелах",
+    "bossPartialTitle": "Рэжым Боса · Прамежкавыя вынікі",
+    "bossFinalTitle": "Рэжым Боса · Вынікі",
+    "bossSubjectResults": "Вынікі па прадметах"
+  }
+};
+function appCopy(key,values={}){
+ const language=APP_RUNTIME_COPY[state.lang]||APP_RUNTIME_COPY.en;
+ const template=language[key]||APP_RUNTIME_COPY.en[key]||key;
+ return String(template).replace(/\{(\w+)\}/g,(_,name)=>String(values[name]??""));
+}
 $("report-question-btn")?.addEventListener("click",reportCurrentQuestion);
 $("dashboard-language-select").value=localStorage.getItem(LANGUAGE_PREF_KEY)||"fr";
 setExperienceMode(getExperienceMode());
