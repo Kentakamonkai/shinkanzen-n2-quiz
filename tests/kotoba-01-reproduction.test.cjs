@@ -169,3 +169,31 @@ test("EXHAUSTIVE STRUCTURAL CHECK: all 107 manual N3 questions map to exactly on
   }
   for (const id of Object.keys(map)) assert.ok(ids.has(id), "orphan manual translation: " + id);
 });
+
+
+test("EXHAUSTIVE STRUCTURAL CHECK: all 200 N2 base questions map to all 11 translation arrays by their explicit translationIndex", () => {
+  const window = {};
+  const context = vm.createContext({ window, console });
+  vm.runInContext(fs.readFileSync(path.join(root, "data.js"), "utf8"), context, { filename: "data.js" });
+  vm.runInContext(fs.readFileSync(path.join(root, "question-translations.js"), "utf8"), context, { filename: "question-translations.js" });
+  const questions = window.GRAMMAR_QUIZ_DATA.questions;
+  const translations = window.N2_QUESTION_TRANSLATIONS;
+  assert.equal(questions.length, 200);
+  assert.equal(Object.keys(translations).length, 11);
+  const indexes = new Set();
+  for (const question of questions) {
+    assert.ok(Number.isInteger(question.translationIndex), "missing translationIndex: " + question.id);
+    assert.ok(question.translationIndex >= 0 && question.translationIndex < 200, "out-of-range translationIndex: " + question.id);
+    assert.ok(!indexes.has(question.translationIndex), "duplicate translationIndex: " + question.translationIndex);
+    indexes.add(question.translationIndex);
+  }
+  assert.equal(indexes.size, 200);
+  for (const locale of locales) {
+    assert.equal(translations[locale].length, 200, locale + " count");
+    for (const question of questions) {
+      const value = translations[locale][question.translationIndex];
+      assert.equal(typeof value, "string", question.id + " / " + locale);
+      assert.ok(value.trim(), question.id + " / " + locale + " empty");
+    }
+  }
+});
