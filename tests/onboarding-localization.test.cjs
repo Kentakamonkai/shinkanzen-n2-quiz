@@ -22,11 +22,11 @@ function extractOnboardingDictionary() {
     const char = source[i];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === "\\\\") escaped = true;
+      else if (char === "\\") escaped = true;
       else if (char === quote) quote = null;
       continue;
     }
-    if (char === '"' || char === "'" || char === "`") {
+    if (char === '"' || char === "'" || char === "\`") {
       quote = char;
       continue;
     }
@@ -55,7 +55,7 @@ test("all onboarding locales expose the same translation keys", () => {
 });
 
 test("notification setting is translated exactly once in every locale", () => {
-  const occurrences = source.match(/blockNotifications\\s*:/g) || [];
+  const occurrences = source.match(/blockNotifications\s*:/g) || [];
   assert.equal(occurrences.length, locales.length, "Duplicate or misplaced blockNotifications keys");
 
   for (const locale of locales) {
