@@ -31921,7 +31921,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-01",
+    "id": "n3-j-new-01",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -31930,24 +31930,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-01:choice:01",
+        "id": "n3-j-new-01:choice:01",
         "text": "かけて"
       },
       {
-        "id": "n3-J-new-01:choice:02",
+        "id": "n3-j-new-01:choice:02",
         "text": "きって"
       },
       {
-        "id": "n3-J-new-01:choice:03",
+        "id": "n3-j-new-01:choice:03",
         "text": "通して"
       },
       {
-        "id": "n3-J-new-01:choice:04",
+        "id": "n3-j-new-01:choice:04",
         "text": "出して"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-01:choice:01"
+      "choiceId": "n3-j-new-01:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -32061,7 +32061,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-02",
+    "id": "n3-j-new-02",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -32070,24 +32070,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-02:choice:01",
+        "id": "n3-j-new-02:choice:01",
         "text": "かけて"
       },
       {
-        "id": "n3-J-new-02:choice:02",
+        "id": "n3-j-new-02:choice:02",
         "text": "きって"
       },
       {
-        "id": "n3-J-new-02:choice:03",
+        "id": "n3-j-new-02:choice:03",
         "text": "通して"
       },
       {
-        "id": "n3-J-new-02:choice:04",
+        "id": "n3-j-new-02:choice:04",
         "text": "出して"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-02:choice:01"
+      "choiceId": "n3-j-new-02:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -32201,7 +32201,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-03",
+    "id": "n3-j-new-03",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -32210,24 +32210,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-03:choice:01",
+        "id": "n3-j-new-03:choice:01",
         "text": "かけて"
       },
       {
-        "id": "n3-J-new-03:choice:02",
+        "id": "n3-j-new-03:choice:02",
         "text": "きって"
       },
       {
-        "id": "n3-J-new-03:choice:03",
+        "id": "n3-j-new-03:choice:03",
         "text": "通して"
       },
       {
-        "id": "n3-J-new-03:choice:04",
+        "id": "n3-j-new-03:choice:04",
         "text": "出して"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-03:choice:01"
+      "choiceId": "n3-j-new-03:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -32341,7 +32341,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-04",
+    "id": "n3-j-new-04",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -32350,24 +32350,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-04:choice:01",
+        "id": "n3-j-new-04:choice:01",
         "text": "かけ"
       },
       {
-        "id": "n3-J-new-04:choice:02",
+        "id": "n3-j-new-04:choice:02",
         "text": "きり"
       },
       {
-        "id": "n3-J-new-04:choice:03",
+        "id": "n3-j-new-04:choice:03",
         "text": "通し"
       },
       {
-        "id": "n3-J-new-04:choice:04",
+        "id": "n3-j-new-04:choice:04",
         "text": "出し"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-04:choice:01"
+      "choiceId": "n3-j-new-04:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -32481,7 +32481,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-07",
+    "id": "n3-j-new-07",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -32490,24 +32490,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-07:choice:01",
+        "id": "n3-j-new-07:choice:01",
         "text": "きった"
       },
       {
-        "id": "n3-J-new-07:choice:02",
+        "id": "n3-j-new-07:choice:02",
         "text": "かけた"
       },
       {
-        "id": "n3-J-new-07:choice:03",
+        "id": "n3-j-new-07:choice:03",
         "text": "出した"
       },
       {
-        "id": "n3-J-new-07:choice:04",
+        "id": "n3-j-new-07:choice:04",
         "text": "やすかった"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-07:choice:01"
+      "choiceId": "n3-j-new-07:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -32621,7 +32621,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-10",
+    "id": "n3-j-new-10",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -32630,24 +32630,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-10:choice:01",
+        "id": "n3-j-new-10:choice:01",
         "text": "通した"
       },
       {
-        "id": "n3-J-new-10:choice:02",
+        "id": "n3-j-new-10:choice:02",
         "text": "きった"
       },
       {
-        "id": "n3-J-new-10:choice:03",
+        "id": "n3-j-new-10:choice:03",
         "text": "かけた"
       },
       {
-        "id": "n3-J-new-10:choice:04",
+        "id": "n3-j-new-10:choice:04",
         "text": "出した"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-10:choice:01"
+      "choiceId": "n3-j-new-10:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -32761,7 +32761,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-11",
+    "id": "n3-j-new-11",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -32770,24 +32770,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-11:choice:01",
+        "id": "n3-j-new-11:choice:01",
         "text": "通した"
       },
       {
-        "id": "n3-J-new-11:choice:02",
+        "id": "n3-j-new-11:choice:02",
         "text": "きった"
       },
       {
-        "id": "n3-J-new-11:choice:03",
+        "id": "n3-j-new-11:choice:03",
         "text": "かけた"
       },
       {
-        "id": "n3-J-new-11:choice:04",
+        "id": "n3-j-new-11:choice:04",
         "text": "出した"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-11:choice:01"
+      "choiceId": "n3-j-new-11:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -32901,7 +32901,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-12",
+    "id": "n3-j-new-12",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -32910,24 +32910,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-12:choice:01",
+        "id": "n3-j-new-12:choice:01",
         "text": "通した"
       },
       {
-        "id": "n3-J-new-12:choice:02",
+        "id": "n3-j-new-12:choice:02",
         "text": "きった"
       },
       {
-        "id": "n3-J-new-12:choice:03",
+        "id": "n3-j-new-12:choice:03",
         "text": "かけた"
       },
       {
-        "id": "n3-J-new-12:choice:04",
+        "id": "n3-j-new-12:choice:04",
         "text": "出した"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-12:choice:01"
+      "choiceId": "n3-j-new-12:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -33041,7 +33041,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-13",
+    "id": "n3-j-new-13",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -33050,24 +33050,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-13:choice:01",
+        "id": "n3-j-new-13:choice:01",
         "text": "出した"
       },
       {
-        "id": "n3-J-new-13:choice:02",
+        "id": "n3-j-new-13:choice:02",
         "text": "きった"
       },
       {
-        "id": "n3-J-new-13:choice:03",
+        "id": "n3-j-new-13:choice:03",
         "text": "かけた"
       },
       {
-        "id": "n3-J-new-13:choice:04",
+        "id": "n3-j-new-13:choice:04",
         "text": "通した"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-13:choice:01"
+      "choiceId": "n3-j-new-13:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -33181,7 +33181,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-16",
+    "id": "n3-j-new-16",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -33190,24 +33190,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-16:choice:01",
+        "id": "n3-j-new-16:choice:01",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-16:choice:02",
+        "id": "n3-j-new-16:choice:02",
         "text": "にくい"
       },
       {
-        "id": "n3-J-new-16:choice:03",
+        "id": "n3-j-new-16:choice:03",
         "text": "づらい"
       },
       {
-        "id": "n3-J-new-16:choice:04",
+        "id": "n3-j-new-16:choice:04",
         "text": "すぎる"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-16:choice:01"
+      "choiceId": "n3-j-new-16:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -33321,7 +33321,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-17",
+    "id": "n3-j-new-17",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -33330,24 +33330,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-17:choice:01",
+        "id": "n3-j-new-17:choice:01",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-17:choice:02",
+        "id": "n3-j-new-17:choice:02",
         "text": "にくい"
       },
       {
-        "id": "n3-J-new-17:choice:03",
+        "id": "n3-j-new-17:choice:03",
         "text": "づらい"
       },
       {
-        "id": "n3-J-new-17:choice:04",
+        "id": "n3-j-new-17:choice:04",
         "text": "すぎる"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-17:choice:01"
+      "choiceId": "n3-j-new-17:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -33461,7 +33461,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-18",
+    "id": "n3-j-new-18",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -33470,24 +33470,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-18:choice:01",
+        "id": "n3-j-new-18:choice:01",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-18:choice:02",
+        "id": "n3-j-new-18:choice:02",
         "text": "にくい"
       },
       {
-        "id": "n3-J-new-18:choice:03",
+        "id": "n3-j-new-18:choice:03",
         "text": "づらい"
       },
       {
-        "id": "n3-J-new-18:choice:04",
+        "id": "n3-j-new-18:choice:04",
         "text": "すぎる"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-18:choice:01"
+      "choiceId": "n3-j-new-18:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -33601,7 +33601,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-19",
+    "id": "n3-j-new-19",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -33610,24 +33610,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-19:choice:01",
+        "id": "n3-j-new-19:choice:01",
         "text": "にくい"
       },
       {
-        "id": "n3-J-new-19:choice:02",
+        "id": "n3-j-new-19:choice:02",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-19:choice:03",
+        "id": "n3-j-new-19:choice:03",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-19:choice:04",
+        "id": "n3-j-new-19:choice:04",
         "text": "っぽい"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-19:choice:01"
+      "choiceId": "n3-j-new-19:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -33741,7 +33741,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-20",
+    "id": "n3-j-new-20",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -33750,24 +33750,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-20:choice:01",
+        "id": "n3-j-new-20:choice:01",
         "text": "にくい"
       },
       {
-        "id": "n3-J-new-20:choice:02",
+        "id": "n3-j-new-20:choice:02",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-20:choice:03",
+        "id": "n3-j-new-20:choice:03",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-20:choice:04",
+        "id": "n3-j-new-20:choice:04",
         "text": "っぽい"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-20:choice:01"
+      "choiceId": "n3-j-new-20:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -33881,7 +33881,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-21",
+    "id": "n3-j-new-21",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -33890,24 +33890,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-21:choice:01",
+        "id": "n3-j-new-21:choice:01",
         "text": "にくい"
       },
       {
-        "id": "n3-J-new-21:choice:02",
+        "id": "n3-j-new-21:choice:02",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-21:choice:03",
+        "id": "n3-j-new-21:choice:03",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-21:choice:04",
+        "id": "n3-j-new-21:choice:04",
         "text": "っぽい"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-21:choice:01"
+      "choiceId": "n3-j-new-21:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -34021,7 +34021,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-22",
+    "id": "n3-j-new-22",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -34030,24 +34030,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-22:choice:01",
+        "id": "n3-j-new-22:choice:01",
         "text": "づらい"
       },
       {
-        "id": "n3-J-new-22:choice:02",
+        "id": "n3-j-new-22:choice:02",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-22:choice:03",
+        "id": "n3-j-new-22:choice:03",
         "text": "きる"
       },
       {
-        "id": "n3-J-new-22:choice:04",
+        "id": "n3-j-new-22:choice:04",
         "text": "出す"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-22:choice:01"
+      "choiceId": "n3-j-new-22:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -34161,7 +34161,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-23",
+    "id": "n3-j-new-23",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -34170,24 +34170,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-23:choice:01",
+        "id": "n3-j-new-23:choice:01",
         "text": "づらい"
       },
       {
-        "id": "n3-J-new-23:choice:02",
+        "id": "n3-j-new-23:choice:02",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-23:choice:03",
+        "id": "n3-j-new-23:choice:03",
         "text": "きる"
       },
       {
-        "id": "n3-J-new-23:choice:04",
+        "id": "n3-j-new-23:choice:04",
         "text": "出す"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-23:choice:01"
+      "choiceId": "n3-j-new-23:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -34301,7 +34301,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-24",
+    "id": "n3-j-new-24",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -34310,24 +34310,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-24:choice:01",
+        "id": "n3-j-new-24:choice:01",
         "text": "づらい"
       },
       {
-        "id": "n3-J-new-24:choice:02",
+        "id": "n3-j-new-24:choice:02",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-24:choice:03",
+        "id": "n3-j-new-24:choice:03",
         "text": "きる"
       },
       {
-        "id": "n3-J-new-24:choice:04",
+        "id": "n3-j-new-24:choice:04",
         "text": "出す"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-24:choice:01"
+      "choiceId": "n3-j-new-24:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -34441,7 +34441,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-25",
+    "id": "n3-j-new-25",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -34450,24 +34450,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-25:choice:01",
+        "id": "n3-j-new-25:choice:01",
         "text": "すぎ"
       },
       {
-        "id": "n3-J-new-25:choice:02",
+        "id": "n3-j-new-25:choice:02",
         "text": "かけ"
       },
       {
-        "id": "n3-J-new-25:choice:03",
+        "id": "n3-j-new-25:choice:03",
         "text": "きり"
       },
       {
-        "id": "n3-J-new-25:choice:04",
+        "id": "n3-j-new-25:choice:04",
         "text": "通し"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-25:choice:01"
+      "choiceId": "n3-j-new-25:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -34581,7 +34581,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-26",
+    "id": "n3-j-new-26",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -34590,24 +34590,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-26:choice:01",
+        "id": "n3-j-new-26:choice:01",
         "text": "すぎ"
       },
       {
-        "id": "n3-J-new-26:choice:02",
+        "id": "n3-j-new-26:choice:02",
         "text": "かけ"
       },
       {
-        "id": "n3-J-new-26:choice:03",
+        "id": "n3-j-new-26:choice:03",
         "text": "きり"
       },
       {
-        "id": "n3-J-new-26:choice:04",
+        "id": "n3-j-new-26:choice:04",
         "text": "通し"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-26:choice:01"
+      "choiceId": "n3-j-new-26:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -34721,7 +34721,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-27",
+    "id": "n3-j-new-27",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -34730,24 +34730,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-27:choice:01",
+        "id": "n3-j-new-27:choice:01",
         "text": "すぎ"
       },
       {
-        "id": "n3-J-new-27:choice:02",
+        "id": "n3-j-new-27:choice:02",
         "text": "かけ"
       },
       {
-        "id": "n3-J-new-27:choice:03",
+        "id": "n3-j-new-27:choice:03",
         "text": "きり"
       },
       {
-        "id": "n3-J-new-27:choice:04",
+        "id": "n3-j-new-27:choice:04",
         "text": "通し"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-27:choice:01"
+      "choiceId": "n3-j-new-27:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -34861,7 +34861,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-28",
+    "id": "n3-j-new-28",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -34870,24 +34870,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-28:choice:01",
+        "id": "n3-j-new-28:choice:01",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-28:choice:02",
+        "id": "n3-j-new-28:choice:02",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-28:choice:03",
+        "id": "n3-j-new-28:choice:03",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-28:choice:04",
+        "id": "n3-j-new-28:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-28:choice:01"
+      "choiceId": "n3-j-new-28:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -35001,7 +35001,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-29",
+    "id": "n3-j-new-29",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -35010,24 +35010,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-29:choice:01",
+        "id": "n3-j-new-29:choice:01",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-29:choice:02",
+        "id": "n3-j-new-29:choice:02",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-29:choice:03",
+        "id": "n3-j-new-29:choice:03",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-29:choice:04",
+        "id": "n3-j-new-29:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-29:choice:01"
+      "choiceId": "n3-j-new-29:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -35141,7 +35141,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-30",
+    "id": "n3-j-new-30",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -35150,24 +35150,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-30:choice:01",
+        "id": "n3-j-new-30:choice:01",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-30:choice:02",
+        "id": "n3-j-new-30:choice:02",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-30:choice:03",
+        "id": "n3-j-new-30:choice:03",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-30:choice:04",
+        "id": "n3-j-new-30:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-30:choice:01"
+      "choiceId": "n3-j-new-30:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -35281,7 +35281,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-31",
+    "id": "n3-j-new-31",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -35290,24 +35290,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-31:choice:01",
+        "id": "n3-j-new-31:choice:01",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-31:choice:02",
+        "id": "n3-j-new-31:choice:02",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-31:choice:03",
+        "id": "n3-j-new-31:choice:03",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-31:choice:04",
+        "id": "n3-j-new-31:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-31:choice:01"
+      "choiceId": "n3-j-new-31:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -35421,7 +35421,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-32",
+    "id": "n3-j-new-32",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -35430,24 +35430,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-32:choice:01",
+        "id": "n3-j-new-32:choice:01",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-32:choice:02",
+        "id": "n3-j-new-32:choice:02",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-32:choice:03",
+        "id": "n3-j-new-32:choice:03",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-32:choice:04",
+        "id": "n3-j-new-32:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-32:choice:01"
+      "choiceId": "n3-j-new-32:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -35561,7 +35561,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-33",
+    "id": "n3-j-new-33",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -35570,24 +35570,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-33:choice:01",
+        "id": "n3-j-new-33:choice:01",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-33:choice:02",
+        "id": "n3-j-new-33:choice:02",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-33:choice:03",
+        "id": "n3-j-new-33:choice:03",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-33:choice:04",
+        "id": "n3-j-new-33:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-33:choice:01"
+      "choiceId": "n3-j-new-33:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -35701,7 +35701,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-34",
+    "id": "n3-j-new-34",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -35710,24 +35710,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-34:choice:01",
+        "id": "n3-j-new-34:choice:01",
         "text": "っぽ"
       },
       {
-        "id": "n3-J-new-34:choice:02",
+        "id": "n3-j-new-34:choice:02",
         "text": "らし"
       },
       {
-        "id": "n3-J-new-34:choice:03",
+        "id": "n3-j-new-34:choice:03",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-34:choice:04",
+        "id": "n3-j-new-34:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-34:choice:01"
+      "choiceId": "n3-j-new-34:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -35841,7 +35841,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-37",
+    "id": "n3-j-new-37",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -35850,24 +35850,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-37:choice:01",
+        "id": "n3-j-new-37:choice:01",
         "text": "よう"
       },
       {
-        "id": "n3-J-new-37:choice:02",
+        "id": "n3-j-new-37:choice:02",
         "text": "みたい"
       },
       {
-        "id": "n3-J-new-37:choice:03",
+        "id": "n3-j-new-37:choice:03",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-37:choice:04",
+        "id": "n3-j-new-37:choice:04",
         "text": "っぽい"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-37:choice:01"
+      "choiceId": "n3-j-new-37:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -35981,7 +35981,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-40",
+    "id": "n3-j-new-40",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -35990,24 +35990,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-40:choice:01",
+        "id": "n3-j-new-40:choice:01",
         "text": "だらけ"
       },
       {
-        "id": "n3-J-new-40:choice:02",
+        "id": "n3-j-new-40:choice:02",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-40:choice:03",
+        "id": "n3-j-new-40:choice:03",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-40:choice:04",
+        "id": "n3-j-new-40:choice:04",
         "text": "がち"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-40:choice:01"
+      "choiceId": "n3-j-new-40:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -36121,7 +36121,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-43",
+    "id": "n3-j-new-43",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -36130,24 +36130,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-43:choice:01",
+        "id": "n3-j-new-43:choice:01",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-43:choice:02",
+        "id": "n3-j-new-43:choice:02",
         "text": "にくい"
       },
       {
-        "id": "n3-J-new-43:choice:03",
+        "id": "n3-j-new-43:choice:03",
         "text": "づらい"
       },
       {
-        "id": "n3-J-new-43:choice:04",
+        "id": "n3-j-new-43:choice:04",
         "text": "すぎる"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-43:choice:01"
+      "choiceId": "n3-j-new-43:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -36261,7 +36261,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-44",
+    "id": "n3-j-new-44",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -36270,24 +36270,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-44:choice:01",
+        "id": "n3-j-new-44:choice:01",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-44:choice:02",
+        "id": "n3-j-new-44:choice:02",
         "text": "にくい"
       },
       {
-        "id": "n3-J-new-44:choice:03",
+        "id": "n3-j-new-44:choice:03",
         "text": "づらい"
       },
       {
-        "id": "n3-J-new-44:choice:04",
+        "id": "n3-j-new-44:choice:04",
         "text": "すぎる"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-44:choice:01"
+      "choiceId": "n3-j-new-44:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -36401,7 +36401,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-45",
+    "id": "n3-j-new-45",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -36410,24 +36410,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-45:choice:01",
+        "id": "n3-j-new-45:choice:01",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-45:choice:02",
+        "id": "n3-j-new-45:choice:02",
         "text": "にくい"
       },
       {
-        "id": "n3-J-new-45:choice:03",
+        "id": "n3-j-new-45:choice:03",
         "text": "づらい"
       },
       {
-        "id": "n3-J-new-45:choice:04",
+        "id": "n3-j-new-45:choice:04",
         "text": "すぎる"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-45:choice:01"
+      "choiceId": "n3-j-new-45:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -36541,7 +36541,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-46",
+    "id": "n3-j-new-46",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -36550,24 +36550,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-46:choice:01",
+        "id": "n3-j-new-46:choice:01",
         "text": "かけて"
       },
       {
-        "id": "n3-J-new-46:choice:02",
+        "id": "n3-j-new-46:choice:02",
         "text": "きって"
       },
       {
-        "id": "n3-J-new-46:choice:03",
+        "id": "n3-j-new-46:choice:03",
         "text": "通して"
       },
       {
-        "id": "n3-J-new-46:choice:04",
+        "id": "n3-j-new-46:choice:04",
         "text": "出して"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-46:choice:01"
+      "choiceId": "n3-j-new-46:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -36681,7 +36681,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-49",
+    "id": "n3-j-new-49",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -36690,24 +36690,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-49:choice:01",
+        "id": "n3-j-new-49:choice:01",
         "text": "きる"
       },
       {
-        "id": "n3-J-new-49:choice:02",
+        "id": "n3-j-new-49:choice:02",
         "text": "かける"
       },
       {
-        "id": "n3-J-new-49:choice:03",
+        "id": "n3-j-new-49:choice:03",
         "text": "出す"
       },
       {
-        "id": "n3-J-new-49:choice:04",
+        "id": "n3-j-new-49:choice:04",
         "text": "通す"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-49:choice:01"
+      "choiceId": "n3-j-new-49:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -36821,7 +36821,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-52",
+    "id": "n3-j-new-52",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -36830,24 +36830,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-52:choice:01",
+        "id": "n3-j-new-52:choice:01",
         "text": "通した"
       },
       {
-        "id": "n3-J-new-52:choice:02",
+        "id": "n3-j-new-52:choice:02",
         "text": "かけた"
       },
       {
-        "id": "n3-J-new-52:choice:03",
+        "id": "n3-j-new-52:choice:03",
         "text": "出した"
       },
       {
-        "id": "n3-J-new-52:choice:04",
+        "id": "n3-j-new-52:choice:04",
         "text": "やすかった"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-52:choice:01"
+      "choiceId": "n3-j-new-52:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -36961,7 +36961,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-53",
+    "id": "n3-j-new-53",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -36970,24 +36970,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-53:choice:01",
+        "id": "n3-j-new-53:choice:01",
         "text": "通した"
       },
       {
-        "id": "n3-J-new-53:choice:02",
+        "id": "n3-j-new-53:choice:02",
         "text": "かけた"
       },
       {
-        "id": "n3-J-new-53:choice:03",
+        "id": "n3-j-new-53:choice:03",
         "text": "出した"
       },
       {
-        "id": "n3-J-new-53:choice:04",
+        "id": "n3-j-new-53:choice:04",
         "text": "やすかった"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-53:choice:01"
+      "choiceId": "n3-j-new-53:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -37101,7 +37101,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-54",
+    "id": "n3-j-new-54",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -37110,24 +37110,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-54:choice:01",
+        "id": "n3-j-new-54:choice:01",
         "text": "通した"
       },
       {
-        "id": "n3-J-new-54:choice:02",
+        "id": "n3-j-new-54:choice:02",
         "text": "かけた"
       },
       {
-        "id": "n3-J-new-54:choice:03",
+        "id": "n3-j-new-54:choice:03",
         "text": "出した"
       },
       {
-        "id": "n3-J-new-54:choice:04",
+        "id": "n3-j-new-54:choice:04",
         "text": "やすかった"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-54:choice:01"
+      "choiceId": "n3-j-new-54:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -37241,7 +37241,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-55",
+    "id": "n3-j-new-55",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -37250,24 +37250,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-55:choice:01",
+        "id": "n3-j-new-55:choice:01",
         "text": "出した"
       },
       {
-        "id": "n3-J-new-55:choice:02",
+        "id": "n3-j-new-55:choice:02",
         "text": "かけた"
       },
       {
-        "id": "n3-J-new-55:choice:03",
+        "id": "n3-j-new-55:choice:03",
         "text": "きった"
       },
       {
-        "id": "n3-J-new-55:choice:04",
+        "id": "n3-j-new-55:choice:04",
         "text": "通した"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-55:choice:01"
+      "choiceId": "n3-j-new-55:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -37381,7 +37381,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-58",
+    "id": "n3-j-new-58",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -37390,24 +37390,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-58:choice:01",
+        "id": "n3-j-new-58:choice:01",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-58:choice:02",
+        "id": "n3-j-new-58:choice:02",
         "text": "にくい"
       },
       {
-        "id": "n3-J-new-58:choice:03",
+        "id": "n3-j-new-58:choice:03",
         "text": "づらい"
       },
       {
-        "id": "n3-J-new-58:choice:04",
+        "id": "n3-j-new-58:choice:04",
         "text": "すぎる"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-58:choice:01"
+      "choiceId": "n3-j-new-58:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -37521,7 +37521,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-59",
+    "id": "n3-j-new-59",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -37530,24 +37530,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-59:choice:01",
+        "id": "n3-j-new-59:choice:01",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-59:choice:02",
+        "id": "n3-j-new-59:choice:02",
         "text": "にくい"
       },
       {
-        "id": "n3-J-new-59:choice:03",
+        "id": "n3-j-new-59:choice:03",
         "text": "づらい"
       },
       {
-        "id": "n3-J-new-59:choice:04",
+        "id": "n3-j-new-59:choice:04",
         "text": "すぎる"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-59:choice:01"
+      "choiceId": "n3-j-new-59:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -37661,7 +37661,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-60",
+    "id": "n3-j-new-60",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -37670,24 +37670,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-60:choice:01",
+        "id": "n3-j-new-60:choice:01",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-60:choice:02",
+        "id": "n3-j-new-60:choice:02",
         "text": "にくい"
       },
       {
-        "id": "n3-J-new-60:choice:03",
+        "id": "n3-j-new-60:choice:03",
         "text": "づらい"
       },
       {
-        "id": "n3-J-new-60:choice:04",
+        "id": "n3-j-new-60:choice:04",
         "text": "すぎる"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-60:choice:01"
+      "choiceId": "n3-j-new-60:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -37801,7 +37801,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-61",
+    "id": "n3-j-new-61",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -37810,24 +37810,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-61:choice:01",
+        "id": "n3-j-new-61:choice:01",
         "text": "にくい"
       },
       {
-        "id": "n3-J-new-61:choice:02",
+        "id": "n3-j-new-61:choice:02",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-61:choice:03",
+        "id": "n3-j-new-61:choice:03",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-61:choice:04",
+        "id": "n3-j-new-61:choice:04",
         "text": "っぽい"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-61:choice:01"
+      "choiceId": "n3-j-new-61:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -37941,7 +37941,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-64",
+    "id": "n3-j-new-64",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -37950,24 +37950,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-64:choice:01",
+        "id": "n3-j-new-64:choice:01",
         "text": "づらい"
       },
       {
-        "id": "n3-J-new-64:choice:02",
+        "id": "n3-j-new-64:choice:02",
         "text": "やすい"
       },
       {
-        "id": "n3-J-new-64:choice:03",
+        "id": "n3-j-new-64:choice:03",
         "text": "きる"
       },
       {
-        "id": "n3-J-new-64:choice:04",
+        "id": "n3-j-new-64:choice:04",
         "text": "出す"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-64:choice:01"
+      "choiceId": "n3-j-new-64:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -38081,7 +38081,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-67",
+    "id": "n3-j-new-67",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -38090,24 +38090,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-67:choice:01",
+        "id": "n3-j-new-67:choice:01",
         "text": "すぎ"
       },
       {
-        "id": "n3-J-new-67:choice:02",
+        "id": "n3-j-new-67:choice:02",
         "text": "かけ"
       },
       {
-        "id": "n3-J-new-67:choice:03",
+        "id": "n3-j-new-67:choice:03",
         "text": "きり"
       },
       {
-        "id": "n3-J-new-67:choice:04",
+        "id": "n3-j-new-67:choice:04",
         "text": "通し"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-67:choice:01"
+      "choiceId": "n3-j-new-67:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -38221,7 +38221,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-68",
+    "id": "n3-j-new-68",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -38230,24 +38230,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-68:choice:01",
+        "id": "n3-j-new-68:choice:01",
         "text": "すぎ"
       },
       {
-        "id": "n3-J-new-68:choice:02",
+        "id": "n3-j-new-68:choice:02",
         "text": "かけ"
       },
       {
-        "id": "n3-J-new-68:choice:03",
+        "id": "n3-j-new-68:choice:03",
         "text": "きり"
       },
       {
-        "id": "n3-J-new-68:choice:04",
+        "id": "n3-j-new-68:choice:04",
         "text": "通し"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-68:choice:01"
+      "choiceId": "n3-j-new-68:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -38361,7 +38361,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-69",
+    "id": "n3-j-new-69",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -38370,24 +38370,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-69:choice:01",
+        "id": "n3-j-new-69:choice:01",
         "text": "すぎ"
       },
       {
-        "id": "n3-J-new-69:choice:02",
+        "id": "n3-j-new-69:choice:02",
         "text": "かけ"
       },
       {
-        "id": "n3-J-new-69:choice:03",
+        "id": "n3-j-new-69:choice:03",
         "text": "きり"
       },
       {
-        "id": "n3-J-new-69:choice:04",
+        "id": "n3-j-new-69:choice:04",
         "text": "通し"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-69:choice:01"
+      "choiceId": "n3-j-new-69:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -38501,7 +38501,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-70",
+    "id": "n3-j-new-70",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -38510,24 +38510,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-70:choice:01",
+        "id": "n3-j-new-70:choice:01",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-70:choice:02",
+        "id": "n3-j-new-70:choice:02",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-70:choice:03",
+        "id": "n3-j-new-70:choice:03",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-70:choice:04",
+        "id": "n3-j-new-70:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-70:choice:01"
+      "choiceId": "n3-j-new-70:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -38641,7 +38641,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-71",
+    "id": "n3-j-new-71",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -38650,24 +38650,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-71:choice:01",
+        "id": "n3-j-new-71:choice:01",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-71:choice:02",
+        "id": "n3-j-new-71:choice:02",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-71:choice:03",
+        "id": "n3-j-new-71:choice:03",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-71:choice:04",
+        "id": "n3-j-new-71:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-71:choice:01"
+      "choiceId": "n3-j-new-71:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -38781,7 +38781,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-72",
+    "id": "n3-j-new-72",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -38790,24 +38790,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-72:choice:01",
+        "id": "n3-j-new-72:choice:01",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-72:choice:02",
+        "id": "n3-j-new-72:choice:02",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-72:choice:03",
+        "id": "n3-j-new-72:choice:03",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-72:choice:04",
+        "id": "n3-j-new-72:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-72:choice:01"
+      "choiceId": "n3-j-new-72:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -38921,7 +38921,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-73",
+    "id": "n3-j-new-73",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -38930,24 +38930,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-73:choice:01",
+        "id": "n3-j-new-73:choice:01",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-73:choice:02",
+        "id": "n3-j-new-73:choice:02",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-73:choice:03",
+        "id": "n3-j-new-73:choice:03",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-73:choice:04",
+        "id": "n3-j-new-73:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-73:choice:01"
+      "choiceId": "n3-j-new-73:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -39061,7 +39061,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-74",
+    "id": "n3-j-new-74",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -39070,24 +39070,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-74:choice:01",
+        "id": "n3-j-new-74:choice:01",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-74:choice:02",
+        "id": "n3-j-new-74:choice:02",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-74:choice:03",
+        "id": "n3-j-new-74:choice:03",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-74:choice:04",
+        "id": "n3-j-new-74:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-74:choice:01"
+      "choiceId": "n3-j-new-74:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -39201,7 +39201,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-75",
+    "id": "n3-j-new-75",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -39210,24 +39210,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-75:choice:01",
+        "id": "n3-j-new-75:choice:01",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-75:choice:02",
+        "id": "n3-j-new-75:choice:02",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-75:choice:03",
+        "id": "n3-j-new-75:choice:03",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-75:choice:04",
+        "id": "n3-j-new-75:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-75:choice:01"
+      "choiceId": "n3-j-new-75:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -39341,7 +39341,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-76",
+    "id": "n3-j-new-76",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -39350,24 +39350,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-76:choice:01",
+        "id": "n3-j-new-76:choice:01",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-76:choice:02",
+        "id": "n3-j-new-76:choice:02",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-76:choice:03",
+        "id": "n3-j-new-76:choice:03",
         "text": "がち"
       },
       {
-        "id": "n3-J-new-76:choice:04",
+        "id": "n3-j-new-76:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-76:choice:01"
+      "choiceId": "n3-j-new-76:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -39481,7 +39481,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-79",
+    "id": "n3-j-new-79",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -39490,24 +39490,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-79:choice:01",
+        "id": "n3-j-new-79:choice:01",
         "text": "ような"
       },
       {
-        "id": "n3-J-new-79:choice:02",
+        "id": "n3-j-new-79:choice:02",
         "text": "みたい"
       },
       {
-        "id": "n3-J-new-79:choice:03",
+        "id": "n3-j-new-79:choice:03",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-79:choice:04",
+        "id": "n3-j-new-79:choice:04",
         "text": "っぽい"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-79:choice:01"
+      "choiceId": "n3-j-new-79:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -39621,7 +39621,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-82",
+    "id": "n3-j-new-82",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -39630,24 +39630,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-82:choice:01",
+        "id": "n3-j-new-82:choice:01",
         "text": "だらけ"
       },
       {
-        "id": "n3-J-new-82:choice:02",
+        "id": "n3-j-new-82:choice:02",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-82:choice:03",
+        "id": "n3-j-new-82:choice:03",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-82:choice:04",
+        "id": "n3-j-new-82:choice:04",
         "text": "がち"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-82:choice:01"
+      "choiceId": "n3-j-new-82:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -39761,7 +39761,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-83",
+    "id": "n3-j-new-83",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -39770,24 +39770,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-83:choice:01",
+        "id": "n3-j-new-83:choice:01",
         "text": "だらけ"
       },
       {
-        "id": "n3-J-new-83:choice:02",
+        "id": "n3-j-new-83:choice:02",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-83:choice:03",
+        "id": "n3-j-new-83:choice:03",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-83:choice:04",
+        "id": "n3-j-new-83:choice:04",
         "text": "がち"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-83:choice:01"
+      "choiceId": "n3-j-new-83:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -39901,7 +39901,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-84",
+    "id": "n3-j-new-84",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -39910,24 +39910,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-84:choice:01",
+        "id": "n3-j-new-84:choice:01",
         "text": "だらけ"
       },
       {
-        "id": "n3-J-new-84:choice:02",
+        "id": "n3-j-new-84:choice:02",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-84:choice:03",
+        "id": "n3-j-new-84:choice:03",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-84:choice:04",
+        "id": "n3-j-new-84:choice:04",
         "text": "がち"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-84:choice:01"
+      "choiceId": "n3-j-new-84:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -40041,7 +40041,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-85",
+    "id": "n3-j-new-85",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -40050,24 +40050,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-85:choice:01",
+        "id": "n3-j-new-85:choice:01",
         "text": "きった"
       },
       {
-        "id": "n3-J-new-85:choice:02",
+        "id": "n3-j-new-85:choice:02",
         "text": "かけた"
       },
       {
-        "id": "n3-J-new-85:choice:03",
+        "id": "n3-j-new-85:choice:03",
         "text": "出した"
       },
       {
-        "id": "n3-J-new-85:choice:04",
+        "id": "n3-j-new-85:choice:04",
         "text": "やすかった"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-85:choice:01"
+      "choiceId": "n3-j-new-85:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -40181,7 +40181,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-86",
+    "id": "n3-j-new-86",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -40190,24 +40190,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-86:choice:01",
+        "id": "n3-j-new-86:choice:01",
         "text": "きった"
       },
       {
-        "id": "n3-J-new-86:choice:02",
+        "id": "n3-j-new-86:choice:02",
         "text": "かけた"
       },
       {
-        "id": "n3-J-new-86:choice:03",
+        "id": "n3-j-new-86:choice:03",
         "text": "出した"
       },
       {
-        "id": "n3-J-new-86:choice:04",
+        "id": "n3-j-new-86:choice:04",
         "text": "やすかった"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-86:choice:01"
+      "choiceId": "n3-j-new-86:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -40321,7 +40321,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-87",
+    "id": "n3-j-new-87",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -40330,24 +40330,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-87:choice:01",
+        "id": "n3-j-new-87:choice:01",
         "text": "きった"
       },
       {
-        "id": "n3-J-new-87:choice:02",
+        "id": "n3-j-new-87:choice:02",
         "text": "かけた"
       },
       {
-        "id": "n3-J-new-87:choice:03",
+        "id": "n3-j-new-87:choice:03",
         "text": "出した"
       },
       {
-        "id": "n3-J-new-87:choice:04",
+        "id": "n3-j-new-87:choice:04",
         "text": "やすかった"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-87:choice:01"
+      "choiceId": "n3-j-new-87:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -40461,7 +40461,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-88",
+    "id": "n3-j-new-88",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -40470,24 +40470,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-88:choice:01",
+        "id": "n3-j-new-88:choice:01",
         "text": "出した"
       },
       {
-        "id": "n3-J-new-88:choice:02",
+        "id": "n3-j-new-88:choice:02",
         "text": "通した"
       },
       {
-        "id": "n3-J-new-88:choice:03",
+        "id": "n3-j-new-88:choice:03",
         "text": "きった"
       },
       {
-        "id": "n3-J-new-88:choice:04",
+        "id": "n3-j-new-88:choice:04",
         "text": "かけた"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-88:choice:01"
+      "choiceId": "n3-j-new-88:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -40601,7 +40601,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-91",
+    "id": "n3-j-new-91",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -40610,24 +40610,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-91:choice:01",
+        "id": "n3-j-new-91:choice:01",
         "text": "みたいに"
       },
       {
-        "id": "n3-J-new-91:choice:02",
+        "id": "n3-j-new-91:choice:02",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-91:choice:03",
+        "id": "n3-j-new-91:choice:03",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-91:choice:04",
+        "id": "n3-j-new-91:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-91:choice:01"
+      "choiceId": "n3-j-new-91:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -40741,7 +40741,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-92",
+    "id": "n3-j-new-92",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -40750,24 +40750,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-92:choice:01",
+        "id": "n3-j-new-92:choice:01",
         "text": "みたいに"
       },
       {
-        "id": "n3-J-new-92:choice:02",
+        "id": "n3-j-new-92:choice:02",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-92:choice:03",
+        "id": "n3-j-new-92:choice:03",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-92:choice:04",
+        "id": "n3-j-new-92:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-92:choice:01"
+      "choiceId": "n3-j-new-92:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -40881,7 +40881,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "n3-J-new-93",
+    "id": "n3-j-new-93",
     "module": "文法N3",
     "kind": "choice",
     "source": {
@@ -40890,24 +40890,24 @@
     },
     "choices": [
       {
-        "id": "n3-J-new-93:choice:01",
+        "id": "n3-j-new-93:choice:01",
         "text": "みたいに"
       },
       {
-        "id": "n3-J-new-93:choice:02",
+        "id": "n3-j-new-93:choice:02",
         "text": "らしい"
       },
       {
-        "id": "n3-J-new-93:choice:03",
+        "id": "n3-j-new-93:choice:03",
         "text": "っぽい"
       },
       {
-        "id": "n3-J-new-93:choice:04",
+        "id": "n3-j-new-93:choice:04",
         "text": "だらけ"
       }
     ],
     "answer": {
-      "choiceId": "n3-J-new-93:choice:01"
+      "choiceId": "n3-j-new-93:choice:01"
     },
     "status": "draft",
     "provenance": {
