@@ -57,6 +57,14 @@ test("index selection returns unique bank positions and preserves the first occu
   assert.deepEqual(Array.from(selection.uniqueIndices([0, 1, 2], bank)), [0, 2]);
 });
 
+test("promptless questions keep their own stable IDs instead of collapsing into one review item", () => {
+  const { selection } = loadSelection();
+  const first = { id: "kanji-row-1", choices: ["漢字"], answer: 0, _sourceSubject: "kanji" };
+  const second = { id: "kanji-row-2", choices: ["漢字"], answer: 0, _sourceSubject: "kanji" };
+  assert.equal(selection.uniqueQuestions([first, second]).length, 2);
+  assert.equal(selection.reviewKey(first, "kanji"), "kanji:kanji-row-1");
+});
+
 test("a correctly answered question is deferred behind unseen questions", () => {
   const { selection } = loadSelection();
   const learned = makeQuestion("learned");
