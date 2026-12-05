@@ -73,7 +73,7 @@ test("KOT-VERIFY-001 N2 base: 200 question indexes map bijectively to 11 complet
   }
 });
 
-test("KOT-VERIFY-002 N2 extra: runtime IDs are shifted by one, causing cross-question translations and missing final entries", () => {
+test("KOT-VERIFY-002 N2 extra: all 240 stable IDs resolve to their own translations", () => {
   const window = {};
   const ctx = vm.createContext({ window });
   vm.runInContext(read("data.js"), ctx);
@@ -89,33 +89,31 @@ test("KOT-VERIFY-002 N2 extra: runtime IDs are shifted by one, causing cross-que
     const marker = chapter === 1 ? "const EXTRA_TRANSLATIONS" : "const EXTRA_TRANSLATIONS_" + chapter;
     dictionaries[chapter] = assignment(source, marker);
   }
-  const corrected = new Set(["n2-extra-04-095","n2-extra-04-121","n2-extra-07-198"]);
-  const mismatches = [], missing = [];
+  const corrected = new Set(["n2-extra-04-094","n2-extra-04-120","n2-extra-07-197"]);
+  let mismatches = 0;
   for (let chapter = 1; chapter <= 8; chapter++) {
     const group = qs.filter(q => Number(q.ch) === chapter);
     assert.equal(group.length, 30, "chapter " + chapter);
     group.forEach((q, index) => {
       const expectedId = "n2-extra-" + String(chapter).padStart(2,"0") + "-" +
         String((chapter - 1) * 30 + index + 1).padStart(3,"0");
-      assert.ok(dictionaries[chapter][expectedId], "missing expected dictionary key " + expectedId);
-      if (corrected.has(q.id)) return;
+      assert.equal(q.id, expectedId, "stable ID for chapter " + chapter + " index " + index);
       const expected = dictionaries[chapter][expectedId];
-      if (!q.translations || locales.some(lang => !(q.translations[lang] || "").trim())) missing.push(q.id);
-      if (JSON.stringify(q.translations) !== JSON.stringify(expected)) mismatches.push(q.id);
+      assert.ok(expected, "missing translation source " + expectedId);
+      assert.ok(q.translations && locales.every(lang => typeof q.translations[lang] === "string" && q.translations[lang].trim()), "missing locale for " + q.id);
+      if (!corrected.has(q.id)) {
+        assert.deepEqual(JSON.parse(JSON.stringify(q.translations)), expected, "translation association for " + q.id);
+      }
     });
   }
-  assert.equal(mismatches.length, 237, "unexpected number of runtime question/translation mismatches");
-  const nonEmptyMismatches = mismatches.filter(id => !missing.includes(id));
-  assert.equal(nonEmptyMismatches.length, 230, "non-empty cross-question translation count");
-  assert.deepEqual(missing.sort(), [
-    "n2-extra-01-031","n2-extra-02-061","n2-extra-03-091",
-    "n2-extra-05-151","n2-extra-06-181","n2-extra-07-211","n2-extra-08-241"
-  ]);
-  const first = qs.find(q => q.id === "n2-extra-01-002");
+  assert.equal(corrected.size, 3);
+  const first = qs.find(q => q.id === "n2-extra-01-001");
   assert.match(first.prompt, /出発/);
-  assert.match(first.translations.fr, /entrer/);
-  assert.match(source, /let nextId=1/);
+  assert.match(first.translations.fr, /départ/);
+  assert.match(source, /let nextId=0/);
   assert.match(source, /String\(\+\+nextId\)/);
+  const corrections = window.N2_EXTRA_QUESTION_CORRECTIONS;
+  assert.deepEqual(Array.from(corrections).sort(), Array.from(corrected).sort());
 });
 
 test("KOT-VERIFY-003 N3: every generated question variant has all 11 prompt translations; manual prompt IDs match French dictionary", () => {
