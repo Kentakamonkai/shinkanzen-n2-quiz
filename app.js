@@ -429,7 +429,7 @@ function normalizeQuestionReviewEntry(history){
  const lastCorrect=history.lastCorrect===true;
  const repetitions=lastCorrect?Math.max(1,Math.min(3,correct)):0;
  const intervalDays=lastCorrect?(repetitions===1?1:(repetitions===2?3:7)):0;
- const updatedAt=Number(history.updatedAt)||Date.now();
+ const updatedAt=Number(history.updatedAt)||0;
  history.repetitions=repetitions;
  history.intervalDays=intervalDays;
  history.easeFactor=Number.isFinite(Number(history.easeFactor))?Math.max(1.3,Number(history.easeFactor)):2.5;
