@@ -9,7 +9,7 @@
 |---|---|
 | N2 base et supplémentaire | `n2-localization.test.cjs`, `site-audit.spec.cjs` ; feedback des 200 questions 文法N2 de base vérifié par `translationIndex` (PR #130) ; reprise navigateur après reload, ordre, réponse antérieure et feedback de la question restaurée (PR #133) |
 | N3 sélection, quiz et feedback | E2E : démarrage, traduction de phrase, règle grammaticale et contexte |
-| Vocabulaire sélection, quiz et feedback | E2E : sélection d'un jour, démarrage et définition localisée dans le feedback |
+| Vocabulaire sélection, quiz et feedback | E2E : sélection d'un jour, démarrage et définition localisée dans le feedback ; reprise après reload avec catégorie, ordre, réponse précédente et définition de la question restaurée (PR #135) |
 | 漢字 sélection et flashcards | E2E : sélection, révélation/saisie, feedback et notation ; tests de maîtrise |\n| 漢字 autonome — propriété du feedback | E2E : après une mauvaise réponse, vérifie le mot et la lecture exacts de la carte active et exclut l'exemple japonais complet du feedback (PR #132) |
 | テーマ別 grammaire | E2E : catégories, chapitres, réponse et indisponibilité localisée de la traduction de phrase |
 | テーマ別 kanji A/B | E2E : 88 questions dans le parcours ; quatre paires historiques A/B conservées |
@@ -19,7 +19,7 @@
 | Time Attack | E2E : compte à rebours actif et progression ; pause non testée car le contrôle est masqué dans ce mode |
 | Smart Review | E2E : déblocage par erreurs répétées et lancement d'une banque ciblée ; tests unitaires complémentaires |
 | Changement de langue en cours de session | E2E : contrôles localisés sans redémarrage |
-| Sessions et historique | Tests de reprise, résultats, suppression et adaptateur non destructif ; PR #119 vérifie les snapshots exacts N3, vocabulaire, kanji, Boss, thème別 et Smart Review ; PR #122 vérifie la reprise navigateur N3 autonome avec ordre, réponses antérieures et feedback localisé ; PR #123 vérifie la reprise de session テーマ別 avec snapshot exact et séparation glose/traduction ; PR #124 vérifie la persistance du stockage kanji dédié, son intégration dynamique à la liste commune et l'ouverture du bilan après reload |
+| Sessions et historique | Tests de reprise, résultats, suppression et adaptateur non destructif ; PR #119 vérifie les snapshots exacts N3, vocabulaire, kanji, Boss, thème別 et Smart Review ; PR #122 vérifie la reprise navigateur N3 autonome ; PR #123 vérifie la reprise テーマ別 ; PR #124 vérifie la persistance de l'historique kanji ; PR #133 vérifie la reprise N2 base après reload ; PR #135 vérifie la reprise 語彙 après reload, catégorie, question, réponse précédente et définition localisée |
 | Propriété de la traduction de feedback | E2E : N2 base (PR #130), N2 supplémentaire, N3, kanji traduit/non traduit et glose thème別 grammaire ; aucune source étrangère ne remplace la traduction |
 | Boss — feedback kanji | E2E : force une question kanji du mélange Boss et vérifie que l'exemple japonais n'est jamais affiché comme traduction ; le feedback indique l'indisponibilité en français (PR #127) |
 | テーマ別 — feedback kanji | E2E : soumet une réponse incorrecte dans une session テーマ別 kanji et vérifie la lecture attendue dans le feedback, sans élément de traduction de phrase (PR #128) |
@@ -98,3 +98,11 @@ Le test `kanji incorrect answers are saved to focused review` vérifie déjà l'
 - **PR #133** : test E2E de reprise 文法N2 base après reload, avec ordre, réponse antérieure et traduction du feedback vérifiés.
 
 La couverture reste ciblée et l'étape 6 demeure ouverte. La prochaine case retenue est la reprise 語彙 après reload. L'étape 4 reste un bloqueur obligatoire de clôture.
+
+
+## Mise à jour du registre — PR #134 et #135 (2026-12-06)
+
+- **PR #134** : mise à jour documentaire après #131–#133 ; la matrice identifie la reprise 語彙 comme prochaine case à confirmer.
+- **PR #135** : test E2E de reprise 語彙 après reload, avec vérification de la catégorie, de l'identité de la question, de la réponse antérieure et de la définition localisée. Les workflows localization, browser audit et quality gate passent ; 66 tests sont réussis dans l'audit complet.
+
+La reprise E2E du mode Boss après reload reste la prochaine case à confirmer. L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôture.
