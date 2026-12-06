@@ -30,3 +30,8 @@ Objet : déterminer quelles banques possèdent une identité legacy réutilisabl
 Aucune table de correspondance n'est ajoutée dans cette passe. Le fait que deux IDs semblent identiques n'est pas, à lui seul, un test d'égalité exhaustive des banques. Les trois candidates (N2 supplémentaire, N3, 語彙) doivent encore passer un test comparant, dans les deux sens, les ensembles d'IDs runtime et canoniques, puis les champs japonais, les choix ordonnés et la réponse correcte. Les banques N2 base, 漢字 et テーマ別 nécessitent chacune une stratégie distincte.
 
 Ce rapport ne certifie ni la qualité linguistique des traductions ni l'absence d'anomalies de contenu. Il ne modifie pas le runtime de production, les sessions ou la progression.
+
+
+## Test d'identité ajouté
+
+Le test `tests/kotoba-bank-identity.test.cjs` reconstruit les sources runtime N2 supplémentaire, N3 et vocabulaire via leurs builders, puis compare les ensembles d'IDs `legacy.id` / `canonical.provenance.sourceId` dans les deux sens. Pour chaque ID, il compare aussi le prompt japonais, l'ordre exact des choix et le texte du choix correct. Le test est ajouté à la suite `node --test tests/*.test.cjs` ; son résultat CI est attendu avant de considérer ces trois correspondances comme validées.
