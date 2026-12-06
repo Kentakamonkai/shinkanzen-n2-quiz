@@ -16,10 +16,10 @@
 | Random All | E2E : banque multi-source, snapshot exact, rechargement et reprise |
 | Boss | E2E : 20 questions issues de grammaire, vocabulaire et kanji ; perte d'un cœur après erreur ; reprise après reload avec snapshot mixte, ordre, réponse antérieure et cœurs conservés (PR #137) |
 | Survival | E2E : fin après la première mauvaise réponse ; reprise après reload avec ordre, question active, réponse antérieure et règle « une erreur termine la session » vérifiés (PR #145) |
-| Time Attack | E2E : compte à rebours actif et progression ; pause non testée car le contrôle est masqué dans ce mode |
+| Time Attack | E2E : compte à rebours actif et progression ; reprise après reload avec échéance absolue conservée et compte à rebours qui continue sans réinitialisation (PR #147) |
 | Smart Review | E2E : déblocage par erreurs répétées, banque ciblée ; reprise après reload avec snapshot exact, ordre, question active, réponse antérieure et feedback localisé vérifiés (PR #140 et #142) |
 | Changement de langue en cours de session | E2E : contrôles localisés sans redémarrage |
-| Sessions et historique | Tests de reprise, résultats, suppression et adaptateur non destructif ; PR #119 vérifie les snapshots exacts N3, vocabulaire, kanji, Boss, thème別 et Smart Review ; PR #122 vérifie la reprise navigateur N3 autonome ; PR #123 vérifie la reprise テーマ別 ; PR #124 vérifie la persistance de l'historique kanji ; PR #133 vérifie la reprise N2 base ; PR #135 vérifie la reprise 語彙 ; PR #137 vérifie la reprise Boss avec snapshot mixte et cœurs conservés ; PR #140 et #142 vérifient la reprise Smart Review et la propriété de son feedback localisé ; PR #145 vérifie la reprise Survival et le maintien de son mode à une vie |
+| Sessions et historique | Tests de reprise, résultats, suppression et adaptateur non destructif ; PR #119 vérifie les snapshots exacts N3, vocabulaire, kanji, Boss, thème別 et Smart Review ; PR #122 vérifie la reprise navigateur N3 autonome ; PR #123 vérifie la reprise テーマ別 ; PR #124 vérifie la persistance de l'historique kanji ; PR #133 vérifie la reprise N2 base ; PR #135 vérifie la reprise 語彙 ; PR #137 vérifie la reprise Boss avec snapshot mixte et cœurs conservés ; PR #140 et #142 vérifient la reprise Smart Review et la propriété de son feedback localisé ; PR #145 vérifie la reprise Survival et le maintien de son mode à une vie ; PR #147 vérifie la reprise Time Attack et la continuité du compte à rebours |
 | Propriété de la traduction de feedback | E2E : N2 base (PR #130), N2 supplémentaire, N3, kanji traduit/non traduit et glose thème別 grammaire ; aucune source étrangère ne remplace la traduction |
 | Boss — feedback kanji | E2E : force une question kanji du mélange Boss et vérifie que l'exemple japonais n'est jamais affiché comme traduction ; le feedback indique l'indisponibilité en français (PR #127) |
 | テーマ別 — feedback kanji | E2E : soumet une réponse incorrecte dans une session テーマ別 kanji et vérifie la lecture attendue dans le feedback, sans élément de traduction de phrase (PR #128) |
@@ -131,3 +131,11 @@ La prochaine passe doit auditer les reprises après reload et les actions d'hist
 - **PR #145** : test E2E de reprise Survival après reload ; vérifie l'ordre, la question restaurée, la réponse antérieure, le maintien du mode et la fin après une erreur. Les workflows localization, browser audit et quality gate passent ; l'audit navigateur complet compte 68 tests réussis.
 
 La reprise Time Attack après reload reste la prochaine case ciblée : le test actuel vérifie le compte à rebours actif et sa progression, mais pas encore sa continuité après rechargement. L'étape 6 reste ouverte ; l'étape 4 demeure le bloqueur obligatoire de clôture.
+
+
+## Mise à jour du registre — PR #146 et #147 (2026-12-06)
+
+- **PR #146** : synchronisation documentaire après la reprise Survival (#145).
+- **PR #147** : test E2E de reprise Time Attack après reload ; l'échéance absolue est conservée et le compte à rebours continue sans réinitialisation. Les workflows localization, browser audit et quality gate passent ; l'audit navigateur complet compte 68 tests réussis.
+
+La prochaine passe porte sur l'exhaustivité de la matrice feedback × banque et historique × action. Les tests existants doivent être recherchés avant de qualifier une couverture de manquante. L'étape 6 reste ouverte ; l'étape 4 demeure le bloqueur obligatoire de clôture.
