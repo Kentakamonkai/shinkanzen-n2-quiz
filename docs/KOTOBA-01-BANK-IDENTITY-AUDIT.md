@@ -35,3 +35,12 @@ Ce rapport ne certifie ni la qualité linguistique des traductions ni l'absence 
 ## Test d'identité ajouté
 
 Le test `tests/kotoba-bank-identity.test.cjs` reconstruit les sources runtime N2 supplémentaire, N3 et vocabulaire via leurs builders, puis compare les ensembles d'IDs `legacy.id` / `canonical.provenance.sourceId` dans les deux sens. Pour chaque ID, il compare aussi le prompt japonais, l'ordre exact des choix et le texte du choix correct. Le test est ajouté à la suite `node --test tests/*.test.cjs` ; son résultat CI est attendu avant de considérer ces trois correspondances comme validées.
+
+
+## Résultat CI et périmètre de la prochaine sous-étape
+
+Le test d'identité `tests/kotoba-bank-identity.test.cjs` a réussi dans la CI de la PR #99 (commit de tête `2261e9468ec48d74aa0785d0a7b772b01eec0e93`). Il compare exhaustivement, pour les trois banques candidates, les ensembles d'identifiants legacy et `provenance.sourceId`, puis le prompt japonais, l'ordre des choix et le texte de la réponse correcte.
+
+La sous-étape suivante construit les paires explicites à partir de cette provenance déjà vérifiée : `legacyId = provenance.sourceId` et `canonicalId = id`. Le module doit refuser toute transformation autre que la normalisation en minuscules déjà utilisée par les builders, tout doublon et tout écart aux volumes attendus (240 / 400 / 606). Le pont reste limité à ces trois banques. N2 base (`translationIndex`), 漢字 (hash de contenu) et テーマ別 (questions synthétiques) restent exclus.
+
+Cette génération de correspondances ne branche toujours pas le moteur dans `app.js`, ne change pas les sessions ni la progression et ne rend aucune traduction `needs_review` publiable. La CI de cette nouvelle sous-étape doit encore réussir avant validation.
