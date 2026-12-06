@@ -346,3 +346,12 @@ Périmètre : test et documentation uniquement ; aucun changement au runtime, au
 La PR #124 étend le test navigateur des réponses kanji incorrectes : après une erreur, elle vérifie l'enregistrement autonome `kanji-study-sessions-v1`, la réponse et l'index d'erreur, ainsi que l'intégration dynamique à la liste de sessions commune via l'adaptateur `kanjiRecordAsSession`. Après un rechargement, le test confirme que la carte de session apparaît et que le bilan peut être ouvert, sans supposer une duplication dans `shinkanzen-n2-quiz-sessions-v2`.
 
 Périmètre : tests et documentation uniquement ; aucun changement au runtime, aux banques, traductions, statuts, sessions réelles ou progression. L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôture.
+
+
+## Étape 6 — état après PR #124 et prochaine passe d'audit (2026-12-06)
+
+La PR #124 est fusionnée dans `main` après succès des trois workflows requis (Required quality gate, Full site visual and functional audit et N2 localization regression). Commit de fusion : `d0effa93ed5d468be1820839807881d9805d2705`.
+
+La PR #124 ajoute une preuve ciblée de persistance des réponses incorrectes kanji : stockage dédié, IDs du snapshot, réponse/indice d'erreur, affichage dans la liste commune après reload et ouverture du bilan. Elle ne clôt pas l'étape 6.
+
+**Prochaine action :** construire un inventaire explicite des parcours feedback × banque, reprise × type de session et historique × action, en distinguant « preuve automatisée identifiée » de « couverture non encore confirmée ». Ne pas déclarer un test absent sans rechercher dans la suite existante. Prioriser ensuite les cases non prouvées et ajouter des tests navigateur ciblés. L'étape 4 reste ouverte et bloque la clôture globale.
