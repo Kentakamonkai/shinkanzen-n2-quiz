@@ -85,6 +85,7 @@ test("Theme-by-topic kanji stays under テーマ別 while the study kanji bank s
   const questions = loadRandomAllQuiz().collectQuestions();
   const themeKanji = questions.find(question => question.id === "mix-theme-kanji-0");
   const studyKanji = questions.find(question => question.id === "mix-kanji-study-0");
+  assert.equal(themeKanji?._sourceSubject, "theme-betsu-kanji");
   assert.equal(themeKanji?._randomSubject, "テーマ別");
   assert.equal(themeKanji?._randomSubcategory, "漢字");
   assert.equal(studyKanji?._randomSubject, "漢字");
