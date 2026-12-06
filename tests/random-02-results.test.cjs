@@ -22,7 +22,7 @@ test("Vocabulary review points retain both subject and week/day context", () => 
   const report = buildReport({ questions, order: [2], answers: { 0: 0 } });
   assert.equal(report.reviewPoints[0].subject, "語彙");
   assert.equal(report.reviewPoints[0].items[0].unit.label, "第2週 · 第2日");
-  assert.equal(report.reviewPoints[0].items[0].label, "第2週 · 第2日");
+  assert.equal(report.reviewPoints[0].items[0].label, "語彙項目");
 });
 
 test("Theme-by-topic vocabulary and kanji stay grouped under テーマ別", () => {
