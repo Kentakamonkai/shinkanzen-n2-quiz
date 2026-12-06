@@ -21,6 +21,7 @@
 | Changement de langue en cours de session | E2E : contrôles localisés sans redémarrage |
 | Sessions et historique | Tests de reprise, résultats, suppression et adaptateur non destructif ; PR #119 vérifie les snapshots exacts N3, vocabulaire, kanji, Boss, thème別 et Smart Review ; PR #122 vérifie la reprise navigateur N3 autonome avec ordre, réponses antérieures et feedback localisé ; PR #123 vérifie la reprise de session テーマ別 avec snapshot exact et séparation glose/traduction ; PR #124 vérifie la persistance du stockage kanji dédié, son intégration dynamique à la liste commune et l'ouverture du bilan après reload |
 | Propriété de la traduction de feedback | E2E : N3, kanji traduit/non traduit, glose thème別 grammaire et 文法N2 supplémentaire ; aucune source étrangère ne remplace la traduction |
+| Boss — feedback kanji | E2E : force une question kanji du mélange Boss et vérifie que l'exemple japonais n'est jamais affiché comme traduction ; le feedback indique l'indisponibilité en français |
 | Absence de traduction / mauvais fallback | Tests du résolveur canonique et reproductions navigateur cross-module |
 | Identités A/B テーマ別 et statistiques collectives | Tests spécialisés de runtime et de clés collectives |
 
@@ -60,3 +61,5 @@ La matrice ci-dessus décrit des preuves ciblées ; elle ne certifie pas encore 
 - Cas négatifs : traduction manquante, IDs inconnus, mauvais mapping de module et fallback qui ne doit jamais afficher le texte d'une autre question.
 
 **Statut des cases non référencées : non confirmé / à auditer**, et non « test absent » avant recherche dans le code et les suites. Cette liste est un plan d'audit, pas une preuve de couverture ni de défaut.
+
+La couverture Boss kanji est ajoutée par le test navigateur dédié : il force une question kanji du mélange Boss et contrôle le texte de traduction réellement rendu, en plus du test unitaire du résolveur.
