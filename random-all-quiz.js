@@ -73,7 +73,7 @@
 
     const theme=window.THEME_BETSU_DATA;
     const themeVocab=theme?.vocabulary||[];
-    const readings=themeVocab.filter(row=>row[1]&&row[2]).map(row=>({word:String(row[1]),reading:String(row[2]),meaning:String(row[3]||"")}));
+    const readings=themeVocab.filter(row=>row[1]&&row[2]).map(row=>({chapter:row[0]||null,word:String(row[1]),reading:String(row[2]),meaning:String(row[3]||"")}));
     readings.forEach((row,i)=>{
       const options=choicesWithAnswer(row.reading,readings.map(x=>x.reading),"theme-vocab");
       if(options)add({id:"mix-theme-vocab-"+i,prompt:"「"+row.word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-vocab",term:row.word,meaning:row.meaning,translation:row.meaning,hint:"テーマ別 · 語彙"});
