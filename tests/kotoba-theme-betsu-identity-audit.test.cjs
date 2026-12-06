@@ -45,10 +45,11 @@ test("vocabulary and grammar choices retain the correct answer and legacy distra
 
 test("all 130 French glosses remain needs_review and 88 kanji entries have no invented translations", () => {
   const report = auditThemeBetsuIdentity();
-  assert.equal(report.frenchNeedsReview, 130);
+  assert.equal(report.frenchNeedsReviewQuestions, 152);
+  assert.equal(report.frenchSourceGlosses, 130);
   assert.equal(report.kanjiWithoutTranslations, 88);
   const records = readRecords();
-  assert.equal(records.filter(record => record.translations?.fr?.status === "needs_review").length, 130);
+  assert.equal(records.filter(record => record.translations?.fr?.status === "needs_review").length, 152);
   assert.equal(records.filter(record => record.themeCategory === "kanji" &&
     Object.keys(record.translations || {}).length === 0).length, 88);
 });
