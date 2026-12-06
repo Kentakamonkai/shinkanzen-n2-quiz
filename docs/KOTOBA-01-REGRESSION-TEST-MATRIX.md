@@ -19,7 +19,7 @@
 | Time Attack | E2E : compte à rebours actif et progression ; pause non testée car le contrôle est masqué dans ce mode |
 | Smart Review | E2E : déblocage par erreurs répétées et lancement d'une banque ciblée ; tests unitaires complémentaires |
 | Changement de langue en cours de session | E2E : contrôles localisés sans redémarrage |
-| Sessions et historique | Tests de reprise, résultats, suppression et adaptateur non destructif ; PR #119 vérifie les snapshots exacts N3, vocabulaire, kanji, Boss, thème別 et Smart Review ; PR #122 vérifie la reprise navigateur N3 autonome avec ordre, réponses antérieures et feedback localisé |
+| Sessions et historique | Tests de reprise, résultats, suppression et adaptateur non destructif ; PR #119 vérifie les snapshots exacts N3, vocabulaire, kanji, Boss, thème別 et Smart Review ; PR #122 vérifie la reprise navigateur N3 autonome avec ordre, réponses antérieures et feedback localisé ; PR #123 vérifie la reprise de session テーマ別 avec snapshot exact et séparation glose/traduction |
 | Propriété de la traduction de feedback | E2E : N3, kanji traduit/non traduit, glose thème別 grammaire et 文法N2 supplémentaire ; aucune source étrangère ne remplace la traduction |
 | Absence de traduction / mauvais fallback | Tests du résolveur canonique et reproductions navigateur cross-module |
 | Identités A/B テーマ別 et statistiques collectives | Tests spécialisés de runtime et de clés collectives |
