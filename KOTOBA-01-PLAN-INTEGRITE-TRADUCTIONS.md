@@ -161,7 +161,7 @@ Mettre à jour ce tableau à chaque session. Une étape ne devient « terminée 
 | 3. Moteur d'affichage | En cours (socle, identités, corrections transversales et cartographie des consommateurs ; intégration production restante) | Socle résolveur par ID et pont strict (PR #97–#98), identités des six banques et mappings audités (PR #99–#103), corrections de restauration random-all/Smart Review (#105), routage N3 (#106), fallback Boss kanji (#107), séparation glose/traduction テーマ別 (#108) et identités kanji A/B (#109) fusionnés. Les 2 459 identités canoniques sont couvertes. La cartographie des consommateurs legacy et des frontières de session est documentée dans `docs/KOTOBA-01-CONSUMER-MAP.md` et protégée par `tests/kotoba-consumer-map.test.cjs`. Le runtime canonique n'est toujours pas chargé par `index.html` ; aucune bascule production n'a eu lieu. |
 | 4. Correction des données | En cours | 文法N2 supplémentaire : décalage structurel corrigé ; les 2 640 chaînes restent à revoir linguistiquement. 文法N2 de base : 2 200 traductions importées en `needs_review`. 文法N3 : 400 questions migrées, prompts générés × 11 langues et prompts manuels en français uniquement, toutes les entrées en `needs_review`. 語彙 : 606 questions, 604 définitions × 11 langues et deux absences documentées, toutes en `needs_review`. 漢字 : 773 lignes migrées structurellement, une seule traduction espagnole en `needs_review`. テーマ別 : 240 questions canoniques générées ; 152 occurrences de définitions/explications françaises (issues de 130 textes sources distincts) en `needs_review`, autres langues absentes et 88 questions kanji sans traduction localisée. Aucune revue linguistique n'est effectuée. Voir les rapports de migration dédiés. |
 | 5. Validation permanente | Terminé (structure, couverture, politique, import et triage) | PR #113 : validateur structurel ; PR #114 : couverture question × langue ; PR #115 : politique des traductions ; PR #116 : provenance et règles d'import ; PR #117 : triage reproductible des doublons. |
-| 6. Tests de non-régression | En cours | PR #118 fusionnée : E2E Random All/restauration, Boss, Survival, Time Attack (compte à rebours), Smart Review et changement de langue en cours de session. PR #119 en cours : restauration explicite des snapshots N3, vocabulaire, kanji, Boss, thème別 et Smart Review, avec échec fermé pour les snapshots manquants. Matrice `docs/KOTOBA-01-REGRESSION-TEST-MATRIX.md`. L'audit exhaustif de tous les parcours reste à terminer. |
+| 6. Tests de non-régression | En cours | PR #118 fusionnée : modes spéciaux, Random All et changement de langue ; PR #119 fusionnée : snapshots exacts de session par banque. PR #120 en cours : feedback N3/vocabulaire, kanji A/B thème別 et propriété de la traduction affichée (N3, kanji traduit/non traduit, thème別 grammaire, 文法N2 supplémentaire). L'audit exhaustif reste à terminer. |
 | 7. Déploiement sécurisé | À faire | — |
 | 8. Prévention | À faire | — |
 | 9. Vérification finale | À faire | — |
@@ -313,6 +313,15 @@ L'étape 5 est considérée terminée pour son périmètre technique. Les doublo
 
 ## Étape 6 — première passe des modes spéciaux et des sessions (2026-12-06)
 
-La PR `kotoba-01/phase-6-mode-regression-tests` ajoute une première série de tests Playwright sur Random All et la restauration de son snapshot exact, Boss (composition multi-source et cœurs), Survival (fin après première erreur), Time Attack (pause/reprise), Smart Review (déblocage et banque ciblée) et changement de langue pendant une session. La matrice est documentée dans `docs/KOTOBA-01-REGRESSION-TEST-MATRIX.md`.
+La PR `kotoba-01/phase-6-mode-regression-tests` ajoute une première série de tests Playwright sur Random All et la restauration de son snapshot exact, Boss (composition multi-source et cœurs), Survival (fin après première erreur), Time Attack (compte à rebours actif ; le contrôle pause est masqué), Smart Review (déblocage et banque ciblée) et changement de langue pendant une session. La matrice est documentée dans `docs/KOTOBA-01-REGRESSION-TEST-MATRIX.md`.
 
 Cette passe n'épuise pas encore tous les parcours de feedback, historique et reprise de chaque module. L'étape 6 reste ouverte jusqu'à l'audit complet des lacunes.
+
+
+## Étape 6 — feedback par banque et propriété de la traduction (2026-12-06)
+
+La PR `kotoba-01/phase-6-bank-feedback-regressions` ajoute des tests E2E pour N3 (phrase, règle et contexte), vocabulaire (définition localisée) et les 88 kanji テーマ別 avec conservation des quatre paires historiques A/B.
+
+Un test additionnel valide le feedback réellement affiché pour N3, kanji traduit et non traduit, thème別 grammaire et 文法N2 supplémentaire. Une traduction absente ne doit pas afficher un exemple japonais ou une glose de phrase à la place. Aucun contenu ou comportement de production n'est modifié.
+
+L'étape 6 reste ouverte ; l'étape 4 demeure un bloqueur obligatoire de clôture KOToba-01.

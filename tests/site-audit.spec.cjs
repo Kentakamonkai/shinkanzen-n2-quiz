@@ -1773,3 +1773,97 @@ test("changing language during a session updates quiz controls without restartin
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect(page.locator("#pause-btn")).not.toHaveText(frenchPauseLabel);
 });
+
+test("active quiz feedback displays only the translation belonging to its source module", async ({ page }) => {
+  await prepare(page);
+  const cases = [
+    { label: "N3", question: { id: "audit-feedback-n3", _sourceSubject: "n3-grammar", prompt: "N3の日本語問題文", promptTranslations: { fr: "Traduction de phrase N3" }, choices: ["正解", "不正解"], answer: 0, grammar: "audit" }, expected: "Traduction de phrase N3" },
+    { label: "Kanji translated", question: { id: "audit-feedback-kanji-translated", _sourceSubject: "kanji", prompt: "漢字の問題文", translations: { fr: "Traduction de lecture kanji" }, explanations: { fr: "Explication kanji" }, choices: ["正解", "不正解"], answer: 0, grammar: "audit" }, expected: "Traduction de lecture kanji", explanation: "Explication kanji" },
+    { label: "Kanji missing translation", question: { id: "audit-feedback-kanji-missing", _sourceSubject: "kanji", prompt: "漢字の問題文", meaning: "彼は毎朝駅まで歩いている。", example: "彼は毎朝駅まで歩いている。", choices: ["正解", "不正解"], answer: 0, grammar: "audit" }, expected: "La traduction n’est pas disponible dans cette langue.", forbidden: "彼は毎朝駅まで歩いている。" },
+    { label: "Theme grammar", question: { id: "audit-feedback-theme-grammar", _sourceSubject: "theme-betsu-grammar", prompt: "テーマ別の日本語問題文", meaning: "Glose française disponible", choices: ["正解", "不正解"], answer: 0, grammar: "audit" }, expected: "La traduction n’est pas disponible dans cette langue.", forbidden: "Glose française disponible", explanation: "Glose française disponible" },
+    { label: "N2 extra", question: { id: "n2-extra-audit-feedback", _sourceSubject: "grammar", prompt: "追加文法の日本語問題文", translations: { fr: "Traduction N2 supplémentaire" }, choices: ["正解", "不正解"], answer: 0, grammar: "audit" }, expected: "Traduction N2 supplémentaire" }
+  ];
+
+  for (const item of cases) {
+    await page.evaluate(question => {
+      window.ACTIVE_QUIZ_DATA = { questions: [question] };
+      window.startSession("classic", [0], 1);
+    }, item.question);
+    await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+    await page.locator("#options button").nth(1).click();
+    await expect(page.locator("#feedback")).toBeVisible();
+    const displayed = (await page.locator("#feedback .feedback-translation").textContent()).trim();
+    expect(displayed, item.label + " feedback translation").toBe(item.expected);
+    if (item.forbidden) expect(displayed, item.label + " must not leak unrelated text").not.toContain(item.forbidden);
+    if (item.explanation) await expect(page.locator("#feedback .feedback-explanation")).toContainText(item.explanation);
+  }
+});
+
+test("N3 answer feedback renders its sentence, grammar and context sections", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-n3-open").click();
+  await expect(page.locator("#screen-n3-world")).toHaveClass(/active/);
+  for (const block of await page.locator("[data-n3-block]").all()) await block.click();
+  await page.locator("#n3-start-test").click();
+  await expect(page.locator("#screen-n3-quiz")).toHaveClass(/active/);
+
+  await page.locator("#n3-question-choices button").first().click();
+  const feedback = page.locator("#n3-question-feedback");
+  await expect(feedback).toBeVisible();
+  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(3);
+  await expect(feedback.locator(".n3-feedback-section p")).toHaveCount(3);
+  for (const paragraph of await feedback.locator(".n3-feedback-section p").all()) {
+    await expect(paragraph).not.toBeEmpty();
+  }
+  await expect(page.locator("#n3-question-next")).toBeEnabled();
+});
+
+test("Vocabulary session answers show the localized definition in feedback", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-vocabulary").click();
+  await expect(page.locator("#screen-vocabulary")).toHaveClass(/active/);
+  await page.locator('[data-vocab-day="1-1"]').click();
+  await expect(page.locator("#vocab-start")).toBeEnabled();
+  await page.locator("#vocab-start").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).not.toBeEmpty();
+
+  const expectedDefinition = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.mode === "classic");
+    const question = window.ACTIVE_QUIZ_DATA.questions[session.order[session.index]];
+    return window.localizedTranslation(question);
+  });
+  expect(expectedDefinition).toBeTruthy();
+  await page.locator("#options button").first().click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(expectedDefinition);
+});
+
+test("Theme-betsu kanji practice keeps all 88 A/B entries including historical pairs", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-theme-betsu").click();
+  await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
+  await page.locator('[data-theme-cat="kanji"]').click();
+  await expect(page.locator("#theme-chapter-panel")).toBeVisible();
+  await page.locator('[data-theme-ch="all"]').click();
+  await page.locator('[data-theme-size="100"]').click();
+  await page.locator("#theme-selection-start").click();
+  await expect(page.locator("#theme-practice-panel")).toBeVisible();
+  await expect(page.locator("#theme-question-type")).not.toBeEmpty();
+  await expect(page.locator("#theme-question-count")).toContainText("88");
+
+  const identity = await page.evaluate(() => {
+    const rows = window.THEME_BETSU_DATA.kanji;
+    const groups = Object.fromEntries(["A", "B"].map(group => [group, rows.filter(row => row[3] === group).length]));
+    const pairs = ["宣伝", "景色", "小判", "様子"].map(word => ({
+      word,
+      groups: [...new Set(rows.filter(row => row[1] === word).map(row => row[3]))].sort()
+    }));
+    return { count: rows.length, groups, pairs };
+  });
+  expect(identity.count).toBe(88);
+  expect(identity.groups.A).toBeGreaterThan(0);
+  expect(identity.groups.B).toBeGreaterThan(0);
+  for (const pair of identity.pairs) expect(pair.groups).toEqual(["A", "B"]);
+});
