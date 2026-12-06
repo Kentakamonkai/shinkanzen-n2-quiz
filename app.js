@@ -2272,7 +2272,7 @@ function returnToQuiz(){
 function viewSessionResults(id){
   const session=loadSessions().find(item=>item.sessionId===id);
   if(!session)return;
-  const selectedLanguage=$("language-select").value||state.lang||"fr";
+  const selectedLanguage=state.lang||$("language-select").value||"fr";
   const restoredBank=sessionQuizBank(session);
   if(session.subjectId==="random-all"&&!restoredBank.questions.length){alert(t("questionBankError"));return;}
   window.ACTIVE_QUIZ_DATA=restoredBank;
@@ -2285,7 +2285,7 @@ function viewSessionResults(id){
 function resumeSession(id){
   const session=loadSessions().find(item=>item.sessionId===id);
   if(!session)return;
-  const selectedLanguage=$("language-select").value||state.lang||"fr";
+  const selectedLanguage=state.lang||$("language-select").value||"fr";
   const restoredBank=sessionQuizBank(session);
   if(session.subjectId==="random-all"&&!restoredBank.questions.length){alert(t("questionBankError"));return;}
   window.ACTIVE_QUIZ_DATA=restoredBank;
