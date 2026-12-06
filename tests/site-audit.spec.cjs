@@ -462,6 +462,44 @@ test("kanji incorrect answers are saved to focused review", async ({ page }) => 
   await expect(page.locator("#kanji-feedback")).toBeVisible();
   await expect(page.locator("#kanji-next")).toBeVisible();
   await expect(page.locator("#kanji-error-count")).toHaveText("1");
+  const persisted = await page.evaluate(() => {
+    const history = JSON.parse(localStorage.getItem("kanji-study-sessions-v1") || "[]");
+    const record = history[0];
+    return {
+      id: record?.id,
+      questionIds: record?.questions?.map(question => question.id) || [],
+      answers: record?.answers || {},
+      errorIndexes: record?.errors?.map(error => error.questionIndex) || []
+    };
+  });
+  expect(persisted.id).toMatch(/^kanji-study-/);
+  expect(persisted.questionIds).toHaveLength(1);
+  expect(persisted.answers).toEqual({ "0": 1 });
+  expect(persisted.errorIndexes).toEqual([0]);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const savedCard = page.locator('.saved-session:has([data-id="' + persisted.id + '"])');
+  await expect(savedCard).toBeVisible();
+  await savedCard.locator("summary").click();
+  await savedCard.locator('[data-action="view-details"]').click();
+  await expect(page.locator("#screen-result")).toHaveClass(/active/);
+
+  const reloaded = await page.evaluate(id => {
+    const history = JSON.parse(localStorage.getItem("kanji-study-sessions-v1") || "[]");
+    const record = history.find(item => item.id === id);
+    return record && {
+      questionIds: record.questions.map(question => question.id),
+      answers: record.answers,
+      errors: record.errors.map(error => error.questionIndex)
+    };
+  }, persisted.id);
+  expect(reloaded).toEqual({
+    questionIds: persisted.questionIds,
+    answers: persisted.answers,
+    errors: persisted.errorIndexes
+  });
   await screenshot(page, "kanji-wrong-answer-feedback");
 });
 
