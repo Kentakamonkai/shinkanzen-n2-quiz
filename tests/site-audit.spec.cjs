@@ -2566,6 +2566,44 @@ test("Vocabulary saved sessions resume the exact question and localized definiti
   await expect(page.locator("#feedback .feedback-translation")).toHaveText(saved.definition);
 });
 
+test("Theme-betsu vocabulary feedback belongs to the active question and does not treat its French gloss as a sentence translation", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-theme-betsu").click();
+  await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
+  await page.locator('[data-theme-cat="vocab"]').click();
+  await page.locator('[data-theme-ch="all"]').click();
+  await page.locator("#theme-selection-start").click();
+  await expect(page.locator("#theme-practice-panel")).toBeVisible();
+
+  const fixture = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.subjectId === "theme-betsu-vocab");
+    const question = session?.themeQuestionBank?.[session.index || 0];
+    if (!question || !Array.isArray(question.choices) || !Number.isInteger(question.answer)) {
+      throw new Error("Could not resolve the active Theme-betsu vocabulary question from its saved session");
+    }
+    return {
+      id: question.id,
+      prompt: question.prompt,
+      answer: question.choices[question.answer],
+      answerIndex: question.answer,
+      choices: question.choices,
+      meaning: question.meaning || ""
+    };
+  });
+  expect(fixture.id).toBeTruthy();
+  expect(fixture.prompt).toBeTruthy();
+  expect(fixture.meaning).toBeTruthy();
+  await expect(page.locator("#theme-question-prompt")).toHaveText(fixture.prompt);
+
+  const wrongIndex = fixture.answerIndex === 0 ? 1 : 0;
+  await page.locator('.theme-option[data-theme-option="' + wrongIndex + '"]').click();
+  await expect(page.locator("#theme-feedback")).toBeVisible();
+  await expect(page.locator("#theme-feedback")).toContainText(fixture.answer);
+  await expect(page.locator("#theme-feedback .theme-sentence-translation")).toHaveCount(0);
+  await expect(page.locator("#theme-feedback")).not.toContainText(fixture.meaning);
+});
+
 test("Theme-betsu kanji feedback shows the expected reading without inventing a sentence translation", async ({ page }) => {
   await prepare(page);
   await page.locator("#dashboard-theme-betsu").click();
