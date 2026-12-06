@@ -9,7 +9,7 @@ const viewports = [
 
 async function prepare(page) {
   await page.addInitScript(() => {
-    localStorage.setItem("shinkanzenN2Language", "fr");
+    if (!localStorage.getItem("shinkanzenN2Language")) localStorage.setItem("shinkanzenN2Language", "fr");
     localStorage.setItem("n2-experience-mode-v1", "personalized");
     if (!localStorage.getItem("n2-player-profile-v1")) {
       localStorage.setItem("n2-player-profile-v1", JSON.stringify({
