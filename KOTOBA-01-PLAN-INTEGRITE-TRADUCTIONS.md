@@ -243,3 +243,17 @@ Le test [tests/kotoba-consumer-map.test.cjs](tests/kotoba-consumer-map.test.cjs)
 2. le runtime canonique, le pont legacy et les fichiers JSON canoniques ne sont pas encore chargés par la page de production.
 
 **Conclusion de cette passe :** la cartographie des points d'entrée connus est faite, mais l'intégration reste bloquée jusqu'à ce que les contrats d'adaptation soient définis pour les sessions sauvegardées, les modules autonomes N3/漢字/テーマ別, les banques synthétiques random-all/Boss, les statistiques collectives et les traductions encore `needs_review`. Aucune modification de `app.js`, `index.html`, des banques legacy, des données de progression ou du comportement de production n'est incluse dans cette étape.
+
+
+## Mise à jour phase 3 — premiers contrats d'adaptation legacy / canonique (2026-12-06)
+
+Branche \`kotoba-01/phase-3-adapter-contracts\`, basée sur la fusion de la PR #110. Ajout du module isolé \`scripts/kotoba-canonical-legacy-adapter.js\` et de tests couvrant :
+- identité par clé explicitement fournie, sans recherche par texte, ordre de banque ou index de question ;
+- mapping explicite de chaque position legacy vers un \`choiceId\` canonique, y compris lorsque l'ordre legacy diffère de l'ordre canonique ;
+- comparaison stricte du prompt japonais, du contenu/ordre des choix et de la bonne réponse ;
+- conversion des réponses enregistrées (index legacy) vers un ID de choix canonique ;
+- lecture des sessions à partir de leur snapshot exact, en respectant \`session.order\` et les réponses indexées par position, sans mutation de la sauvegarde.
+
+Le contrat de session est volontairement non destructif : il construit une vue canonique en mémoire, sans modifier le format localStorage ni réécrire les sessions historiques. Les snapshots absents, indices invalides et mappings manquants échouent de manière sûre. Tests statiques dédiés pour protéger la sérialisation/restauration legacy et vérifier que l'adaptateur n'est pas chargé en production.
+
+Cette livraison ne contient encore aucun mapping réel exhaustif de banque, aucune modification de \`app.js\` / \`index.html\`, aucune migration de progression ou de sessions, et aucune promotion de traduction \`needs_review\`. Les validations CI restent à effectuer.
