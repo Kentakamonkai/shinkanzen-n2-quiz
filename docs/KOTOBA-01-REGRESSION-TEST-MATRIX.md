@@ -17,7 +17,7 @@
 | Boss | E2E : 20 questions issues de grammaire, vocabulaire et kanji ; perte d'un cœur après erreur ; reprise après reload avec snapshot mixte, ordre, réponse antérieure et cœurs conservés (PR #137) |
 | Survival | E2E : fin après la première mauvaise réponse |
 | Time Attack | E2E : compte à rebours actif et progression ; pause non testée car le contrôle est masqué dans ce mode |
-| Smart Review | E2E : déblocage par erreurs répétées et lancement d'une banque ciblée ; tests unitaires complémentaires |
+| Smart Review | E2E : déblocage par erreurs répétées, lancement de la banque ciblée et reprise après reload ; snapshot exact, ordre, réponse antérieure, mode restauré, unicité de banque et définition localisée du feedback (PR #140 et #142) |
 | Changement de langue en cours de session | E2E : contrôles localisés sans redémarrage |
 | Sessions et historique | Tests de reprise, résultats, suppression et adaptateur non destructif ; PR #119 vérifie les snapshots exacts N3, vocabulaire, kanji, Boss, thème別 et Smart Review ; PR #122 vérifie la reprise navigateur N3 autonome ; PR #123 vérifie la reprise テーマ別 ; PR #124 vérifie la persistance de l'historique kanji ; PR #133 vérifie la reprise N2 base ; PR #135 vérifie la reprise 語彙 ; PR #137 vérifie la reprise Boss avec snapshot mixte et cœurs conservés |
 | Propriété de la traduction de feedback | E2E : N2 base (PR #130), N2 supplémentaire, N3, kanji traduit/non traduit et glose thème別 grammaire ; aucune source étrangère ne remplace la traduction |
@@ -114,3 +114,12 @@ La reprise E2E du mode Boss après reload reste la prochaine case à confirmer. 
 - **PR #137** : test E2E de reprise Boss après reload ; vérifie le snapshot exact des 20 questions multi-sources, l'ordre, la réponse antérieure, la question active et les cœurs. Les workflows localization, browser audit et quality gate passent ; 67 tests sont réussis dans l'audit complet.
 
 La reprise E2E Smart Review après reload reste la prochaine case à confirmer. L'étape 6 demeure ouverte et l'étape 4 reste le bloqueur obligatoire de clôture.
+
+
+## Mise à jour du registre — PR #140 et #142 (2026-12-06)
+
+- **PR #140** : test navigateur de reprise Smart Review après reload, avec snapshot exact, ordre, réponse antérieure et question active.
+- **PR #142** : vérifie en plus l'unicité de la banque sauvegardée, le mode/module restaurés et la définition localisée dans le feedback après reprise. Les trois workflows requis sont verts.
+- **PR #139** et **PR #141** : fermées comme doublons/supersédées par #140 et #142 ; aucun objectif de test n'est perdu.
+
+La reprise 文法N2 supplémentaire après reload reste la prochaine case ciblée. L'étape 6 demeure ouverte et l'étape 4 reste le bloqueur obligatoire de clôture.
