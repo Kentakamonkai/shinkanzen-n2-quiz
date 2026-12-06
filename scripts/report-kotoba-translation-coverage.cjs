@@ -6,7 +6,7 @@ const { LOCALES } = require("./kotoba-question-validator.cjs");
 const CONTENT_FIELDS = Object.freeze(["prompt", "definition", "explanation", "example", "reading", "term"]);
 
 function normalizeForDuplicateScan(value) {
-  return value.normalize("NFC").trim().replace(/\\s+/g, " ");
+  return value.normalize("NFC").trim().replace(/\s+/g, " ");
 }
 
 function summarizeTranslationCoverage(banks, locales = LOCALES) {
@@ -15,16 +15,9 @@ function summarizeTranslationCoverage(banks, locales = LOCALES) {
   }
 
   const report = {
-    totalQuestions: 0,
-    totalLocaleSlots: 0,
-    totalPresent: 0,
-    totalMissing: 0,
-    totalVerified: 0,
-    totalNeedsReview: 0,
-    totalDraft: 0,
-    totalRejected: 0,
-    banks: [],
-    locales: {}
+    totalQuestions: 0, totalLocaleSlots: 0, totalPresent: 0, totalMissing: 0,
+    totalVerified: 0, totalNeedsReview: 0, totalDraft: 0, totalRejected: 0,
+    banks: [], locales: {}
   };
 
   for (const locale of locales) {
@@ -103,7 +96,7 @@ function summarizeTranslationCoverage(banks, locales = LOCALES) {
 
 function main() {
   const report = summarizeTranslationCoverage(loadCanonicalBanks());
-  process.stdout.write(JSON.stringify(report, null, 2) + "\\n");
+  process.stdout.write(JSON.stringify(report, null, 2) + "\n");
 }
 
 if (require.main === module) main();
