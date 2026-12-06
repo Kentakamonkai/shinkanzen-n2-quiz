@@ -83,7 +83,7 @@
       const word=String(row[1]||""),reading=String(row[2]||"");
       if(!word||!reading)return;
       const options=choicesWithAnswer(reading,themeKanji.map(x=>x[2]),"theme-kanji");
-      if(options)add({id:"mix-theme-kanji-"+i,prompt:"「"+word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",_randomSubject:"テーマ別",_randomSubcategory:"漢字",_randomChapter:row[0]||null,hint:"テーマ別 · 漢字"});
+      if(options)add({id:"mix-theme-kanji-"+i,prompt:"「"+word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-kanji",_randomSubject:"テーマ別",_randomSubcategory:"漢字",_randomChapter:row[0]||null,hint:"テーマ別 · 漢字"});
     });
     const grammar=theme?.grammar||[];
     const grammarNames=grammar.map(row=>String(row[1]||"")).filter(Boolean);
