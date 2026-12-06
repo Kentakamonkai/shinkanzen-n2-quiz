@@ -12,10 +12,10 @@
 | Random All | Nouveau test E2E : tirage multi-source, snapshot exact, rechargement et reprise |
 | Boss | Nouveau test E2E : 20 questions, trois sources et perte d'un cœur après erreur |
 | Survival | Nouveau test E2E : une réponse incorrecte termine la session |
-| Time Attack | Nouveau test E2E : compte à rebours, pause et reprise |
+| Time Attack | Nouveau test E2E : le compte à rebours démarre et avance ; la pause n'est pas testée car le contrôle est masqué dans ce mode |
 | Smart Review | Nouveau test E2E : déblocage par erreurs répétées et création d'une banque ciblée ; tests unitaires de sélection complémentaires |
 | Changement de langue en cours de session | Nouveau test E2E : la question suivante utilise la langue sélectionnée sans redémarrage |
-| Sessions et historique | Tests de reprise, d'affichage des résultats, de suppression et adaptateur non destructif |
+| Sessions et historique | Tests de reprise, d'affichage des résultats, de suppression et adaptateur non destructif ; PR #119 vérifie la résolution exacte des snapshots N3, vocabulaire, kanji, Boss, thème別 et Smart Review, ainsi que l'échec fermé pour les snapshots Random All / thème別 manquants |
 | Absence de traduction / mauvais fallback | Tests du résolveur canonique et reproductions navigateur cross-module |
 | Identités A/B テーマ別 et statistiques collectives | Tests spécialisés de runtime et de clés collectives |
 
@@ -29,7 +29,7 @@
 
 ## Limites restantes
 
-Cette livraison couvre les parcours les plus risqués des modes spéciaux et des sessions. Elle ne constitue pas encore la validation exhaustive de tous les chemins de feedback et de reprise pour chaque banque. Le registre de l'étape 6 doit continuer à lister les lacunes restantes avant sa clôture.
+PR #118 couvre les parcours les plus risqués des modes spéciaux ; PR #119 ajoute une preuve ciblée de résolution des snapshots de session par source. Ces tests ne constituent pas encore la validation exhaustive de tous les chemins de feedback et de reprise pour chaque banque. Le registre de l'étape 6 doit continuer à lister les lacunes restantes avant sa clôture. La pause de Time Attack n'est pas assertée car le bouton de pause est masqué dans ce mode.
 
 ## Reproduction
 
