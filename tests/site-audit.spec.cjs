@@ -2169,13 +2169,14 @@ test("N2 base feedback displays the translation mapped to the active question", 
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
 
   const expected = await page.evaluate(() => {
-    const question = typeof current === "function" ? current() : null;
+    const prompt = document.querySelector("#question-prompt");
+    const questionId = prompt?.dataset.questionId;
+    const translationIndex = Number(prompt?.dataset.translationIndex);
+    const bank = window.ACTIVE_QUIZ_DATA?.questions || window.GRAMMAR_QUIZ_DATA?.questions || [];
+    const question = bank.find(item => String(item.id || "") === questionId);
     const translations = window.N2_QUESTION_TRANSLATIONS?.fr;
-    if (!question || !Number.isInteger(question.translationIndex) || !translations?.[question.translationIndex]) return null;
-    return {
-      answer: question.answer,
-      translation: translations[question.translationIndex]
-    };
+    if (!question || !Number.isInteger(translationIndex) || question.translationIndex !== translationIndex || !translations?.[translationIndex]) return null;
+    return { answer: question.answer, translation: translations[translationIndex] };
   });
   expect(expected, "The active N2 base question must resolve through its explicit translationIndex").not.toBeNull();
 
