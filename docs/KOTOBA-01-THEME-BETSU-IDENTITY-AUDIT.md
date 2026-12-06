@@ -62,7 +62,7 @@ Il s'agit d'une différence de génération à documenter avant toute activation
 
 ## Conclusion et limites
 
-Cet audit porte sur l'identité structurelle, la provenance, les réponses et les associations de choix. Il ne certifie pas la qualité linguistique des phrases, des sens français ou des explications. Les 130 champs français restent à vérifier par une relecture linguistique ; aucun statut n'est promu.
+Cet audit porte sur l'identité structurelle, la provenance, les réponses et les associations de choix. Il ne certifie pas la qualité linguistique des phrases, des sens français ou des explications. Les 152 occurrences françaises (issues de 130 textes sources distincts) restent à vérifier par une relecture linguistique ; aucun statut n'est promu.
 
 Aucun mapping legacy n'est généré, aucun fichier de production n'est modifié, et aucun changement n'est apporté à \`app.js\`, aux sessions, à la progression ou aux banques actives.
 
