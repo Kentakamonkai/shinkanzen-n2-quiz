@@ -32,6 +32,25 @@ const makeQuestion = (id, prompt = "電車が（　）", choices = ["来る", "�
   id, prompt, choices, answer, kind: "blank", _sourceSubject: "grammar"
 });
 
+
+test("theme-betsu kanji A/B identities remain distinct despite identical words and readings", () => {
+  const { selection } = loadSelection();
+  const words = ["宣伝", "景色", "小判", "様子"];
+  const pairs = words.flatMap((word, index) => ["A", "B"].map(group => ({
+    id: "theme-kanji-" + index + "-" + group,
+    prompt: word,
+    answer: "reading-" + index,
+    choices: [],
+    type: "text",
+    group,
+    _sourceSubject: "theme-betsu-kanji"
+  })));
+  assert.equal(selection.uniqueQuestions(pairs).length, 8);
+  for (let index = 0; index < pairs.length; index += 2) {
+    assert.notEqual(selection.questionKey(pairs[index]), selection.questionKey(pairs[index + 1]));
+  }
+});
+
 test("shared selection removes identical prompts even when their IDs differ", () => {
   const { selection } = loadSelection();
   const first = makeQuestion("first");

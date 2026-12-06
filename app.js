@@ -415,7 +415,8 @@ function questionRunKey(question){
  const answer=Number.isInteger(question.answer)&&choices.length?normalize(choices[question.answer]):normalize(question.answer!=null?question.answer:(question.reading||question.correct||""));
  if(!prompt&&!answer&&!question.id)return "";
  const identity=prompt||("id:"+normalize(question.id||""));
- return JSON.stringify([identity,answer,normalize(question.kind||question.type||""),choices.slice().sort()]);
+ const identityDiscriminator=normalize(question._sourceSubject)==="theme-betsu-kanji"?normalize(question.group||""):"";
+ return JSON.stringify([identity,answer,normalize(question.kind||question.type||""),choices.slice().sort(),identityDiscriminator]);
 }
 function questionReviewKey(question,subjectId){
  const hasSemanticPrompt=!!(question&&(question.prompt||question.term||question.word||question.kanji));
