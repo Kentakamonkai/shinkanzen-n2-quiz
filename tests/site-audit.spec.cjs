@@ -369,6 +369,11 @@ test("N3 common history opens results, resumes the standalone session and delete
   await expect(page.locator("#n3-quiz-progress")).toHaveText("02 / 2");
   await expect(page.locator("#n3-question-prompt")).toHaveText("履歴から再開するN3の二問目");
   await page.locator("#n3-question-choices button").first().click();
+  const feedback = page.locator("#n3-question-feedback");
+  await expect(feedback).toBeVisible();
+  await expect(feedback.locator(".n3-feedback-section").nth(0)).toContainText("Traduction N3 historique question 2");
+  await expect(feedback.locator(".n3-feedback-section").nth(1)).toContainText("Règle N3 historique question 2");
+  await expect(feedback.locator(".n3-feedback-section").nth(2)).toContainText("Contexte N3 historique question 2");
   const resumed = await page.evaluate(sessionId => {
     const history = JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1") || "{}").sessions || [];
     const record = history.find(item => item.id === sessionId);
@@ -379,7 +384,7 @@ test("N3 common history opens results, resumes the standalone session and delete
     };
   }, sessionId);
   expect(resumed.questionIds).toEqual(["audit-n3-history-q1", "audit-n3-history-q2"]);
-  expect(resumed.answers).toEqual({ "0": 1 });
+  expect(resumed.answers).toEqual({ "0": 1, "1": 0 });
   expect(resumed.completed).toBe(false);
 
   await page.reload({ waitUntil: "domcontentloaded" });
