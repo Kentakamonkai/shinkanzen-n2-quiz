@@ -55,6 +55,6 @@ Aucune case non confirmée ne doit être marquée « test absent » sans recherc
 
 ## Mise à jour — PR #150 (2026-12-06)
 
-La PR #150 ajoute un parcours Playwright depuis l'historique commun pour une session N3 stockée dans `shinkanzen-n3-study-v1`. Après reload, le test ouvre le bilan, reprend via l'action commune qui délègue à `N3Study.resumeSession()`, vérifie la question non répondue et la réponse précédente, puis supprime la session et confirme la suppression dans les deux stockages (commun et N3 autonome).
+La PR #150 ajoute un parcours Playwright depuis l'historique commun pour une session N3 stockée dans `shinkanzen-n3-study-v1`. Après reload, le test ouvre le bilan, reprend via l'action commune qui délègue à `N3Study.resumeSession()`, vérifie la question non répondue, la réponse précédente et le feedback phrase/règle/contexte de la question restaurée, puis supprime la session et confirme la suppression dans les deux stockages (commun et N3 autonome).
 
 Les trois actions applicables du parcours N3 sont désormais vérifiées. Cela ne clôt pas l'audit historique des autres formats ni l'audit feedback × banque. L'étape 6 reste ouverte et l'étape 4 demeure un bloqueur obligatoire.
