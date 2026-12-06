@@ -1956,7 +1956,9 @@ test("Boss saved sessions resume the exact mixed bank and heart state", async ({
       answers: session.answers,
       hearts: session.boss?.hearts,
       prompt: current?.prompt,
-      source: current?._sourceSubject
+      source: current?._sourceSubject,
+      subject: state.subjectId,
+      mode: state.mode
     };
   });
   expect(saved.bankKeys).toHaveLength(20);
@@ -2001,6 +2003,14 @@ test("Boss saved sessions resume the exact mixed bank and heart state", async ({
   expect(restored.hearts).toBe(saved.hearts);
   expect(restored.source).toBe(saved.source);
   expect(restored.prompt).toBe(saved.prompt);
+  expect(restored.subject).toBe("smart-review");
+  expect(restored.mode).toBe("smart");
+  expect(saved.definition).toBeTruthy();
+
+  const secondWrong = await wrongChoiceIndex(page, "smart");
+  await page.locator("#options button").nth(secondWrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(saved.definition);
 });
 
 test("Boss kanji feedback never presents the Japanese example as a translation", async ({ page }) => {
@@ -2067,7 +2077,7 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
 });
 
-test("Smart Review unlocks from repeated mistakes and starts a focused bank", async ({ page }) => {
+test("Smart Review resumes its exact focused bank and keeps feedback localized", async ({ page }) => {
   await prepare(page);
   const indices = await page.evaluate(() => {
     const questions = window.GRAMMAR_QUIZ_DATA?.questions || [];
@@ -2124,7 +2134,8 @@ test("Smart Review unlocks from repeated mistakes and starts a focused bank", as
       index: session.index,
       answers: session.answers,
       prompt: question?.prompt,
-      source: question?._sourceSubject
+      source: question?._sourceSubject,
+      definition: window.localizedTranslation(question)
     };
   });
   expect(saved).toBeTruthy();
