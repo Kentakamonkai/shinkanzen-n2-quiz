@@ -153,3 +153,4 @@ La prochaine preuve ciblée est le parcours N3 depuis l'historique commun : ouve
 ## Mise à jour — PR #150 : actions d'historique N3
 
 Le test E2E N3 passe désormais par la liste commune après reload : il ouvre le bilan, reprend par le bouton commun (routé vers `N3Study.resumeSession`) et supprime la session en vérifiant le nettoyage du stockage autonome `shinkanzen-n3-study-v1`. Cette preuve complète la reprise N3 ciblée de PR #122 ; l'audit global de l'étape 6 reste ouvert.
+
