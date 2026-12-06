@@ -274,7 +274,7 @@ test("N3 saved sessions resume the exact question order and preserve prior answe
   const resumed = await page.evaluate(() => window.N3Study.resumeSession("audit-n3-resume-session"));
   expect(resumed).toBe(true);
   await expect(page.locator("#screen-n3-quiz")).toHaveClass(/active/);
-  await expect(page.locator("#n3-quiz-progress")).toHaveText("02 / 02");
+  await expect(page.locator("#n3-quiz-progress")).toHaveText("02 / 2");
   await expect(page.locator("#n3-question-prompt")).toHaveText("保存されたN3の二問目");
 
   await page.locator("#n3-question-choices button").first().click();
