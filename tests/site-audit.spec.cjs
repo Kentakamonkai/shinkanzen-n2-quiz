@@ -2062,6 +2062,37 @@ test("Vocabulary session answers show the localized definition in feedback", asy
   await expect(page.locator("#feedback .feedback-translation")).toHaveText(expectedDefinition);
 });
 
+test("Theme-betsu kanji feedback shows the expected reading without inventing a sentence translation", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-theme-betsu").click();
+  await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
+  await page.locator('[data-theme-cat="kanji"]').click();
+  await page.locator('[data-theme-ch="all"]').click();
+  await page.locator("#theme-selection-start").click();
+  await expect(page.locator("#theme-practice-panel")).toBeVisible();
+
+  const fixture = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.subjectId === "theme-betsu-kanji");
+    const question = session?.themeQuestionBank?.[0];
+    const answer = question?.choices?.[question.answer];
+    if (!answer) throw new Error("Could not resolve the expected reading for the first saved Theme-betsu kanji question");
+    return {
+      prompt: question.prompt,
+      answer,
+      translation: question.translation || question.translations?.fr || ""
+    };
+  });
+  expect(fixture.prompt).toBeTruthy();
+  expect(fixture.translation).toBe("");
+
+  await page.locator("#theme-text-answer").fill(fixture.answer + "x");
+  await page.locator("#theme-inline-check").click();
+  await expect(page.locator("#theme-feedback")).toBeVisible();
+  await expect(page.locator("#theme-feedback")).toContainText(fixture.answer);
+  await expect(page.locator("#theme-feedback .theme-sentence-translation")).toHaveCount(0);
+});
+
 test("Theme-betsu kanji practice keeps all 88 A/B entries including historical pairs", async ({ page }) => {
   await prepare(page);
   await page.locator("#dashboard-theme-betsu").click();
