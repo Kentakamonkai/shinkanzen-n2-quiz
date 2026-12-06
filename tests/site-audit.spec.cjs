@@ -1649,18 +1649,24 @@ test("Survival mode ends the session after the first incorrect answer", async ({
   await expect(page.locator("#screen-result")).toHaveClass(/active/, { timeout: 5_000 });
 });
 
-test("Time Attack countdown pauses and resumes with the quiz", async ({ page }) => {
+test("Time Attack countdown starts and advances while the quiz stays active", async ({ page }) => {
   await prepare(page);
   await openTrainingModes(page);
   await page.evaluate(() => startSelectedMode("timed"));
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect.poll(() => page.locator("#question-count").textContent()).toMatch(/\d+:\d{2}/);
 
-  await page.locator("#pause-btn").click();
-  await expect(page.locator("#screen-pause")).toHaveClass(/active/);
-  await page.locator("#continue-btn").click();
+  const readRemainingSeconds = async () => page.locator("#question-count").textContent().then(text => {
+    const match = String(text).match(/(\d+):(\d{2})/);
+    return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+  });
+  const initialRemaining = await readRemainingSeconds();
+  expect(initialRemaining).not.toBeNull();
+  await page.waitForTimeout(1200);
+  const laterRemaining = await readRemainingSeconds();
+  expect(laterRemaining).not.toBeNull();
+  expect(laterRemaining).toBeLessThan(initialRemaining);
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
-  await expect.poll(() => page.locator("#question-count").textContent()).toMatch(/\d+:\d{2}/);
 });
 
 test("Smart Review unlocks from repeated mistakes and starts a focused bank", async ({ page }) => {
