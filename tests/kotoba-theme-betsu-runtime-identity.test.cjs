@@ -54,7 +54,7 @@ test("テーマ別 runtime keeps all 88 kanji questions and separates the four A
   ];
   for (const [chapter, prompt, answer] of expected) {
     const pair = pool.filter(q => q.chapter === chapter && q.prompt === prompt && q.answer === answer);
-    assert.deepEqual(pair.map(q => q.group).sort(), ["A", "B"]);
+    assert.deepEqual(Array.from(pair, q => q.group).sort(), ["A", "B"]);
     assert.notEqual(pair[0].id, pair[1].id);
     const b = pair.find(q => q.group === "B");
     const legacy = runtime.themeQuestionHash(b, "kanji");
