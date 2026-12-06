@@ -18,7 +18,7 @@ Cet audit classe la **preuve existante**, pas la qualité linguistique des tradu
 | 漢字 dans Boss | PR #127 force une question kanji du mélange Boss et vérifie le message localisé d'indisponibilité, sans fuite de l'exemple japonais. | **Vérifié** — branche kanji non traduite en français |
 | テーマ別 — grammaire | Le test de restauration vérifie le fallback de traduction de phrase et conserve la glose dans l'explication. | **Partiel** — fixture sans traduction de phrase ; une phrase réellement traduite n'est pas comparée à la source |
 | テーマ別 — kanji | PR #128 vérifie la lecture attendue et l'absence de traduction de phrase dans le feedback. Le test vérifie aussi les entrées A/B. | **Vérifié** — parcours kanji ciblé |
-| テーマ別 — vocabulaire | Aucun test E2E de propriété du feedback identifié dans la suite actuelle. | **Non confirmé** |
+| テーマ別 — vocabulaire | PR #152 vérifie le prompt et la bonne réponse de la question active, et garantit que la glose française `meaning` n'est pas présentée comme une traduction de phrase. | **Partiel** — la question est correctement identifiée, mais aucune traduction de phrase localisée n'est fournie par cette banque |
 | Random All | Les tests vérifient le snapshot multi-source exact et sa restauration. Aucun test ciblé ne soumet une réponse puis ne compare le feedback à la question source restaurée. | **Non confirmé** |
 | Boss — grammaire / vocabulaire | Le test Boss vérifie la banque mixte, les cœurs et la reprise ; les tests génériques vérifient séparément des branches de sources. Aucun test ciblé n'associe le feedback d'une question grammaire et d'une question vocabulaire au mode Boss réel. | **Non confirmé** |
 | Survival / Time Attack | Les tests vérifient feedback visible, progression et reprise du mode/compte à rebours. La propriété exacte du texte de feedback après reprise n'est pas vérifiée dans ces modes. | **Partiel** |
@@ -46,7 +46,7 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 
 ## 3. Priorités de la suite
 
-1. Ajouter des preuves ciblées pour les cases feedback non confirmées : テーマ別 vocabulaire, Random All multi-source, Boss grammaire/vocabulaire, puis feedback après reprise Survival/Time Attack.
+1. Ajouter des preuves ciblées pour les cases feedback non confirmées : Random All multi-source, Boss grammaire/vocabulaire, puis feedback après reprise Survival/Time Attack. テーマ別 vocabulaire est désormais partiellement couvert par PR #152.
 2. Étendre les actions d'historique (bilan et suppression) aux autres formats de session, en distinguant les stockages communs et autonomes ; N3 est désormais couvert par PR #150.
 3. Continuer à rechercher les tests génériques pertinents avant de déclarer une case absente.
 
@@ -58,3 +58,10 @@ Aucune case non confirmée ne doit être marquée « test absent » sans recherc
 La PR #150 ajoute un parcours Playwright depuis l'historique commun pour une session N3 stockée dans `shinkanzen-n3-study-v1`. Après reload, le test ouvre le bilan, reprend via l'action commune qui délègue à `N3Study.resumeSession()`, vérifie la question non répondue, la réponse précédente et le feedback phrase/règle/contexte de la question restaurée, puis supprime la session et confirme la suppression dans les deux stockages (commun et N3 autonome).
 
 Les trois actions applicables du parcours N3 sont désormais vérifiées. Cela ne clôt pas l'audit historique des autres formats ni l'audit feedback × banque. L'étape 6 reste ouverte et l'étape 4 demeure un bloqueur obligatoire.
+
+
+## Mise à jour — PR #152 (2026-12-06)
+
+La PR #152 ajoute un test E2E du parcours réel テーマ別 → vocabulaire. Le test récupère la question active depuis le snapshot sauvegardé, compare son prompt à celui affiché, soumet une mauvaise réponse et vérifie que la bonne réponse affichée appartient bien à cette question. Il confirme également que la glose française `meaning` n'est pas présentée à tort comme une traduction de phrase.
+
+La case passe de « non confirmé » à « partiel » : l'association question/réponse est vérifiée, mais cette banque ne fournit pas de traduction de phrase localisée. Les prochaines priorités feedback sont Random All multi-source, Boss grammaire/vocabulaire et feedback après reprise Survival/Time Attack. L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire.
