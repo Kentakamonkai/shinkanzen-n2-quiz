@@ -88,6 +88,7 @@ test("Theme-by-topic kanji stays under テーマ別 while the study kanji bank s
   assert.equal(themeKanji?._sourceSubject, "theme-betsu-kanji");
   assert.equal(themeKanji?._randomSubject, "テーマ別");
   assert.equal(themeKanji?._randomSubcategory, "漢字");
+  assert.equal(themeKanji?.group, "A");
   assert.equal(studyKanji?._randomSubject, "漢字");
 });
 
