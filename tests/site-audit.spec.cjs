@@ -2599,12 +2599,10 @@ test("Theme-betsu vocabulary feedback displays the French definition of the acti
 test("Theme-betsu vocabulary resumed in the common quiz shows an explicit English fallback", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
-    const select = document.querySelector("#language-select");
-    if (!select) throw new Error("Language selector is missing");
-    select.value = "en";
-    select.dispatchEvent(new Event("change", { bubbles: true }));
+    if (!window.setAppLanguage?.("en") || window.getAppLanguage() !== "en") {
+      throw new Error("Could not switch the application language to English");
+    }
   });
-  await expect.poll(() => page.evaluate(() => document.querySelector("#language-select")?.value)).toBe("en");
   await page.evaluate(() => {
     const ok = window.themeBetsuBridge.save({
       sessionId: "audit-theme-vocab-history-fallback",
