@@ -2187,7 +2187,8 @@ test("N2 base feedback displays the translation mapped to the active question", 
       }
     };
   });
-  expect(expected.translation, JSON.stringify(expected.debug)).toBeTruthy();\n  expect(Number.isInteger(expected.answer), JSON.stringify(expected.debug)).toBe(true);
+  expect(expected.translation, JSON.stringify(expected.debug)).toBeTruthy();
+  expect(Number.isInteger(expected.answer), JSON.stringify(expected.debug)).toBe(true);
 
   const wrongIndex = expected.answer === 0 ? 1 : 0;
   await page.locator("#options button").nth(wrongIndex).click();
