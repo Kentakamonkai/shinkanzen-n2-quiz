@@ -6,7 +6,7 @@
     "check:syntax": "node tests/check-syntax.cjs",
     "test:unit": "node --test tests/*.test.cjs",
     "test": "npm run check:syntax && npm run validate:kotoba && npm run test:unit",
-    "validate:kotoba": "node scripts/validate-kotoba-canonical-banks.cjs",
+    "validate:kotoba": "node scripts/validate-kotoba-canonical-banks.cjs && node scripts/validate-kotoba-translation-policy.cjs",
     "report:kotoba-coverage": "node scripts/report-kotoba-translation-coverage.cjs"
   },
   "devDependencies": {

@@ -2,7 +2,7 @@
 
 **Nom du chantier :** KOToba-01 (*Question & Output Translation Assurance*)  
 **Dépôt :** Kentakamonkai/shinkanzen-n2-quiz  
-**Statut actuel :** Chantier en cours (phase 3 — cartographie des consommateurs runtime et préparation de l'intégration du résolveur canonique). Ce document est le registre maître persistant ; aucune étape n'est réputée terminée sans preuve (rapport, test, validation ou commit).
+**Statut actuel :** Chantier en cours (étape 5 — validation permanente ; étapes 3 et 4 restent ouvertes selon leurs critères respectifs). Ce document est le registre maître persistant ; aucune étape n'est réputée terminée sans preuve (rapport, test, validation ou commit).
 
 ## Objectif
 
@@ -160,7 +160,7 @@ Mettre à jour ce tableau à chaque session. Une étape ne devient « terminée 
 | 2. Modèle canonique | Terminé (migration structurelle des six banques) | Schéma v1, validateur, adaptateurs et six banques canoniques fusionnés dans `main` via PR #89–#96. Inventaire : 200 文法N2 base, 240 文法N2 supplémentaire, 400 文法N3, 606 語彙, 773 漢字 et 240 テーマ別, soit 2 459 questions. Les traductions importées restent `needs_review` ; aucune validation linguistique n'est présumée. Preuves : PR #90–#96 et artefacts `data/kotoba-*.v1.json`. |
 | 3. Moteur d'affichage | En cours (socle, identités, corrections transversales et cartographie des consommateurs ; intégration production restante) | Socle résolveur par ID et pont strict (PR #97–#98), identités des six banques et mappings audités (PR #99–#103), corrections de restauration random-all/Smart Review (#105), routage N3 (#106), fallback Boss kanji (#107), séparation glose/traduction テーマ別 (#108) et identités kanji A/B (#109) fusionnés. Les 2 459 identités canoniques sont couvertes. La cartographie des consommateurs legacy et des frontières de session est documentée dans `docs/KOTOBA-01-CONSUMER-MAP.md` et protégée par `tests/kotoba-consumer-map.test.cjs`. Le runtime canonique n'est toujours pas chargé par `index.html` ; aucune bascule production n'a eu lieu. |
 | 4. Correction des données | En cours | 文法N2 supplémentaire : décalage structurel corrigé ; les 2 640 chaînes restent à revoir linguistiquement. 文法N2 de base : 2 200 traductions importées en `needs_review`. 文法N3 : 400 questions migrées, prompts générés × 11 langues et prompts manuels en français uniquement, toutes les entrées en `needs_review`. 語彙 : 606 questions, 604 définitions × 11 langues et deux absences documentées, toutes en `needs_review`. 漢字 : 773 lignes migrées structurellement, une seule traduction espagnole en `needs_review`. テーマ別 : 240 questions canoniques générées ; 152 occurrences de définitions/explications françaises (issues de 130 textes sources distincts) en `needs_review`, autres langues absentes et 88 questions kanji sans traduction localisée. Aucune revue linguistique n'est effectuée. Voir les rapports de migration dédiés. |
-| 5. Validation permanente | À faire | — |
+| 5. Validation permanente | En cours | PR #113 : validateur structurel permanent ; PR #114 : rapport de couverture question × langue ; PR #115 en préparation : politique des statuts, champs localisés et provenance. L'étape reste ouverte jusqu'aux contrôles restants sur doublons et règles d'import. |
 | 6. Tests de non-régression | À faire | — |
 | 7. Déploiement sécurisé | À faire | — |
 | 8. Prévention | À faire | — |
@@ -280,3 +280,12 @@ La PR de suivi ajoute `scripts/report-kotoba-translation-coverage.cjs`, la comma
 État mesuré sur la base de la PR #113 : 16 037 traductions présentes, 11 012 absentes, 16 037 en `needs_review`, zéro `verified`. Ce rapport est un inventaire technique, pas une revue linguistique. Aucun statut, contenu de banque, runtime, session ou progression n'est modifié.
 
 **Règle de clôture :** l'étape 5 reste ouverte tant que les contrôles prévus (statuts/publication, cohérence des références de langue, anomalies de doublons et règles d'import) ne sont pas implémentés et testés. L'étape 4 reste un prérequis bloquant à la clôture globale de KOToba-01.
+
+
+## Étape 5 — sous-étape 3 : politique structurelle des traductions (2026-12-06)
+
+Audit des six banques canoniques : 16 037 objets de traduction présents. Tous utilisent les 11 codes de langue autorisés, le statut `needs_review`, et une provenance contenant une source non vide. Les champs de contenu observés sont propres à chaque banque : prompt (N2 base et supplémentaire), prompt/explanation (N3), definition (vocabulaire et thème-betsu), explanation (kanji). Aucun champ vide ou de type incorrect n'a été détecté dans les objets présents.
+
+La PR `kotoba-01/phase-5-translation-policy-validation` ajoute un validateur dédié pour les codes de langue, statuts, clés autorisées, types/contenus, provenance, associations de choix et métadonnées obligatoires de revue pour le statut `verified`. Le validateur interdit également les métadonnées de revue sur les statuts non vérifiés. Il est intégré à `npm run validate:kotoba` et protégé par des tests positifs/négatifs.
+
+Limite explicitée : le contenu statique ne permet pas de démontrer l'autorisation historique de chaque transition de statut ; cette traçabilité doit être assurée par l'historique Git et la revue des PR. Le contrôle ne prouve pas la justesse linguistique. Aucun contenu ni statut de traduction, aucune donnée de progression/session et aucun runtime de production ne sont modifiés. L'étape 4 reste ouverte et bloque toujours la clôture globale.
