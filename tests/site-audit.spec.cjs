@@ -2783,5 +2783,5 @@ test("Random All final results and review points are grouped under all five subj
   expect(result.chapterSubjects).toEqual(["文法N2", "文法N3", "語彙", "テーマ別", "漢字"]);
   expect(result.reviewSubjects).toEqual(["文法N2", "文法N3", "語彙", "テーマ別", "漢字"]);
   expect(result.chapterHeading).toBe("Résultats par matière");
-  expect(result.reviewText).toMatch(/語彙 · Semaine \\d+ · jour \\d+/);
+  expect(result.reviewText).toMatch(/語彙 · Semaine [0-9]+ · jour [0-9]+/);
 });
