@@ -26,11 +26,15 @@
 
 ## Garanties de test
 
-- Les tests passent par les écrans et fonctions existants ; aucun code de production n'est modifié.
+- Les tests passent par les écrans et fonctions existants. Le seul correctif de production de cette passe distingue les identités A/B des questions `theme-betsu-kanji` dans la clé de déduplication, sans changer la déduplication des autres banques.
 - Les sessions créées par les tests utilisent uniquement le contexte navigateur Playwright isolé.
 - Les tests vérifient les snapshots exacts plutôt que de reconstruire une banque à partir de l'ordre ou du texte.
 - Les répétitions de traduction ne sont pas considérées comme des erreurs automatiques.
 - Le runtime canonique et les fichiers canoniques restent hors de la page de production à cette étape.
+
+## Correctif de sélection découvert par les tests
+
+La première exécution du parcours kanji テーマ別 n'affichait que 82 questions sur 88 : le sélecteur partagé dédupliquait les paires A/B sur le seul mot, la lecture et les choix, sans tenir compte du groupe. Le correctif ciblé dans `app.js` ajoute le groupe A/B à l'identité de sélection uniquement pour `theme-betsu-kanji`. Un test unitaire vérifie les quatre paires historiques et un test navigateur confirme que les 88 questions sont proposées. Les doublons de prompts restent dédupliqués dans les autres contextes.
 
 ## Limites restantes
 
