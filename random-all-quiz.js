@@ -62,28 +62,28 @@
       if(!q||!q.prompt||!Array.isArray(q.choices)||q.choices.length!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3)return;
       const key=window.studyQuestionSelection?.questionKey(q)||String(q.prompt).normalize("NFKC").replace(/\\s+/g," ").trim()+"|"+String(q.answer);
       if(seen.has(key))return;seen.add(key);
-      out.push({...q,choices:q.choices.map(String),_sourceSubject:q._sourceSubject||"grammar"});
+      out.push({...q,choices:q.choices.map(String),_sourceSubject:q._sourceSubject||"grammar",_randomSubject:q._randomSubject||"文法N2"});
     }
     const n2=window.GRAMMAR_QUIZ_DATA?.questions||[];
-    n2.forEach((q,i)=>add({...q,id:"mix-n2-"+(q.id||i),_sourceSubject:"grammar"}));
+    n2.forEach((q,i)=>add({...q,id:"mix-n2-"+(q.id||i),_sourceSubject:"grammar",_randomSubject:"文法N2",_randomChapter:q.ch||q.chapter||null}));
     const n3=window.N3_QUIZ_DATA?.questions||[];
-    n3.forEach((q,i)=>add({...q,id:"mix-n3-"+(q.id||i),_sourceSubject:"n3",kind:q.kind||"blank"}));
+    n3.forEach((q,i)=>add({...q,id:"mix-n3-"+(q.id||i),_sourceSubject:"n3",_randomSubject:"文法N3",_randomChapter:q.block||q.ch||q.chapter||null,kind:q.kind||"blank"}));
     const vocab=window.VOCABULARY_QUIZ_DATA?.questions||[];
-    vocab.forEach((q,i)=>add({...q,id:"mix-vocab-"+(q.id||i),_sourceSubject:"vocabulary"}));
+    vocab.forEach((q,i)=>add({...q,id:"mix-vocab-"+(q.id||i),_sourceSubject:"vocabulary",_randomSubject:"語彙",_randomChapter:q.week?{week:q.week,day:q.day||null}:null}));
 
     const theme=window.THEME_BETSU_DATA;
     const themeVocab=theme?.vocabulary||[];
     const readings=themeVocab.filter(row=>row[1]&&row[2]).map(row=>({chapter:row[0]||null,word:String(row[1]),reading:String(row[2]),meaning:String(row[3]||"")}));
     readings.forEach((row,i)=>{
       const options=choicesWithAnswer(row.reading,readings.map(x=>x.reading),"theme-vocab");
-      if(options)add({id:"mix-theme-vocab-"+i,prompt:"「"+row.word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-vocab",term:row.word,meaning:row.meaning,translation:row.meaning,hint:"テーマ別 · 語彙"});
+      if(options)add({id:"mix-theme-vocab-"+i,prompt:"「"+row.word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-vocab",_randomSubject:"テーマ別",_randomSubcategory:"語彙",_randomChapter:row.chapter||null,term:row.word,meaning:row.meaning,translation:row.meaning,hint:"テーマ別 · 語彙"});
     });
     const themeKanji=theme?.kanji||[];
     themeKanji.forEach((row,i)=>{
       const word=String(row[1]||""),reading=String(row[2]||"");
       if(!word||!reading)return;
       const options=choicesWithAnswer(reading,themeKanji.map(x=>x[2]),"theme-kanji");
-      if(options)add({id:"mix-theme-kanji-"+i,prompt:"「"+word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",hint:"テーマ別 · 漢字"});
+      if(options)add({id:"mix-theme-kanji-"+i,prompt:"「"+word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",_randomSubject:"テーマ別",_randomSubcategory:"漢字",_randomChapter:row[0]||null,hint:"テーマ別 · 漢字"});
     });
     const grammar=theme?.grammar||[];
     const grammarNames=grammar.map(row=>String(row[1]||"")).filter(Boolean);
@@ -91,21 +91,41 @@
       const pattern=String(row[1]||""),examples=Array.isArray(row[4])?row[4]:[];
       examples.forEach((example,j)=>{
         const options=choicesWithAnswer(pattern,grammarNames,"theme-grammar");
-        if(options)add({id:"mix-theme-grammar-"+i+"-"+j,prompt:"次の文で使われている文型はどれですか？\n"+String(example),kind:"continuation",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-grammar",meaning:row[2]||"",grammarName:pattern,form:row[3]||"",example:String(example),hint:"テーマ別 · 文法"});
+        if(options)add({id:"mix-theme-grammar-"+i+"-"+j,prompt:"次の文で使われている文型はどれですか？\\n"+String(example),kind:"continuation",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-grammar",_randomSubject:"テーマ別",_randomSubcategory:"文法",_randomChapter:row[0]||null,meaning:row[2]||"",grammarName:pattern,form:row[3]||"",example:String(example),hint:"テーマ別 · 文法"});
       });
     });
     const kanji=window.KANJI_STUDY_DATA||[];
     const uniqueKanji=[...new Map(kanji.filter(row=>row.word&&row.reading).map(row=>[row.word+"|"+row.reading,row])).values()];
     uniqueKanji.forEach((row,i)=>{
       const options=choicesWithAnswer(String(row.reading),uniqueKanji.map(x=>x.reading),"kanji-study");
-      if(options)add({id:"mix-kanji-study-"+i,prompt:"「"+String(row.word)+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",hint:"漢字"});
+      if(options)add({id:"mix-kanji-study-"+i,prompt:"「"+String(row.word)+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",_randomSubject:"漢字",_randomChapter:row.step||null,_randomNumber:row.number||null,hint:"漢字"});
     });
     return out;
   }
+  const SUBJECT_ORDER=["文法N2","文法N3","語彙","テーマ別","漢字"];
+  function selectBalancedQuestions(all,limit){
+    const chosen=[],chosenKeys=new Set();
+    const keyOf=question=>window.studyQuestionSelection?.questionKey(question)||String(question.id||question.prompt||"");
+    SUBJECT_ORDER.forEach(subject=>{
+      const group=all.filter(question=>question._randomSubject===subject);
+      if(!group.length||chosen.length>=limit)return;
+      const candidates=window.studyQuestionSelection?.selectQuestions(group,"random-all",1)||shuffle(group).slice(0,1);
+      const picked=candidates.find(question=>!chosenKeys.has(keyOf(question)));
+      if(picked){chosen.push(picked);chosenKeys.add(keyOf(picked));}
+    });
+    const remaining=all.filter(question=>!chosenKeys.has(keyOf(question)));
+    const slots=Math.max(0,limit-chosen.length);
+    const rest=slots?(window.studyQuestionSelection?.selectQuestions(remaining,"random-all",slots)||shuffle(remaining).slice(0,slots)):[];
+    return shuffle([...chosen,...rest]).slice(0,limit);
+  }
+  function subjectCounts(questions){
+    return Object.fromEntries(SUBJECT_ORDER.map(subject=>[subject,questions.filter(question=>question._randomSubject===subject).length]));
+  }
+  window.randomAllQuiz={collectQuestions,selectBalancedQuestions,subjectCounts,subjectOrder:SUBJECT_ORDER.slice()};
   function start(){
     const all=collectQuestions();
     if(all.length<count){alert(tr().notEnough.replace("{n}",String(all.length)));return;}
-    const chosen=window.studyQuestionSelection?.selectQuestions(all,"random-all",count)||shuffle(all).slice(0,count);
+    const chosen=selectBalancedQuestions(all,count);
     const bank={questions:chosen,_randomAll:true};
     window.ACTIVE_QUIZ_DATA=bank;
     if(typeof window.startSession!=="function"){alert(tr().unavailable);return;}
