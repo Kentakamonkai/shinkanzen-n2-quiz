@@ -17,6 +17,7 @@
 | Changement de langue en cours de session | Nouveau test E2E : la question suivante utilise la langue sélectionnée sans redémarrage |
 | Sessions et historique | Tests de reprise, d'affichage des résultats, de suppression et adaptateur non destructif ; PR #119 vérifie la résolution exacte des snapshots N3, vocabulaire, kanji, Boss, thème別 et Smart Review, ainsi que l'échec fermé pour les snapshots Random All / thème別 manquants |
 | Absence de traduction / mauvais fallback | Tests du résolveur canonique et reproductions navigateur cross-module |
+| Feedback affiché dans le quiz | PR #120 : test navigateur de la traduction N3, du kanji traduit/non traduit, de la glose thème別 (jamais utilisée comme traduction de phrase) et de la traduction 文法N2 supplémentaire |
 | Identités A/B テーマ別 et statistiques collectives | Tests spécialisés de runtime et de clés collectives |
 
 ## Garanties de test
@@ -29,7 +30,7 @@
 
 ## Limites restantes
 
-PR #118 couvre les parcours les plus risqués des modes spéciaux ; PR #119 ajoute une preuve ciblée de résolution des snapshots de session par source. Ces tests ne constituent pas encore la validation exhaustive de tous les chemins de feedback et de reprise pour chaque banque. Le registre de l'étape 6 doit continuer à lister les lacunes restantes avant sa clôture. La pause de Time Attack n'est pas assertée car le bouton de pause est masqué dans ce mode.
+PR #118 couvre les parcours les plus risqués des modes spéciaux ; PR #119 ajoute une preuve ciblée de résolution des snapshots de session par source ; PR #120 vérifie le texte de feedback réellement rendu pour plusieurs sources legacy. Ces tests ne constituent pas encore la validation exhaustive de tous les chemins de feedback et de reprise pour chaque banque. Le registre de l'étape 6 doit continuer à lister les lacunes restantes avant sa clôture. La pause de Time Attack n'est pas assertée car le bouton de pause est masqué dans ce mode.
 
 ## Reproduction
 
