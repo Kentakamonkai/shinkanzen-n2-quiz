@@ -44,3 +44,12 @@ Le test d'identité `tests/kotoba-bank-identity.test.cjs` a réussi dans la CI d
 La sous-étape suivante construit les paires explicites à partir de cette provenance déjà vérifiée : `legacyId = provenance.sourceId` et `canonicalId = id`. Le module doit refuser toute transformation autre que la normalisation en minuscules déjà utilisée par les builders, tout doublon et tout écart aux volumes attendus (240 / 400 / 606). Le pont reste limité à ces trois banques. N2 base (`translationIndex`), 漢字 (hash de contenu) et テーマ別 (questions synthétiques) restent exclus.
 
 Cette génération de correspondances ne branche toujours pas le moteur dans `app.js`, ne change pas les sessions ni la progression et ne rend aucune traduction `needs_review` publiable. La CI de cette nouvelle sous-étape doit encore réussir avant validation.
+
+
+## Audit dédié de 文法N2 base — clé `translationIndex`
+
+La banque de base (200 questions) ne fournit pas d'ID legacy de question stable équivalent à ceux des banques N2 supplémentaire, N3 et 語彙. En revanche, chaque objet source possède un `translationIndex` explicite, unique et conservé dans la provenance canonique (`translationIndex:N`). Il s'agit d'une clé métier, pas d'un `legacyId` ; cette banque ne doit donc pas être ajoutée au pont ID→ID générique.
+
+La branche `kotoba-01/phase-3-n2-base-index-mapping` ajoute un générateur dédié qui exige exactement les index 0 à 199, sans doublon, et vérifie l'ID canonique attendu pour chaque index. Le test associé inverse l'ordre du tableau historique puis compare chaque question par `translationIndex` : prompt japonais, ordre des choix, réponse correcte et chacune des 11 traductions. Il vérifie aussi les cas incomplets, dupliqués, mal formés, hors plage et les IDs incohérents.
+
+Cette vérification technique ne valide pas la fidélité linguistique des traductions : les 2 200 associations restent `needs_review`. La CI de la branche doit réussir avant de considérer ce mapping comme accepté. Le runtime de production, `app.js`, les sessions et la progression ne sont pas modifiés.
