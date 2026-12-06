@@ -200,6 +200,24 @@ const USAGE_SENTENCES={
   "列": "店の前には、開店を待つ人たちの長い（　）ができていた。",
   "信じる": "彼は約束を守る人だから、私は彼の言葉を（　）。"
 };
+function themeQuestionHash(q,category,discriminator=""){
+ const raw=[category,q.chapter,q.prompt,q.answer,q.term,q.grammarName].join("|")+(discriminator?"|"+discriminator:"");let hash=0;for(let i=0;i<raw.length;i++)hash=((hash<<5)-hash+raw.charCodeAt(i))|0;return "theme-"+category+"-"+q.chapter+"-"+Math.abs(hash).toString(36);
+}
+function buildThemeQuestionPool(sourceQuestions,category){
+ const legacyIds=sourceQuestions.map(q=>themeQuestionHash(q,category));
+ const counts=new Map();legacyIds.forEach(id=>counts.set(id,(counts.get(id)||0)+1));
+ const seen=new Set();
+ return sourceQuestions.map((q,index)=>{
+  const legacyId=legacyIds[index];let id=legacyId;
+  // Preserve the historical ID on B (the record retained by the old Map),
+  // while assigning a distinct ID to A only when an A/B collision exists.
+  if(counts.get(legacyId)>1&&category==="kanji"&&q.group==="A")id=themeQuestionHash(q,category,"group:A");
+  if(seen.has(id))id=themeQuestionHash(q,category,"group:"+String(q.group||""));
+  if(seen.has(id))throw new Error("Duplicate テーマ別 question identity: "+legacyId);
+  seen.add(id);
+  return {...q,id,_sourceSubject:"theme-betsu-"+category,ch:q.chapter||0};
+ });
+}
 function makeQuestions(){
 if(category==="vocab"){const words=D.vocabulary.filter(x=>selectedChapters.has(x[0]));return shuffle(words.map(w=>{const answer=w[1]==="それほど～ない"?"それほど":w[1].replace(/^～/,"");const choices=choiceSet(answer,words.filter(x=>x!==w).map(x=>x[1]==="それほど～ない"?"それほど":x[1].replace(/^～/,"")));return {type:"choice",prompt:USAGE_SENTENCES[w[1]],label:L().vocabBlankLabel,answer,choices,term:w[1],meaning:w[3]||"",chapter:w[0]};}).filter(q=>q.choices.length===4));}
 if(category==="grammar"){
@@ -219,8 +237,7 @@ return shuffle(out);
 return shuffle(D.kanji.filter(x=>selectedChapters.has(x[0])).map(k=>({type:"text",prompt:k[1],answer:k[2],label:"",group:k[3],chapter:k[0]})));
 }
 function begin(){
-const hashQuestion=(q)=>{const raw=[category,q.chapter,q.prompt,q.answer,q.term,q.grammarName].join("|");let hash=0;for(let i=0;i<raw.length;i++)hash=((hash<<5)-hash+raw.charCodeAt(i))|0;return "theme-"+category+"-"+q.chapter+"-"+Math.abs(hash).toString(36);};
-const pool=Array.from(new Map(makeQuestions().map(q=>{const item={...q,id:hashQuestion(q),_sourceSubject:"theme-betsu-"+category,ch:q.chapter||0};return [item.id,item];})).values());
+const pool=buildThemeQuestionPool(makeQuestions(),category);
 questions=window.studyQuestionSelection?window.studyQuestionSelection.selectQuestions(pool,"theme-betsu-"+category,questionCount):shuffle(pool).slice(0,questionCount);
 pos=0;correct=0;checked=false;themeAnswers={};themeBank=questions.map(q=>({id:q.id,term:category==="vocab"?(q.term||q.answer):"",grammar:category==="grammar"?(q.grammarName||""):"",grammarName:q.grammarName||"",kanji:category==="kanji"?q.prompt:"",prompt:q.prompt,choices:q.type==="choice"?q.choices.slice():[q.answer,"","",""],answer:q.type==="choice"?q.choices.indexOf(q.answer):0,ch:q.chapter||0,kind:category==="kanji"?"kanji":"blank",meaning:q.meaning||"",form:q.form||"",example:q.example||"",_sourceSubject:"theme-betsu-"+category}));
 themeSessionId="theme-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);themeSessionCreatedAt=new Date().toISOString();persistThemeSession(false);
