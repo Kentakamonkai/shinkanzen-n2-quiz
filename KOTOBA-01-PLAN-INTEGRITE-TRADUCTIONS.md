@@ -355,3 +355,13 @@ La PR #124 est fusionnée dans `main` après succès des trois workflows requis 
 La PR #124 ajoute une preuve ciblée de persistance des réponses incorrectes kanji : stockage dédié, IDs du snapshot, réponse/indice d'erreur, affichage dans la liste commune après reload et ouverture du bilan. Elle ne clôt pas l'étape 6.
 
 **Prochaine action :** construire un inventaire explicite des parcours feedback × banque, reprise × type de session et historique × action, en distinguant « preuve automatisée identifiée » de « couverture non encore confirmée ». Ne pas déclarer un test absent sans rechercher dans la suite existante. Prioriser ensuite les cases non prouvées et ajouter des tests navigateur ciblés. L'étape 4 reste ouverte et bloque la clôture globale.
+
+
+## Étape 6 — feedback kanji Boss et テーマ別 (2026-12-06)
+
+Les PR #127 et #128 sont fusionnées dans `main` après succès des contrôles `quality-gate`, `browser-audit` et `n2-localization`.
+
+- **PR #127** ajoute un test navigateur qui force une question kanji dans le mélange Boss et vérifie le feedback réellement affiché : l'exemple japonais n'est pas utilisé comme traduction et le message localisé d'indisponibilité est rendu.
+- **PR #128** ajoute un test navigateur qui lance le parcours kanji de テーマ別, soumet une réponse incorrecte et vérifie la lecture attendue dans le feedback, sans afficher d'élément de traduction de phrase.
+
+Périmètre : tests et documentation uniquement ; aucun changement au runtime, aux banques, aux traductions, aux statuts, aux sessions réelles ou à la progression. Ces preuves complètent la couverture ciblée, sans certifier l'exhaustivité des parcours feedback × reprise × historique. L'étape 6 reste ouverte. L'étape 4 — revue et correction linguistique exhaustive des données — demeure un bloqueur obligatoire de clôture KOToba-01.

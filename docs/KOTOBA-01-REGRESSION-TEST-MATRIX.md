@@ -21,7 +21,8 @@
 | Changement de langue en cours de session | E2E : contrôles localisés sans redémarrage |
 | Sessions et historique | Tests de reprise, résultats, suppression et adaptateur non destructif ; PR #119 vérifie les snapshots exacts N3, vocabulaire, kanji, Boss, thème別 et Smart Review ; PR #122 vérifie la reprise navigateur N3 autonome avec ordre, réponses antérieures et feedback localisé ; PR #123 vérifie la reprise de session テーマ別 avec snapshot exact et séparation glose/traduction ; PR #124 vérifie la persistance du stockage kanji dédié, son intégration dynamique à la liste commune et l'ouverture du bilan après reload |
 | Propriété de la traduction de feedback | E2E : N3, kanji traduit/non traduit, glose thème別 grammaire et 文法N2 supplémentaire ; aucune source étrangère ne remplace la traduction |
-| Boss — feedback kanji | E2E : force une question kanji du mélange Boss et vérifie que l'exemple japonais n'est jamais affiché comme traduction ; le feedback indique l'indisponibilité en français |
+| Boss — feedback kanji | E2E : force une question kanji du mélange Boss et vérifie que l'exemple japonais n'est jamais affiché comme traduction ; le feedback indique l'indisponibilité en français (PR #127) |
+| テーマ別 — feedback kanji | E2E : soumet une réponse incorrecte dans une session テーマ別 kanji et vérifie la lecture attendue dans le feedback, sans élément de traduction de phrase (PR #128) |
 | Absence de traduction / mauvais fallback | Tests du résolveur canonique et reproductions navigateur cross-module |
 | Identités A/B テーマ別 et statistiques collectives | Tests spécialisés de runtime et de clés collectives |
 
@@ -63,3 +64,13 @@ La matrice ci-dessus décrit des preuves ciblées ; elle ne certifie pas encore 
 **Statut des cases non référencées : non confirmé / à auditer**, et non « test absent » avant recherche dans le code et les suites. Cette liste est un plan d'audit, pas une preuve de couverture ni de défaut.
 
 La couverture Boss kanji est ajoutée par le test navigateur dédié : il force une question kanji du mélange Boss et contrôle le texte de traduction réellement rendu, en plus du test unitaire du résolveur.
+
+
+## Mise à jour du registre — PR #127 et #128 (2026-12-06)
+
+Les PR #127 et #128 sont fusionnées dans `main` après succès des contrôles `quality-gate`, `browser-audit` et `n2-localization`.
+
+- **PR #127** : test navigateur du feedback d'une question kanji issue du mode Boss ; vérifie que le texte source japonais n'est pas présenté comme traduction et que l'indisponibilité localisée est affichée.
+- **PR #128** : test navigateur d'une réponse incorrecte dans une session kanji テーマ別 ; vérifie que la lecture attendue est donnée dans le feedback et qu'aucune traduction de phrase n'est affichée.
+
+Ces tests étendent la couverture ciblée du feedback, mais ne constituent pas l'audit exhaustif de toutes les combinaisons banque × feedback × reprise × historique. L'étape 6 reste ouverte.
