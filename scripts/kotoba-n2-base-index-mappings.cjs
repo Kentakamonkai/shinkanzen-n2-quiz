@@ -21,7 +21,7 @@ function createN2BaseTranslationIndexMappings(records) {
 
     const sourceId = record.provenance.sourceId;
     const match = typeof sourceId === "string"
-      ? /^translationIndex:(0|[1-9]\\d*)$/.exec(sourceId)
+      ? /^translationIndex:(0|[1-9]\d*)$/.exec(sourceId)
       : null;
     if (!match) {
       throw new TypeError("Malformed N2 base translationIndex provenance");
