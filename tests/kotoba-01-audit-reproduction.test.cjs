@@ -276,6 +276,28 @@ test("KOT-VERIFY-007 theme-betsu: source counts are 109/21/88 and generated prom
   assert.ok(fn(read("theme-betsu.js"), "check").includes("q.translations[lang()]"));
 });
 
+test("KOT-VERIFY-007 theme-betsu grammar: never substitutes a grammar gloss for a sentence translation", () => {
+  const ctx = vm.createContext({state:{lang:"fr"},t:k=>k==="translationUnavailable"?"[translation unavailable]":k});
+  const translation = fn(app,"localizedTranslation");
+  const explanation = fn(app,"questionExplanation");
+  vm.runInContext(fn(app,"canonicalQuestionTranslation"),ctx);
+  vm.runInContext(translation,ctx);
+  vm.runInContext(explanation,ctx);
+  ctx.q = {_sourceSubject:"theme-betsu-grammar",prompt:"友だちに教えてもらって、自転車にのれるようになりました。",meaning:"changement d'état : en arriver à",translation:"changement d'état : en arriver à",translations:{fr:"changement d'état : en arriver à"}};
+  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
+  assert.equal(vm.runInContext("questionExplanation(q)",ctx),"changement d'état : en arriver à");
+  ctx.q.promptTranslations={fr:"Grâce à un ami, j'ai appris à faire du vélo."};
+  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"Grâce à un ami, j'ai appris à faire du vélo.");
+
+  const theme = read("theme-betsu.js");
+  vm.runInContext(fn(theme,"sentenceTranslationForFeedback"),ctx);
+  ctx.themeQuestion = {meaning:"changement d'état : en arriver à",translation:"gloss",translations:{fr:"gloss"}};
+  assert.equal(vm.runInContext("sentenceTranslationForFeedback(themeQuestion,'fr')",ctx),"Traduction de la phrase indisponible dans cette langue.");
+  ctx.themeQuestion.promptTranslations={fr:"Traduction vérifiée à afficher"};
+  assert.equal(vm.runInContext("sentenceTranslationForFeedback(themeQuestion,'fr')",ctx),"Traduction vérifiée à afficher");
+  assert.ok(fn(theme,"check").includes('category==="grammar"?sentenceTranslationForFeedback(q,lang())'));
+});
+
 test("KOT-VERIFY-008 random-all: session restoration uses its original mixed bank and fails closed for legacy saves", () => {
   const n2 = { questions: [{id:"n2-original-0"}] };
   const mixed = { questions: [{id:"mix-n3-0",_sourceSubject:"n3"}], _randomAll:true };

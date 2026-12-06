@@ -78,3 +78,8 @@ L'audit dédié テーマ別 a en outre isolé quatre collisions de clés runtim
 - node --test tests/kotoba-01-audit-reproduction.test.cjs
 - npm test
 - npm run test:visual
+
+
+## Mise à jour KOT-VERIFY-007 — feedback grammaire テーマ別 (2026-12-06)
+
+Le feedback de grammaire distingue désormais strictement la traduction de phrase et la glose grammaticale. Le résolveur générique n'accepte que `promptTranslations` ou `sentenceTranslations` pour les questions `theme-betsu-*`; il n'utilise plus `translation`/ `translations` génériques susceptibles de contenir une définition ou une glose. Le mode テーマ別 affiche un message localisé d'indisponibilité quand aucune traduction de phrase n'existe, tout en conservant `meaning` comme explication grammaticale. Tests de régression unitaire et navigateur ajoutés. La banque reste inchangée et les champs français historiques restent `needs_review`.
