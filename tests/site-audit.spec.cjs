@@ -2122,6 +2122,65 @@ test("Vocabulary session answers show the localized definition in feedback", asy
   await expect(page.locator("#feedback .feedback-translation")).toHaveText(expectedDefinition);
 });
 
+test("Vocabulary saved sessions resume the exact question and localized definition", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-vocabulary").click();
+  await page.locator('[data-vocab-day="1-1"]').click();
+  await page.locator("#vocab-start").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+
+  const firstWrong = await wrongChoiceIndex(page, "classic");
+  await page.locator("#options button").nth(firstWrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await page.locator("#next-btn").click();
+
+  const saved = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.subjectId === "vocabulary");
+    const question = window.VOCABULARY_QUIZ_DATA.questions[session.order[session.index]];
+    return {
+      sessionId: session.sessionId,
+      category: session.vocabularyCategory,
+      order: session.order,
+      index: session.index,
+      answers: session.answers,
+      questionId: question.id,
+      prompt: question.prompt,
+      definition: window.localizedTranslation(question)
+    };
+  });
+  expect(saved.category).toBeTruthy();
+  expect(saved.index).toBe(1);
+  expect(saved.answers).toEqual({ "0": firstWrong });
+  expect(saved.questionId).toBeTruthy();
+  expect(saved.definition).toBeTruthy();
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).toContainText(saved.prompt);
+  await expect(page.locator("#question-prompt")).toHaveAttribute("data-question-id", saved.questionId);
+  const restored = await page.evaluate(() => ({
+    category: window.ACTIVE_VOCABULARY_CATEGORY,
+    answers: { ...state.answers },
+    questionId: window.ACTIVE_QUIZ_DATA.questions[state.order[state.index]].id
+  }));
+  expect(restored.category).toBe(saved.category);
+  expect(restored.answers).toEqual(saved.answers);
+  expect(restored.questionId).toBe(saved.questionId);
+
+  const secondWrong = await wrongChoiceIndex(page, "classic");
+  await page.locator("#options button").nth(secondWrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(saved.definition);
+});
+
 test("Theme-betsu kanji feedback shows the expected reading without inventing a sentence translation", async ({ page }) => {
   await prepare(page);
   await page.locator("#dashboard-theme-betsu").click();
