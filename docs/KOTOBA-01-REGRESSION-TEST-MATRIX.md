@@ -148,3 +148,8 @@ La prochaine passe porte sur l'exhaustivité de la matrice feedback × banque et
 L'audit [feedback × banque / mode et historique × action](KOTOBA-01-PHASE-6-COVERAGE-AUDIT.md) a été ajouté après recherche dans les tests E2E, les tests unitaires et les adaptateurs runtime. Il distingue les parcours prouvés, partiels et non confirmés. Il confirme notamment que la reprise N3 par son API dédiée ne prouve pas le clic de reprise dans l'historique commun, et que la suppression N3 nettoie un stockage autonome sans test E2E dédié.
 
 La prochaine preuve ciblée est le parcours N3 depuis l'historique commun : ouverture du bilan, reprise par le bouton commun routé vers `N3Study.resumeSession`, puis suppression avec vérification du nettoyage de `shinkanzen-n3-study-v1`. L'étape 6 reste ouverte ; l'étape 4 reste le bloqueur obligatoire.
+
+
+## Mise à jour — PR #150 : actions d'historique N3
+
+Le test E2E N3 passe désormais par la liste commune après reload : il ouvre le bilan, reprend par le bouton commun (routé vers `N3Study.resumeSession`) et supprime la session en vérifiant le nettoyage du stockage autonome `shinkanzen-n3-study-v1`. Cette preuve complète la reprise N3 ciblée de PR #122 ; l'audit global de l'étape 6 reste ouvert.
