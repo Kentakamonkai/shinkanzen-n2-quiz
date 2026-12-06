@@ -351,6 +351,7 @@ test("N3 common history opens results, resumes the standalone session and delete
 
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await expect.poll(() => page.evaluate(() => window.getAppLanguage())).toBe("en");
   await page.locator("#dashboard-sessions-btn").click();
   const detailsCard = page.locator('.saved-session:has([data-id="' + sessionId + '"])');
   await expect(detailsCard).toBeVisible();
@@ -2634,6 +2635,7 @@ test("Theme-betsu vocabulary resumed in the common quiz shows an explicit Englis
   await card.locator("summary").click();
   await card.locator('[data-action="resume"]').click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect.poll(() => page.evaluate(() => window.getAppLanguage())).toBe("en");
   await expect(page.locator("#question-prompt")).toHaveText("試験が近いので、今日から毎日漢字の勉強を（　）ことにした。");
 
   await page.locator("#options button").nth(0).click();
