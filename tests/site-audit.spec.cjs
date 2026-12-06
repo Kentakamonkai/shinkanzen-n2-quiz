@@ -1930,6 +1930,79 @@ test("Boss mode mixes all three sources and updates the heart counter after a mi
   await expect(page.locator("#boss-hearts")).toHaveText("♥♥♡");
 });
 
+test("Boss saved sessions resume the exact mixed bank and heart state", async ({ page }) => {
+  await prepare(page);
+  await openTrainingModes(page);
+  await page.evaluate(() => startSelectedMode("boss"));
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+
+  const firstWrong = await wrongChoiceIndex(page, "boss");
+  await page.locator("#options button").nth(firstWrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#boss-hearts")).toHaveText("♥♥♡");
+  await page.locator("#next-btn").click();
+
+  const saved = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.subjectId === "boss-mix");
+    const bank = session.bossQuestionBank || [];
+    const current = bank[session.order[session.index]];
+    return {
+      sessionId: session.sessionId,
+      bankKeys: bank.map(question => String(question.id || question._sourceSubject + "|" + question.prompt)),
+      sources: [...new Set(bank.map(question => question._sourceSubject))].sort(),
+      order: session.order,
+      index: session.index,
+      answers: session.answers,
+      hearts: session.boss?.hearts,
+      prompt: current?.prompt,
+      source: current?._sourceSubject
+    };
+  });
+  expect(saved.bankKeys).toHaveLength(20);
+  expect(new Set(saved.bankKeys).size).toBe(20);
+  expect(saved.sources).toEqual(["grammar", "kanji", "vocabulary"]);
+  expect(saved.index).toBe(1);
+  expect(saved.answers).toEqual({ "0": firstWrong });
+  expect(saved.hearts).toBe(2);
+  expect(saved.prompt).toBeTruthy();
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#boss-hud")).toBeVisible();
+  await expect(page.locator("#boss-hearts")).toHaveText("♥♥♡");
+  await expect(page.locator("#question-prompt")).toContainText(saved.prompt);
+  const restored = await page.evaluate(() => {
+    const bank = window.ACTIVE_QUIZ_DATA?.questions || [];
+    const current = bank[state.order[state.index]];
+    return {
+      bankKeys: bank.map(question => String(question.id || question._sourceSubject + "|" + question.prompt)),
+      sources: [...new Set(bank.map(question => question._sourceSubject))].sort(),
+      order: state.order,
+      index: state.index,
+      answers: { ...state.answers },
+      hearts: state.boss?.hearts,
+      source: current?._sourceSubject,
+      prompt: current?.prompt
+    };
+  });
+  expect(restored.bankKeys).toEqual(saved.bankKeys);
+  expect(restored.sources).toEqual(saved.sources);
+  expect(restored.order).toEqual(saved.order);
+  expect(restored.index).toBe(saved.index);
+  expect(restored.answers).toEqual(saved.answers);
+  expect(restored.hearts).toBe(saved.hearts);
+  expect(restored.source).toBe(saved.source);
+  expect(restored.prompt).toBe(saved.prompt);
+});
+
 test("Boss kanji feedback never presents the Japanese example as a translation", async ({ page }) => {
   await prepare(page);
   await openTrainingModes(page);
