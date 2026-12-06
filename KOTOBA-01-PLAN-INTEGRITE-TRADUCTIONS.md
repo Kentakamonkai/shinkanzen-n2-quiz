@@ -343,6 +343,6 @@ Périmètre : test et documentation uniquement ; aucun changement au runtime, au
 
 ## Étape 6 — persistance de l'historique kanji (2026-12-06)
 
-La PR #124 étend le test navigateur des réponses kanji incorrectes : après une erreur, elle vérifie l'enregistrement autonome `kanji-study-sessions-v1`, la réponse et l'index d'erreur, ainsi que la conversion vers `shinkanzen-n2-quiz-sessions-v2`. Après un rechargement, le test confirme que l'historique dédié et la carte de session commune restent disponibles et que les IDs/réponses correspondent.
+La PR #124 étend le test navigateur des réponses kanji incorrectes : après une erreur, elle vérifie l'enregistrement autonome `kanji-study-sessions-v1`, la réponse et l'index d'erreur, ainsi que l'intégration dynamique à la liste de sessions commune via l'adaptateur `kanjiRecordAsSession`. Après un rechargement, le test confirme que la carte de session apparaît et que le bilan peut être ouvert, sans supposer une duplication dans `shinkanzen-n2-quiz-sessions-v2`.
 
 Périmètre : tests et documentation uniquement ; aucun changement au runtime, aux banques, traductions, statuts, sessions réelles ou progression. L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôture.
