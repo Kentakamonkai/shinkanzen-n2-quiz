@@ -301,6 +301,9 @@ test("N3 saved sessions resume the exact question order and preserve prior answe
 
 test("N3 common history opens results, resumes the standalone session and deletes its source record", async ({ page }) => {
   await prepare(page);
+  await page.evaluate(() => {
+    if (!window.setAppLanguage?.("en") || window.getAppLanguage() !== "en") throw new Error("Could not switch N3 history test to English");
+  });
   const sessionId = "audit-n3-common-history-actions";
   await page.evaluate(sessionId => {
     const questions = [
@@ -310,9 +313,9 @@ test("N3 common history opens results, resumes the standalone session and delete
         blocks: ["1"],
         source: "new",
         prompt: "履歴から再開するN3の一問目",
-        promptTranslations: { fr: "Traduction N3 historique question 1" },
-        ruleTranslations: { fr: "Règle N3 historique question 1" },
-        contextTranslations: { fr: "Contexte N3 historique question 1" },
+        promptTranslations: { fr: "Traduction N3 historique question 1", en: "N3 history question 1 translation" },
+        ruleTranslations: { fr: "Règle N3 historique question 1", en: "N3 history question 1 rule" },
+        contextTranslations: { fr: "Contexte N3 historique question 1", en: "N3 history question 1 context" },
         choices: ["正解", "不正解"],
         answer: 0,
         explanation: ""
@@ -323,9 +326,9 @@ test("N3 common history opens results, resumes the standalone session and delete
         blocks: ["2"],
         source: "new",
         prompt: "履歴から再開するN3の二問目",
-        promptTranslations: { fr: "Traduction N3 historique question 2" },
-        ruleTranslations: { fr: "Règle N3 historique question 2" },
-        contextTranslations: { fr: "Contexte N3 historique question 2" },
+        promptTranslations: { fr: "Traduction N3 historique question 2", en: "N3 history question 2 translation" },
+        ruleTranslations: { fr: "Règle N3 historique question 2", en: "N3 history question 2 rule" },
+        contextTranslations: { fr: "Contexte N3 historique question 2", en: "N3 history question 2 context" },
         choices: ["正解", "不正解"],
         answer: 0,
         explanation: ""
@@ -372,9 +375,9 @@ test("N3 common history opens results, resumes the standalone session and delete
   await page.locator("#n3-question-choices button").first().click();
   const feedback = page.locator("#n3-question-feedback");
   await expect(feedback).toBeVisible();
-  await expect(feedback.locator(".n3-feedback-section").nth(0)).toContainText("Traduction N3 historique question 2");
-  await expect(feedback.locator(".n3-feedback-section").nth(1)).toContainText("Règle N3 historique question 2");
-  await expect(feedback.locator(".n3-feedback-section").nth(2)).toContainText("Contexte N3 historique question 2");
+  await expect(feedback.locator(".n3-feedback-section").nth(0)).toContainText("N3 history question 2 translation");
+  await expect(feedback.locator(".n3-feedback-section").nth(1)).toContainText("N3 history question 2 rule");
+  await expect(feedback.locator(".n3-feedback-section").nth(2)).toContainText("N3 history question 2 context");
   const resumed = await page.evaluate(sessionId => {
     const history = JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1") || "{}").sessions || [];
     const record = history.find(item => item.id === sessionId);
