@@ -141,6 +141,7 @@ function auditThemeBetsuIdentity(options = {}) {
   const mappings = [];
   const counts = { vocabulary: 0, grammar: 0, kanji: 0 };
   let frenchCount = 0;
+  const frenchGlossSources = new Set();
 
   for (const [signature, source] of expectedBySignature) {
     const record = actualBySignature.get(signature);
@@ -167,6 +168,7 @@ function auditThemeBetsuIdentity(options = {}) {
         throw new Error("Vocabulary source/answer/translation mismatch: " + record.id);
       }
       frenchCount++;
+      frenchGlossSources.add("vocabulary|" + source.chapter + "|" + source.term);
       const choices = record.choices || [];
       if (choices.length !== 4 || new Set(choices.map(choice => choice.text)).size !== 4 ||
           new Set(choices.map(choice => choice.id)).size !== 4 ||
@@ -187,6 +189,7 @@ function auditThemeBetsuIdentity(options = {}) {
         throw new Error("Grammar source/answer/translation mismatch: " + record.id);
       }
       frenchCount++;
+      frenchGlossSources.add("grammar|" + source.chapter + "|" + source.grammarName);
       const choices = record.choices || [];
       if (choices.length !== 4 || new Set(choices.map(choice => choice.text)).size !== 4 ||
           new Set(choices.map(choice => choice.id)).size !== 4 ||
@@ -225,14 +228,15 @@ function auditThemeBetsuIdentity(options = {}) {
     .sort((a, b) => a.key.localeCompare(b.key));
 
   if (counts.vocabulary !== 109 || counts.grammar !== 43 || counts.kanji !== 88 ||
-      frenchCount !== 130 || mappings.length !== 240) {
+      frenchCount !== 152 || frenchGlossSources.size !== 130 || mappings.length !== 240) {
     throw new Error("Theme-betsu identity inventory/translation coverage mismatch");
   }
 
   return {
     total: mappings.length,
     counts,
-    frenchNeedsReview: frenchCount,
+    frenchNeedsReviewQuestions: frenchCount,
+    frenchSourceGlosses: frenchGlossSources.size,
     kanjiWithoutTranslations: counts.kanji,
     mappings,
     runtimeKeyCollisions
@@ -244,7 +248,8 @@ if (require.main === module) {
   process.stdout.write(JSON.stringify({
     total: report.total,
     counts: report.counts,
-    frenchNeedsReview: report.frenchNeedsReview,
+    frenchNeedsReviewQuestions: report.frenchNeedsReviewQuestions,
+    frenchSourceGlosses: report.frenchSourceGlosses,
     kanjiWithoutTranslations: report.kanjiWithoutTranslations,
     runtimeKeyCollisionCount: report.runtimeKeyCollisions.length,
     runtimeKeyCollisions: report.runtimeKeyCollisions
