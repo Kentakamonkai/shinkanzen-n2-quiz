@@ -48,7 +48,7 @@ test("every legacy N2 base question resolves by its explicit translationIndex, i
 
     assert.equal(record.provenance.sourceId, "translationIndex:" + index);
     assert.equal(record.source.prompt, legacyQuestion.prompt, canonicalId + " Japanese prompt");
-    assert.deepEqual(record.choices.map(choice => choice.text), legacyQuestion.choices, canonicalId + " ordered choices");
+    assert.deepEqual(record.choices.map(choice => choice.text), Array.from(legacyQuestion.choices), canonicalId + " ordered choices");
     assert.equal(
       record.choices.find(choice => choice.id === record.answer.choiceId).text,
       legacyQuestion.choices[legacyQuestion.answer],
