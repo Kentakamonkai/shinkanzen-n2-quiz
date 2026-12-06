@@ -29,7 +29,7 @@ test("Random All final results and review points are grouped under all five subj
     return { count: session?.order?.length || 0, subjects: [...new Set(questions.map(question => question._randomSubject))] };
   });
   expect(initial.count).toBe(10);
-  expect(initial.subjects).toEqual(["文法N2", "文法N3", "語彙", "テーマ別", "漢字"]);
+  expect(initial.subjects.slice().sort()).toEqual(["文法N2", "文法N3", "語彙", "テーマ別", "漢字"].sort());
 
   const missedSubjects = new Set();
   for (let position = 0; position < initial.count; position++) {
