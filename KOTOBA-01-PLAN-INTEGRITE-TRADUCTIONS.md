@@ -449,3 +449,8 @@ La PR #150 ajoute une preuve E2E du cycle des actions de l'historique commun pou
 
 
 **Mise à jour étape 6 — feedback テーマ別 vocabulaire (2026-12-06, PR #152) :** le test navigateur vérifie le prompt et la bonne réponse de la question active et garantit que sa glose française `meaning` n'est pas utilisée comme traduction de phrase. La case est classée partielle : aucune traduction de phrase localisée n'est fournie par cette banque. Prochaine priorité : feedback Random All multi-source, puis Boss grammaire/vocabulaire et feedback après reprise Survival/Time Attack. L'étape 6 reste ouverte ; l'étape 4 demeure un bloqueur obligatoire de clôture KOToba-01.
+
+
+## Étape 6 — feedback vocabulaire テーマ別 (2026-12-06)
+
+La PR #155 corrige le feedback du parcours vocabulaire テーマ別 : la session autonome affiche le sens français de l'entrée dans une zone de définition dédiée ; après reprise via l'historique commun, `theme-betsu-vocab` emprunte le chemin de feedback vocabulaire et utilise le résolveur localisé. Une définition absente en anglais produit un fallback explicite et ne divulgue pas le français. Les tests couvrent un jeu déterministe en français et une reprise en anglais. La case est partielle, pas exhaustive. Les cases Random All, Boss grammaire/vocabulaire et feedback après reprise Survival/Time Attack restent à traiter. L'étape 6 demeure ouverte ; l'étape 4 reste le bloqueur obligatoire.
