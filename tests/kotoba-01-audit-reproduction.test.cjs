@@ -277,7 +277,8 @@ test("KOT-VERIFY-007 inventory: source counts are 109/21/88 and generated prompt
 });
 
 test("KOT-VERIFY-007 theme-betsu grammar: never substitutes a grammar gloss for a sentence translation", () => {
-  const ctx = vm.createContext({state:{lang:"fr"},t:k=>k==="translationUnavailable"?"[translation unavailable]":k});
+  const emptyBank={questions:[]};
+  const ctx = vm.createContext({window:{ACTIVE_QUIZ_DATA:emptyBank},DATA:emptyBank,state:{lang:"fr"},t:k=>k==="translationUnavailable"?"[translation unavailable]":k});
   const translation = fn(app,"localizedTranslation");
   const explanation = fn(app,"questionExplanation");
   vm.runInContext(fn(app,"canonicalQuestionTranslation"),ctx);
