@@ -1,6 +1,6 @@
 # KOToba-01 — Consolidation des identités et anomalies transversales
 
-Référence : main après PR #103.  
+Référence historique : main après PR #103 ; état courant complété après PR #109.  
 Statut : consolidation technique en cours ; aucune activation du runtime canonique en production.
 
 ## 1. Inventaire consolidé des six banques
@@ -92,3 +92,20 @@ Le runtime historique de テーマ別 calculait les IDs sans le groupe A/B, puis
 La correction conserve les 88 questions. Pour les quatre collisions, la question B conserve l'ID historique déjà attribué par le runtime (dernier élément de chaque paire dans la source) ; la question A reçoit un ID distinct. Les questions sans collision conservent leur ID existant. Les clés de statistiques collectives incluent désormais le groupe A/B pour `theme-betsu-kanji`, afin que les deux exercices ne soient pas agrégés ensemble.
 
 Les tests techniques vérifient l'unicité des 88 IDs, la présence des quatre paires A/B, la stabilité des IDs B, et la distinction des clés collectives. Cette correction ne réécrit pas les sessions ou progressions existantes et ne constitue pas une validation linguistique.
+
+
+## État après PR #105–#109 et cartographie des consommateurs
+
+Les correctifs runtime suivants ont depuis été fusionnés : restauration random-all/Smart Review (#105), routage N3 (#106), fallback Boss kanji (#107), distinction entre glose et traduction de phrase テーマ別 (#108), et identités A/B kanji テーマ別 (#109). Les descriptions de la section 3 ci-dessus caractérisent les anomalies initiales ; les correctifs sont consignés dans le registre maître KOToba-01.
+
+La cartographie courante des consommateurs est maintenue dans [KOTOBA-01-CONSUMER-MAP.md](KOTOBA-01-CONSUMER-MAP.md). Elle confirme que le runtime canonique demeure inactif en production : `index.html` ne charge ni `scripts/kotoba-canonical-runtime.js`, ni le pont, ni les six fichiers JSON canoniques.
+
+Points d'intégration à résoudre avant toute bascule :
+- convertir les choix legacy (tableaux de chaînes et réponse numérique) vers les choix canoniques identifiés, sans altérer l'ordre visible ni les réponses ;
+- conserver les identités et snapshots des sessions déjà sauvegardées, notamment random-all, Boss et Smart Review ;
+- préserver les parcours autonomes et stockages séparés de N3, kanji et テーマ別 ;
+- préserver les clés de progression kanji et les clés statistiques collectives, y compris les distinctions A/B ;
+- remplacer les associations de traductions legacy (dont `translationIndex`) par des références explicites, sans utiliser l'ordre comme preuve ;
+- ne publier aucune traduction `needs_review` comme traduction vérifiée.
+
+Aucune de ces questions n'est résolue par la seule cartographie. Elles constituent les critères de conception de la prochaine passe d'intégration.
