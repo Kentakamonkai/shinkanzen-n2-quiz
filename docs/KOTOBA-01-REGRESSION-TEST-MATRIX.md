@@ -23,7 +23,8 @@
 | Propriété de la traduction de feedback | E2E : N2 base (PR #130), N2 supplémentaire, N3, kanji traduit/non traduit et glose thème別 grammaire ; aucune source étrangère ne remplace la traduction |
 | Boss — feedback kanji | E2E : force une question kanji du mélange Boss et vérifie que l'exemple japonais n'est jamais affiché comme traduction ; le feedback indique l'indisponibilité en français (PR #127) |
 | テーマ別 — feedback kanji | E2E : soumet une réponse incorrecte dans une session テーマ別 kanji et vérifie la lecture attendue dans le feedback, sans élément de traduction de phrase (PR #128) |
-| 文法N2 base — feedback | E2E : vérifie que le feedback utilise la traduction française associée au `translationIndex` de la question de base effectivement affichée, sans confusion avec les questions supplémentaires (PR #130) |\n| 文法N2 base — reprise | E2E : après reload, reprend sur la question exacte, conserve la réponse antérieure et vérifie la traduction du feedback de la question restaurée (PR #133) |
+| 文法N2 base — feedback | E2E : vérifie que le feedback utilise la traduction française associée au `translationIndex` de la question de base effectivement affichée, sans confusion avec les questions supplémentaires (PR #130) |
+| 文法N2 base — reprise | E2E : après reload, reprend sur la question exacte, conserve la réponse antérieure et vérifie la traduction du feedback de la question restaurée (PR #133) |
 | Absence de traduction / mauvais fallback | Tests du résolveur canonique et reproductions navigateur cross-module |
 | Identités A/B テーマ別 et statistiques collectives | Tests spécialisés de runtime et de clés collectives |
 
