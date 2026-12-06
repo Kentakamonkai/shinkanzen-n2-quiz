@@ -1,0 +1,54 @@
+# KOToba-01 — Audit de couverture de l'étape 6
+
+**Date :** 2026-12-06  
+**Base examinée :** `main`, commit `4421717b0fbed03d8a542bbffe7d343e5a5d6c1b` (après PR #148)  
+**Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
+
+Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
+
+## 1. Feedback × banque / mode
+
+| Banque ou parcours | Preuve retrouvée | Statut |
+|---|---|---|
+| 文法N2 base | PR #130 vérifie le feedback de la question de base réellement affichée via son `translationIndex`. PR #133 vérifie le feedback de la question restaurée après reload. | **Vérifié** — parcours ciblé en français |
+| 文法N2 supplémentaire | Le test générique de feedback exerce la branche `n2-extra-` avec une question synthétique. `n2-localization.test.cjs` vérifie les 240 traductions et explications dans les 11 langues, ainsi que trois parcours par chapitre. | **Partiel** — pas de preuve E2E du feedback sur une question réelle de chaque chapitre et de chaque langue |
+| 文法N3 | Le test du quiz réel vérifie les trois sections non vides (phrase, règle, contexte). Le test de reprise N3 contrôle les trois textes d'une fixture déterministe. Le test générique exerce aussi le routage N3 avec une fixture synthétique. | **Partiel** — propriété exacte question/traduction sur les banques réelles générées et manuelles non exhaustive |
+| 語彙 | Le test utilise la question active de la banque réelle, calcule sa définition localisée et compare le feedback rendu. PR #135 refait cette vérification après reprise. | **Vérifié** — cas représentatif en français ; pas une revue linguistique des 606 entrées |
+| 漢字 autonome | PR #132 compare le mot et la lecture du feedback à la carte active et exclut l'exemple japonais. Le test d'historique sauvegarde aussi la réponse et les erreurs. | **Vérifié** — sémantique flashcard (mot/lecture), pas traduction de phrase |
+| 漢字 dans Boss | PR #127 force une question kanji du mélange Boss et vérifie le message localisé d'indisponibilité, sans fuite de l'exemple japonais. | **Vérifié** — branche kanji non traduite en français |
+| テーマ別 — grammaire | Le test de restauration vérifie le fallback de traduction de phrase et conserve la glose dans l'explication. | **Partiel** — fixture sans traduction de phrase ; une phrase réellement traduite n'est pas comparée à la source |
+| テーマ別 — kanji | PR #128 vérifie la lecture attendue et l'absence de traduction de phrase dans le feedback. Le test vérifie aussi les entrées A/B. | **Vérifié** — parcours kanji ciblé |
+| テーマ別 — vocabulaire | Aucun test E2E de propriété du feedback identifié dans la suite actuelle. | **Non confirmé** |
+| Random All | Les tests vérifient le snapshot multi-source exact et sa restauration. Aucun test ciblé ne soumet une réponse puis ne compare le feedback à la question source restaurée. | **Non confirmé** |
+| Boss — grammaire / vocabulaire | Le test Boss vérifie la banque mixte, les cœurs et la reprise ; les tests génériques vérifient séparément des branches de sources. Aucun test ciblé n'associe le feedback d'une question grammaire et d'une question vocabulaire au mode Boss réel. | **Non confirmé** |
+| Survival / Time Attack | Les tests vérifient feedback visible, progression et reprise du mode/compte à rebours. La propriété exacte du texte de feedback après reprise n'est pas vérifiée dans ces modes. | **Partiel** |
+
+## 2. Historique × action × stockage
+
+Les actions communes sont construites par `renderSaves()` : consulter le bilan (`view-details`), reprendre (`resume`, sauf sessions kanji et sessions terminées) et supprimer (`delete`). Le gestionnaire d'événements possède des branches spécifiques pour la reprise et la suppression N3, ainsi que pour la suppression de l'enregistrement kanji dédié.
+
+| Banque / stockage | Consulter le bilan | Reprendre après reload | Supprimer et nettoyer la source |
+|---|---|---|---|
+| Session commune classique N2 (fixture générique) | **Vérifié** par le test des actions communes | **Vérifié** par le même test | **Vérifié** par le même test |
+| 文法N2 base | **Partiel** — action générique testée sur fixture N2, pas sur un résultat complet propre à la banque | **Vérifié** — PR #133, ordre, réponse et feedback | **Partiel** — chemin commun générique testé, pas une fixture de session N2 base dédiée |
+| 文法N2 supplémentaire | **Partiel** — couvert seulement par le test générique commun | **Non confirmé** — pas de reprise ciblée retrouvée | **Partiel** — chemin commun générique seulement |
+| 文法N3 autonome + pont commun | **Non confirmé** — pas de test UI ciblé du bouton bilan après import dans l'historique commun | **Partiel** — PR #122 vérifie la reprise N3 via `N3Study.resumeSession()`, mais pas le clic sur l'action commune `resume` | **Non confirmé** — la suppression commune retire aussi l'enregistrement `shinkanzen-n3-study-v1` dans le code, sans preuve E2E dédiée |
+| 語彙 / historique commun | **Partiel** — pas de test ciblé du bilan de cette banque | **Vérifié** — PR #135, reprise UI après reload et définition localisée | **Partiel** — action commune générique, sans fixture vocabulaire dédiée |
+| 漢字 / historique dédié `kanji-study-sessions-v1` | **Vérifié** — PR #124 ouvre le bilan après reload | **Non applicable dans l'UI actuelle** — le bouton reprendre n'est volontairement pas rendu pour `subjectId === "kanji"` | **Vérifié** — PR #126 confirme que la suppression commune efface aussi l'enregistrement dédié |
+| テーマ別 / pont commun | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #123 puis matrice actuelle, reprise via la liste commune | **Partiel** — action commune générique, sans vérification dédiée du pont |
+| Random All | **Partiel** — pas de test ciblé du bilan | **Vérifié** — snapshot exact repris via la liste commune | **Partiel** — action commune générique seulement |
+| Boss | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #137, snapshot mixte et cœurs conservés | **Partiel** — action commune générique seulement |
+| Smart Review | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #140/#142, snapshot, ordre, réponses et feedback | **Partiel** — action commune générique seulement |
+| Survival | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #145, mode une vie et reprise après reload | **Partiel** — action commune générique seulement |
+| Time Attack | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #147, échéance conservée et compte à rebours continu | **Partiel** — action commune générique seulement |
+
+**Précision :** les tests de PR #119 vérifient la restauration de snapshots par adaptateur, mais ne remplacent pas les tests des actions UI. Les tests de PR #122 vérifient la reprise N3 par son API dédiée, pas l'ensemble des actions de l'historique commun. La session kanji est une exception fonctionnelle : l'interface n'offre pas de reprise depuis la liste commune.
+
+## 3. Priorités de la suite
+
+1. Ajouter un E2E N3 qui passe par la liste commune après reload et vérifie les trois actions applicables : bilan, reprise via le bouton commun (routé vers `N3Study.resumeSession`) et suppression avec nettoyage de `shinkanzen-n3-study-v1`.
+2. Ajouter des preuves ciblées pour les cases feedback non confirmées : テーマ別 vocabulaire, Random All multi-source, Boss grammaire/vocabulaire, puis feedback après reprise Survival/Time Attack.
+3. Étendre les actions d'historique (bilan et suppression) aux autres formats de session, en distinguant les stockages communs et autonomes.
+4. Continuer à rechercher les tests génériques pertinents avant de déclarer une case absente.
+
+Aucune case non confirmée ne doit être marquée « test absent » sans recherche supplémentaire. L'étape 6 reste ouverte. L'étape 4 reste un bloqueur obligatoire de clôture KOToba-01.
