@@ -330,7 +330,7 @@ test("KOT-VERIFY-010 Boss kanji: missing localized examples fail closed instead 
   ctx.q = {_sourceSubject:"kanji",meaning:"飛行機が下降する。",example:"飛行機が下降する。"};
   assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
   vm.runInNewContext(fn(app,"questionExplanation"),ctx);
-  assert.equal(vm.runInContext("questionExplanation(q)"),"[translation unavailable]");
+  assert.equal(vm.runInContext("questionExplanation(q)",ctx),"[translation unavailable]");
   assert.ok(!fn(app,"startSelectedMode").includes("meaning:row.example"));
   assert.ok(fn(app,"startSelectedMode").includes("example:row.example"));
 });
