@@ -53,3 +53,8 @@ La banque de base (200 questions) ne fournit pas d'ID legacy de question stable 
 La branche `kotoba-01/phase-3-n2-base-index-mapping` ajoute un générateur dédié qui exige exactement les index 0 à 199, sans doublon, et vérifie l'ID canonique attendu pour chaque index. Le test associé inverse l'ordre du tableau historique puis compare chaque question par `translationIndex` : prompt japonais, ordre des choix, réponse correcte et chacune des 11 traductions. Il vérifie aussi les cas incomplets, dupliqués, mal formés, hors plage et les IDs incohérents.
 
 Cette vérification technique ne valide pas la fidélité linguistique des traductions : les 2 200 associations restent `needs_review`. La CI de la branche doit réussir avant de considérer ce mapping comme accepté. Le runtime de production, `app.js`, les sessions et la progression ne sont pas modifiés.
+
+
+## Audit dédié 漢字 — identité par signature exacte
+
+La banque historique n'a pas d'ID permanent. La branche `kotoba-01/phase-3-kanji-content-identity-audit` ajoute un audit qui ne résout pas les lignes par position : il recalcule la signature exacte `[step, number, kanji, word, reading, example]`, contrôle l'unicité des signatures et l'absence de collision FNV-1a 64 bits, puis compare chaque champ source, la provenance du fichier, l'exemple et les traductions présentes. Le test exige une bijection 773→773 et inverse les ordres source/canonique pour démontrer l'indépendance à la position. Les 12 groupes mot/lecture répétés avec exemples différents sont conservés séparément. La traduction espagnole de `消費` reste `needs_review`. Voir `docs/KOTOBA-01-KANJI-IDENTITY-AUDIT.md`. La CI reste requise avant validation ; aucun changement de production ou de statut linguistique.
