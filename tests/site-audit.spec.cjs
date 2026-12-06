@@ -222,6 +222,83 @@ test("N3 chapter selection and quiz can be started", async ({ page }) => {
   await screenshot(page, "n3-quiz");
 });
 
+test("N3 saved sessions resume the exact question order and preserve prior answers", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    const questions = [
+      {
+        id: "audit-n3-resume-q1",
+        block: "1",
+        blocks: ["1"],
+        source: "new",
+        prompt: "保存されたN3の一問目",
+        promptTranslations: { fr: "Traduction N3 question 1" },
+        ruleTranslations: { fr: "Règle N3 question 1" },
+        contextTranslations: { fr: "Contexte N3 question 1" },
+        choices: ["正解", "不正解"],
+        answer: 0,
+        explanation: ""
+      },
+      {
+        id: "audit-n3-resume-q2",
+        block: "2",
+        blocks: ["2"],
+        source: "new",
+        prompt: "保存されたN3の二問目",
+        promptTranslations: { fr: "Traduction N3 question 2" },
+        ruleTranslations: { fr: "Règle N3 question 2" },
+        contextTranslations: { fr: "Contexte N3 question 2" },
+        choices: ["正解", "不正解"],
+        answer: 0,
+        explanation: ""
+      }
+    ];
+    localStorage.setItem("shinkanzen-n3-study-v1", JSON.stringify({
+      sessions: [{
+        id: "audit-n3-resume-session",
+        startedAt: "2026-12-06T00:00:00.000Z",
+        updatedAt: "2026-12-06T00:01:00.000Z",
+        completedAt: null,
+        completed: false,
+        blocks: ["1", "2"],
+        score: 0,
+        total: 2,
+        errors: 1,
+        questions,
+        answers: { "0": 1 }
+      }],
+      attempts: {}
+    }));
+  });
+
+  const resumed = await page.evaluate(() => window.N3Study.resumeSession("audit-n3-resume-session"));
+  expect(resumed).toBe(true);
+  await expect(page.locator("#screen-n3-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#n3-quiz-progress")).toHaveText("02 / 2");
+  await expect(page.locator("#n3-question-prompt")).toHaveText("保存されたN3の二問目");
+
+  await page.locator("#n3-question-choices button").first().click();
+  const feedback = page.locator("#n3-question-feedback");
+  await expect(feedback).toBeVisible();
+  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(3);
+  await expect(feedback.locator(".n3-feedback-section").nth(0)).toContainText("Traduction N3 question 2");
+  await expect(feedback.locator(".n3-feedback-section").nth(1)).toContainText("Règle N3 question 2");
+  await expect(feedback.locator(".n3-feedback-section").nth(2)).toContainText("Contexte N3 question 2");
+
+  const saved = await page.evaluate(() => {
+    const record = JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1") || "{}")
+      .sessions.find(item => item.id === "audit-n3-resume-session");
+    return {
+      questionIds: record.questions.map(question => question.id),
+      answers: record.answers,
+      completed: record.completed
+    };
+  });
+  expect(saved.questionIds).toEqual(["audit-n3-resume-q1", "audit-n3-resume-q2"]);
+  expect(saved.answers).toEqual({ "0": 1, "1": 0 });
+  expect(saved.completed).toBe(false);
+});
+
 test("vocabulary selector renders its days and session controls", async ({ page }) => {
   await prepare(page);
   await page.locator("#dashboard-vocabulary").click();
