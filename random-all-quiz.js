@@ -104,6 +104,7 @@
   }
   const SUBJECT_ORDER=["文法N2","文法N3","語彙","テーマ別","漢字"];
   function selectBalancedQuestions(all,limit){
+    if(!all.some(question=>question._randomSubject))return null;
     const chosen=[],chosenKeys=new Set();
     const keyOf=question=>window.studyQuestionSelection?.questionKey(question)||String(question.id||question.prompt||"");
     SUBJECT_ORDER.forEach(subject=>{
@@ -125,7 +126,7 @@
   function start(){
     const all=collectQuestions();
     if(all.length<count){alert(tr().notEnough.replace("{n}",String(all.length)));return;}
-    const chosen=selectBalancedQuestions(all,count);
+    const chosen=selectBalancedQuestions(all,count)||window.studyQuestionSelection?.selectQuestions(all,"random-all",count)||shuffle(all).slice(0,count);
     const bank={questions:chosen,_randomAll:true};
     window.ACTIVE_QUIZ_DATA=bank;
     if(typeof window.startSession!=="function"){alert(tr().unavailable);return;}
