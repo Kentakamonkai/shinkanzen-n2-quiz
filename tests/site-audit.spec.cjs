@@ -2168,27 +2168,31 @@ test("N2 base feedback displays the translation mapped to the active question", 
   await page.locator("#n2-start-test").click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
 
-  const expected = await page.evaluate(() => {
+  const readActiveN2BaseQuestion = () => page.evaluate(() => {
     const prompt = document.querySelector("#question-prompt");
-    const translationIndex = prompt?.dataset.translationIndex ?? null;
+    const questionId = prompt?.dataset.questionId || "";
+    const translationIndex = Number(prompt?.dataset.translationIndex);
     const bank = window.ACTIVE_QUIZ_DATA?.questions || window.GRAMMAR_QUIZ_DATA?.questions || [];
-    const question = bank.find(item => String(item.translationIndex) === String(translationIndex));
+    const question = (questionId && bank.find(item => String(item.id || "") === questionId))
+      || bank.find(item => item.translationIndex === translationIndex);
     const translations = window.N2_QUESTION_TRANSLATIONS?.fr;
     return {
       answer: question?.answer ?? null,
-      translation: translations?.[Number(translationIndex)] ?? null,
-      debug: {
-        dataset: prompt?.dataset ? { ...prompt.dataset } : null,
-        bankLength: bank.length,
-        bankIndices: bank.slice(0, 5).map(item => item.translationIndex),
-        matched: !!question,
-        translationLength: translations?.length ?? null,
-        questionCount: document.querySelector("#question-count")?.textContent ?? null
-      }
+      translationIndex,
+      translation: translations?.[translationIndex] ?? null,
+      questionId
     };
   });
-  expect(expected.translation, JSON.stringify(expected.debug)).toBeTruthy();
-  expect(Number.isInteger(expected.answer), JSON.stringify(expected.debug)).toBe(true);
+
+  let expected = await readActiveN2BaseQuestion();
+  for (let attempt = 0; expected.translationIndex < 0 && attempt < 25; attempt++) {
+    expect(Number.isInteger(expected.answer), `Could not resolve active N2 question: ${JSON.stringify(expected)}`).toBe(true);
+    await page.locator("#options button").nth(expected.answer).click();
+    await page.locator("#next-btn").click();
+    expected = await readActiveN2BaseQuestion();
+  }
+  expect(expected.translation, `Could not reach a base N2 question: ${JSON.stringify(expected)}`).toBeTruthy();
+  expect(Number.isInteger(expected.answer)).toBe(true);
 
   const wrongIndex = expected.answer === 0 ? 1 : 0;
   await page.locator("#options button").nth(wrongIndex).click();
