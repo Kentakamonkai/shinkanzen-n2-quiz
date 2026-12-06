@@ -60,25 +60,25 @@ test("REPRO KOT-009: random-all sessions restore their exact saved mixed bank an
   assert.deepEqual(Array.from(legacy.questions), []);
 });
 
-test("REPRO KOT-010: generic feedback ignores the N3 promptTranslations field", () => {
-  const resolve = loadResolver("fr");
+test("KOT-VERIFY-009: generic feedback resolves the N3 sentence translation by locale", () => {
   const question = {
     id: "mix-n3-example",
     _sourceSubject: "n3",
-    promptTranslations: { fr: "Traduction française attendue" }
+    promptTranslations: { fr: "Traduction française attendue", en: "Expected English translation" }
   };
-  assert.equal(resolve(question), "translationUnavailable");
+  assert.equal(loadResolver("fr")(question), "Traduction française attendue");
+  assert.equal(loadResolver("en")(question), "Expected English translation");
+  assert.equal(loadResolver("it")(question), "translationUnavailable");
 });
 
-test("REPRO KOT-005: generic feedback does not recognize the n3-grammar source label", () => {
-  const resolve = loadResolver("fr");
+test("KOT-VERIFY-009: generic feedback recognizes the legacy n3-grammar source label", () => {
   const question = {
     id: "n3-generated-001",
     _sourceSubject: "n3-grammar",
     translationIndex: -1,
     promptTranslations: { fr: "Traduction N3 attendue" }
   };
-  assert.equal(resolve(question), "translationUnavailable");
+  assert.equal(loadResolver("fr")(question), "Traduction N3 attendue");
 });
 
 test("REPRO KOT-011: Boss kanji feedback treats a Japanese example as a French translation", () => {

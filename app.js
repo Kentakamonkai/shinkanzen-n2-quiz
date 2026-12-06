@@ -2054,7 +2054,7 @@ function localizedTranslation(question,questionIndex){
   if(canonical!==null)return canonical;
   const activeBank=window.ACTIVE_QUIZ_DATA||DATA;
   const source=String(question&&question._sourceSubject||"");
-  if(source==="n3")return question.translations?.[state.lang]||question.translation?.[state.lang]||(state.lang==="fr"?question.translation:"")||t("translationUnavailable");
+  if(source==="n3"||source==="n3-grammar"){const prompt=question.promptTranslations?.[state.lang];if(typeof prompt==="string"&&prompt.trim())return prompt;return question.translations?.[state.lang]||question.translation?.[state.lang]||(state.lang==="fr"?question.translation:"")||t("translationUnavailable");}
   if(source==="kanji")return question.translations?.[state.lang]||question.translation?.[state.lang]||(state.lang==="fr"?question.meaning:"")||t("translationUnavailable");
   if(source.startsWith("theme-betsu-")){
     const translated=question.translations?.[state.lang]||question.translation?.[state.lang]||(state.lang==="fr"?question.translation:"");

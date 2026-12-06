@@ -299,7 +299,7 @@ test("KOT-VERIFY-008 random-all: session restoration uses its original mixed ban
   assert.ok(snapshot.includes('session.subjectId==="random-all"&&(!Array.isArray(session.randomAllQuestionBank)'));
 });
 
-test("KOT-VERIFY-009 generic feedback: N3 promptTranslations are ignored for random-all and legacy n3-grammar", () => {
+test("KOT-VERIFY-009 generic feedback resolves N3 promptTranslations for random-all and legacy n3-grammar", () => {
   const n2 = {questions:[]};
   const ctx = vm.createContext({window:{N2_QUESTION_TRANSLATIONS:{fr:["Traduction N2 index 0"]},ACTIVE_QUIZ_DATA:n2},DATA:n2,
     state:{lang:"fr"},t:k=>k==="translationUnavailable"?"[translation unavailable]":k,isVocabularyQuestion:()=>false,localizedVocabularyDefinition:()=>""
@@ -307,18 +307,18 @@ test("KOT-VERIFY-009 generic feedback: N3 promptTranslations are ignored for ran
   vm.runInContext(fn(app,"canonicalQuestionTranslation"),ctx);
   vm.runInContext(fn(app,"localizedTranslation"),ctx);
   ctx.q = {_sourceSubject:"n3",promptTranslations:{fr:"Traduction N3 correcte"}};
-  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
+  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"Traduction N3 correcte");
   ctx.q = {_sourceSubject:"theme-betsu-grammar",prompt:"日本語の文"};
   assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
   assert.ok(fn(app,"showAnswer").includes("localizedTranslation(question)"));
   assert.ok(fn(app,"showAnswer").includes("localizedVocabularyDefinition(question)"));
-  const legacy = {_sourceSubject:"n3-grammar",promptTranslations:{fr:"Traduction N3 correcte"}};
+  const legacy = {_sourceSubject:"n3-grammar",promptTranslations:{fr:"Traduction N3 legacy correcte"}};
   const legacyCtx = vm.createContext({window:{N2_QUESTION_TRANSLATIONS:{fr:["Traduction N2 index 0"]},ACTIVE_QUIZ_DATA:{questions:[legacy]}},DATA:n2,
     state:{lang:"fr"},q:legacy,t:k=>k==="translationUnavailable"?"[translation unavailable]":k,isVocabularyQuestion:()=>false,localizedVocabularyDefinition:()=>""
   });
   vm.runInContext(fn(app,"canonicalQuestionTranslation"),legacyCtx);
   vm.runInContext(fn(app,"localizedTranslation"),legacyCtx);
-  assert.equal(vm.runInContext("localizedTranslation(q)",legacyCtx),"Traduction N2 index 0");
+  assert.equal(vm.runInContext("localizedTranslation(q)",legacyCtx),"Traduction N3 legacy correcte");
 });
 
 test("KOT-VERIFY-010 Boss kanji: Japanese example is returned as French translation fallback", () => {
