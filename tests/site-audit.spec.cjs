@@ -2058,3 +2058,41 @@ test("Theme-betsu kanji practice keeps all 88 A/B entries including historical p
   expect(identity.groups.B).toBeGreaterThan(0);
   for (const pair of identity.pairs) expect(pair.groups).toEqual(["A", "B"]);
 });
+
+test("deleting a kanji session from common history removes its dedicated record", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    const source = (window.KANJI_STUDY_DATA || [])[0];
+    if (!source) throw new Error("Kanji study data is required for this regression test");
+    const questionId = String(source.id || source.__studyId || "audit-kanji-delete-question");
+    localStorage.setItem("kanji-study-sessions-v1", JSON.stringify([{
+      id: "audit-kanji-delete-session",
+      type: "focused-review",
+      startedAt: "2026-12-06T00:00:00.000Z",
+      updatedAt: "2026-12-06T00:01:00.000Z",
+      completed: false,
+      questions: [{ ...source, id: questionId }],
+      answers: { "0": 1 },
+      errors: [{ questionIndex: 0, wrong: "まちがい" }],
+      reviewed: 1,
+      total: 1
+    }]));
+  });
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="audit-kanji-delete-session"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await expect(card.locator('[data-action="delete"]')).toBeVisible();
+
+  page.once("dialog", dialog => dialog.accept());
+  await card.locator('[data-action="delete"]').click();
+
+  await expect.poll(() => page.evaluate(() =>
+    JSON.parse(localStorage.getItem("kanji-study-sessions-v1") || "[]")
+      .some(record => record.id === "audit-kanji-delete-session")
+  )).toBe(false);
+  await expect(page.locator('.saved-session:has([data-id="audit-kanji-delete-session"])')).toHaveCount(0);
+});
