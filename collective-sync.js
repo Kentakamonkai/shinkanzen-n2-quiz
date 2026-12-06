@@ -109,8 +109,10 @@
           ? String(subjectId)
           : (question && (/^w[1-3]d[1-6]_/.test(question.id || "") || Number.isInteger(question.week))
               ? "vocabulary" : "grammar"));
+    const themeKanji = source === "theme-betsu-kanji";
     const id = question && question._sourceSubject && String(question._sourceSubject).startsWith("theme-betsu-")
-      ? String(question.term || question.grammar || question.kanji || question.prompt || question.id || "unknown")
+      ? String(question.term || question.grammar || question.kanji || question.prompt || question.id || "unknown") +
+        (themeKanji ? ":" + String(question.group || "unknown") : "")
       : (question && question.id ? String(question.id) : String((question && (question.grammar || question.term)) || "unknown"));
     return source + ":" + id.slice(0, 180);
   }
