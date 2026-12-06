@@ -10,7 +10,7 @@
 | N2 base et supplémentaire | `n2-localization.test.cjs`, `site-audit.spec.cjs` ; feedback des 200 questions 文法N2 de base vérifié en navigateur par PR #130, en reliant la traduction au `translationIndex` de la question active |
 | N3 sélection, quiz et feedback | E2E : démarrage, traduction de phrase, règle grammaticale et contexte |
 | Vocabulaire sélection, quiz et feedback | E2E : sélection d'un jour, démarrage et définition localisée dans le feedback |
-| 漢字 sélection et flashcards | E2E : sélection, révélation/saisie, feedback et notation ; tests de maîtrise |
+| 漢字 sélection et flashcards | E2E : sélection, révélation/saisie, feedback et notation ; tests de maîtrise |\n| 漢字 autonome — propriété du feedback | À confirmer : le test d'erreur vérifie la visibilité du feedback et la persistance, mais ne vérifie pas encore explicitement le mot et la lecture affichés par rapport à la carte active ; prochaine assertion ciblée |
 | テーマ別 grammaire | E2E : catégories, chapitres, réponse et indisponibilité localisée de la traduction de phrase |
 | テーマ別 kanji A/B | E2E : 88 questions dans le parcours ; quatre paires historiques A/B conservées |
 | Random All | E2E : banque multi-source, snapshot exact, rechargement et reprise |
@@ -41,7 +41,7 @@ La première exécution du parcours kanji テーマ別 n'affichait que 82 questi
 
 ## Limites restantes
 
-La couverture des réponses et retours localisés est maintenant étendue à N3, vocabulaire, kanji, thème別 et 文法N2 supplémentaire. Elle ne constitue pas encore la validation exhaustive de tous les parcours de feedback, reprise et historique pour chaque banque. Le registre de l'étape 6 doit continuer à lister les lacunes restantes avant sa clôture.
+La couverture des réponses et retours localisés est maintenant étendue à N2 base et supplémentaire, N3, vocabulaire, kanji Boss et thème別. Le contenu exact du feedback du parcours 漢字 autonome reste à confirmer. Elle ne constitue pas encore la validation exhaustive de tous les parcours de feedback, reprise et historique pour chaque banque. Le registre de l'étape 6 doit continuer à lister les lacunes restantes avant sa clôture.
 
 ## Reproduction
 
@@ -83,3 +83,8 @@ Ces tests étendent la couverture ciblée du feedback, mais ne constituent pas l
 - **PR #130** : test navigateur du feedback des questions 文法N2 de base. Il suit la question réellement affichée, utilise son `translationIndex` explicite et évite de confondre les questions supplémentaires avec les 200 questions de base. Les workflows localization, audit navigateur et quality gate sont tous verts ; 64 tests passent dans l'audit complet.
 
 L'étape 6 reste ouverte : la matrice demeure un inventaire de preuves ciblées, pas une certification exhaustive des combinaisons feedback × banque × reprise × historique. L'étape 4 reste le bloqueur obligatoire de clôture KOToba-01.
+
+
+## Prochaine vérification ciblée — 漢字 autonome
+
+Le test `kanji incorrect answers are saved to focused review` vérifie déjà l'affichage du feedback, le compteur d'erreurs, la persistance de la réponse et la restauration de l'historique. La fonction `reveal()` construit le feedback à partir du mot (ou de la cible dans l'exemple) et de sa lecture. Il manque une assertion E2E qui compare explicitement ces deux valeurs à la carte active et confirme que le feedback ne reprend pas par erreur l'exemple japonais entier. Cette lacune est une absence de preuve ciblée, pas la preuve d'un défaut de production.
