@@ -1,6 +1,5 @@
 "use strict";
 
-const path = require("node:path");
 const { BANKS, loadCanonicalBanks } = require("./validate-kotoba-canonical-banks.cjs");
 const { LOCALES } = require("./kotoba-question-validator.cjs");
 
