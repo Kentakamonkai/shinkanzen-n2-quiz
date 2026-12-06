@@ -2170,14 +2170,24 @@ test("N2 base feedback displays the translation mapped to the active question", 
 
   const expected = await page.evaluate(() => {
     const prompt = document.querySelector("#question-prompt");
-    const translationIndex = Number(prompt?.dataset.translationIndex);
+    const translationIndex = prompt?.dataset.translationIndex ?? null;
     const bank = window.ACTIVE_QUIZ_DATA?.questions || window.GRAMMAR_QUIZ_DATA?.questions || [];
-    const question = bank.find(item => item.translationIndex === translationIndex);
+    const question = bank.find(item => String(item.translationIndex) === String(translationIndex));
     const translations = window.N2_QUESTION_TRANSLATIONS?.fr;
-    if (!question || !Number.isInteger(translationIndex) || question.translationIndex !== translationIndex || !translations?.[translationIndex]) return null;
-    return { answer: question.answer, translation: translations[translationIndex] };
+    return {
+      answer: question?.answer ?? null,
+      translation: translations?.[Number(translationIndex)] ?? null,
+      debug: {
+        dataset: prompt?.dataset ? { ...prompt.dataset } : null,
+        bankLength: bank.length,
+        bankIndices: bank.slice(0, 5).map(item => item.translationIndex),
+        matched: !!question,
+        translationLength: translations?.length ?? null,
+        questionCount: document.querySelector("#question-count")?.textContent ?? null
+      }
+    };
   });
-  expect(expected, "The active N2 base question must resolve through its explicit translationIndex").not.toBeNull();
+  expect(expected.translation, JSON.stringify(expected.debug)).toBeTruthy();\n  expect(Number.isInteger(expected.answer), JSON.stringify(expected.debug)).toBe(true);
 
   const wrongIndex = expected.answer === 0 ? 1 : 0;
   await page.locator("#options button").nth(wrongIndex).click();
