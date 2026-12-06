@@ -18,7 +18,7 @@ Cet audit classe la **preuve existante**, pas la qualité linguistique des tradu
 | 漢字 dans Boss | PR #127 force une question kanji du mélange Boss et vérifie le message localisé d'indisponibilité, sans fuite de l'exemple japonais. | **Vérifié** — branche kanji non traduite en français |
 | テーマ別 — grammaire | Le test de restauration vérifie le fallback de traduction de phrase et conserve la glose dans l'explication. | **Partiel** — fixture sans traduction de phrase ; une phrase réellement traduite n'est pas comparée à la source |
 | テーマ別 — kanji | PR #128 vérifie la lecture attendue et l'absence de traduction de phrase dans le feedback. Le test vérifie aussi les entrées A/B. | **Vérifié** — parcours kanji ciblé |
-| テーマ別 — vocabulaire | Aucun test E2E de propriété du feedback identifié dans la suite actuelle. | **Non confirmé** |
+| テーマ別 — vocabulaire | PR #151 vérifie le feedback autonome avec le sens français de la donnée source et la reprise dans le moteur commun en anglais avec un fallback explicite qui ne divulgue pas le français. | **Partiel** — deux locales et un petit jeu déterministe ; les autres langues et la couverture complète des entrées restent à vérifier |
 | Random All | Les tests vérifient le snapshot multi-source exact et sa restauration. Aucun test ciblé ne soumet une réponse puis ne compare le feedback à la question source restaurée. | **Non confirmé** |
 | Boss — grammaire / vocabulaire | Le test Boss vérifie la banque mixte, les cœurs et la reprise ; les tests génériques vérifient séparément des branches de sources. Aucun test ciblé n'associe le feedback d'une question grammaire et d'une question vocabulaire au mode Boss réel. | **Non confirmé** |
 | Survival / Time Attack | Les tests vérifient feedback visible, progression et reprise du mode/compte à rebours. La propriété exacte du texte de feedback après reprise n'est pas vérifiée dans ces modes. | **Partiel** |
@@ -46,7 +46,7 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 
 ## 3. Priorités de la suite
 
-1. Ajouter des preuves ciblées pour les cases feedback non confirmées : テーマ別 vocabulaire, Random All multi-source, Boss grammaire/vocabulaire, puis feedback après reprise Survival/Time Attack.
+1. Ajouter des preuves ciblées pour les cases feedback non confirmées : Random All multi-source, Boss grammaire/vocabulaire, puis feedback après reprise Survival/Time Attack. Le parcours テーマ別 vocabulaire dispose désormais d'une preuve partielle (PR #151).
 2. Étendre les actions d'historique (bilan et suppression) aux autres formats de session, en distinguant les stockages communs et autonomes ; N3 est désormais couvert par PR #150.
 3. Continuer à rechercher les tests génériques pertinents avant de déclarer une case absente.
 
@@ -58,3 +58,10 @@ Aucune case non confirmée ne doit être marquée « test absent » sans recherc
 La PR #150 ajoute un parcours Playwright depuis l'historique commun pour une session N3 stockée dans `shinkanzen-n3-study-v1`. Après reload, le test ouvre le bilan, reprend via l'action commune qui délègue à `N3Study.resumeSession()`, vérifie la question non répondue, la réponse précédente et le feedback phrase/règle/contexte de la question restaurée, puis supprime la session et confirme la suppression dans les deux stockages (commun et N3 autonome).
 
 Les trois actions applicables du parcours N3 sont désormais vérifiées. Cela ne clôt pas l'audit historique des autres formats ni l'audit feedback × banque. L'étape 6 reste ouverte et l'étape 4 demeure un bloqueur obligatoire.
+
+
+## Mise à jour — PR #151 : feedback テーマ別 vocabulaire (2026-12-06)
+
+La PR #151 corrige le feedback du parcours vocabulaire テーマ別 pour afficher la définition, sans la présenter comme une traduction de phrase. En français, le feedback utilise le sens français porté par l'entrée source. Dans le moteur commun après reprise, les questions `theme-betsu-vocab` suivent le chemin vocabulaire et utilisent le résolveur de définitions ; lorsqu'aucune définition n'existe dans la langue choisie, un message localisé explicite est affiché au lieu de divulguer le sens français.
+
+Les tests E2E couvrent un jeu déterministe en français et une session restaurée en anglais. Le statut reste **partiel** : les neuf autres locales, l'ensemble des entrées et leur validation linguistique ne sont pas certifiés. L'étape 6 reste ouverte et l'étape 4 demeure un bloqueur obligatoire.
