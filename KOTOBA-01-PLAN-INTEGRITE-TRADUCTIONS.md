@@ -271,3 +271,12 @@ Rapport : docs/KOTOBA-01-ADAPTER-BANK-VALIDATION.md. CI à exécuter avant fusio
 Ajout du validateur exécutable scripts/validate-kotoba-canonical-banks.cjs et de la suite tests/kotoba-permanent-validation.test.cjs. Le contrôle applique le validateur métier existant aux six banques et impose les volumes/types/modules attendus, 2 459 IDs canoniques globalement uniques, la provenance source obligatoire et unique dans chaque banque, ainsi que les 200 clés N2 base explicites translationIndex:0–199. Des tests négatifs protègent les collisions inter-banques, les sources dupliquées, les replis positionnels, les volumes et les types inattendus.
 
 La commande npm test inclut désormais npm run validate:kotoba : cette validation devient un garde-fou CI systématique. Aucun changement aux banques, au runtime, aux sessions, à la progression ou aux traductions ; aucune activation canonique en production.
+
+
+## Étape 5 — sous-étape 2 : rapport de couverture question × langue (2026-12-06)
+
+La PR de suivi ajoute `scripts/report-kotoba-translation-coverage.cjs`, la commande `npm run report:kotoba-coverage`, un test dédié et le rapport `docs/KOTOBA-01-TRANSLATION-COVERAGE.md`. Le rapport compte les 27 049 emplacements question × langue des 2 459 questions et les 11 langues, sépare présence/absence et statuts, détaille les champs de contenu et signale les répétitions exactes sans les traiter automatiquement comme des erreurs. Les tests protègent notamment les deux absences 語彙 par langue, l'unique entrée espagnole 漢字, et les 152/88 entrées présentes/absentes de テーマ別 en français.
+
+État mesuré sur la base de la PR #113 : 16 037 traductions présentes, 11 012 absentes, 16 037 en `needs_review`, zéro `verified`. Ce rapport est un inventaire technique, pas une revue linguistique. Aucun statut, contenu de banque, runtime, session ou progression n'est modifié.
+
+**Règle de clôture :** l'étape 5 reste ouverte tant que les contrôles prévus (statuts/publication, cohérence des références de langue, anomalies de doublons et règles d'import) ne sont pas implémentés et testés. L'étape 4 reste un prérequis bloquant à la clôture globale de KOToba-01.
