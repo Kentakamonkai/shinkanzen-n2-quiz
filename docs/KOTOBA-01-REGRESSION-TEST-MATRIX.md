@@ -42,7 +42,9 @@ La première exécution du parcours kanji テーマ別 n'affichait que 82 questi
 
 ## Limites restantes
 
-La couverture des réponses et retours localisés est maintenant étendue à N2 base et supplémentaire, N3, vocabulaire, kanji Boss et thème別. Le contenu exact du feedback du parcours 漢字 autonome est désormais vérifié par PR #132 ; la reprise navigateur 語彙 après reload reste à confirmer. Elle ne constitue pas encore la validation exhaustive de tous les parcours de feedback, reprise et historique pour chaque banque. Le registre de l'étape 6 doit continuer à lister les lacunes restantes avant sa clôture.
+La matrice décrit des preuves ciblées, pas une certification exhaustive. L'audit détaillé des combinaisons feedback × banque et historique × action, avec statuts « vérifié », « partiel » et « non confirmé », est consigné dans [l'audit de couverture de l'étape 6](KOTOBA-01-PHASE-6-COVERAGE-AUDIT.md). Les anciennes listes de lacunes ci-dessous sont historiques ; les mises à jour plus récentes et cet audit font foi.
+
+L'étape 6 reste ouverte. L'étape 4 — correction et validation linguistique exhaustive des données — demeure le bloqueur obligatoire de clôture KOToba-01.
 
 ## Reproduction
 
@@ -139,3 +141,10 @@ La reprise Time Attack après reload reste la prochaine case ciblée : le test a
 - **PR #147** : test E2E de reprise Time Attack après reload ; l'échéance absolue est conservée et le compte à rebours continue sans réinitialisation. Les workflows localization, browser audit et quality gate passent ; l'audit navigateur complet compte 68 tests réussis.
 
 La prochaine passe porte sur l'exhaustivité de la matrice feedback × banque et historique × action. Les tests existants doivent être recherchés avant de qualifier une couverture de manquante. L'étape 6 reste ouverte ; l'étape 4 demeure le bloqueur obligatoire de clôture.
+
+
+## Audit exhaustif de couverture — PR #149 (2026-12-06)
+
+L'audit [feedback × banque / mode et historique × action](KOTOBA-01-PHASE-6-COVERAGE-AUDIT.md) a été ajouté après recherche dans les tests E2E, les tests unitaires et les adaptateurs runtime. Il distingue les parcours prouvés, partiels et non confirmés. Il confirme notamment que la reprise N3 par son API dédiée ne prouve pas le clic de reprise dans l'historique commun, et que la suppression N3 nettoie un stockage autonome sans test E2E dédié.
+
+La prochaine preuve ciblée est le parcours N3 depuis l'historique commun : ouverture du bilan, reprise par le bouton commun routé vers `N3Study.resumeSession`, puis suppression avec vérification du nettoyage de `shinkanzen-n3-study-v1`. L'étape 6 reste ouverte ; l'étape 4 reste le bloqueur obligatoire.
