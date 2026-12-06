@@ -1474,6 +1474,99 @@ test("theme-by-theme question reports submit the active question context once", 
 });
 
 
+test("active quiz feedback displays only the translation belonging to its source module", async ({ page }) => {
+  await prepare(page);
+  const cases = [
+    {
+      label: "N3",
+      question: {
+        id: "audit-feedback-n3",
+        _sourceSubject: "n3-grammar",
+        prompt: "N3の日本語問題文",
+        promptTranslations: { fr: "Traduction de phrase N3" },
+        choices: ["正解", "不正解"],
+        answer: 0,
+        grammar: "audit"
+      },
+      expected: "Traduction de phrase N3"
+    },
+    {
+      label: "Kanji translated",
+      question: {
+        id: "audit-feedback-kanji-translated",
+        _sourceSubject: "kanji",
+        prompt: "漢字の問題文",
+        translations: { fr: "Traduction de lecture kanji" },
+        explanations: { fr: "Explication kanji" },
+        choices: ["正解", "不正解"],
+        answer: 0,
+        grammar: "audit"
+      },
+      expected: "Traduction de lecture kanji",
+      explanation: "Explication kanji"
+    },
+    {
+      label: "Kanji missing translation",
+      question: {
+        id: "audit-feedback-kanji-missing",
+        _sourceSubject: "kanji",
+        prompt: "漢字の問題文",
+        meaning: "彼は毎朝駅まで歩いている。",
+        example: "彼は毎朝駅まで歩いている。",
+        choices: ["正解", "不正解"],
+        answer: 0,
+        grammar: "audit"
+      },
+      expected: "La traduction n’est pas disponible dans cette langue.",
+      forbidden: "彼は毎朝駅まで歩いている。"
+    },
+    {
+      label: "Theme grammar",
+      question: {
+        id: "audit-feedback-theme-grammar",
+        _sourceSubject: "theme-betsu-grammar",
+        prompt: "テーマ別の日本語問題文",
+        meaning: "Glose française disponible",
+        choices: ["正解", "不正解"],
+        answer: 0,
+        grammar: "audit"
+      },
+      expected: "La traduction n’est pas disponible dans cette langue.",
+      forbidden: "Glose française disponible",
+      explanation: "Glose française disponible"
+    },
+    {
+      label: "N2 extra",
+      question: {
+        id: "n2-extra-audit-feedback",
+        _sourceSubject: "grammar",
+        prompt: "追加文法の日本語問題文",
+        translations: { fr: "Traduction N2 supplémentaire" },
+        choices: ["正解", "不正解"],
+        answer: 0,
+        grammar: "audit"
+      },
+      expected: "Traduction N2 supplémentaire"
+    }
+  ];
+
+  for (const item of cases) {
+    await page.evaluate(question => {
+      window.ACTIVE_QUIZ_DATA = { questions: [question] };
+      window.startSession("classic", [0], 1);
+    }, item.question);
+    await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+    await page.locator("#options button").nth(1).click();
+    await expect(page.locator("#feedback")).toBeVisible();
+    const displayed = (await page.locator("#feedback .feedback-translation").textContent()).trim();
+    expect(displayed, item.label + " feedback translation").toBe(item.expected);
+    if (item.forbidden) expect(displayed, item.label + " must not leak unrelated text").not.toContain(item.forbidden);
+    if (item.explanation) {
+      await expect(page.locator("#feedback .feedback-explanation")).toContainText(item.explanation);
+    }
+  }
+});
+
 test("KOToba-01 cross-module translation defects reproduce in the real browser runtime", async ({ page }) => {
   await prepare(page);
   const result = await page.evaluate(() => {
