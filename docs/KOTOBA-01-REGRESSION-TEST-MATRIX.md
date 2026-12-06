@@ -46,3 +46,17 @@ La couverture des réponses et retours localisés est maintenant étendue à N3,
 npm test
 npm run test:visual
 ```
+
+
+## Registre de lacunes — étape 6 (mise à jour après PR #124, 2026-12-06)
+
+La PR #124 est fusionnée : les réponses incorrectes kanji sont vérifiées dans le stockage autonome, leur snapshot est conservé après reload, la session est visible via l'adaptateur de liste commune et son bilan s'ouvre.
+
+La matrice ci-dessus décrit des preuves ciblées ; elle ne certifie pas encore la couverture exhaustive de chaque combinaison banque × feedback × reprise × historique. Pour la prochaine passe, auditer et marquer chaque parcours avec une référence de test précise :
+
+- Feedback : N2 base, N2 supplémentaire, N3, vocabulaire, 漢字 autonome, Boss kanji et chaque catégorie テーマ別 ; vérifier la propriété de la traduction, le corrigé et l'explication après une réponse.
+- Reprise : sessions standard et autonomes de chaque banque, ordre exact, réponses précédentes, prochaine question, langue active et snapshot inchangé.
+- Historique : sauvegarde, ouverture du bilan, suppression et comportement après reload pour chaque format de session.
+- Cas négatifs : traduction manquante, IDs inconnus, mauvais mapping de module et fallback qui ne doit jamais afficher le texte d'une autre question.
+
+**Statut des cases non référencées : non confirmé / à auditer**, et non « test absent » avant recherche dans le code et les suites. Cette liste est un plan d'audit, pas une preuve de couverture ni de défaut.
