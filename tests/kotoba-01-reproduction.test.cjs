@@ -81,14 +81,15 @@ test("KOT-VERIFY-009: generic feedback recognizes the legacy n3-grammar source l
   assert.equal(loadResolver("fr")(question), "Traduction N3 attendue");
 });
 
-test("REPRO KOT-011: Boss kanji feedback treats a Japanese example as a French translation", () => {
+test("KOT-VERIFY-010: Boss kanji feedback never uses a Japanese example as a localized translation", () => {
   const resolve = loadResolver("fr");
   const question = {
     id: "boss-kanji-1",
     _sourceSubject: "kanji",
     meaning: "彼は毎朝駅まで歩いている。"
   };
-  assert.equal(resolve(question), question.meaning);
+  assert.equal(resolve(question), "translationUnavailable");
+  assert.equal(loadResolver("es")({ ...question, translations: { es: "Traducción española verificada" } }), "Traducción española verificada");
 });
 
 test("REPRO KOT-008: generic feedback has no localized translation for theme-betsu grammar", () => {
