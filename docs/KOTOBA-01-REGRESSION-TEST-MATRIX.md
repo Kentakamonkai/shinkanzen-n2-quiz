@@ -156,7 +156,7 @@ Le test E2E N3 passe désormais par la liste commune après reload : il ouvre le
 
 
 
-## Mise à jour — PR #151 : feedback vocabulaire テーマ別
+## Mise à jour — PR #155 : feedback vocabulaire テーマ別
 
 - Le feedback autonome affiche le sens français de l'entrée vocabulaire dans une zone de définition dédiée, pas dans la zone de traduction de phrase.
 - Après reprise via l'historique commun, le moteur reconnaît `theme-betsu-vocab` comme une question de vocabulaire ; en anglais, une définition absente produit un fallback localisé explicite et ne réutilise pas le français.
