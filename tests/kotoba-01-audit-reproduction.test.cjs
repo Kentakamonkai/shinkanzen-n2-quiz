@@ -263,7 +263,7 @@ test("KOT-VERIFY-006 kanji: all 773 rows are inventoried; Step 2 has no translat
   assert.ok(read("kanji-study.js").includes('__studyId="kanji-row-"+i'));
 });
 
-test("KOT-VERIFY-007 theme-betsu: source counts are 109/21/88 and generated prompts omit translations", () => {
+test("KOT-VERIFY-007 inventory: source counts are 109/21/88 and generated prompts omit translations", () => {
   const window = {};
   vm.runInNewContext(read("theme-betsu-data.js"), { window });
   const d = window.THEME_BETSU_DATA;
@@ -274,6 +274,30 @@ test("KOT-VERIFY-007 theme-betsu: source counts are 109/21/88 and generated prom
   assert.ok(!builder.includes("translations:"));
   assert.ok(!builder.includes("promptTranslations:"));
   assert.ok(fn(read("theme-betsu.js"), "check").includes("q.translations[lang()]"));
+});
+
+test("KOT-VERIFY-007 theme-betsu grammar: never substitutes a grammar gloss for a sentence translation", () => {
+  const emptyBank={questions:[]};
+  const ctx = vm.createContext({window:{ACTIVE_QUIZ_DATA:emptyBank},DATA:emptyBank,state:{lang:"fr"},t:k=>k==="translationUnavailable"?"[translation unavailable]":k});
+  const translation = fn(app,"localizedTranslation");
+  const explanation = fn(app,"questionExplanation");
+  vm.runInContext(fn(app,"canonicalQuestionTranslation"),ctx);
+  vm.runInContext(translation,ctx);
+  vm.runInContext(explanation,ctx);
+  ctx.q = {_sourceSubject:"theme-betsu-grammar",prompt:"友だちに教えてもらって、自転車にのれるようになりました。",meaning:"changement d'état : en arriver à",translation:"changement d'état : en arriver à",translations:{fr:"changement d'état : en arriver à"}};
+  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
+  assert.equal(vm.runInContext("questionExplanation(q)",ctx),"changement d'état : en arriver à");
+  ctx.q.promptTranslations={fr:"Grâce à un ami, j'ai appris à faire du vélo."};
+  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"Grâce à un ami, j'ai appris à faire du vélo.");
+
+  const theme = read("theme-betsu.js");
+  ctx.SENTENCE_TRANSLATION_UNAVAILABLE={fr:"Traduction de la phrase indisponible dans cette langue.",en:"Sentence translation is unavailable in this language."};
+  vm.runInContext(fn(theme,"sentenceTranslationForFeedback"),ctx);
+  ctx.themeQuestion = {meaning:"changement d'état : en arriver à",translation:"gloss",translations:{fr:"gloss"}};
+  assert.equal(vm.runInContext("sentenceTranslationForFeedback(themeQuestion,'fr')",ctx),"Traduction de la phrase indisponible dans cette langue.");
+  ctx.themeQuestion.promptTranslations={fr:"Traduction vérifiée à afficher"};
+  assert.equal(vm.runInContext("sentenceTranslationForFeedback(themeQuestion,'fr')",ctx),"Traduction vérifiée à afficher");
+  assert.ok(fn(theme,"check").includes('category==="grammar"?sentenceTranslationForFeedback(q,lang())'));
 });
 
 test("KOT-VERIFY-008 random-all: session restoration uses its original mixed bank and fails closed for legacy saves", () => {

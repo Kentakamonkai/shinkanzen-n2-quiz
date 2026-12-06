@@ -15,6 +15,24 @@ my:{all:"အားလုံးရွေးရန်",format:"လေ့ကျင�
 be:{all:"Выбраць усё",format:"ФАРМАТ СЕСІІ",count:"Колькасць пытанняў",length:"Выберы працягласць практыкавання.",selected:"урокаў выбрана",start:"Пачаць"}
 };
 const E=()=>EXTRA[lang()]||EXTRA.en;
+const SENTENCE_TRANSLATION_UNAVAILABLE={
+fr:"Traduction de la phrase indisponible dans cette langue.",
+en:"Sentence translation is unavailable in this language.",
+vi:"Bản dịch câu hỏi hiện không có trong ngôn ngữ này.",
+"zh-CN":"此语言暂无该句子的翻译。",
+"zh-TW":"此語言目前沒有這個句子的翻譯。",
+ko:"이 언어로 된 문장 번역을 사용할 수 없습니다.",
+es:"La traducción de la frase no está disponible en este idioma.",
+it:"La traduzione della frase non è disponibile in questa lingua.",
+ne:"यस भाषामा वाक्यको अनुवाद उपलब्ध छैन।",
+my:"ဤဘာသာစကားဖြင့် ဝါကျဘာသာပြန် မရရှိနိုင်ပါ။",
+be:"Пераклад сказа на гэтай мове недаступны."
+};
+function sentenceTranslationForFeedback(question,locale){
+const maps=[question?.promptTranslations,question?.sentenceTranslations];
+for(const map of maps){const value=map?.[locale];if(typeof value==="string"&&value.trim())return value;}
+return SENTENCE_TRANSLATION_UNAVAILABLE[locale]||SENTENCE_TRANSLATION_UNAVAILABLE.en;
+}
 const LANG={
 fr:{intro:"Choisis une catégorie, puis un chapitre.",vocab:"新しい言葉 · Vocabulaire",grammar:"使いましょう · Grammaire",kanji:"漢字を練習しましょう · Kanji",vocabNote:"Une phrase à trou par mot : choisis le mot qui convient au contexte.",grammarNote:"Questions construites à partir des exemples disponibles.",kanjiNote:"Écris la lecture en hiragana. A = lecture et écriture ; B = lecture seule.",chapter:"Chapitre",start:"Commencer",back:"Retour",check:"Vérifier",next:"Question suivante",finish:"Terminer",correct:"Correct !",wrong:"Pas tout à fait.",answer:"Réponse attendue",write:"Écris la lecture en hiragana",read:"Choisis la bonne lecture.",meaning:"Choisis le sens correct.",identify:"Choisis le mot correspondant à cette lecture.",grammarPrompt:"Quelle notion grammaticale est illustrée par cette phrase ?",progress:"Question",done:"Exercice terminé",score:"Résultat",retry:"Recommencer",all:"第1～5課",A:"A · Lecture et écriture",B:"B · Lecture seulement",kanjiPrompt:"Écris en hiragana la lecture de ce mot :",empty:"Saisis ta réponse avant de vérifier.",vocabBlankLabel:"Complète avec le bon mot :",grammarBlankLabel:"Choisis l’expression qui complète correctement la phrase :",hint:"Les petites différences de ponctuation et d'espacement ne comptent pas.",pageTitle:"Par thème",chooseCategory:"Choisis une catégorie pour commencer.",vocabCategory:"Vocabulaire",grammarCategory:"Grammaire",kanjiCategory:"Kanji",allChapters:"Tous les chapitres (1–5)"},
 en:{intro:"Choose a category, then a chapter.",vocab:"新しい言葉 · Vocabulary",grammar:"使いましょう · Grammar",kanji:"漢字を練習しましょう · Kanji",vocabNote:"One gap-fill sentence per word: choose the word that fits the context.",grammarNote:"Questions are based on the available examples.",kanjiNote:"Type the reading in hiragana. A = read and write; B = reading only.",chapter:"Chapter",start:"Start",back:"Back",check:"Check",next:"Next question",finish:"Finish",correct:"Correct!",wrong:"Not quite.",answer:"Expected answer",write:"Type the reading in hiragana",read:"Choose the correct reading.",meaning:"Choose the correct meaning.",identify:"Choose the word matching this reading.",grammarPrompt:"Which grammar point is illustrated by this sentence?",progress:"Question",done:"Practice complete",score:"Result",retry:"Try again",all:"第1～5課",A:"A · Reading and writing",B:"B · Reading only",kanjiPrompt:"Type this word's reading in hiragana:",empty:"Enter an answer before checking.",vocabBlankLabel:"Choose the word that completes the sentence:",grammarBlankLabel:"Choose the expression that correctly completes the sentence:",hint:"Minor punctuation and spacing differences are ignored.",pageTitle:"By topic",chooseCategory:"Choose a category to begin.",vocabCategory:"Vocabulary",grammarCategory:"Grammar",kanjiCategory:"Kanji",allChapters:"All chapters (1–5)"},
@@ -227,7 +245,7 @@ function normalize(s){return String(s||"").normalize("NFKC").replace(/[\s、。�
 function check(){if(checked)return;const q=questions[pos];let value="";if(q.type==="text"){value=$("theme-text-answer").value.trim();if(!value){$("theme-feedback").textContent=L().empty;$("theme-feedback").className="feedback";return;}}else{const active=document.querySelector(".theme-option.selected");if(!active)return;value=q.choices[Number(active.dataset.themeOption)];}
 const ok=normalize(value)===normalize(q.answer);if(ok)correct++;checked=true;if(window.themeBetsuBridge?.recordAttempt)window.themeBetsuBridge.recordAttempt(q,"theme-betsu-"+category,ok);if(window.themeBetsuBridge?.awardAnswerXP)window.themeBetsuBridge.awardAnswerXP();
 const bankQuestion=themeBank[pos];if(q.type==="text"){bankQuestion.choices=[q.answer,value,"",""];bankQuestion.answer=0;themeAnswers[pos]=ok?0:1;}else{bankQuestion.choices=q.choices.slice();bankQuestion.answer=q.choices.indexOf(q.answer);themeAnswers[pos]=q.choices.indexOf(value);}
-const inlineCheck=$("theme-inline-check");if(inlineCheck){inlineCheck.disabled=true;inlineCheck.classList.add("hidden");}$("theme-feedback").className="feedback "+(ok?"correct":"incorrect");const localized=typeof q.translations==="object"?(q.translations[lang()]||""):q.translation;
+const inlineCheck=$("theme-inline-check");if(inlineCheck){inlineCheck.disabled=true;inlineCheck.classList.add("hidden");}$("theme-feedback").className="feedback "+(ok?"correct":"incorrect");const localized=category==="grammar"?sentenceTranslationForFeedback(q,lang()):(typeof q.translations==="object"?(q.translations[lang()]||""):q.translation);
 $("theme-feedback").innerHTML="<strong>"+esc((ok?L().correct:L().wrong)+" "+L().answer+" : "+q.answer)+"</strong>"+(localized?"<p class=\"theme-sentence-translation\">"+esc(localized)+"</p>":"");
 if(q.type==="choice")document.querySelectorAll(".theme-option").forEach(b=>{b.disabled=true;if(b.textContent===q.answer)b.classList.add("is-correct");if(b.classList.contains("selected")&&!ok)b.classList.add("is-incorrect");});else{$("theme-text-answer").disabled=true;$("theme-text-answer").classList.toggle("is-incorrect",!ok);$("theme-text-answer").classList.toggle("is-correct",ok);}
 persistThemeSession(false);$("theme-check").classList.add("hidden");$("theme-next").classList.remove("hidden");$("theme-next").textContent=pos===questions.length-1?L().finish:L().next;}

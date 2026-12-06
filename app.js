@@ -2057,9 +2057,8 @@ function localizedTranslation(question,questionIndex){
   if(source==="n3"||source==="n3-grammar"){const prompt=question.promptTranslations?.[state.lang];if(typeof prompt==="string"&&prompt.trim())return prompt;return question.translations?.[state.lang]||question.translation?.[state.lang]||(state.lang==="fr"?question.translation:"")||t("translationUnavailable");}
   if(source==="kanji"){const translated=question.translations?.[state.lang]||question.translation?.[state.lang];return typeof translated==="string"&&translated.trim()?translated:t("translationUnavailable");}
   if(source.startsWith("theme-betsu-")){
-    const translated=question.translations?.[state.lang]||question.translation?.[state.lang]||(state.lang==="fr"?question.translation:"");
-    if(typeof translated==="string"&&translated.trim())return translated;
-    return t("translationUnavailable");
+    const translated=question.promptTranslations?.[state.lang]||question.sentenceTranslations?.[state.lang];
+    return typeof translated==="string"&&translated.trim()?translated:t("translationUnavailable");
   }
   if(String(question?.id||"").startsWith("n2-extra-")){
     const dedicated=question.translations?.[state.lang];
