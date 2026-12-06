@@ -193,3 +193,6 @@ Mettre à jour ce tableau à chaque session. Une étape ne devient « terminée 
 
 
 **Mise à jour étape 3 — audit des identités source (2026-12-06) :** rapport `docs/KOTOBA-01-BANK-IDENTITY-AUDIT.md` ajouté sur `kotoba-01/phase-3-bank-mapping-audit`. Trois banques (N2 supplémentaire, N3, 語彙) ont une piste d'identité stable via `provenance.sourceId`, mais l'égalité exhaustive des ensembles d'IDs et des champs liés reste à tester avant de générer un pont. N2 base utilise `translationIndex` et ne possède pas d'ID legacy équivalent prouvé ; 漢字 utilise un hash de contenu ; テーマ別 contient des questions synthétiques. Aucune table de correspondance ni modification de production n'est ajoutée dans cette passe.
+
+
+**Mise à jour étape 3 — test de correspondance des banques (2026-12-06) :** ajout de `tests/kotoba-bank-identity.test.cjs`. Le test compare exhaustivement les ensembles d'IDs legacy et `provenance.sourceId` des banques 文法N2 supplémentaire (240), 文法N3 (400) et 語彙 (606), puis vérifie pour chaque question le prompt japonais, l'ordre des choix et le texte de la bonne réponse. Résultat en attente de CI sur `kotoba-01/phase-3-bank-mapping-audit`. Les autres banques ne sont pas incluses dans ce pont.
