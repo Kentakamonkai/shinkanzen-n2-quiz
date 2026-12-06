@@ -1614,6 +1614,49 @@ test("Random All keeps its exact mixed bank when a saved session is restored", a
   expect(restored.ids).toEqual(saved.ids);
 });
 
+test("saved session banks restore their exact source snapshots across modules", async ({ page }) => {
+  await prepare(page);
+  const restored = await page.evaluate(() => {
+    const fixtures = {
+      n3: [{ id: "audit-session-n3", _sourceSubject: "n3-grammar" }],
+      kanji: [{ id: "audit-session-kanji", _sourceSubject: "kanji" }],
+      boss: [{ id: "audit-session-boss", _sourceSubject: "grammar" }],
+      theme: [{ id: "audit-session-theme-kanji", _sourceSubject: "theme-betsu-kanji" }],
+      smart: [{ id: "audit-session-smart", _sourceSubject: "grammar" }]
+    };
+    const sessions = [
+      { subjectId: "n3-grammar", n3QuestionBank: fixtures.n3 },
+      { subjectId: "kanji", kanjiQuestionBank: fixtures.kanji },
+      { subjectId: "boss-mix", bossQuestionBank: fixtures.boss },
+      { subjectId: "theme-betsu-kanji", themeQuestionBank: fixtures.theme },
+      { subjectId: "smart-review", smartQuestionBank: fixtures.smart },
+      { subjectId: "vocabulary" }
+    ];
+    const banks = sessions.map(session => window.sessionQuizBank(session));
+    return {
+      n3: banks[0].questions.map(question => question.id),
+      kanji: banks[1].questions.map(question => question.id),
+      boss: banks[2].questions.map(question => question.id),
+      theme: banks[3].questions.map(question => question.id),
+      smart: banks[4].questions.map(question => question.id),
+      vocabularyUsesVocabularyBank: banks[5] === window.VOCABULARY_QUIZ_DATA,
+      randomAllMissing: window.sessionQuizBank({ subjectId: "random-all" }).questions.length,
+      themeMissing: window.sessionQuizBank({ subjectId: "theme-betsu-kanji" }).questions.length
+    };
+  });
+
+  expect(restored).toEqual({
+    n3: ["audit-session-n3"],
+    kanji: ["audit-session-kanji"],
+    boss: ["audit-session-boss"],
+    theme: ["audit-session-theme-kanji"],
+    smart: ["audit-session-smart"],
+    vocabularyUsesVocabularyBank: true,
+    randomAllMissing: 0,
+    themeMissing: 0
+  });
+});
+
 test("Boss mode mixes all three sources and updates the heart counter after a mistake", async ({ page }) => {
   await prepare(page);
   await openTrainingModes(page);
