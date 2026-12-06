@@ -2067,7 +2067,7 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
 });
 
-test("Smart Review unlocks from repeated mistakes and starts a focused bank", async ({ page }) => {
+test("Smart Review unlocks, resumes its exact snapshot and keeps localized feedback", async ({ page }) => {
   await prepare(page);
   const indices = await page.evaluate(() => {
     const questions = window.GRAMMAR_QUIZ_DATA?.questions || [];
@@ -2104,7 +2104,7 @@ test("Smart Review unlocks from repeated mistakes and starts a focused bank", as
     subject: JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]")
       .find(session => session.mode === "smart")?.subjectId
   }));
-  expect(smart.count).toBeGreaterThan(0);
+  expect(smart.count).toBeGreaterThan(1);
   expect(smart.subject).toBe("smart-review");
 
   const firstWrong = await wrongChoiceIndex(page, "smart");
@@ -2124,14 +2124,17 @@ test("Smart Review unlocks from repeated mistakes and starts a focused bank", as
       index: session.index,
       answers: session.answers,
       prompt: question?.prompt,
-      source: question?._sourceSubject
+      source: question?._sourceSubject,
+      definition: window.localizedTranslation(question)
     };
   });
   expect(saved).toBeTruthy();
-  expect(saved.bankKeys.length).toBeGreaterThan(0);
+  expect(saved.bankKeys.length).toBeGreaterThan(1);
+  expect(new Set(saved.bankKeys).size).toBe(saved.bankKeys.length);
   expect(saved.index).toBe(1);
   expect(saved.answers).toEqual({ "0": firstWrong });
   expect(saved.prompt).toBeTruthy();
+  expect(saved.definition).toBeTruthy();
 
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
@@ -2147,6 +2150,8 @@ test("Smart Review unlocks from repeated mistakes and starts a focused bank", as
     const bank = window.ACTIVE_QUIZ_DATA?.questions || [];
     const current = bank[state.order[state.index]];
     return {
+      subject: state.subjectId,
+      mode: state.mode,
       bankKeys: bank.map(item => String(item.id || item._sourceSubject + "|" + item.prompt)),
       order: state.order,
       index: state.index,
@@ -2155,12 +2160,19 @@ test("Smart Review unlocks from repeated mistakes and starts a focused bank", as
       source: current?._sourceSubject
     };
   });
+  expect(restored.subject).toBe("smart-review");
+  expect(restored.mode).toBe("smart");
   expect(restored.bankKeys).toEqual(saved.bankKeys);
   expect(restored.order).toEqual(saved.order);
   expect(restored.index).toBe(saved.index);
   expect(restored.answers).toEqual(saved.answers);
   expect(restored.source).toBe(saved.source);
   expect(restored.prompt).toBe(saved.prompt);
+
+  const secondWrong = await wrongChoiceIndex(page, "smart");
+  await page.locator("#options button").nth(secondWrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(saved.definition);
 });
 
 test("changing language during a session updates quiz controls without restarting", async ({ page }) => {
