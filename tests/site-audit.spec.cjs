@@ -2158,3 +2158,29 @@ test("deleting a kanji session from common history removes its dedicated record"
   )).toBe(false);
   await expect(page.locator('.saved-session:has([data-id="audit-kanji-delete-session"])')).toHaveCount(0);
 });
+
+
+test("N2 base feedback displays the translation mapped to the active question", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-start").click();
+  await expect(page.locator("#screen-n2-world")).toHaveClass(/active/);
+  for (const block of await page.locator("[data-n2-block]").all()) await block.click();
+  await page.locator("#n2-start-test").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+
+  const expected = await page.evaluate(() => {
+    const question = window.ACTIVE_QUIZ_DATA?.questions?.[0];
+    const translations = window.N2_QUESTION_TRANSLATIONS?.fr;
+    if (!question || !Number.isInteger(question.translationIndex) || !translations?.[question.translationIndex]) return null;
+    return {
+      answer: question.answer,
+      translation: translations[question.translationIndex]
+    };
+  });
+  expect(expected, "The active N2 base question must resolve through its explicit translationIndex").not.toBeNull();
+
+  const wrongIndex = expected.answer === 0 ? 1 : 0;
+  await page.locator("#options button").nth(wrongIndex).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(expected.translation);
+});
