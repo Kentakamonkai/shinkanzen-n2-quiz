@@ -2044,10 +2044,11 @@ test("Theme-betsu kanji feedback shows the expected reading without inventing a 
     const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
     const session = sessions.find(item => item.subjectId === "theme-betsu-kanji");
     const question = session?.themeQuestionBank?.[0];
-    if (!question?.answer) throw new Error("Could not resolve the first saved Theme-betsu kanji question");
+    const answer = question?.choices?.[question.answer];
+    if (!answer) throw new Error("Could not resolve the expected reading for the first saved Theme-betsu kanji question");
     return {
       prompt: question.prompt,
-      answer: question.answer,
+      answer,
       translation: question.translation || question.translations?.fr || ""
     };
   });
