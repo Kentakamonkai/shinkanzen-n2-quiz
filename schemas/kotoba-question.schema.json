@@ -209,6 +209,33 @@
       "type": "integer",
       "minimum": 1,
       "maximum": 250
+    },
+    "themeCategory": {
+      "type": "string",
+      "enum": [
+        "vocabulary",
+        "grammar",
+        "kanji"
+      ],
+      "description": "Subcategory for a theme-betsu question."
+    },
+    "grammarName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Grammar point associated with a theme-betsu example."
+    },
+    "form": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Japanese grammar formation note."
+    },
+    "group": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B"
+      ],
+      "description": "Legacy theme-betsu kanji exercise group."
     }
   },
   "$defs": {
