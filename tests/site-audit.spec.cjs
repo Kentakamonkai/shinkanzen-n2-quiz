@@ -2169,8 +2169,9 @@ test("N2 base feedback displays the translation mapped to the active question", 
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
 
   const expected = await page.evaluate(() => {
-    const prompt = document.querySelector("#question-prompt")?.textContent?.trim();
-    const question = window.ACTIVE_QUIZ_DATA?.questions?.find(item => item.prompt?.trim() === prompt);
+    const bank = window.ACTIVE_QUIZ_DATA;
+    const activeIndex = state?.order?.[state.index];
+    const question = Number.isInteger(activeIndex) ? bank?.questions?.[activeIndex] : null;
     const translations = window.N2_QUESTION_TRANSLATIONS?.fr;
     if (!question || !Number.isInteger(question.translationIndex) || !translations?.[question.translationIndex]) return null;
     return {
