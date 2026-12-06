@@ -2136,6 +2136,7 @@ function calculateResults(){
   const storedAnswers=state.answers&&typeof state.answers==="object"?state.answers:{};
   const bank=window.ACTIVE_QUIZ_DATA||DATA;
   const order=Array.isArray(state.order)&&state.order.length?state.order:bank.questions.map((_,index)=>index);
+  const randomAllReport=state.subjectId==="random-all"&&window.randomAllReport?window.randomAllReport.buildReport({questions:bank.questions,order:order,answers:storedAnswers}):null;
   const selectedAt=position=>{
     if(!Object.prototype.hasOwnProperty.call(storedAnswers,String(position)))return null;
     const raw=storedAnswers[position];
@@ -2171,6 +2172,8 @@ function calculateResults(){
       grammar:question.grammar||question.term,
       skipped:selected===-1&&!(state.boss?.expired||[]).includes(position),
       subject:question._sourceSubject||"grammar",
+      randomSubject:randomAllReport?window.randomAllReport.subjectOf(question):null,
+      randomUnit:randomAllReport?window.randomAllReport.unitOf(question,window.randomAllReport.subjectOf(question)):null,
       why:questionExplanation(question),
       translation:localizedTranslation(question,questionIndex)
     });
@@ -2178,14 +2181,70 @@ function calculateResults(){
   const ranked=Object.entries(errors).sort((a,b)=>b[1]-a[1]).map(row=>({id:row[0],count:row[1]}));
   const fifties=Number.isFinite(state.fifties)?state.fifties:Object.keys(state.usedFifty||{}).filter(key=>state.usedFifty[key]).length;
   const subjects=state.mode==="boss"?["grammar","vocabulary","kanji"].map(id=>({id,label:({grammar:progressCopy().grammar,vocabulary:progressCopy().vocabulary,kanji:"漢字"})[id],...(state.boss?.subjects?.[id]||{correct:0,total:0})})):[];
-  return {score:score,accuracy:answered?Math.round(score/answered*100):0,answered:answered,unanswered:order.length-answered,fifties:fifties,chapters:chapters,errors:ranked,missed:missed,subjects:subjects,boss:state.boss||null};
+  return {score:score,accuracy:answered?Math.round(score/answered*100):0,answered:answered,unanswered:order.length-answered,fifties:fifties,chapters:chapters,errors:ranked,missed:missed,subjects:subjects,randomAllReport:randomAllReport,boss:state.boss||null};
 }
+
+const RANDOM_ALL_RESULT_COPY={
+  fr:{chapter:"Chapitre",supplement:"Complément",week:"Semaine",day:"jour",results:"Résultats par matière"},
+  en:{chapter:"Chapter",supplement:"Supplement",week:"Week",day:"day",results:"Results by subject"},
+  vi:{chapter:"Chương",supplement:"Bổ sung",week:"Tuần",day:"ngày",results:"Kết quả theo môn"},
+  "zh-CN":{chapter:"第",supplement:"补充",week:"第",day:"第",results:"按科目查看结果"},
+  "zh-TW":{chapter:"第",supplement:"補充",week:"第",day:"第",results:"按科目查看結果"},
+  ko:{chapter:"챕터",supplement:"보충",week:"주차",day:"일차",results:"과목별 결과"},
+  es:{chapter:"Capítulo",supplement:"Suplemento",week:"Semana",day:"día",results:"Resultados por materia"},
+  it:{chapter:"Capitolo",supplement:"Supplemento",week:"Settimana",day:"giorno",results:"Risultati per materia"},
+  ne:{chapter:"अध्याय",supplement:"पूरक",week:"हप्ता",day:"दिन",results:"विषयअनुसार नतिजा"},
+  my:{chapter:"အခန်း",supplement:"ဖြည့်စွက်",week:"အပတ်",day:"ရက်",results:"ဘာသာရပ်အလိုက် ရလဒ်များ"},
+  be:{chapter:"Раздзел",supplement:"Дадатак",week:"Тыдзень",day:"дзень",results:"Вынікі па прадметах"}
+};
+function randomAllCopy(){return RANDOM_ALL_RESULT_COPY[state.lang]||RANDOM_ALL_RESULT_COPY.en;}
+function randomAllCategoryLabel(category){
+  return ({vocab:"語彙",vocabulary:"語彙",kanji:"漢字",grammar:"文法"})[String(category||"").toLowerCase()]||String(category||"");
+}
+function randomAllUnitLabel(unit){
+  if(!unit)return "";
+  const copy=randomAllCopy();
+  if(unit.type==="chapter")return copy.chapter+" "+unit.value;
+  if(unit.type==="block")return unit.value==="J"?copy.supplement+" J":copy.chapter+" "+unit.value;
+  if(unit.type==="week-day"){
+    if(state.lang==="zh-CN"||state.lang==="zh-TW")return copy.week+unit.week+"周"+(unit.day==null?"":" · "+copy.day+unit.day+"天");
+    return copy.week+" "+unit.week+(unit.day==null?"":" · "+copy.day+" "+unit.day);
+  }
+  if(unit.type==="theme-chapter"){
+    const category=randomAllCategoryLabel(unit.category);
+    const chapter=String(unit.value)==="0"||unit.value==="全課"?"全課":copy.chapter+" "+unit.value;
+    return (category?category+" · ":"")+chapter;
+  }
+  if(unit.type==="step")return "ステップ "+unit.value;
+  return unit.label||"";
+}
+function renderRandomAllChapterStats(report){
+  return report.subjects.filter(subject=>subject.total>0).map(subject=>{
+    const accuracy=subject.answered?Math.round(subject.correct/subject.answered*100):0;
+    const units=subject.units.map(unit=>{
+      const rate=unit.answered?Math.round(unit.correct/unit.answered*100):0;
+      return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(randomAllUnitLabel(unit))+'</strong><span>'+unit.correct+'/'+unit.answered+' · '+rate+'%</span></div><div class="chapter-bar"><i style="width:'+rate+'%"></i></div><small>'+escapeHtml(t("chapterAnswered"))+' '+unit.answered+'/'+unit.total+'</small></div>';
+    }).join("");
+    return '<section class="random-result-subject" data-subject="'+escapeHtml(subject.subject)+'"><div class="random-result-subject-head"><strong>'+escapeHtml(subject.subject)+'</strong><span>'+subject.correct+'/'+subject.answered+' · '+accuracy+'%</span></div>'+units+'</section>';
+  }).join("")||'<p class="success-note">'+escapeHtml(t("noData"))+'</p>';
+}
+function renderRandomAllReview(report){
+  if(!report.reviewPoints.length)return '<p class="success-note">'+escapeHtml(t("noMistakes"))+'</p>';
+  return report.reviewPoints.map(group=>{
+    const items=group.items.map(item=>{
+      const context=group.subject+" · "+randomAllUnitLabel(item.unit);
+      return '<article class="mistake-row"><div><strong>'+escapeHtml(item.label)+'</strong><small class="random-review-context">'+escapeHtml(context)+'</small></div><span class="mistake-count">'+item.count+'×</span></article>';
+    }).join("");
+    return '<section class="random-review-subject" data-subject="'+escapeHtml(group.subject)+'"><h3>'+escapeHtml(group.subject)+'</h3>'+items+'</section>';
+  }).join("");
+}
+
 function renderResult(result){
   const partial=!state.completed;
   const bossSummary=document.getElementById("boss-result-summary");if(bossSummary){bossSummary.classList.toggle("hidden",state.mode!=="boss");if(state.mode==="boss"){const b=state.boss||{};bossSummary.innerHTML="<strong>"+(b.won?appCopy("bossDefeated"):appCopy("battleFinished"))+"</strong><span>"+appCopy("bossLabel")+" : "+Math.max(0,b.hp??70)+"/70 HP</span><span>"+appCopy("heartsLabel")+" : "+(b.hearts??3)+"/3</span><span>"+(b.won?appCopy("bossVictoryReward"):appCopy("bossNoVictoryReward"))+"</span>";}}
   $("result-page-eyebrow").textContent=partial?t("progressReviewEyebrow"):t("finished");
   $("result-page-title").textContent=state.subjectId==="n3-grammar"?(partial?appCopy("n3PartialTitle"):appCopy("n3FinalTitle")):(state.subjectId==="kanji"?appCopy("kanjiResultTitle"):(state.subjectId==="vocabulary"?(partial?(window.VOCABULARY_UI_LABELS?.[state.lang]?.partialResultTitle||"Interim vocabulary results"):(window.VOCABULARY_UI_LABELS?.[state.lang]?.resultTitle||"Vocabulary results")):(state.subjectId==="boss-mix"?(partial?appCopy("bossPartialTitle"):appCopy("bossFinalTitle")):(partial?t("progressReviewTitle"):t("resultTitle")))));
-  const chapterHeading=document.querySelector("#screen-result .result-panel h2");if(chapterHeading&&state.subjectId==="kanji")chapterHeading.textContent=appCopy("kanjiStepResults");else if(chapterHeading&&state.subjectId==="n3-grammar")chapterHeading.textContent=appCopy("n3ChapterResults");else if(chapterHeading&&state.subjectId==="vocabulary")chapterHeading.textContent=window.VOCABULARY_UI_LABELS?.[state.lang]?.resultsByWeek||"Results by week";else if(chapterHeading&&state.subjectId==="boss-mix")chapterHeading.textContent=appCopy("bossSubjectResults");
+  const chapterHeading=document.querySelector("#screen-result .result-panel h2");if(chapterHeading&&state.subjectId==="random-all")chapterHeading.textContent=randomAllCopy().results;else if(chapterHeading&&state.subjectId==="kanji")chapterHeading.textContent=appCopy("kanjiStepResults");else if(chapterHeading&&state.subjectId==="n3-grammar")chapterHeading.textContent=appCopy("n3ChapterResults");else if(chapterHeading&&state.subjectId==="vocabulary")chapterHeading.textContent=window.VOCABULARY_UI_LABELS?.[state.lang]?.resultsByWeek||"Results by week";else if(chapterHeading&&state.subjectId==="boss-mix")chapterHeading.textContent=appCopy("bossSubjectResults");
   if(state.subjectId==="vocabulary")$("result-restart").textContent=(window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].restart)||"Recommencer la session";
   if(state.subjectId==="grammar-n2")$("result-restart").textContent=({fr:"Refaire 25 questions",en:"Retry 25 questions",vi:"Làm lại 25 câu hỏi","zh-CN":"重新答25道题","zh-TW":"重新作答25題",ko:"25문제 다시 풀기",es:"Repetir 25 preguntas",it:"Ripeti 25 domande",ne:"२५ प्रश्न फेरि गर्नुहोस्",my:"မေးခွန်း ၂၅ ခု ပြန်ဖြေပါ",be:"Паўтарыць 25 пытанняў"})[state.lang]||"Retry 25 questions";
   const retryCount=state.order.length||0;
@@ -2214,11 +2273,11 @@ function renderResult(result){
   $("score-progress-fill").style.width=(result.accuracy||0)+"%";
   $("result-continue").classList.toggle("hidden",!partial||state.subjectId==="n3-grammar");
   $("result-restart").classList.toggle("hidden",partial||state.subjectId==="n3-grammar");
-  $("chapter-stats").innerHTML=state.mode==="boss"?(result.subjects||[]).map(row=>{const percent=row.total?Math.round(row.correct/row.total*100):0;return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(row.label)+'</strong><span>'+row.correct+'/'+row.total+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div></div>';}).join(""):result.chapters.map(row=>{
+  $("chapter-stats").innerHTML=state.subjectId==="random-all"&&result.randomAllReport?renderRandomAllChapterStats(result.randomAllReport):(state.mode==="boss"?(result.subjects||[]).map(row=>{const percent=row.total?Math.round(row.correct/row.total*100):0;return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(row.label)+'</strong><span>'+row.correct+'/'+row.total+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div></div>';}).join(""):result.chapters.map(row=>{
     const percent=row.answered?Math.round(row.correct/row.answered*100):0;
     const chapterName=state.subjectId==="n3-grammar"?(row.label||progressCopy().chapter+" "+row.ch):(state.subjectId==="kanji"?"ステップ "+(row.label||row.ch):(state.subjectId==="vocabulary"?progressCopy().week+" "+(row.label||row.ch):t("chapterShort")+" "+(row.label||row.ch)));return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(chapterName)+'</strong><span>'+row.correct+'/'+row.answered+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div><small>'+escapeHtml(t("chapterAnswered"))+' '+row.answered+'/'+row.total+'</small></div>';
-  }).join("");
-  $("mistake-summary").innerHTML=result.errors.length?result.errors.slice(0,8).map(row=>{
+  }).join(""));
+  $("mistake-summary").innerHTML=state.subjectId==="random-all"&&result.randomAllReport?renderRandomAllReview(result.randomAllReport):(result.errors.length?result.errors.slice(0,8).map(row=>{
     if(state.subjectId==="kanji")return '<article class="mistake-row"><div><strong>'+escapeHtml(row.id)+'</strong></div><span class="mistake-count">'+row.count+'×</span></article>';
     if(state.subjectId==="vocabulary"||row.id.startsWith("vocab-")){
       const bank=window.ACTIVE_QUIZ_DATA||window.VOCABULARY_QUIZ_DATA;
@@ -2232,7 +2291,7 @@ function renderResult(result){
     }
     const grammar=getGrammar(row.id)||{},detail=questionExplanation({grammar:row.id});
     return '<article class="mistake-row"><div><strong>'+escapeHtml(grammar.name||row.id)+'</strong><p>'+escapeHtml(detail)+'</p></div><span class="mistake-count">'+row.count+'×</span></article>';
-  }).join(""):'<p class="success-note">'+escapeHtml(t("noMistakes"))+'</p>';
+  }).join(""):'<p class="success-note">'+escapeHtml(t("noMistakes"))+'</p>');
   const missedQuestions=state.mode==="boss"?result.missed.filter(item=>!item.skipped):result.missed;
   const bossReview=result.missed.filter(item=>item.skipped);
   const bossReviewHost=document.getElementById("boss-review-list");if(bossReviewHost){bossReviewHost.classList.toggle("hidden",state.mode!=="boss"||!bossReview.length);bossReviewHost.innerHTML=bossReview.map(item=>'<article class="missed-item"><div class="missed-heading"><span>Q'+item.position+'</span><strong>'+escapeHtml(item.grammar||"漢字")+' · '+escapeHtml(t("reviewMistakes"))+'</strong></div><p class="missed-japanese">'+rubyHtml(item.sentence||item.prompt)+'</p><p><b>'+escapeHtml(t("correctAnswer"))+' :</b> '+escapeHtml(item.correct||"—")+'</p><p>'+escapeHtml(item.why||"")+"</p></article>").join("");}
@@ -2242,7 +2301,8 @@ function renderResult(result){
     const correct=item.correct==null||String(item.correct).trim()===""?t("answerUnavailable"):String(item.correct);
     const why=item.why||questionExplanation({grammar:item.grammar});
     const translation=item.translation||localizedTranslation((window.ACTIVE_QUIZ_DATA||DATA).questions[item.questionIndex],item.questionIndex);
-    return '<article class="missed-item"><div class="missed-heading"><span>Q'+item.position+'</span><strong>'+escapeHtml(grammar.name||item.grammar)+'</strong></div><p class="missed-japanese">'+rubyHtml(item.sentence||item.prompt)+'</p><div class="missed-answers"><p><b>'+escapeHtml(t("wrongAnswer"))+' :</b> '+escapeHtml(wrong)+'</p><p><b>'+escapeHtml(t("correctAnswer"))+' :</b> '+escapeHtml(correct)+'</p></div><div class="missed-explanation"><b>'+escapeHtml(t("whyTitle"))+'</b><p>'+escapeHtml(why)+'</p><b>'+escapeHtml(t("translation"))+'</b><p>'+escapeHtml(translation)+'</p></div></article>';
+    const missedTitle=state.subjectId==="random-all"&&item.randomSubject?item.randomSubject+(item.randomUnit?" · "+randomAllUnitLabel(item.randomUnit):"")+(item.grammar?" · "+item.grammar:""):(grammar.name||item.grammar);
+    return '<article class="missed-item"><div class="missed-heading"><span>Q'+item.position+'</span><strong>'+escapeHtml(missedTitle)+'</strong></div><p class="missed-japanese">'+rubyHtml(item.sentence||item.prompt)+'</p><div class="missed-answers"><p><b>'+escapeHtml(t("wrongAnswer"))+' :</b> '+escapeHtml(wrong)+'</p><p><b>'+escapeHtml(t("correctAnswer"))+' :</b> '+escapeHtml(correct)+'</p></div><div class="missed-explanation"><b>'+escapeHtml(t("whyTitle"))+'</b><p>'+escapeHtml(why)+'</p><b>'+escapeHtml(t("translation"))+'</b><p>'+escapeHtml(translation)+'</p></div></article>';
   }).join(""):'<p class="success-note">'+escapeHtml(t("noMisses"))+'</p>';
 }
 function finish(){

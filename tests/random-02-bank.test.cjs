@@ -30,10 +30,10 @@ function loadRandomAllQuiz() {
     [2, "文型D", "意味D", "形D", ["例文D"]]
   ];
   const themeKanji = [
-    [1, "テーマ漢字A", "よみA", "A"],
-    [1, "テーマ漢字B", "よみB", "A"],
-    [2, "テーマ漢字C", "よみC", "B"],
-    [2, "テーマ漢字D", "よみD", "B"]
+    [1, "テーマ漢字A", "よみA"],
+    [1, "テーマ漢字B", "よみB"],
+    [2, "テーマ漢字C", "よみC"],
+    [2, "テーマ漢字D", "よみD"]
   ];
   const kanjiStudy = [
     { step: 1, number: 1, word: "学習漢字A", reading: "がくしゅうA" },
@@ -88,7 +88,6 @@ test("Theme-by-topic kanji stays under テーマ別 while the study kanji bank s
   assert.equal(themeKanji?._sourceSubject, "theme-betsu-kanji");
   assert.equal(themeKanji?._randomSubject, "テーマ別");
   assert.equal(themeKanji?._randomSubcategory, "漢字");
-  assert.equal(themeKanji?.group, "A");
   assert.equal(studyKanji?._randomSubject, "漢字");
 });
 
