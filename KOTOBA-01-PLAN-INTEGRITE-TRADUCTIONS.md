@@ -257,3 +257,11 @@ Branche \`kotoba-01/phase-3-adapter-contracts\`, basée sur la fusion de la PR #
 Le contrat de session est volontairement non destructif : il construit une vue canonique en mémoire, sans modifier le format localStorage ni réécrire les sessions historiques. Les snapshots absents, indices invalides et mappings manquants échouent de manière sûre. Tests statiques dédiés pour protéger la sérialisation/restauration legacy et vérifier que l'adaptateur n'est pas chargé en production.
 
 Cette livraison ne contient encore aucun mapping réel exhaustif de banque, aucune modification de \`app.js\` / \`index.html\`, aucune migration de progression ou de sessions, et aucune promotion de traduction \`needs_review\`. Les validations CI restent à effectuer.
+
+## Mise à jour phase 3 — validation des adaptateurs sur les six banques (2026-12-06)
+
+Branche kotoba-01/phase-3-adapter-bank-validation, basée sur la fusion PR #111. Le test d'intégration tests/kotoba-adapter-bank-validation.test.cjs exerce l'adaptateur sur les 1 446 QCM des quatre banques standards : N2 base (200, clé explicite translationIndex:N), N2 supplémentaire (240), N3 (400) et 語彙 (606). Chaque question est vérifiée pour son identité, son prompt japonais, l'ordre exact des choix, le corrigé, la conversion aller-retour de chaque choix, l'indépendance à l'ordre de banque et un snapshot de session non muté. Des cas négatifs vérifient les clés inconnues et les écarts de prompt/choix.
+
+Les 773 漢字 sont conservés dans leur contrat flashcard et couverts par la preuve d'identité exacte par signature ; les 240 テーマ別 restent couverts par leurs signatures métier spécialisées (109 vocabulaire, 43 grammaire, 88 kanji). Aucun faux mapping QCM n'est imposé à ces deux formats. Le total contrôlé reste 2 459 IDs canoniques uniques. Les statuts de traduction restent inchangés, aucune validation linguistique n'est présumée et aucun code de production, progression ou session persistée n'est modifié.
+
+Rapport : docs/KOTOBA-01-ADAPTER-BANK-VALIDATION.md. CI à exécuter avant fusion ; runtime canonique toujours non chargé en production.
