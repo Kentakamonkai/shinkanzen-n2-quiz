@@ -1320,7 +1320,7 @@ function startSession(mode="classic",customOrder=null,customSize=null){
   saveSession();renderQuestion();screen("quiz");setMascot("neutral");
 }
 function current(){return (window.ACTIVE_QUIZ_DATA||DATA).questions[state.order[state.index]];}
-function isVocabularyQuestion(question){return !!question&&(question._sourceSubject==="vocabulary"||(/^w[1-3]d[1-6]_/.test(question.id||"")&&Number.isInteger(question.week)));}
+function isVocabularyQuestion(question){return !!question&&(question._sourceSubject==="vocabulary"||question._sourceSubject==="theme-betsu-vocab"||(/^w[1-3]d[1-6]_/.test(question.id||"")&&Number.isInteger(question.week)));}
 function matchGrammars(source){
   const normalized=String(source||"").replace(/[～〜]/g,"").replace(/[（）()]/g,"");
   return DATA.grammar.filter(grammar=>{
@@ -1947,6 +1947,7 @@ const VOCABULARY_HINT_DEFINITIONS = {
 };
 
 function localizedVocabularyDefinition(question){
+  if(question?._sourceSubject==="theme-betsu-vocab"&&state.lang==="fr"&&typeof question.meaning==="string"&&question.meaning.trim())return question.meaning.trim();
   const term=String(question&&question.term||"");
   const aliases=term.split(/[／/｜]/).map(value=>value.trim()).filter(Boolean);
   const entry=(typeof PANDA_VOCAB!=="undefined"&&aliases.map(alias=>PANDA_VOCAB[alias]).find(Boolean))||null;
@@ -2057,6 +2058,7 @@ function localizedTranslation(question,questionIndex){
   const source=String(question&&question._sourceSubject||"");
   if(source==="n3"||source==="n3-grammar"){const prompt=question.promptTranslations?.[state.lang];if(typeof prompt==="string"&&prompt.trim())return prompt;return question.translations?.[state.lang]||question.translation?.[state.lang]||(state.lang==="fr"?question.translation:"")||t("translationUnavailable");}
   if(source==="kanji"){const translated=question.translations?.[state.lang]||question.translation?.[state.lang];return typeof translated==="string"&&translated.trim()?translated:t("translationUnavailable");}
+  if(source==="theme-betsu-vocab")return localizedVocabularyDefinition(question);
   if(source.startsWith("theme-betsu-")){
     const translated=question.promptTranslations?.[state.lang]||question.sentenceTranslations?.[state.lang];
     return typeof translated==="string"&&translated.trim()?translated:t("translationUnavailable");
