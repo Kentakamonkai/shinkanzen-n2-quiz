@@ -2134,6 +2134,74 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
   expect(laterRemaining).not.toBeNull();
   expect(laterRemaining).toBeLessThan(initialRemaining);
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+
+  const firstAnswer = await page.evaluate(() => {
+    const question = window.ACTIVE_QUIZ_DATA.questions[state.order[state.index]];
+    return question.answer;
+  });
+  await page.locator("#options button").nth(firstAnswer).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await page.locator("#next-btn").click();
+
+  const saved = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.mode === "timed");
+    const question = window.GRAMMAR_QUIZ_DATA.questions[session.order[session.index]];
+    return {
+      sessionId: session.sessionId,
+      subject: session.subjectId,
+      mode: session.mode,
+      order: session.order,
+      index: session.index,
+      answers: session.answers,
+      deadline: session.timeDeadline,
+      remainingMs: session.timeDeadline - Date.now(),
+      prompt: question?.prompt
+    };
+  });
+  expect(saved.subject).toBe("grammar-n2");
+  expect(saved.mode).toBe("timed");
+  expect(saved.index).toBe(1);
+  expect(saved.answers).toEqual({ "0": firstAnswer });
+  expect(saved.deadline).toBeGreaterThan(Date.now());
+  expect(saved.prompt).toBeTruthy();
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).toContainText(saved.prompt);
+  await expect(page.locator("#question-count")).toContainText(/\d+:\d{2}/);
+  const restored = await page.evaluate(() => ({
+    subject: state.subjectId,
+    mode: state.mode,
+    order: state.order,
+    index: state.index,
+    answers: { ...state.answers },
+    deadline: state.timeDeadline,
+    remainingMs: state.timeDeadline - Date.now(),
+    prompt: window.ACTIVE_QUIZ_DATA.questions[state.order[state.index]]?.prompt
+  }));
+  expect(restored.subject).toBe(saved.subject);
+  expect(restored.mode).toBe("timed");
+  expect(restored.order).toEqual(saved.order);
+  expect(restored.index).toBe(saved.index);
+  expect(restored.answers).toEqual(saved.answers);
+  expect(restored.deadline).toBe(saved.deadline);
+  expect(restored.remainingMs).toBeLessThan(saved.remainingMs);
+  expect(restored.remainingMs).toBeGreaterThan(0);
+  expect(restored.prompt).toBe(saved.prompt);
+
+  const resumedRemaining = await readRemainingSeconds();
+  await page.waitForTimeout(1_200);
+  const continuedRemaining = await readRemainingSeconds();
+  expect(continuedRemaining).not.toBeNull();
+  expect(continuedRemaining).toBeLessThanOrEqual(resumedRemaining);
 });
 
 test("Smart Review unlocks, resumes its exact snapshot and keeps localized feedback", async ({ page }) => {
