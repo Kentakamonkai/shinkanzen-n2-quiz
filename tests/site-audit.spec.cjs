@@ -1897,7 +1897,7 @@ test("Boss kanji feedback never presents the Japanese example as a translation",
   const wrong = await wrongChoiceIndex(page, "boss");
   await page.locator("#options button").nth(wrong).click();
   const translation = page.locator("#feedback .feedback-translation");
-  await expect(translation).toHaveText("La traduction de cette phrase n'est pas encore disponible dans cette langue.");
+  await expect(translation).toHaveText("La traduction n’est pas disponible dans cette langue.");
   await expect(translation).not.toContainText(fixture.example);
 });
 
