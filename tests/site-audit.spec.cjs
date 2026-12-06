@@ -2566,6 +2566,79 @@ test("Vocabulary saved sessions resume the exact question and localized definiti
   await expect(page.locator("#feedback .feedback-translation")).toHaveText(saved.definition);
 });
 
+test("Theme-betsu vocabulary feedback displays the French definition of the active word", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    const words = new Set(["始める", "心配する", "それでも", "親"]);
+    const fixture = window.THEME_BETSU_DATA.vocabulary.filter(row => words.has(row[1]) && row[0] === 1);
+    if (fixture.length !== 4) throw new Error("The four deterministic Theme-betsu vocabulary fixtures are required");
+    window.THEME_BETSU_DATA.vocabulary = fixture;
+  });
+  await page.locator("#dashboard-theme-betsu").click();
+  await page.locator('[data-theme-cat="vocab"]').click();
+  await page.locator('[data-theme-ch="all"]').click();
+  await page.locator("#theme-selection-start").click();
+  await expect(page.locator("#theme-practice-panel")).toBeVisible();
+
+  const question = await page.evaluate(() => {
+    const session = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]")
+      .find(item => item.subjectId === "theme-betsu-vocab");
+    return session?.themeQuestionBank?.[0] || null;
+  });
+  expect(question?.term).toBeTruthy();
+  expect(question?.meaning).toBeTruthy();
+  expect(Number.isInteger(question?.answer)).toBe(true);
+
+  const wrong = question.answer === 0 ? 1 : 0;
+  await page.locator('#theme-answer-area [data-theme-option="' + wrong + '"]').click();
+  await expect(page.locator("#theme-feedback")).toBeVisible();
+  await expect(page.locator("#theme-feedback .theme-vocabulary-definition")).toHaveText(question.meaning);
+  await expect(page.locator("#theme-feedback .theme-sentence-translation")).toHaveCount(0);
+});
+
+test("Theme-betsu vocabulary resumed in the common quiz shows an explicit English fallback", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#language-select").selectOption("en");
+  await page.evaluate(() => {
+    const ok = window.themeBetsuBridge.save({
+      sessionId: "audit-theme-vocab-history-fallback",
+      createdAt: "2026-12-06T00:00:00.000Z",
+      updatedAt: "2026-12-06T00:01:00.000Z",
+      category: "vocab",
+      chapter: 1,
+      questions: [{
+        id: "audit-theme-vocab-history-q1",
+        term: "始める",
+        meaning: "commencer",
+        prompt: "試験が近いので、今日から毎日漢字の勉強を（　）ことにした。",
+        choices: ["心配する", "始める", "それでも", "親"],
+        answer: 1,
+        kind: "blank",
+        _sourceSubject: "theme-betsu-vocab"
+      }],
+      answers: {},
+      completed: false
+    });
+    if (!ok) throw new Error("Could not save the Theme-betsu vocabulary fixture");
+  });
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="audit-theme-vocab-history-fallback"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).toHaveText("試験が近いので、今日から毎日漢字の勉強を（　）ことにした。");
+
+  await page.locator("#options button").nth(0).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText("No definition is available for this entry.");
+  await expect(page.locator("#feedback .feedback-grammar")).toHaveText("始める");
+  await expect(page.locator("#feedback .feedback-translation")).not.toContainText("commencer");
+});
+
 test("Theme-betsu kanji feedback shows the expected reading without inventing a sentence translation", async ({ page }) => {
   await prepare(page);
   await page.locator("#dashboard-theme-betsu").click();
