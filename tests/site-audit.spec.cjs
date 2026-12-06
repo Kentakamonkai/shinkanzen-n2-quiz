@@ -2047,6 +2047,75 @@ test("Survival mode ends the session after the first incorrect answer", async ({
   await expect(page.locator("#screen-result")).toHaveClass(/active/, { timeout: 5_000 });
 });
 
+test("Survival saved sessions resume the exact question and one-life mode", async ({ page }) => {
+  await prepare(page);
+  await openTrainingModes(page);
+  await page.evaluate(() => startSelectedMode("survival"));
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#survival-life-notice")).toBeVisible();
+
+  const firstAnswer = await page.evaluate(() => {
+    const question = window.ACTIVE_QUIZ_DATA.questions[state.order[state.index]];
+    return question.answer;
+  });
+  await page.locator("#options button").nth(firstAnswer).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await page.locator("#next-btn").click();
+
+  const saved = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.mode === "survival");
+    const bank = window.GRAMMAR_QUIZ_DATA.questions;
+    const question = bank[session.order[session.index]];
+    return session && {
+      sessionId: session.sessionId,
+      subject: session.subjectId,
+      mode: session.mode,
+      order: session.order,
+      index: session.index,
+      answers: session.answers,
+      prompt: question?.prompt
+    };
+  });
+  expect(saved).toBeTruthy();
+  expect(saved.subject).toBe("grammar-n2");
+  expect(saved.mode).toBe("survival");
+  expect(saved.index).toBe(1);
+  expect(saved.answers).toEqual({ "0": firstAnswer });
+  expect(saved.prompt).toBeTruthy();
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#survival-life-notice")).toBeVisible();
+  await expect(page.locator("#question-prompt")).toContainText(saved.prompt);
+  const restored = await page.evaluate(() => ({
+    subject: state.subjectId,
+    mode: state.mode,
+    order: state.order,
+    index: state.index,
+    answers: { ...state.answers },
+    prompt: window.ACTIVE_QUIZ_DATA.questions[state.order[state.index]]?.prompt
+  }));
+  expect(restored.subject).toBe(saved.subject);
+  expect(restored.mode).toBe("survival");
+  expect(restored.order).toEqual(saved.order);
+  expect(restored.index).toBe(saved.index);
+  expect(restored.answers).toEqual(saved.answers);
+  expect(restored.prompt).toBe(saved.prompt);
+
+  const wrong = await wrongChoiceIndex(page, "survival");
+  await page.locator("#options button").nth(wrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#screen-result")).toHaveClass(/active/, { timeout: 5_000 });
+});
+
 test("Time Attack countdown starts and advances while the quiz stays active", async ({ page }) => {
   await prepare(page);
   await openTrainingModes(page);
