@@ -91,7 +91,7 @@ test("N2 extra grammar corrections preserve the target forms and all 11 translat
 
 async function prepareFirstTime(page) {
   await page.addInitScript(() => {
-    localStorage.setItem("shinkanzenN2Language", "fr");
+    if (!localStorage.getItem("shinkanzenN2Language")) localStorage.setItem("shinkanzenN2Language", "fr");
     localStorage.setItem("n2-experience-mode-v1", "personalized");
     if (!sessionStorage.getItem("n2-first-time-setup-seeded")) {
       localStorage.removeItem("n2-player-profile-v1");
