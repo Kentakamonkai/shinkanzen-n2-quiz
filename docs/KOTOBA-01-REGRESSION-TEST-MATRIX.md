@@ -7,7 +7,7 @@
 
 | Parcours | Preuve automatisée |
 |---|---|
-| N2 base et supplémentaire | `n2-localization.test.cjs`, `site-audit.spec.cjs` |
+| N2 base et supplémentaire | `n2-localization.test.cjs`, `site-audit.spec.cjs` ; feedback des 200 questions 文法N2 de base vérifié en navigateur par PR #130, en reliant la traduction au `translationIndex` de la question active |
 | N3 sélection, quiz et feedback | E2E : démarrage, traduction de phrase, règle grammaticale et contexte |
 | Vocabulaire sélection, quiz et feedback | E2E : sélection d'un jour, démarrage et définition localisée dans le feedback |
 | 漢字 sélection et flashcards | E2E : sélection, révélation/saisie, feedback et notation ; tests de maîtrise |
@@ -20,9 +20,10 @@
 | Smart Review | E2E : déblocage par erreurs répétées et lancement d'une banque ciblée ; tests unitaires complémentaires |
 | Changement de langue en cours de session | E2E : contrôles localisés sans redémarrage |
 | Sessions et historique | Tests de reprise, résultats, suppression et adaptateur non destructif ; PR #119 vérifie les snapshots exacts N3, vocabulaire, kanji, Boss, thème別 et Smart Review ; PR #122 vérifie la reprise navigateur N3 autonome avec ordre, réponses antérieures et feedback localisé ; PR #123 vérifie la reprise de session テーマ別 avec snapshot exact et séparation glose/traduction ; PR #124 vérifie la persistance du stockage kanji dédié, son intégration dynamique à la liste commune et l'ouverture du bilan après reload |
-| Propriété de la traduction de feedback | E2E : N3, kanji traduit/non traduit, glose thème別 grammaire et 文法N2 supplémentaire ; aucune source étrangère ne remplace la traduction |
+| Propriété de la traduction de feedback | E2E : N2 base (PR #130), N2 supplémentaire, N3, kanji traduit/non traduit et glose thème別 grammaire ; aucune source étrangère ne remplace la traduction |
 | Boss — feedback kanji | E2E : force une question kanji du mélange Boss et vérifie que l'exemple japonais n'est jamais affiché comme traduction ; le feedback indique l'indisponibilité en français (PR #127) |
 | テーマ別 — feedback kanji | E2E : soumet une réponse incorrecte dans une session テーマ別 kanji et vérifie la lecture attendue dans le feedback, sans élément de traduction de phrase (PR #128) |
+| 文法N2 base — feedback | E2E : vérifie que le feedback utilise la traduction française associée au `translationIndex` de la question de base effectivement affichée, sans confusion avec les questions supplémentaires (PR #130) |
 | Absence de traduction / mauvais fallback | Tests du résolveur canonique et reproductions navigateur cross-module |
 | Identités A/B テーマ別 et statistiques collectives | Tests spécialisés de runtime et de clés collectives |
 
@@ -74,3 +75,11 @@ Les PR #127 et #128 sont fusionnées dans `main` après succès des contrôles `
 - **PR #128** : test navigateur d'une réponse incorrecte dans une session kanji テーマ別 ; vérifie que la lecture attendue est donnée dans le feedback et qu'aucune traduction de phrase n'est affichée.
 
 Ces tests étendent la couverture ciblée du feedback, mais ne constituent pas l'audit exhaustif de toutes les combinaisons banque × feedback × reprise × historique. L'étape 6 reste ouverte.
+
+
+## Mise à jour du registre — PR #129 et #130 (2026-12-06)
+
+- **PR #129** : synchronisation documentaire du registre maître et de la matrice après les tests kanji Boss (#127) et kanji テーマ別 (#128).
+- **PR #130** : test navigateur du feedback des questions 文法N2 de base. Il suit la question réellement affichée, utilise son `translationIndex` explicite et évite de confondre les questions supplémentaires avec les 200 questions de base. Les workflows localization, audit navigateur et quality gate sont tous verts ; 64 tests passent dans l'audit complet.
+
+L'étape 6 reste ouverte : la matrice demeure un inventaire de preuves ciblées, pas une certification exhaustive des combinaisons feedback × banque × reprise × historique. L'étape 4 reste le bloqueur obligatoire de clôture KOToba-01.
