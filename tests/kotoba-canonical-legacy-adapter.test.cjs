@@ -76,8 +76,8 @@ test("mapping creation rejects missing, duplicate or invalid choice identities",
     { ...base, choiceIdsByLegacyIndex: ["a", "b", "c", "missing"] }
   ]), /unknown canonical choice ID/);
   assert.throws(() => adapterApi.createLegacyQuestionAdapter(index, [
-    { ...base, choiceIdsByLegacyIndex: ["a", "b", "d", "c"] }
-  ]), /omits the canonical correct answer/);
+    { ...base, canonicalId: "missing", choiceIdsByLegacyIndex: ["a", "b", "c", "d"] }
+  ]), /Unknown canonical question ID/);
   assert.throws(() => adapterApi.createLegacyQuestionAdapter(index, [
     { ...base, choiceIdsByLegacyIndex: ["a", "b", "c", "d"] },
     { ...base, choiceIdsByLegacyIndex: ["a", "b", "c", "d"] }
