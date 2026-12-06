@@ -28,20 +28,23 @@ test("duplicate audit preserves the known bank-level signals", () => {
   assert.equal(byFile["kotoba-theme-betsu.v1.json"].locales.fr.fields.definition.differentSourcePromptGroups, 21);
 });
 
-test("duplicate audit distinguishes repeated text with the same Japanese source prompt", () => {
+test("duplicate audit distinguishes repeated text with identical and different Japanese source prompts", () => {
   const banks = [[], [], [], [], [], []];
   banks[0] = [
     { id: "a", source: { prompt: "日本語の文" }, translations: { fr: { prompt: "Même phrase" } } },
     { id: "b", source: { prompt: "日本語の文" }, translations: { fr: { prompt: "Même phrase" } } },
-    { id: "c", source: { prompt: "別の日本語" }, translations: { fr: { prompt: "Même phrase" } } }
+    { id: "c", source: { prompt: "別の日本語" }, translations: { fr: { prompt: "Même phrase" } } },
+    { id: "d", source: { prompt: "同じ例文" }, translations: { fr: { prompt: "Autre phrase" } } },
+    { id: "e", source: { prompt: "同じ例文" }, translations: { fr: { prompt: "Autre phrase" } } }
   ];
   const report = auditTranslationDuplicates(banks, ["fr"]);
   const field = report.banks[0].locales.fr.fields.prompt;
-  assert.equal(field.duplicateGroups, 1);
-  assert.equal(field.duplicateRecords, 3);
-  assert.equal(field.sameSourcePromptGroups, 0);
+  assert.equal(field.duplicateGroups, 2);
+  assert.equal(field.duplicateRecords, 5);
+  assert.equal(field.sameSourcePromptGroups, 1);
   assert.equal(field.differentSourcePromptGroups, 1);
   assert.equal(field.examples[0].sourcePromptCount, 2);
+  assert.equal(field.examples[1].sourcePromptCount, 1);
 });
 
 test("duplicate audit normalizes Unicode and whitespace before grouping", () => {
