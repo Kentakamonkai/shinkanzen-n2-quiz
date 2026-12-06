@@ -39,7 +39,7 @@ function assertIdentityAndQuestionIntegrity(label, legacyQuestions, canonicalRec
     assert.equal(canonical.source.prompt, legacy.prompt, label + "/" + id + ": Japanese prompt");
     assert.deepEqual(
       canonical.choices.map(choice => choice.text),
-      legacy.choices,
+      Array.from(legacy.choices),
       label + "/" + id + ": ordered choices"
     );
     const correctChoice = canonical.choices.find(choice => choice.id === canonical.answer.choiceId);
