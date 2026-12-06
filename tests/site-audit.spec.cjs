@@ -2158,3 +2158,44 @@ test("deleting a kanji session from common history removes its dedicated record"
   )).toBe(false);
   await expect(page.locator('.saved-session:has([data-id="audit-kanji-delete-session"])')).toHaveCount(0);
 });
+
+
+test("N2 base feedback displays the translation mapped to the active question", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-start").click();
+  await expect(page.locator("#screen-n2-world")).toHaveClass(/active/);
+  for (const block of await page.locator("[data-n2-block]").all()) await block.click();
+  await page.locator("#n2-start-test").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+
+  const readActiveN2BaseQuestion = () => page.evaluate(() => {
+    const prompt = document.querySelector("#question-prompt");
+    const questionId = prompt?.dataset.questionId || "";
+    const translationIndex = Number(prompt?.dataset.translationIndex);
+    const bank = window.ACTIVE_QUIZ_DATA?.questions || window.GRAMMAR_QUIZ_DATA?.questions || [];
+    const question = (questionId && bank.find(item => String(item.id || "") === questionId))
+      || bank.find(item => item.translationIndex === translationIndex);
+    const translations = window.N2_QUESTION_TRANSLATIONS?.fr;
+    return {
+      answer: question?.answer ?? null,
+      translationIndex,
+      translation: translations?.[translationIndex] ?? null,
+      questionId
+    };
+  });
+
+  let expected = await readActiveN2BaseQuestion();
+  for (let attempt = 0; expected.translationIndex < 0 && attempt < 25; attempt++) {
+    expect(Number.isInteger(expected.answer), `Could not resolve active N2 question: ${JSON.stringify(expected)}`).toBe(true);
+    await page.locator("#options button").nth(expected.answer).click();
+    await page.locator("#next-btn").click();
+    expected = await readActiveN2BaseQuestion();
+  }
+  expect(expected.translation, `Could not reach a base N2 question: ${JSON.stringify(expected)}`).toBeTruthy();
+  expect(Number.isInteger(expected.answer)).toBe(true);
+
+  const wrongIndex = expected.answer === 0 ? 1 : 0;
+  await page.locator("#options button").nth(wrongIndex).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(expected.translation);
+});
