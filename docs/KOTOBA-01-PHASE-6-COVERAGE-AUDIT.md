@@ -32,7 +32,7 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 | Session commune classique N2 (fixture générique) | **Vérifié** par le test des actions communes | **Vérifié** par le même test | **Vérifié** par le même test |
 | 文法N2 base | **Partiel** — action générique testée sur fixture N2, pas sur un résultat complet propre à la banque | **Vérifié** — PR #133, ordre, réponse et feedback | **Partiel** — chemin commun générique testé, pas une fixture de session N2 base dédiée |
 | 文法N2 supplémentaire | **Partiel** — couvert seulement par le test générique commun | **Non confirmé** — pas de reprise ciblée retrouvée | **Partiel** — chemin commun générique seulement |
-| 文法N3 autonome + pont commun | **Non confirmé** — pas de test UI ciblé du bouton bilan après import dans l'historique commun | **Partiel** — PR #122 vérifie la reprise N3 via `N3Study.resumeSession()`, mais pas le clic sur l'action commune `resume` | **Non confirmé** — la suppression commune retire aussi l'enregistrement `shinkanzen-n3-study-v1` dans le code, sans preuve E2E dédiée |
+| 文法N3 autonome + pont commun | **Vérifié** — PR #150 ouvre le bilan depuis la liste commune après reload | **Vérifié** — PR #150 utilise le bouton commun `resume`, routé vers `N3Study.resumeSession()`, et vérifie la question restaurée | **Vérifié** — PR #150 vérifie la suppression de la copie commune et du record `shinkanzen-n3-study-v1` |
 | 語彙 / historique commun | **Partiel** — pas de test ciblé du bilan de cette banque | **Vérifié** — PR #135, reprise UI après reload et définition localisée | **Partiel** — action commune générique, sans fixture vocabulaire dédiée |
 | 漢字 / historique dédié `kanji-study-sessions-v1` | **Vérifié** — PR #124 ouvre le bilan après reload | **Non applicable dans l'UI actuelle** — le bouton reprendre n'est volontairement pas rendu pour `subjectId === "kanji"` | **Vérifié** — PR #126 confirme que la suppression commune efface aussi l'enregistrement dédié |
 | テーマ別 / pont commun | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #123 puis matrice actuelle, reprise via la liste commune | **Partiel** — action commune générique, sans vérification dédiée du pont |
@@ -46,9 +46,15 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 
 ## 3. Priorités de la suite
 
-1. Ajouter un E2E N3 qui passe par la liste commune après reload et vérifie les trois actions applicables : bilan, reprise via le bouton commun (routé vers `N3Study.resumeSession`) et suppression avec nettoyage de `shinkanzen-n3-study-v1`.
-2. Ajouter des preuves ciblées pour les cases feedback non confirmées : テーマ別 vocabulaire, Random All multi-source, Boss grammaire/vocabulaire, puis feedback après reprise Survival/Time Attack.
-3. Étendre les actions d'historique (bilan et suppression) aux autres formats de session, en distinguant les stockages communs et autonomes.
-4. Continuer à rechercher les tests génériques pertinents avant de déclarer une case absente.
+1. Ajouter des preuves ciblées pour les cases feedback non confirmées : テーマ別 vocabulaire, Random All multi-source, Boss grammaire/vocabulaire, puis feedback après reprise Survival/Time Attack.
+2. Étendre les actions d'historique (bilan et suppression) aux autres formats de session, en distinguant les stockages communs et autonomes ; N3 est désormais couvert par PR #150.
+3. Continuer à rechercher les tests génériques pertinents avant de déclarer une case absente.
 
 Aucune case non confirmée ne doit être marquée « test absent » sans recherche supplémentaire. L'étape 6 reste ouverte. L'étape 4 reste un bloqueur obligatoire de clôture KOToba-01.
+
+
+## Mise à jour — PR #150 (2026-12-06)
+
+La PR #150 ajoute un parcours Playwright depuis l'historique commun pour une session N3 stockée dans `shinkanzen-n3-study-v1`. Après reload, le test ouvre le bilan, reprend via l'action commune qui délègue à `N3Study.resumeSession()`, vérifie la question non répondue, la réponse précédente et le feedback phrase/règle/contexte de la question restaurée, puis supprime la session et confirme la suppression dans les deux stockages (commun et N3 autonome).
+
+Les trois actions applicables du parcours N3 sont désormais vérifiées. Cela ne clôt pas l'audit historique des autres formats ni l'audit feedback × banque. L'étape 6 reste ouverte et l'étape 4 demeure un bloqueur obligatoire.
