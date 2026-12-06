@@ -42,7 +42,7 @@ test("session serialization keeps the legacy payload and position-keyed answers 
   assert.match(saveSession, /localStorage\.setItem\(SESSIONS_KEY,JSON\.stringify\(sessions/);
   const snapshot = extractFunction(app, "sessionSnapshot");
   assert.match(snapshot, /session\.order/);
-  assert.match(snapshot, /answers\[String\(position\)\]/);
+  assert.match(snapshot, /answers\[position\]/);
   assert.match(snapshot, /questionIndex/);
 });
 

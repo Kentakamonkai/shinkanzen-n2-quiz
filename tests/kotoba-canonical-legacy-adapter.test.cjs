@@ -111,7 +111,7 @@ test("saved session adaptation preserves the saved order and answer-position sem
   ]);
   const questions = [
     { id: "legacy-a", prompt: "質問A（　）。", choices: ["選択肢C", "選択肢A", "選択肢D", "選択肢B"], answer: 0 },
-    { id: "legacy-b", prompt: "質問B（　）。", choices: ["選択肢H", "選択肢F", "選択肢E", "選択肢G"], answer: 3 }
+    { id: "legacy-b", prompt: "質問B（　）。", choices: ["選択肢H", "選択肢F", "選択肢E", "選択肢G"], answer: 1 }
   ];
   const session = {
     sessionId: "saved-session",
