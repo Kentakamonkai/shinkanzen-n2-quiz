@@ -2067,7 +2067,7 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
 });
 
-test("Smart Review unlocks, starts a focused bank and resumes its exact snapshot", async ({ page }) => {
+test("Smart Review unlocks, resumes its exact snapshot and keeps localized feedback", async ({ page }) => {
   await prepare(page);
   const indices = await page.evaluate(() => {
     const questions = window.GRAMMAR_QUIZ_DATA?.questions || [];
@@ -2114,19 +2114,21 @@ test("Smart Review unlocks, starts a focused bank and resumes its exact snapshot
 
   const saved = await page.evaluate(() => {
     const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
-    const session = sessions.find(item => item.subjectId === "smart-review");
-    const bank = session.smartQuestionBank || [];
-    const question = bank[session.order[session.index]];
-    return {
+    const session = sessions.find(item => item.subjectId === "smart-review" && item.mode === "smart");
+    const bank = session?.smartQuestionBank || [];
+    const question = bank[session?.order?.[session?.index]];
+    return session && {
       sessionId: session.sessionId,
-      bankKeys: bank.map(item => String(item.id || item.prompt)),
+      bankKeys: bank.map(item => String(item.id || item._sourceSubject + "|" + item.prompt)),
       order: session.order,
       index: session.index,
       answers: session.answers,
       prompt: question?.prompt,
+      source: question?._sourceSubject,
       definition: window.localizedTranslation(question)
     };
   });
+  expect(saved).toBeTruthy();
   expect(saved.bankKeys.length).toBeGreaterThan(1);
   expect(new Set(saved.bankKeys).size).toBe(saved.bankKeys.length);
   expect(saved.index).toBe(1);
@@ -2146,15 +2148,16 @@ test("Smart Review unlocks, starts a focused bank and resumes its exact snapshot
   await expect(page.locator("#question-prompt")).toContainText(saved.prompt);
   const restored = await page.evaluate(() => {
     const bank = window.ACTIVE_QUIZ_DATA?.questions || [];
-    const question = bank[state.order[state.index]];
+    const current = bank[state.order[state.index]];
     return {
       subject: state.subjectId,
       mode: state.mode,
-      bankKeys: bank.map(item => String(item.id || item.prompt)),
+      bankKeys: bank.map(item => String(item.id || item._sourceSubject + "|" + item.prompt)),
       order: state.order,
       index: state.index,
       answers: { ...state.answers },
-      prompt: question?.prompt
+      prompt: current?.prompt,
+      source: current?._sourceSubject
     };
   });
   expect(restored.subject).toBe("smart-review");
@@ -2163,6 +2166,7 @@ test("Smart Review unlocks, starts a focused bank and resumes its exact snapshot
   expect(restored.order).toEqual(saved.order);
   expect(restored.index).toBe(saved.index);
   expect(restored.answers).toEqual(saved.answers);
+  expect(restored.source).toBe(saved.source);
   expect(restored.prompt).toBe(saved.prompt);
 
   const secondWrong = await wrongChoiceIndex(page, "smart");
