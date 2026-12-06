@@ -47,15 +47,17 @@ function loadResolver(lang = "fr") {
   return sandbox.localizedTranslation;
 }
 
-test("REPRO KOT-009: a saved random-all session is reconstructed from the N2 bank", () => {
+test("REPRO KOT-009: random-all sessions restore their exact saved mixed bank and reject legacy saves without one", () => {
   const n2 = { questions: [{ id: "n2-only" }] };
   const mixed = { questions: [{ id: "mix-n3" }, { id: "mix-kanji" }], _randomAll: true };
-  const sandbox = { window: { GRAMMAR_QUIZ_DATA: n2 }, DATA: n2, BOSS_QUIZ_DATA: { questions: [] } };
+  const sandbox = { window: { GRAMMAR_QUIZ_DATA: n2 }, DATA: n2, BOSS_QUIZ_DATA: { questions: [] }, mixed };
   vm.runInNewContext(extractFunction("sessionQuizBank"), sandbox);
-  const restored = sandbox.sessionQuizBank({ subjectId: "random-all", order: [0, 1], answers: { 0: 0 } });
-  assert.equal(mixed.questions.length, 2);
-  assert.strictEqual(restored, n2);
-  assert.notStrictEqual(restored, mixed);
+  const restored = sandbox.sessionQuizBank({ subjectId: "random-all", randomAllQuestionBank: mixed.questions });
+  assert.deepEqual(Array.from(restored.questions, q => q.id), ["mix-n3", "mix-kanji"]);
+  assert.equal(restored._randomAll, true);
+  assert.notStrictEqual(restored, n2);
+  const legacy = sandbox.sessionQuizBank({ subjectId: "random-all", order: [0, 1], answers: { 0: 0 } });
+  assert.deepEqual(Array.from(legacy.questions), []);
 });
 
 test("REPRO KOT-010: generic feedback ignores the N3 promptTranslations field", () => {
@@ -100,13 +102,12 @@ test("REPRO KOT-008: generic feedback has no localized translation for theme-bet
   assert.equal(resolve(question), "translationUnavailable");
 });
 
-test("random-all session creation does not persist its mixed bank", () => {
+test("random-all session creation persists a snapshot of its mixed bank", () => {
   const start = app.indexOf("function startSession(");
   const end = app.indexOf("\nfunction ", start + 20);
   const body = app.slice(start, end);
   assert.match(body, /const isRandomAll=!!bank\._randomAll/);
-  assert.doesNotMatch(body, /randomAllQuestionBank\s*:/);
-  assert.doesNotMatch(body, /randomAllQuestionBank\s*=/);
+  assert.match(body, /randomAllQuestionBank:isRandomAll\?bank\.questions\.slice\(\):null/);
 });
 
 

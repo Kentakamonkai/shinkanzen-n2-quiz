@@ -1541,9 +1541,9 @@ test("KOToba-01 cross-module translation defects reproduce in the real browser r
   });
 
   expect(result.savedSubject).toBe("random-all");
-  expect(result.savedMixedBank).toBe(false);
-  expect(result.restoredIsN2).toBe(true);
-  expect(result.restoredQuestionIds).not.toEqual(result.expectedMixedIds);
+  expect(result.savedMixedBank).toBe(true);
+  expect(result.restoredIsN2).toBe(false);
+  expect(result.restoredQuestionIds).toEqual(result.expectedMixedIds);
   expect(result.n3Translation).toBe("La traduction n’est pas disponible dans cette langue.");
   expect(result.bossTranslation).toBe("彼は毎朝駅まで歩いている。");
   expect(result.themeTranslation).toBe("La traduction n’est pas disponible dans cette langue.");

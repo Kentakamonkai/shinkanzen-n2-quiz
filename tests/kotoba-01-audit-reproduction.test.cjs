@@ -276,18 +276,27 @@ test("KOT-VERIFY-007 theme-betsu: source counts are 109/21/88 and generated prom
   assert.ok(fn(read("theme-betsu.js"), "check").includes("q.translations[lang()]"));
 });
 
-test("KOT-VERIFY-008 random-all: session reconstruction returns N2 bank instead of mixed bank", () => {
+test("KOT-VERIFY-008 random-all: session restoration uses its original mixed bank and fails closed for legacy saves", () => {
   const n2 = { questions: [{id:"n2-original-0"}] };
-  const mixed = { questions: [{id:"mix-n3-0"}], _randomAll:true };
+  const mixed = { questions: [{id:"mix-n3-0",_sourceSubject:"n3"}], _randomAll:true };
   const ctx = vm.createContext({window:{GRAMMAR_QUIZ_DATA:n2},DATA:n2});
+  ctx.mixedBank = mixed;
   vm.runInNewContext(fn(app, "sessionQuizBank"), ctx);
-  const got = vm.runInContext("sessionQuizBank({subjectId:'random-all',order:[0],answers:{0:0}})", ctx);
-  assert.equal(got.questions[0].id, "n2-original-0");
-  assert.notEqual(got.questions[0].id, mixed.questions[0].id);
+  const restored = vm.runInContext("sessionQuizBank({subjectId:'random-all',randomAllQuestionBank:mixedBank.questions})", ctx);
+  assert.equal(restored.questions[0].id, "mix-n3-0");
+  assert.equal(restored._randomAll, true);
+  const legacy = vm.runInContext("sessionQuizBank({subjectId:'random-all',order:[0],answers:{0:0}})", ctx);
+  assert.deepEqual(Array.from(legacy.questions), []);
+  assert.equal(legacy._randomAll, true);
   const start = fn(app, "startSession");
-  assert.ok(start.includes('subjectId:isRandomAll?"random-all"'));
-  assert.ok(!start.includes("randomAllQuestionBank"));
+  assert.ok(start.includes("randomAllQuestionBank:isRandomAll?bank.questions.slice():null"));
+  for (const name of ["resumeSession","viewSessionResults"]) {
+    const body=fn(app,name);
+    assert.ok(body.includes('session.subjectId==="random-all"&&!restoredBank.questions.length'), name+" must fail closed");
+  }
   for (const name of ["resumeSession","viewSessionResults","initializeQuestionHistory"]) assert.ok(fn(app,name).includes("sessionQuizBank(session)"), name);
+  const snapshot=fn(app,"sessionSnapshot");
+  assert.ok(snapshot.includes('session.subjectId==="random-all"&&(!Array.isArray(session.randomAllQuestionBank)'));
 });
 
 test("KOT-VERIFY-009 generic feedback: N3 promptTranslations are ignored for random-all and legacy n3-grammar", () => {
@@ -323,7 +332,9 @@ test("KOT-VERIFY-010 Boss kanji: Japanese example is returned as French translat
   assert.ok(fn(app,"startSelectedMode").includes("meaning:row.example"));
 });
 
-test("KOT-VERIFY-011 Smart Review consumes the same faulty random-all reconstruction path", () => {
+test("KOT-VERIFY-011 Smart Review and random-all session reconstruction use explicit question-bank snapshots", () => {
   assert.ok(fn(app,"createSmartReviewBank").includes("sessionQuizBank(session)"));
-  assert.ok(!fn(app,"sessionQuizBank").includes('subjectId==="random-all"'));
+  assert.ok(fn(app,"sessionQuizBank").includes('session.subjectId==="random-all"'));
+  assert.ok(fn(app,"sessionQuizBank").includes("session.randomAllQuestionBank"));
+  assert.ok(fn(app,"startSession").includes("smartQuestionBank:isSmartReview?bank.questions:null"));
 });
