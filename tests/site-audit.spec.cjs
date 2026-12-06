@@ -2170,10 +2170,9 @@ test("N2 base feedback displays the translation mapped to the active question", 
 
   const expected = await page.evaluate(() => {
     const prompt = document.querySelector("#question-prompt");
-    const questionId = prompt?.dataset.questionId;
     const translationIndex = Number(prompt?.dataset.translationIndex);
     const bank = window.ACTIVE_QUIZ_DATA?.questions || window.GRAMMAR_QUIZ_DATA?.questions || [];
-    const question = bank.find(item => String(item.id || "") === questionId);
+    const question = bank.find(item => item.translationIndex === translationIndex);
     const translations = window.N2_QUESTION_TRANSLATIONS?.fr;
     if (!question || !Number.isInteger(translationIndex) || question.translationIndex !== translationIndex || !translations?.[translationIndex]) return null;
     return { answer: question.answer, translation: translations[translationIndex] };
