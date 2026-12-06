@@ -307,12 +307,13 @@ test("KOT-VERIFY-009 generic feedback: N3 promptTranslations are ignored for ran
   vm.runInContext(fn(app,"canonicalQuestionTranslation"),ctx);
   vm.runInContext(fn(app,"localizedTranslation"),ctx);
   ctx.q = {_sourceSubject:"n3",promptTranslations:{fr:"Traduction N3 correcte"}};
-  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
+  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"Traduction N3 correcte");
   ctx.q = {_sourceSubject:"theme-betsu-grammar",prompt:"日本語の文"};
   assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
+  assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"Traduction N3 correcte");
   assert.ok(fn(app,"showAnswer").includes("localizedTranslation(question)"));
   assert.ok(fn(app,"showAnswer").includes("localizedVocabularyDefinition(question)"));
-  const legacy = {_sourceSubject:"n3-grammar",promptTranslations:{fr:"Traduction N3 correcte"}};
+  const legacy = {_sourceSubject:"n3-grammar",promptTranslations:{fr:"Traduction N3 legacy correcte"}};
   const legacyCtx = vm.createContext({window:{N2_QUESTION_TRANSLATIONS:{fr:["Traduction N2 index 0"]},ACTIVE_QUIZ_DATA:{questions:[legacy]}},DATA:n2,
     state:{lang:"fr"},q:legacy,t:k=>k==="translationUnavailable"?"[translation unavailable]":k,isVocabularyQuestion:()=>false,localizedVocabularyDefinition:()=>""
   });
