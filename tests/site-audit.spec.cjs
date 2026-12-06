@@ -1870,6 +1870,37 @@ test("Boss mode mixes all three sources and updates the heart counter after a mi
   await expect(page.locator("#boss-hearts")).toHaveText("♥♥♡");
 });
 
+test("Boss kanji feedback never presents the Japanese example as a translation", async ({ page }) => {
+  await prepare(page);
+  await openTrainingModes(page);
+  await page.evaluate(() => startSelectedMode("boss"));
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+
+  const fixture = await page.evaluate(() => {
+    const bank = window.ACTIVE_QUIZ_DATA?.questions || [];
+    const index = bank.findIndex(question => question._sourceSubject === "kanji");
+    if (index < 0) throw new Error("Boss bank does not contain a kanji question");
+    const question = bank[index];
+    state.order = [index];
+    state.index = 0;
+    state.answers = {};
+    renderQuestion();
+    return {
+      source: question._sourceSubject,
+      example: question.example,
+      prompt: question.prompt
+    };
+  });
+  expect(fixture.source).toBe("kanji");
+  expect(fixture.example).toBeTruthy();
+
+  const wrong = await wrongChoiceIndex(page, "boss");
+  await page.locator("#options button").nth(wrong).click();
+  const translation = page.locator("#feedback .feedback-translation");
+  await expect(translation).toHaveText("La traduction de cette phrase n'est pas encore disponible dans cette langue.");
+  await expect(translation).not.toContainText(fixture.example);
+});
+
 test("Survival mode ends the session after the first incorrect answer", async ({ page }) => {
   await prepare(page);
   await openTrainingModes(page);
