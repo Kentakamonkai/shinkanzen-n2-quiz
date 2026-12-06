@@ -1840,6 +1840,34 @@ test("Vocabulary session answers show the localized definition in feedback", asy
   await expect(page.locator("#feedback .feedback-translation")).toHaveText(expectedDefinition);
 });
 
+test("Theme-betsu vocabulary feedback shows the French definition and a localized missing-definition message", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#language-select").selectOption("fr");
+  await page.locator("#dashboard-theme-betsu").click();
+  await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
+  await page.locator('[data-theme-cat="vocab"]').click();
+  await page.locator('[data-theme-ch="all"]').click();
+  await page.locator('[data-theme-size="100"]').click();
+  await page.locator("#theme-selection-start").click();
+  await expect(page.locator("#theme-practice-panel")).toBeVisible();
+
+  await page.locator(".theme-option").first().click();
+  await expect(page.locator("#theme-feedback")).toBeVisible();
+  const frenchDefinition = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.subjectId === "theme-betsu-vocab");
+    return session?.themeQuestionBank?.[0]?.meaning || "";
+  });
+  expect(frenchDefinition).toBeTruthy();
+  await expect(page.locator("#theme-feedback .theme-vocab-definition")).toHaveText(frenchDefinition);
+
+  await page.locator("#language-select").selectOption("en");
+  await page.locator("#theme-next").click();
+  await page.locator(".theme-option").first().click();
+  await expect(page.locator("#theme-feedback .theme-vocab-definition")).toHaveText("Sentence translation is unavailable in this language.");
+  await expect(page.locator("#theme-feedback .theme-vocab-definition")).not.toContainText(frenchDefinition);
+});
+
 test("Theme-betsu kanji practice keeps all 88 A/B entries including historical pairs", async ({ page }) => {
   await prepare(page);
   await page.locator("#dashboard-theme-betsu").click();
