@@ -332,7 +332,9 @@ test("KOT-VERIFY-010 Boss kanji: Japanese example is returned as French translat
   assert.ok(fn(app,"startSelectedMode").includes("meaning:row.example"));
 });
 
-test("KOT-VERIFY-011 Smart Review consumes the same faulty random-all reconstruction path", () => {
+test("KOT-VERIFY-011 Smart Review and random-all session reconstruction use explicit question-bank snapshots", () => {
   assert.ok(fn(app,"createSmartReviewBank").includes("sessionQuizBank(session)"));
-  assert.ok(!fn(app,"sessionQuizBank").includes('subjectId==="random-all"'));
+  assert.ok(fn(app,"sessionQuizBank").includes('session.subjectId==="random-all"'));
+  assert.ok(fn(app,"sessionQuizBank").includes("session.randomAllQuestionBank"));
+  assert.ok(fn(app,"startSession").includes("smartQuestionBank:isSmartReview?bank.questions:null"));
 });
