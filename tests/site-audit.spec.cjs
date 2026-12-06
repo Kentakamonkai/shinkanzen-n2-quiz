@@ -2106,6 +2106,61 @@ test("Smart Review unlocks from repeated mistakes and starts a focused bank", as
   }));
   expect(smart.count).toBeGreaterThan(0);
   expect(smart.subject).toBe("smart-review");
+
+  const firstWrong = await wrongChoiceIndex(page, "smart");
+  await page.locator("#options button").nth(firstWrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await page.locator("#next-btn").click();
+
+  const saved = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.subjectId === "smart-review" && item.mode === "smart");
+    const bank = session?.smartQuestionBank || [];
+    const question = bank[session?.order?.[session?.index]];
+    return session && {
+      sessionId: session.sessionId,
+      bankKeys: bank.map(item => String(item.id || item._sourceSubject + "|" + item.prompt)),
+      order: session.order,
+      index: session.index,
+      answers: session.answers,
+      prompt: question?.prompt,
+      source: question?._sourceSubject
+    };
+  });
+  expect(saved).toBeTruthy();
+  expect(saved.bankKeys.length).toBeGreaterThan(0);
+  expect(saved.index).toBe(1);
+  expect(saved.answers).toEqual({ "0": firstWrong });
+  expect(saved.prompt).toBeTruthy();
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).toContainText(saved.prompt);
+  const restored = await page.evaluate(() => {
+    const bank = window.ACTIVE_QUIZ_DATA?.questions || [];
+    const current = bank[state.order[state.index]];
+    return {
+      bankKeys: bank.map(item => String(item.id || item._sourceSubject + "|" + item.prompt)),
+      order: state.order,
+      index: state.index,
+      answers: { ...state.answers },
+      prompt: current?.prompt,
+      source: current?._sourceSubject
+    };
+  });
+  expect(restored.bankKeys).toEqual(saved.bankKeys);
+  expect(restored.order).toEqual(saved.order);
+  expect(restored.index).toBe(saved.index);
+  expect(restored.answers).toEqual(saved.answers);
+  expect(restored.source).toBe(saved.source);
+  expect(restored.prompt).toBe(saved.prompt);
 });
 
 test("changing language during a session updates quiz controls without restarting", async ({ page }) => {
