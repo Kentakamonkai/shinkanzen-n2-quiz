@@ -450,7 +450,7 @@ test("kanji incorrect answers are saved to focused review", async ({ page }) => 
       }
     }
     localStorage.setItem("kanji-study-progress-v1", JSON.stringify(progress));
-    return { word: chosen.word, reading: chosen.reading };
+    return { word: chosen.word, reading: chosen.reading, example: chosen.example };
   });
   expect(target).not.toBeNull();
   await page.locator("[data-range='0']").click();
@@ -460,6 +460,9 @@ test("kanji incorrect answers are saved to focused review", async ({ page }) => 
   await page.locator("#kanji-reading-input").fill("まちがい");
   await page.locator("#kanji-check-answer").click();
   await expect(page.locator("#kanji-feedback")).toBeVisible();
+  await expect(page.locator("#kanji-feedback .kanji-correct-answer")).toHaveText(target.word);
+  await expect(page.locator("#kanji-feedback small")).toHaveText(target.reading);
+  await expect(page.locator("#kanji-feedback")).not.toContainText(target.example);
   await expect(page.locator("#kanji-next")).toBeVisible();
   await expect(page.locator("#kanji-error-count")).toHaveText("1");
   const persisted = await page.evaluate(() => {
