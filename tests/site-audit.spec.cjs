@@ -1552,3 +1552,181 @@ test("KOToba-01 cross-module translation defects reproduce in the real browser r
   expect(result.legacySource).toBe("n3-grammar");
   expect(result.legacyTranslation).toBe("Traduction N3 attendue");
 });
+
+
+
+async function openTrainingModes(page) {
+  await page.evaluate(() => document.getElementById("dashboard-training").click());
+  await expect(page.locator("#screen-training")).toHaveClass(/active/);
+}
+
+async function wrongChoiceIndex(page, mode) {
+  return page.evaluate(mode => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions
+      .filter(item => item.mode === mode)
+      .sort((a, b) => new Date(b.updatedAt || b.createdAt).getTime() - new Date(a.updatedAt || a.createdAt).getTime())[0];
+    const bank = window.ACTIVE_QUIZ_DATA;
+    const question = session && bank?.questions?.[session.order?.[session.index]];
+    if (!question || !Array.isArray(question.choices) || !Number.isInteger(question.answer)) {
+      throw new Error("Could not resolve the active question for mode " + mode);
+    }
+    return (question.answer + 1) % question.choices.length;
+  }, mode);
+}
+
+test("Random All keeps its exact mixed bank when a saved session is restored", async ({ page }) => {
+  await prepare(page);
+  await page.locator('#random-all-counts [data-random-count="10"]').click();
+  await expect(page.locator('#random-all-counts [data-random-count="10"]')).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#random-all-start").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).not.toBeEmpty();
+
+  const saved = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.subjectId === "random-all");
+    return session && {
+      sessionId: session.sessionId,
+      ids: session.randomAllQuestionBank?.map(question => question.id) || [],
+      sources: [...new Set((session.randomAllQuestionBank || []).map(question => question._sourceSubject))]
+    };
+  });
+  expect(saved).not.toBeNull();
+  expect(saved.ids).toHaveLength(10);
+  expect(new Set(saved.ids).size).toBe(10);
+  expect(saved.sources.length).toBeGreaterThan(1);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+
+  const restored = await page.evaluate(() => ({
+    randomAll: window.ACTIVE_QUIZ_DATA?._randomAll === true,
+    ids: window.ACTIVE_QUIZ_DATA?.questions?.map(question => question.id) || []
+  }));
+  expect(restored.randomAll).toBe(true);
+  expect(restored.ids).toEqual(saved.ids);
+});
+
+test("Boss mode mixes all three sources and updates the heart counter after a mistake", async ({ page }) => {
+  await prepare(page);
+  await openTrainingModes(page);
+  await page.evaluate(() => startSelectedMode("boss"));
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#boss-hud")).toBeVisible();
+  await expect(page.locator("#boss-player-hud")).toBeVisible();
+  await expect(page.locator("#boss-hearts")).toHaveText("♥♥♥");
+
+  const bank = await page.evaluate(() => ({
+    count: window.ACTIVE_QUIZ_DATA?.questions?.length || 0,
+    sources: [...new Set((window.ACTIVE_QUIZ_DATA?.questions || []).map(question => question._sourceSubject))]
+  }));
+  expect(bank.count).toBe(20);
+  expect(bank.sources).toEqual(expect.arrayContaining(["grammar", "vocabulary", "kanji"]));
+
+  const wrong = await wrongChoiceIndex(page, "boss");
+  await page.locator("#options button").nth(wrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#boss-hearts")).toHaveText("♥♥♡");
+});
+
+test("Survival mode ends the session after the first incorrect answer", async ({ page }) => {
+  await prepare(page);
+  await openTrainingModes(page);
+  await page.evaluate(() => startSelectedMode("survival"));
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#survival-life-notice")).toBeVisible();
+
+  const wrong = await wrongChoiceIndex(page, "survival");
+  await page.locator("#options button").nth(wrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#screen-result")).toHaveClass(/active/, { timeout: 5_000 });
+});
+
+test("Time Attack countdown starts and advances while the quiz stays active", async ({ page }) => {
+  await prepare(page);
+  await openTrainingModes(page);
+  await page.evaluate(() => startSelectedMode("timed"));
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect.poll(() => page.locator("#question-count").textContent()).toMatch(/\d+:\d{2}/);
+
+  const readRemainingSeconds = async () => page.locator("#question-count").textContent().then(text => {
+    const match = String(text).match(/(\d+):(\d{2})/);
+    return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+  });
+  const initialRemaining = await readRemainingSeconds();
+  expect(initialRemaining).not.toBeNull();
+  await page.waitForTimeout(1200);
+  const laterRemaining = await readRemainingSeconds();
+  expect(laterRemaining).not.toBeNull();
+  expect(laterRemaining).toBeLessThan(initialRemaining);
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+});
+
+test("Smart Review unlocks from repeated mistakes and starts a focused bank", async ({ page }) => {
+  await prepare(page);
+  const indices = await page.evaluate(() => {
+    const questions = window.GRAMMAR_QUIZ_DATA?.questions || [];
+    const seen = new Set(), selected = [];
+    for (let index = 0; index < questions.length && selected.length < 3; index++) {
+      const question = questions[index];
+      const concept = String(question.grammarName || question.grammar || question.term || question.id);
+      if (question.choices?.length === 4 && Number.isInteger(question.answer) && !seen.has(concept)) {
+        seen.add(concept);
+        selected.push(index);
+      }
+    }
+    return selected;
+  });
+  expect(indices).toHaveLength(3);
+
+  for (const index of [...indices, ...indices]) {
+    await page.evaluate(index => {
+      window.ACTIVE_QUIZ_DATA = window.GRAMMAR_QUIZ_DATA;
+      window.startSession("classic", [index], 1);
+    }, index);
+    const wrong = await wrongChoiceIndex(page, "classic");
+    await page.locator("#options button").nth(wrong).click();
+    await page.locator("#next-btn").click();
+    await expect(page.locator("#screen-result")).toHaveClass(/active/);
+  }
+
+  await openTrainingModes(page);
+  await expect(page.locator('.mode-card[data-mode="smart"]')).toHaveAttribute("aria-disabled", "false");
+  await page.evaluate(() => startSelectedMode("smart"));
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  const smart = await page.evaluate(() => ({
+    count: window.ACTIVE_QUIZ_DATA?.questions?.length || 0,
+    subject: JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]")
+      .find(session => session.mode === "smart")?.subjectId
+  }));
+  expect(smart.count).toBeGreaterThan(0);
+  expect(smart.subject).toBe("smart-review");
+});
+
+test("changing language during a session updates quiz controls without restarting", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    window.ACTIVE_QUIZ_DATA = window.GRAMMAR_QUIZ_DATA;
+    window.startSession("classic", [0, 1], 2);
+  });
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).not.toBeEmpty();
+
+  const frenchPauseLabel = await page.locator("#pause-btn").textContent();
+  await page.evaluate(() => window.setAppLanguage("en"));
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("#pause-btn")).not.toHaveText(frenchPauseLabel);
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+
+  await page.locator("#options button").first().click();
+  await page.locator("#next-btn").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#pause-btn")).not.toHaveText(frenchPauseLabel);
+});
