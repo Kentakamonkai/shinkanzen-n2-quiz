@@ -265,3 +265,9 @@ Branche kotoba-01/phase-3-adapter-bank-validation, basée sur la fusion PR #111.
 Les 773 漢字 sont conservés dans leur contrat flashcard et couverts par la preuve d'identité exacte par signature ; les 240 テーマ別 restent couverts par leurs signatures métier spécialisées (109 vocabulaire, 43 grammaire, 88 kanji). Aucun faux mapping QCM n'est imposé à ces deux formats. Le total contrôlé reste 2 459 IDs canoniques uniques. Les statuts de traduction restent inchangés, aucune validation linguistique n'est présumée et aucun code de production, progression ou session persistée n'est modifié.
 
 Rapport : docs/KOTOBA-01-ADAPTER-BANK-VALIDATION.md. CI à exécuter avant fusion ; runtime canonique toujours non chargé en production.
+
+## Étape 5 — validation permanente des six banques (2026-12-06, PR en cours)
+
+Ajout du validateur exécutable scripts/validate-kotoba-canonical-banks.cjs et de la suite tests/kotoba-permanent-validation.test.cjs. Le contrôle applique le validateur métier existant aux six banques et impose les volumes/types/modules attendus, 2 459 IDs canoniques globalement uniques, la provenance source obligatoire et unique dans chaque banque, ainsi que les 200 clés N2 base explicites translationIndex:0–199. Des tests négatifs protègent les collisions inter-banques, les sources dupliquées, les replis positionnels, les volumes et les types inattendus.
+
+La commande npm test inclut désormais npm run validate:kotoba : cette validation devient un garde-fou CI systématique. Aucun changement aux banques, au runtime, aux sessions, à la progression ou aux traductions ; aucune activation canonique en production.
