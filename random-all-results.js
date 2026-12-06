@@ -45,10 +45,10 @@
   }
 
   function itemLabel(question, subject, unit) {
-    if (subject === "語彙") return unit.label;
+    if (subject === "語彙") return String(first(question.term, question.word, question.grammar, unit.label));
     if (subject === "漢字") return String(first(question.word, question.term, question.kanji, question.prompt, "漢字"));
     if (subject === "テーマ別") return String(first(question.grammarName, question.term, question.word, question.prompt, unit.label));
-    return String(first(question.grammar, question.grammarName, question.term, question.prompt, unit.label));
+    return String(first(question.grammarName, question.grammar, question.term, question.word, question.form, question.prompt, unit.label));
   }
 
   function buildReport(input) {
