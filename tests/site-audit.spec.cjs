@@ -299,6 +299,109 @@ test("N3 saved sessions resume the exact question order and preserve prior answe
   expect(saved.completed).toBe(false);
 });
 
+test("N3 common history opens results, resumes the standalone session and deletes its source record", async ({ page }) => {
+  await prepare(page);
+  const sessionId = "audit-n3-common-history-actions";
+  await page.evaluate(sessionId => {
+    const questions = [
+      {
+        id: "audit-n3-history-q1",
+        block: "1",
+        blocks: ["1"],
+        source: "new",
+        prompt: "履歴から再開するN3の一問目",
+        promptTranslations: { fr: "Traduction N3 historique question 1" },
+        ruleTranslations: { fr: "Règle N3 historique question 1" },
+        contextTranslations: { fr: "Contexte N3 historique question 1" },
+        choices: ["正解", "不正解"],
+        answer: 0,
+        explanation: ""
+      },
+      {
+        id: "audit-n3-history-q2",
+        block: "2",
+        blocks: ["2"],
+        source: "new",
+        prompt: "履歴から再開するN3の二問目",
+        promptTranslations: { fr: "Traduction N3 historique question 2" },
+        ruleTranslations: { fr: "Règle N3 historique question 2" },
+        contextTranslations: { fr: "Contexte N3 historique question 2" },
+        choices: ["正解", "不正解"],
+        answer: 0,
+        explanation: ""
+      }
+    ];
+    localStorage.setItem("shinkanzen-n3-study-v1", JSON.stringify({
+      sessions: [{
+        id: sessionId,
+        startedAt: "2026-12-06T00:00:00.000Z",
+        updatedAt: "2026-12-06T00:01:00.000Z",
+        completedAt: null,
+        completed: false,
+        blocks: ["1", "2"],
+        score: 0,
+        total: 2,
+        errors: 1,
+        questions,
+        answers: { "0": 1 }
+      }],
+      attempts: {}
+    }));
+  }, sessionId);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const detailsCard = page.locator('.saved-session:has([data-id="' + sessionId + '"])');
+  await expect(detailsCard).toBeVisible();
+  await detailsCard.locator("summary").click();
+  await detailsCard.locator('[data-action="view-details"]').click();
+  await expect(page.locator("#screen-result")).toHaveClass(/active/);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const resumeCard = page.locator('.saved-session:has([data-id="' + sessionId + '"])');
+  await expect(resumeCard).toBeVisible();
+  await resumeCard.locator("summary").click();
+  await resumeCard.locator('[data-action="resume"]').click();
+  await expect(page.locator("#screen-n3-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#n3-quiz-progress")).toHaveText("02 / 2");
+  await expect(page.locator("#n3-question-prompt")).toHaveText("履歴から再開するN3の二問目");
+  await page.locator("#n3-question-choices button").first().click();
+  const resumed = await page.evaluate(sessionId => {
+    const history = JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1") || "{}").sessions || [];
+    const record = history.find(item => item.id === sessionId);
+    return {
+      questionIds: record?.questions?.map(question => question.id) || [],
+      answers: record?.answers || {},
+      completed: record?.completed
+    };
+  }, sessionId);
+  expect(resumed.questionIds).toEqual(["audit-n3-history-q1", "audit-n3-history-q2"]);
+  expect(resumed.answers).toEqual({ "0": 1 });
+  expect(resumed.completed).toBe(false);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const deleteCard = page.locator('.saved-session:has([data-id="' + sessionId + '"])');
+  await expect(deleteCard).toBeVisible();
+  await deleteCard.locator("summary").click();
+  page.once("dialog", dialog => dialog.accept());
+  await deleteCard.locator('[data-action="delete"]').click();
+
+  await expect.poll(() => page.evaluate(sessionId => {
+    const common = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const dedicated = JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1") || "{}").sessions || [];
+    return {
+      common: common.some(item => item.sessionId === sessionId),
+      dedicated: dedicated.some(item => item.id === sessionId)
+    };
+  }, sessionId)).toEqual({ common: false, dedicated: false });
+  await expect(page.locator('.saved-session:has([data-id="' + sessionId + '"])')).toHaveCount(0);
+});
+
 test("vocabulary selector renders its days and session controls", async ({ page }) => {
   await prepare(page);
   await page.locator("#dashboard-vocabulary").click();
