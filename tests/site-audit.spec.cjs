@@ -1956,9 +1956,7 @@ test("Boss saved sessions resume the exact mixed bank and heart state", async ({
       answers: session.answers,
       hearts: session.boss?.hearts,
       prompt: current?.prompt,
-      source: current?._sourceSubject,
-      subject: state.subjectId,
-      mode: state.mode
+      source: current?._sourceSubject
     };
   });
   expect(saved.bankKeys).toHaveLength(20);
@@ -2003,14 +2001,6 @@ test("Boss saved sessions resume the exact mixed bank and heart state", async ({
   expect(restored.hearts).toBe(saved.hearts);
   expect(restored.source).toBe(saved.source);
   expect(restored.prompt).toBe(saved.prompt);
-  expect(restored.subject).toBe("smart-review");
-  expect(restored.mode).toBe("smart");
-  expect(saved.definition).toBeTruthy();
-
-  const secondWrong = await wrongChoiceIndex(page, "smart");
-  await page.locator("#options button").nth(secondWrong).click();
-  await expect(page.locator("#feedback")).toBeVisible();
-  await expect(page.locator("#feedback .feedback-translation")).toHaveText(saved.definition);
 });
 
 test("Boss kanji feedback never presents the Japanese example as a translation", async ({ page }) => {
@@ -2114,7 +2104,7 @@ test("Smart Review resumes its exact focused bank and keeps feedback localized",
     subject: JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]")
       .find(session => session.mode === "smart")?.subjectId
   }));
-  expect(smart.count).toBeGreaterThan(0);
+  expect(smart.count).toBeGreaterThan(1);
   expect(smart.subject).toBe("smart-review");
 
   const firstWrong = await wrongChoiceIndex(page, "smart");
@@ -2163,7 +2153,9 @@ test("Smart Review resumes its exact focused bank and keeps feedback localized",
       index: state.index,
       answers: { ...state.answers },
       prompt: current?.prompt,
-      source: current?._sourceSubject
+      source: current?._sourceSubject,
+      subject: state.subjectId,
+      mode: state.mode
     };
   });
   expect(restored.bankKeys).toEqual(saved.bankKeys);
@@ -2172,6 +2164,14 @@ test("Smart Review resumes its exact focused bank and keeps feedback localized",
   expect(restored.answers).toEqual(saved.answers);
   expect(restored.source).toBe(saved.source);
   expect(restored.prompt).toBe(saved.prompt);
+  expect(restored.subject).toBe("smart-review");
+  expect(restored.mode).toBe("smart");
+  expect(saved.definition).toBeTruthy();
+
+  const secondWrong = await wrongChoiceIndex(page, "smart");
+  await page.locator("#options button").nth(secondWrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(saved.definition);
 });
 
 test("changing language during a session updates quiz controls without restarting", async ({ page }) => {
