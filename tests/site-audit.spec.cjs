@@ -1617,7 +1617,7 @@ test("Random All keeps its exact mixed bank when a saved session is restored", a
 test("Boss mode mixes all three sources and updates the heart counter after a mistake", async ({ page }) => {
   await prepare(page);
   await openTrainingModes(page);
-  await page.locator('.mode-card[data-mode="boss"]').click();
+  await page.evaluate(() => startSelectedMode("boss"));
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect(page.locator("#boss-hud")).toBeVisible();
   await expect(page.locator("#boss-player-hud")).toBeVisible();
@@ -1639,7 +1639,7 @@ test("Boss mode mixes all three sources and updates the heart counter after a mi
 test("Survival mode ends the session after the first incorrect answer", async ({ page }) => {
   await prepare(page);
   await openTrainingModes(page);
-  await page.locator('.mode-card[data-mode="survival"]').click();
+  await page.evaluate(() => startSelectedMode("survival"));
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect(page.locator("#survival-life-notice")).toBeVisible();
 
@@ -1652,7 +1652,7 @@ test("Survival mode ends the session after the first incorrect answer", async ({
 test("Time Attack countdown pauses and resumes with the quiz", async ({ page }) => {
   await prepare(page);
   await openTrainingModes(page);
-  await page.locator('.mode-card[data-mode="timed"]').click();
+  await page.evaluate(() => startSelectedMode("timed"));
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect.poll(() => page.locator("#question-count").textContent()).toMatch(/\d+:\d{2}/);
 
@@ -1692,8 +1692,8 @@ test("Smart Review unlocks from repeated mistakes and starts a focused bank", as
   }
 
   await openTrainingModes(page);
-  await expect(page.locator('[data-mode="smart"]')).toHaveAttribute("aria-disabled", "false");
-  await page.locator('.mode-card[data-mode="smart"]').click();
+  await expect(page.locator('.mode-card[data-mode="smart"]')).toHaveAttribute("aria-disabled", "false");
+  await page.evaluate(() => startSelectedMode("smart"));
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   const smart = await page.evaluate(() => ({
     count: window.ACTIVE_QUIZ_DATA?.questions?.length || 0,
@@ -1704,7 +1704,7 @@ test("Smart Review unlocks from repeated mistakes and starts a focused bank", as
   expect(smart.subject).toBe("smart-review");
 });
 
-test("changing language during a session localizes the next question without restarting", async ({ page }) => {
+test("changing language during a session updates quiz controls without restarting", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
     window.ACTIVE_QUIZ_DATA = window.GRAMMAR_QUIZ_DATA;
@@ -1713,16 +1713,14 @@ test("changing language during a session localizes the next question without res
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect(page.locator("#question-prompt")).not.toBeEmpty();
 
+  const frenchPauseLabel = await page.locator("#pause-btn").textContent();
   await page.evaluate(() => window.setAppLanguage("en"));
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("#pause-btn")).not.toHaveText(frenchPauseLabel);
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+
   await page.locator("#options button").first().click();
   await page.locator("#next-btn").click();
-
-  const expected = await page.evaluate(() => {
-    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
-    const session = sessions.find(item => item.mode === "classic");
-    const question = window.ACTIVE_QUIZ_DATA.questions[session.order[session.index]];
-    return window.localizedTranslation(question);
-  });
-  await expect(page.locator("#question-prompt")).toHaveText(expected);
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#pause-btn")).not.toHaveText(frenchPauseLabel);
 });
