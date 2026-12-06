@@ -1734,6 +1734,82 @@ test("saved session banks restore their exact source snapshots across modules", 
   });
 });
 
+test("Theme-betsu saved sessions restore their exact bank and keep glosses out of sentence translation", async ({ page }) => {
+  await prepare(page);
+  const saved = await page.evaluate(() => {
+    const questions = [
+      {
+        id: "audit-theme-resume-q1",
+        prompt: "テーマ別保存済み文法問題",
+        choices: ["誤答の選択肢", "正解の選択肢"],
+        answer: 1,
+        kind: "blank",
+        grammarName: "〜に限って",
+        meaning: "Glose thème-betsu à conserver comme explication",
+        example: "彼に限って、そんなことはしない。",
+        _sourceSubject: "theme-betsu-grammar"
+      },
+      {
+        id: "audit-theme-resume-q2",
+        prompt: "テーマ別保存済み二問目",
+        choices: ["選択肢A", "正解B"],
+        answer: 1,
+        kind: "blank",
+        grammarName: "〜に限って",
+        meaning: "Deuxième glose",
+        _sourceSubject: "theme-betsu-grammar"
+      }
+    ];
+    const ok = window.themeBetsuBridge.save({
+      sessionId: "audit-theme-session-resume",
+      createdAt: "2026-12-06T00:00:00.000Z",
+      updatedAt: "2026-12-06T00:01:00.000Z",
+      category: "grammar",
+      chapter: 2,
+      questions,
+      answers: {},
+      completed: false
+    });
+    const session = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]")
+      .find(item => item.sessionId === "audit-theme-session-resume");
+    return { ok, ids: session?.themeQuestionBank?.map(question => question.id) || [] };
+  });
+  expect(saved.ok).toBe(true);
+  expect(saved.ids).toEqual(["audit-theme-resume-q1", "audit-theme-resume-q2"]);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="audit-theme-session-resume"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).toHaveText("テーマ別保存済み文法問題");
+  await expect(page.locator("#options button")).toHaveCount(2);
+  await expect(page.locator("#options button").nth(0)).toContainText("誤答の選択肢");
+  await expect(page.locator("#options button").nth(1)).toContainText("正解の選択肢");
+
+  await page.locator("#options button").nth(0).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation"))
+    .toHaveText("La traduction n’est pas disponible dans cette langue.");
+  await expect(page.locator("#feedback .feedback-explanation"))
+    .toContainText("Glose thème-betsu à conserver comme explication");
+
+  const persisted = await page.evaluate(() => {
+    const session = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]")
+      .find(item => item.sessionId === "audit-theme-session-resume");
+    return {
+      ids: session.themeQuestionBank.map(question => question.id),
+      answers: session.answers
+    };
+  });
+  expect(persisted.ids).toEqual(["audit-theme-resume-q1", "audit-theme-resume-q2"]);
+  expect(persisted.answers).toEqual({ "0": 0 });
+});
+
 test("Boss mode mixes all three sources and updates the heart counter after a mistake", async ({ page }) => {
   await prepare(page);
   await openTrainingModes(page);
