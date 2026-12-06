@@ -16,7 +16,7 @@ const ALLOWED_FIELDS_BY_BANK = Object.freeze({
 const ALLOWED_TRANSLATION_KEYS = new Set([
   ...CONTENT_FIELDS, "choices", "status", "provenance"
 ]);
-const VERIFIED_TIMESTAMP = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$/;
+const VERIFIED_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/;
 
 function isObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -138,15 +138,15 @@ function validateTranslationPolicy(banks) {
 function main() {
   const report = validateTranslationPolicy(loadCanonicalBanks());
   if (report.errors.length) {
-    process.stderr.write("KOToba translation policy validation failed (" + report.errors.length + " errors):\\n");
-    for (const error of report.errors) process.stderr.write("- " + error + "\\n");
+    process.stderr.write("KOToba translation policy validation failed (" + report.errors.length + " errors):\n");
+    for (const error of report.errors) process.stderr.write("- " + error + "\n");
     process.exitCode = 1;
     return;
   }
   process.stdout.write(
     "KOToba translation policy passed: " + report.totals.translations +
     " translation entries; " + report.totals.needs_review +
-    " needs_review, " + report.totals.verified + " verified.\\n"
+    " needs_review, " + report.totals.verified + " verified.\n"
   );
 }
 
