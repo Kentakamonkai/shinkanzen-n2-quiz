@@ -7,10 +7,10 @@
 
 | Parcours | Preuve automatisée |
 |---|---|
-| N2 base et supplémentaire | `n2-localization.test.cjs`, `site-audit.spec.cjs` ; feedback des 200 questions 文法N2 de base vérifié en navigateur par PR #130, en reliant la traduction au `translationIndex` de la question active |
+| N2 base et supplémentaire | `n2-localization.test.cjs`, `site-audit.spec.cjs` ; feedback des 200 questions 文法N2 de base vérifié par `translationIndex` (PR #130) ; reprise navigateur après reload, ordre, réponse antérieure et feedback de la question restaurée (PR #133) |
 | N3 sélection, quiz et feedback | E2E : démarrage, traduction de phrase, règle grammaticale et contexte |
 | Vocabulaire sélection, quiz et feedback | E2E : sélection d'un jour, démarrage et définition localisée dans le feedback |
-| 漢字 sélection et flashcards | E2E : sélection, révélation/saisie, feedback et notation ; tests de maîtrise |\n| 漢字 autonome — propriété du feedback | À confirmer : le test d'erreur vérifie la visibilité du feedback et la persistance, mais ne vérifie pas encore explicitement le mot et la lecture affichés par rapport à la carte active ; prochaine assertion ciblée |
+| 漢字 sélection et flashcards | E2E : sélection, révélation/saisie, feedback et notation ; tests de maîtrise |\n| 漢字 autonome — propriété du feedback | E2E : après une mauvaise réponse, vérifie le mot et la lecture exacts de la carte active et exclut l'exemple japonais complet du feedback (PR #132) |
 | テーマ別 grammaire | E2E : catégories, chapitres, réponse et indisponibilité localisée de la traduction de phrase |
 | テーマ別 kanji A/B | E2E : 88 questions dans le parcours ; quatre paires historiques A/B conservées |
 | Random All | E2E : banque multi-source, snapshot exact, rechargement et reprise |
@@ -24,6 +24,7 @@
 | Boss — feedback kanji | E2E : force une question kanji du mélange Boss et vérifie que l'exemple japonais n'est jamais affiché comme traduction ; le feedback indique l'indisponibilité en français (PR #127) |
 | テーマ別 — feedback kanji | E2E : soumet une réponse incorrecte dans une session テーマ別 kanji et vérifie la lecture attendue dans le feedback, sans élément de traduction de phrase (PR #128) |
 | 文法N2 base — feedback | E2E : vérifie que le feedback utilise la traduction française associée au `translationIndex` de la question de base effectivement affichée, sans confusion avec les questions supplémentaires (PR #130) |
+| 文法N2 base — reprise | E2E : après reload, reprend sur la question exacte, conserve la réponse antérieure et vérifie la traduction du feedback de la question restaurée (PR #133) |
 | Absence de traduction / mauvais fallback | Tests du résolveur canonique et reproductions navigateur cross-module |
 | Identités A/B テーマ別 et statistiques collectives | Tests spécialisés de runtime et de clés collectives |
 
@@ -41,7 +42,7 @@ La première exécution du parcours kanji テーマ別 n'affichait que 82 questi
 
 ## Limites restantes
 
-La couverture des réponses et retours localisés est maintenant étendue à N2 base et supplémentaire, N3, vocabulaire, kanji Boss et thème別. Le contenu exact du feedback du parcours 漢字 autonome reste à confirmer. Elle ne constitue pas encore la validation exhaustive de tous les parcours de feedback, reprise et historique pour chaque banque. Le registre de l'étape 6 doit continuer à lister les lacunes restantes avant sa clôture.
+La couverture des réponses et retours localisés est maintenant étendue à N2 base et supplémentaire, N3, vocabulaire, kanji Boss et thème別. Le contenu exact du feedback du parcours 漢字 autonome est désormais vérifié par PR #132 ; la reprise navigateur 語彙 après reload reste à confirmer. Elle ne constitue pas encore la validation exhaustive de tous les parcours de feedback, reprise et historique pour chaque banque. Le registre de l'étape 6 doit continuer à lister les lacunes restantes avant sa clôture.
 
 ## Reproduction
 
@@ -88,3 +89,12 @@ L'étape 6 reste ouverte : la matrice demeure un inventaire de preuves ciblées,
 ## Prochaine vérification ciblée — 漢字 autonome
 
 Le test `kanji incorrect answers are saved to focused review` vérifie déjà l'affichage du feedback, le compteur d'erreurs, la persistance de la réponse et la restauration de l'historique. La fonction `reveal()` construit le feedback à partir du mot (ou de la cible dans l'exemple) et de sa lecture. Il manque une assertion E2E qui compare explicitement ces deux valeurs à la carte active et confirme que le feedback ne reprend pas par erreur l'exemple japonais entier. Cette lacune est une absence de preuve ciblée, pas la preuve d'un défaut de production.
+
+
+## Mise à jour du registre — PR #131 à #133 (2026-12-06)
+
+- **PR #131** : registre maître et matrice synchronisés après #129 et #130 ; la prochaine lacune du feedback 漢字 autonome est documentée.
+- **PR #132** : test E2E du mot et de la lecture affichés dans le feedback 漢字 autonome, sans fuite de l'exemple japonais.
+- **PR #133** : test E2E de reprise 文法N2 base après reload, avec ordre, réponse antérieure et traduction du feedback vérifiés.
+
+La couverture reste ciblée et l'étape 6 demeure ouverte. La prochaine case retenue est la reprise 語彙 après reload. L'étape 4 reste un bloqueur obligatoire de clôture.
