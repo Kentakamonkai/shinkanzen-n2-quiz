@@ -1499,6 +1499,63 @@ test("saved session details, resume and delete controls stay functional", async 
   await expect(page.locator("#sessions-list")).toContainText("Aucune session");
 });
 
+test("N2 base saved sessions resume the exact question and its translation", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    const bank = window.GRAMMAR_QUIZ_DATA?.questions || [];
+    const firstIndex = bank.findIndex(question => question.translationIndex === 0);
+    const secondIndex = bank.findIndex(question => question.translationIndex === 1);
+    if (firstIndex < 0 || secondIndex < 0) throw new Error("Two N2 base questions are required");
+    window.ACTIVE_QUIZ_DATA = window.GRAMMAR_QUIZ_DATA;
+    window.startSession("classic", [firstIndex, secondIndex], 2);
+  });
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+
+  const firstWrong = await wrongChoiceIndex(page, "classic");
+  await page.locator("#options button").nth(firstWrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await page.locator("#next-btn").click();
+
+  const saved = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.subjectId === "grammar-n2");
+    const question = window.GRAMMAR_QUIZ_DATA.questions[session.order[session.index]];
+    return {
+      sessionId: session.sessionId,
+      order: session.order,
+      index: session.index,
+      answers: session.answers,
+      prompt: question.prompt,
+      translationIndex: question.translationIndex,
+      translation: window.N2_QUESTION_TRANSLATIONS?.fr?.[question.translationIndex]
+    };
+  });
+  expect(saved.order).toHaveLength(2);
+  expect(saved.index).toBe(1);
+  expect(saved.answers).toEqual({ "0": firstWrong });
+  expect(saved.translationIndex).toBeGreaterThanOrEqual(0);
+  expect(saved.translation).toBeTruthy();
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).toContainText(saved.prompt);
+  await expect(page.locator("#question-prompt")).toHaveAttribute("data-translation-index", String(saved.translationIndex));
+  const restoredAnswers = await page.evaluate(() => ({ ...state.answers }));
+  expect(restoredAnswers).toEqual(saved.answers);
+
+  const secondWrong = await wrongChoiceIndex(page, "classic");
+  await page.locator("#options button").nth(secondWrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(saved.translation);
+});
+
 test("mistake notebook search and subject filters update the visible results", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
