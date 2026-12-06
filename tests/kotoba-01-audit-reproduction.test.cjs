@@ -263,7 +263,7 @@ test("KOT-VERIFY-006 kanji: all 773 rows are inventoried; Step 2 has no translat
   assert.ok(read("kanji-study.js").includes('__studyId="kanji-row-"+i'));
 });
 
-test("KOT-VERIFY-007 theme-betsu: source counts are 109/21/88 and generated prompts omit translations", () => {
+test("KOT-VERIFY-007 inventory: source counts are 109/21/88 and generated prompts omit translations", () => {
   const window = {};
   vm.runInNewContext(read("theme-betsu-data.js"), { window });
   const d = window.THEME_BETSU_DATA;
@@ -290,6 +290,7 @@ test("KOT-VERIFY-007 theme-betsu grammar: never substitutes a grammar gloss for 
   assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"Grâce à un ami, j'ai appris à faire du vélo.");
 
   const theme = read("theme-betsu.js");
+  ctx.SENTENCE_TRANSLATION_UNAVAILABLE={fr:"Traduction de la phrase indisponible dans cette langue.",en:"Sentence translation is unavailable in this language."};
   vm.runInContext(fn(theme,"sentenceTranslationForFeedback"),ctx);
   ctx.themeQuestion = {meaning:"changement d'état : en arriver à",translation:"gloss",translations:{fr:"gloss"}};
   assert.equal(vm.runInContext("sentenceTranslationForFeedback(themeQuestion,'fr')",ctx),"Traduction de la phrase indisponible dans cette langue.");
