@@ -46,11 +46,11 @@ Le runtime historique construit une clé de session avec :
 
 Le champ \`group\` (A/B) n'est pas inclus. Deux entrées kanji de même chapitre, mot et lecture, mais de groupes A et B différents, produisent donc la même clé et sont dédupliquées par le \`Map\` utilisé dans \`begin()\`.
 
-L'audit calcule cette clé historique pour chaque question et expose toutes les collisions. Les tests attendent cinq paires connues :
+L'audit calcule cette clé historique pour chaque question et expose toutes les collisions. Les tests attendent quatre paires connues :
 
 - 第2課 : 宣伝 (A/B) et 景色 (A/B).
 - 第4課 : 小判 (A/B).
-- 第5課 : 誰 (A/B) et 様子 (A/B).
+- 第5課 : 様子 (A/B).
 
 Ces paires sont deux enregistrements canoniques distincts, car leur groupe fait partie de la signature canonique, mais leur clé runtime historique les confond. C'est une anomalie d'identité du runtime à traiter dans une sous-étape ultérieure ; cette PR ne modifie pas le comportement de production.
 
