@@ -3184,3 +3184,142 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
  .question-list-entry{padding:14px}
  .question-list-dialog{padding:18px}
 }
+
+
+/* Player card shortcuts: six distinct, readable feature tiles. */
+#screen-dashboard .player-summary-card{
+  display:grid;
+  grid-template-columns:84px minmax(0,1fr);
+  align-items:center;
+  gap:15px 18px;
+}
+#screen-dashboard .player-card-actions{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  width:100%;
+  min-width:0;
+}
+#screen-dashboard .player-card-actions .profile-detail-btn{
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr) auto;
+  align-items:center;
+  justify-content:initial;
+  gap:11px;
+  min-width:0;
+  min-height:76px;
+  padding:12px 13px;
+  border:1px solid rgba(126,178,255,.24);
+  border-radius:15px;
+  background:linear-gradient(145deg,rgba(30,56,94,.94),rgba(14,30,54,.98));
+  color:#f1f6ff;
+  text-align:left;
+  white-space:normal;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 14px rgba(0,0,0,.13);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+#screen-dashboard .player-card-actions .profile-detail-btn:hover{
+  transform:translateY(-2px);
+  border-color:rgba(142,194,255,.75);
+  background:linear-gradient(145deg,rgba(42,77,127,.98),rgba(19,42,75,.99));
+  box-shadow:0 9px 22px rgba(0,0,0,.2),0 0 17px rgba(72,145,255,.13),inset 0 1px 0 rgba(255,255,255,.12);
+}
+#screen-dashboard .player-shortcut-icon{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid var(--shortcut-border,rgba(132,184,255,.38));
+  border-radius:13px;
+  background:var(--shortcut-bg,linear-gradient(145deg,rgba(67,128,209,.3),rgba(39,76,132,.22)));
+  color:var(--shortcut-color,#a9ceff);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.12);
+}
+#screen-dashboard .player-shortcut-icon svg{
+  display:block;
+  width:25px;
+  height:25px;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#screen-dashboard .player-shortcut-copy{
+  display:grid;
+  gap:4px;
+  min-width:0;
+}
+#screen-dashboard .player-shortcut-label{
+  display:block;
+  color:#f2f6ff;
+  font-size:12px;
+  line-height:1.25;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+#screen-dashboard .player-shortcut-copy small{
+  display:block;
+  color:#a8bbd7;
+  font-size:10px;
+  line-height:1.25;
+  font-weight:500;
+}
+#screen-dashboard .player-card-actions .profile-detail-btn>b{
+  align-self:center;
+  color:#8ebeff;
+  font-size:15px;
+  font-weight:700;
+}
+#screen-dashboard .player-card-actions .player-shortcut-profile{--shortcut-color:#b8d8ff;--shortcut-border:rgba(119,177,255,.48)}
+#screen-dashboard .player-card-actions .player-shortcut-progress{--shortcut-color:#ffe09a;--shortcut-border:rgba(239,192,96,.48);--shortcut-bg:linear-gradient(145deg,rgba(190,137,39,.26),rgba(110,77,27,.2))}
+#screen-dashboard .player-card-actions .player-shortcut-sessions{--shortcut-color:#a8e6d2;--shortcut-border:rgba(103,211,174,.42);--shortcut-bg:linear-gradient(145deg,rgba(35,143,111,.24),rgba(20,83,69,.2))}
+#screen-dashboard .player-card-actions .player-shortcut-lists{--shortcut-color:#d0bdff;--shortcut-border:rgba(174,146,255,.48);--shortcut-bg:linear-gradient(145deg,rgba(115,82,190,.27),rgba(65,47,118,.2))}
+#screen-dashboard .player-card-actions .player-shortcut-countdown{--shortcut-color:#ffcfaa;--shortcut-border:rgba(242,163,111,.46);--shortcut-bg:linear-gradient(145deg,rgba(177,98,54,.26),rgba(105,57,37,.2))}
+#screen-dashboard .player-card-actions .player-shortcut-mistakes{--shortcut-color:#9ce9ee;--shortcut-border:rgba(91,207,215,.46);--shortcut-bg:linear-gradient(145deg,rgba(33,139,151,.27),rgba(19,79,93,.2))}
+#screen-dashboard .player-card-actions .progress-prominent-btn{
+  border-color:rgba(239,192,96,.48)!important;
+  background:linear-gradient(145deg,rgba(75,61,40,.94),rgba(36,34,31,.98))!important;
+  color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 5px 14px rgba(0,0,0,.13);
+}
+#screen-dashboard .player-card-actions .progress-prominent-btn .player-shortcut-label{color:#fff5dd}
+#screen-dashboard .player-card-actions .progress-prominent-btn .player-shortcut-copy small{color:#d5c6a6}
+#screen-dashboard .player-card-actions .mistakes-shortcut-btn{
+  border-color:rgba(91,207,215,.32);
+  background:linear-gradient(145deg,rgba(25,64,79,.96),rgba(13,38,54,.99));
+  color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 14px rgba(0,0,0,.13);
+}
+#screen-dashboard .player-card-actions .mistakes-shortcut-btn .player-shortcut-label{color:#eaffff}
+#screen-dashboard .player-card-actions .mistakes-shortcut-btn .player-shortcut-copy small{color:#a9d5dc}
+#screen-dashboard .player-card-actions .question-lists-shortcut-btn small{
+  position:static;
+  color:#c9baff;
+  font-size:10px;
+  font-weight:700;
+}
+#screen-dashboard .player-card-actions .profile-detail-btn:focus-visible{
+  outline:3px solid #a7ceff;
+  outline-offset:3px;
+}
+@media(max-width:700px){
+  #screen-dashboard .player-summary-card{grid-template-columns:70px minmax(0,1fr);gap:13px;padding:16px}
+  #screen-dashboard .player-card-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #screen-dashboard .player-card-actions .profile-detail-btn{min-height:72px;padding:10px;grid-template-columns:38px minmax(0,1fr) auto;gap:9px}
+  #screen-dashboard .player-shortcut-icon{width:38px;height:38px;border-radius:12px}
+  #screen-dashboard .player-shortcut-icon svg{width:23px;height:23px}
+  #screen-dashboard .player-shortcut-label{font-size:11px}
+  #screen-dashboard .player-shortcut-copy small{font-size:9px}
+}
+@media(max-width:370px){
+  #screen-dashboard .player-card-actions{grid-template-columns:1fr 1fr}
+  #screen-dashboard .player-card-actions .profile-detail-btn{padding:8px;gap:7px;grid-template-columns:34px minmax(0,1fr)}
+  #screen-dashboard .player-card-actions .profile-detail-btn>b{display:none}
+  #screen-dashboard .player-shortcut-icon{width:34px;height:34px}
+  #screen-dashboard .player-shortcut-label{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  #screen-dashboard .player-card-actions .profile-detail-btn{transition:none}
+}

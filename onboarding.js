@@ -298,7 +298,7 @@ function applyOnboardingTranslations(){
  document.querySelectorAll("[data-onboarding]").forEach(el=>{const key=el.dataset.onboarding;if(dict[key])el.textContent=dict[key];});
 
  const setText=(selector,key)=>{const el=document.querySelector(selector);if(el)el.textContent=pageText(key);};
- const setButtonLabel=(id,key)=>{const el=$(id);if(!el)return;const span=el.querySelector("span");if(span)span.textContent=pageText(key);else if(el.firstChild&&el.firstChild.nodeType===3)el.firstChild.nodeValue=pageText(key)+" ";};
+ const setButtonLabel=(id,key)=>{const el=$(id);if(!el)return;const span=el.querySelector(".player-shortcut-label");if(span)span.textContent=pageText(key);else if(el.firstChild&&el.firstChild.nodeType===3)el.firstChild.nodeValue=pageText(key)+" ";};
  setButtonLabel("dashboard-progress-btn","dashboardProgress");setButtonLabel("dashboard-sessions-btn","dashboardSessions");setButtonLabel("dashboard-countdown-btn","dashboardCountdown");
  setText("#screen-training .section-heading .eyebrow","trainingEyebrow");setText(".game-kicker","arcadeKicker");const trainingBack=$("training-back"),sessionsBack=$("sessions-back");if(trainingBack)trainingBack.textContent=tr("back");if(sessionsBack)sessionsBack.textContent=tr("back");
  setText("#screen-progress .section-heading .eyebrow","progressEyebrow");setText("#screen-progress .section-heading .muted","progressIntro");

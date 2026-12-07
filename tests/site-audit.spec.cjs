@@ -3286,3 +3286,31 @@ test("question action controls clearly distinguish saving from reporting", async
     expect(label).toContain("Signaler un problème");
   }
 });
+
+
+test("player card shows six distinct, accessible shortcut icons in a responsive grid", async ({ page }) => {
+  await prepare(page);
+  const ids = [
+    "dashboard-profile-btn",
+    "dashboard-progress-btn",
+    "dashboard-sessions-btn",
+    "dashboard-question-lists-btn",
+    "dashboard-countdown-btn",
+    "dashboard-mistakes-btn"
+  ];
+  const buttons = page.locator("#screen-dashboard .player-card-actions .profile-detail-btn");
+  await expect(buttons).toHaveCount(6);
+  for (const id of ids) {
+    const button = page.locator("#" + id);
+    await expect(button).toBeVisible();
+    await expect(button.locator(".player-shortcut-icon svg")).toHaveAttribute("viewBox", "0 0 32 32");
+    await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
+    await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const desktopColumns = await buttons.first().evaluate(node => getComputedStyle(node.parentElement).gridTemplateColumns.split(" ").length);
+  expect(desktopColumns).toBe(3);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileColumns = await buttons.first().evaluate(node => getComputedStyle(node.parentElement).gridTemplateColumns.split(" ").length);
+  expect(mobileColumns).toBe(2);
+});

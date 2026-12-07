@@ -247,7 +247,7 @@
     if (count) count.textContent = total + " " + text.count;
     const nav = document.getElementById("dashboard-question-lists-btn");
     if (nav) {
-      const span = nav.querySelector("span");
+      const span = nav.querySelector(".player-shortcut-label");
       if (span) span.textContent = text.nav;
     }
     updateActionButtons(localStorage.getItem("shinkanzenN2Language") || document.documentElement.lang || "fr");
