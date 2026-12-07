@@ -2183,6 +2183,52 @@ test("Boss mode mixes all three sources and updates the heart counter after a mi
   await expect(page.locator("#boss-hearts")).toHaveText("♥♥♡");
 });
 
+test("Boss history opens the mixed-session result and deletes the saved record", async ({ page }) => {
+  await prepare(page);
+  await openTrainingModes(page);
+  await page.evaluate(() => startSelectedMode("boss"));
+  const fixture = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.subjectId === "boss-mix");
+    const bank = session?.bossQuestionBank || window.ACTIVE_QUIZ_DATA?.questions || [];
+    const questionIndex = session?.order?.[0];
+    const question = bank[questionIndex];
+    if (!question || !Array.isArray(question.choices) || question.choices.length < 2 || !Number.isInteger(question.answer)) {
+      throw new Error("Could not resolve a real active Boss question from its saved bank");
+    }
+    const wrong = (question.answer + 1) % question.choices.length;
+    const sessionId = "audit-boss-history-details-delete";
+    session.sessionId = sessionId;
+    session.completed = true;
+    session.index = session.order.length;
+    session.answers = { "0": wrong };
+    session.updatedAt = new Date().toISOString();
+    localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify([session]));
+    return { sessionId, prompt: question.prompt, correct: question.choices[question.answer], wrong: question.choices[wrong] };
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="view-details"]').click();
+  await expect(page.locator("#screen-result")).toHaveClass(/active/);
+  
+  await expect(page.locator("#screen-result")).toContainText(fixture.correct);
+  await expect(page.locator("#screen-result")).toContainText(fixture.wrong);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const deletable = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await deletable.locator("summary").click();
+  page.once("dialog", dialog => dialog.accept());
+  await deletable.locator('[data-action="delete"]').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]").length)).toBe(0);
+  await expect(page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])')).toHaveCount(0);
+});
+
 test("Boss saved sessions resume the exact mixed bank and heart state", async ({ page }) => {
   await prepare(page);
   await openTrainingModes(page);
