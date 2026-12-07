@@ -3314,3 +3314,93 @@ test("player card shows six distinct, accessible shortcut icons in a responsive 
   const mobileColumns = await buttons.first().evaluate(node => getComputedStyle(node.parentElement).gridTemplateColumns.split(" ").length);
   expect(mobileColumns).toBe(2);
 });
+
+
+test("N2 extra grammar history opens the exact additional question and deletes its session", async ({ page }) => {
+  await prepare(page);
+  const fixture = await page.evaluate(() => {
+    const bank = window.GRAMMAR_QUIZ_DATA?.questions || [];
+    const index = bank.findIndex(question => String(question.id || "").startsWith("n2-extra-") &&
+      Array.isArray(question.choices) && question.choices.length > 1 && Number.isInteger(question.answer));
+    if (index < 0) throw new Error("N2 extra bank has no usable question");
+    const question = bank[index], wrong = (question.answer + 1) % question.choices.length;
+    const sessionId = "audit-n2-extra-history-details-delete";
+    localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify([{
+      sessionId, subjectId: "grammar-n2", subjectLabel: "文法 N2",
+      createdAt: "2026-12-07T08:00:00.000Z", updatedAt: "2026-12-07T08:05:00.000Z",
+      completed: true, paused: false, mode: "classic", modeLabel: "Classique",
+      order: [index], index: 1, answers: { "0": wrong }, fifties: 0, usedFifty: {}
+    }]));
+    return { sessionId, prompt: question.prompt, correct: question.choices[question.answer], wrong: question.choices[wrong] };
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="view-details"]').click();
+  await expect(page.locator("#screen-result")).toHaveClass(/active/);
+  await expect(page.locator("#screen-result")).toContainText(fixture.prompt);
+  await expect(page.locator("#screen-result")).toContainText(fixture.correct);
+  await expect(page.locator("#screen-result")).toContainText(fixture.wrong);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const deletable = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await deletable.locator("summary").click();
+  page.once("dialog", dialog => dialog.accept());
+  await deletable.locator('[data-action="delete"]').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]").length)).toBe(0);
+  await expect(page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])')).toHaveCount(0);
+});
+
+test("Survival and Time Attack history open their real question results and delete the saved sessions", async ({ page }) => {
+  await prepare(page);
+  const fixtures = await page.evaluate(() => {
+    const bank = window.GRAMMAR_QUIZ_DATA?.questions || [];
+    const index = bank.findIndex(question => Array.isArray(question.choices) && question.choices.length > 1 && Number.isInteger(question.answer));
+    if (index < 0) throw new Error("No usable N2 question for special-mode history fixtures");
+    const question = bank[index], wrong = (question.answer + 1) % question.choices.length;
+    const now = Date.now();
+    const sessions = ["survival", "timed"].map(mode => ({
+      sessionId: "audit-" + mode + "-history-details-delete",
+      subjectId: "grammar-n2", subjectLabel: "文法 N2",
+      createdAt: new Date(now).toISOString(), updatedAt: new Date(now).toISOString(),
+      completed: true, paused: false, mode, modeLabel: mode === "timed" ? "Time Attack" : "Survival",
+      order: [index], index: 1, answers: { "0": wrong }, fifties: 0, usedFifty: {},
+      ...(mode === "timed" ? { timeDeadline: now + 60_000 } : {})
+    }));
+    localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify(sessions));
+    return {
+      sessions: sessions.map(session => ({ sessionId: session.sessionId, mode: session.mode })),
+      prompt: question.prompt, correct: question.choices[question.answer], wrong: question.choices[wrong]
+    };
+  });
+
+  for (const session of fixtures.sessions) {
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+    await page.locator("#dashboard-sessions-btn").click();
+    const card = page.locator('.saved-session:has([data-id="' + session.sessionId + '"])');
+    await expect(card).toBeVisible();
+    await card.locator("summary").click();
+    await card.locator('[data-action="view-details"]').click();
+    await expect(page.locator("#screen-result")).toHaveClass(/active/);
+    await expect(page.locator("#screen-result")).toContainText(fixtures.prompt);
+    await expect(page.locator("#screen-result")).toContainText(fixtures.correct);
+    await expect(page.locator("#screen-result")).toContainText(fixtures.wrong);
+
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+    await page.locator("#dashboard-sessions-btn").click();
+    const deletable = page.locator('.saved-session:has([data-id="' + session.sessionId + '"])');
+    await deletable.locator("summary").click();
+    page.once("dialog", dialog => dialog.accept());
+    await deletable.locator('[data-action="delete"]').click();
+    await expect.poll(() => page.evaluate(id =>
+      JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]").some(item => item.sessionId === id),
+    session.sessionId)).toBe(false);
+  }
+});
