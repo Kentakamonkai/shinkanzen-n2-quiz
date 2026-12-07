@@ -2620,7 +2620,7 @@ body[data-theme="night"] .admin-push-preview{background:#111a2a;border-color:#46
 
 
 /* Contextual vocabulary dictionary */
-.context-dictionary-word{appearance:none;border:0;border-bottom:1px dotted #d7a94d;background:transparent;color:inherit;font:inherit;line-height:inherit;padding:0 1px;cursor:pointer;text-decoration:none;text-underline-offset:.2em}
+.context-dictionary-word{appearance:none;border:0;border-bottom:0;background:transparent;color:inherit;font:inherit;line-height:inherit;padding:0 1px;cursor:pointer;text-decoration:underline dotted;text-decoration-color:#d7a94d;text-decoration-thickness:1px;text-underline-offset:.1em}
 .context-dictionary-word:hover,.context-dictionary-word:focus-visible{color:#f0c96b;border-bottom-style:solid;outline:none}
 .context-dictionary-backdrop[hidden]{display:none}
 .context-dictionary-backdrop{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:20px;background:rgba(3,10,25,.72);backdrop-filter:blur(5px)}
