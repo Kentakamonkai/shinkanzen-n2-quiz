@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#23302d">
 <meta name="description" content="赤門会クラス向け・2026年12月9日期末テスト対策サイト。文法N2の復習ができます。">
-<meta name="app-version" content="20261207-personal-question-lists1">
+<meta name="app-version" content="20261207-player-card-shortcuts1">
 <script src="./error-monitor.js?v=20261204-phase4-telemetry1"></script>
 <title>12月9日の期末テストの練習</title>
 <!-- Google Analytics 4 -->
@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261207-personal-question-lists1">
+<link rel="stylesheet" href="styles.css?v=20261207-player-card-shortcuts1">
 <link rel="stylesheet" href="course-structure.css?v=20261205-course-structure1">\n</head>
 <body>
 <div class="grain"></div>
@@ -148,14 +148,32 @@
   <section class="player-summary-card">
     <div id="dashboard-avatar" class="dashboard-avatar" aria-label="Player avatar"></div>
     <div class="player-summary-copy"><p class="eyebrow" data-onboarding="playerCardLabel">PLAYER CARD</p><h1 id="dashboard-greeting">Player</h1><div class="dashboard-honorary-title" id="dashboard-honorary-title">Débutant</div><div class="player-level-row"><span id="dashboard-level">Level 1</span><span id="dashboard-xp">0 XP</span></div><div class="player-xp-track"><i id="dashboard-xp-fill"></i></div></div>
-    <div class="player-card-actions">
-      <button id="dashboard-profile-btn" class="profile-detail-btn" type="button"><span data-onboarding="playerDetails">Fiche personnage</span><b>↗</b></button>
-      <button id="dashboard-progress-btn" class="profile-detail-btn progress-prominent-btn" type="button">Progression et stats <b>↗</b></button>
-      <button id="dashboard-sessions-btn" class="profile-detail-btn sessions-shortcut-btn" type="button">Sessions enregistrées <b>▤</b></button>
-      <button id="dashboard-question-lists-btn" class="profile-detail-btn question-lists-shortcut-btn" type="button"><span>Mes listes de questions</span><b>▤</b><small id="dashboard-question-lists-count">0 question</small></button>
-      <button id="dashboard-countdown-btn" class="profile-detail-btn countdown-shortcut-btn" type="button">Compte à rebours <b>◷</b></button>
-      <button id="dashboard-mistakes-btn" class="profile-detail-btn mistakes-shortcut-btn" type="button"><span>Erreurs</span><b>↗</b></button>
-    </div>
+    <nav class="player-card-actions" aria-label="Raccourcis de la fiche joueur">
+      <button id="dashboard-profile-btn" class="profile-detail-btn player-shortcut-profile" type="button">
+        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="5.2"/><path d="M5.5 27c.7-5.4 4.5-8.4 10.5-8.4s9.8 3 10.5 8.4"/><path d="M23.5 6.5 26 4m0 0v4m0-4h-4"/></svg></span>
+        <span class="player-shortcut-copy"><span class="player-shortcut-label" data-onboarding="playerDetails">Fiche personnage</span></span><b aria-hidden="true">↗</b>
+      </button>
+      <button id="dashboard-progress-btn" class="profile-detail-btn progress-prominent-btn player-shortcut-progress" type="button">
+        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 26.5h22"/><rect x="7" y="17" width="4.5" height="9.5" rx="1.2"/><rect x="14" y="11.5" width="4.5" height="15" rx="1.2"/><rect x="21" y="5.5" width="4.5" height="21" rx="1.2"/><path d="m7.5 12 5-4 4.5 2 7-6"/></svg></span>
+        <span class="player-shortcut-copy"><span class="player-shortcut-label">Progression et stats</span></span><b aria-hidden="true">↗</b>
+      </button>
+      <button id="dashboard-sessions-btn" class="profile-detail-btn sessions-shortcut-btn player-shortcut-sessions" type="button">
+        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="6" y="5.5" width="17" height="21" rx="3"/><path d="M11 11h7M11 16h7M11 21h4"/><path d="M22.5 10.5h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-1"/></svg></span>
+        <span class="player-shortcut-copy"><span class="player-shortcut-label">Sessions enregistrées</span></span><b aria-hidden="true">↗</b>
+      </button>
+      <button id="dashboard-question-lists-btn" class="profile-detail-btn question-lists-shortcut-btn player-shortcut-lists" type="button">
+        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 6.5h15a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2Z"/><path d="M11 11h10M11 16h10M11 21h6"/><path d="M10 3.5h14a2 2 0 0 1 2 2"/></svg></span>
+        <span class="player-shortcut-copy"><span class="player-shortcut-label">Mes listes de questions</span><small id="dashboard-question-lists-count">0 question</small></span><b aria-hidden="true">↗</b>
+      </button>
+      <button id="dashboard-countdown-btn" class="profile-detail-btn countdown-shortcut-btn player-shortcut-countdown" type="button">
+        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="10.5"/><path d="M16 11.5V18l4.5 2.5M12 3.5h8M16 3.5v4M23.5 9.5l2-2"/></svg></span>
+        <span class="player-shortcut-copy"><span class="player-shortcut-label">Compte à rebours</span></span><b aria-hidden="true">↗</b>
+      </button>
+      <button id="dashboard-mistakes-btn" class="profile-detail-btn mistakes-shortcut-btn player-shortcut-mistakes" type="button">
+        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4.5 27 25H5L16 4.5Z"/><path d="M16 12v6.5M16 22.5v.1"/><path d="M23.5 6.5 26 4"/></svg></span>
+        <span class="player-shortcut-copy"><span class="player-shortcut-label">Erreurs</span></span><b aria-hidden="true">↗</b>
+      </button>
+    </nav>
   </section>
   <section class="collective-launch-panel"><div><p class="eyebrow">赤門会 // <span data-collective="eyebrowProgress">PROGRESSION DE LA CLASSE</span></p><h2 data-collective="launchTitle">Progression de la classe</h2><p data-collective="launchLead">Fais avancer toute la classe grâce à tes réponses.</p></div><button id="dashboard-collective-btn" class="profile-detail-btn" type="button"><span data-collective="open">Voir les statistiques</span><b>↗</b></button></section>
   <section class="random-all-portal" aria-labelledby="random-all-title">
@@ -704,7 +722,7 @@
 <script src="n3-manual-prompt-translations-fr.js?v=20261204-n3-manual-prompts-fr1"></script>
 
 <script src="random-all-results.js?v=20261206-random-02-report1"></script>
-<script src="app.js?v=20261207-personal-question-lists1"></script>
+<script src="app.js?v=20261207-player-card-shortcuts1"></script>
 <script src="n3.js?v=20261207-personal-question-lists1"></script>
 <script src="n2.js?v=20261202-live-localization1"></script>
 <script src="kanji-study-data.js?v=20261203-report-es-translation1"></script>
