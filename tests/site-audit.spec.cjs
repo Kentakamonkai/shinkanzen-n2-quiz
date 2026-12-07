@@ -1592,7 +1592,7 @@ test("vocabulary history opens the real session result and deletes its saved rec
       completed: true, paused: false, mode: "classic", modeLabel: "Classique",
       order: [index], index: 1, answers: { "0": wrong }, fifties: 0, usedFifty: {}
     }]));
-    return { sessionId, prompt: question.prompt, correct: question.choices[question.answer], wrong: question.choices[wrong] };
+    return { sessionId, term: question.term, example: question.example || question.sentence, correct: question.choices[question.answer], wrong: question.choices[wrong] };
   });
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
@@ -1602,7 +1602,8 @@ test("vocabulary history opens the real session result and deletes its saved rec
   await card.locator("summary").click();
   await card.locator('[data-action="view-details"]').click();
   await expect(page.locator("#screen-result")).toHaveClass(/active/);
-  await expect(page.locator("#screen-result")).toContainText(fixture.prompt);
+  await expect(page.locator("#screen-result")).toContainText(fixture.term);
+  if (fixture.example) await expect(page.locator("#screen-result")).toContainText(fixture.example);
   await expect(page.locator("#screen-result")).toContainText(fixture.correct);
   await expect(page.locator("#screen-result")).toContainText(fixture.wrong);
 
