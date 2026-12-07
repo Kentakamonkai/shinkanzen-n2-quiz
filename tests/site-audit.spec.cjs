@@ -3270,11 +3270,21 @@ test("personal question lists can be created, receive saved questions and be rev
 
   await page.locator("#dashboard-question-lists-btn").click();
   await expect(page.locator("#screen-question-lists")).toHaveClass(/active/);
+  await expect(page.locator("#question-lists-workspace")).toBeVisible();
+  await expect(page.locator(".question-lists-sidebar")).toBeVisible();
+  await expect(page.locator(".question-lists-main")).toBeVisible();
+  await expect(page.locator(".question-list-active-header h2")).toHaveText("Grammaire difficile");
+
   await page.locator('[data-question-list-select]') .filter({ hasText: "Grammaire difficile" }).click();
   await expect(page.locator(".question-list-entry")).toContainText("雨が降っているので");
   await page.locator("[data-question-list-reveal]").click();
   await expect(page.locator(".question-list-entry-answer")).toContainText("持っていく");
   await expect(page.locator(".question-list-entry-answer")).toContainText("Comme il pleut");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator("#question-lists-workspace")).toBeVisible();
+  const listLayout = await page.locator("#question-lists-workspace").evaluate(node => getComputedStyle(node).gridTemplateColumns.split(" ").length);
+  expect(listLayout).toBe(1);
+
 });
 
 test("question action controls clearly distinguish saving from reporting", async ({ page }) => {
@@ -3299,13 +3309,18 @@ test("player card shows six distinct, accessible shortcut icons in a responsive 
     "dashboard-mistakes-btn"
   ];
   const buttons = page.locator("#screen-dashboard .player-card-actions .profile-detail-btn");
-  await expect(buttons).toHaveCount(6);
+  await expect(buttons).toHaveCount(6);\n  await expect(page.locator("#dashboard-question-lists-count")).toHaveCount(0);
   for (const id of ids) {
     const button = page.locator("#" + id);
     await expect(button).toBeVisible();
     await expect(button.locator(".player-shortcut-icon svg")).toHaveAttribute("viewBox", "0 0 32 32");
     await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
     await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
+    const iconAlignment = await button.locator(".player-shortcut-icon").evaluate(node => {
+      const style = getComputedStyle(node);
+      return [style.display, style.alignItems, style.justifyContent];
+    });
+    expect(iconAlignment).toEqual(["flex", "center", "center"]);
   }
   await page.setViewportSize({ width: 1280, height: 900 });
   const desktopColumns = await buttons.first().evaluate(node => getComputedStyle(node.parentElement).gridTemplateColumns.split(" ").length);
