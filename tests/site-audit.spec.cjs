@@ -2122,10 +2122,13 @@ test("Boss grammar and vocabulary feedback match the exact active source questio
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
 
   const fixtures = await page.evaluate(() => {
-    const grammar = window.DATA?.questions?.find(question =>
+    const bossBank = window.ACTIVE_QUIZ_DATA?.questions || [];
+    const grammar = bossBank.find(question =>
+      question._sourceSubject === "grammar" &&
       Array.isArray(question.choices) && Number.isInteger(question.answer)
     );
-    const vocabulary = window.VOCABULARY_QUIZ_DATA?.questions?.find(question =>
+    const vocabulary = bossBank.find(question =>
+      question._sourceSubject === "vocabulary" &&
       Array.isArray(question.choices) && Number.isInteger(question.answer)
     );
     if (!grammar || !vocabulary) throw new Error("Boss feedback source fixtures are unavailable");
