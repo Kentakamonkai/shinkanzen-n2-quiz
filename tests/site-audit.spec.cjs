@@ -9,7 +9,7 @@ const viewports = [
 
 async function prepare(page) {
   await page.addInitScript(() => {
-    localStorage.setItem("shinkanzenN2Language", "fr");
+    if (!localStorage.getItem("shinkanzenN2Language")) localStorage.setItem("shinkanzenN2Language", "fr");
     localStorage.setItem("n2-experience-mode-v1", "personalized");
     if (!localStorage.getItem("n2-player-profile-v1")) {
       localStorage.setItem("n2-player-profile-v1", JSON.stringify({
@@ -91,7 +91,7 @@ test("N2 extra grammar corrections preserve the target forms and all 11 translat
 
 async function prepareFirstTime(page) {
   await page.addInitScript(() => {
-    localStorage.setItem("shinkanzenN2Language", "fr");
+    if (!localStorage.getItem("shinkanzenN2Language")) localStorage.setItem("shinkanzenN2Language", "fr");
     localStorage.setItem("n2-experience-mode-v1", "personalized");
     if (!sessionStorage.getItem("n2-first-time-setup-seeded")) {
       localStorage.removeItem("n2-player-profile-v1");
@@ -301,6 +301,9 @@ test("N3 saved sessions resume the exact question order and preserve prior answe
 
 test("N3 common history opens results, resumes the standalone session and deletes its source record", async ({ page }) => {
   await prepare(page);
+  await page.evaluate(() => {
+    if (!window.setAppLanguage?.("en") || window.getAppLanguage() !== "en") throw new Error("Could not switch N3 history test to English");
+  });
   const sessionId = "audit-n3-common-history-actions";
   await page.evaluate(sessionId => {
     const questions = [
@@ -310,9 +313,9 @@ test("N3 common history opens results, resumes the standalone session and delete
         blocks: ["1"],
         source: "new",
         prompt: "履歴から再開するN3の一問目",
-        promptTranslations: { fr: "Traduction N3 historique question 1" },
-        ruleTranslations: { fr: "Règle N3 historique question 1" },
-        contextTranslations: { fr: "Contexte N3 historique question 1" },
+        promptTranslations: { fr: "Traduction N3 historique question 1", en: "N3 history question 1 translation" },
+        ruleTranslations: { fr: "Règle N3 historique question 1", en: "N3 history question 1 rule" },
+        contextTranslations: { fr: "Contexte N3 historique question 1", en: "N3 history question 1 context" },
         choices: ["正解", "不正解"],
         answer: 0,
         explanation: ""
@@ -323,9 +326,9 @@ test("N3 common history opens results, resumes the standalone session and delete
         blocks: ["2"],
         source: "new",
         prompt: "履歴から再開するN3の二問目",
-        promptTranslations: { fr: "Traduction N3 historique question 2" },
-        ruleTranslations: { fr: "Règle N3 historique question 2" },
-        contextTranslations: { fr: "Contexte N3 historique question 2" },
+        promptTranslations: { fr: "Traduction N3 historique question 2", en: "N3 history question 2 translation" },
+        ruleTranslations: { fr: "Règle N3 historique question 2", en: "N3 history question 2 rule" },
+        contextTranslations: { fr: "Contexte N3 historique question 2", en: "N3 history question 2 context" },
         choices: ["正解", "不正解"],
         answer: 0,
         explanation: ""
@@ -351,6 +354,7 @@ test("N3 common history opens results, resumes the standalone session and delete
 
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await expect.poll(() => page.evaluate(() => window.getAppLanguage())).toBe("en");
   await page.locator("#dashboard-sessions-btn").click();
   const detailsCard = page.locator('.saved-session:has([data-id="' + sessionId + '"])');
   await expect(detailsCard).toBeVisible();
@@ -371,9 +375,9 @@ test("N3 common history opens results, resumes the standalone session and delete
   await page.locator("#n3-question-choices button").first().click();
   const feedback = page.locator("#n3-question-feedback");
   await expect(feedback).toBeVisible();
-  await expect(feedback.locator(".n3-feedback-section").nth(0)).toContainText("Traduction N3 historique question 2");
-  await expect(feedback.locator(".n3-feedback-section").nth(1)).toContainText("Règle N3 historique question 2");
-  await expect(feedback.locator(".n3-feedback-section").nth(2)).toContainText("Contexte N3 historique question 2");
+  await expect(feedback.locator(".n3-feedback-section").nth(0)).toContainText("N3 history question 2 translation");
+  await expect(feedback.locator(".n3-feedback-section").nth(1)).toContainText("N3 history question 2 rule");
+  await expect(feedback.locator(".n3-feedback-section").nth(2)).toContainText("N3 history question 2 context");
   const resumed = await page.evaluate(sessionId => {
     const history = JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1") || "{}").sessions || [];
     const record = history.find(item => item.id === sessionId);
@@ -2566,42 +2570,82 @@ test("Vocabulary saved sessions resume the exact question and localized definiti
   await expect(page.locator("#feedback .feedback-translation")).toHaveText(saved.definition);
 });
 
-test("Theme-betsu vocabulary feedback belongs to the active question and does not treat its French gloss as a sentence translation", async ({ page }) => {
+test("Theme-betsu vocabulary feedback displays the French definition of the active word", async ({ page }) => {
   await prepare(page);
+  await page.evaluate(() => {
+    const words = new Set(["始める", "心配する", "それでも", "親"]);
+    const fixture = window.THEME_BETSU_DATA.vocabulary.filter(row => words.has(row[1]) && row[0] === 1);
+    if (fixture.length !== 4) throw new Error("The four deterministic Theme-betsu vocabulary fixtures are required");
+    window.THEME_BETSU_DATA.vocabulary = fixture;
+  });
   await page.locator("#dashboard-theme-betsu").click();
-  await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
   await page.locator('[data-theme-cat="vocab"]').click();
   await page.locator('[data-theme-ch="all"]').click();
   await page.locator("#theme-selection-start").click();
   await expect(page.locator("#theme-practice-panel")).toBeVisible();
 
-  const fixture = await page.evaluate(() => {
-    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
-    const session = sessions.find(item => item.subjectId === "theme-betsu-vocab");
-    const question = session?.themeQuestionBank?.[session.index || 0];
-    if (!question || !Array.isArray(question.choices) || !Number.isInteger(question.answer)) {
-      throw new Error("Could not resolve the active Theme-betsu vocabulary question from its saved session");
-    }
-    return {
-      id: question.id,
-      prompt: question.prompt,
-      answer: question.choices[question.answer],
-      answerIndex: question.answer,
-      choices: question.choices,
-      meaning: question.meaning || ""
-    };
+  const question = await page.evaluate(() => {
+    const session = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]")
+      .find(item => item.subjectId === "theme-betsu-vocab");
+    return session?.themeQuestionBank?.[0] || null;
   });
-  expect(fixture.id).toBeTruthy();
-  expect(fixture.prompt).toBeTruthy();
-  expect(fixture.meaning).toBeTruthy();
-  await expect(page.locator("#theme-question-prompt")).toHaveText(fixture.prompt);
+  expect(question?.term).toBeTruthy();
+  expect(question?.meaning).toBeTruthy();
+  expect(Number.isInteger(question?.answer)).toBe(true);
 
-  const wrongIndex = fixture.answerIndex === 0 ? 1 : 0;
-  await page.locator('.theme-option[data-theme-option="' + wrongIndex + '"]').click();
+  const wrong = question.answer === 0 ? 1 : 0;
+  await page.locator('#theme-answer-area [data-theme-option="' + wrong + '"]').click();
   await expect(page.locator("#theme-feedback")).toBeVisible();
-  await expect(page.locator("#theme-feedback")).toContainText(fixture.answer);
+  await expect(page.locator("#theme-feedback .theme-vocabulary-definition")).toHaveText(question.meaning);
   await expect(page.locator("#theme-feedback .theme-sentence-translation")).toHaveCount(0);
-  await expect(page.locator("#theme-feedback")).not.toContainText(fixture.meaning);
+});
+
+test("Theme-betsu vocabulary resumed in the common quiz shows an explicit English fallback", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    if (!window.setAppLanguage?.("en") || window.getAppLanguage() !== "en") {
+      throw new Error("Could not switch the application language to English");
+    }
+  });
+  await page.evaluate(() => {
+    const ok = window.themeBetsuBridge.save({
+      sessionId: "audit-theme-vocab-history-fallback",
+      createdAt: "2026-12-06T00:00:00.000Z",
+      updatedAt: "2026-12-06T00:01:00.000Z",
+      category: "vocab",
+      chapter: 1,
+      questions: [{
+        id: "audit-theme-vocab-history-q1",
+        term: "始める",
+        meaning: "commencer",
+        prompt: "試験が近いので、今日から毎日漢字の勉強を（　）ことにした。",
+        choices: ["心配する", "始める", "それでも", "親"],
+        answer: 1,
+        kind: "blank",
+        _sourceSubject: "theme-betsu-vocab"
+      }],
+      answers: {},
+      completed: false
+    });
+    if (!ok) throw new Error("Could not save the Theme-betsu vocabulary fixture");
+  });
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="audit-theme-vocab-history-fallback"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect.poll(() => page.evaluate(() => window.getAppLanguage())).toBe("en");
+  await expect(page.locator("#question-prompt")).toHaveText("試験が近いので、今日から毎日漢字の勉強を（　）ことにした。");
+
+  await page.locator("#options button").nth(0).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText("No definition is available for this entry.");
+  await expect(page.locator("#feedback .feedback-grammar")).toHaveText("始める");
+  await expect(page.locator("#feedback .feedback-translation")).not.toContainText("commencer");
 });
 
 test("Theme-betsu kanji feedback shows the expected reading without inventing a sentence translation", async ({ page }) => {
@@ -2741,8 +2785,6 @@ test("N2 base feedback displays the translation mapped to the active question", 
   await expect(page.locator("#feedback")).toBeVisible();
   await expect(page.locator("#feedback .feedback-translation")).toHaveText(expected.translation);
 });
-
-
 
 test("Random All final results and review points are grouped under all five subjects", async ({ page }) => {
   await prepare(page);

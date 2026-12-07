@@ -65,3 +65,10 @@ Les trois actions applicables du parcours N3 sont désormais vérifiées. Cela n
 La PR #152 ajoute un test E2E du parcours réel テーマ別 → vocabulaire. Le test récupère la question active depuis le snapshot sauvegardé, compare son prompt à celui affiché, soumet une mauvaise réponse et vérifie que la bonne réponse affichée appartient bien à cette question. Il confirme également que la glose française `meaning` n'est pas présentée à tort comme une traduction de phrase.
 
 La case passe de « non confirmé » à « partiel » : l'association question/réponse est vérifiée, mais cette banque ne fournit pas de traduction de phrase localisée. Les prochaines priorités feedback sont Random All multi-source, Boss grammaire/vocabulaire et feedback après reprise Survival/Time Attack. L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire.
+
+
+## Mise à jour — PR #155 : feedback テーマ別 vocabulaire (2026-12-06)
+
+La PR #155 corrige le feedback du parcours vocabulaire テーマ別 pour afficher la définition, sans la présenter comme une traduction de phrase. En français, le feedback utilise le sens français porté par l'entrée source. Dans le moteur commun après reprise, les questions `theme-betsu-vocab` suivent le chemin vocabulaire et utilisent le résolveur de définitions ; lorsqu'aucune définition n'existe dans la langue choisie, un message localisé explicite est affiché au lieu de divulguer le sens français.
+
+Les tests E2E couvrent un jeu déterministe en français et une session restaurée en anglais. Le statut reste **partiel** : les neuf autres locales, l'ensemble des entrées et leur validation linguistique ne sont pas certifiés. L'étape 6 reste ouverte et l'étape 4 demeure un bloqueur obligatoire.
