@@ -3309,7 +3309,8 @@ test("player card shows six distinct, accessible shortcut icons in a responsive 
     "dashboard-mistakes-btn"
   ];
   const buttons = page.locator("#screen-dashboard .player-card-actions .profile-detail-btn");
-  await expect(buttons).toHaveCount(6);\n  await expect(page.locator("#dashboard-question-lists-count")).toHaveCount(0);
+  await expect(buttons).toHaveCount(6);
+  await expect(page.locator("#dashboard-question-lists-count")).toHaveCount(0);
   for (const id of ids) {
     const button = page.locator("#" + id);
     await expect(button).toBeVisible();
