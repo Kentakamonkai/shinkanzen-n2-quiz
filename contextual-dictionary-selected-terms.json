@@ -1,8 +1,8 @@
 {
-  "generated_on": "2026-12-03",
-  "status": "Phase 1 - sélection pédagogique terminée",
+  "generated_on": "2026-12-07",
+  "status": "Sélection élargie ; définitions françaises et anglaises ajoutées pour de nouveaux termes de contexte N3.",
   "scope": "Uniquement mots accessoires repérés dans les banques de grammaire et de compréhension N2/N3. Aucune entrée n'est issue des listes de vocabulaire à apprendre ni de la section Kanji.",
-  "total_selected": 48,
+  "total_selected": 56,
   "entries": [
     {
       "term": "窓口",
@@ -723,7 +723,66 @@
         "kanji_activity": "always_excluded"
       },
       "safety_rule": "Ne jamais rendre ce terme cliquable dans une question de vocabulaire s'il est le mot testé, une réponse proposée, ou un élément explicitement à mémoriser. Dans les exercices de grammaire, ne pas l'annoter s'il constitue l'indice de réponse ou l'objet même de la question."
+    },
+    {
+      "term": "影響",
+      "reading": "えいきょう",
+      "source": "N3 principal",
+      "context": "雨水不足が農作物の成長に影響する。",
+      "difficulty_reason": "Nom abstrait fréquent dans les explications de cause et de conséquence."
+    },
+    {
+      "term": "契機",
+      "reading": "けいき",
+      "source": "N3 principal",
+      "context": "ことを契機に",
+      "difficulty_reason": "Nom abstrait désignant l'événement qui déclenche un changement."
+    },
+    {
+      "term": "原因",
+      "reading": "げんいん",
+      "source": "N3 principal",
+      "context": "原因と結果",
+      "difficulty_reason": "Nom abstrait désignant l'origine d'un problème ou d'un phénomène."
+    },
+    {
+      "term": "結果",
+      "reading": "けっか",
+      "source": "N3 principal",
+      "context": "原因と結果",
+      "difficulty_reason": "Nom abstrait désignant ce qui se produit à la suite d'une action ou d'une cause."
+    },
+    {
+      "term": "判断",
+      "reading": "はんだん",
+      "source": "N3 principal",
+      "context": "根拠に基づいて判断する",
+      "difficulty_reason": "Nom désignant une conclusion tirée à partir d'indices ou d'informations."
+    },
+    {
+      "term": "条件",
+      "reading": "じょうけん",
+      "source": "N3 principal",
+      "context": "必要な条件",
+      "difficulty_reason": "Nom désignant les conditions nécessaires pour qu'une situation ou une action soit possible."
+    },
+    {
+      "term": "維持",
+      "reading": "いじ",
+      "source": "N3 principal",
+      "context": "状態を維持する",
+      "difficulty_reason": "Nom verbal désignant le fait de conserver un état ou un niveau."
+    },
+    {
+      "term": "適切",
+      "reading": "てきせつ",
+      "source": "N3 principal",
+      "context": "適切ではない",
+      "difficulty_reason": "Adjectif en な signifiant qu'une chose convient à la situation."
     }
   ],
-  "review_note": "Les exemples ont été recoupés dans les banques sources. Les lectures et définitions restent volontairement vides pour la phase 2."
+  "review_note": "Les exemples ont été recoupés dans les banques sources. Les lectures et définitions restent volontairement vides pour la phase 2.",
+  "notes": [
+    "Ajout de termes abstraits repérés dans les contenus N3 ; les définitions FR/EN sont disponibles et les autres langues utilisent le fallback anglais tant qu'une traduction native n'est pas validée."
+  ]
 }
