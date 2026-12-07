@@ -1,7 +1,7 @@
 # KOToba-01 — Audit de couverture de l'étape 6
 
 **Date :** 2026-12-06  
-**Base examinée :** `main`, commit `dd53a22769d39b6e7ea8ab72efc14c45f4fbdbff` (après PR #160)  
+**Base examinée :** `main`, commit `bfbef89f6360918254330bf41af1fb8f52cff47e` (après PR #160)  
 **Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
 
 Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
@@ -33,7 +33,7 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 | 文法N2 base | **Partiel** — action générique testée sur fixture N2, pas sur un résultat complet propre à la banque | **Vérifié** — PR #133, ordre, réponse et feedback | **Partiel** — chemin commun générique testé, pas une fixture de session N2 base dédiée |
 | 文法N2 supplémentaire | **Partiel** — couvert seulement par le test générique commun | **Non confirmé** — pas de reprise ciblée retrouvée | **Partiel** — chemin commun générique seulement |
 | 文法N3 autonome + pont commun | **Vérifié** — PR #150 ouvre le bilan depuis la liste commune après reload | **Vérifié** — PR #150 utilise le bouton commun `resume`, routé vers `N3Study.resumeSession()`, et vérifie la question restaurée | **Vérifié** — PR #150 vérifie la suppression de la copie commune et du record `shinkanzen-n3-study-v1` |
-| 語彙 / historique commun | **Partiel** — pas de test ciblé du bilan de cette banque | **Vérifié** — PR #135, reprise UI après reload et définition localisée | **Partiel** — action commune générique, sans fixture vocabulaire dédiée |
+| 語彙 / historique commun | PR #165 ouvre le bilan d’une session construite depuis une question réelle de la banque vocabulaire et vérifie prompt, bonne et mauvaise réponse. | **Vérifié** — PR #135 | PR #165 confirme la suppression de l’enregistrement vocabulaire commun après reload. |
 | 漢字 / historique dédié `kanji-study-sessions-v1` | **Vérifié** — PR #124 ouvre le bilan après reload | **Non applicable dans l'UI actuelle** — le bouton reprendre n'est volontairement pas rendu pour `subjectId === "kanji"` | **Vérifié** — PR #126 confirme que la suppression commune efface aussi l'enregistrement dédié |
 | テーマ別 / pont commun | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #123 puis matrice actuelle, reprise via la liste commune | **Partiel** — action commune générique, sans vérification dédiée du pont |
 | Random All | **Partiel** — pas de test ciblé du bilan | **Vérifié** — snapshot exact repris via la liste commune | **Partiel** — action commune générique seulement |
