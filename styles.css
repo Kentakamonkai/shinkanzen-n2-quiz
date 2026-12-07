@@ -2611,12 +2611,12 @@ body[data-theme="night"] .admin-push-preview{background:#111a2a;border-color:#46
 #study-companion .mascot-bubble,
 #mascot-bubble{display:none!important}
 
-.n3-session-size{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 20px;padding:14px 16px;border:1px solid rgba(119,160,255,.2);border-radius:16px;background:rgba(11,22,48,.62)}
+.n3-session-size{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:14px 16px;border:1px solid rgba(119,160,255,.2);border-radius:16px;background:rgba(11,22,48,.62);flex:1;min-width:0}.n3-selection-start{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:10px;min-width:210px}.n3-selection-start p{text-align:right}.n3-selection-footer .n3-start-btn{min-width:210px;justify-content:space-between}
 .n3-session-size>span{font-size:11px;font-weight:800;letter-spacing:.12em;color:#9db8f2}
 .n3-session-size-options{display:flex;gap:8px;flex-wrap:wrap}
 .n3-session-size-options button{min-width:48px;padding:9px 13px;border:1px solid rgba(133,164,230,.28);border-radius:10px;background:rgba(20,38,76,.8);color:#cbd8f4;font-weight:800;cursor:pointer}
 .n3-session-size-options button.selected{background:linear-gradient(135deg,#244d9b,#3978db);border-color:#6ba2ff;color:#fff;box-shadow:0 0 18px rgba(55,119,220,.28)}
-@media(max-width:520px){.n3-session-size{align-items:flex-start;flex-direction:column}.n3-session-size-options{width:100%}.n3-session-size-options button{flex:1}}
+@media(max-width:650px){.n3-selection-footer{align-items:stretch;flex-direction:column}.n3-session-size{align-items:flex-start;flex-direction:column}.n3-session-size-options{width:100%}.n3-session-size-options button{flex:1}.n3-selection-start{align-items:stretch;min-width:0}.n3-selection-start p{text-align:left}.n3-selection-footer .n3-start-btn{width:100%;min-width:0}}
 
 
 /* Contextual vocabulary dictionary */
