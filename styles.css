@@ -3711,3 +3711,115 @@ body[data-theme="night"] #screen-progress .progress-focus {
   background: linear-gradient(145deg,#172b47,#122139) !important;
   border-color: #3c5b83 !important;
 }
+
+
+/* NIGHT THEME AUDIT 2 — saved sessions and technical error monitor.
+   These sections contain late-added components with hard-coded light surfaces. */
+body[data-theme="night"] #screen-sessions {
+  color: #edf2ff;
+}
+body[data-theme="night"] #screen-sessions .saved-session,
+body[data-theme="night"] #screen-sessions .sessions-flat-item {
+  background: linear-gradient(150deg,#17263d,#111e32) !important;
+  color: #eaf1ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-sessions .saved-session > summary,
+body[data-theme="night"] #screen-sessions .sessions-flat-item > summary,
+body[data-theme="night"] #screen-sessions .save-session-body,
+body[data-theme="night"] #screen-sessions .sessions-flat-list {
+  background: transparent !important;
+  color: #eaf1ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-sessions .save-summary-main strong,
+body[data-theme="night"] #screen-sessions .save-summary-score,
+body[data-theme="night"] #screen-sessions .save-progress b,
+body[data-theme="night"] #screen-sessions .save-session-body strong {
+  color: #edf3ff !important;
+}
+body[data-theme="night"] #screen-sessions .save-summary-main small,
+body[data-theme="night"] #screen-sessions .save-progress span,
+body[data-theme="night"] #screen-sessions .save-progress small,
+body[data-theme="night"] #screen-sessions .save-session-body small {
+  color: #aebdd4 !important;
+}
+body[data-theme="night"] #screen-sessions .save-progress > i {
+  background: #263a58 !important;
+}
+body[data-theme="night"] #screen-sessions .save-progress > i > b {
+  background: linear-gradient(90deg,#5597d6,#83c9b1) !important;
+}
+body[data-theme="night"] #screen-sessions .save-actions button,
+body[data-theme="night"] #screen-sessions .sessions-flat-item button {
+  background: #263954 !important;
+  color: #e6efff !important;
+  border: 1px solid #405779 !important;
+}
+body[data-theme="night"] #screen-sessions .save-actions .delete-save {
+  color: #ffb6b6 !important;
+  border-color: #80545d !important;
+}
+body[data-theme="night"] #screen-sessions .save-error-details,
+body[data-theme="night"] #screen-sessions .save-error-item {
+  background: linear-gradient(145deg,#202638,#1a2234) !important;
+  color: #eaf1ff !important;
+  border-color: #594754 !important;
+}
+body[data-theme="night"] #screen-sessions .save-error-details h4,
+body[data-theme="night"] #screen-sessions .save-error-heading strong {
+  color: #f0c3a8 !important;
+}
+body[data-theme="night"] #screen-sessions .save-error-item p,
+body[data-theme="night"] #screen-sessions .save-error-item small,
+body[data-theme="night"] #screen-sessions .save-error-why {
+  color: #c3d1e6 !important;
+}
+
+/* The technical-monitor page lives inside the admin shell, not an app-page
+   screen, so the previous screen-scoped night rules never reached it. */
+body[data-theme="night"] #admin-section-errors,
+body[data-theme="night"] #admin-section-errors .admin-subview-heading,
+body[data-theme="night"] #admin-section-errors .admin-accordion-content {
+  color: #eaf1ff !important;
+}
+body[data-theme="night"] #admin-section-errors .admin-panel,
+body[data-theme="night"] #admin-section-errors .admin-accordion,
+body[data-theme="night"] #admin-section-errors .admin-monitor-summary > span,
+body[data-theme="night"] #admin-section-errors .admin-client-error,
+body[data-theme="night"] #admin-section-errors .admin-monitor-empty {
+  background: linear-gradient(150deg,#17263d,#111e32) !important;
+  color: #eaf1ff !important;
+  border-color: #344a68 !important;
+  box-shadow: 0 10px 26px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.025) !important;
+}
+body[data-theme="night"] #admin-section-errors .admin-accordion > summary,
+body[data-theme="night"] #admin-section-errors .admin-accordion-content {
+  background: transparent !important;
+  color: #eaf1ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #admin-section-errors h2,
+body[data-theme="night"] #admin-section-errors h3,
+body[data-theme="night"] #admin-section-errors strong,
+body[data-theme="night"] #admin-section-errors b {
+  color: #edf3ff !important;
+}
+body[data-theme="night"] #admin-section-errors p,
+body[data-theme="night"] #admin-section-errors small,
+body[data-theme="night"] #admin-section-errors .muted,
+body[data-theme="night"] #admin-section-errors .admin-client-error-meta {
+  color: #aebdd4 !important;
+}
+body[data-theme="night"] #admin-section-errors .admin-client-error-heading span {
+  color: #f0d48b !important;
+}
+body[data-theme="night"] #admin-section-errors .admin-client-error.warning {
+  border-left-color: #d6a34b !important;
+}
+body[data-theme="night"] #admin-section-errors .admin-client-error.critical {
+  border-left-color: #e17878 !important;
+}
+body[data-theme="night"] #admin-section-errors .admin-monitor-empty {
+  border-style: dashed !important;
+}
