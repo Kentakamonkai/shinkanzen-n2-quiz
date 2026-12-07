@@ -1685,7 +1685,7 @@ test("N2 base history opens the result for a real grammar question and deletes i
       completed: true, paused: false, mode: "classic", modeLabel: "Classique",
       order: [index], index: 1, answers: { "0": wrong }, fifties: 0, usedFifty: {}
     }]));
-    return { sessionId, prompt: question.prompt, correct: question.choices[question.answer], wrong: question.choices[wrong] };
+    return { sessionId, sentence: question.kind === "blank" ? question.prompt.replace(/（[　\\s]*）/, question.choices[question.answer]) : question.prompt + question.choices[question.answer], correct: question.choices[question.answer], wrong: question.choices[wrong] };
   });
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
@@ -1978,7 +1978,7 @@ test("Random All history opens its mixed-source result and deletes the saved ses
     session.completed = true;
     session.updatedAt = new Date().toISOString();
     localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify(sessions));
-    return { sessionId: session.sessionId, prompt: question.prompt, correct: question.choices[question.answer], wrong: question.choices[wrong] };
+    return { sessionId: session.sessionId, sentence: question.kind === "blank" ? question.prompt.replace(/（[　\\s]*）/, question.choices[question.answer]) : question.prompt + question.choices[question.answer], correct: question.choices[question.answer], wrong: question.choices[wrong] };
   });
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
@@ -2204,7 +2204,7 @@ test("Boss history opens the mixed-session result and deletes the saved record",
     session.answers = { "0": wrong };
     session.updatedAt = new Date().toISOString();
     localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify([session]));
-    return { sessionId, prompt: question.prompt, correct: question.choices[question.answer], wrong: question.choices[wrong] };
+    return { sessionId, sentence: question.kind === "blank" ? question.prompt.replace(/（[　\\s]*）/, question.choices[question.answer]) : question.prompt + question.choices[question.answer], correct: question.choices[question.answer], wrong: question.choices[wrong] };
   });
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
@@ -2415,7 +2415,7 @@ test("Survival restores the exact localized feedback for an answered question", 
   await card.locator('[data-action="resume"]').click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect(page.locator("#survival-life-notice")).toBeVisible();
-  await expect(page.locator("#question-prompt")).toContainText(fixture.prompt);
+  await expect(page.locator("#question-prompt")).toContainText(fixture.sentence);
   await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.expected);
   await expect(page.locator("#next-btn")).toBeVisible();
 });
@@ -2448,7 +2448,7 @@ test("Time Attack restores the exact localized feedback for an answered question
   await card.locator("summary").click();
   await card.locator('[data-action="resume"]').click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
-  await expect(page.locator("#question-prompt")).toContainText(fixture.prompt);
+  await expect(page.locator("#question-prompt")).toContainText(fixture.sentence);
   await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.expected);
   await expect(page.locator("#question-count")).toContainText(/\d+:\d{2}/);
   await expect(page.locator("#next-btn")).toBeVisible();
@@ -2638,7 +2638,7 @@ test("Smart Review history opens its saved result and deletes the snapshot", asy
       completed: true, paused: false, mode: "smart", modeLabel: "Smart Review",
       order: [0], index: 1, answers: { "0": wrong }, fifties: 0, usedFifty: {}
     }]));
-    return { sessionId, prompt: question.prompt, correct: question.choices[question.answer], wrong: question.choices[wrong] };
+    return { sessionId, sentence: question.kind === "blank" ? question.prompt.replace(/（[　\\s]*）/, question.choices[question.answer]) : question.prompt + question.choices[question.answer], correct: question.choices[question.answer], wrong: question.choices[wrong] };
   });
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
@@ -3057,7 +3057,7 @@ test("Theme-betsu kanji feedback shows the expected reading without inventing a 
       translation: question.translation || question.translations?.fr || ""
     };
   });
-  expect(fixture.prompt).toBeTruthy();
+  expect(fixture.sentence).toBeTruthy();
   expect(fixture.translation).toBe("");
 
   await page.locator("#theme-text-answer").fill(fixture.answer + "x");
@@ -3331,7 +3331,7 @@ test("N2 extra grammar history opens the exact additional question and deletes i
       completed: true, paused: false, mode: "classic", modeLabel: "Classique",
       order: [index], index: 1, answers: { "0": wrong }, fifties: 0, usedFifty: {}
     }]));
-    return { sessionId, prompt: question.prompt, correct: question.choices[question.answer], wrong: question.choices[wrong] };
+    return { sessionId, sentence: question.kind === "blank" ? question.prompt.replace(/（[　\\s]*）/, question.choices[question.answer]) : question.prompt + question.choices[question.answer], correct: question.choices[question.answer], wrong: question.choices[wrong] };
   });
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
@@ -3341,7 +3341,7 @@ test("N2 extra grammar history opens the exact additional question and deletes i
   await card.locator("summary").click();
   await card.locator('[data-action="view-details"]').click();
   await expect(page.locator("#screen-result")).toHaveClass(/active/);
-  await expect(page.locator("#screen-result")).toContainText(fixture.prompt);
+  await expect(page.locator("#screen-result")).toContainText(fixture.sentence);
   await expect(page.locator("#screen-result")).toContainText(fixture.correct);
   await expect(page.locator("#screen-result")).toContainText(fixture.wrong);
 
@@ -3375,7 +3375,7 @@ test("Survival and Time Attack history open their real question results and dele
     localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify(sessions));
     return {
       sessions: sessions.map(session => ({ sessionId: session.sessionId, mode: session.mode })),
-      prompt: question.prompt, correct: question.choices[question.answer], wrong: question.choices[wrong]
+      sentence: question.kind === "blank" ? question.prompt.replace(/（[　\\s]*）/, question.choices[question.answer]) : question.prompt + question.choices[question.answer], correct: question.choices[question.answer], wrong: question.choices[wrong]
     };
   });
 
@@ -3388,7 +3388,7 @@ test("Survival and Time Attack history open their real question results and dele
     await card.locator("summary").click();
     await card.locator('[data-action="view-details"]').click();
     await expect(page.locator("#screen-result")).toHaveClass(/active/);
-    await expect(page.locator("#screen-result")).toContainText(fixtures.prompt);
+    await expect(page.locator("#screen-result")).toContainText(fixtures.sentence);
     await expect(page.locator("#screen-result")).toContainText(fixtures.correct);
     await expect(page.locator("#screen-result")).toContainText(fixtures.wrong);
 
