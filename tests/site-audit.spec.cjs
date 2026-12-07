@@ -2115,6 +2115,57 @@ test("Boss saved sessions resume the exact mixed bank and heart state", async ({
   expect(restored.prompt).toBe(saved.prompt);
 });
 
+test("Boss grammar and vocabulary feedback match the exact active source question", async ({ page }) => {
+  await prepare(page);
+  await openTrainingModes(page);
+  await page.evaluate(() => startSelectedMode("boss"));
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+
+  const fixtures = await page.evaluate(() => {
+    const grammar = window.DATA?.questions?.find(question =>
+      Array.isArray(question.choices) && Number.isInteger(question.answer)
+    );
+    const vocabulary = window.VOCABULARY_QUIZ_DATA?.questions?.find(question =>
+      Array.isArray(question.choices) && Number.isInteger(question.answer)
+    );
+    if (!grammar || !vocabulary) throw new Error("Boss feedback source fixtures are unavailable");
+
+    const questions = [
+      { ...grammar, _sourceSubject: "grammar", id: "audit-boss-grammar-feedback" },
+      { ...vocabulary, _sourceSubject: "vocabulary", id: "audit-boss-vocabulary-feedback" }
+    ];
+    window.ACTIVE_QUIZ_DATA = { questions };
+    state.bossQuestionBank = questions.map(question => ({ ...question }));
+    state.order = [0, 1];
+    state.index = 0;
+    state.answers = {};
+    renderQuestion();
+
+    return questions.map(question => ({
+      source: question._sourceSubject,
+      expected: question._sourceSubject === "vocabulary"
+        ? window.localizedVocabularyDefinition(question)
+        : window.localizedTranslation(question),
+      answer: question.answer,
+      choices: question.choices.length
+    }));
+  });
+
+  expect(fixtures.map(item => item.source)).toEqual(["grammar", "vocabulary"]);
+  for (let index = 0; index < fixtures.length; index += 1) {
+    const fixture = fixtures[index];
+    expect(fixture.expected).toBeTruthy();
+    const wrong = (fixture.answer + 1) % fixture.choices;
+    await page.locator("#options button").nth(wrong).click();
+    await expect(page.locator("#feedback")).toBeVisible();
+    await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.expected);
+    if (index === 0) {
+      await page.locator("#next-btn").click();
+      await expect(page.locator("#question-prompt")).not.toBeEmpty();
+    }
+  }
+});
+
 test("Boss kanji feedback never presents the Japanese example as a translation", async ({ page }) => {
   await prepare(page);
   await openTrainingModes(page);
