@@ -1,0 +1,383 @@
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "shinkanzen-personal-question-lists-v1";
+
+  function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function createQuestionListStore(storage, key) {
+    const store = storage;
+    const storageKey = key || STORAGE_KEY;
+    let state;
+
+    function persist() {
+      store.setItem(storageKey, JSON.stringify(state));
+    }
+
+    function read() {
+      try {
+        const raw = store.getItem(storageKey);
+        if (!raw) {
+          return {
+            version: 1,
+            lists: [{ id: "list-default", name: "À revoir", questions: [] }]
+          };
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.lists)) throw new Error("Invalid question-list data");
+        return {
+          version: 1,
+          lists: parsed.lists.filter(list => list && typeof list.id === "string" && typeof list.name === "string")
+            .map(list => ({ id: list.id, name: list.name.slice(0, 60), questions: Array.isArray(list.questions) ? list.questions : [] }))
+        };
+      } catch (error) {
+        return { version: 1, lists: [{ id: "list-default", name: "À revoir", questions: [] }] };
+      }
+    }
+
+    state = read();
+    try {
+      if (!store.getItem(storageKey)) persist();
+    } catch (error) {}
+
+    function findList(id) {
+      return state.lists.find(list => list.id === id);
+    }
+
+    function createList(name) {
+      const label = String(name || "").trim().replace(/\s+/g, " ").slice(0, 60);
+      if (!label || state.lists.some(list => list.name.toLocaleLowerCase() === label.toLocaleLowerCase())) return null;
+      const id = "list-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+      state.lists.push({ id, name: label, questions: [] });
+      persist();
+      return id;
+    }
+
+    function renameList(id, name) {
+      const list = findList(id);
+      const label = String(name || "").trim().replace(/\s+/g, " ").slice(0, 60);
+      if (!list || !label || state.lists.some(item => item.id !== id && item.name.toLocaleLowerCase() === label.toLocaleLowerCase())) return false;
+      list.name = label;
+      persist();
+      return true;
+    }
+
+    function deleteList(id) {
+      const before = state.lists.length;
+      state.lists = state.lists.filter(list => list.id !== id);
+      if (state.lists.length === before) return false;
+      persist();
+      return true;
+    }
+
+    function addQuestion(listId, question) {
+      const list = findList(listId);
+      if (!list || !question || !String(question.key || "").trim()) return false;
+      if (list.questions.some(item => item.key === question.key)) return false;
+      const safeQuestion = {
+        key: String(question.key).slice(0, 300),
+        subject: String(question.subject || "grammar-n2").slice(0, 80),
+        prompt: String(question.prompt || ""),
+        choices: Array.isArray(question.choices) ? question.choices.map(choice => String(choice)) : [],
+        correctAnswer: String(question.correctAnswer || ""),
+        translation: String(question.translation || ""),
+        explanation: String(question.explanation || ""),
+        savedAt: new Date().toISOString()
+      };
+      list.questions.push(safeQuestion);
+      persist();
+      return true;
+    }
+
+    function removeQuestion(listId, questionKey) {
+      const list = findList(listId);
+      if (!list) return false;
+      const before = list.questions.length;
+      list.questions = list.questions.filter(item => item.key !== questionKey);
+      if (before === list.questions.length) return false;
+      persist();
+      return true;
+    }
+
+    return {
+      getState: () => clone(state),
+      createList,
+      renameList,
+      deleteList,
+      addQuestion,
+      removeQuestion
+    };
+  }
+
+  if (typeof module === "object" && module.exports) {
+    module.exports = { createQuestionListStore };
+    return;
+  }
+
+  const copy = {
+    fr: { nav:"Mes listes de questions", title:"Mes listes de questions", intro:"Garde les questions importantes ici et revois-les à ton rythme, en dehors des quiz.", createPlaceholder:"Nom de la nouvelle liste…", create:"Créer une liste", add:"Ajouter à une liste", report:"Signaler un problème", addTitle:"Conserver cette question pour la revoir plus tard", reportTitle:"Envoyer un signalement sur cette question", modalTitle:"Ajouter cette question à une liste", modalIntro:"Choisis une ou plusieurs listes. Tu pourras retrouver cette question ici, en dehors des quiz.", modalCreate:"Créer et ajouter", save:"Ajouter la question", cancel:"Annuler", emptyLists:"Aucune liste pour le moment. Crée une liste pour commencer.", emptyList:"Cette liste est vide. Tu peux y ajouter des questions depuis n’importe quel quiz.", reveal:"Afficher la réponse", hide:"Masquer la réponse", answer:"Réponse attendue", translation:"Traduction / sens", explanation:"Explication", remove:"Retirer de la liste", rename:"Renommer", delete:"Supprimer", back:"← Retour à l’accueil", count:"question(s)", saved:"Question ajoutée à la liste.", duplicate:"Cette question est déjà dans cette liste.", choose:"Sélectionne au moins une liste.", duplicateName:"Ce nom de liste existe déjà.", deleteConfirm:"Supprimer cette liste et toutes les questions qu’elle contient ?", createError:"Saisis un nom de liste." },
+    en: { nav:"My question lists", title:"My question lists", intro:"Keep important questions here and review them at your own pace, outside quizzes.", createPlaceholder:"New list name…", create:"Create a list", add:"Add to a list", report:"Report a problem", addTitle:"Save this question to review it later", reportTitle:"Send a report about this question", modalTitle:"Add this question to a list", modalIntro:"Choose one or more lists. You can review this question here, outside quizzes.", modalCreate:"Create and add", save:"Add question", cancel:"Cancel", emptyLists:"No lists yet. Create a list to get started.", emptyList:"This list is empty. You can add questions from any quiz.", reveal:"Show answer", hide:"Hide answer", answer:"Correct answer", translation:"Translation / meaning", explanation:"Explanation", remove:"Remove from list", rename:"Rename", delete:"Delete", back:"← Back to home", count:"question(s)", saved:"Question added to the list.", duplicate:"This question is already in this list.", choose:"Select at least one list.", duplicateName:"A list with this name already exists.", deleteConfirm:"Delete this list and all its questions?", createError:"Enter a list name." },
+    vi: { nav:"Danh sách câu hỏi", title:"Danh sách câu hỏi của tôi", intro:"Lưu những câu hỏi quan trọng và ôn lại theo tốc độ của bạn, ngoài các bài kiểm tra.", createPlaceholder:"Tên danh sách mới…", create:"Tạo danh sách", add:"Thêm vào danh sách", report:"Báo lỗi câu hỏi", addTitle:"Lưu câu hỏi này để ôn lại sau", reportTitle:"Gửi báo cáo về câu hỏi này", modalTitle:"Thêm câu hỏi vào danh sách", modalIntro:"Chọn một hoặc nhiều danh sách để xem lại câu hỏi ngoài bài kiểm tra.", modalCreate:"Tạo và thêm", save:"Thêm câu hỏi", cancel:"Hủy", emptyLists:"Chưa có danh sách. Hãy tạo danh sách đầu tiên.", emptyList:"Danh sách này đang trống. Bạn có thể thêm câu hỏi từ mọi bài kiểm tra.", reveal:"Hiện đáp án", hide:"Ẩn đáp án", answer:"Đáp án đúng", translation:"Bản dịch / ý nghĩa", explanation:"Giải thích", remove:"Xóa khỏi danh sách", rename:"Đổi tên", delete:"Xóa", back:"← Về trang chủ", count:"câu hỏi", saved:"Đã thêm câu hỏi vào danh sách.", duplicate:"Câu hỏi này đã có trong danh sách.", choose:"Hãy chọn ít nhất một danh sách.", duplicateName:"Tên danh sách này đã tồn tại.", deleteConfirm:"Xóa danh sách này và tất cả câu hỏi bên trong?", createError:"Hãy nhập tên danh sách." },
+    "zh-CN": { nav:"我的题目清单", title:"我的题目清单", intro:"把重要题目保存在这里，离开测验后也能按自己的节奏复习。", createPlaceholder:"新清单名称…", create:"创建清单", add:"添加到清单", report:"报告题目问题", addTitle:"保存这道题，方便稍后复习", reportTitle:"提交这道题的问题报告", modalTitle:"将题目添加到清单", modalIntro:"可选择一个或多个清单，在测验之外随时复习。", modalCreate:"创建并添加", save:"添加题目", cancel:"取消", emptyLists:"还没有清单。创建一个清单即可开始。", emptyList:"此清单为空。你可以从任何测验中添加题目。", reveal:"显示答案", hide:"隐藏答案", answer:"正确答案", translation:"翻译 / 含义", explanation:"说明", remove:"从清单中移除", rename:"重命名", delete:"删除", back:"← 返回首页", count:"道题", saved:"题目已添加到清单。", duplicate:"这道题已在此清单中。", choose:"请至少选择一个清单。", duplicateName:"清单名称已存在。", deleteConfirm:"删除此清单及其中的所有题目？", createError:"请输入清单名称。" },
+    "zh-TW": { nav:"我的題目清單", title:"我的題目清單", intro:"把重要題目保存在這裡，離開測驗後也能按照自己的步調複習。", createPlaceholder:"新清單名稱…", create:"建立清單", add:"加入清單", report:"回報題目問題", addTitle:"儲存這道題目，方便稍後複習", reportTitle:"提交這道題目的問題回報", modalTitle:"將題目加入清單", modalIntro:"可選擇一個或多個清單，在測驗之外隨時複習。", modalCreate:"建立並加入", save:"加入題目", cancel:"取消", emptyLists:"目前沒有清單。建立清單即可開始。", emptyList:"此清單目前是空的。你可以從任何測驗加入題目。", reveal:"顯示答案", hide:"隱藏答案", answer:"正確答案", translation:"翻譯 / 意思", explanation:"說明", remove:"從清單移除", rename:"重新命名", delete:"刪除", back:"← 返回首頁", count:"題", saved:"題目已加入清單。", duplicate:"這道題目已在此清單中。", choose:"請至少選擇一個清單。", duplicateName:"清單名稱已存在。", deleteConfirm:"刪除此清單及其中所有題目？", createError:"請輸入清單名稱。" },
+    ko: { nav:"내 질문 목록", title:"내 질문 목록", intro:"중요한 문제를 저장하고 퀴즈 밖에서도 원하는 속도로 복습하세요.", createPlaceholder:"새 목록 이름…", create:"목록 만들기", add:"목록에 추가", report:"문항 오류 신고", addTitle:"나중에 복습할 수 있도록 이 문제 저장", reportTitle:"이 문항에 대한 문제 신고 보내기", modalTitle:"문제를 목록에 추가", modalIntro:"하나 이상의 목록을 선택하면 퀴즈가 끝난 뒤에도 복습할 수 있습니다.", modalCreate:"만들고 추가", save:"문제 추가", cancel:"취소", emptyLists:"아직 목록이 없습니다. 새 목록을 만들어 보세요.", emptyList:"목록이 비어 있습니다. 모든 퀴즈에서 문제를 추가할 수 있습니다.", reveal:"정답 보기", hide:"정답 숨기기", answer:"정답", translation:"번역 / 의미", explanation:"설명", remove:"목록에서 삭제", rename:"이름 변경", delete:"삭제", back:"← 홈으로", count:"문항", saved:"목록에 문제가 추가되었습니다.", duplicate:"이미 이 목록에 있는 문제입니다.", choose:"목록을 하나 이상 선택하세요.", duplicateName:"이미 존재하는 목록 이름입니다.", deleteConfirm:"이 목록과 포함된 모든 문제를 삭제할까요?", createError:"목록 이름을 입력하세요." },
+    es: { nav:"Mis listas de preguntas", title:"Mis listas de preguntas", intro:"Guarda aquí las preguntas importantes y repásalas a tu ritmo, fuera de los cuestionarios.", createPlaceholder:"Nombre de la nueva lista…", create:"Crear una lista", add:"Añadir a una lista", report:"Informar de un problema", addTitle:"Guardar esta pregunta para repasarla más tarde", reportTitle:"Enviar un aviso sobre esta pregunta", modalTitle:"Añadir esta pregunta a una lista", modalIntro:"Elige una o varias listas para repasar la pregunta fuera de los cuestionarios.", modalCreate:"Crear y añadir", save:"Añadir pregunta", cancel:"Cancelar", emptyLists:"Todavía no hay listas. Crea una para empezar.", emptyList:"Esta lista está vacía. Puedes añadir preguntas desde cualquier cuestionario.", reveal:"Mostrar respuesta", hide:"Ocultar respuesta", answer:"Respuesta correcta", translation:"Traducción / significado", explanation:"Explicación", remove:"Quitar de la lista", rename:"Renombrar", delete:"Eliminar", back:"← Volver al inicio", count:"pregunta(s)", saved:"Pregunta añadida a la lista.", duplicate:"Esta pregunta ya está en la lista.", choose:"Selecciona al menos una lista.", duplicateName:"Ya existe una lista con ese nombre.", deleteConfirm:"¿Eliminar esta lista y todas sus preguntas?", createError:"Escribe un nombre para la lista." },
+    it: { nav:"Le mie liste di domande", title:"Le mie liste di domande", intro:"Conserva qui le domande importanti e ripassale con calma, fuori dai quiz.", createPlaceholder:"Nome della nuova lista…", create:"Crea una lista", add:"Aggiungi a una lista", report:"Segnala un problema", addTitle:"Salva questa domanda per ripassarla più tardi", reportTitle:"Invia una segnalazione su questa domanda", modalTitle:"Aggiungi la domanda a una lista", modalIntro:"Scegli una o più liste per ripassare la domanda fuori dai quiz.", modalCreate:"Crea e aggiungi", save:"Aggiungi domanda", cancel:"Annulla", emptyLists:"Non ci sono ancora liste. Creane una per iniziare.", emptyList:"Questa lista è vuota. Puoi aggiungere domande da qualsiasi quiz.", reveal:"Mostra la risposta", hide:"Nascondi la risposta", answer:"Risposta corretta", translation:"Traduzione / significato", explanation:"Spiegazione", remove:"Rimuovi dalla lista", rename:"Rinomina", delete:"Elimina", back:"← Torna alla home", count:"domanda/e", saved:"Domanda aggiunta alla lista.", duplicate:"Questa domanda è già nella lista.", choose:"Seleziona almeno una lista.", duplicateName:"Esiste già una lista con questo nome.", deleteConfirm:"Eliminare questa lista e tutte le domande contenute?", createError:"Inserisci il nome della lista." },
+    ne: { nav:"मेरा प्रश्न सूची", title:"मेरा प्रश्न सूची", intro:"महत्त्वपूर्ण प्रश्नहरू यहाँ सुरक्षित राख्नुहोस् र क्विजबाहिर आफ्नै गतिमा दोहोर्‍याउनुहोस्।", createPlaceholder:"नयाँ सूचीको नाम…", create:"सूची बनाउनुहोस्", add:"सूचीमा थप्नुहोस्", report:"प्रश्नको समस्या रिपोर्ट गर्नुहोस्", addTitle:"पछि दोहोर्‍याउन यो प्रश्न सुरक्षित गर्नुहोस्", reportTitle:"यो प्रश्नबारे समस्या रिपोर्ट पठाउनुहोस्", modalTitle:"यो प्रश्न सूचीमा थप्नुहोस्", modalIntro:"क्विजबाहिर पुनरावलोकन गर्न एक वा धेरै सूची छान्नुहोस्।", modalCreate:"बनाउनुहोस् र थप्नुहोस्", save:"प्रश्न थप्नुहोस्", cancel:"रद्द गर्नुहोस्", emptyLists:"अहिलेसम्म सूची छैन। सुरु गर्न नयाँ सूची बनाउनुहोस्।", emptyList:"यो सूची खाली छ। कुनै पनि क्विजबाट प्रश्न थप्न सक्नुहुन्छ।", reveal:"उत्तर देखाउनुहोस्", hide:"उत्तर लुकाउनुहोस्", answer:"सही उत्तर", translation:"अनुवाद / अर्थ", explanation:"व्याख्या", remove:"सूचीबाट हटाउनुहोस्", rename:"नाम परिवर्तन", delete:"मेटाउनुहोस्", back:"← गृहपृष्ठमा फर्कनुहोस्", count:"प्रश्न", saved:"प्रश्न सूचीमा थपियो।", duplicate:"यो प्रश्न पहिले नै सूचीमा छ।", choose:"कम्तीमा एउटा सूची छान्नुहोस्।", duplicateName:"यो सूची नाम पहिले नै छ।", deleteConfirm:"यो सूची र यसका सबै प्रश्न मेटाउने?", createError:"सूचीको नाम लेख्नुहोस्।" },
+    my: { nav:"မေးခွန်းစာရင်းများ", title:"ကျွန်ုပ်၏ မေးခွန်းစာရင်းများ", intro:"အရေးကြီးသော မေးခွန်းများကို သိမ်းဆည်းပြီး quiz ပြင်ပတွင် မိမိအရှိန်အတိုင်း ပြန်လည်လေ့လာပါ။", createPlaceholder:"စာရင်းအသစ်အမည်…", create:"စာရင်းဖန်တီးရန်", add:"စာရင်းထဲသို့ ထည့်ရန်", report:"မေးခွန်းပြဿနာကို တိုင်ကြားရန်", addTitle:"နောက်မှ ပြန်လေ့လာရန် ဤမေးခွန်းကို သိမ်းဆည်းပါ", reportTitle:"ဤမေးခွန်းအကြောင်း တိုင်ကြားချက်ပို့ရန်", modalTitle:"ဤမေးခွန်းကို စာရင်းထဲထည့်ရန်", modalIntro:"Quiz ပြင်ပတွင် ပြန်လည်လေ့လာရန် စာရင်းတစ်ခု သို့မဟုတ် အများအပြားကို ရွေးပါ။", modalCreate:"ဖန်တီးပြီး ထည့်ရန်", save:"မေးခွန်းထည့်ရန်", cancel:"မလုပ်တော့ပါ", emptyLists:"စာရင်းမရှိသေးပါ။ စတင်ရန် စာရင်းအသစ်ဖန်တီးပါ။", emptyList:"ဤစာရင်းတွင် မေးခွန်းမရှိသေးပါ။ မည်သည့် quiz မှမဆို ထည့်နိုင်သည်။", reveal:"အဖြေပြရန်", hide:"အဖြေဖျောက်ရန်", answer:"မှန်ကန်သောအဖြေ", translation:"ဘာသာပြန် / အဓိပ္ပာယ်", explanation:"ရှင်းလင်းချက်", remove:"စာရင်းမှဖယ်ရှားရန်", rename:"အမည်ပြောင်းရန်", delete:"ဖျက်ရန်", back:"← ပင်မစာမျက်နှာသို့", count:"မေးခွန်း", saved:"မေးခွန်းကို စာရင်းထဲထည့်ပြီးပါပြီ။", duplicate:"ဤမေးခွန်းသည် စာရင်းထဲတွင် ရှိပြီးသားဖြစ်သည်။", choose:"အနည်းဆုံး စာရင်းတစ်ခု ရွေးပါ။", duplicateName:"ဤစာရင်းအမည် ရှိပြီးသားဖြစ်သည်။", deleteConfirm:"ဤစာရင်းနှင့် မေးခွန်းအားလုံးကို ဖျက်မလား။", createError:"စာရင်းအမည် ထည့်ပါ။" },
+    be: { nav:"Мае спісы пытанняў", title:"Мае спісы пытанняў", intro:"Захоўвай тут важныя пытанні і паўтарай іх у сваім тэмпе па-за тэстамі.", createPlaceholder:"Назва новага спісу…", create:"Стварыць спіс", add:"Дадаць у спіс", report:"Паведаміць пра праблему", addTitle:"Захаваць пытанне для паўтору пазней", reportTitle:"Адправіць паведамленне пра праблему ў пытанні", modalTitle:"Дадаць пытанне ў спіс", modalIntro:"Выберы адзін або некалькі спісаў, каб паўтараць пытанне па-за тэстамі.", modalCreate:"Стварыць і дадаць", save:"Дадаць пытанне", cancel:"Скасаваць", emptyLists:"Пакуль няма спісаў. Ствары першы спіс.", emptyList:"Гэты спіс пусты. Можна дадаваць пытанні з любога тэсту.", reveal:"Паказаць адказ", hide:"Схаваць адказ", answer:"Правільны адказ", translation:"Пераклад / значэнне", explanation:"Тлумачэнне", remove:"Выдаліць са спісу", rename:"Перайменаваць", delete:"Выдаліць", back:"← На галоўную", count:"пытанне(ў)", saved:"Пытанне дададзена ў спіс.", duplicate:"Гэтае пытанне ўжо ёсць у спісе.", choose:"Выберы хаця б адзін спіс.", duplicateName:"Спіс з такой назвай ужо існуе.", deleteConfirm:"Выдаліць гэты спіс і ўсе пытанні ў ім?", createError:"Увядзі назву спісу." }
+  };
+
+  const labels = () => copy[localStorage.getItem("shinkanzenN2Language") || document.documentElement.lang || "fr"] || copy.fr;
+  const escapeHtml = value => String(value == null ? "" : value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
+  const store = createQuestionListStore(window.localStorage, STORAGE_KEY);
+  const currentQuestions = Object.create(null);
+  let activeListId = null;
+  let activeSource = null;
+  const revealed = new Set();
+
+  function subjectName(subject) {
+    const value = String(subject || "");
+    if (value.includes("n3")) return "Grammaire N3";
+    if (value.includes("kanji")) return "漢字";
+    if (value.includes("vocab")) return "語彙";
+    if (value.includes("theme-betsu")) return "テーマ別";
+    if (value.includes("grammar")) return "Grammaire N2";
+    return value || "Question";
+  }
+
+  function updateActionButtons(language) {
+    const text = copy[language] || copy.fr;
+    document.querySelectorAll(".question-list-add-btn").forEach(button => {
+      button.textContent = "＋ " + text.add;
+      button.title = text.addTitle;
+      button.setAttribute("aria-label", text.addTitle);
+    });
+    document.querySelectorAll(".question-report-btn").forEach(button => {
+      button.textContent = "⚑ " + text.report;
+      button.title = text.reportTitle;
+      button.setAttribute("aria-label", text.report);
+    });
+  }
+
+  function setCurrent(source, question) {
+    if (!source || !question) return;
+    currentQuestions[source] = {
+      key: String(question.key || ""),
+      subject: String(question.subject || ""),
+      prompt: String(question.prompt || ""),
+      choices: Array.isArray(question.choices) ? question.choices.map(value => String(value)) : [],
+      correctAnswer: String(question.correctAnswer || ""),
+      translation: String(question.translation || ""),
+      explanation: String(question.explanation || "")
+    };
+  }
+
+  function renderModal() {
+    const modal = document.getElementById("question-list-modal");
+    if (!modal) return;
+    const text = labels();
+    const options = modal.querySelector("#question-list-modal-options");
+    const state = store.getState();
+    const selected = new Set(Array.from(modal.querySelectorAll("[data-question-list-choice]:checked")).map(input => input.value));
+    options.innerHTML = state.lists.map(list => {
+      const checked = selected.has(list.id) || (selected.size === 0 && state.lists.length === 1);
+      return '<label class="question-list-modal-option"><input type="checkbox" data-question-list-choice value="' + escapeHtml(list.id) + '"' + (checked ? " checked" : "") + '><span>' + escapeHtml(list.name) + '</span><small>' + list.questions.length + '</small></label>';
+    }).join("");
+    modal.querySelector("#question-list-modal-title").textContent = text.modalTitle;
+    modal.querySelector("#question-list-modal-intro").textContent = text.modalIntro;
+    modal.querySelector("#question-list-modal-new-name").placeholder = text.createPlaceholder;
+    modal.querySelector("#question-list-modal-create").textContent = text.modalCreate;
+    modal.querySelector("#question-list-modal-save").textContent = text.save;
+    modal.querySelector("#question-list-modal-cancel").textContent = text.cancel;
+  }
+
+  function openAddModal(source) {
+    if (!currentQuestions[source] || !currentQuestions[source].key) return;
+    activeSource = source;
+    const modal = document.getElementById("question-list-modal");
+    modal.hidden = false;
+    modal.querySelector("#question-list-modal-status").textContent = "";
+    modal.querySelector("#question-list-modal-new-name").value = "";
+    renderModal();
+    modal.querySelector("#question-list-modal-new-name").focus();
+  }
+
+  function closeModal() {
+    const modal = document.getElementById("question-list-modal");
+    if (modal) modal.hidden = true;
+  }
+
+  function renderPage() {
+    const text = labels();
+    const page = document.getElementById("screen-question-lists");
+    if (!page) return;
+    document.getElementById("question-lists-title").textContent = text.title;
+    document.getElementById("question-lists-intro").textContent = text.intro;
+    document.getElementById("question-list-create-name").placeholder = text.createPlaceholder;
+    document.getElementById("question-list-create-submit").textContent = text.create;
+    document.getElementById("question-lists-back").textContent = text.back;
+    const state = store.getState();
+    if (!state.lists.some(list => list.id === activeListId)) activeListId = state.lists[0] ? state.lists[0].id : null;
+    const active = state.lists.find(list => list.id === activeListId);
+    const manager = document.getElementById("question-lists-manager");
+    manager.innerHTML = state.lists.length ? state.lists.map(list =>
+      '<button type="button" class="question-list-tab' + (list.id === activeListId ? " is-active" : "") + '" data-question-list-select="' + escapeHtml(list.id) + '"><span>' + escapeHtml(list.name) + '</span><small class="question-list-tab-count">' + list.questions.length + '</small></button>'
+    ).join("") : '<div class="question-list-empty">' + escapeHtml(text.emptyLists) + '</div>';
+    const entries = document.getElementById("question-list-entries");
+    if (!active) {
+      entries.innerHTML = "";
+    } else {
+      manager.insertAdjacentHTML("beforeend",
+        '<div class="question-list-management"><button type="button" data-question-list-rename="' + escapeHtml(active.id) + '">' + escapeHtml(text.rename) + '</button><button type="button" data-question-list-delete="' + escapeHtml(active.id) + '">' + escapeHtml(text.delete) + '</button></div>'
+      );
+      entries.innerHTML = active.questions.length ? active.questions.map(question => {
+        const open = revealed.has(active.id + "|" + question.key);
+        const choices = question.choices.length ? '<ol class="question-list-entry-choices">' + question.choices.map(choice => '<li>' + escapeHtml(choice) + '</li>').join("") + '</ol>' : "";
+        const answer = open ? '<div class="question-list-entry-answer"><strong>' + escapeHtml(text.answer) + ' : ' + escapeHtml(question.correctAnswer || "—") + '</strong>' +
+          (question.translation ? '<p><b>' + escapeHtml(text.translation) + ' :</b> ' + escapeHtml(question.translation) + '</p>' : "") +
+          (question.explanation ? '<p><b>' + escapeHtml(text.explanation) + ' :</b> ' + escapeHtml(question.explanation) + '</p>' : "") + '</div>' : "";
+        return '<article class="question-list-entry"><div class="question-list-entry-head"><span class="question-list-entry-subject">' + escapeHtml(subjectName(question.subject)) + '</span><div class="question-list-entry-actions"><button type="button" data-question-list-remove="' + escapeHtml(question.key) + '">' + escapeHtml(text.remove) + '</button></div></div><h3>' + escapeHtml(question.prompt || "—") + '</h3>' + choices + answer + '<div class="question-list-entry-actions"><button type="button" class="secondary-btn" data-question-list-reveal="' + escapeHtml(question.key) + '">' + escapeHtml(open ? text.hide : text.reveal) + '</button></div></article>';
+      }).join("") : '<div class="question-list-empty">' + escapeHtml(text.emptyList) + '</div>';
+    }
+    const total = state.lists.reduce((sum, list) => sum + list.questions.length, 0);
+    const count = document.getElementById("dashboard-question-lists-count");
+    if (count) count.textContent = total + " " + text.count;
+    const nav = document.getElementById("dashboard-question-lists-btn");
+    if (nav) {
+      const span = nav.querySelector("span");
+      if (span) span.textContent = text.nav;
+    }
+    updateActionButtons(localStorage.getItem("shinkanzenN2Language") || document.documentElement.lang || "fr");
+  }
+
+  function createListFromInput(input, selectNew) {
+    const text = labels();
+    const name = input.value.trim();
+    if (!name) return null;
+    const id = store.createList(name);
+    if (!id) {
+      const status = document.getElementById("question-list-modal-status");
+      if (status) status.textContent = text.duplicateName;
+      return null;
+    }
+    if (selectNew) activeListId = id;
+    input.value = "";
+    renderPage();
+    renderModal();
+    return id;
+  }
+
+  function init() {
+    const modal = document.createElement("div");
+    modal.id = "question-list-modal";
+    modal.className = "question-list-modal";
+    modal.hidden = true;
+    modal.innerHTML = '<div class="question-list-dialog" role="dialog" aria-modal="true" aria-labelledby="question-list-modal-title"><h2 id="question-list-modal-title"></h2><p id="question-list-modal-intro"></p><div id="question-list-modal-options" class="question-list-modal-options"></div><form id="question-list-modal-create-form" class="question-list-modal-create"><input id="question-list-modal-new-name" type="text" maxlength="60" autocomplete="off"><button id="question-list-modal-create" type="submit" class="secondary-btn"></button></form><p id="question-list-modal-status" class="question-list-modal-status" role="status"></p><div class="question-list-modal-actions"><button id="question-list-modal-cancel" type="button" class="secondary-btn"></button><button id="question-list-modal-save" type="button" class="primary-btn"></button></div></div>';
+    document.body.appendChild(modal);
+
+    document.getElementById("question-list-create-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const input = document.getElementById("question-list-create-name");
+      const id = store.createList(input.value);
+      if (!id) return;
+      activeListId = id;
+      input.value = "";
+      renderPage();
+    });
+
+    document.getElementById("question-lists-back").addEventListener("click", () => screen("dashboard"));
+    document.getElementById("dashboard-question-lists-btn").addEventListener("click", () => {
+      renderPage();
+      screen("question-lists");
+    });
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal || event.target.closest("#question-list-modal-cancel")) closeModal();
+      const reveal = event.target.closest("#question-list-modal-save");
+      if (reveal) {
+        const text = labels();
+        const selected = Array.from(modal.querySelectorAll("[data-question-list-choice]:checked")).map(input => input.value);
+        if (!selected.length) {
+          modal.querySelector("#question-list-modal-status").textContent = text.choose;
+          return;
+        }
+        const question = currentQuestions[activeSource];
+        let added = 0;
+        selected.forEach(id => { if (store.addQuestion(id, question)) added++; });
+        modal.querySelector("#question-list-modal-status").textContent = added ? text.saved : text.duplicate;
+        renderPage();
+        window.setTimeout(closeModal, 650);
+      }
+    });
+
+    modal.querySelector("#question-list-modal-create-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const input = modal.querySelector("#question-list-modal-new-name");
+      const id = createListFromInput(input, false);
+      if (id) {
+        const status = modal.querySelector("#question-list-modal-status");
+        if (status) status.textContent = "";
+        renderModal();
+        const checkbox = Array.from(modal.querySelectorAll("[data-question-list-choice]")).find(item => item.value === id);
+        if (checkbox) checkbox.checked = true;
+      }
+    });
+
+    document.addEventListener("click", event => {
+      const add = event.target.closest("[data-question-list-add]");
+      if (add) {
+        openAddModal(add.dataset.questionListAdd);
+        return;
+      }
+      const select = event.target.closest("[data-question-list-select]");
+      if (select) {
+        activeListId = select.dataset.questionListSelect;
+        revealed.clear();
+        renderPage();
+        return;
+      }
+      const reveal = event.target.closest("[data-question-list-reveal]");
+      if (reveal) {
+        const key = activeListId + "|" + reveal.dataset.questionListReveal;
+        if (revealed.has(key)) revealed.delete(key); else revealed.add(key);
+        renderPage();
+        return;
+      }
+      const remove = event.target.closest("[data-question-list-remove]");
+      if (remove) {
+        store.removeQuestion(activeListId, remove.dataset.questionListRemove);
+        revealed.delete(activeListId + "|" + remove.dataset.questionListRemove);
+        renderPage();
+        return;
+      }
+      const rename = event.target.closest("[data-question-list-rename]");
+      if (rename) {
+        const list = store.getState().lists.find(item => item.id === rename.dataset.questionListRename);
+        const name = window.prompt(labels().rename + " :", list ? list.name : "");
+        if (name !== null) store.renameList(rename.dataset.questionListRename, name);
+        renderPage();
+        return;
+      }
+      const removeList = event.target.closest("[data-question-list-delete]");
+      if (removeList) {
+        if (window.confirm(labels().deleteConfirm)) {
+          store.deleteList(removeList.dataset.questionListDelete);
+          activeListId = null;
+          renderPage();
+        }
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeModal();
+    });
+    renderPage();
+  }
+
+  window.questionLists = { setCurrent, updateActionButtons, render: renderPage, openAddModal, store };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

@@ -77,7 +77,7 @@ test("contextual dictionary dialog initializes its accessible labels in the sele
 
 test("localized module assets use fresh cache versions", () => {
   const html = read("index.html");
-  assert.ok(html.includes("theme-betsu.js?v=20261205-ui-localization1"));
+  assert.ok(html.includes("theme-betsu.js?v=20261207-personal-question-lists1"));
   assert.ok(html.includes("random-all-quiz.js?v=20261206-random-02-balanced1"));
   assert.ok(html.includes("contextual-dictionary.js?v=20261205-ui-localization1"));
 });
