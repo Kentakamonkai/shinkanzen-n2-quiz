@@ -756,7 +756,7 @@ test("contextual dictionary protects vocabulary targets, answer options and Kanj
       kanjiDisabled: !kanji.includes("data-context-dictionary-term")
     };
   });
-  expect(audit.size).toBe(48);
+  expect(audit.size).toBe(76);
   expect(audit.ordinaryHasTerm).toBe(true);
   expect(audit.choiceProtected).toBe(true);
   expect(audit.answerProtected).toBe(true);
@@ -783,7 +783,7 @@ test("contextual dictionary entries have reviewed readings and clean French/Engl
       reviewMetadataPresent: data?.editorial_review?.japanese_readings?.count === 48 && data?.editorial_review?.french?.count === 48 && data?.editorial_review?.english?.count === 48
     };
   });
-  expect(audit.count).toBe(48);
+  expect(audit.count).toBe(76);
   expect(audit.allReadingsPresent).toBe(true);
   expect(audit.allContextsPresent).toBe(true);
   expect(audit.allDefinitionsPresent).toBe(true);
@@ -887,7 +887,7 @@ test("all contextual dictionary terms are present in their Japanese source conte
       missingReadings: entries.filter(entry => !entry.reading).map(entry => entry.term)
     };
   });
-  expect(audit.count).toBe(48);
+  expect(audit.count).toBe(76);
   expect(audit.missingTerms).toEqual([]);
   expect(audit.missingReadings).toEqual([]);
 });
