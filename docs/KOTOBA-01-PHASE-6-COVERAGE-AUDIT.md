@@ -1,7 +1,7 @@
 # KOToba-01 — Audit de couverture de l'étape 6
 
 **Date :** 2026-12-06  
-**Base examinée :** `main`, commit `4421717b0fbed03d8a542bbffe7d343e5a5d6c1b` (après PR #148)  
+**Base examinée :** `main`, commit `c53951ae5800b0bcfef20ca3fb81a9b7b6b1f7e2` (après PR #160)  
 **Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
 
 Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
@@ -19,8 +19,8 @@ Cet audit classe la **preuve existante**, pas la qualité linguistique des tradu
 | テーマ別 — grammaire | Le test de restauration vérifie le fallback de traduction de phrase et conserve la glose dans l'explication. | **Partiel** — fixture sans traduction de phrase ; une phrase réellement traduite n'est pas comparée à la source |
 | テーマ別 — kanji | PR #128 vérifie la lecture attendue et l'absence de traduction de phrase dans le feedback. Le test vérifie aussi les entrées A/B. | **Vérifié** — parcours kanji ciblé |
 | テーマ別 — vocabulaire | PR #152 vérifie le prompt et la bonne réponse de la question active, et garantit que la glose française `meaning` n'est pas présentée comme une traduction de phrase. | **Partiel** — la question est correctement identifiée, mais aucune traduction de phrase localisée n'est fournie par cette banque |
-| Random All | Les tests vérifient le snapshot multi-source exact et sa restauration. Aucun test ciblé ne soumet une réponse puis ne compare le feedback à la question source restaurée. | **Non confirmé** |
-| Boss — grammaire / vocabulaire | Le test Boss vérifie la banque mixte, les cœurs et la reprise ; les tests génériques vérifient séparément des branches de sources. Aucun test ciblé n'associe le feedback d'une question grammaire et d'une question vocabulaire au mode Boss réel. | **Non confirmé** |
+| Random All | PR #160 force une session multi-source, soumet des réponses et compare le feedback à la traduction résolue depuis la question exacte de chaque source, y compris le fallback indisponible. | **Vérifié** — test ciblé multi-source |
+| Boss — grammaire / vocabulaire | PR #162 injecte dans le parcours Boss des questions issues des banques réelles grammaire et vocabulaire, puis compare le feedback rendu à la définition/traduction résolue depuis chaque question active. | **Vérifié** — test ciblé pour les deux sources en français |
 | Survival / Time Attack | Les tests vérifient feedback visible, progression et reprise du mode/compte à rebours. La propriété exacte du texte de feedback après reprise n'est pas vérifiée dans ces modes. | **Partiel** |
 
 ## 2. Historique × action × stockage
@@ -46,7 +46,7 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 
 ## 3. Priorités de la suite
 
-1. Ajouter des preuves ciblées pour les cases feedback non confirmées : Random All multi-source, Boss grammaire/vocabulaire, puis feedback après reprise Survival/Time Attack. テーマ別 vocabulaire est désormais partiellement couvert par PR #152.
+1. Ajouter des preuves ciblées pour le feedback après reprise Survival/Time Attack. Random All est vérifié par PR #160 et Boss grammaire/vocabulaire par PR #162. テーマ別 vocabulaire reste partiellement couvert par PR #152/#155.
 2. Étendre les actions d'historique (bilan et suppression) aux autres formats de session, en distinguant les stockages communs et autonomes ; N3 est désormais couvert par PR #150.
 3. Continuer à rechercher les tests génériques pertinents avant de déclarer une case absente.
 
@@ -72,3 +72,12 @@ La case passe de « non confirmé » à « partiel » : l'association question/r
 La PR #155 corrige le feedback du parcours vocabulaire テーマ別 pour afficher la définition, sans la présenter comme une traduction de phrase. En français, le feedback utilise le sens français porté par l'entrée source. Dans le moteur commun après reprise, les questions `theme-betsu-vocab` suivent le chemin vocabulaire et utilisent le résolveur de définitions ; lorsqu'aucune définition n'existe dans la langue choisie, un message localisé explicite est affiché au lieu de divulguer le sens français.
 
 Les tests E2E couvrent un jeu déterministe en français et une session restaurée en anglais. Le statut reste **partiel** : les neuf autres locales, l'ensemble des entrées et leur validation linguistique ne sont pas certifiés. L'étape 6 reste ouverte et l'étape 4 demeure un bloqueur obligatoire.
+
+
+## Mise à jour — PR #160 : feedback Random All multi-source (2026-12-07)
+
+La PR #160 ajoute une vérification E2E du feedback Random All sur une session mixte. Pour chaque question du parcours, le test détermine la source de la question active et compare le texte rendu à la traduction résolue depuis cette même question, y compris le fallback localisé lorsque la traduction n'est pas disponible. La PR est fusionnée dans `main` (commit `c53951a`). Le statut Random All passe à **vérifié** pour ce parcours ciblé.
+
+## Mise à jour — PR #162 : feedback Boss grammaire/vocabulaire (2026-12-07)
+
+La PR #162 ajoute une preuve E2E du feedback des deux sources dans le mode Boss. Elle utilise une question issue de la banque réelle de grammaire N2 et une question issue de la banque réelle de vocabulaire, les injecte dans une session Boss déterministe, soumet une mauvaise réponse et compare le feedback affiché au résultat du résolveur propre à la question active. La couverture porte sur les deux branches de source en français ; elle ne constitue pas une revue linguistique des entrées ni une certification des onze langues. L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire.
