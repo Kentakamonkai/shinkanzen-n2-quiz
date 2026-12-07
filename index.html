@@ -163,7 +163,7 @@
       </button>
       <button id="dashboard-question-lists-btn" class="profile-detail-btn question-lists-shortcut-btn player-shortcut-lists" type="button">
         <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 6.5h15a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2Z"/><path d="M11 11h10M11 16h10M11 21h6"/><path d="M10 3.5h14a2 2 0 0 1 2 2"/></svg></span>
-        <span class="player-shortcut-copy"><span class="player-shortcut-label">Mes listes de questions</span><small id="dashboard-question-lists-count">0 question</small></span><b aria-hidden="true">↗</b>
+        <span class="player-shortcut-copy"><span class="player-shortcut-label">Mes listes de questions</span></span><b aria-hidden="true">↗</b>
       </button>
       <button id="dashboard-countdown-btn" class="profile-detail-btn countdown-shortcut-btn player-shortcut-countdown" type="button">
         <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="10.5"/><path d="M16 11.5V18l4.5 2.5M12 3.5h8M16 3.5v4M23.5 9.5l2-2"/></svg></span>
@@ -366,13 +366,21 @@
 </section>
 <section id="screen-question-lists" class="screen app-page question-lists-screen">
   <div class="section-heading"><p class="eyebrow" id="question-lists-eyebrow">TON CARNET PERSONNEL</p><h1 id="question-lists-title">Mes listes de questions</h1><p class="muted" id="question-lists-intro">Garde les questions importantes ici et revois-les à ton rythme, en dehors des quiz.</p></div>
-  <form id="question-list-create-form" class="question-list-create-form">
-    <label class="sr-only" for="question-list-create-name">Nom de la nouvelle liste</label>
-    <input id="question-list-create-name" type="text" maxlength="60" placeholder="Nom de la nouvelle liste…" autocomplete="off">
-    <button class="primary-btn" type="submit" id="question-list-create-submit">Créer une liste</button>
-  </form>
-  <div id="question-lists-manager" class="question-lists-manager"></div>
-  <div id="question-list-entries" class="question-list-entries" aria-live="polite"></div>
+  <div id="question-lists-workspace" class="question-lists-workspace">
+    <aside class="question-lists-sidebar">
+      <div class="question-lists-sidebar-kicker"><span aria-hidden="true">✦</span><span>COLLECTIONS</span></div>
+      <form id="question-list-create-form" class="question-list-create-form">
+        <label class="sr-only" for="question-list-create-name">Nom de la nouvelle liste</label>
+        <input id="question-list-create-name" type="text" maxlength="60" placeholder="Nom de la nouvelle liste…" autocomplete="off">
+        <button class="primary-btn" type="submit" id="question-list-create-submit"><span aria-hidden="true">＋</span><span>Créer une liste</span></button>
+      </form>
+      <div id="question-lists-manager" class="question-lists-manager" role="list"></div>
+    </aside>
+    <div class="question-lists-main">
+      <div id="question-list-active-header" class="question-list-active-header"></div>
+      <div id="question-list-entries" class="question-list-entries" aria-live="polite"></div>
+    </div>
+  </div>
   <div class="sticky-actions"><button id="question-lists-back" class="secondary-btn" type="button">← Retour à l’accueil</button></div>
 </section>
 <section id="screen-countdown" class="screen app-page countdown-screen">
@@ -751,6 +759,6 @@
 <script src="study-companion.js?v=20261205-secondary-i18n1"></script>
 <script src="live-localization.js?v=20261202-live-localization2"></script>
 <script src="update-manager.js?v=20261205-update-locale1"></script>
-<script src="question-lists.js?v=20261207-player-card-shortcuts2"></script>\n<script src="course-structure.js?v=20261205-course-structure1"></script>
+<script src="question-lists.js?v=20261207-player-shortcuts-lists-v1"></script>\n<script src="course-structure.js?v=20261205-course-structure1"></script>
 </body>
 </html>
