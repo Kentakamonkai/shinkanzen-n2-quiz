@@ -20,7 +20,7 @@ Cet audit classe la **preuve existante**, pas la qualité linguistique des tradu
 | テーマ別 — kanji | PR #128 vérifie la lecture attendue et l'absence de traduction de phrase dans le feedback. Le test vérifie aussi les entrées A/B. | **Vérifié** — parcours kanji ciblé |
 | テーマ別 — vocabulaire | PR #152 vérifie le prompt et la bonne réponse de la question active, et garantit que la glose française `meaning` n'est pas présentée comme une traduction de phrase. | **Partiel** — la question est correctement identifiée, mais aucune traduction de phrase localisée n'est fournie par cette banque |
 | Random All | PR #160 force une session multi-source, soumet des réponses et compare le feedback à la traduction résolue depuis la question exacte de chaque source, y compris le fallback indisponible. | **Vérifié** — test ciblé multi-source |
-| Boss — grammaire / vocabulaire | PR #161 injecte dans le parcours Boss des questions issues des banques réelles grammaire et vocabulaire, puis compare le feedback rendu à la définition/traduction résolue depuis chaque question active. | **Vérifié** — test ciblé pour les deux sources en français |
+| Boss — grammaire / vocabulaire | PR #162 injecte dans le parcours Boss des questions issues des banques réelles grammaire et vocabulaire, puis compare le feedback rendu à la définition/traduction résolue depuis chaque question active. | **Vérifié** — test ciblé pour les deux sources en français |
 | Survival / Time Attack | Les tests vérifient feedback visible, progression et reprise du mode/compte à rebours. La propriété exacte du texte de feedback après reprise n'est pas vérifiée dans ces modes. | **Partiel** |
 
 ## 2. Historique × action × stockage
@@ -46,7 +46,7 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 
 ## 3. Priorités de la suite
 
-1. Ajouter des preuves ciblées pour le feedback après reprise Survival/Time Attack. Random All est vérifié par PR #160 et Boss grammaire/vocabulaire par PR #161. テーマ別 vocabulaire reste partiellement couvert par PR #152/#155.
+1. Ajouter des preuves ciblées pour le feedback après reprise Survival/Time Attack. Random All est vérifié par PR #160 et Boss grammaire/vocabulaire par PR #162. テーマ別 vocabulaire reste partiellement couvert par PR #152/#155.
 2. Étendre les actions d'historique (bilan et suppression) aux autres formats de session, en distinguant les stockages communs et autonomes ; N3 est désormais couvert par PR #150.
 3. Continuer à rechercher les tests génériques pertinents avant de déclarer une case absente.
 
@@ -78,6 +78,6 @@ Les tests E2E couvrent un jeu déterministe en français et une session restaur�
 
 La PR #160 ajoute une vérification E2E du feedback Random All sur une session mixte. Pour chaque question du parcours, le test détermine la source de la question active et compare le texte rendu à la traduction résolue depuis cette même question, y compris le fallback localisé lorsque la traduction n'est pas disponible. La PR est fusionnée dans `main` (commit `c53951a`). Le statut Random All passe à **vérifié** pour ce parcours ciblé.
 
-## Mise à jour — PR #161 : feedback Boss grammaire/vocabulaire (2026-12-07)
+## Mise à jour — PR #162 : feedback Boss grammaire/vocabulaire (2026-12-07)
 
-La PR #161 ajoute une preuve E2E du feedback des deux sources dans le mode Boss. Elle utilise une question issue de la banque réelle de grammaire N2 et une question issue de la banque réelle de vocabulaire, les injecte dans une session Boss déterministe, soumet une mauvaise réponse et compare le feedback affiché au résultat du résolveur propre à la question active. La couverture porte sur les deux branches de source en français ; elle ne constitue pas une revue linguistique des entrées ni une certification des onze langues. L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire.
+La PR #162 ajoute une preuve E2E du feedback des deux sources dans le mode Boss. Elle utilise une question issue de la banque réelle de grammaire N2 et une question issue de la banque réelle de vocabulaire, les injecte dans une session Boss déterministe, soumet une mauvaise réponse et compare le feedback affiché au résultat du résolveur propre à la question active. La couverture porte sur les deux branches de source en français ; elle ne constitue pas une revue linguistique des entrées ni une certification des onze langues. L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire.
