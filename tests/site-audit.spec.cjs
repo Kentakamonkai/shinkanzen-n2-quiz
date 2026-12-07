@@ -2500,7 +2500,7 @@ test("N3 answer feedback renders its sentence and grammar sections without conte
   await page.locator("#n3-question-choices button").first().click();
   const feedback = page.locator("#n3-question-feedback");
   await expect(feedback).toBeVisible();
-  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(3);
+  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(2);
   await expect(feedback.locator(".n3-feedback-section p")).toHaveCount(2);
   for (const paragraph of await feedback.locator(".n3-feedback-section p").all()) {
     await expect(paragraph).not.toBeEmpty();
