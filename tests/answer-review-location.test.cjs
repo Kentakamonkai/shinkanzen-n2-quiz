@@ -8,7 +8,7 @@ test("main answer feedback provides a localized textbook review location",()=>{
  const app=read("app.js");
  assert.match(app,/function getQuestionReviewLocation\(question\)/);
  for(const key of ["文法N2","文法N3","語彙","漢字","テーマ別"])assert.ok(app.includes(key));
- for(const locale of ["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"])assert.ok(app.includes(locale+':{where:'));
+ for(const locale of ["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"])assert.ok(app.includes('"'+locale+'":{"where":'));
  assert.match(app,/feedback-review-location/);
 });
 test("N3 and theme answer blocks include the chapter reference",()=>{
