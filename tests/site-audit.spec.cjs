@@ -3273,9 +3273,8 @@ test("personal question lists can be created, receive saved questions and be rev
   await expect(page.locator("#question-lists-workspace")).toBeVisible();
   await expect(page.locator(".question-lists-sidebar")).toBeVisible();
   await expect(page.locator(".question-lists-main")).toBeVisible();
-  await expect(page.locator(".question-list-active-header h2")).toHaveText("Grammaire difficile");
-
   await page.locator('[data-question-list-select]') .filter({ hasText: "Grammaire difficile" }).click();
+  await expect(page.locator(".question-list-active-header h2")).toHaveText("Grammaire difficile");
   await expect(page.locator(".question-list-entry")).toContainText("雨が降っているので");
   await page.locator("[data-question-list-reveal]").click();
   await expect(page.locator(".question-list-entry-answer")).toContainText("持っていく");
