@@ -3629,3 +3629,85 @@ body[data-theme="night"] :is(.no-saves,.subject-options,.resume-banner,.save-act
 }
 body[data-theme="night"] .save-actions button:first-child{background:#263954;color:#e6efff}
 body[data-theme="night"] .save-actions .delete-save{color:#ffaaaa}
+
+
+/* NIGHT THEME — extend the question-lists visual language to data-heavy screens.
+   Deep navy surfaces, restrained blue borders, readable muted text, and warm accents. */
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) {
+  color: #edf2ff;
+}
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) :is(
+  .progress-panel,.progress-kpis article,.sessions-category-card,.sessions-flat-item,
+  .saved-session,.profile-card,.profile-collapsible,.achievement,.progress-stat-line,
+  .save-error-item,.result-panel,.score-card,.stat-card,.missed-item,.mistake-row,
+  .training-journal,.journal-row,.no-data,.empty-state,.error-card,.mistake-card
+) {
+  background: linear-gradient(150deg,#17263d,#111e32) !important;
+  color: #eaf1ff !important;
+  border-color: #344a68 !important;
+  box-shadow: 0 10px 26px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.025) !important;
+}
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) :is(
+  h1,h2,h3,h4,strong,label,.progress-kpis article>strong,.chapter-row,.mistake-row strong,
+  .save-summary-main,.save-summary-score,.sessions-category-card>strong
+) { color: #edf3ff; }
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) :is(
+  p,small,span,.muted,.progress-kpis article>span,.progress-kpis article>small,
+  .sessions-category-card p,.sessions-category-card small,.profile-identity p,
+  .profile-identity small,.journal-row span,.journal-row small,.chapter-score
+) { color: #aebdd4; }
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) :is(
+  .progress-stat-line,.progress-stat-line.nested,.progress-stat-nested-group,
+  .sessions-flat-item>summary,.profile-collapsible-content,.achievement,.title-chip
+) {
+  background: #142238 !important;
+  border-color: #344a68 !important;
+  color: #dce8fa !important;
+}
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) :is(
+  .progress-stat-line>span,.progress-stat-line>strong,.progress-stat-line>small,
+  .save-error-item p,.save-error-item small,.save-error-why
+) { color: #c3d1e6 !important; }
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) :is(
+  .save-error-item,.save-error-details,.journal-row,.mistake-row,.missed-item,
+  .profile-collapsible-content,.save-session-body
+) { border-color: #344760 !important; }
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) :is(
+  .mistake-count,.profile-reward-count,.profile-collapse-icon,.achievement>span,
+  .calendar-grid .day,.xp-track,.score-progress-track,.chapter-bar
+) {
+  background: #263a58 !important;
+  border-color: #405879 !important;
+  color: #dce9ff !important;
+}
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) :is(
+  .calendar-grid .level-1
+) { background: #24436c !important; color: #dceaff !important; }
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) :is(
+  .calendar-grid .level-2
+) { background: #2d5d91 !important; color: #eff6ff !important; }
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) :is(
+  .calendar-grid .level-3,.calendar-grid .level-4
+) { background: #3979bd !important; color: #fff !important; }
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) :is(
+  .profile-identity h2,.save-error-heading strong,.save-error-details h4
+) { color: #f0d48b !important; }
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) :is(
+  .title-chip,.sessions-flat-item button,.save-actions button,.profile-collapsible button
+) {
+  background: #263954 !important;
+  color: #e6efff !important;
+  border-color: #405779 !important;
+}
+body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) :is(
+  .success-note,.no-data
+) { color: #9de0c2 !important; }
+body[data-theme="night"] #screen-mistakes :is(.mistake-row,.missed-item,.save-error-item) {
+  border-left-color: #526d91 !important;
+}
+body[data-theme="night"] #screen-result .score-progress-track,
+body[data-theme="night"] #screen-progress .xp-track { background: #26364e !important; }
+body[data-theme="night"] #screen-progress .progress-focus {
+  background: linear-gradient(145deg,#172b47,#122139) !important;
+  border-color: #3c5b83 !important;
+}
