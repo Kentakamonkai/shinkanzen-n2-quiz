@@ -240,7 +240,7 @@ test("N3 session selector sits beside Start and answer feedback omits contextual
   const feedback = page.locator("#n3-question-feedback");
   await expect(feedback).toBeVisible();
   await expect(feedback).not.toContainText(/pourquoi cette réponse/i);
-  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(2);
+  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(3);
 });
 
 test("N3 saved sessions resume the exact question order and preserve prior answers", async ({ page }) => {
@@ -301,9 +301,10 @@ test("N3 saved sessions resume the exact question order and preserve prior answe
   await page.locator("#n3-question-choices button").first().click();
   const feedback = page.locator("#n3-question-feedback");
   await expect(feedback).toBeVisible();
-  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(2);
+  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(3);
   await expect(feedback.locator(".n3-feedback-section").nth(0)).toContainText("Traduction N3 question 2");
   await expect(feedback.locator(".n3-feedback-section").nth(1)).toContainText("Règle N3 question 2");
+  await expect(feedback.locator(".n3-feedback-section").nth(2)).toContainText("À réviser dans");
 
   const saved = await page.evaluate(() => {
     const record = JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1") || "{}")
@@ -2827,8 +2828,8 @@ test("N3 answer feedback renders its sentence and grammar sections without conte
   await page.locator("#n3-question-choices button").first().click();
   const feedback = page.locator("#n3-question-feedback");
   await expect(feedback).toBeVisible();
-  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(2);
-  await expect(feedback.locator(".n3-feedback-section p")).toHaveCount(2);
+  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(3);
+  await expect(feedback.locator(".n3-feedback-section p")).toHaveCount(3);
   for (const paragraph of await feedback.locator(".n3-feedback-section p").all()) {
     await expect(paragraph).not.toBeEmpty();
   }

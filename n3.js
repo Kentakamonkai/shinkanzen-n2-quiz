@@ -259,12 +259,22 @@
     const content=document.createElement("p");content.textContent=value;
     section.append(heading,content);parent.appendChild(section);
   }
+  const REVIEW_LOCATION_LABEL={fr:"À réviser dans",en:"Review in",vi:"Ôn tập tại","zh-CN":"复习位置","zh-TW":"複習位置",ko:"복습 위치",es:"Repasar en",it:"Ripassa in",ne:"पुनरावृत्ति गर्ने स्थान",my:"ပြန်လည်လေ့လာရန်",be:"Паўтарыць у"};
+  function questionReviewLocation(q){
+    const block=String(q.block||"");
+    const parts=["文法N3"];
+    if(block)parts.push(blockLabel(block));
+    const subtopic=String(q.grammarName||q.grammar||"").trim();
+    if(subtopic)parts.push(subtopic);
+    return parts.join(" · ");
+  }
   function appendQuestionFeedback(parent,q){
     const t=tr(),locale=lang(),parts=splitN3Explanation(q);
     const translation=q.promptTranslations?.[locale]||"";
     const grammarRule=q.ruleTranslations?.[locale]||parts.rule||t.genericExplanation;
     appendFeedbackSection(parent,t.sentenceTranslation,translation||t.translationPending);
     appendFeedbackSection(parent,t.grammarRule,grammarRule);
+    appendFeedbackSection(parent,REVIEW_LOCATION_LABEL[locale]||REVIEW_LOCATION_LABEL.en,questionReviewLocation(q));
   }
   function renderQuestion(){
     const q=sessionQuestions[index],total=sessionQuestions.length,t=tr();

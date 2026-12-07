@@ -187,73 +187,73 @@ const PANDA_LINES={
   vi:{
     neutral:["Sẵn sàng thử sức chưa?","Câu này có đúng trình độ của bạn không nhỉ?","Cùng xem bạn xử lý câu này thế nào nhé!","Bình tĩnh nào, đọc kỹ một chút nhé.","Bạn có cảm giác về câu này không?","Thử thách tiếp theo đây!","Mình tin bạn làm được!","Nào, tập trung nào!"],
     thinking:["Hãy nhìn vào phần đứng trước chỗ trống nhé.","Từ nối này đang chỉ quan hệ gì?","Đọc cả câu rồi mới chọn nhé.","Có manh mối ngay trong ngữ cảnh đấy.","Thử loại những đáp án không hợp nghĩa.","Đừng vội, hãy kiểm tra sắc thái.","Hãy để ý thời điểm của hành động.","Nghĩ xem câu đang bổ sung hay đối lập nhé."],
-    happy:["Chính xác! Bạn làm tốt lắm!","Đúng rồi, tuyệt vời!","Quá chuẩn!","Bạn bắt đúng sắc thái rồi!","Một câu rất đẹp!","Tuyệt! Tiếp tục phát huy nhé.","Mình biết bạn làm được mà!","Panda đang ăn mừng đây!"],
+    happy:["Chính xác! Bạn làm tốt lắm!","Đúng rồi, tuyệt vời!","Quá chuẩn!","Bạn bắt đúng sắc thái rồi!","Một câu rất đẹp!","Tuyệt! Tiếp tục phát huy nhé.","Mình biết bạn làm được mà!","Bạn xứng đáng tự hào về câu trả lời này!"],
     sad:["Câu này không dễ chút nào!","Ôi, đáp án này hơi đánh lừa đấy.","Không sao, mình cùng xem lại nhé.","Lần sau bạn sẽ nhận ra dấu hiệu này.","Sai một câu cũng là một cách học.","Câu này khá hóc búa!","Đừng nản, cứ tiếp tục nhé.","Hãy xem vì sao đáp án kia phù hợp hơn."],
-    focus:["Đã thu hẹp còn hai lựa chọn!","Giờ hãy so sánh sắc thái nhé.","Bạn đã tiến gần hơn rồi.","Còn một bước suy luận nữa thôi.","Tập trung vào phần ngữ pháp nhé.","Hai đáp án này khác nhau ở điểm nào?","Panda cổ vũ bạn!","Sắp tìm ra rồi!"],
+    focus:["Đã thu hẹp còn hai lựa chọn!","Giờ hãy so sánh sắc thái nhé.","Bạn đã tiến gần hơn rồi.","Còn một bước suy luận nữa thôi.","Tập trung vào phần ngữ pháp nhé.","Hai đáp án này khác nhau ở điểm nào?","Bạn đang tiến bộ từng bước!","Sắp tìm ra rồi!"],
     skip:["Không sao, cùng xem đáp án nhé.","Bỏ qua cũng là một lựa chọn học tập.","Mình sẽ giải thích câu này cho bạn.","Đừng lo, ta học từ câu này nhé.","Câu tiếp theo đang chờ bạn!","Không biết cũng không sao đâu."]
   },
   "zh-CN":{
     neutral:["准备好挑战这一题了吗？","这道题你有把握吗？","来看看你能不能拿下这一题！","别着急，先仔细读一遍。","这题会不会正好难住你呢？","下一道挑战来啦！","我相信你可以的！","集中精神，我们开始吧！"],
     thinking:["先看看空格前面的部分。","这个连接形式表达了什么关系？","读完整句话再选择吧。","语境里藏着提示哦。","试着排除意思不合适的选项。","别急，注意语气和细微差别。","想想动作发生的时间。","看看句子是在补充还是对比。"],
-    happy:["答对啦！太棒了！","完全正确！","漂亮的一题！","你抓住语感了！","这题答得真好！","太厉害了，继续加油！","我就知道你可以！","熊猫开始庆祝啦！"],
+    happy:["答对啦！太棒了！","完全正确！","漂亮的一题！","你抓住语感了！","这题答得真好！","太厉害了，继续加油！","我就知道你可以！","这道题答得很出色！"],
     sad:["这题可不简单！","哎呀，这个选项有点迷惑性。","没关系，我们一起看看。","下次你就能认出这个线索了。","答错也是学习的一部分。","这题确实有点难！","别灰心，继续努力。","看看另一个答案为什么更合适。"],
-    focus:["现在只剩两个选项了！","比较一下它们的语气吧。","你已经更接近答案了。","再推理一步就好。","把注意力放在语法上。","这两个选项的区别是什么？","熊猫为你加油！","快找到答案啦！"],
+    focus:["现在只剩两个选项了！","比较一下它们的语气吧。","你已经更接近答案了。","再推理一步就好。","把注意力放在语法上。","这两个选项的区别是什么？","继续保持这个节奏！","快找到答案啦！"],
     skip:["没关系，我们一起看答案。","跳过也是一种学习方式。","让我给你解释这一题吧。","别担心，从这一题继续学习。","下一题还在等你！","不知道也没关系。"]
   },
   "zh-TW":{
     neutral:["準備好挑戰這一題了嗎？","這題你有把握嗎？","來看看你能不能解開這一題！","別急，先仔細讀一遍。","這題會不會剛好難倒你呢？","下一個挑戰來囉！","我相信你做得到！","集中精神，我們開始吧！"],
     thinking:["先看看空格前面的部分。","這個連接形式表達什麼關係？","讀完整個句子再選吧。","語境裡藏著線索喔。","試著排除意思不合的選項。","別急，注意語氣和細微差異。","想想動作發生的時間。","看看句子是在補充還是在對比。"],
-    happy:["答對了！太棒了！","完全正確！","漂亮的一題！","你抓到語感了！","這題答得真好！","太厲害了，繼續加油！","我就知道你可以！","熊貓開始慶祝囉！"],
+    happy:["答對了！太棒了！","完全正確！","漂亮的一題！","你抓到語感了！","這題答得真好！","太厲害了，繼續加油！","我就知道你可以！","這題答得非常出色！"],
     sad:["這題可不簡單！","哎呀，這個選項有點會騙人。","沒關係，我們一起看看。","下次你就能認出這個線索了。","答錯也是學習的一部分。","這題真的有點難！","別灰心，繼續努力。","看看另一個答案為什麼更合適。"],
-    focus:["現在只剩兩個選項了！","比較一下它們的語氣吧。","你已經更接近答案了。","再推理一步就好。","把注意力放在文法上。","這兩個選項差在哪裡呢？","熊貓幫你加油！","快找到答案囉！"],
+    focus:["現在只剩兩個選項了！","比較一下它們的語氣吧。","你已經更接近答案了。","再推理一步就好。","把注意力放在文法上。","這兩個選項差在哪裡呢？","繼續保持這個節奏！","快找到答案囉！"],
     skip:["沒關係，我們一起看答案。","跳過也是一種學習方式。","讓我來解釋這一題吧。","別擔心，從這題繼續學習。","下一題還在等你！","不知道也沒關係。"]
   },
   ko:{
     neutral:["이 문제에 도전할 준비 됐나요?","이 문제, 실력으로 풀 수 있겠어요?","어떻게 풀지 한번 볼까요?","서두르지 말고 차근차근 읽어요.","이번 문제는 조금 어려울지도 몰라요.","다음 도전이 왔어요!","당신이라면 할 수 있어요!","자, 집중해 볼까요?"],
     thinking:["빈칸 앞부분을 먼저 살펴보세요.","이 연결 표현은 어떤 관계를 나타낼까요?","문장 전체를 읽고 선택하세요.","문맥 속에 단서가 숨어 있어요.","의미가 맞지 않는 선택지를 지워 보세요.","서두르지 말고 뉘앙스를 살펴보세요.","동작이 일어나는 시점을 생각해 보세요.","문장이 추가인지 대조인지 살펴보세요."],
-    happy:["정답이에요! 정말 잘했어요!","완벽해요!","멋진 답이에요!","문형의 뉘앙스를 잘 잡았어요!","아주 훌륭해요!","대단해요, 계속 가 봐요!","역시 해낼 줄 알았어요!","판다가 축하하고 있어요!"],
+    happy:["정답이에요! 정말 잘했어요!","완벽해요!","멋진 답이에요!","문형의 뉘앙스를 잘 잡았어요!","아주 훌륭해요!","대단해요, 계속 가 봐요!","역시 해낼 줄 알았어요!","정말 뿌듯한 답이에요!"],
     sad:["이 문제 쉽지 않았어요!","앗, 꽤 헷갈리는 선택지였어요.","괜찮아요, 함께 살펴봐요.","다음에는 이 단서를 알아챌 거예요.","틀리는 것도 배움의 일부예요.","이번 문제는 꽤 까다로웠어요!","기운 내고 다음으로 가요.","다른 답이 왜 더 맞는지 확인해 봐요."],
-    focus:["이제 두 개로 좁혀졌어요!","뉘앙스를 비교해 보세요.","정답에 한 걸음 가까워졌어요.","한 번만 더 생각해 봐요.","문법 표현에 집중하세요.","두 선택지는 무엇이 다를까요?","판다가 응원해요!","거의 다 왔어요!"],
+    focus:["이제 두 개로 좁혀졌어요!","뉘앙스를 비교해 보세요.","정답에 한 걸음 가까워졌어요.","한 번만 더 생각해 봐요.","문법 표현에 집중하세요.","두 선택지는 무엇이 다를까요?","한 걸음씩 실력이 늘고 있어요!","거의 다 왔어요!"],
     skip:["괜찮아요, 함께 정답을 살펴봐요.","건너뛰는 것도 학습 방법이에요.","이 문제를 설명해 드릴게요.","걱정하지 말고 여기서 배워 봐요.","다음 문제가 기다리고 있어요!","모르겠어도 괜찮아요."]
   },
   es:{
     neutral:["¿Preparado para este reto?","¿Estás al nivel de esta pregunta?","A ver cómo te desenvuelves con esta.","Sin prisa: léela con atención.","Esta quizá sea un poco difícil…","¡Aquí llega el siguiente desafío!","¡Confío en ti!","Vamos, concéntrate un poquito."],
     thinking:["Fíjate primero en lo que aparece antes del hueco.","¿Qué relación expresa esta conexión?","Lee la frase completa antes de elegir.","La pista está escondida en el contexto.","Prueba a descartar las opciones que no encajan.","No te precipites: observa el matiz.","Piensa en el momento en que ocurre la acción.","¿La frase añade información o establece un contraste?"],
-    happy:["¡Correcto! ¡Muy bien!","¡Exactamente!","¡Qué buena respuesta!","Has captado el matiz.","¡Una respuesta impecable!","¡Genial, sigue así!","¡Sabía que podías!","¡El panda lo celebra!"],
+    happy:["¡Correcto! ¡Muy bien!","¡Exactamente!","¡Qué buena respuesta!","Has captado el matiz.","¡Una respuesta impecable!","¡Genial, sigue así!","¡Sabía que podías!","¡Puedes sentirte orgulloso de esta respuesta!"],
     sad:["¡Esta no era nada fácil!","Vaya, esa opción era engañosa.","No pasa nada, vamos a revisarla.","La próxima vez reconocerás esta pista.","Equivocarse también forma parte del aprendizaje.","¡Esta sí que tenía truco!","Ánimo, sigue adelante.","Veamos por qué la otra opción encaja mejor."],
-    focus:["¡Ya solo quedan dos opciones!","Compara sus matices.","Estás más cerca de la respuesta.","Solo falta un último razonamiento.","Concéntrate en la estructura gramatical.","¿En qué se diferencian estas dos opciones?","¡El panda te anima!","¡Ya casi lo tienes!"],
+    focus:["¡Ya solo quedan dos opciones!","Compara sus matices.","Estás más cerca de la respuesta.","Solo falta un último razonamiento.","Concéntrate en la estructura gramatical.","¿En qué se diferencian estas dos opciones?","¡Vas avanzando paso a paso!","¡Ya casi lo tienes!"],
     skip:["No pasa nada, veamos juntos la respuesta.","Saltar una pregunta también es válido.","Te explico esta pregunta.","No te preocupes: aprendamos de ella.","¡La siguiente pregunta te espera!","No saberlo está bien."]
   },
   it:{
     neutral:["Pronto per questa sfida?","Sei all'altezza di questa domanda?","Vediamo come te la cavi con questa.","Con calma: leggila bene.","Questa potrebbe essere un po' difficile…","Ecco la prossima sfida!","Credo in te!","Forza, concentrati un attimo."],
     thinking:["Guarda prima la parte che precede lo spazio.","Che rapporto esprime questa connessione?","Leggi tutta la frase prima di scegliere.","L'indizio è nascosto nel contesto.","Prova a eliminare le opzioni che non tornano.","Non avere fretta: osserva la sfumatura.","Pensa al momento in cui avviene l'azione.","La frase aggiunge un'informazione o crea un contrasto?"],
-    happy:["Esatto! Ben fatto!","Proprio così!","Ottima risposta!","Hai colto la sfumatura!","Una risposta perfetta!","Fantastico, continua così!","Sapevo che ce l'avresti fatta!","Il panda festeggia!"],
+    happy:["Esatto! Ben fatto!","Proprio così!","Ottima risposta!","Hai colto la sfumatura!","Una risposta perfetta!","Fantastico, continua così!","Sapevo che ce l'avresti fatta!","Puoi essere fiero di questa risposta!"],
     sad:["Questa non era per niente facile!","Ops, quell'opzione era ingannevole.","Non importa, rivediamola insieme.","La prossima volta riconoscerai l'indizio.","Anche gli errori fanno parte dello studio.","Questa era proprio insidiosa!","Coraggio, vai avanti.","Vediamo perché l'altra risposta è più adatta."],
-    focus:["Ora restano solo due opzioni!","Confronta le loro sfumature.","Sei più vicino alla risposta.","Manca solo un ultimo ragionamento.","Concentrati sulla struttura grammaticale.","Qual è la differenza tra queste due opzioni?","Il panda fa il tifo per te!","Ci sei quasi!"],
+    focus:["Ora restano solo due opzioni!","Confronta le loro sfumature.","Sei più vicino alla risposta.","Manca solo un ultimo ragionamento.","Concentrati sulla struttura grammaticale.","Qual è la differenza tra queste due opzioni?","Stai facendo progressi, passo dopo passo!","Ci sei quasi!"],
     skip:["Non importa, guardiamo insieme la risposta.","Saltare una domanda va bene.","Ti spiego questa domanda.","Non preoccuparti, impariamo da questa.","La prossima domanda ti aspetta!","Non sapere la risposta va bene."]
   },
   ne:{
     neutral:["यो प्रश्नका लागि तयार हुनुहुन्छ?","के तपाईं यो प्रश्नको स्तरमा हुनुहुन्छ?","यो प्रश्न कसरी हल गर्नुहुन्छ, हेरौँ।","हतार नगरी ध्यान दिएर पढ्नुहोस्।","यो अलि गाह्रो हुन सक्छ…","अर्को चुनौती आयो!","मलाई तपाईंमाथि विश्वास छ!","ल, ध्यान केन्द्रित गरौँ।"],
     thinking:["खाली ठाउँअघिको भाग पहिले हेर्नुहोस्।","यो जोड्ने रूपले कस्तो सम्बन्ध देखाउँछ?","छान्नुअघि पूरा वाक्य पढ्नुहोस्।","संकेत वाक्यको सन्दर्भमै छ।","अर्थ नमिल्ने विकल्प हटाएर हेर्नुहोस्।","हतार नगर्नुहोस्, सूक्ष्म अर्थ हेर्नुहोस्।","कार्य कहिले हुन्छ भन्ने सोच्नुहोस्।","वाक्यले थपेको हो कि तुलना गरेको हो, हेर्नुहोस्।"],
-    happy:["सही उत्तर! धेरै राम्रो!","एकदम ठीक!","उत्कृष्ट उत्तर!","तपाईंले सूक्ष्म अर्थ बुझ्नुभयो!","धेरै राम्रो गर्नुभयो!","शानदार, यसरी नै अघि बढ्नुहोस्!","तपाईंले सक्नुहुन्छ भन्ने थाहा थियो!","पाण्डा खुसीले नाच्दैछ!"],
+    happy:["सही उत्तर! धेरै राम्रो!","एकदम ठीक!","उत्कृष्ट उत्तर!","तपाईंले सूक्ष्म अर्थ बुझ्नुभयो!","धेरै राम्रो गर्नुभयो!","शानदार, यसरी नै अघि बढ्नुहोस्!","तपाईंले सक्नुहुन्छ भन्ने थाहा थियो!","तपाईंले उत्कृष्ट उत्तर दिनुभयो!"],
     sad:["यो प्रश्न सजिलो थिएन!","अहो, त्यो विकल्प झुक्याउने खालको थियो।","केही छैन, सँगै हेरौँ।","अर्को पटक यो संकेत चिन्नुहुनेछ।","गल्ती पनि सिकाइको भाग हो।","यो प्रश्न अलि जटिल थियो!","निराश नहुनुहोस्, अघि बढ्नुहोस्।","अर्को उत्तर किन उपयुक्त छ हेरौँ।"],
-    focus:["अब दुईवटा विकल्प मात्र बाँकी छन्!","तिनको अर्थ तुलना गर्नुहोस्।","तपाईं उत्तरको नजिक पुग्नुभयो।","अझ एक पटक सोच्नुहोस्।","व्याकरणमा ध्यान दिनुहोस्।","यी दुई विकल्पमा के फरक छ?","पाण्डाले हौसला दिँदैछ!","उत्तर भेटिनै लाग्यो!"],
+    focus:["अब दुईवटा विकल्प मात्र बाँकी छन्!","तिनको अर्थ तुलना गर्नुहोस्।","तपाईं उत्तरको नजिक पुग्नुभयो।","अझ एक पटक सोच्नुहोस्।","व्याकरणमा ध्यान दिनुहोस्।","यी दुई विकल्पमा के फरक छ?","तपाईंको प्रगति स्पष्ट देखिन्छ!","उत्तर भेटिनै लाग्यो!"],
     skip:["केही छैन, सँगै उत्तर हेरौँ।","प्रश्न छोड्नु पनि ठीक छ।","म यो प्रश्न बुझाइदिन्छु।","चिन्ता नगर्नुहोस्, यसबाट सिकौँ।","अर्को प्रश्नले पर्खिरहेको छ!","थाहा नभए पनि ठीक छ।"]
   },
   my:{
     neutral:["ဒီမေးခွန်းကို စမ်းဖြေဖို့ အဆင်သင့်ပဲလား။","ဒီမေးခွန်းက သင့်အဆင့်နဲ့ ကိုက်ညီသလား။","ဒီတစ်ခုကို ဘယ်လိုဖြေမလဲ ကြည့်ရအောင်။","အလျင်မလိုပါနဲ့၊ သေချာဖတ်ပါ။","ဒီမေးခွန်းက နည်းနည်းခက်နိုင်တယ်နော်။","နောက်ထပ် စိန်ခေါ်မှုလာပြီ။","သင်လုပ်နိုင်မယ်လို့ ယုံကြည်တယ်။","ကဲ၊ အာရုံစိုက်ကြရအောင်။"],
     thinking:["ကွက်လပ်မတိုင်ခင် အပိုင်းကို အရင်ကြည့်ပါ။","ဒီဆက်စပ်ပုံစံက ဘယ်လိုဆက်နွယ်မှုကို ပြသသလဲ။","မရွေးခင် ဝါကျတစ်ခုလုံးကို ဖတ်ပါ။","အရိပ်အမြွက်က အကြောင်းအရာထဲမှာ ရှိနေတယ်။","အဓိပ္ပာယ်မကိုက်တဲ့ အဖြေတွေကို ဖယ်ကြည့်ပါ။","မလောပါနဲ့၊ အဓိပ္ပာယ်ကွဲပြားမှုကို သတိပြုပါ။","လုပ်ဆောင်မှု ဖြစ်ပွားတဲ့အချိန်ကို စဉ်းစားပါ။","ဝါကျက ထပ်ဖြည့်တာလား၊ နှိုင်းယှဉ်တာလား ကြည့်ပါ။"],
-    happy:["မှန်ပါတယ်! အရမ်းကောင်းတယ်။","တိတိကျကျ မှန်ပါတယ်။","အဖြေကောင်းပါပဲ။","သဒ္ဒါရဲ့ အဓိပ္ပာယ်ကွဲပြားမှုကို ဖမ်းမိတယ်။","အလွန်ကောင်းပါတယ်။","အံ့ဩစရာပဲ၊ ဆက်ကြိုးစားပါ။","သင်လုပ်နိုင်မယ်လို့ သိနေတယ်။","ပန်ဒါလေး ဝမ်းသာနေပြီ။"],
+    happy:["မှန်ပါတယ်! အရမ်းကောင်းတယ်။","တိတိကျကျ မှန်ပါတယ်။","အဖြေကောင်းပါပဲ။","သဒ္ဒါရဲ့ အဓိပ္ပာယ်ကွဲပြားမှုကို ဖမ်းမိတယ်။","အလွန်ကောင်းပါတယ်။","အံ့ဩစရာပဲ၊ ဆက်ကြိုးစားပါ။","သင်လုပ်နိုင်မယ်လို့ သိနေတယ်။","ဒီအဖြေက တကယ်ကောင်းပါတယ်။"],
     sad:["ဒီမေးခွန်းက မလွယ်ဘူးနော်။","အဲဒီရွေးချယ်မှုက လှည့်စားတတ်တယ်။","ကိစ္စမရှိပါဘူး၊ အတူပြန်ကြည့်ရအောင်။","နောက်တစ်ခါ ဒီအရိပ်အမြွက်ကို သိလာမယ်။","မှားတာလည်း သင်ယူမှုရဲ့ အစိတ်အပိုင်းပါ။","ဒီတစ်ခုက တကယ်ခက်တယ်။","စိတ်ဓာတ်မကျပါနဲ့၊ ဆက်သွားပါ။","အခြားအဖြေက ဘာကြောင့် ပိုသင့်တော်လဲ ကြည့်ရအောင်။"],
-    focus:["အခု ရွေးချယ်စရာ နှစ်ခုပဲ ကျန်တော့တယ်။","သူတို့ရဲ့ အဓိပ္ပာယ်ကွာခြားချက်ကို နှိုင်းယှဉ်ပါ။","အဖြေနဲ့ ပိုနီးလာပြီ။","နောက်တစ်ဆင့်ပဲ စဉ်းစားပါ။","သဒ္ဒါပုံစံကို အာရုံစိုက်ပါ။","ဒီနှစ်ခု ဘာကွာသလဲ။","ပန်ဒါလေး အားပေးနေတယ်။","အဖြေကို ရတော့မယ်။"],
+    focus:["အခု ရွေးချယ်စရာ နှစ်ခုပဲ ကျန်တော့တယ်။","သူတို့ရဲ့ အဓိပ္ပာယ်ကွာခြားချက်ကို နှိုင်းယှဉ်ပါ။","အဖြေနဲ့ ပိုနီးလာပြီ။","နောက်တစ်ဆင့်ပဲ စဉ်းစားပါ။","သဒ္ဒါပုံစံကို အာရုံစိုက်ပါ။","ဒီနှစ်ခု ဘာကွာသလဲ။","တစ်ဆင့်ချင်း တိုးတက်လာနေပါတယ်။","အဖြေကို ရတော့မယ်။"],
     skip:["ကိစ္စမရှိပါဘူး၊ အတူအဖြေကို ကြည့်ရအောင်။","မဖြေဘဲ ကျော်သွားလည်း ရပါတယ်။","ဒီမေးခွန်းကို ရှင်းပြပေးမယ်။","စိတ်မပူပါနဲ့၊ ဒီကနေ သင်ယူကြရအောင်။","နောက်မေးခွန်းက စောင့်နေတယ်။","မသိတာလည်း အဆင်ပြေပါတယ်။"]
   },
   fr:{
     neutral:["Alors, prêt à relever le défi ?","Tu es au niveau pour cette question ?","Voyons si tu peux dompter celle-ci…","Tu la sens, cette question ?","On y va tranquillement, sans se précipiter.","Prêt à faire chauffer tes neurones ?","La prochaine pourrait te surprendre…","Concentre-toi, je crois en toi !"],
     thinking:["Regarde bien ce qui précède le trou.","Quel lien cette expression établit-elle ?","Lis toute la phrase avant de choisir.","L'indice se cache dans le contexte.","Élimine d'abord les réponses qui ne collent pas au sens.","Prends le temps de comparer les nuances.","À quel moment l'action se déroule-t-elle ?","La phrase ajoute-t-elle une idée ou marque-t-elle un contraste ?"],
-    happy:["Exact ! Bien joué !","Bravo, tu as trouvé !","Très bonne réponse !","Tu as bien saisi la nuance !","Un sans-faute sur celle-ci !","Excellent, continue comme ça !","Je savais que tu pouvais y arriver !","Le panda est fier de toi !"],
+    happy:["Exact ! Bien joué !","Bravo, tu as trouvé !","Très bonne réponse !","Tu as bien saisi la nuance !","Un sans-faute sur celle-ci !","Excellent, continue comme ça !","Je savais que tu pouvais y arriver !","Tu peux être fier de cette réponse !"],
     sad:["Pas simple, celle-là !","Ouh, cette proposition était piégeuse…","Ce n'est pas grave, regardons ensemble.","La prochaine fois, tu reconnaîtras cet indice.","Une erreur, c'est aussi une occasion d'apprendre.","Celle-ci était vraiment subtile !","Courage, tu progresses à chaque question.","Voyons pourquoi l'autre réponse convient mieux."],
-    focus:["Il ne reste que deux possibilités !","Compare bien leurs nuances.","Tu te rapproches de la bonne réponse.","Encore un petit effort de raisonnement.","Concentre-toi sur la construction grammaticale.","Quelle différence entre ces deux propositions ?","Le panda est avec toi !","Tu y es presque !"],
+    focus:["Il ne reste que deux possibilités !","Compare bien leurs nuances.","Tu te rapproches de la bonne réponse.","Encore un petit effort de raisonnement.","Concentre-toi sur la construction grammaticale.","Quelle différence entre ces deux propositions ?","Tu avances à chaque question !","Tu y es presque !"],
     skip:["Pas de souci, regardons la réponse ensemble.","Passer une question, ça arrive.","Je vais t'expliquer celle-ci.","Ne t'inquiète pas, on apprend aussi comme ça.","La prochaine question t'attend !","Ce n'est pas grave de ne pas savoir."]
   }
 };
@@ -1024,7 +1024,7 @@ function startSelectedMode(mode){
  activeMode=mode||"classic";
  window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
  if(activeMode==="smart"){if(!smartUnlocked()){renderSmartReviewStatus();return;}const smartBank=createSmartReviewBank();if(!smartBank){alert(appCopy("smartNoErrors"));return;}window.ACTIVE_QUIZ_DATA=smartBank;startSession("smart",shuffle(smartBank.questions.map((_,i)=>i)).slice(0,25));return;}
- if(activeMode==="boss"){const rows=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[];const readings=[...new Set(rows.map(row=>String(row.reading||"").trim()).filter(Boolean))];const kanjiQuestions=rows.filter(row=>row.word&&row.reading).map((row,index)=>{const wrong=shuffle(readings.filter(value=>value!==row.reading)).slice(0,3);if(wrong.length!==3)return null;const choices=shuffle([row.reading,...wrong]);return {id:"boss-kanji-"+index,_sourceSubject:"kanji",kind:"kanji-reading",prompt:"「"+row.word+"」の読み方として正しいものはどれですか。",choices,answer:choices.indexOf(row.reading),term:row.word,grammar:row.kanji,hint:row.reading,reading:row.reading,example:row.example};}).filter(Boolean);const pool=[...DATA.questions.map(q=>({...q,_sourceSubject:"grammar"})),...(window.VOCABULARY_QUIZ_DATA?.questions||[]).map(q=>({...q,_sourceSubject:"vocabulary"})),...kanjiQuestions];if(pool.length<20){alert(appCopy("bossNotEnough"));return;}const groups={grammar:pool.filter(q=>q._sourceSubject==="grammar"),vocabulary:pool.filter(q=>q._sourceSubject==="vocabulary"),kanji:pool.filter(q=>q._sourceSubject==="kanji")};const quotas={grammar:7,vocabulary:7,kanji:6};const selected=Object.keys(quotas).flatMap(id=>shuffle(groups[id]).slice(0,Math.min(quotas[id],groups[id].length)));if(selected.length<20){const used=new Set(selected);selected.push(...shuffle(pool.filter(q=>!used.has(q))).slice(0,20-selected.length));}if(selected.length<20){alert(appCopy("bossNotEnough"));return;}const finalQuestions=shuffle(selected).slice(0,20);window.ACTIVE_QUIZ_DATA={questions:finalQuestions};startSession("boss",finalQuestions.map((_,i)=>i));}
+ if(activeMode==="boss"){const rows=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[];const readings=[...new Set(rows.map(row=>String(row.reading||"").trim()).filter(Boolean))];const kanjiQuestions=rows.filter(row=>row.word&&row.reading).map((row,index)=>{const wrong=shuffle(readings.filter(value=>value!==row.reading)).slice(0,3);if(wrong.length!==3)return null;const choices=shuffle([row.reading,...wrong]);return {id:"boss-kanji-"+index,_sourceSubject:"kanji",kind:"kanji-reading",prompt:"「"+row.word+"」の読み方として正しいものはどれですか。",choices,answer:choices.indexOf(row.reading),term:row.word,grammar:row.kanji,step:row.step,number:row.number,hint:row.reading,reading:row.reading,example:row.example};}).filter(Boolean);const pool=[...DATA.questions.map(q=>({...q,_sourceSubject:"grammar"})),...(window.VOCABULARY_QUIZ_DATA?.questions||[]).map(q=>({...q,_sourceSubject:"vocabulary"})),...kanjiQuestions];if(pool.length<20){alert(appCopy("bossNotEnough"));return;}const groups={grammar:pool.filter(q=>q._sourceSubject==="grammar"),vocabulary:pool.filter(q=>q._sourceSubject==="vocabulary"),kanji:pool.filter(q=>q._sourceSubject==="kanji")};const quotas={grammar:7,vocabulary:7,kanji:6};const selected=Object.keys(quotas).flatMap(id=>shuffle(groups[id]).slice(0,Math.min(quotas[id],groups[id].length)));if(selected.length<20){const used=new Set(selected);selected.push(...shuffle(pool.filter(q=>!used.has(q))).slice(0,20-selected.length));}if(selected.length<20){alert(appCopy("bossNotEnough"));return;}const finalQuestions=shuffle(selected).slice(0,20);window.ACTIVE_QUIZ_DATA={questions:finalQuestions};startSession("boss",finalQuestions.map((_,i)=>i));}
  else if(activeMode==="timed")startSession("timed",shuffle(DATA.questions.map((_,i)=>i)).slice(0,10));
  else startSession(activeMode,shuffle(DATA.questions.map((_,i)=>i)));
 }
@@ -2089,6 +2089,42 @@ function localizedTranslation(question,questionIndex){
   const translated=bank[state.lang]&&bank[state.lang][index];
   return translated||t("translationUnavailable");
 }
+const REVIEW_LOCATION_COPY={"fr":{"where":"À réviser dans","chapter":"Chapitre","supplement":"Supplément J","week":"Semaine","day":"Jour","step":"ステップ"},"en":{"where":"Review in","chapter":"Chapter","supplement":"Supplement J","week":"Week","day":"Day","step":"ステップ"},"vi":{"where":"Ôn tập tại","chapter":"Bài","supplement":"Phần bổ sung J","week":"Tuần","day":"Ngày","step":"ステップ"},"zh-CN":{"where":"复习位置","chapter":"第","supplement":"补充 J","week":"第","day":"第","step":"ステップ"},"zh-TW":{"where":"複習位置","chapter":"第","supplement":"補充 J","week":"第","day":"第","step":"ステップ"},"ko":{"where":"복습 위치","chapter":"제","supplement":"보충 J","week":"주차","day":"일차","step":"ステップ"},"es":{"where":"Repasar en","chapter":"Capítulo","supplement":"Suplemento J","week":"Semana","day":"Día","step":"ステップ"},"it":{"where":"Ripassa in","chapter":"Capitolo","supplement":"Supplemento J","week":"Settimana","day":"Giorno","step":"ステップ"},"ne":{"where":"पुनरावृत्ति गर्ने स्थान","chapter":"पाठ","supplement":"पूरक J","week":"हप्ता","day":"दिन","step":"ステップ"},"my":{"where":"ပြန်လည်လေ့လာရန်","chapter":"အခန်း","supplement":"ဖြည့်စွက် J","week":"အပတ်","day":"ရက်","step":"ステップ"},"be":{"where":"Паўтарыць у","chapter":"Раздзел","supplement":"Дадатак J","week":"Тыдзень","day":"Дзень","step":"ステップ"}};
+function getQuestionReviewLocation(question){
+  const locale=REVIEW_LOCATION_COPY[state.lang]||REVIEW_LOCATION_COPY.en;
+  const source=String(question?._sourceSubject||"");
+  const parts=[];
+  if(source==="kanji"||question?.kind==="kanji"||question?.category==="kanji"){
+    parts.push("漢字");
+    const step=Number(question?.step);
+    if(Number.isFinite(step)&&step>0)parts.push(locale.step+" "+step);
+  }else if(source.startsWith("theme-betsu-")){
+    parts.push("テーマ別");
+    const chapter=Number(question?.chapter||question?.ch);
+    if(chapter>0)parts.push(locale.chapter+" "+chapter);
+    const subtopic=String(question?.grammarName||question?.group||"").trim();
+    if(subtopic)parts.push(subtopic);
+  }else if(source==="vocabulary"||isVocabularyQuestion(question)){
+    parts.push("語彙");
+    const week=Number(question?.week),day=Number(question?.day);
+    if(week>0)parts.push(locale.week+" "+week);
+    if(day>0)parts.push(locale.day+" "+day);
+  }else if(source==="n3"||source==="n3-grammar"){
+    parts.push("文法N3");
+    const block=String(question?.block||question?.ch||"");
+    if(block)parts.push(block==="J"?locale.supplement:locale.chapter+" "+block);
+    const subtopic=String(question?.grammarName||question?.grammar||"").trim();
+    if(subtopic)parts.push(subtopic);
+  }else{
+    parts.push("文法N2");
+    const grammar=typeof getGrammar==="function"?getGrammar(question?.grammar):null;
+    const chapter=Number(grammar?.ch||question?.ch||question?.chapter);
+    if(chapter>0)parts.push(locale.chapter+" "+chapter);
+    const subtopic=String(grammar?.name||question?.grammarName||"").trim();
+    if(subtopic)parts.push(subtopic);
+  }
+  return parts.join(" · ");
+}
 function showAnswer(choice,restoring){
   const question=current(),timedOut=choice===-2,didSkip=choice===-1,correct=choice===question.answer;
   if(state.mode==="boss")updateBossHud();
@@ -2110,6 +2146,8 @@ function showAnswer(choice,restoring){
     detailParts.push('<div class="answer-compare"><div class="answer-chip answer-chip-correct"><small>'+escapeHtml(t("correctAnswer"))+'</small><strong>'+rubyHtml(right)+'</strong></div><div class="answer-chip answer-chip-user"><small>'+escapeHtml(t("yourAnswer"))+'</small><strong>'+rubyHtml(selected)+'</strong></div></div>');
   }
   if(vocabularyQuestion){detailParts.push('<section class="feedback-explanation"><b>'+escapeHtml(vocabularyDefinitionLabel(state.lang))+'</b><p class="feedback-translation">'+escapeHtml(localizedVocabularyDefinition(question))+'</p><small class="feedback-grammar">'+escapeHtml(question.term||"") +'</small></section>');}else{detailParts.push('<section class="feedback-explanation"><b>'+escapeHtml(t("translation"))+'</b><p class="feedback-translation">'+escapeHtml(localizedTranslation(question))+'</p><b>'+escapeHtml(t("whyTitle"))+'</b><p>'+escapeHtml(questionExplanation(question))+'</p><small class="feedback-grammar">'+escapeHtml(grammar?grammar.name:(question.term||""))+'</small></section>');}
+  const reviewLocation=getQuestionReviewLocation(question);
+  if(reviewLocation)detailParts.push('<section class="feedback-review-location"><b>'+escapeHtml((REVIEW_LOCATION_COPY[state.lang]||REVIEW_LOCATION_COPY.en).where)+'</b><p>'+escapeHtml(reviewLocation)+'</p></section>');
   $("feedback").className="feedback"+(!correct&&!didSkip?" wrong":"");
   $("feedback").innerHTML=detailParts.join("");
   $("next-btn").classList.remove("hidden");
