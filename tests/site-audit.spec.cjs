@@ -2989,3 +2989,51 @@ test("Random All final results and review points are grouped under all five subj
   expect(result.chapterHeading).toBe("Résultats par matière");
   expect(result.reviewText).toMatch(/語彙 · Semaine [0-9]+ · jour [0-9]+/);
 });
+
+test("personal question lists can be created, receive saved questions and be reviewed outside quizzes", async ({ page }) => {
+  await page.addInitScript(() => localStorage.removeItem("shinkanzen-personal-question-lists-v1"));
+  await prepare(page);
+
+  await expect(page.locator(".question-list-add-btn")).toHaveCount(4);
+  await page.evaluate(() => {
+    window.questionLists.setCurrent("audit", {
+      key: "audit:question-1",
+      subject: "grammar-n2",
+      prompt: "雨が降っているので、傘を（　　　）。",
+      choices: ["持っていく", "持ってくる", "持っておく", "持ってしまう"],
+      correctAnswer: "持っていく",
+      translation: "Comme il pleut, j'emporte un parapluie.",
+      explanation: "Le mouvement s'éloigne du locuteur."
+    });
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.questionListAdd = "audit";
+    document.body.appendChild(button);
+    button.click();
+  });
+
+  await expect(page.locator("#question-list-modal")).toBeVisible();
+  await page.locator("#question-list-modal-new-name").fill("Grammaire difficile");
+  await page.locator("#question-list-modal-create").click();
+  await expect(page.locator("#question-list-modal-options")).toContainText("Grammaire difficile");
+  await page.locator("#question-list-modal-save").click();
+  await expect(page.locator("#question-list-modal")).toBeHidden();
+
+  await page.locator("#dashboard-question-lists-btn").click();
+  await expect(page.locator("#screen-question-lists")).toHaveClass(/active/);
+  await page.locator('[data-question-list-select]') .filter({ hasText: "Grammaire difficile" }).click();
+  await expect(page.locator(".question-list-entry")).toContainText("雨が降っているので");
+  await page.locator("[data-question-list-reveal]").click();
+  await expect(page.locator(".question-list-entry-answer")).toContainText("持っていく");
+  await expect(page.locator(".question-list-entry-answer")).toContainText("Comme il pleut");
+});
+
+test("question action controls clearly distinguish saving from reporting", async ({ page }) => {
+  await prepare(page);
+  const labels = await page.locator(".question-meta-actions").allTextContents();
+  expect(labels).toHaveLength(4);
+  for (const label of labels) {
+    expect(label).toContain("Ajouter à une liste");
+    expect(label).toContain("Signaler un problème");
+  }
+});
