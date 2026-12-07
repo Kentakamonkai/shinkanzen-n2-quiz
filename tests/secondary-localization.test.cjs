@@ -116,7 +116,8 @@ test("music challenge feedback is announced to assistive technology", () => {
 
 test("secondary localization assets have refreshed cache versions", () => {
   const html = read("index.html");
-  for (const file of ["pwa.js", "study-companion.js", "music-challenges.js"]) {
+  for (const file of ["pwa.js", "music-challenges.js"]) {
     assert.ok(html.includes(file + "?v=20261205-secondary-i18n1"), file + " cache version");
   }
+  assert.ok(html.includes("study-companion.js?v=20261207-hide-during-exercise1"), "study-companion.js cache version");
 });

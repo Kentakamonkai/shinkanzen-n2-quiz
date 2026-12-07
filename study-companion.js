@@ -33,6 +33,13 @@
     host.id="study-companion"; host.className="study-companion";
     host.innerHTML='<button class="study-companion-avatar" id="study-companion-avatar" type="button" ><span id="study-companion-art"><img src="assets/panda-chibi-happy.svg" alt=""></span></button><div class="study-companion-modal" id="study-companion-modal" hidden><div class="study-companion-dialog" role="dialog" aria-modal="true" aria-labelledby="study-companion-title"><button class="study-companion-x" id="study-companion-x" type="button" >×</button><p class="study-companion-kicker" id="study-companion-hint"></p><div class="study-companion-dialog-art"><img src="assets/panda-chibi-happy.svg" alt=""></div><h2 id="study-companion-title"></h2><p id="study-companion-desc"></p><div class="study-companion-actions"><button id="study-companion-accept" type="button"></button><button id="study-companion-decline" type="button"></button></div></div></div>';
     document.body.appendChild(host);
+    const syncVisibility=()=>{
+      const onDashboard=$("screen-dashboard")?.classList.contains("active")===true;
+      host.style.display=onDashboard?"":"none";
+      if(!onDashboard && $("study-companion-modal") && !$("study-companion-modal").hidden)closeOffer();
+    };
+    syncVisibility();
+    new MutationObserver(syncVisibility).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
     refreshLabels();
     $("study-companion-avatar").addEventListener("click",openOffer);
     $("study-companion-x").addEventListener("click",closeOffer);
