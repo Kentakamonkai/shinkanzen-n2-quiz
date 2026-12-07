@@ -2219,6 +2219,72 @@ test("Boss kanji feedback never presents the Japanese example as a translation",
   await expect(translation).not.toContainText(fixture.example);
 });
 
+test("Survival restores the exact localized feedback for an answered question", async ({ page }) => {
+  await prepare(page);
+  await openTrainingModes(page);
+  await page.evaluate(() => startSelectedMode("survival"));
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  const fixture = await page.evaluate(() => {
+    const question = window.ACTIVE_QUIZ_DATA.questions[state.order[state.index]];
+    return { prompt: question.prompt, answer: question.answer, expected: window.localizedTranslation(question) };
+  });
+  expect(fixture.expected).toBeTruthy();
+  await page.locator("#options button").nth(fixture.answer).click();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.expected);
+  const saved = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.mode === "survival");
+    return session && { sessionId: session.sessionId, index: session.index, answers: session.answers };
+  });
+  expect(saved).toBeTruthy();
+  expect(saved.answers[String(saved.index)]).toBe(fixture.answer);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#survival-life-notice")).toBeVisible();
+  await expect(page.locator("#question-prompt")).toContainText(fixture.prompt);
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.expected);
+  await expect(page.locator("#next-btn")).toBeVisible();
+});
+
+test("Time Attack restores the exact localized feedback for an answered question", async ({ page }) => {
+  await prepare(page);
+  await openTrainingModes(page);
+  await page.evaluate(() => startSelectedMode("timed"));
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  const fixture = await page.evaluate(() => {
+    const question = window.ACTIVE_QUIZ_DATA.questions[state.order[state.index]];
+    return { prompt: question.prompt, answer: question.answer, expected: window.localizedTranslation(question) };
+  });
+  expect(fixture.expected).toBeTruthy();
+  await page.locator("#options button").nth(fixture.answer).click();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.expected);
+  const saved = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.mode === "timed");
+    return session && { sessionId: session.sessionId, index: session.index, answers: session.answers, deadline: session.timeDeadline };
+  });
+  expect(saved).toBeTruthy();
+  expect(saved.answers[String(saved.index)]).toBe(fixture.answer);
+  expect(saved.deadline).toBeGreaterThan(Date.now());
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).toContainText(fixture.prompt);
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.expected);
+  await expect(page.locator("#question-count")).toContainText(/\d+:\d{2}/);
+  await expect(page.locator("#next-btn")).toBeVisible();
+});
 test("Survival mode ends the session after the first incorrect answer", async ({ page }) => {
   await prepare(page);
   await openTrainingModes(page);
