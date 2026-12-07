@@ -301,10 +301,9 @@ test("N3 saved sessions resume the exact question order and preserve prior answe
   await page.locator("#n3-question-choices button").first().click();
   const feedback = page.locator("#n3-question-feedback");
   await expect(feedback).toBeVisible();
-  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(3);
+  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(2);
   await expect(feedback.locator(".n3-feedback-section").nth(0)).toContainText("Traduction N3 question 2");
   await expect(feedback.locator(".n3-feedback-section").nth(1)).toContainText("Règle N3 question 2");
-  await expect(feedback.locator(".n3-feedback-section").nth(2)).toContainText("Contexte N3 question 2");
 
   const saved = await page.evaluate(() => {
     const record = JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1") || "{}")
@@ -398,7 +397,6 @@ test("N3 common history opens results, resumes the standalone session and delete
   await expect(feedback).toBeVisible();
   await expect(feedback.locator(".n3-feedback-section").nth(0)).toContainText("N3 history question 2 translation");
   await expect(feedback.locator(".n3-feedback-section").nth(1)).toContainText("N3 history question 2 rule");
-  await expect(feedback.locator(".n3-feedback-section").nth(2)).toContainText("N3 history question 2 context");
   const resumed = await page.evaluate(sessionId => {
     const history = JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1") || "{}").sessions || [];
     const record = history.find(item => item.id === sessionId);
@@ -2491,7 +2489,7 @@ test("active quiz feedback displays only the translation belonging to its source
   }
 });
 
-test("N3 answer feedback renders its sentence, grammar and context sections", async ({ page }) => {
+test("N3 answer feedback renders its sentence and grammar sections without contextual why", async ({ page }) => {
   await prepare(page);
   await page.locator("#dashboard-n3-open").click();
   await expect(page.locator("#screen-n3-world")).toHaveClass(/active/);
@@ -2503,7 +2501,7 @@ test("N3 answer feedback renders its sentence, grammar and context sections", as
   const feedback = page.locator("#n3-question-feedback");
   await expect(feedback).toBeVisible();
   await expect(feedback.locator(".n3-feedback-section")).toHaveCount(3);
-  await expect(feedback.locator(".n3-feedback-section p")).toHaveCount(3);
+  await expect(feedback.locator(".n3-feedback-section p")).toHaveCount(2);
   for (const paragraph of await feedback.locator(".n3-feedback-section p").all()) {
     await expect(paragraph).not.toBeEmpty();
   }
