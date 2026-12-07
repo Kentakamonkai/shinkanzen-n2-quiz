@@ -2455,6 +2455,45 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
   expect(continuedRemaining).toBeLessThanOrEqual(resumedRemaining);
 });
 
+test("Smart Review history opens its saved result and deletes the snapshot", async ({ page }) => {
+  await prepare(page);
+  const fixture = await page.evaluate(() => {
+    const bank = (window.GRAMMAR_QUIZ_DATA?.questions || []).filter(question =>
+      Array.isArray(question.choices) && question.choices.length > 1 && Number.isInteger(question.answer)
+    );
+    if (!bank.length) throw new Error("No usable real grammar questions for Smart Review fixture");
+    const question = bank[0], wrong = (question.answer + 1) % question.choices.length;
+    const sessionId = "audit-smart-review-history-details-delete";
+    localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify([{
+      sessionId, subjectId: "smart-review", subjectLabel: "Smart Review", smartQuestionBank: [question],
+      createdAt: "2026-12-07T08:00:00.000Z", updatedAt: "2026-12-07T08:05:00.000Z",
+      completed: true, paused: false, mode: "smart", modeLabel: "Smart Review",
+      order: [0], index: 1, answers: { "0": wrong }, fifties: 0, usedFifty: {}
+    }]));
+    return { sessionId, prompt: question.prompt, correct: question.choices[question.answer], wrong: question.choices[wrong] };
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="view-details"]').click();
+  await expect(page.locator("#screen-result")).toHaveClass(/active/);
+  await expect(page.locator("#screen-result")).toContainText(fixture.prompt);
+  await expect(page.locator("#screen-result")).toContainText(fixture.correct);
+  await expect(page.locator("#screen-result")).toContainText(fixture.wrong);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const deletable = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await deletable.locator("summary").click();
+  page.once("dialog", dialog => dialog.accept());
+  await deletable.locator('[data-action="delete"]').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]").length)).toBe(0);
+  await expect(page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])')).toHaveCount(0);
+});
+
 test("Smart Review unlocks, resumes its exact snapshot and keeps localized feedback", async ({ page }) => {
   await prepare(page);
   const indices = await page.evaluate(() => {
