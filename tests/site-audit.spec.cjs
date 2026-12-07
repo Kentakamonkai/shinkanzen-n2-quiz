@@ -240,7 +240,7 @@ test("N3 session selector sits beside Start and answer feedback omits contextual
   const feedback = page.locator("#n3-question-feedback");
   await expect(feedback).toBeVisible();
   await expect(feedback).not.toContainText(/pourquoi cette réponse/i);
-  await expect(feedback).not.toContainText(/context/i);
+  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(2);
 });
 
 test("N3 saved sessions resume the exact question order and preserve prior answers", async ({ page }) => {
