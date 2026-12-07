@@ -2807,12 +2807,34 @@ test("Random All final results and review points are grouped under all five subj
       const session = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]")
         .find(item => item.subjectId === "random-all");
       const question = window.ACTIVE_QUIZ_DATA.questions[session.order[session.index]];
-      return { subject: question._randomSubject, answer: question.answer };
+      const language = window.getAppLanguage?.() || "fr";
+      const source = String(question._sourceSubject || "");
+      let expectedTranslation = "";
+      if (source === "n3" || source === "n3-grammar") {
+        expectedTranslation = question.promptTranslations?.[language] || question.translations?.[language] ||
+          question.translation?.[language] || (language === "fr" ? question.translation : "") || "";
+      } else if (source === "kanji") {
+        expectedTranslation = question.translations?.[language] || question.translation?.[language] || "";
+      } else if (source === "theme-betsu-vocab" || question._randomSubject === "語彙") {
+        expectedTranslation = window.localizedVocabularyDefinition(question);
+      } else if (source.startsWith("theme-betsu-")) {
+        expectedTranslation = question.promptTranslations?.[language] || question.sentenceTranslations?.[language] || "";
+      } else if (String(question.id || "").startsWith("n2-extra-")) {
+        expectedTranslation = question.translations?.[language] || "";
+      } else {
+        const index = Number.isInteger(question.translationIndex) ? question.translationIndex : window.ACTIVE_QUIZ_DATA.questions.indexOf(question);
+        expectedTranslation = window.N2_QUESTION_TRANSLATIONS?.[language]?.[index] || "";
+      }
+      return { subject: question._randomSubject, answer: question.answer, expectedTranslation };
     });
     const wrongForSubject = !missedSubjects.has(current.subject);
     const choice = wrongForSubject ? (current.answer + 1) % 4 : current.answer;
     if (wrongForSubject) missedSubjects.add(current.subject);
     await page.locator('#options .option-btn[data-choice="' + choice + '"]').click();
+    await expect(page.locator("#feedback")).toBeVisible();
+    const actualTranslation = await page.locator("#feedback .feedback-translation").textContent();
+    const unavailable = "La traduction n’est pas disponible dans cette langue.";
+    expect(actualTranslation?.trim()).toBe(current.expectedTranslation || unavailable);
     await page.locator("#next-btn").click();
   }
 
