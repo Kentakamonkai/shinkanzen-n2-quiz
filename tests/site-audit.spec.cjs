@@ -222,6 +222,27 @@ test("N3 chapter selection and quiz can be started", async ({ page }) => {
   await screenshot(page, "n3-quiz");
 });
 
+test("N3 session selector sits beside Start and answer feedback omits contextual why and fixed footnote", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-n3-open").click();
+  const footer = page.locator(".n3-selection-footer");
+  await expect(footer.locator(".n3-session-size")).toBeVisible();
+  await expect(footer.locator("#n3-start-test")).toBeVisible();
+  await expect(page.locator(".n3-session-size")).toHaveCount(1);
+  await expect(page.locator(".n3-quiz-footnote")).toHaveCount(0);
+
+  for (const block of await page.locator("[data-n3-block]").all()) await block.click();
+  await page.locator('[data-n3-size="50"]').click();
+  await expect(page.locator("#n3-start-test")).toBeEnabled();
+  await page.locator("#n3-start-test").click();
+  await expect(page.locator("#n3-quiz-progress")).toHaveText("01 / 50");
+  await page.locator("#n3-question-choices button").first().click();
+  const feedback = page.locator("#n3-question-feedback");
+  await expect(feedback).toBeVisible();
+  await expect(feedback).not.toContainText(/pourquoi cette réponse/i);
+  await expect(feedback).not.toContainText(/context/i);
+});
+
 test("N3 saved sessions resume the exact question order and preserve prior answers", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
