@@ -38,7 +38,7 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 | テーマ別 / pont commun | PR #166 ouvre le bilan d’une session テーマ別 vocabulaire sauvegardée par le pont et compare prompt, bonne et mauvaise réponse. | **Vérifié** — PR #123 et reprise commune | PR #166 vérifie la disparition de la session commune après suppression depuis l’historique. Le nettoyage du stockage autonome reste à contrôler séparément. |
 | Random All | **Partiel** — pas de test ciblé du bilan | **Vérifié** — snapshot exact repris via la liste commune | **Partiel** — action commune générique seulement |
 | Boss | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #137, snapshot mixte et cœurs conservés | **Partiel** — action commune générique seulement |
-| Smart Review | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #140/#142, snapshot, ordre, réponses et feedback | **Partiel** — action commune générique seulement |
+| Smart Review | PR #170 ouvre le bilan d’un snapshot Smart Review contenant une question réelle et compare prompt, bonne et mauvaise réponse. | **Vérifié** — PR #140/#142 | PR #170 vérifie la suppression du snapshot depuis l’historique commun. |
 | Survival | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #145, mode une vie et reprise après reload | **Partiel** — action commune générique seulement |
 | Time Attack | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #147, échéance conservée et compte à rebours continu | **Partiel** — action commune générique seulement |
 
