@@ -1,7 +1,7 @@
 # KOToba-01 — Audit de couverture de l'étape 6
 
 **Date :** 2026-12-06  
-**Base examinée :** `main`, commit `dd53a22769d39b6e7ea8ab72efc14c45f4fbdbff` (après PR #160)  
+**Base examinée :** `main`, commit `bfbef89f6360918254330bf41af1fb8f52cff47e` (après PR #160)  
 **Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
 
 Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
@@ -38,7 +38,7 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 | テーマ別 / pont commun | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #123 puis matrice actuelle, reprise via la liste commune | **Partiel** — action commune générique, sans vérification dédiée du pont |
 | Random All | **Partiel** — pas de test ciblé du bilan | **Vérifié** — snapshot exact repris via la liste commune | **Partiel** — action commune générique seulement |
 | Boss | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #137, snapshot mixte et cœurs conservés | **Partiel** — action commune générique seulement |
-| Smart Review | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #140/#142, snapshot, ordre, réponses et feedback | **Partiel** — action commune générique seulement |
+| Smart Review | PR #170 ouvre le bilan d’un snapshot Smart Review contenant une question réelle et compare prompt, bonne et mauvaise réponse. | **Vérifié** — PR #140/#142 | PR #170 vérifie la suppression du snapshot depuis l’historique commun. |
 | Survival | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #145, mode une vie et reprise après reload | **Partiel** — action commune générique seulement |
 | Time Attack | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #147, échéance conservée et compte à rebours continu | **Partiel** — action commune générique seulement |
 
