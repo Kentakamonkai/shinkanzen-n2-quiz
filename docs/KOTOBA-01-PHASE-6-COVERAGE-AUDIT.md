@@ -1,7 +1,7 @@
 # KOToba-01 — Audit de couverture de l'étape 6
 
 **Date :** 2026-12-06  
-**Base examinée :** `main`, commit `dd53a22769d39b6e7ea8ab72efc14c45f4fbdbff` (après PR #160)  
+**Base examinée :** `main`, commit `bfbef89f6360918254330bf41af1fb8f52cff47e` (après PR #160)  
 **Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
 
 Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
@@ -30,7 +30,7 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 | Banque / stockage | Consulter le bilan | Reprendre après reload | Supprimer et nettoyer la source |
 |---|---|---|---|
 | Session commune classique N2 (fixture générique) | **Vérifié** par le test des actions communes | **Vérifié** par le même test | **Vérifié** par le même test |
-| 文法N2 base | **Partiel** — action générique testée sur fixture N2, pas sur un résultat complet propre à la banque | **Vérifié** — PR #133, ordre, réponse et feedback | **Partiel** — chemin commun générique testé, pas une fixture de session N2 base dédiée |
+| 文法N2 base | PR #169 ouvre le bilan d’une session construite depuis une question réelle de la banque et vérifie prompt, bonne et mauvaise réponse. | **Vérifié** — PR #133 | PR #169 vérifie la suppression de la session N2 base depuis l’historique commun. |
 | 文法N2 supplémentaire | **Partiel** — couvert seulement par le test générique commun | **Non confirmé** — pas de reprise ciblée retrouvée | **Partiel** — chemin commun générique seulement |
 | 文法N3 autonome + pont commun | **Vérifié** — PR #150 ouvre le bilan depuis la liste commune après reload | **Vérifié** — PR #150 utilise le bouton commun `resume`, routé vers `N3Study.resumeSession()`, et vérifie la question restaurée | **Vérifié** — PR #150 vérifie la suppression de la copie commune et du record `shinkanzen-n3-study-v1` |
 | 語彙 / historique commun | **Partiel** — pas de test ciblé du bilan de cette banque | **Vérifié** — PR #135, reprise UI après reload et définition localisée | **Partiel** — action commune générique, sans fixture vocabulaire dédiée |
