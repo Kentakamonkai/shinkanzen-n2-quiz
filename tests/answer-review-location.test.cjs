@@ -12,11 +12,13 @@ test("main answer feedback provides a localized textbook review location",()=>{
  assert.match(app,/feedback-review-location/);
 });
 test("N3 and theme answer blocks include the chapter reference",()=>{
- const n3=read("n3.js"),theme=read("theme-betsu.js");
+ const n3=read("n3.js"),theme=read("theme-betsu.js"),kanji=read("kanji-study.js");
  assert.match(n3,/questionReviewLocation\(q\)/);
  assert.match(n3,/appendFeedbackSection\(parent,REVIEW_LOCATION_LABEL\[locale\]/);
  assert.match(theme,/reviewParts\.push\(L\(\)\.chapter\s*\+/);
  assert.match(theme,/feedback-review-location/);
+ assert.match(kanji,/漢字 · ステップ/);
+ assert.match(kanji,/REVIEW_LOCATION_LABEL\[localStorage\.getItem/);
 });
 test("answer encouragements no longer refer to an absent panda",()=>{
  const app=read("app.js");
