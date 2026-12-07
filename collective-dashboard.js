@@ -31,6 +31,20 @@
  Object.assign(T.ne,{eyebrowSubjects:"अध्ययनको विवरण",subjectStats:"विषयअनुसार प्रगति",subjectAnswers:"उत्तरहरू",subjectSessions:"सत्रहरू"});
  Object.assign(T.my,{eyebrowSubjects:"ဘာသာရပ်အလိုက် လေ့လာမှု",subjectStats:"ဘာသာရပ်အလိုက် တိုးတက်မှု",subjectAnswers:"အဖြေများ",subjectSessions:"လေ့လာမှုအကြိမ်များ"});
  Object.assign(T.be,{eyebrowSubjects:"РАЗМЕРКА ПАЎТАРЭННЯ",subjectStats:"Прагрэс па прадметах",subjectAnswers:"адказы",subjectSessions:"сесіі"});
+ // The reward meter counts correct answers, not all submitted answers.
+ Object.assign(T.fr,{correctAnswers:"bonnes réponses"});
+ Object.assign(T.en,{correctAnswers:"correct answers"});
+ Object.assign(T.ja,{correctAnswers:"正解数"});
+ Object.assign(T.vi,{correctAnswers:"câu trả lời đúng"});
+ Object.assign(T["zh-CN"],{correctAnswers:"正确答案数"});
+ Object.assign(T["zh-TW"],{correctAnswers:"正確答案數"});
+ Object.assign(T.ko,{correctAnswers:"정답"});
+ Object.assign(T.es,{correctAnswers:"respuestas correctas"});
+ Object.assign(T.it,{correctAnswers:"risposte corrette"});
+ Object.assign(T.ne,{correctAnswers:"सही उत्तर"});
+ Object.assign(T.my,{correctAnswers:"အဖြေမှန်"});
+ Object.assign(T.be,{correctAnswers:"правільныя адказы"});
+
 
  const SUBJECT_NAMES={
  fr:{"grammar-n2":"文法N2","n2-grammar":"文法N2","n3-grammar":"文法N3",vocabulary:"語彙",kanji:"漢字","theme-betsu-vocab":"テーマ別","theme-betsu-grammar":"テーマ別","theme-betsu-kanji":"テーマ別"},
@@ -57,7 +71,7 @@
   const copy=REWARD_COPY[language()]||REWARD_COPY.en,next=REWARD_MILESTONES.find(item=>correct<item.target);
   host.innerHTML='<p class="collective-reward-lead">'+copy.lead+'</p><div class="collective-reward-next">'+copy.target+': <strong>'+(next?number(next.target):"MAX")+'</strong></div><div class="collective-reward-list">'+REWARD_MILESTONES.map((item,index)=>{
    const unlocked=correct>=item.target,claimed=!!window.hasCollectiveRewardClaim?.(item.id),canClaim=unlocked&&myAnswers>0&&!claimed,progress=Math.min(100,Math.round(correct/item.target*100)),reward=copy.items[index];
-   return '<article class="collective-reward-card '+(unlocked?"is-unlocked":"")+'"><div class="collective-reward-card-top"><span class="collective-reward-icon">'+["✦","盾","千","王","冠"][index]+'</span><span class="collective-reward-status">'+(unlocked?copy.unlocked:copy.locked)+'</span></div><strong class="collective-reward-name">'+reward[0]+'</strong><div class="collective-reward-meter"><i style="width:'+progress+'%"></i></div><small>'+number(Math.min(correct,item.target))+' / '+number(item.target)+' '+tr("answers")+'</small><div class="collective-reward-prizes"><span>◆ '+copy.badge+': <b>'+reward[1]+'</b></span><span>称号 · '+copy.title+': <b>'+reward[2]+'</b></span><span>＋'+item.xp+' '+copy.xp+'</span></div>'+(canClaim?'<button type="button" class="collective-reward-claim" data-collective-reward="'+item.id+'" data-xp="'+item.xp+'">'+copy.claim+'</button>':(claimed?'<span class="collective-reward-claimed">✓ '+copy.claimed+'</span>':(unlocked?'<small class="collective-reward-contribute">'+copy.contribute+'</small>':"")))+'</article>';
+   return '<article class="collective-reward-card '+(unlocked?"is-unlocked":"")+'"><div class="collective-reward-card-top"><span class="collective-reward-icon">'+["✦","盾","千","王","冠"][index]+'</span><span class="collective-reward-status">'+(unlocked?copy.unlocked:copy.locked)+'</span></div><strong class="collective-reward-name">'+reward[0]+'</strong><div class="collective-reward-meter"><i style="width:'+progress+'%"></i></div><small>'+number(Math.min(correct,item.target))+' / '+number(item.target)+' '+tr("correctAnswers")+'</small><div class="collective-reward-prizes"><span>◆ '+copy.badge+': <b>'+reward[1]+'</b></span><span>称号 · '+copy.title+': <b>'+reward[2]+'</b></span><span>＋'+item.xp+' '+copy.xp+'</span></div>'+(canClaim?'<button type="button" class="collective-reward-claim" data-collective-reward="'+item.id+'" data-xp="'+item.xp+'">'+copy.claim+'</button>':(claimed?'<span class="collective-reward-claimed">✓ '+copy.claimed+'</span>':(unlocked?'<small class="collective-reward-contribute">'+copy.contribute+'</small>':"")))+'</article>';
   }).join("")+'</div>';
   host.querySelectorAll("[data-collective-reward]").forEach(button=>button.addEventListener("click",()=>{
    const ok=window.claimCollectiveReward?.(button.dataset.collectiveReward,Number(button.dataset.xp));
