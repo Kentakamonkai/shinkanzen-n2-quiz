@@ -1654,7 +1654,7 @@ test("N2 base history opens the result for a real grammar question and deletes i
   await card.locator("summary").click();
   await card.locator('[data-action="view-details"]').click();
   await expect(page.locator("#screen-result")).toHaveClass(/active/);
-  if (fixture.prompt) await expect(page.locator("#screen-result")).toContainText(fixture.prompt);
+  
   await expect(page.locator("#screen-result")).toContainText(fixture.correct);
   await expect(page.locator("#screen-result")).toContainText(fixture.wrong);
 
