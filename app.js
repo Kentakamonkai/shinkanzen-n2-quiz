@@ -2098,6 +2098,12 @@ function getQuestionReviewLocation(question){
     parts.push("漢字");
     const step=Number(question?.step);
     if(Number.isFinite(step)&&step>0)parts.push(locale.step+" "+step);
+  }else if(source.startsWith("theme-betsu-")){
+    parts.push("テーマ別");
+    const chapter=Number(question?.chapter||question?.ch);
+    if(chapter>0)parts.push(locale.chapter+" "+chapter);
+    const subtopic=String(question?.grammarName||question?.group||"").trim();
+    if(subtopic)parts.push(subtopic);
   }else if(source==="vocabulary"||isVocabularyQuestion(question)){
     parts.push("語彙");
     const week=Number(question?.week),day=Number(question?.day);
@@ -2108,12 +2114,6 @@ function getQuestionReviewLocation(question){
     const block=String(question?.block||question?.ch||"");
     if(block)parts.push(block==="J"?locale.supplement:locale.chapter+" "+block);
     const subtopic=String(question?.grammarName||question?.grammar||"").trim();
-    if(subtopic)parts.push(subtopic);
-  }else if(source.startsWith("theme-betsu-")){
-    parts.push("テーマ別");
-    const chapter=Number(question?.chapter||question?.ch);
-    if(chapter>0)parts.push(locale.chapter+" "+chapter);
-    const subtopic=String(question?.grammarName||"").trim();
     if(subtopic)parts.push(subtopic);
   }else{
     parts.push("文法N2");
