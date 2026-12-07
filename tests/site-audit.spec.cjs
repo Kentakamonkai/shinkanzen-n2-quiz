@@ -1922,6 +1922,48 @@ async function wrongChoiceIndex(page, mode) {
   }, mode);
 }
 
+test("Random All history opens its mixed-source result and deletes the saved session", async ({ page }) => {
+  await prepare(page);
+  await page.locator('#random-all-counts [data-random-count="10"]').click();
+  await page.locator("#random-all-start").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  const fixture = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = sessions.find(item => item.subjectId === "random-all");
+    if (!session?.randomAllQuestionBank?.length) throw new Error("Random All mixed bank was not saved");
+    const question = session.randomAllQuestionBank[session.order[0]];
+    if (!question?.choices?.length) throw new Error("Random All first question has no choices");
+    const wrong = (question.answer + 1) % question.choices.length;
+    session.answers = { "0": wrong };
+    session.index = session.order.length;
+    session.completed = true;
+    session.updatedAt = new Date().toISOString();
+    localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify(sessions));
+    return { sessionId: session.sessionId, prompt: question.prompt, correct: question.choices[question.answer], wrong: question.choices[wrong] };
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="view-details"]').click();
+  await expect(page.locator("#screen-result")).toHaveClass(/active/);
+  
+  await expect(page.locator("#screen-result")).toContainText(fixture.correct);
+  await expect(page.locator("#screen-result")).toContainText(fixture.wrong);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const deletable = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await deletable.locator("summary").click();
+  page.once("dialog", dialog => dialog.accept());
+  await deletable.locator('[data-action="delete"]').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]").length)).toBe(0);
+  await expect(page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])')).toHaveCount(0);
+});
+
 test("Random All keeps its exact mixed bank when a saved session is restored", async ({ page }) => {
   await prepare(page);
   await page.locator('#random-all-counts [data-random-count="10"]').click();
