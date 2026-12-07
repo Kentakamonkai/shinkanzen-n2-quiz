@@ -3544,3 +3544,88 @@ body[data-theme="night"] a{color:#9ec5ff}
 body[data-theme="night"] :focus-visible{outline:2px solid #8eb8ff;outline-offset:3px}
 body[data-theme="night"] .home-footer{color:#8292ad}
 @media(prefers-reduced-motion:reduce){body[data-theme="night"] *{transition-duration:0s!important;animation-duration:0s!important}}
+
+
+/* NIGHT THEME AUDIT — shared header, quiz controls, and late-added panels */
+body[data-theme="night"] .topbar .brand,
+body[data-theme="night"] .topbar .brand strong,
+body[data-theme="night"] .topbar .brand small{
+  color:#edf2ff!important;
+}
+body[data-theme="night"] .topbar .brand small{color:#aebbd2!important}
+body[data-theme="night"] .topbar{background:rgba(15,24,40,.82);border-color:#34445f}
+body[data-theme="night"] .question-card,
+body[data-theme="night"] .question-actions,
+body[data-theme="night"] .assist-actions{
+  background-color:transparent;
+}
+body[data-theme="night"] .question-card{background:#151f31}
+body[data-theme="night"] .question-actions .assist-btn{
+  background:#18253a;color:#c6d5ec;border-color:#40516d;
+}
+body[data-theme="night"] .question-actions .assist-btn:hover:not(:disabled){
+  background:#243650;border-color:#7799c8;color:#f4f7ff;
+}
+body[data-theme="night"] .question-actions .assist-btn:disabled{
+  background:#172236;color:#8798b3;border-color:#34445f;opacity:1;
+}
+body[data-theme="night"] .question-actions .dont-know-btn{color:#ffd0a7;border-color:#795b50}
+body[data-theme="night"] .question-meta-actions button{
+  background:#1a2940;color:#d7e4f7;border-color:#405575;
+}
+body[data-theme="night"] .question-meta-actions button:hover{
+  background:#263954;border-color:#8ba9d4;color:#fff;
+}
+body[data-theme="night"] .feedback,
+body[data-theme="night"] .feedback.hint-feedback{
+  background:#1b2c3c;color:#edf2ff;border-color:#49627f;
+}
+body[data-theme="night"] .feedback-explanation,
+body[data-theme="night"] .answer-chip,
+body[data-theme="night"] .answer-compare{
+  color:#edf2ff;border-color:#3a4d68;
+}
+body[data-theme="night"] .question-list-active-header{
+  background:linear-gradient(115deg,#1b2a40,#172338);border-color:#405575;color:#edf2ff;
+}
+body[data-theme="night"] .question-list-active-title h2,
+body[data-theme="night"] .question-list-entry h3{color:#edf2ff}
+body[data-theme="night"] .question-list-management button,
+body[data-theme="night"] .question-list-entry-actions button{
+  background:#1c2b42;color:#dbe7fa;border-color:#405575;
+}
+body[data-theme="night"] .question-list-entry{
+  background:linear-gradient(145deg,#172338,#111d30 75%,#142238);border-color:#344760;
+}
+body[data-theme="night"] .question-list-entry-choices{color:#c5d2e6}
+body[data-theme="night"] .question-list-entry-choices li{
+  background:#1b2940;border-color:#344760;color:#dce6f5;
+}
+body[data-theme="night"] .question-list-entry-choices li::before{
+  background:#2b405f;color:#e2edff;
+}
+body[data-theme="night"] .question-list-entry-answer{
+  background:linear-gradient(120deg,#18372f,#172d2a);border-color:#376b57;
+}
+body[data-theme="night"] .question-list-entry-answer strong,
+body[data-theme="night"] .question-list-entry-answer p{color:#dff8eb}
+body[data-theme="night"] .question-list-entry-footer{border-color:#344760}
+body[data-theme="night"] .question-list-empty.question-list-empty-main{
+  background:linear-gradient(145deg,#172338,#111d30);border-color:#405575;color:#b9c8df;
+}
+body[data-theme="night"] .feedback-review-location{
+  background:linear-gradient(135deg,rgba(219,183,111,.13),rgba(35,55,78,.28));
+  border-color:rgba(219,183,111,.42);
+}
+body[data-theme="night"] .feedback-review-location>b{color:#b9c8df}
+body[data-theme="night"] .feedback-review-location>p{color:#edf2ff}
+body[data-theme="night"] .home-nav-btn{
+  background:#18263b;color:#dce8fa;border-color:#3b4d69;
+}
+body[data-theme="night"] .home-nav-btn:hover{background:#243650;border-color:#7899c9}
+body[data-theme="night"] .brand-mark{background:#263b5c;color:#e5efff}
+body[data-theme="night"] :is(.no-saves,.subject-options,.resume-banner,.save-actions button){
+  color:var(--ink);border-color:var(--line);
+}
+body[data-theme="night"] .save-actions button:first-child{background:#263954;color:#e6efff}
+body[data-theme="night"] .save-actions .delete-save{color:#ffaaaa}
