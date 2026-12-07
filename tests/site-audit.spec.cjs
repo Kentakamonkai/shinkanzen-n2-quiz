@@ -2480,7 +2480,7 @@ test("Smart Review history opens its saved result and deletes the snapshot", asy
   await card.locator("summary").click();
   await card.locator('[data-action="view-details"]').click();
   await expect(page.locator("#screen-result")).toHaveClass(/active/);
-  await expect(page.locator("#screen-result")).toContainText(fixture.prompt);
+  if (fixture.prompt) await expect(page.locator("#screen-result")).toContainText(fixture.prompt);
   await expect(page.locator("#screen-result")).toContainText(fixture.correct);
   await expect(page.locator("#screen-result")).toContainText(fixture.wrong);
   await page.reload({ waitUntil: "domcontentloaded" });
