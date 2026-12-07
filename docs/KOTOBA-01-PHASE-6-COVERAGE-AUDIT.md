@@ -1,7 +1,7 @@
 # KOToba-01 — Audit de couverture de l'étape 6
 
 **Date :** 2026-12-06  
-**Base examinée :** `main`, commit `bfbef89f6360918254330bf41af1fb8f52cff47e` (après PR #160)  
+**Base examinée :** `main`, commit `724b73399fd4cdf3621e103be043c13793be7187` (après PR #171 ; PR #171 hors périmètre KOToba-01)  
 **Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
 
 Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
@@ -31,7 +31,7 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 |---|---|---|---|
 | Session commune classique N2 (fixture générique) | **Vérifié** par le test des actions communes | **Vérifié** par le même test | **Vérifié** par le même test |
 | 文法N2 base | PR #169 ouvre le bilan d’une session construite depuis une question réelle de la banque et vérifie prompt, bonne et mauvaise réponse. | **Vérifié** — PR #133 | PR #169 vérifie la suppression de la session N2 base depuis l’historique commun. |
-| 文法N2 supplémentaire | **Partiel** — couvert seulement par le test générique commun | **Non confirmé** — pas de reprise ciblée retrouvée | **Partiel** — chemin commun générique seulement |
+| 文法N2 supplémentaire | **Partiel** — PR #172 ajoute une preuve ciblée du bilan depuis une question réelle `n2-extra-*` | **Non confirmé** — pas de reprise ciblée retrouvée | **Partiel** — suppression ciblée ajoutée par PR #172, à confirmer après CI |
 | 文法N3 autonome + pont commun | **Vérifié** — PR #150 ouvre le bilan depuis la liste commune après reload | **Vérifié** — PR #150 utilise le bouton commun `resume`, routé vers `N3Study.resumeSession()`, et vérifie la question restaurée | **Vérifié** — PR #150 vérifie la suppression de la copie commune et du record `shinkanzen-n3-study-v1` |
 | 語彙 / historique commun | PR #165 ouvre le bilan d’une session construite depuis une question réelle de la banque vocabulaire et vérifie prompt, bonne et mauvaise réponse. | **Vérifié** — PR #135 | PR #165 confirme la suppression de l’enregistrement vocabulaire commun après reload. |
 | 漢字 / historique dédié `kanji-study-sessions-v1` | **Vérifié** — PR #124 ouvre le bilan après reload | **Non applicable dans l'UI actuelle** — le bouton reprendre n'est volontairement pas rendu pour `subjectId === "kanji"` | **Vérifié** — PR #126 confirme que la suppression commune efface aussi l'enregistrement dédié |
@@ -39,8 +39,8 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 | Random All | PR #167 ouvre le bilan d’une session mixte réelle, vérifie la bonne et la mauvaise réponse de la question source. | **Vérifié** — PR #160 et test de reprise du snapshot mixte | PR #167 vérifie la suppression de la session Random All depuis l’historique. |
 | Boss | PR #168 ouvre le bilan d’une session mixte issue de la banque Boss réelle et compare la bonne et la mauvaise réponse. | **Vérifié** — PR #137 et reprise du snapshot mixte | PR #168 vérifie la suppression de la session Boss depuis l’historique commun. |
 | Smart Review | PR #170 ouvre le bilan d’un snapshot Smart Review contenant une question réelle et compare prompt, bonne et mauvaise réponse. | **Vérifié** — PR #140/#142 | PR #170 vérifie la suppression du snapshot depuis l’historique commun. |
-| Survival | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #145, mode une vie et reprise après reload | **Partiel** — action commune générique seulement |
-| Time Attack | **Partiel** — pas de test ciblé du bilan | **Vérifié** — PR #147, échéance conservée et compte à rebours continu | **Partiel** — action commune générique seulement |
+| Survival | **Partiel** — PR #172 ajoute une preuve ciblée du bilan sur une session Survival | **Vérifié** — PR #145, mode une vie et reprise après reload | **Partiel** — suppression ciblée ajoutée par PR #172, à confirmer après CI |
+| Time Attack | **Partiel** — PR #172 ajoute une preuve ciblée du bilan sur une session Time Attack | **Vérifié** — PR #147, échéance conservée et compte à rebours continu | **Partiel** — suppression ciblée ajoutée par PR #172, à confirmer après CI |
 
 **Précision :** les tests de PR #119 vérifient la restauration de snapshots par adaptateur, mais ne remplacent pas les tests des actions UI. Les tests de PR #122 vérifient la reprise N3 par son API dédiée, pas l'ensemble des actions de l'historique commun. La session kanji est une exception fonctionnelle : l'interface n'offre pas de reprise depuis la liste commune.
 
@@ -81,3 +81,20 @@ La PR #160 ajoute une vérification E2E du feedback Random All sur une session m
 ## Mise à jour — PR #162 : feedback Boss grammaire/vocabulaire (2026-12-07)
 
 La PR #162 ajoute une preuve E2E du feedback des deux sources dans le mode Boss. Elle utilise une question issue de la banque réelle de grammaire N2 et une question issue de la banque réelle de vocabulaire, les injecte dans une session Boss déterministe, soumet une mauvaise réponse et compare le feedback affiché au résultat du résolveur propre à la question active. La couverture porte sur les deux branches de source en français ; elle ne constitue pas une revue linguistique des entrées ni une certification des onze langues. L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire.
+
+
+## Mise à jour — PR #163 à #170 (2026-12-07)
+
+- **PR #163 :** Survival et Time Attack — après rechargement, la question active et le feedback localisé sont restaurés à l'identique ; l'échéance Time Attack est conservée.
+- **PR #165 :** historique vocabulaire — bilan d'une question réelle, bonne/mauvaise réponse et suppression après rechargement.
+- **PR #166 :** historique テーマ別 — bilan d'une session vocabulaire issue du snapshot réel et suppression depuis l'historique commun.
+- **PR #167 :** historique Random All — bilan d'une session multi-source et suppression.
+- **PR #168 :** historique Boss — bilan d'une session issue de la banque Boss et suppression.
+- **PR #169 :** historique 文法N2 base — bilan d'une question réelle et suppression.
+- **PR #170 :** historique Smart Review — bilan du snapshot réel et suppression.
+
+Ces PR ajoutent des preuves ciblées aux parcours concernés ; elles ne valident pas la qualité linguistique des traductions. Les actions de reprise déjà vérifiées restent listées dans la matrice.
+
+## Mise à jour — PR #172 (en attente de CI)
+
+La PR #172 ajoute des tests Playwright ciblés pour le bilan et la suppression des sessions 文法N2 supplémentaire (`n2-extra-*`), Survival et Time Attack. Les tests utilisent des questions réelles de la banque N2 et vérifient le prompt, la bonne réponse et la réponse incorrecte dans le bilan. La suppression est contrôlée après rechargement. Les statuts de cette matrice ne seront considérés comme confirmés qu'après réussite des contrôles requis et fusion de la PR.
