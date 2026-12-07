@@ -2833,7 +2833,7 @@ test("Random All final results and review points are grouped under all five subj
     await page.locator('#options .option-btn[data-choice="' + choice + '"]').click();
     await expect(page.locator("#feedback")).toBeVisible();
     const actualTranslation = await page.locator("#feedback .feedback-translation").textContent();
-    const unavailable = "La traduction de cette phrase n'est pas encore disponible dans cette langue.";
+    const unavailable = "La traduction n’est pas disponible dans cette langue.";
     expect(actualTranslation?.trim()).toBe(current.expectedTranslation || unavailable);
     await page.locator("#next-btn").click();
   }
