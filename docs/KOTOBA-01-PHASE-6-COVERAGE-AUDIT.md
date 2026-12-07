@@ -1,7 +1,7 @@
 # KOToba-01 — Audit de couverture de l'étape 6
 
 **Date :** 2026-12-06  
-**Base examinée :** `main`, commit `c53951ae5800b0bcfef20ca3fb81a9b7b6b1f7e2` (après PR #160)  
+**Base examinée :** `main`, commit `dd53a22769d39b6e7ea8ab72efc14c45f4fbdbff` (après PR #160)  
 **Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
 
 Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
@@ -21,7 +21,7 @@ Cet audit classe la **preuve existante**, pas la qualité linguistique des tradu
 | テーマ別 — vocabulaire | PR #152 vérifie le prompt et la bonne réponse de la question active, et garantit que la glose française `meaning` n'est pas présentée comme une traduction de phrase. | **Partiel** — la question est correctement identifiée, mais aucune traduction de phrase localisée n'est fournie par cette banque |
 | Random All | PR #160 force une session multi-source, soumet des réponses et compare le feedback à la traduction résolue depuis la question exacte de chaque source, y compris le fallback indisponible. | **Vérifié** — test ciblé multi-source |
 | Boss — grammaire / vocabulaire | PR #162 injecte dans le parcours Boss des questions issues des banques réelles grammaire et vocabulaire, puis compare le feedback rendu à la définition/traduction résolue depuis chaque question active. | **Vérifié** — test ciblé pour les deux sources en français |
-| Survival / Time Attack | Les tests vérifient feedback visible, progression et reprise du mode/compte à rebours. La propriété exacte du texte de feedback après reprise n'est pas vérifiée dans ces modes. | **Partiel** |
+| Survival / Time Attack | PR #163 vérifie, pour chaque mode, qu’une réponse enregistrée puis restaurée après reload réaffiche exactement la traduction localisée de la question active. Les tests de progression et de compte à rebours restent séparés. | **Vérifié** — question répondue restaurée en français dans les deux modes |
 
 ## 2. Historique × action × stockage
 
