@@ -217,34 +217,36 @@
     document.getElementById("question-lists-title").textContent = text.title;
     document.getElementById("question-lists-intro").textContent = text.intro;
     document.getElementById("question-list-create-name").placeholder = text.createPlaceholder;
-    document.getElementById("question-list-create-submit").textContent = text.create;
+    document.getElementById("question-list-create-submit").querySelector("span:last-child").textContent = text.create;
     document.getElementById("question-lists-back").textContent = text.back;
     const state = store.getState();
     if (!state.lists.some(list => list.id === activeListId)) activeListId = state.lists[0] ? state.lists[0].id : null;
     const active = state.lists.find(list => list.id === activeListId);
     const manager = document.getElementById("question-lists-manager");
     manager.innerHTML = state.lists.length ? state.lists.map(list =>
-      '<button type="button" class="question-list-tab' + (list.id === activeListId ? " is-active" : "") + '" data-question-list-select="' + escapeHtml(list.id) + '"><span>' + escapeHtml(list.name) + '</span><small class="question-list-tab-count">' + list.questions.length + '</small></button>'
+      '<button type="button" role="listitem" class="question-list-tab' + (list.id === activeListId ? " is-active" : "") + '" data-question-list-select="' + escapeHtml(list.id) + '">' +
+        '<span class="question-list-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v9.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 8.5h17"/></svg></span>' +
+        '<span class="question-list-tab-copy"><strong>' + escapeHtml(list.name) + '</strong><small class="question-list-tab-count">' + list.questions.length + ' ' + escapeHtml(text.count) + '</small></span>' +
+        '<span class="question-list-tab-chevron" aria-hidden="true">›</span></button>'
     ).join("") : '<div class="question-list-empty">' + escapeHtml(text.emptyLists) + '</div>';
+    const activeHeader = document.getElementById("question-list-active-header");
     const entries = document.getElementById("question-list-entries");
     if (!active) {
-      entries.innerHTML = "";
+      activeHeader.innerHTML = "";
+      entries.innerHTML = '<div class="question-list-empty question-list-empty-main">' + escapeHtml(text.emptyLists) + '</div>';
     } else {
-      manager.insertAdjacentHTML("beforeend",
-        '<div class="question-list-management"><button type="button" data-question-list-rename="' + escapeHtml(active.id) + '">' + escapeHtml(text.rename) + '</button><button type="button" data-question-list-delete="' + escapeHtml(active.id) + '">' + escapeHtml(text.delete) + '</button></div>'
-      );
-      entries.innerHTML = active.questions.length ? active.questions.map(question => {
+      activeHeader.innerHTML =
+        '<div class="question-list-active-title"><span class="question-list-active-mark" aria-hidden="true">✦</span><h2>' + escapeHtml(active.name) + '</h2></div>' +
+        '<div class="question-list-management"><button type="button" data-question-list-rename="' + escapeHtml(active.id) + '">' + escapeHtml(text.rename) + '</button><button type="button" data-question-list-delete="' + escapeHtml(active.id) + '">' + escapeHtml(text.delete) + '</button></div>';
+      entries.innerHTML = active.questions.length ? active.questions.map((question, index) => {
         const open = revealed.has(active.id + "|" + question.key);
         const choices = question.choices.length ? '<ol class="question-list-entry-choices">' + question.choices.map(choice => '<li>' + escapeHtml(choice) + '</li>').join("") + '</ol>' : "";
         const answer = open ? '<div class="question-list-entry-answer"><strong>' + escapeHtml(text.answer) + ' : ' + escapeHtml(question.correctAnswer || "—") + '</strong>' +
           (question.translation ? '<p><b>' + escapeHtml(text.translation) + ' :</b> ' + escapeHtml(question.translation) + '</p>' : "") +
           (question.explanation ? '<p><b>' + escapeHtml(text.explanation) + ' :</b> ' + escapeHtml(question.explanation) + '</p>' : "") + '</div>' : "";
-        return '<article class="question-list-entry"><div class="question-list-entry-head"><span class="question-list-entry-subject">' + escapeHtml(subjectName(question.subject)) + '</span><div class="question-list-entry-actions"><button type="button" data-question-list-remove="' + escapeHtml(question.key) + '">' + escapeHtml(text.remove) + '</button></div></div><h3>' + escapeHtml(question.prompt || "—") + '</h3>' + choices + answer + '<div class="question-list-entry-actions"><button type="button" class="secondary-btn" data-question-list-reveal="' + escapeHtml(question.key) + '">' + escapeHtml(open ? text.hide : text.reveal) + '</button></div></article>';
-      }).join("") : '<div class="question-list-empty">' + escapeHtml(text.emptyList) + '</div>';
+        return '<article class="question-list-entry"><div class="question-list-entry-head"><span class="question-list-entry-subject">' + escapeHtml(subjectName(question.subject)) + '</span><span class="question-list-entry-index">' + String(index + 1).padStart(2, "0") + '</span><button type="button" class="question-list-remove-btn" data-question-list-remove="' + escapeHtml(question.key) + '" aria-label="' + escapeHtml(text.remove) + '">× <span>' + escapeHtml(text.remove) + '</span></button></div><h3>' + escapeHtml(question.prompt || "—") + '</h3>' + choices + answer + '<div class="question-list-entry-footer question-list-entry-actions"><button type="button" class="question-list-reveal-btn" data-question-list-reveal="' + escapeHtml(question.key) + '"><span aria-hidden="true">' + (open ? "⌃" : "⌄") + '</span>' + escapeHtml(open ? text.hide : text.reveal) + '</button></div></article>';
+      }).join("") : '<div class="question-list-empty question-list-empty-main">' + escapeHtml(text.emptyList) + '</div>';
     }
-    const total = state.lists.reduce((sum, list) => sum + list.questions.length, 0);
-    const count = document.getElementById("dashboard-question-lists-count");
-    if (count) count.textContent = total + " " + text.count;
     const nav = document.getElementById("dashboard-question-lists-btn");
     if (nav) {
       const span = nav.querySelector(".player-shortcut-label");
