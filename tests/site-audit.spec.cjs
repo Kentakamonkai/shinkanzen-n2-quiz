@@ -222,6 +222,27 @@ test("N3 chapter selection and quiz can be started", async ({ page }) => {
   await screenshot(page, "n3-quiz");
 });
 
+test("N3 session selector sits beside Start and answer feedback omits contextual why and fixed footnote", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-n3-open").click();
+  const footer = page.locator(".n3-selection-footer");
+  await expect(footer.locator(".n3-session-size")).toBeVisible();
+  await expect(footer.locator("#n3-start-test")).toBeVisible();
+  await expect(page.locator(".n3-session-size")).toHaveCount(1);
+  await expect(page.locator(".n3-quiz-footnote")).toHaveCount(0);
+
+  for (const block of await page.locator("[data-n3-block]").all()) await block.click();
+  await page.locator('[data-n3-size="50"]').click();
+  await expect(page.locator("#n3-start-test")).toBeEnabled();
+  await page.locator("#n3-start-test").click();
+  await expect(page.locator("#n3-quiz-progress")).toHaveText("01 / 50");
+  await page.locator("#n3-question-choices button").first().click();
+  const feedback = page.locator("#n3-question-feedback");
+  await expect(feedback).toBeVisible();
+  await expect(feedback).not.toContainText(/pourquoi cette réponse/i);
+  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(2);
+});
+
 test("N3 saved sessions resume the exact question order and preserve prior answers", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
@@ -280,10 +301,9 @@ test("N3 saved sessions resume the exact question order and preserve prior answe
   await page.locator("#n3-question-choices button").first().click();
   const feedback = page.locator("#n3-question-feedback");
   await expect(feedback).toBeVisible();
-  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(3);
+  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(2);
   await expect(feedback.locator(".n3-feedback-section").nth(0)).toContainText("Traduction N3 question 2");
   await expect(feedback.locator(".n3-feedback-section").nth(1)).toContainText("Règle N3 question 2");
-  await expect(feedback.locator(".n3-feedback-section").nth(2)).toContainText("Contexte N3 question 2");
 
   const saved = await page.evaluate(() => {
     const record = JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1") || "{}")
@@ -377,7 +397,6 @@ test("N3 common history opens results, resumes the standalone session and delete
   await expect(feedback).toBeVisible();
   await expect(feedback.locator(".n3-feedback-section").nth(0)).toContainText("N3 history question 2 translation");
   await expect(feedback.locator(".n3-feedback-section").nth(1)).toContainText("N3 history question 2 rule");
-  await expect(feedback.locator(".n3-feedback-section").nth(2)).toContainText("N3 history question 2 context");
   const resumed = await page.evaluate(sessionId => {
     const history = JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1") || "{}").sessions || [];
     const record = history.find(item => item.id === sessionId);
@@ -2470,7 +2489,7 @@ test("active quiz feedback displays only the translation belonging to its source
   }
 });
 
-test("N3 answer feedback renders its sentence, grammar and context sections", async ({ page }) => {
+test("N3 answer feedback renders its sentence and grammar sections without contextual why", async ({ page }) => {
   await prepare(page);
   await page.locator("#dashboard-n3-open").click();
   await expect(page.locator("#screen-n3-world")).toHaveClass(/active/);
@@ -2481,8 +2500,8 @@ test("N3 answer feedback renders its sentence, grammar and context sections", as
   await page.locator("#n3-question-choices button").first().click();
   const feedback = page.locator("#n3-question-feedback");
   await expect(feedback).toBeVisible();
-  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(3);
-  await expect(feedback.locator(".n3-feedback-section p")).toHaveCount(3);
+  await expect(feedback.locator(".n3-feedback-section")).toHaveCount(2);
+  await expect(feedback.locator(".n3-feedback-section p")).toHaveCount(2);
   for (const paragraph of await feedback.locator(".n3-feedback-section p").all()) {
     await expect(paragraph).not.toBeEmpty();
   }
