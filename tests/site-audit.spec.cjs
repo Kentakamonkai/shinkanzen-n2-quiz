@@ -1630,6 +1630,45 @@ test("saved session details, resume and delete controls stay functional", async 
   await expect(page.locator("#sessions-list")).toContainText("Aucune session");
 });
 
+test("N2 base history opens the result for a real grammar question and deletes it", async ({ page }) => {
+  await prepare(page);
+  const fixture = await page.evaluate(() => {
+    const bank = window.GRAMMAR_QUIZ_DATA?.questions || [];
+    const index = bank.findIndex(question => Array.isArray(question.choices) && question.choices.length > 1 && Number.isInteger(question.answer));
+    if (index < 0) throw new Error("N2 base bank has no usable question");
+    const question = bank[index], wrong = (question.answer + 1) % question.choices.length;
+    const sessionId = "audit-n2-base-history-details-delete";
+    localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify([{
+      sessionId, subjectId: "grammar-n2", subjectLabel: "文法 N2",
+      createdAt: "2026-12-07T08:00:00.000Z", updatedAt: "2026-12-07T08:05:00.000Z",
+      completed: true, paused: false, mode: "classic", modeLabel: "Classique",
+      order: [index], index: 1, answers: { "0": wrong }, fifties: 0, usedFifty: {}
+    }]));
+    return { sessionId, prompt: question.prompt, correct: question.choices[question.answer], wrong: question.choices[wrong] };
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="view-details"]').click();
+  await expect(page.locator("#screen-result")).toHaveClass(/active/);
+  await expect(page.locator("#screen-result")).toContainText(fixture.prompt);
+  await expect(page.locator("#screen-result")).toContainText(fixture.correct);
+  await expect(page.locator("#screen-result")).toContainText(fixture.wrong);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const deletable = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await deletable.locator("summary").click();
+  page.once("dialog", dialog => dialog.accept());
+  await deletable.locator('[data-action="delete"]').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]").length)).toBe(0);
+  await expect(page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])')).toHaveCount(0);
+});
+
 test("N2 base saved sessions resume the exact question and its translation", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
