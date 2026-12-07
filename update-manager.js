@@ -10,6 +10,7 @@
   let updatePending = false;
   let checking = false;
   let notice = null;
+  let noticeDismissed = false;
 
   const SUPPORTED_LANGUAGES = ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"];
   const language = () => {
@@ -33,6 +34,31 @@
     be: "Даступная новая версія. Яна ўсталюецца аўтаматычна, калі вы вернецеся на галоўную старонку."
   };
 
+  const dismissLabels = {
+    fr: "Masquer la notification de mise à jour",
+    en: "Dismiss update notification",
+    vi: "Đóng thông báo cập nhật",
+    "zh-CN": "关闭更新通知",
+    "zh-TW": "關閉更新通知",
+    ko: "업데이트 알림 닫기",
+    es: "Cerrar aviso de actualización",
+    it: "Chiudi la notifica di aggiornamento",
+    ne: "अपडेट सूचना बन्द गर्नुहोस्",
+    my: "အပ်ဒိတ်အသိပေးချက်ကို ပိတ်ရန်",
+    be: "Схаваць апавяшчэнне аб абнаўленні"
+  };
+
+  function updateNoticeLabel() {
+    if (notice) notice.setAttribute("aria-label", dismissLabels[language()] || dismissLabels.fr);
+  }
+
+  function dismissNotice() {
+    if (!notice) return;
+    notice.remove();
+    notice = null;
+    noticeDismissed = true;
+  }
+
   function activeScreen() {
     return document.querySelector(".screen.active")?.id || "";
   }
@@ -42,11 +68,20 @@
   }
 
   function showNotice() {
-    if (notice || !document.body) return;
+    if (notice || noticeDismissed || !document.body) return;
     notice = document.createElement("div");
     notice.id = "app-update-notice";
     notice.setAttribute("role", "status");
     notice.setAttribute("aria-live", "polite");
+    notice.setAttribute("tabindex", "0");
+    updateNoticeLabel();
+    notice.addEventListener("click", dismissNotice);
+    notice.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        dismissNotice();
+      }
+    });
     notice.textContent = messages[language()] || messages.fr;
     Object.assign(notice.style, {
       position: "fixed",
@@ -62,7 +97,8 @@
       border: "1px solid rgba(255,255,255,.2)",
       boxShadow: "0 8px 28px rgba(0,0,0,.28)",
       font: "600 13px/1.5 system-ui, sans-serif",
-      textAlign: "center"
+      textAlign: "center",
+      cursor: "pointer"
     });
     document.body.appendChild(notice);
   }
@@ -130,7 +166,7 @@
   }
 
   updateButtonLabel();
-  const languageObserver = new MutationObserver(updateButtonLabel);
+  const languageObserver = new MutationObserver(() => { updateButtonLabel(); updateNoticeLabel(); });
   languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   window.addEventListener("storage", event => {
     if (event.key === "shinkanzenN2Language") updateButtonLabel();
