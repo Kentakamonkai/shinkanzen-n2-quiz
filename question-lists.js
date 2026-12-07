@@ -256,7 +256,7 @@
       entries.innerHTML = '<div class="question-list-empty question-list-empty-main">' + escapeHtml(text.emptyLists) + '</div>';
     } else {
       activeHeader.innerHTML =
-        '<div class="question-list-active-title"><span class="question-list-active-mark" aria-hidden="true">✦</span><h2>' + escapeHtml(active.name) + '</h2></div>' +
+        '<div class="question-list-active-title"><span class="question-list-active-mark" aria-hidden="true">✦</span><h2>' + escapeHtml(displayListName(active)) + '</h2></div>' +
         '<div class="question-list-management"><button type="button" data-question-list-rename="' + escapeHtml(active.id) + '">' + escapeHtml(text.rename) + '</button><button type="button" data-question-list-delete="' + escapeHtml(active.id) + '">' + escapeHtml(text.delete) + '</button></div>';
       entries.innerHTML = active.questions.length ? active.questions.map((question, index) => {
         const open = revealed.has(active.id + "|" + question.key);
