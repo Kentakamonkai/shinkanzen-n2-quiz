@@ -2739,6 +2739,48 @@ test("Theme-betsu vocabulary feedback displays the French definition of the acti
   await expect(page.locator("#theme-feedback .theme-sentence-translation")).toHaveCount(0);
 });
 
+test("Theme-betsu vocabulary history opens its result and removes the linked records", async ({ page }) => {
+  await prepare(page);
+  const fixture = await page.evaluate(() => {
+    const row = window.THEME_BETSU_DATA.vocabulary.find(item => item[0] === 1 && item[1] === "始める");
+    if (!row) throw new Error("Deterministic Theme-betsu vocabulary row is required");
+    const sessionId = "audit-theme-vocab-history-details-delete";
+    const question = {
+      id: "audit-theme-vocab-history-question", term: row[1], meaning: row[2],
+      prompt: "試験が近いので、今日から毎日漢字の勉強を（　）ことにした。",
+      choices: ["心配する", "始める", "それでも", "親"], answer: 1,
+      kind: "blank", _sourceSubject: "theme-betsu-vocab"
+    };
+    const ok = window.themeBetsuBridge.save({
+      sessionId, createdAt: "2026-12-07T08:00:00.000Z", updatedAt: "2026-12-07T08:05:00.000Z",
+      category: "vocab", chapter: 1, questions: [question], answers: { "0": 0 }, completed: true
+    });
+    if (!ok) throw new Error("Could not save Theme-betsu vocabulary history fixture");
+    return { sessionId, prompt: question.prompt, correct: question.choices[1], wrong: question.choices[0] };
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="view-details"]').click();
+  await expect(page.locator("#screen-result")).toHaveClass(/active/);
+  await expect(page.locator("#screen-result")).toContainText(fixture.prompt);
+  await expect(page.locator("#screen-result")).toContainText(fixture.correct);
+  await expect(page.locator("#screen-result")).toContainText(fixture.wrong);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const deletable = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await deletable.locator("summary").click();
+  page.once("dialog", dialog => dialog.accept());
+  await deletable.locator('[data-action="delete"]').click();
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]").some(item => item.sessionId === "audit-theme-vocab-history-details-delete"))).toBe(false);
+  await expect(page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])')).toHaveCount(0);
+});
+
 test("Theme-betsu vocabulary resumed in the common quiz shows an explicit English fallback", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
