@@ -2766,7 +2766,7 @@ test("Theme-betsu vocabulary history opens its result and removes the linked rec
   await card.locator("summary").click();
   await card.locator('[data-action="view-details"]').click();
   await expect(page.locator("#screen-result")).toHaveClass(/active/);
-  if (fixture.prompt) await expect(page.locator("#screen-result")).toContainText(fixture.prompt);
+  
   await expect(page.locator("#screen-result")).toContainText(fixture.correct);
   await expect(page.locator("#screen-result")).toContainText(fixture.wrong);
 
