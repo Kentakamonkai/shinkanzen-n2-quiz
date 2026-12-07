@@ -1,8 +1,8 @@
 {
   "generated_on": "2026-12-07",
-  "status": "Sélection élargie ; définitions françaises et anglaises ajoutées pour de nouveaux termes de contexte N3.",
+  "status": "Sélection élargie ; 20 termes supplémentaires issus des énoncés de grammaire N3.",
   "scope": "Uniquement mots accessoires repérés dans les banques de grammaire et de compréhension N2/N3. Aucune entrée n'est issue des listes de vocabulaire à apprendre ni de la section Kanji.",
-  "total_selected": 56,
+  "total_selected": 76,
   "entries": [
     {
       "term": "窓口",
@@ -779,10 +779,151 @@
       "source": "N3 principal",
       "context": "適切ではない",
       "difficulty_reason": "Adjectif en な signifiant qu'une chose convient à la situation."
+    },
+    {
+      "term": "地方",
+      "reading": "ちほう",
+      "source": "N3 principal",
+      "context": "この虫は地方によって呼び方が違うそうだ。",
+      "difficulty_reason": "Mot géographique courant dans les textes décrivant des différences régionales."
+    },
+    {
+      "term": "呼び方",
+      "reading": "よびかた",
+      "source": "N3 principal",
+      "context": "この虫は地方によって呼び方が違うそうだ。",
+      "difficulty_reason": "Nom abstrait de la manière de nommer ; utile pour comprendre les explications et comparaisons."
+    },
+    {
+      "term": "本物",
+      "reading": "ほんもの",
+      "source": "N3 principal",
+      "context": "この絵は本物ではないが、見ればまるで本物に見える。",
+      "difficulty_reason": "Terme fréquent opposant un objet authentique à une imitation."
+    },
+    {
+      "term": "大勢",
+      "reading": "おおぜい",
+      "source": "N3 principal",
+      "context": "この町は、夏は大勢の観光客でにぎやかな反面、",
+      "difficulty_reason": "Quantificateur de personnes souvent rencontré dans les descriptions de foule."
+    },
+    {
+      "term": "ごちそう",
+      "reading": "ごちそう",
+      "source": "N3 principal",
+      "context": "パーティーではたくさんのごちそうが出た。",
+      "difficulty_reason": "Vocabulaire quotidien désignant un repas spécial ou généreux."
+    },
+    {
+      "term": "残念",
+      "reading": "ざんねん",
+      "source": "N3 principal",
+      "context": "何もしないで後で残念がるくらいなら、",
+      "difficulty_reason": "Adjectif exprimant le regret ou la déception."
+    },
+    {
+      "term": "紅葉",
+      "reading": "こうよう",
+      "source": "N3 principal",
+      "context": "京都の紅葉ほど美しいものはない。",
+      "difficulty_reason": "Vocabulaire culturel japonais lié au feuillage d'automne."
+    },
+    {
+      "term": "遠慮",
+      "reading": "えんりょ",
+      "source": "N3 principal",
+      "context": "遠慮しながら人に手伝いを頼むくらいなら、",
+      "difficulty_reason": "Notion sociale de retenue et de politesse difficile à déduire littéralement."
+    },
+    {
+      "term": "製品",
+      "reading": "せいひん",
+      "source": "N3 principal",
+      "context": "旧製品は長い間よく売れているのに対して、この新製品は",
+      "difficulty_reason": "Nom courant dans les textes sur les produits et leur comparaison."
+    },
+    {
+      "term": "反面",
+      "reading": "はんめん",
+      "source": "N3 principal",
+      "context": "この町は、夏は大勢の観光客でにぎやかな反面、",
+      "difficulty_reason": "Nom employé pour introduire l'autre côté ou le contraste d'une situation."
+    },
+    {
+      "term": "技術",
+      "reading": "ぎじゅつ",
+      "source": "N3 principal",
+      "context": "高い技術のおかげで詳しい健康チェックができるようになった。",
+      "difficulty_reason": "Nom abstrait fréquent dans les textes sur les capacités et les progrès techniques."
+    },
+    {
+      "term": "運転免許",
+      "reading": "うんてんめんきょ",
+      "source": "N3 principal",
+      "context": "やっと運転免許が取れたんだから、今度は",
+      "difficulty_reason": "Nom composé désignant l'autorisation officielle de conduire."
+    },
+    {
+      "term": "梅雨",
+      "reading": "つゆ",
+      "source": "N3 principal",
+      "context": "今年は梅雨に雨の量が少なかったため、米や野菜などがよく育っていない。",
+      "difficulty_reason": "Notion saisonnière propre au climat japonais et à certaines régions d'Asie."
+    },
+    {
+      "term": "興味",
+      "reading": "きょうみ",
+      "source": "N3 principal",
+      "context": "ひろしは絵をほめられたことから、デザインの仕事に興味を持ったようだ。",
+      "difficulty_reason": "Nom abstrait exprimant l'intérêt porté à un sujet ou une activité."
+    },
+    {
+      "term": "申し込み",
+      "reading": "もうしこみ",
+      "source": "N3 principal",
+      "context": "ホームステイに申し込むなら、早く申し込みをしたほうがいいですよ。",
+      "difficulty_reason": "Nom d'action fréquent dans les démarches d'inscription et de candidature."
+    },
+    {
+      "term": "習慣",
+      "reading": "しゅうかん",
+      "source": "N3 principal",
+      "context": "昔、この地方には、珍しい習慣があったという。",
+      "difficulty_reason": "Nom abstrait désignant une pratique répétée ou une coutume."
+    },
+    {
+      "term": "地域",
+      "reading": "ちいき",
+      "source": "N3 principal",
+      "context": "この地域の土地の値段は今後もあまり高くならないという。",
+      "difficulty_reason": "Nom géographique fréquent dans les textes sur la société et l'environnement."
+    },
+    {
+      "term": "実力",
+      "reading": "じつりょく",
+      "source": "N3 principal",
+      "context": "先生の話では、今のわたしの実力でもがんばれば合格できないことはない。",
+      "difficulty_reason": "Nom abstrait désignant le niveau réel d'une personne."
+    },
+    {
+      "term": "全国的",
+      "reading": "ぜんこくてき",
+      "source": "N3 principal",
+      "context": "今、テレビの天気予報で見たんだけど、あしたは全国的に雨だそうだよ。",
+      "difficulty_reason": "Adjectif exprimant une portée à l'échelle de tout le pays."
+    },
+    {
+      "term": "ほめ言葉",
+      "reading": "ほめことば",
+      "source": "N3 principal",
+      "context": "そんなにほめ言葉を言われると、かえって恥ずかしいです。",
+      "difficulty_reason": "Expression désignant les mots employés pour complimenter quelqu'un."
     }
   ],
   "review_note": "Les exemples ont été recoupés dans les banques sources. Les lectures et définitions restent volontairement vides pour la phase 2.",
   "notes": [
-    "Ajout de termes abstraits repérés dans les contenus N3 ; les définitions FR/EN sont disponibles et les autres langues utilisent le fallback anglais tant qu'une traduction native n'est pas validée."
+    "Ajout de termes abstraits repérés dans les contenus N3 ; les définitions FR/EN sont disponibles et les autres langues utilisent le fallback anglais tant qu'une traduction native n'est pas validée.",
+    "20 termes accessoires supplémentaires relevés directement dans les énoncés N3 ; les termes déjà présents dans le dictionnaire ont été exclus."
   ]
 }
