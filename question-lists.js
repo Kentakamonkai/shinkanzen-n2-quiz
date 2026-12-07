@@ -130,7 +130,22 @@
     be: { nav:"Мае спісы пытанняў", title:"Мае спісы пытанняў", intro:"Захоўвай тут важныя пытанні і паўтарай іх у сваім тэмпе па-за тэстамі.", createPlaceholder:"Назва новага спісу…", create:"Стварыць спіс", add:"Дадаць у спіс", report:"Паведаміць пра праблему", addTitle:"Захаваць пытанне для паўтору пазней", reportTitle:"Адправіць паведамленне пра праблему ў пытанні", modalTitle:"Дадаць пытанне ў спіс", modalIntro:"Выберы адзін або некалькі спісаў, каб паўтараць пытанне па-за тэстамі.", modalCreate:"Стварыць і дадаць", save:"Дадаць пытанне", cancel:"Скасаваць", emptyLists:"Пакуль няма спісаў. Ствары першы спіс.", emptyList:"Гэты спіс пусты. Можна дадаваць пытанні з любога тэсту.", reveal:"Паказаць адказ", hide:"Схаваць адказ", answer:"Правільны адказ", translation:"Пераклад / значэнне", explanation:"Тлумачэнне", remove:"Выдаліць са спісу", rename:"Перайменаваць", delete:"Выдаліць", back:"← На галоўную", count:"пытанне(ў)", saved:"Пытанне дададзена ў спіс.", duplicate:"Гэтае пытанне ўжо ёсць у спісе.", choose:"Выберы хаця б адзін спіс.", duplicateName:"Спіс з такой назвай ужо існуе.", deleteConfirm:"Выдаліць гэты спіс і ўсе пытанні ў ім?", createError:"Увядзі назву спісу." }
   };
 
-  const labels = () => copy[localStorage.getItem("shinkanzenN2Language") || document.documentElement.lang || "fr"] || copy.fr;
+  const pageCopy = {
+    fr: { eyebrow:"TON CARNET PERSONNEL", listNameLabel:"Nom de la nouvelle liste", defaultList:"À revoir" },
+    en: { eyebrow:"YOUR PERSONAL NOTEBOOK", listNameLabel:"New list name", defaultList:"To review" },
+    vi: { eyebrow:"SỔ TAY CÁ NHÂN", listNameLabel:"Tên danh sách mới", defaultList:"Cần ôn tập" },
+    "zh-CN": { eyebrow:"你的个人题库", listNameLabel:"新清单名称", defaultList:"待复习" },
+    "zh-TW": { eyebrow:"你的個人題庫", listNameLabel:"新清單名稱", defaultList:"待複習" },
+    ko: { eyebrow:"나만의 문제 노트", listNameLabel:"새 목록 이름", defaultList:"복습할 문제" },
+    es: { eyebrow:"TU CUADERNO PERSONAL", listNameLabel:"Nombre de la nueva lista", defaultList:"Para repasar" },
+    it: { eyebrow:"IL TUO QUADERNO PERSONALE", listNameLabel:"Nome della nuova lista", defaultList:"Da ripassare" },
+    ne: { eyebrow:"तपाईंको व्यक्तिगत नोटबुक", listNameLabel:"नयाँ सूचीको नाम", defaultList:"पुनरावलोकन गर्नुपर्ने" },
+    my: { eyebrow:"သင့်ကိုယ်ပိုင် မှတ်စုစာအုပ်", listNameLabel:"စာရင်းအသစ်အမည်", defaultList:"ပြန်လည်လေ့လာရန်" },
+    be: { eyebrow:"ТВОЙ АСАБІСТЫ НАТАТНІК", listNameLabel:"Назва новага спісу", defaultList:"Паўтарыць" }
+  };
+  const currentLanguage = () => window.getAppLanguage?.() || localStorage.getItem("shinkanzenN2Language") || document.documentElement.lang || "fr";
+  const labels = () => copy[currentLanguage()] || copy.fr;
+  const pageLabels = () => pageCopy[currentLanguage()] || pageCopy.fr;
   const escapeHtml = value => String(value == null ? "" : value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
   const store = createQuestionListStore(window.localStorage, STORAGE_KEY);
   const currentQuestions = Object.create(null);
@@ -140,11 +155,11 @@
 
   function subjectName(subject) {
     const value = String(subject || "");
-    if (value.includes("n3")) return "Grammaire N3";
+    if (value.includes("n3")) return "文法N3";
     if (value.includes("kanji")) return "漢字";
     if (value.includes("vocab")) return "語彙";
     if (value.includes("theme-betsu")) return "テーマ別";
-    if (value.includes("grammar")) return "Grammaire N2";
+    if (value.includes("grammar")) return "文法N2";
     return value || "Question";
   }
 
@@ -212,21 +227,26 @@
 
   function renderPage() {
     const text = labels();
+    const extra = pageLabels();
     const page = document.getElementById("screen-question-lists");
     if (!page) return;
+    document.getElementById("question-lists-eyebrow").textContent = extra.eyebrow;
     document.getElementById("question-lists-title").textContent = text.title;
     document.getElementById("question-lists-intro").textContent = text.intro;
     document.getElementById("question-list-create-name").placeholder = text.createPlaceholder;
+    const createLabel = page.querySelector('label[for="question-list-create-name"]');
+    if (createLabel) createLabel.textContent = extra.listNameLabel;
     document.getElementById("question-list-create-submit").querySelector("span:last-child").textContent = text.create;
     document.getElementById("question-lists-back").textContent = text.back;
     const state = store.getState();
     if (!state.lists.some(list => list.id === activeListId)) activeListId = state.lists[0] ? state.lists[0].id : null;
     const active = state.lists.find(list => list.id === activeListId);
     const manager = document.getElementById("question-lists-manager");
+    const displayListName = list => list.id === "list-default" && list.name === "À revoir" ? extra.defaultList : list.name;
     manager.innerHTML = state.lists.length ? state.lists.map(list =>
       '<button type="button" role="listitem" class="question-list-tab' + (list.id === activeListId ? " is-active" : "") + '" data-question-list-select="' + escapeHtml(list.id) + '">' +
         '<span class="question-list-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v9.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 8.5h17"/></svg></span>' +
-        '<span class="question-list-tab-copy"><strong>' + escapeHtml(list.name) + '</strong><small class="question-list-tab-count">' + list.questions.length + ' ' + escapeHtml(text.count) + '</small></span>' +
+        '<span class="question-list-tab-copy"><strong>' + escapeHtml(displayListName(list)) + '</strong><small class="question-list-tab-count">' + list.questions.length + ' ' + escapeHtml(text.count) + '</small></span>' +
         '<span class="question-list-tab-chevron" aria-hidden="true">›</span></button>'
     ).join("") : '<div class="question-list-empty">' + escapeHtml(text.emptyLists) + '</div>';
     const activeHeader = document.getElementById("question-list-active-header");
@@ -236,7 +256,7 @@
       entries.innerHTML = '<div class="question-list-empty question-list-empty-main">' + escapeHtml(text.emptyLists) + '</div>';
     } else {
       activeHeader.innerHTML =
-        '<div class="question-list-active-title"><span class="question-list-active-mark" aria-hidden="true">✦</span><h2>' + escapeHtml(active.name) + '</h2></div>' +
+        '<div class="question-list-active-title"><span class="question-list-active-mark" aria-hidden="true">✦</span><h2>' + escapeHtml(displayListName(active)) + '</h2></div>' +
         '<div class="question-list-management"><button type="button" data-question-list-rename="' + escapeHtml(active.id) + '">' + escapeHtml(text.rename) + '</button><button type="button" data-question-list-delete="' + escapeHtml(active.id) + '">' + escapeHtml(text.delete) + '</button></div>';
       entries.innerHTML = active.questions.length ? active.questions.map((question, index) => {
         const open = revealed.has(active.id + "|" + question.key);
@@ -252,7 +272,9 @@
       const span = nav.querySelector(".player-shortcut-label");
       if (span) span.textContent = text.nav;
     }
-    updateActionButtons(localStorage.getItem("shinkanzenN2Language") || document.documentElement.lang || "fr");
+    updateActionButtons(currentLanguage());
+    const modal = document.getElementById("question-list-modal");
+    if (modal && !modal.hidden) renderModal();
   }
 
   function createListFromInput(input, selectNew) {

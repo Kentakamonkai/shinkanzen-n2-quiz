@@ -67,3 +67,35 @@ test("settings and player-card UI switch cleanly across all 11 supported locales
   expect(settingsTitles.size, "settings title should be translated distinctly in every locale").toBe(locales.length);
   expect(playerCardLabels.size, "player-card label should be translated distinctly in every locale").toBe(locales.length);
 });
+
+
+test("personal question lists and their dashboard shortcut update immediately in every locale", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-question-lists-btn").click();
+  await expect(page.locator("#screen-question-lists")).toHaveClass(/active/);
+
+  const expected = {
+    vi: ["Danh sách câu hỏi của tôi", "Danh sách câu hỏi", "Tạo danh sách", "Cần ôn tập"],
+    "zh-CN": ["我的题目清单", "我的题目清单", "创建清单", "待复习"],
+    "zh-TW": ["我的題目清單", "我的題目清單", "建立清單", "待複習"],
+    ko: ["내 질문 목록", "내 질문 목록", "목록 만들기", "복습할 문제"],
+    es: ["Mis listas de preguntas", "Mis listas de preguntas", "Crear una lista", "Para repasar"],
+    it: ["Le mie liste di domande", "Le mie liste di domande", "Crea una lista", "Da ripassare"],
+    ne: ["मेरा प्रश्न सूची", "मेरा प्रश्न सूची", "सूची बनाउनुहोस्", "पुनरावलोकन गर्नुपर्ने"],
+    my: ["ကျွန်ုပ်၏ မေးခွန်းစာရင်းများ", "မေးခွန်းစာရင်းများ", "စာရင်းဖန်တီးရန်", "ပြန်လည်လေ့လာရန်"],
+    fr: ["Mes listes de questions", "Mes listes de questions", "Créer une liste", "À revoir"],
+    en: ["My question lists", "My question lists", "Create a list", "To review"],
+    be: ["Мае спісы пытанняў", "Мае спісы пытанняў", "Стварыць спіс", "Паўтарыць"]
+  };
+
+  for (const locale of locales) {
+    await page.evaluate((code) => window.setAppLanguage(code), locale);
+    const [title, shortcut, create, defaultList] = expected[locale];
+    await expect(page.locator("#question-lists-title")).toHaveText(title);
+    await expect(page.locator("#dashboard-question-lists-btn .player-shortcut-label")).toHaveText(shortcut);
+    await expect(page.locator("#question-list-create-submit")).toContainText(create);
+    await expect(page.locator("#question-list-active-header h2")).toHaveText(defaultList);
+    await expect(page.locator("#question-lists-eyebrow")).not.toBeEmpty();
+    await expect(page.locator("#question-lists-back")).not.toBeEmpty();
+  }
+});

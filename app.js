@@ -1082,6 +1082,7 @@ function setAppLanguage(code){
   savesUseJapanese=false;
   translateUi();
   window.collectiveDashboard?.translate?.();
+  window.questionLists?.render?.();
   updateMobileNavLabels();
   if(typeof window.applyOnboardingTranslations==="function")window.applyOnboardingTranslations();
   updateHomePandaLine();
