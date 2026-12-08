@@ -461,3 +461,10 @@ La PR #155 corrige le feedback du parcours vocabulaire テーマ別 : la session
 Les PR #211–#219 complètent des lacunes identifiées dans l'audit de couverture : N2 base et supplémentaire, vocabulaire et grammaire テーマ別, Random All, Boss, Survival et Time Attack. Les PR #216–#219 vérifient explicitement les 11 locales pour les parcours multi-source et les reprises des modes spéciaux. Les détails et limites sont consignés dans `docs/KOTOBA-01-PHASE-6-COVERAGE-AUDIT.md` et `docs/KOTOBA-01-REGRESSION-TEST-MATRIX.md`.
 
 Les tests restent des échantillons E2E déterministes : ils ne démontrent pas l'exactitude de chaque traduction ni de chaque question publiée. L'étape 6 demeure ouverte. L'étape 4 — correction et validation linguistique exhaustive des données — reste le bloqueur obligatoire de clôture KOToba-01.
+
+
+## Étape 6 — feedback correct N3 et feedback de lecture 漢字 (2026-12-08)
+
+La PR #221 corrige des distracteurs ciblés et harmonise deux lectures kanji dans les données canonique et legacy. Les PR #223 et #226 ajoutent des parcours E2E de réponse correcte et incorrecte au feedback 漢字, avec lecture et libellé de révision vérifiés dans les 11 locales. Les PR #224 et #225 couvrent les réponses correctes sur des questions N3 manuelle et générée, en vérifiant phrase, règle et contexte dans les 11 locales.
+
+Ces tests ne sont pas exhaustifs et ne valident pas la qualité linguistique des traductions. L'étape 6 demeure ouverte ; l'étape 4 reste le bloqueur obligatoire de clôture KOToba-01.
