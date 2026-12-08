@@ -4478,3 +4478,28 @@ body.arcade-dialog-open{overflow:hidden}
 .time-attack-select-screen .secondary-btn{border:1px solid rgba(133,160,193,.24);border-radius:10px;background:#141f2c;color:#c4d2e1}
 @media(max-width:650px){.game-grid.arcade-grid{grid-template-columns:1fr}.game-card.arcade-card{min-height:178px;padding:16px}.arcade-heading{align-items:flex-start}.arcade-status{font-size:7px;padding:7px 8px}.arcade-footer{flex-wrap:wrap;gap:8px}.arcade-footer-code{display:none}.arcade-dialog{padding:25px 20px 20px;border-radius:17px}.arcade-dialog h2{font-size:23px}.arcade-dialog-actions>*{flex:1;justify-content:center}.time-attack-subject-grid{grid-template-columns:1fr}.time-attack-subject-card.time-attack-all{grid-column:auto}.time-attack-select-screen .section-heading{padding:19px}.arcade-status b{display:none}}
 @media(prefers-reduced-motion:reduce){.game-card.arcade-card,.arcade-dialog-backdrop,.arcade-dialog,.time-attack-subject-card{animation:none!important;transition:none!important}}
+
+
+/* UPDATE-01 — compact, non-blocking update indicator and localized prompt */
+.app-update-indicator{
+  position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));
+  z-index:1200;width:42px;height:42px;border:1px solid rgba(112,164,235,.65);border-radius:50%;
+  display:grid;place-items:center;background:linear-gradient(145deg,#183b68,#101d32);color:#eaf3ff;
+  box-shadow:0 5px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12);
+  font-size:24px;line-height:1;cursor:pointer;transition:transform .18s,border-color .18s;
+}
+.app-update-indicator:hover{transform:translateY(-2px);border-color:#9dc8ff}
+.app-update-indicator>i{position:absolute;right:1px;top:1px;width:9px;height:9px;border-radius:50%;background:#67d6a5;border:2px solid #12233b}
+.app-update-backdrop{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px;background:rgba(4,10,20,.68);backdrop-filter:blur(5px)}
+.app-update-dialog{width:min(100%,390px);padding:23px;border:1px solid rgba(113,158,218,.48);border-radius:17px;background:linear-gradient(150deg,#192b45,#101a2b);color:#edf4ff;box-shadow:0 22px 70px rgba(0,0,0,.48)}
+.app-update-dialog h2{margin:0 0 10px;font-size:19px;line-height:1.35;color:#f2f6ff}
+.app-update-dialog p{margin:0;color:#bfcee4;font-size:13px;line-height:1.7}
+.app-update-actions{display:grid;gap:9px;margin-top:20px}
+.app-update-actions button{min-height:43px;padding:10px 14px;border-radius:10px;font:700 13px/1.3 inherit;cursor:pointer}
+.app-update-now{border:1px solid #4b91ed;background:linear-gradient(110deg,#2678db,#315fc0);color:#fff;box-shadow:0 5px 16px rgba(28,102,205,.25)}
+.app-update-later{border:1px solid #435675;background:#1c2b42;color:#dce8fa}
+.app-update-actions button:focus-visible,.app-update-indicator:focus-visible{outline:2px solid #a8ceff;outline-offset:3px}
+@media(max-width:600px){
+  .app-update-indicator{width:40px;height:40px;left:max(12px,env(safe-area-inset-left));bottom:max(76px,calc(env(safe-area-inset-bottom) + 64px))}
+  .app-update-dialog{padding:20px}
+}
