@@ -1,7 +1,7 @@
 # KOToba-01 — Audit de couverture de l'étape 6
 
 **Date :** 2026-12-08  
-**Base examinée :** `main`, commit `529752490c6d6f187c935626421f226c1a0f0078` (après PR #195 ; PR #171 et #186 hors périmètre KOToba-01)  
+**Base examinée :** `main`, commit `9c397e08b8a299986ccf00028aaa0697717d01b8` (après PR #196 et mises à jour ultérieures hors périmètre ; PR #171 et #186 hors périmètre KOToba-01)  
 **Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
 
 Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
@@ -48,11 +48,11 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 
 ## 3. Priorités de la suite
 
-1. Ajouter des preuves ciblées pour le feedback après reprise Survival/Time Attack. Random All est vérifié par PR #160 et Boss grammaire/vocabulaire par PR #162. テーマ別 vocabulaire reste partiellement couvert par PR #152/#155.
-2. Étendre les actions d'historique (bilan et suppression) aux autres formats de session, en distinguant les stockages communs et autonomes ; N3 est désormais couvert par PR #150.
-3. Continuer à rechercher les tests génériques pertinents avant de déclarer une case absente.
+1. Étendre les preuves de feedback au-delà des exemples français et anglais déjà ciblés, en particulier pour les autres locales de 文法N2 supplémentaire et 文法N3. Les tests structurels des banques ne remplacent pas les comparaisons E2E par langue.
+2. Compléter l'audit des définitions テーマ別 vocabulaire et de leurs fallbacks dans les langues où aucune définition localisée n'existe, sans jamais exposer silencieusement le français.
+3. Poursuivre la revue des combinaisons feedback × banque × mode encore partielles et mettre à jour cette matrice uniquement sur preuve automatisée reproductible.
 
-Aucune case non confirmée ne doit être marquée « test absent » sans recherche supplémentaire. L'étape 6 reste ouverte. L'étape 4 reste un bloqueur obligatoire de clôture KOToba-01.
+Les actions d'historique applicables sont désormais couvertes par les PR ciblées citées dans la matrice ; la reprise kanji autonome reste non applicable dans l'UI. L'étape 6 reste ouverte. L'étape 4 — revue et validation linguistique exhaustive — demeure un bloqueur obligatoire de clôture KOToba-01.
 
 
 ## Mise à jour — PR #150 (2026-12-06)
@@ -143,8 +143,8 @@ La PR #195 ajoute un test E2E sur une vraie question テーマ別 grammaire : ch
 L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôture KOToba-01.
 
 
-## Mise à jour — PR #196 (en cours)
+## Mise à jour — PR #196 (fusionnée, 2026-12-08)
 
-La PR #196 ajoute un test E2E de reprise d'une session 文法N2 supplémentaire en anglais : sélection d'une question réelle `n2-extra-*` portant une traduction anglaise, sauvegarde d'un snapshot, reload, reprise depuis l'historique commun et comparaison du feedback à la traduction anglaise de cette question précise. La preuve reste en attente de CI et de fusion.
+La PR #196 ajoute un test E2E de reprise d'une session 文法N2 supplémentaire en anglais : sélection d'une question réelle `n2-extra-*` portant une traduction anglaise, sauvegarde d'un snapshot, reload, reprise depuis l'historique commun et comparaison du feedback à la traduction anglaise de cette question précise. Les contrôles requis ont réussi avant fusion. La matrice confirme désormais la reprise avec feedback ciblé en français (PR #191) et en anglais (PR #196), sans prétendre couvrir toutes les langues ni toutes les questions.
 
 L'étape 6 reste ouverte ; les tests techniques ne remplacent pas la revue linguistique exhaustive de l'étape 4.
