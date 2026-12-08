@@ -162,7 +162,7 @@ Le test E2E N3 passe désormais par la liste commune après reload : il ouvre le
 - Preuve partielle : un jeu déterministe en français et une reprise en anglais. Les autres locales et toutes les entrées restent à auditer.
 
 
-## Mise à jour de couverture — PR #211 à #219 (2026-12-08)
+## Mise à jour de couverture — PR #210 à #219 (2026-12-08)
 
 - **文法N2 base :** feedback après réponse correcte dans les 11 locales (PR #210).
 - **文法N2 supplémentaire :** feedback après réponse correcte et contrôle de trois questions distinctes contre leur propre traduction dans les 11 locales (PR #212 et #215). La reprise après reload est également testée dans les 11 locales par PR #207.
