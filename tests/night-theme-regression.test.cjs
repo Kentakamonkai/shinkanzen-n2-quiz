@@ -6,7 +6,7 @@ const root = path.join(__dirname, "..");
 test("night palette overrides shared surfaces and controls", () => {
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(css, /body\[data-theme="night"\]\s*\{[^}]*color-scheme:\s*dark/s);
-  for (const selector of [".question-card", ".option-btn", ".settings-card", ".kanji-panel", "textarea", "input::placeholder", ".topbar .brand strong", ".topbar .brand small", ".question-actions .assist-btn", ".question-list-entry", ".question-list-active-header", ".progress-kpis article", ".progress-panel", ".save-error-item", ".sessions-category-card", ".sessions-flat-item", ".progress-stat-line", ".mistake-notebook-overview", ".mistake-notebook-toolbar", ".mistake-notebook-filters", ".progress-chart-panel", "#sessions-list > *"]) {
+  for (const selector of [".question-card", ".option-btn", ".settings-card", ".kanji-panel", "textarea", "input::placeholder", ".topbar .brand strong", ".topbar .brand small", ".question-actions .assist-btn", ".question-list-entry", ".question-list-active-header", ".progress-kpis article", ".progress-panel", ".save-error-item", ".sessions-category-card", ".sessions-flat-item", ".progress-stat-line", ".mistake-notebook-overview", ".mistake-notebook-toolbar", ".mistake-notebook-filters", ".mistake-notebook-card", ".mistake-notebook-form", ".mistake-notebook-example", ".mistake-notebook-answers", ".progress-chart-panel", "#sessions-list > *"]) {
     assert.ok(css.includes(selector), "night theme should style " + selector);
   }
   assert.match(css, /body\[data-theme="night"\] \.option-btn\.correct/);
@@ -18,7 +18,7 @@ test("night palette overrides shared surfaces and controls", () => {
   assert.match(courseCss, /body\[data-theme="night"\] \.course-switcher/);
   assert.match(courseCss, /body\[data-theme="night"\] \.course-code-dialog/);
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  assert.match(html, /styles\.css\?v=20261208-night-theme-audit4/);
+  assert.match(html, /styles\.css\?v=20261208-night-theme-audit5/);
   assert.match(html, /course-structure\.css\?v=20261208-night-theme-audit1/);
 });
 test("index has no literal escaped newline between script tags", () => {
