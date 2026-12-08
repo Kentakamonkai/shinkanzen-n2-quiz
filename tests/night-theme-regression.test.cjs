@@ -18,7 +18,7 @@ test("night palette overrides shared surfaces and controls", () => {
   assert.match(courseCss, /body\[data-theme="night"\] \.course-switcher/);
   assert.match(courseCss, /body\[data-theme="night"\] \.course-code-dialog/);
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  assert.match(html, /styles\.css\?v=20261208-night-final-polish1/);
+  assert.match(html, /styles\.css\?v=20261208-time-attack-picker1/);
   assert.match(html, /course-structure\.css\?v=20261208-night-theme-audit1/);
 });
 test("index has no literal escaped newline between script tags", () => {
