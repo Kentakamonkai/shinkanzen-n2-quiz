@@ -3641,10 +3641,10 @@ test("N3 generated and manual questions keep their own French sentence translati
   for (let index = 0; index < fixtures.questions.length; index++) {
     const fixture = fixtures.questions[index];
     await expect(page.locator("#n3-question-prompt")).toContainText(fixture.prompt);
-    const current = await page.evaluate(() => ({
-      id: window.__n3AuditSelected[0].id,
-      source: window.__n3AuditSelected[0].source
-    }));
+    const current = await page.evaluate(index => ({
+      id: window.__n3AuditSelected[index].id,
+      source: window.__n3AuditSelected[index].source
+    }), index);
     expect(current.id).toBe(fixture.id);
     expect(current.source).toBe(fixture.source);
 
