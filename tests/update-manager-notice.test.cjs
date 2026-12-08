@@ -13,7 +13,7 @@ const kanji = fs.readFileSync(path.join(root, "kanji-study.js"), "utf8");
 
 test("update notice is localized, discreet, and offers an explicit reload choice", () => {
   for (const language of ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"]) {
-    assert.match(manager, new RegExp('"' + language.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '":\\{label:'));
+    assert.ok(manager.includes((language.includes("-") ? '"' + language + '"' : language) + ":{label:"), "missing localized copy: " + language);
   }
   assert.match(manager, /function ensureIcon\(\)/);
   assert.match(manager, /icon\.id="app-update-indicator"/);
