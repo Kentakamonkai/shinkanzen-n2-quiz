@@ -106,8 +106,11 @@ test("Smart Review feedback remains attached to the restored question in all 11 
       Number.isInteger(question.answer) &&
       locales.every(locale => typeof question.translations?.[locale] === "string" && question.translations[locale].trim())
     );
-    if (usable.length < 2) throw new Error("Two real grammar questions with translations in all 11 locales are required");
-    return usable.slice(0, 2).map(item => item.index);
+    const uniqueQuestionIndices = window.studyQuestionSelection?.uniqueIndices
+      ? window.studyQuestionSelection.uniqueIndices(usable.map(item => item.index), questions)
+      : usable.map(item => item.index);
+    if (uniqueQuestionIndices.length < 2) throw new Error("Two distinct real grammar questions with translations in all 11 locales are required");
+    return uniqueQuestionIndices.slice(0, 2);
   }, locales);
   expect(indices).toHaveLength(2);
 
