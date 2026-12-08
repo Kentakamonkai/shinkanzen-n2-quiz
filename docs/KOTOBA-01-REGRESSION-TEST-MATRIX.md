@@ -160,3 +160,16 @@ Le test E2E N3 passe désormais par la liste commune après reload : il ouvre le
 - Le feedback autonome affiche le sens français de l'entrée vocabulaire dans une zone de définition dédiée, pas dans la zone de traduction de phrase.
 - Après reprise via l'historique commun, le moteur reconnaît `theme-betsu-vocab` comme une question de vocabulaire ; en anglais, une définition absente produit un fallback localisé explicite et ne réutilise pas le français.
 - Preuve partielle : un jeu déterministe en français et une reprise en anglais. Les autres locales et toutes les entrées restent à auditer.
+
+
+## Mise à jour de couverture — PR #211 à #219 (2026-12-08)
+
+- **文法N2 base / 文法N2 supplémentaire :** feedback après réponse correcte et contrôle de plusieurs questions distinctes dans les 11 locales (PR #211, #214, #215). La reprise N2 supplémentaire après reload est également couverte dans les 11 locales par les preuves précédentes de PR #207 et les parcours ciblés.
+- **テーマ別 vocabulaire :** quatre fixtures vérifiées dans les 11 locales ; la définition du mot actif est affichée dans le bon emplacement et n'est pas confondue avec une traduction de phrase (PR #212).
+- **テーマ別 grammaire :** fallback localisé vérifié dans les 11 locales et absence de fuite de la glose source (PR #213). La banque ne fournit pas de traduction de phrase localisée pour ce parcours.
+- **Random All :** grammaire N2, vocabulaire et kanji — feedback lié à la source active vérifié dans les 11 locales (PR #216).
+- **Boss :** grammaire, vocabulaire et kanji — feedback lié à la source active vérifié dans les 11 locales ; l'exemple kanji est exclu de la zone de traduction (PR #217).
+- **Survival :** feedback de la question N2 supplémentaire restauré après reload dans les 11 locales (PR #218).
+- **Time Attack :** même contrôle de feedback après reprise dans les 11 locales, avec conservation de l'échéance absolue (PR #219).
+
+Les quatre dernières lignes sont des preuves E2E représentatives, pas une certification exhaustive de toutes les questions ou de toutes les combinaisons banque × mode. L'étape 6 reste en cours ; l'étape 4 reste le bloqueur obligatoire de clôture KOToba-01.
