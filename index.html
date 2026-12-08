@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261208-time-attack-picker1">
+<link rel="stylesheet" href="styles.css?v=20261208-arcade-redesign1">
 <link rel="stylesheet" href="course-structure.css?v=20261208-night-theme-audit1">
 <link rel="stylesheet" href="exam-calendar.css?v=20261208-agenda-polish2">
 </head>
@@ -208,15 +208,27 @@
       <button id="dashboard-theme-betsu" class="revision-tile available revision-wide revision-theme" type="button"><span class="revision-icon">🗂️</span><strong>テーマ別</strong><small>第1課〜第5課 · 言葉・文法・漢字</small><span class="availability" data-onboarding="available">Disponible →</span></button>
     </div>
   </section>
-  <section class="game-zone"><div class="game-zone-heading"><div><p class="game-kicker">ARCADE // XP SYSTEM</p><h2 data-onboarding="gameTitle">MINI GAMES</h2><p data-onboarding="gameLead">Les mini-jeux sont le meilleur moyen de gagner de l'XP.</p></div><span class="game-zone-mark">✦</span></div>
-    <div class="game-grid">
-      <button class="game-card" data-mode="boss" type="button"><span class="game-icon">♛</span><strong>Boss</strong><p data-onboarding="bossDesc">20 questions mêlant grammaire, vocabulaire et 漢字. 3 cœurs pour vaincre le Boss.</p><small data-onboarding="bossXp">Bonus de défi +15 XP</small></button>
-      <button class="game-card" data-mode="survival" type="button"><span class="game-icon">∞</span><strong>Survival</strong><p data-onboarding="survivalDesc">100 questions. Une seule vie : la première erreur met fin à la partie.</p><small data-onboarding="survivalXp">Série de bonnes réponses récompensée</small></button>
-      <button class="game-card" data-mode="smart" type="button"><span class="game-icon">◎</span><strong>Smart Review</strong><p data-onboarding="smartDesc">Travaille tes points faibles.</p><small id="dashboard-smart-status" data-onboarding="smartXp">Débloqué après 3 sessions et 30 réponses</small></button>
-      <button class="game-card" data-mode="timed" type="button"><span class="game-icon">◷</span><strong>Time Attack</strong><p data-onboarding="timedDesc">5 minutes pour répondre au maximum de questions.</p><small data-onboarding="timedXp">Bonus de performance +15 XP</small></button>
+  <section class="game-zone arcade-zone" aria-labelledby="arcade-title">
+    <div class="game-zone-heading arcade-heading"><div><p class="game-kicker">AKAMONKAI // ARCADE SYSTEM</p><h2 id="arcade-title" data-onboarding="gameTitle">MINI-JEUX</h2><p data-onboarding="gameLead">Quatre défis pour tester tes connaissances et gagner de l'XP.</p></div><div class="arcade-status"><span class="arcade-status-dot"></span><span>ARCADE ONLINE</span><b>✦</b></div></div>
+    <div class="game-grid arcade-grid">
+      <button class="game-card arcade-card arcade-boss" data-mode="boss" type="button" aria-haspopup="dialog"><span class="arcade-card-top"><span class="game-icon">♛</span><span class="arcade-card-index">01 / BOSS</span></span><strong>Boss Battle</strong><p data-onboarding="bossDesc">20 questions, 3 cœurs : mélange grammaire, vocabulaire et kanji pour vaincre le Boss.</p><span class="arcade-card-bottom"><small data-onboarding="bossXp">Bonus de défi +15 XP</small><b aria-hidden="true">↗</b></span></button>
+      <button class="game-card arcade-card arcade-survival" data-mode="survival" type="button" aria-haspopup="dialog"><span class="arcade-card-top"><span class="game-icon">∞</span><span class="arcade-card-index">02 / ENDURANCE</span></span><strong>Survival</strong><p data-onboarding="survivalDesc">100 questions. Une seule vie : la première erreur met fin à la partie.</p><span class="arcade-card-bottom"><small data-onboarding="survivalXp">Série de bonnes réponses récompensée</small><b aria-hidden="true">↗</b></span></button>
+      <button class="game-card arcade-card arcade-smart" data-mode="smart" type="button" aria-haspopup="dialog"><span class="arcade-card-top"><span class="game-icon">◎</span><span class="arcade-card-index">03 / ADAPTIVE</span></span><strong>Smart Review</strong><p data-onboarding="smartDesc">Un entraînement adaptatif construit à partir de tes erreurs et de tes points faibles.</p><span class="arcade-card-bottom"><small id="dashboard-smart-status" data-onboarding="smartXp">Débloqué après 3 sessions et 30 réponses</small><b aria-hidden="true">↗</b></span></button>
+      <button class="game-card arcade-card arcade-timed" data-mode="timed" type="button" aria-haspopup="dialog"><span class="arcade-card-top"><span class="game-icon">◷</span><span class="arcade-card-index">04 / SPEED RUN</span></span><strong>Time Attack</strong><p data-onboarding="timedDesc">5 minutes au chrono pour répondre à un maximum de questions.</p><span class="arcade-card-bottom"><small data-onboarding="timedXp">Bonus de performance +15 XP</small><b aria-hidden="true">↗</b></span></button>
     </div>
-    <p class="xp-rule-note" data-onboarding="xpRule">+8 XP par bonne réponse · bonus selon le mode · aucun retrait pour les indices.</p>
+    <div class="arcade-footer"><span class="arcade-footer-mark">XP / REWARDS</span><p class="xp-rule-note" data-onboarding="xpRule">+8 XP par bonne réponse · bonus selon le mode · aucun retrait pour les indices.</p><span class="arcade-footer-code">SYSTEM 04.12</span></div>
   </section>
+  <div id="mini-game-dialog" class="arcade-dialog-backdrop" hidden>
+    <section class="arcade-dialog" role="dialog" aria-modal="true" aria-labelledby="mini-game-dialog-title" aria-describedby="mini-game-dialog-description">
+      <button id="mini-game-dialog-close" class="arcade-dialog-close" type="button" aria-label="Fermer">×</button>
+      <p id="mini-game-dialog-kicker" class="arcade-dialog-kicker">ARCADE MODE // 01</p>
+      <div id="mini-game-dialog-symbol" class="arcade-dialog-symbol">♛</div>
+      <h2 id="mini-game-dialog-title">Boss Battle</h2>
+      <p id="mini-game-dialog-description" class="arcade-dialog-description"></p>
+      <div id="mini-game-dialog-rules" class="arcade-dialog-rules"></div>
+      <div class="arcade-dialog-actions"><button id="mini-game-dialog-cancel" class="arcade-dialog-secondary" type="button">Retour</button><button id="mini-game-dialog-start" class="arcade-dialog-primary" type="button">Lancer le défi <span>→</span></button></div>
+    </section>
+  </div>
   <p id="site-disclaimer" class="site-disclaimer">Site amateur : des erreurs peuvent subsister.</p>
   <div class="dashboard-admin-entry"><button id="admin-open" class="secondary-btn admin-open-btn" type="button">Admin</button></div>
   <p class="dashboard-admin-signature">健太</p>
@@ -745,7 +757,7 @@
 <script src="n3-manual-prompt-translations-fr.js?v=20261204-n3-manual-prompts-fr1"></script>
 
 <script src="random-all-results.js?v=20261206-random-02-report1"></script>
-<script src="app.js?v=20261208-home-time-attack-entry1"></script>
+<script src="app.js?v=20261208-arcade-redesign1"></script>
 <script src="n3.js?v=20261207-personal-question-lists1"></script>
 <script src="n2.js?v=20261202-live-localization1"></script>
 <script src="kanji-study-data.js?v=20261203-report-es-translation1"></script>
