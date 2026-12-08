@@ -8341,7 +8341,7 @@
     "source": {
       "language": "ja",
       "prompt": "一昨日",
-      "explanation": "一昨日はおとといのことだ。"
+      "explanation": "一昨日、友達に会った。"
     },
     "choices": [],
     "answer": {
@@ -8356,7 +8356,7 @@
     "translations": {},
     "kanji": "昨",
     "word": "一昨日",
-    "reading": "おととい",
+    "reading": "いっさくじつ",
     "step": 2,
     "number": 87
   },
@@ -8385,7 +8385,7 @@
     "translations": {},
     "kanji": "昨",
     "word": "一昨年",
-    "reading": "おととし",
+    "reading": "いっさくねん",
     "step": 2,
     "number": 87
   },
