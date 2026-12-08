@@ -3985,3 +3985,30 @@ test("final night-mode selection surfaces are dark and Theme-betsu chapter label
   expect(kanjiStyles.background).not.toBe("rgb(255, 255, 255)");
   expect(kanjiStyles.text).toBe("rgb(237, 243, 255)");
 });
+
+
+test("N3 chapter selection and personal question-list headings keep readable night contrast", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    document.body.setAttribute("data-theme", "night");
+    document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+    document.querySelector("#screen-n3-world").classList.add("active");
+  });
+  const n3 = await page.locator("#screen-n3-world .n3-selection-heading h2").evaluate(el => getComputedStyle(el).color);
+  expect(n3).toBe("rgb(237, 243, 255)");
+  const n3Card = await page.locator("#screen-n3-world .n3-chapter-card").first().evaluate(el => ({
+    background: getComputedStyle(el).backgroundColor,
+    text: getComputedStyle(el.querySelector("strong")).color
+  }));
+  expect(n3Card.background).not.toBe("rgb(255, 255, 255)");
+  expect(n3Card.text).toBe("rgb(237, 243, 255)");
+
+  await page.evaluate(() => {
+    document.querySelector("#screen-n3-world").classList.remove("active");
+    document.querySelector("#screen-question-lists").classList.add("active");
+  });
+  const listHeading = await page.locator("#question-lists-title").evaluate(el => getComputedStyle(el).color);
+  expect(listHeading).toBe("rgb(237, 243, 255)");
+  const listPanel = await page.locator("#question-lists-workspace").evaluate(el => getComputedStyle(el).color);
+  expect(listPanel).toBe("rgb(237, 243, 255)");
+});
