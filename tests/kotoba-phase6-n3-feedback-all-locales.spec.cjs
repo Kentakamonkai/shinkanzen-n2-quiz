@@ -64,19 +64,19 @@ test("N3 generated-question feedback shows the active sentence and grammar rule 
   }, { target, locales });
 
   for (const locale of locales) {
-    const expected = await page.evaluate(locale => {
+    const expected = await page.evaluate(({ locale, targetId }) => {
       if (!window.setAppLanguage?.(locale) || window.getAppLanguage() !== locale) {
         throw new Error("Could not switch application locale to " + locale);
       }
       window.N3Study.translate();
-      const active = window.N3_QUIZ_DATA.questions.find(item => item.id === window.__kotobaN3ActiveQuestion?.id);
+      const active = window.N3_QUIZ_DATA.questions.find(item => item.id === targetId);
       return {
         activeLocale: window.getAppLanguage(),
         prompt: active.promptTranslations[locale],
         rule: active.ruleTranslations[locale],
         context: active.contextTranslations[locale]
       };
-    }, locale);
+    }, { locale, targetId: target.id });
 
     expect(expected.activeLocale, locale + " should be active before the N3 session").toBe(locale);
     await page.evaluate(() => window.N3Study.startSession());
