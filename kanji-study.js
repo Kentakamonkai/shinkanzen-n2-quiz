@@ -154,6 +154,20 @@
   const list=rows().filter(x=>record(x).stage==="mastered");$("kanji-mastered-list").innerHTML=list.length?list.map(x=>'<div class="kanji-mastered-row"><div><strong>'+x.word+'</strong><small> · '+x.kanji+' · '+(x.example||"")+'</small></div><button data-reset="'+key(x)+'">'+tr().reset+'</button></div>').join(""):"<p>"+tr().empty+"</p>";
   $("kanji-mastered-list").querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{const x=list.find(y=>key(y)===b.dataset.reset);put(x,{mistakes:0,stage:"new",easyCount:0});mastered();home()});
  }
+ function resumeSession(id){
+  let history=[];try{history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");}catch(error){}
+  const record=history.find(item=>item.id===id);if(!record||!Array.isArray(record.questions))return false;
+  const byId=new Map(rows().map(item=>[key(item),item]));
+  const items=record.questions.map(q=>byId.get(q.id)).filter(Boolean);
+  if(!items.length)return false;
+  sessionItems=items;sessionStartedAt=record.startedAt;sessionTotal=Number(record.total)||items.length;sessionType=record.type||"selected";sessionId=record.id;
+  sessionAnswers={...(record.answers||{})};sessionMistakes=(record.errors||[]).map(item=>({...item}));
+  sessionReviewedKeys=new Set(Object.keys(sessionAnswers).map(index=>key(items[Number(index)])).filter(Boolean));
+  sessionFirstAnswers=new Set();seenKeys=new Set(sessionReviewedKeys);seen=seenKeys.size;total=items.length;answered=false;current=null;
+  deck=items.filter((item,index)=>!Object.prototype.hasOwnProperty.call(sessionAnswers,index));delayed=[];againQueue=[];
+  const quiz=$("kanji-quiz-view");quiz.querySelectorAll(".kanji-quiz-top,.kanji-progress-track,.kanji-flashcard,.kanji-quiz-foot").forEach(el=>el.hidden=false);
+  view("quiz");next();return true;
+ }
  function init(){
   if(!$("dashboard-kanji"))return;
   $("dashboard-kanji").onclick=()=>{selected.clear();home();view("home");screen("kanji-study")};
