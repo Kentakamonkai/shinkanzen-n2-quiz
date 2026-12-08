@@ -131,7 +131,7 @@ const FEATURE_UI={
 Object.keys(FEATURE_UI).forEach(lang=>Object.assign(UI[lang],FEATURE_UI[lang]));
 const MIXED_MODE_COPY={
   fr:{randomMix:"Mix aléatoire",randomAll:"Mix aléatoire · toutes les matières",bossMix:"Boss · grammaire, vocabulaire et kanji",kanji:"Kanji",classic:"Révision classique",boss:"Boss",survival:"Survie",smartReview:"Révision intelligente",timeAttack:"Time Attack",vocabGame:"Mini-jeu de vocabulaire",randomChallenge:"Mix aléatoire · défi"},
-  en:{randomMix:"Random mix",randomAll:"Random mix · all subjects",bossMix:"Boss · grammar, vocabulary and kanji",kanji:"Kanji",classic:"Classic review",boss:"Boss",survival:"Survival",smartReview:"Smart Review",timeAttack:"Time Attack",vocabGame:"Vocabulary mini-game",randomChallenge:"Random mix · challenge"},
+  en:{randomMix:"Random mix",randomAll:"Random mix · all subjects",bossMix:"Boss · all subjects",kanji:"Kanji",classic:"Classic review",boss:"Boss",survival:"Survival",smartReview:"Smart Review",timeAttack:"Time Attack",vocabGame:"Vocabulary mini-game",randomChallenge:"Random mix · challenge"},
   vi:{randomMix:"Trộn ngẫu nhiên",randomAll:"Trộn ngẫu nhiên · tất cả môn",bossMix:"Boss · ngữ pháp, từ vựng và kanji",kanji:"Kanji",classic:"Ôn tập thường",boss:"Boss",survival:"Sinh tồn",smartReview:"Ôn tập thông minh",timeAttack:"Thử thách tính giờ",vocabGame:"Trò chơi từ vựng",randomChallenge:"Trộn ngẫu nhiên · thử thách"},
   "zh-CN":{randomMix:"随机混合",randomAll:"随机混合 · 全部科目",bossMix:"Boss · 语法、词汇与汉字",kanji:"汉字",classic:"常规复习",boss:"Boss",survival:"生存模式",smartReview:"智能复习",timeAttack:"限时挑战",vocabGame:"词汇小游戏",randomChallenge:"随机混合 · 挑战"},
   "zh-TW":{randomMix:"隨機混合",randomAll:"隨機混合 · 所有科目",bossMix:"Boss · 文法、詞彙與漢字",kanji:"漢字",classic:"一般複習",boss:"Boss",survival:"生存模式",smartReview:"智慧複習",timeAttack:"限時挑戰",vocabGame:"詞彙小遊戲",randomChallenge:"隨機混合 · 挑戰"},
@@ -687,7 +687,7 @@ function renderSmartReviewStatus(){
 
 const MINI_GAME_DIALOG_COPY={
  fr:{start:"Lancer le défi",back:"Retour",locked:"Conditions non remplies",modes:{
- boss:["Boss Battle","20 questions · 3 cœurs","Un défi mixte qui combine grammaire N2, vocabulaire et kanji. Chaque bonne réponse rapproche le Boss de sa défaite.","Objectif : vaincre le Boss avant de perdre tes 3 cœurs.","Bonus de défi : +15 XP"],
+ boss:["Boss Battle","20 questions · 3 cœurs","Un mélange de toutes les matières : grammaire N2 et N3, vocabulaire, thèmes et kanji. Chaque bonne réponse rapproche le Boss de sa défaite.","Objectif : vaincre le Boss avant de perdre tes 3 cœurs.","Bonus de défi : +15 XP"],
  survival:["Survival","100 questions · 1 seule vie","Enchaîne jusqu’à 100 questions. Une seule mauvaise réponse met immédiatement fin à la partie.","Objectif : terminer les 100 questions sans aucune erreur.","Une série parfaite rapporte un bonus exceptionnel."],
  smart:["Smart Review","Révision adaptative","Le système sélectionne les notions à retravailler à partir de tes réponses et de tes erreurs précédentes.","Déblocage : 3 sessions terminées et 30 réponses enregistrées.","Les questions ciblent tes points faibles."],
  timed:["Time Attack","05:00 · contre la montre","Réponds au plus grand nombre de questions possible avant la fin du chrono.","Choisis ensuite une matière ou mélange les cinq matières.","Bonus de performance : jusqu’à +15 XP"]}},
@@ -1517,7 +1517,7 @@ function renderQuestion(){
   const survivalNoticeCopy={fr:"⚠ UNE SEULE VIE · 1 ERREUR = FIN",en:"⚠ ONE LIFE · 1 MISTAKE = GAME OVER",vi:"⚠ CHỈ 1 MẠNG · SAI 1 LẦN = KẾT THÚC", "zh-CN":"⚠ 仅有一次机会 · 答错即结束","zh-TW":"⚠ 只有一次機會 · 答錯即結束",ko:"⚠ 목숨은 단 하나 · 한 번 틀리면 종료",es:"⚠ UNA SOLA VIDA · 1 ERROR = FIN",it:"⚠ UNA SOLA VITA · 1 ERRORE = FINE",ne:"⚠ एउटा मात्र जीवन · एक गल्तीमै समाप्त",my:"⚠ အသက်တစ်ခုပဲ · တစ်ကြိမ်မှားလျှင် ပြီးဆုံး",be:"⚠ ТОЛЬКІ АДНО ЖЫЦЦЁ · ПАМЫЛКА = КАНЕЦ"};
   if(survivalNotice){survivalNotice.textContent=survivalNoticeCopy[state.lang]||survivalNoticeCopy.en;survivalNotice.classList.toggle("hidden",state.mode!=="survival");}
   $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
-  if(state.mode==="boss"){$("question-count").textContent=mixedModeCopy("boss",state.lang)+" · "+String(state.index+1).padStart(2,"0")+" / "+state.order.length;const source=current()._sourceSubject;const names={grammar:"文法N2",vocabulary:"語彙",kanji:"漢字"};document.querySelectorAll("#screen-quiz .question-meta [data-i18n=\"subjectName\"],#screen-quiz .quiz-top [data-i18n=\"subjectName\"]").forEach(el=>el.textContent=names[source]||mixedModeCopy("boss",state.lang));}
+  if(state.mode==="boss"){$("question-count").textContent=mixedModeCopy("boss",state.lang)+" · "+String(state.index+1).padStart(2,"0")+" / "+state.order.length;const source=current()._sourceSubject;const names={grammar:"文法N2",n3:"文法N3",vocabulary:"語彙",kanji:"漢字","theme-betsu-grammar":"テーマ別","theme-betsu-kanji":"テーマ別","theme-betsu-vocab":"テーマ別"};document.querySelectorAll("#screen-quiz .question-meta [data-i18n=\"subjectName\"],#screen-quiz .quiz-top [data-i18n=\"subjectName\"]").forEach(el=>el.textContent=names[source]||mixedModeCopy("boss",state.lang));}
   const reportButton=$("report-question-btn");if(reportButton){const reportCopy=QUESTION_REPORT_UI[state.lang]||QUESTION_REPORT_UI.en;reportButton.title=reportCopy.label;reportButton.setAttribute("aria-label",reportCopy.label);reportButton.disabled=false;}
   const QUESTION_KIND_COPY={
 fr:{reading:"Choisis la lecture correcte",word:"Choisis le mot ou l’expression",grammar:"Choisis la bonne notion grammaticale",continuation:"Choisis la bonne suite"},
@@ -1602,7 +1602,7 @@ function answer(choice){
     if(expired&&!state.boss.expired.includes(state.index))state.boss.expired.push(state.index);
     state.boss.won=state.boss.hp<=0;state.boss.lost=state.boss.hearts<=0;
     playBossAnimation(state.boss.won?"victory":(state.boss.lost?"defeat":(correct?"hit":(skipped?"":"attack"))));
-    const source=current()._sourceSubject||"grammar";state.boss.subjects=state.boss.subjects||{grammar:{correct:0,total:0},vocabulary:{correct:0,total:0},kanji:{correct:0,total:0}};state.boss.subjects[source]=state.boss.subjects[source]||{correct:0,total:0};state.boss.subjects[source].total++;if(correct)state.boss.subjects[source].correct++;
+    const source=current()._sourceSubject||"grammar";state.boss.subjects=state.boss.subjects||{};state.boss.subjects[source]=state.boss.subjects[source]||{correct:0,total:0};state.boss.subjects[source].total++;if(correct)state.boss.subjects[source].correct++;
     updateBossHud();
   }
   state.answers[state.index]=selected;
@@ -2346,7 +2346,7 @@ function calculateResults(){
   });
   const ranked=Object.entries(errors).sort((a,b)=>b[1]-a[1]).map(row=>({id:row[0],count:row[1]}));
   const fifties=Number.isFinite(state.fifties)?state.fifties:Object.keys(state.usedFifty||{}).filter(key=>state.usedFifty[key]).length;
-  const subjects=state.mode==="boss"?["grammar","vocabulary","kanji"].map(id=>({id,label:({grammar:progressCopy().grammar,vocabulary:progressCopy().vocabulary,kanji:"漢字"})[id],...(state.boss?.subjects?.[id]||{correct:0,total:0})})):[];
+  const subjects=state.mode==="boss"?Object.entries(state.boss?.subjects||{}).map(([id,stats])=>({id,label:({grammar:progressCopy().grammar,n3:"文法N3",vocabulary:progressCopy().vocabulary,kanji:"漢字","theme-betsu-grammar":"テーマ別 · 文法","theme-betsu-kanji":"テーマ別 · 漢字","theme-betsu-vocab":"テーマ別 · 語彙"})[id]||id,...stats})):[];
   return {score:score,accuracy:answered?Math.round(score/answered*100):0,answered:answered,unanswered:order.length-answered,fifties:fifties,chapters:chapters,errors:ranked,missed:missed,subjects:subjects,randomAllReport:randomAllReport,boss:state.boss||null};
 }
 
