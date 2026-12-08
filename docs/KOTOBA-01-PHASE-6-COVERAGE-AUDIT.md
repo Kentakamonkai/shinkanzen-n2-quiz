@@ -1,7 +1,7 @@
 # KOToba-01 — Audit de couverture de l'étape 6
 
 **Date :** 2026-12-08  
-**Base examinée :** `main`, commit `e13872aa7045185c32a5af8660ba6943f6749b78` (après PR #191 et mises à jour ultérieures hors périmètre ; PR #171 et #186 hors périmètre KOToba-01)  
+**Base examinée :** `main`, commit `529752490c6d6f187c935626421f226c1a0f0078` (après PR #195 ; PR #171 et #186 hors périmètre KOToba-01)  
 **Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
 
 Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
@@ -11,12 +11,12 @@ Cet audit classe la **preuve existante**, pas la qualité linguistique des tradu
 | Banque ou parcours | Preuve retrouvée | Statut |
 |---|---|---|
 | 文法N2 base | PR #130 vérifie le feedback de la question de base réellement affichée via son `translationIndex`. PR #133 vérifie le feedback de la question restaurée après reload. | **Vérifié** — parcours ciblé en français |
-| 文法N2 supplémentaire | Le test générique exerce la branche `n2-extra-` avec une fixture synthétique. La PR #189 ajoute un test E2E sur une question réelle `n2-extra-*` dont la traduction française est disponible, en comparant le feedback à la traduction résolue pour cette question. `n2-localization.test.cjs` vérifie la structure des 240 traductions et explications dans les 11 langues. | **Partiel** — preuve E2E réelle en français, mais pas exhaustive par chapitre ni par langue ; aucune revue linguistique complète |
+| 文法N2 supplémentaire | PR #189 compare le feedback d'une vraie question à sa traduction française ; PR #196 ajoute la même vérification en anglais après reprise d'une session restaurée. `n2-localization.test.cjs` vérifie la structure des 240 traductions et explications dans les 11 langues. | **Partiel** — preuves E2E ciblées en français et en anglais, mais pas exhaustives par question ni par langue ; aucune revue linguistique complète |
 | 文法N3 | Le test du quiz réel vérifie les trois sections non vides. La PR #190 ajoute un test qui isole une vraie question générée et une vraie question manuelle, puis compare le texte de la section phrase à la traduction française propre à chacune. Le test de reprise N3 contrôle les trois textes d'une fixture déterministe. | **Partiel** — preuve ciblée sur un exemple généré et un manuel en français ; pas exhaustive par question ni par langue |
 | 語彙 | Le test utilise la question active de la banque réelle, calcule sa définition localisée et compare le feedback rendu. PR #135 refait cette vérification après reprise. | **Vérifié** — cas représentatif en français ; pas une revue linguistique des 606 entrées |
 | 漢字 autonome | PR #132 compare le mot et la lecture du feedback à la carte active et exclut l'exemple japonais. Le test d'historique sauvegarde aussi la réponse et les erreurs. | **Vérifié** — sémantique flashcard (mot/lecture), pas traduction de phrase |
 | 漢字 dans Boss | PR #127 force une question kanji du mélange Boss et vérifie le message localisé d'indisponibilité, sans fuite de l'exemple japonais. | **Vérifié** — branche kanji non traduite en français |
-| テーマ別 — grammaire | Le test de restauration vérifie le fallback de traduction de phrase et conserve la glose dans l'explication. | **Partiel** — fixture sans traduction de phrase ; une phrase réellement traduite n'est pas comparée à la source |
+| テーマ別 — grammaire | Le test de base vérifie le fallback français ; PR #195 change la langue en cours de session et vérifie le fallback anglais, le point grammatical dans l'emplacement de révision et l'absence de fuite de la glose. | **Partiel** — les questions de cette banque n'ont pas de traduction de phrase localisée ; les tests vérifient le fallback, pas une traduction réelle ni toutes les locales |
 | テーマ別 — kanji | PR #128 vérifie la lecture attendue et l'absence de traduction de phrase dans le feedback. Le test vérifie aussi les entrées A/B. | **Vérifié** — parcours kanji ciblé |
 | テーマ別 — vocabulaire | PR #152 vérifie le prompt et la bonne réponse de la question active, et garantit que la glose française `meaning` n'est pas présentée comme une traduction de phrase. | **Partiel** — la question est correctement identifiée, mais aucune traduction de phrase localisée n'est fournie par cette banque |
 | Random All | PR #160 force une session multi-source, soumet des réponses et compare le feedback à la traduction résolue depuis la question exacte de chaque source, y compris le fallback indisponible. | **Vérifié** — test ciblé multi-source |
@@ -31,7 +31,7 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 |---|---|---|---|
 | Session commune classique N2 (fixture générique) | **Vérifié** par le test des actions communes | **Vérifié** par le même test | **Vérifié** par le même test |
 | 文法N2 base | PR #169 ouvre le bilan d’une session construite depuis une question réelle de la banque et vérifie prompt, bonne et mauvaise réponse. | **Vérifié** — PR #133 | PR #169 vérifie la suppression de la session N2 base depuis l’historique commun. |
-| 文法N2 supplémentaire | **Vérifié** — PR #173 ouvre le bilan depuis une question réelle `n2-extra-*` après reload | **Vérifié** — PR #191 reprend une vraie question `n2-extra-*` après reload et compare le feedback à sa traduction localisée | **Vérifié** — PR #173 vérifie la suppression après reload |
+| 文法N2 supplémentaire | **Vérifié** — PR #173 ouvre le bilan depuis une question réelle `n2-extra-*` après reload | **Vérifié** — PR #191 vérifie la reprise et le feedback français ; PR #196 ajoute la reprise avec feedback anglais après reload | **Vérifié** — PR #173 vérifie la suppression après reload |
 | 文法N3 autonome + pont commun | **Vérifié** — PR #150 ouvre le bilan depuis la liste commune après reload | **Vérifié** — PR #150 utilise le bouton commun `resume`, routé vers `N3Study.resumeSession()`, et vérifie la question restaurée | **Vérifié** — PR #150 vérifie la suppression de la copie commune et du record `shinkanzen-n3-study-v1` |
 | 語彙 / historique commun | PR #165 ouvre le bilan d’une session construite depuis une question réelle de la banque vocabulaire et vérifie prompt, bonne et mauvaise réponse. | **Vérifié** — PR #135 | PR #165 confirme la suppression de l’enregistrement vocabulaire commun après reload. |
 | 漢字 / historique dédié `kanji-study-sessions-v1` | **Vérifié** — PR #124 ouvre le bilan après reload | **Non applicable dans l'UI actuelle** — le bouton reprendre n'est volontairement pas rendu pour `subjectId === "kanji"` | **Vérifié** — PR #126 confirme que la suppression commune efface aussi l'enregistrement dédié |
@@ -136,8 +136,15 @@ La PR #191 ajoute un test E2E de reprise d'une session `grammar-n2` dont l'ordre
 L'étape 6 reste ouverte ; les preuves techniques ne valident pas la qualité linguistique des traductions. L'étape 4 reste bloquante.
 
 
-## Mise à jour — PR #195 (en cours)
+## Mise à jour — PR #195 (fusionnée, 2026-12-08)
 
-La PR #195 ajoute un test E2E sur une vraie question テーマ別 grammaire : changement de langue pendant la session, fallback explicite anglais, affichage du point grammatical dans l'emplacement de révision et absence de fuite de la glose dans la zone de traduction de phrase. Le statut de cette preuve reste en attente de CI et de fusion.
+La PR #195 ajoute un test E2E sur une vraie question テーマ別 grammaire : changement de langue pendant la session, fallback explicite anglais, affichage du point grammatical dans l'emplacement de révision et absence de fuite de la glose dans la zone de traduction de phrase. Les contrôles requis ont réussi avant fusion. La preuve confirme le fallback anglais et la séparation du point grammatical et de la glose ; elle ne valide pas une traduction de phrase inexistante.
 
 L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôture KOToba-01.
+
+
+## Mise à jour — PR #196 (en cours)
+
+La PR #196 ajoute un test E2E de reprise d'une session 文法N2 supplémentaire en anglais : sélection d'une question réelle `n2-extra-*` portant une traduction anglaise, sauvegarde d'un snapshot, reload, reprise depuis l'historique commun et comparaison du feedback à la traduction anglaise de cette question précise. La preuve reste en attente de CI et de fusion.
+
+L'étape 6 reste ouverte ; les tests techniques ne remplacent pas la revue linguistique exhaustive de l'étape 4.
