@@ -4478,3 +4478,17 @@ body.arcade-dialog-open{overflow:hidden}
 .time-attack-select-screen .secondary-btn{border:1px solid rgba(133,160,193,.24);border-radius:10px;background:#141f2c;color:#c4d2e1}
 @media(max-width:650px){.game-grid.arcade-grid{grid-template-columns:1fr}.game-card.arcade-card{min-height:178px;padding:16px}.arcade-heading{align-items:flex-start}.arcade-status{font-size:7px;padding:7px 8px}.arcade-footer{flex-wrap:wrap;gap:8px}.arcade-footer-code{display:none}.arcade-dialog{padding:25px 20px 20px;border-radius:17px}.arcade-dialog h2{font-size:23px}.arcade-dialog-actions>*{flex:1;justify-content:center}.time-attack-subject-grid{grid-template-columns:1fr}.time-attack-subject-card.time-attack-all{grid-column:auto}.time-attack-select-screen .section-heading{padding:19px}.arcade-status b{display:none}}
 @media(prefers-reduced-motion:reduce){.game-card.arcade-card,.arcade-dialog-backdrop,.arcade-dialog,.time-attack-subject-card{animation:none!important;transition:none!important}}
+
+
+/* Furigana in answer feedback: compact readings above kanji terms. */
+.answer-furigana {
+  ruby-position: over;
+  ruby-align: center;
+}
+.answer-furigana rt {
+  font-size: 0.58em;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--muted, currentColor);
+  letter-spacing: 0;
+}
