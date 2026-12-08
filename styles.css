@@ -4381,3 +4381,12 @@ body[data-theme="night"] #screen-question-lists input {
   border-color: #405779 !important;
 }
 body[data-theme="night"] #screen-question-lists input::placeholder { color: #91a2bc !important; }
+
+
+/* Final text-contrast sweep for the named selection copy and list workspace. */
+body[data-theme="night"] #screen-n2-world .n2-selection-heading p,
+body[data-theme="night"] #screen-n2-world .n2-world-lead,
+body[data-theme="night"] #screen-n2-world .n2-world-note p { color: #b9c8df !important; }
+body[data-theme="night"] #screen-question-lists .question-lists-workspace {
+  color: #edf3ff !important;
+}
