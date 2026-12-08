@@ -4007,7 +4007,8 @@ body[data-theme="night"] #screen-mistakes .mistake-notebook-empty {
     align-items:center;
     justify-content:space-between;
     gap:8px;
-    padding:9px 0!important;
+    padding:9px 0 0!important;
+    padding-bottom:0!important;
     background:transparent!important;
     background-image:none!important;
     box-shadow:none!important;
