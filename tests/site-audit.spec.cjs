@@ -2425,6 +2425,8 @@ test("Time Attack restores the exact localized feedback for an answered question
   await prepare(page);
   await openTrainingModes(page);
   await page.evaluate(() => startSelectedMode("timed"));
+  await expect(page.locator("#screen-timed-select")).toHaveClass(/active/);
+  await page.locator('[data-time-attack-subject="all"]').click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   const fixture = await page.evaluate(() => {
     const question = window.ACTIVE_QUIZ_DATA.questions[state.order[state.index]];
@@ -2540,6 +2542,8 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
   await prepare(page);
   await openTrainingModes(page);
   await page.evaluate(() => startSelectedMode("timed"));
+  await expect(page.locator("#screen-timed-select")).toHaveClass(/active/);
+  await page.locator('[data-time-attack-subject="all"]').click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect.poll(() => page.locator("#question-count").textContent()).toMatch(/\d+:\d{2}/);
 
