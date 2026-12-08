@@ -377,7 +377,6 @@ function chooseLanguage(code){
 document.addEventListener("click",event=>{
  const lang=event.target.closest("[data-onboarding-lang]");if(lang){chooseLanguage(lang.dataset.onboardingLang);return;}
  const avatar=event.target.closest("[data-avatar-id]");if(avatar){selectAvatar(avatar.dataset.avatarId);return;}
- const game=event.target.closest(".game-card[data-mode]");if(game){const mode=game.dataset.mode;startSelectedMode(mode);return;}
 });
 $("language-open").addEventListener("click",()=>{$("onboarding-language-grid").classList.toggle("hidden");$("language-open").classList.toggle("opened");});
 $("onboarding-intro-next").addEventListener("click",()=>{renderAvatarCatalog();selectAvatar(window.selectedAvatarId??4);screen("onboarding-avatar");});
