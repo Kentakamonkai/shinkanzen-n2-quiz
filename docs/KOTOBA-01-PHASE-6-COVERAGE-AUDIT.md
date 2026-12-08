@@ -134,4 +134,10 @@ L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôtu
 La PR #191 ajoute un test E2E de reprise d'une session `grammar-n2` dont l'ordre pointe sur une question réelle `n2-extra-*`. Après reload et reprise depuis l'historique commun, le test vérifie l'ID, le prompt, puis le feedback localisé après une réponse incorrecte. La CI a réussi avant fusion. La reprise de 文法N2 supplémentaire est désormais vérifiée pour un exemple réel en français.
 
 L'étape 6 reste ouverte ; les preuves techniques ne valident pas la qualité linguistique des traductions. L'étape 4 reste bloquante.
-\n\n## Mise à jour — PR #192 (en cours)\n\nLa PR #192 ajoute un test E2E sur une vraie question テーマ別 grammaire : changement de langue pendant la session, fallback explicite anglais, affichage du point grammatical dans l'emplacement de révision et absence de fuite de la glose dans la zone de traduction de phrase. Le statut de cette preuve reste en attente de CI et de fusion.\n\nL'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôture KOToba-01.\n
+
+
+## Mise à jour — PR #195 (en cours)
+
+La PR #195 ajoute un test E2E sur une vraie question テーマ別 grammaire : changement de langue pendant la session, fallback explicite anglais, affichage du point grammatical dans l'emplacement de révision et absence de fuite de la glose dans la zone de traduction de phrase. Le statut de cette preuve reste en attente de CI et de fusion.
+
+L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôture KOToba-01.
