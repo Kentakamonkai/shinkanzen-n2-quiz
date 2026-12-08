@@ -12,3 +12,7 @@
 .exam-calendar .ec-content .ec-layout{min-width:0}
 @media(max-width:560px){.exam-calendar .ec-head{align-items:flex-start;flex-direction:column}.exam-calendar .ec-head-actions{width:100%;justify-content:flex-start}.exam-calendar .ec-toggle,.exam-calendar .ec-add{min-height:37px}.exam-calendar .ec-content{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){.exam-calendar .ec-toggle,.exam-calendar .ec-toggle-chevron,.exam-calendar .ec-content{transition:none}}
+
+/* Reset the header's subtitle styling inside the compact toggle control. */
+.exam-calendar .ec-toggle span{display:inline;margin:0;color:inherit;font-size:inherit;line-height:1}
+.exam-calendar .ec-toggle .ec-toggle-chevron{color:#e6c77f;font-size:17px;line-height:10px}
