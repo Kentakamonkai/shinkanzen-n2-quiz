@@ -148,3 +148,25 @@ L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôtu
 La PR #196 ajoute un test E2E de reprise d'une session 文法N2 supplémentaire en anglais : sélection d'une question réelle `n2-extra-*` portant une traduction anglaise, sauvegarde d'un snapshot, reload, reprise depuis l'historique commun et comparaison du feedback à la traduction anglaise de cette question précise. Les contrôles requis ont réussi avant fusion. La matrice confirme désormais la reprise avec feedback ciblé en français (PR #191) et en anglais (PR #196), sans prétendre couvrir toutes les langues ni toutes les questions.
 
 L'étape 6 reste ouverte ; les tests techniques ne remplacent pas la revue linguistique exhaustive de l'étape 4.
+
+
+## Mise à jour — PR #201 à #219 (2026-12-08)
+
+Les preuves feedback × banque / mode ont été étendues, sans requalifier les tests techniques en validation linguistique :
+
+- **PR #201–#210 :** corrections et tests ciblés du mode nuit, des feedbacks N3/N2 base et des parcours consécutifs, de la reprise N2 supplémentaire et de plusieurs fixtures テーマ別. Les PR #206–#210 ont notamment renforcé la couverture N2 base, N2 supplémentaire, N3 et vocabulaire テーマ別.
+- **PR #211 :** feedback après réponse correcte sur une question réelle 文法N2 supplémentaire dans les 11 locales.
+- **PR #212 :** quatre fixtures de vocabulaire テーマ別, avec contrôle de la définition propre au mot et absence de confusion avec une traduction de phrase, dans les 11 locales.
+- **PR #213 :** fallback de feedback テーマ別 grammaire dans les 11 locales, sans divulgation de la glose française.
+- **PR #214 :** trois questions 文法N2 supplémentaires distinctes vérifiées contre leur propre traduction dans les 11 locales.
+- **PR #215 :** feedback après réponse correcte pour 文法N2 base dans les 11 locales.
+- **PR #216 :** Random All — feedback de questions sources réelles de grammaire N2, vocabulaire et kanji, dans les 11 locales.
+- **PR #217 :** Boss — feedback des sources grammaire, vocabulaire et kanji dans les 11 locales, avec contrôle de non-divulgation de l'exemple kanji.
+- **PR #218 :** Survival — reprise après reload d'une question réelle N2 supplémentaire et vérification du feedback dans les 11 locales.
+- **PR #219 :** Time Attack — même preuve après reload, avec contrôle supplémentaire de conservation de l'échéance absolue, dans les 11 locales.
+
+Les contrôles de localisation, quality gate et audit navigateur ont réussi pour les PR #216–#219 avant fusion. Commits de fusion : #216 `c00fb3d`, #217 `5550f63`, #218 `0da7df8`, #219 `3bc07ab`.
+
+**Limites conservées :** ces tests utilisent des échantillons déterministes et ne couvrent pas chaque question publiée. Les preuves Random All, Boss, Survival et Time Attack restent ciblées sur les sources/questions exercées ; elles ne remplacent pas l'audit exhaustif de toutes les combinaisons. Les banques テーマ別 grammaire et vocabulaire ne disposent pas d'une traduction de phrase localisée dans ces cas : les tests vérifient les fallbacks et la séparation entre glose et traduction. La qualité linguistique des traductions reste à valider à l'étape 4.
+
+L'étape 6 reste ouverte.
