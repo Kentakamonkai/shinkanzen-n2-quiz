@@ -131,7 +131,7 @@ const FEATURE_UI={
 Object.keys(FEATURE_UI).forEach(lang=>Object.assign(UI[lang],FEATURE_UI[lang]));
 const MIXED_MODE_COPY={
   fr:{randomMix:"Mix aléatoire",randomAll:"Mix aléatoire · toutes les matières",bossMix:"Boss · grammaire, vocabulaire et kanji",kanji:"Kanji",classic:"Révision classique",boss:"Boss",survival:"Survie",smartReview:"Révision intelligente",timeAttack:"Time Attack",vocabGame:"Mini-jeu de vocabulaire",randomChallenge:"Mix aléatoire · défi"},
-  en:{randomMix:"Random mix",randomAll:"Random mix · all subjects",bossMix:"Boss · grammar, vocabulary and kanji",kanji:"Kanji",classic:"Classic review",boss:"Boss",survival:"Survival",smartReview:"Smart Review",timeAttack:"Time Attack",vocabGame:"Vocabulary mini-game",randomChallenge:"Random mix · challenge"},
+  en:{randomMix:"Random mix",randomAll:"Random mix · all subjects",bossMix:"Boss · all subjects",kanji:"Kanji",classic:"Classic review",boss:"Boss",survival:"Survival",smartReview:"Smart Review",timeAttack:"Time Attack",vocabGame:"Vocabulary mini-game",randomChallenge:"Random mix · challenge"},
   vi:{randomMix:"Trộn ngẫu nhiên",randomAll:"Trộn ngẫu nhiên · tất cả môn",bossMix:"Boss · ngữ pháp, từ vựng và kanji",kanji:"Kanji",classic:"Ôn tập thường",boss:"Boss",survival:"Sinh tồn",smartReview:"Ôn tập thông minh",timeAttack:"Thử thách tính giờ",vocabGame:"Trò chơi từ vựng",randomChallenge:"Trộn ngẫu nhiên · thử thách"},
   "zh-CN":{randomMix:"随机混合",randomAll:"随机混合 · 全部科目",bossMix:"Boss · 语法、词汇与汉字",kanji:"汉字",classic:"常规复习",boss:"Boss",survival:"生存模式",smartReview:"智能复习",timeAttack:"限时挑战",vocabGame:"词汇小游戏",randomChallenge:"随机混合 · 挑战"},
   "zh-TW":{randomMix:"隨機混合",randomAll:"隨機混合 · 所有科目",bossMix:"Boss · 文法、詞彙與漢字",kanji:"漢字",classic:"一般複習",boss:"Boss",survival:"生存模式",smartReview:"智慧複習",timeAttack:"限時挑戰",vocabGame:"詞彙小遊戲",randomChallenge:"隨機混合 · 挑戰"},
@@ -707,7 +707,7 @@ function renderSmartReviewStatus(){
 
 const MINI_GAME_DIALOG_COPY={
  fr:{start:"Lancer le défi",back:"Retour",locked:"Conditions non remplies",modes:{
- boss:["Boss Battle","20 questions · 3 cœurs","Un défi mixte qui combine grammaire N2, vocabulaire et kanji. Chaque bonne réponse rapproche le Boss de sa défaite.","Objectif : vaincre le Boss avant de perdre tes 3 cœurs.","Bonus de défi : +15 XP"],
+ boss:["Boss Battle","20 questions · 3 cœurs","Un mélange de toutes les matières : grammaire N2 et N3, vocabulaire, thèmes et kanji. Chaque bonne réponse rapproche le Boss de sa défaite.","Objectif : vaincre le Boss avant de perdre tes 3 cœurs.","Bonus de défi : +15 XP"],
  survival:["Survival","100 questions · 1 seule vie","Enchaîne jusqu’à 100 questions. Une seule mauvaise réponse met immédiatement fin à la partie.","Objectif : terminer les 100 questions sans aucune erreur.","Une série parfaite rapporte un bonus exceptionnel."],
  smart:["Smart Review","Révision adaptative","Le système sélectionne les notions à retravailler à partir de tes réponses et de tes erreurs précédentes.","Déblocage : 3 sessions terminées et 30 réponses enregistrées.","Les questions ciblent tes points faibles."],
  timed:["Time Attack","05:00 · contre la montre","Réponds au plus grand nombre de questions possible avant la fin du chrono.","Choisis ensuite une matière ou mélange les cinq matières.","Bonus de performance : jusqu’à +15 XP"]}},
@@ -722,16 +722,29 @@ const MINI_GAME_DIALOG_COPY={
  my:{start:"စိန်ခေါ်မှု စတင်ရန်",back:"နောက်သို့",locked:"လိုအပ်ချက် မပြည့်မီသေးပါ",modes:{boss:["Boss Battle","မေးခွန်း ၂၀ · အသက် ၃ ခု","N2 သဒ္ဒါ၊ ဝေါဟာရနှင့် ခန်းဂျိ ပေါင်းစပ်စိန်ခေါ်မှု။","ရည်မှန်းချက်: အသက် ၃ ခု မကုန်မီ Boss ကို အနိုင်ယူပါ။","+15 XP ဘောနပ်စ်"],survival:["Survival","မေးခွန်း ၁၀၀ · အသက် ၁ ခု","မေးခွန်း ၁၀၀ အထိ ဖြေပါ။ တစ်ကြိမ်မှားလျှင် ဂိမ်းဆုံးမည်။","ရည်မှန်းချက်: မေးခွန်း ၁၀၀ လုံး မှန်အောင်ဖြေပါ။","အပြည့်အဝအောင်မြင်မှုအတွက် အထူးဘောနပ်စ်။"],smart:["Smart Review","လိုက်လျောညီထွေ ပြန်လည်လေ့ကျင့်မှု","ယခင်အဖြေများနှင့် အမှားများအပေါ် အခြေခံ၍ လိုအပ်သည့်အကြောင်းအရာများကို လေ့ကျင့်ပါ။","ဖွင့်ရန်: စာသင်ချိန် ၃ ကြိမ်နှင့် အဖြေ ၃၀ ခု။","အားနည်းချက်များကို အဓိကထားသည်။"],timed:["Time Attack","05:00 · အချိန်ကန့်သတ်","အချိန်မကုန်မီ မေးခွန်းများကို အများဆုံးဖြေပါ။","နောက်တစ်ဆင့်တွင် ဘာသာရပ်တစ်ခု သို့မဟုတ် အားလုံးကို ရွေးပါ။","+15 XP အထိ"]}},
  be:{start:"Пачаць выклік",back:"Назад",locked:"Умовы разблакіроўкі не выкананы",modes:{boss:["Boss Battle","20 пытанняў · 3 жыцці","Змешаны выклік з граматыкі N2, лексікі і кандзі.","Мэта: перамагчы Boss, пакуль не скончыліся 3 жыцці.","Бонус: +15 XP"],survival:["Survival","100 пытанняў · 1 жыццё","Адкажы на 100 пытанняў. Адна памылка адразу завяршае гульню.","Мэта: адказаць правільна на ўсе 100 пытанняў.","За ідэальны вынік — асаблівы бонус."],smart:["Smart Review","Адаптыўнае паўтарэнне","Паўтарай тэмы, якія патрабуюць увагі, з улікам папярэдніх адказаў і памылак.","Разблакіроўка: 3 сесіі і 30 адказаў.","Засяроджваецца на слабых месцах."],timed:["Time Attack","05:00 · на хуткасць","Адкажы на як мага большую колькасць пытанняў да заканчэння часу.","Потым выберы адзін прадмет або ўсе пяць.","Бонус за вынік: да +15 XP"]}}
 };
+const BOSS_MIX_DESCRIPTION={
+ fr:"Un mélange de toutes les matières : grammaire N2 et N3, vocabulaire, thèmes et kanji.",
+ en:"A mix of every subject: N2 and N3 grammar, vocabulary, themed topics and kanji.",
+ vi:"Kết hợp tất cả môn học: ngữ pháp N2 và N3, từ vựng, chủ đề và kanji.",
+ "zh-CN":"混合所有科目：N2和N3语法、词汇、主题内容与汉字。",
+ "zh-TW":"混合所有科目：N2與N3文法、詞彙、主題內容及漢字。",
+ ko:"N2·N3 문법, 어휘, 테마별 학습, 한자를 모두 섞은 모드입니다.",
+ es:"Una mezcla de todas las materias: gramática N2 y N3, vocabulario, temas y kanji.",
+ it:"Un mix di tutte le materie: grammatica N2 e N3, vocabolario, temi e kanji.",
+ ne:"सबै विषयको मिश्रण: N2 र N3 व्याकरण, शब्दावली, विषयगत सामग्री र कान्जी।",
+ my:"ဘာသာရပ်အားလုံး ပေါင်းစပ်ထားသည်: N2/N3 သဒ္ဒါ၊ ဝေါဟာရ၊ ခေါင်းစဉ်အလိုက် အကြောင်းအရာနှင့် ခန်းဂျိ။",
+ be:"Змешаны рэжым: граматыка N2 і N3, лексіка, тэматычныя матэрыялы і кандзі."
+};
 let activeMiniGameDialogMode=null;
 function openMiniGameDialog(mode){
  const copy=MINI_GAME_DIALOG_COPY[state.lang]||MINI_GAME_DIALOG_COPY.en,entry=copy.modes[mode];if(!entry)return;
  activeMiniGameDialogMode=mode;
  const dialog=$("mini-game-dialog"),card=document.querySelector('.game-card[data-mode="'+mode+'"]');
- $("mini-game-dialog-kicker").textContent="ARCADE MODE // "+({boss:"01",survival:"02",smart:"03",timed:"04"}[mode]);
+ $("mini-game-dialog-kicker").textContent="ARCADE MODE";
  $("mini-game-dialog-symbol").textContent=card?.querySelector(".game-icon")?.textContent||"✦";
  $("mini-game-dialog-title").textContent=entry[0];
- $("mini-game-dialog-description").textContent=entry[2];
- $("mini-game-dialog-rules").replaceChildren(...entry.slice(3).map((line,index)=>{const row=document.createElement("p");row.className="arcade-rule-line";row.innerHTML='<span aria-hidden="true">'+(index===0?"01":index===1?"02":"03")+'</span><b></b>';row.querySelector("b").textContent=line;return row;}));
+ $("mini-game-dialog-description").textContent=mode==="boss"?(BOSS_MIX_DESCRIPTION[state.lang]||BOSS_MIX_DESCRIPTION.en):entry[2];
+ $("mini-game-dialog-rules").replaceChildren(...entry.slice(3).map((line,index)=>{const row=document.createElement("p");row.className="arcade-rule-line";row.innerHTML='<span class="arcade-rule-marker" aria-hidden="true">◆</span><b></b>';row.querySelector("b").textContent=line;return row;}));
  const start=$("mini-game-dialog-start"),unlocked=mode!=="smart"||smartUnlocked();
  start.disabled=!unlocked;start.innerHTML="";const label=document.createElement("span");label.textContent=unlocked?copy.start:copy.locked;const arrow=document.createElement("b");arrow.textContent="→";start.append(label,arrow);
  dialog.hidden=false;document.body.classList.add("arcade-dialog-open");$("mini-game-dialog-close").focus();
@@ -757,7 +770,26 @@ function renderTimeAttackSubjectSelection(){
  const copy=TIME_ATTACK_COPY[state.lang]||TIME_ATTACK_COPY.en;
  const title=$("time-attack-title"),lead=$("time-attack-lead"),back=$("time-attack-back"),grid=$("time-attack-subject-grid");
  if(title)title.textContent=copy.title;if(lead)lead.textContent=copy.lead;if(back)back.textContent=copy.back;
- if(grid){grid.querySelector('[data-time-attack-subject="all"] strong').textContent=copy.all;}
+ if(!grid)return;
+ const subjects=[
+  {id:"all",symbol:"全",label:copy.all,detail:"文法N2 · 文法N3 · テーマ別 · 語彙 · 漢字",all:true},
+  {id:"文法N2",symbol:"N2",label:"文法N2"},
+  {id:"文法N3",symbol:"N3",label:"文法N3"},
+  {id:"テーマ別",symbol:"話",label:"テーマ別"},
+  {id:"語彙",symbol:"語",label:"語彙"},
+  {id:"漢字",symbol:"漢",label:"漢字"}
+ ];
+ grid.replaceChildren(...subjects.map(subject=>{
+  const button=document.createElement("button");
+  button.type="button";button.className="time-attack-subject-card"+(subject.all?" time-attack-all":"");
+  button.dataset.timeAttackSubject=subject.id;
+  const symbol=document.createElement("span");symbol.className="time-attack-subject-symbol";symbol.textContent=subject.symbol;
+  const label=document.createElement("strong");label.textContent=subject.label;
+  button.append(symbol,label);
+  if(subject.detail){const detail=document.createElement("small");detail.textContent=subject.detail;button.append(detail);}
+  const arrow=document.createElement("b");arrow.setAttribute("aria-hidden","true");arrow.textContent="›";button.append(arrow);
+  return button;
+ }));
 }
 function startTimeAttackForSubject(subject){
  const copy=TIME_ATTACK_COPY[state.lang]||TIME_ATTACK_COPY.en;
@@ -1116,7 +1148,13 @@ function startSelectedMode(mode){
  activeMode=mode||"classic";
  window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
  if(activeMode==="smart"){if(!smartUnlocked()){renderSmartReviewStatus();return;}const smartBank=createSmartReviewBank();if(!smartBank){alert(appCopy("smartNoErrors"));return;}window.ACTIVE_QUIZ_DATA=smartBank;startSession("smart",shuffle(smartBank.questions.map((_,i)=>i)).slice(0,25));return;}
- if(activeMode==="boss"){const rows=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[];const readings=[...new Set(rows.map(row=>String(row.reading||"").trim()).filter(Boolean))];const kanjiQuestions=rows.filter(row=>row.word&&row.reading).map((row,index)=>{const wrong=shuffle(readings.filter(value=>value!==row.reading)).slice(0,3);if(wrong.length!==3)return null;const choices=shuffle([row.reading,...wrong]);return {id:"boss-kanji-"+index,_sourceSubject:"kanji",kind:"kanji-reading",prompt:"「"+row.word+"」の読み方として正しいものはどれですか。",choices,answer:choices.indexOf(row.reading),term:row.word,grammar:row.kanji,step:row.step,number:row.number,hint:row.reading,reading:row.reading,example:row.example};}).filter(Boolean);const pool=[...DATA.questions.map(q=>({...q,_sourceSubject:"grammar"})),...(window.VOCABULARY_QUIZ_DATA?.questions||[]).map(q=>({...q,_sourceSubject:"vocabulary"})),...kanjiQuestions];if(pool.length<20){alert(appCopy("bossNotEnough"));return;}const groups={grammar:pool.filter(q=>q._sourceSubject==="grammar"),vocabulary:pool.filter(q=>q._sourceSubject==="vocabulary"),kanji:pool.filter(q=>q._sourceSubject==="kanji")};const quotas={grammar:7,vocabulary:7,kanji:6};const selected=Object.keys(quotas).flatMap(id=>shuffle(groups[id]).slice(0,Math.min(quotas[id],groups[id].length)));if(selected.length<20){const used=new Set(selected);selected.push(...shuffle(pool.filter(q=>!used.has(q))).slice(0,20-selected.length));}if(selected.length<20){alert(appCopy("bossNotEnough"));return;}const finalQuestions=shuffle(selected).slice(0,20);window.ACTIVE_QUIZ_DATA={questions:finalQuestions};startSession("boss",finalQuestions.map((_,i)=>i));}
+ if(activeMode==="boss"){
+  const mixedPool=window.randomAllQuiz?.collectQuestions?.()||[];
+  const selected=window.randomAllQuiz?.selectBalancedQuestions?.(mixedPool,20)||shuffle(mixedPool).slice(0,20);
+  if(!Array.isArray(selected)||selected.length<20){alert(appCopy("bossNotEnough"));return;}
+  window.ACTIVE_QUIZ_DATA={questions:selected};
+  startSession("boss",selected.map((_,i)=>i));
+}
  else if(activeMode==="timed"){renderTimeAttackSubjectSelection();screen("timed-select");}
  else startSession(activeMode,shuffle(DATA.questions.map((_,i)=>i)));
 }
@@ -1499,7 +1537,7 @@ function renderQuestion(){
   const survivalNoticeCopy={fr:"⚠ UNE SEULE VIE · 1 ERREUR = FIN",en:"⚠ ONE LIFE · 1 MISTAKE = GAME OVER",vi:"⚠ CHỈ 1 MẠNG · SAI 1 LẦN = KẾT THÚC", "zh-CN":"⚠ 仅有一次机会 · 答错即结束","zh-TW":"⚠ 只有一次機會 · 答錯即結束",ko:"⚠ 목숨은 단 하나 · 한 번 틀리면 종료",es:"⚠ UNA SOLA VIDA · 1 ERROR = FIN",it:"⚠ UNA SOLA VITA · 1 ERRORE = FINE",ne:"⚠ एउटा मात्र जीवन · एक गल्तीमै समाप्त",my:"⚠ အသက်တစ်ခုပဲ · တစ်ကြိမ်မှားလျှင် ပြီးဆုံး",be:"⚠ ТОЛЬКІ АДНО ЖЫЦЦЁ · ПАМЫЛКА = КАНЕЦ"};
   if(survivalNotice){survivalNotice.textContent=survivalNoticeCopy[state.lang]||survivalNoticeCopy.en;survivalNotice.classList.toggle("hidden",state.mode!=="survival");}
   $("question-count").textContent=state.mode==="timed"?"TIME ATTACK":t("questionCount")+" "+String(state.index+1).padStart(2,"0")+" "+t("questionOf")+ " "+state.order.length;
-  if(state.mode==="boss"){$("question-count").textContent=mixedModeCopy("boss",state.lang)+" · "+String(state.index+1).padStart(2,"0")+" / "+state.order.length;const source=current()._sourceSubject;const names={grammar:"文法N2",vocabulary:"語彙",kanji:"漢字"};document.querySelectorAll("#screen-quiz .question-meta [data-i18n=\"subjectName\"],#screen-quiz .quiz-top [data-i18n=\"subjectName\"]").forEach(el=>el.textContent=names[source]||mixedModeCopy("boss",state.lang));}
+  if(state.mode==="boss"){$("question-count").textContent=mixedModeCopy("boss",state.lang)+" · "+String(state.index+1).padStart(2,"0")+" / "+state.order.length;const source=current()._sourceSubject;const names={grammar:"文法N2",n3:"文法N3",vocabulary:"語彙",kanji:"漢字","theme-betsu-grammar":"テーマ別","theme-betsu-kanji":"テーマ別","theme-betsu-vocab":"テーマ別"};document.querySelectorAll("#screen-quiz .question-meta [data-i18n=\"subjectName\"],#screen-quiz .quiz-top [data-i18n=\"subjectName\"]").forEach(el=>el.textContent=names[source]||mixedModeCopy("boss",state.lang));}
   const reportButton=$("report-question-btn");if(reportButton){const reportCopy=QUESTION_REPORT_UI[state.lang]||QUESTION_REPORT_UI.en;reportButton.title=reportCopy.label;reportButton.setAttribute("aria-label",reportCopy.label);reportButton.disabled=false;}
   const QUESTION_KIND_COPY={
 fr:{reading:"Choisis la lecture correcte",word:"Choisis le mot ou l’expression",grammar:"Choisis la bonne notion grammaticale",continuation:"Choisis la bonne suite"},
@@ -1584,7 +1622,7 @@ function answer(choice){
     if(expired&&!state.boss.expired.includes(state.index))state.boss.expired.push(state.index);
     state.boss.won=state.boss.hp<=0;state.boss.lost=state.boss.hearts<=0;
     playBossAnimation(state.boss.won?"victory":(state.boss.lost?"defeat":(correct?"hit":(skipped?"":"attack"))));
-    const source=current()._sourceSubject||"grammar";state.boss.subjects=state.boss.subjects||{grammar:{correct:0,total:0},vocabulary:{correct:0,total:0},kanji:{correct:0,total:0}};state.boss.subjects[source]=state.boss.subjects[source]||{correct:0,total:0};state.boss.subjects[source].total++;if(correct)state.boss.subjects[source].correct++;
+    const source=current()._sourceSubject||"grammar";state.boss.subjects=state.boss.subjects||{};state.boss.subjects[source]=state.boss.subjects[source]||{correct:0,total:0};state.boss.subjects[source].total++;if(correct)state.boss.subjects[source].correct++;
     updateBossHud();
   }
   state.answers[state.index]=selected;
@@ -2328,7 +2366,7 @@ function calculateResults(){
   });
   const ranked=Object.entries(errors).sort((a,b)=>b[1]-a[1]).map(row=>({id:row[0],count:row[1]}));
   const fifties=Number.isFinite(state.fifties)?state.fifties:Object.keys(state.usedFifty||{}).filter(key=>state.usedFifty[key]).length;
-  const subjects=state.mode==="boss"?["grammar","vocabulary","kanji"].map(id=>({id,label:({grammar:progressCopy().grammar,vocabulary:progressCopy().vocabulary,kanji:"漢字"})[id],...(state.boss?.subjects?.[id]||{correct:0,total:0})})):[];
+  const subjects=state.mode==="boss"?Object.entries(state.boss?.subjects||{}).map(([id,stats])=>({id,label:({grammar:progressCopy().grammar,n3:"文法N3",vocabulary:progressCopy().vocabulary,kanji:"漢字","theme-betsu-grammar":"テーマ別 · 文法","theme-betsu-kanji":"テーマ別 · 漢字","theme-betsu-vocab":"テーマ別 · 語彙"})[id]||id,...stats})):[];
   return {score:score,accuracy:answered?Math.round(score/answered*100):0,answered:answered,unanswered:order.length-answered,fifties:fifties,chapters:chapters,errors:ranked,missed:missed,subjects:subjects,randomAllReport:randomAllReport,boss:state.boss||null};
 }
 
