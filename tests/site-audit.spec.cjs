@@ -2543,7 +2543,7 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
   await openTrainingModes(page);
   await page.evaluate(() => startSelectedMode("timed"));
   await expect(page.locator("#screen-timed-select")).toHaveClass(/active/);
-  await page.locator('[data-time-attack-subject="all"]').click();
+  await page.locator('[data-time-attack-subject="grammar-n2"]').click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect.poll(() => page.locator("#question-count").textContent()).toMatch(/\d+:\d{2}/);
 
@@ -2570,7 +2570,7 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
   const saved = await page.evaluate(() => {
     const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
     const session = sessions.find(item => item.mode === "timed");
-    const question = window.GRAMMAR_QUIZ_DATA.questions[session.order[session.index]];
+    const question = window.ACTIVE_QUIZ_DATA.questions[session.order[session.index]];
     return {
       sessionId: session.sessionId,
       subject: session.subjectId,
