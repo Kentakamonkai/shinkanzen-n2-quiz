@@ -3940,7 +3940,7 @@ test("saved-session nested cards and accordions stay dark and readable in night 
   for (const [name, value] of Object.entries(result)) {
     if (!value) continue;
     expect(value.background, name + " must not retain a light surface").not.toMatch(/rgb\(\s*255,\s*255,\s*255\s*\)|rgb\(\s*250,\s*250,\s*250\s*\)/);
-    expect(value.color, name + " text must be light and readable").toMatch(/rgb\\(\\s*(234,\\s*241,\\s*255|237,\\s*243,\\s*255)\\s*\\)/);
+    expect(value.color, name + " text must be light and readable").toMatch(/rgb\(\s*(234,\s*241,\s*255|237,\s*243,\s*255)\s*\)/);
   }
   await page.screenshot({ path: "artifacts/site-audit/sessions-night-regression.png", fullPage: true, animations: "disabled" });
 });
