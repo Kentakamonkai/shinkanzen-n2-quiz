@@ -181,3 +181,24 @@ L'étape 6 reste ouverte.
 - **PR #226 :** parcours de lecture incorrecte en 漢字 ; feedback de correction révèle le mot et sa lecture exacte, avec emplacement localisé, dans les 11 locales.
 
 Ces tests sont des fixtures représentatives. Ils n'exhaustent pas toutes les questions ni toutes les combinaisons de mode. La validation linguistique exhaustive reste l'étape 4 ; l'étape 6 demeure ouverte.
+
+
+## Réconciliation de clôture — étape 6 (PR KOToba-01-phase6-closeout)
+
+Les tests précédemment cités restent des preuves ciblées. Cette mise à jour complète les deux cases multilingues les plus directement actionnables sans re-créer les couvertures déjà fusionnées :
+
+- **語彙 autonome :** tests/kotoba-phase6-vocabulary-and-smart-review-all-locales.spec.cjs sélectionne une question réelle de la banque avec définition localisée dans les 11 langues. Il vérifie feedback après réponse correcte et incorrecte. Un second scénario utilise une question réelle avec une métadonnée de terme neutralisée pour déclencher explicitement le fallback de définition, puis compare le texte rendu au fallback de la locale active dans les 11 langues.
+- **Smart Review :** le même fichier crée un snapshot Smart Review à partir de deux questions réelles, répond à la première, recharge la page, reprend depuis l'historique commun et vérifie que la seconde question exacte et son feedback localisé sont restaurés dans les 11 langues.
+
+Cette preuve Smart Review complète les tests déjà existants de déblocage, sélection de banque, unicité et reprise. Elle ne remplace pas ces tests et ne valide pas la qualité linguistique des traductions.
+
+### Critère de clôture technique proposé
+
+L'étape 6 peut être marquée **terminée** lorsque :
+1. Les parcours feedback × banque/mode de la matrice ont une preuve E2E ciblée, ou sont explicitement classés non applicables.
+2. Les actions applicables de l'historique commun — bilan, reprise, suppression et nettoyage du stockage propre à la source — sont couvertes par des tests.
+3. Les parcours multilingues représentatifs vérifient le contenu de la question active, la définition/traduction attendue et le fallback de la locale, sans fuite d'une autre langue.
+4. Les tests phase 6, l'audit navigateur complet, la validation KOToba et la quality gate réussissent sur le commit proposé à fusion.
+5. La matrice et ce registre ne contiennent plus de prochaine action technique déjà réalisée, et les limites restantes sont explicites.
+
+**Limite de clôture :** ce critère certifie la couverture technique représentative, pas chaque question de chaque banque ni la qualité de chaque traduction. L'étape 4 — revue linguistique exhaustive — reste distincte et bloque toujours la clôture globale de KOToba-01.
