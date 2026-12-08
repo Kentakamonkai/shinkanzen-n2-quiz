@@ -154,12 +154,12 @@ L'étape 6 reste ouverte ; les tests techniques ne remplacent pas la revue lingu
 
 Les preuves feedback × banque / mode ont été étendues, sans requalifier les tests techniques en validation linguistique :
 
-- **PR #201–#210 :** corrections et tests ciblés du mode nuit, des feedbacks N3/N2 base et des parcours consécutifs, de la reprise N2 supplémentaire et de plusieurs fixtures テーマ別. Les PR #206–#210 ont notamment renforcé la couverture N2 base, N2 supplémentaire, N3 et vocabulaire テーマ別.
-- **PR #211 :** feedback après réponse correcte sur une question réelle 文法N2 supplémentaire dans les 11 locales.
-- **PR #212 :** quatre fixtures de vocabulaire テーマ別, avec contrôle de la définition propre au mot et absence de confusion avec une traduction de phrase, dans les 11 locales.
-- **PR #213 :** fallback de feedback テーマ別 grammaire dans les 11 locales, sans divulgation de la glose française.
-- **PR #214 :** trois questions 文法N2 supplémentaires distinctes vérifiées contre leur propre traduction dans les 11 locales.
-- **PR #215 :** feedback après réponse correcte pour 文法N2 base dans les 11 locales.
+- **PR #201–#210 :** corrections et tests ciblés du mode nuit, des feedbacks N2 base et supplémentaire, N3 et テーマ別. Les PR #206–#210 renforcent notamment la couverture N2 base, N2 supplémentaire, N3 et vocabulaire テーマ別 ; la PR #210 vérifie aussi le feedback après réponse correcte pour N2 base.
+- **PR #211 :** feedback d'une vraie question N3 manuelle, avec phrase, règle et contexte, dans les 11 locales.
+- **PR #212 :** feedback après réponse correcte sur une question réelle 文法N2 supplémentaire dans les 11 locales.
+- **PR #213 :** quatre fixtures de vocabulaire テーマ別, avec contrôle de la définition propre au mot et absence de confusion avec une traduction de phrase, dans les 11 locales.
+- **PR #214 :** fallback de feedback テーマ別 grammaire dans les 11 locales, sans divulgation de la glose française.
+- **PR #215 :** trois questions 文法N2 supplémentaires distinctes vérifiées contre leur propre traduction dans les 11 locales.
 - **PR #216 :** Random All — feedback de questions sources réelles de grammaire N2, vocabulaire et kanji, dans les 11 locales.
 - **PR #217 :** Boss — feedback des sources grammaire, vocabulaire et kanji dans les 11 locales, avec contrôle de non-divulgation de l'exemple kanji.
 - **PR #218 :** Survival — reprise après reload d'une question réelle N2 supplémentaire et vérification du feedback dans les 11 locales.
