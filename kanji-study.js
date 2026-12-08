@@ -69,12 +69,12 @@
   currentIsReview=seenKeys.has(key(current));
   againQueue.forEach(entry=>{entry.wait=Math.max(0,entry.wait-1)});
   const due=againQueue.filter(entry=>entry.wait===0);againQueue=againQueue.filter(entry=>entry.wait>0);due.forEach(entry=>deck.push(entry.item));
-  seenKeys.add(key(current));seen=seenKeys.size;answered=false;draw();
+  seenKeys.add(key(current));seen=seenKeys.size;answered=false;draw();saveStudySession(false);
  }
  function saveStudySession(completed){
   if(!sessionStartedAt||!sessionId)return;
   const questions=sessionItems.map(x=>({id:key(x)}));
-  const record={id:sessionId,startedAt:sessionStartedAt,updatedAt:new Date().toISOString(),completedAt:completed?new Date().toISOString():null,completed:!!completed,reviewed:sessionReviewedKeys.size,total:sessionTotal,type:sessionType,questions,answers:{...sessionAnswers},errors:sessionMistakes.map(item=>({questionIndex:item.questionIndex,wrong:item.wrong})),attempts:Object.keys(sessionAnswers).length};
+  const record={id:sessionId,startedAt:sessionStartedAt,updatedAt:new Date().toISOString(),completedAt:completed?new Date().toISOString():null,completed:!!completed,reviewed:sessionReviewedKeys.size,total:sessionTotal,type:sessionType,questions,answers:{...sessionAnswers},reviewedKeys:Array.from(sessionReviewedKeys),seenKeys:Array.from(seenKeys),currentId:current?key(current):null,currentAnswered:!!answered,currentIsReview:!!currentIsReview,deckIds:deck.map(key),delayedIds:delayed.map(key),againQueue:againQueue.map(entry=>({id:key(entry.item),wait:entry.wait})),seen,errors:sessionMistakes.map(item=>({questionIndex:item.questionIndex,wrong:item.wrong})),attempts:Object.keys(sessionAnswers).length};
   try{const history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");const index=history.findIndex(item=>item.id===sessionId);if(index>=0)history[index]=record;else history.unshift(record);localStorage.setItem("kanji-study-sessions-v1",JSON.stringify(history));}catch(e){}
   window.dispatchEvent(new CustomEvent("kanji-study-session-saved",{detail:record}));
  }
@@ -162,11 +162,15 @@
   if(!items.length)return false;
   sessionItems=items;sessionStartedAt=record.startedAt;sessionTotal=Number(record.total)||items.length;sessionType=record.type||"selected";sessionId=record.id;
   sessionAnswers={...(record.answers||{})};sessionMistakes=(record.errors||[]).map(item=>({...item}));
-  sessionReviewedKeys=new Set(Object.keys(sessionAnswers).map(index=>key(items[Number(index)])).filter(Boolean));
-  sessionFirstAnswers=new Set();seenKeys=new Set(sessionReviewedKeys);seen=seenKeys.size;total=items.length;answered=false;current=null;
-  deck=items.filter((item,index)=>!Object.prototype.hasOwnProperty.call(sessionAnswers,index));delayed=[];againQueue=[];
+  const byId=new Map(items.map(item=>[key(item),item]));
+  sessionReviewedKeys=new Set(Array.isArray(record.reviewedKeys)?record.reviewedKeys:Object.keys(sessionAnswers).map(index=>key(items[Number(index)])).filter(Boolean));
+  sessionFirstAnswers=new Set();seenKeys=new Set(Array.isArray(record.seenKeys)?record.seenKeys:sessionReviewedKeys);seen=Number(record.seen)||seenKeys.size;total=items.length;answered=!!record.currentAnswered;currentIsReview=!!record.currentIsReview;
+  deck=Array.isArray(record.deckIds)?record.deckIds.map(id=>byId.get(id)).filter(Boolean):items.filter((item,index)=>!Object.prototype.hasOwnProperty.call(sessionAnswers,index));
+  delayed=Array.isArray(record.delayedIds)?record.delayedIds.map(id=>byId.get(id)).filter(Boolean):[];
+  againQueue=Array.isArray(record.againQueue)?record.againQueue.map(entry=>({item:byId.get(entry.id),wait:Number(entry.wait)||0})).filter(entry=>entry.item):[];
+  current=record.currentId?byId.get(record.currentId)||null:null;
   const quiz=$("kanji-quiz-view");quiz.querySelectorAll(".kanji-quiz-top,.kanji-progress-track,.kanji-flashcard,.kanji-quiz-foot").forEach(el=>el.hidden=false);
-  view("quiz");next();return true;
+  view("quiz");if(current){draw();}else next();return true;
  }
  function init(){
   if(!$("dashboard-kanji"))return;
