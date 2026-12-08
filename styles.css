@@ -4476,7 +4476,7 @@ body.arcade-dialog-open{overflow:hidden}
 .time-attack-subject-card.time-attack-all{grid-column:1/-1;min-height:112px;border-color:rgba(65,148,255,.48)!important;background:radial-gradient(circle at 100% 0%,rgba(39,136,255,.22),transparent 50%),linear-gradient(145deg,#1b3047,#0c1724)!important}
 .time-attack-select-screen .sticky-actions{margin-top:20px}
 .time-attack-select-screen .secondary-btn{border:1px solid rgba(133,160,193,.24);border-radius:10px;background:#141f2c;color:#c4d2e1}
-@media(max-width:650px){.game-grid.arcade-grid{grid-template-columns:1fr}.game-card.arcade-card{min-height:178px;padding:16px}.arcade-heading{align-items:flex-start}.arcade-status{font-size:7px;padding:7px 8px}.arcade-footer{flex-wrap:wrap;gap:8px}.arcade-footer-code{display:none}.arcade-dialog{padding:25px 20px 20px;border-radius:17px}.arcade-dialog h2{font-size:23px}.arcade-dialog-actions>*{flex:1;justify-content:center}.time-attack-subject-grid{grid-template-columns:1fr}.time-attack-subject-card.time-attack-all{grid-column:auto}.time-attack-select-screen .section-heading{padding:19px}.arcade-status b{display:none}}
+@media(max-width:650px){.game-grid.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-card.arcade-card{min-height:104px;padding:9px 10px 8px;gap:4px}.game-card.arcade-card .game-icon{width:27px;height:27px;font-size:15px}.game-card.arcade-card strong{font-size:12px}.game-card.arcade-card p{font-size:9px;line-height:1.35}.game-card.arcade-card small{font-size:8px}.arcade-card-bottom{padding-top:4px}.arcade-heading{align-items:flex-start}.arcade-status{font-size:7px;padding:7px 8px}.arcade-footer{flex-wrap:wrap;gap:8px}.arcade-footer-code{display:none}.arcade-dialog{padding:25px 20px 20px;border-radius:17px}.arcade-dialog h2{font-size:23px}.arcade-dialog-actions>*{flex:1;justify-content:center}.time-attack-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.time-attack-subject-card.time-attack-all{grid-column:1/-1}.time-attack-select-screen .section-heading{padding:19px}.arcade-status b{display:none}}
 @media(prefers-reduced-motion:reduce){.game-card.arcade-card,.arcade-dialog-backdrop,.arcade-dialog,.time-attack-subject-card{animation:none!important;transition:none!important}}
 
 
@@ -4511,3 +4511,9 @@ body[data-theme="night"] .arcade-smart .game-icon{color:#8dc4ff!important;border
   color: var(--muted, currentColor);
   letter-spacing: 0;
 }
+
+/* Natural theme: Smart Review keeps the arcade surface and contrast. */
+body:not([data-theme="night"]) .game-card.arcade-smart{background:linear-gradient(145deg,#1c2939,#0c141e)!important;border-color:rgba(91,160,244,.32)!important;color:#edf5ff!important}
+body:not([data-theme="night"]) .game-card.arcade-smart strong{color:#f3f7fd!important}
+body:not([data-theme="night"]) .game-card.arcade-smart p{color:#b9c8d9!important}
+body:not([data-theme="night"]) .game-card.arcade-smart small{color:#8dc4ff!important}
