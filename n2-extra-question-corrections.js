@@ -66,8 +66,10 @@
     if (Array.isArray(correction.choices) && Array.isArray(question.choices)) {
       question.choices = correction.choices.slice();
     }
-    question.prompt = correction.prompt;
-    question.translations = correction.translations;
+    if (typeof correction.prompt === "string") question.prompt = correction.prompt;
+    if (correction.translations && typeof correction.translations === "object") {
+      question.translations = correction.translations;
+    }
   }
   window.N2_EXTRA_QUESTION_CORRECTIONS = Object.keys(corrections);
 })();
