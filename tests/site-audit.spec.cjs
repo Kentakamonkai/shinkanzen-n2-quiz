@@ -3332,6 +3332,93 @@ test("player card shows six distinct, accessible shortcut icons in a responsive 
 });
 
 
+
+async function assertThemeBetsuHistoryDetailsAndDelete(page, category) {
+  await prepare(page);
+  const fixture = await page.evaluate(category => {
+    const sessionId = "audit-theme-" + category + "-history-details-delete";
+    const isKanji = category === "kanji";
+    const question = isKanji ? {
+      id: "audit-theme-kanji-history-q1",
+      prompt: "漢字の読みを答えてください：景色",
+      choices: ["けしき", "けいしょく", "けしょく", "けいしき"],
+      answer: 0,
+      kind: "kanji",
+      kanji: "景色",
+      meaning: "",
+      ch: 2,
+      _sourceSubject: "theme-betsu-kanji"
+    } : {
+      id: "audit-theme-grammar-history-q1",
+      prompt: "彼に限って、そんなことは（　）。",
+      choices: ["するはずがない", "することにした", "したばかりだ", "するところだ"],
+      answer: 0,
+      kind: "blank",
+      grammarName: "〜に限って",
+      meaning: "Glose grammaticale de la question enregistrée",
+      ch: 2,
+      _sourceSubject: "theme-betsu-grammar"
+    };
+    const wrong = isKanji ? 1 : 1;
+    const ok = window.themeBetsuBridge.save({
+      sessionId,
+      createdAt: "2026-12-08T08:00:00.000Z",
+      updatedAt: "2026-12-08T08:05:00.000Z",
+      category,
+      chapter: 2,
+      questions: [question],
+      answers: { "0": wrong },
+      completed: true
+    });
+    if (!ok) throw new Error("Could not save Theme-betsu " + category + " history fixture");
+    const session = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]")
+      .find(item => item.sessionId === sessionId);
+    if (!session || session.subjectId !== "theme-betsu-" + category || session.themeQuestionBank?.[0]?.id !== question.id) {
+      throw new Error("Theme-betsu " + category + " snapshot was not persisted in the common history");
+    }
+    return {
+      sessionId,
+      prompt: question.prompt,
+      correct: question.choices[question.answer],
+      wrong: question.choices[wrong],
+      subjectId: session.subjectId
+    };
+  }, category);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="view-details"]').click();
+  await expect(page.locator("#screen-result")).toHaveClass(/active/);
+  await expect(page.locator("#screen-result")).toContainText(fixture.prompt);
+  await expect(page.locator("#screen-result")).toContainText(fixture.correct);
+  await expect(page.locator("#screen-result")).toContainText(fixture.wrong);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const deletable = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await expect(deletable).toBeVisible();
+  await deletable.locator("summary").click();
+  page.once("dialog", dialog => dialog.accept());
+  await deletable.locator('[data-action="delete"]').click();
+  await expect.poll(() => page.evaluate(id =>
+    JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]").some(item => item.sessionId === id),
+  fixture.sessionId)).toBe(false);
+  await expect(page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])')).toHaveCount(0);
+}
+
+test("Theme-betsu grammar history opens the exact saved result and deletes the common session", async ({ page }) => {
+  await assertThemeBetsuHistoryDetailsAndDelete(page, "grammar");
+});
+
+test("Theme-betsu kanji history opens the exact saved result and deletes the common session", async ({ page }) => {
+  await assertThemeBetsuHistoryDetailsAndDelete(page, "kanji");
+});
+
 test("N2 extra grammar history opens the exact additional question and deletes its session", async ({ page }) => {
   await prepare(page);
   const fixture = await page.evaluate(() => {
