@@ -71,5 +71,5 @@
       question.translations = correction.translations;
     }
   }
-  window.N2_EXTRA_QUESTION_CORRECTIONS = Object.keys(corrections);
+  window.N2_EXTRA_QUESTION_CORRECTIONS = Object.keys(corrections).filter(id => corrections[id].translations);
 })();
