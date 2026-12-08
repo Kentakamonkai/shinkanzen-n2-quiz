@@ -1,6 +1,6 @@
 "use strict";
 const DATA=window.GRAMMAR_QUIZ_DATA, STORE_KEY="shinkanzen-n2-quiz-v1";
-const BOSS_QUIZ_DATA={questions:[...DATA.questions.map(question=>({...question,_sourceSubject:"grammar"})),...(window.VOCABULARY_QUIZ_DATA?.questions||[]).map(question=>({...question,_sourceSubject:"vocabulary"}))]};
+function getBossQuizData(){const questions=window.randomAllQuiz?.collectQuestions?.()||[];return {questions,_bossMixed:true};}
 const LANGS=["vi","zh-CN","zh-TW","ko","es","it","ne","my","fr","en","be"];
 const UI={
 vi:{eyebrow:"Biến ngữ pháp thành kỹ năng.",subtitle:"新完全マスター文法 · Bài 1–8",step1:"ステップ 01",chooseLanguage:"Chọn ngôn ngữ giải thích",languageNote:"Câu hỏi và lựa chọn luôn bằng tiếng Nhật.",language:"Ngôn ngữ",prepare:"Xem bảng ôn tập",savedProgress:"Tìm thấy phiên học đã lưu.",resume:"Tiếp tục",step2:"ステップ 02",reviewTitle:"Ôn tập ngữ pháp · Bài 6–8",reviewIntro:"Xem lại cấu trúc, cách dùng và sắc thái trước khi bắt đầu.",back:"Quay lại",startQuiz:"Bắt đầu bài kiểm tra",practice:"LUYỆN TẬP",pause:"Tạm dừng",restart:"Làm lại",fifty:"50/50",next:"Câu tiếp theo",quickReference:"TRA CỨU NHANH",referenceNote:"Bài 6–8 · cấu trúc trong các lựa chọn",paused:"Đã tạm dừng",pauseText:"Tiến độ đã được lưu trên thiết bị này.",continueQuiz:"Tiếp tục",home:"Trang chủ",finished:"HOÀN THÀNH",resultTitle:"Tổng kết buổi học",score:"Điểm",completed:"Câu đã làm",outOf:"trên 100",chapterResults:"Kết quả theo bài",reviewMistakes:"Nội dung cần ôn lại",missedQuestions:"Câu trả lời sai",retry:"Làm lại 100 câu",correct:"Chính xác!",incorrect:"Chưa chính xác",correctAnswer:"Đáp án đúng",fiftyDone:"Đã loại hai phương án sai.",allCorrect:"Tuyệt vời! Không có câu sai.",noMistakes:"Không có lỗi lặp lại đáng chú ý.",noMisses:"Không có câu sai.",reason:"Đây là cấu trúc phù hợp nhất với ngữ cảnh.",restartConfirm:"Xóa tiến độ hiện tại và bắt đầu lại?" },
@@ -130,17 +130,17 @@ const FEATURE_UI={
 };
 Object.keys(FEATURE_UI).forEach(lang=>Object.assign(UI[lang],FEATURE_UI[lang]));
 const MIXED_MODE_COPY={
-  fr:{randomMix:"Mix aléatoire",randomAll:"Mix aléatoire · toutes les matières",bossMix:"Boss · grammaire, vocabulaire et kanji",kanji:"Kanji",classic:"Révision classique",boss:"Boss",survival:"Survie",smartReview:"Révision intelligente",timeAttack:"Time Attack",vocabGame:"Mini-jeu de vocabulaire",randomChallenge:"Mix aléatoire · défi"},
-  en:{randomMix:"Random mix",randomAll:"Random mix · all subjects",bossMix:"Boss · all subjects",kanji:"Kanji",classic:"Classic review",boss:"Boss",survival:"Survival",smartReview:"Smart Review",timeAttack:"Time Attack",vocabGame:"Vocabulary mini-game",randomChallenge:"Random mix · challenge"},
-  vi:{randomMix:"Trộn ngẫu nhiên",randomAll:"Trộn ngẫu nhiên · tất cả môn",bossMix:"Boss · ngữ pháp, từ vựng và kanji",kanji:"Kanji",classic:"Ôn tập thường",boss:"Boss",survival:"Sinh tồn",smartReview:"Ôn tập thông minh",timeAttack:"Thử thách tính giờ",vocabGame:"Trò chơi từ vựng",randomChallenge:"Trộn ngẫu nhiên · thử thách"},
-  "zh-CN":{randomMix:"随机混合",randomAll:"随机混合 · 全部科目",bossMix:"Boss · 语法、词汇与汉字",kanji:"汉字",classic:"常规复习",boss:"Boss",survival:"生存模式",smartReview:"智能复习",timeAttack:"限时挑战",vocabGame:"词汇小游戏",randomChallenge:"随机混合 · 挑战"},
-  "zh-TW":{randomMix:"隨機混合",randomAll:"隨機混合 · 所有科目",bossMix:"Boss · 文法、詞彙與漢字",kanji:"漢字",classic:"一般複習",boss:"Boss",survival:"生存模式",smartReview:"智慧複習",timeAttack:"限時挑戰",vocabGame:"詞彙小遊戲",randomChallenge:"隨機混合 · 挑戰"},
-  ko:{randomMix:"랜덤 믹스",randomAll:"랜덤 믹스 · 모든 과목",bossMix:"Boss · 문법, 어휘 및 한자",kanji:"한자",classic:"일반 복습",boss:"Boss",survival:"생존 모드",smartReview:"스마트 복습",timeAttack:"시간 제한 도전",vocabGame:"어휘 미니 게임",randomChallenge:"랜덤 믹스 · 도전"},
-  es:{randomMix:"Mezcla aleatoria",randomAll:"Mezcla aleatoria · todas las materias",bossMix:"Boss · gramática, vocabulario y kanji",kanji:"Kanji",classic:"Repaso clásico",boss:"Boss",survival:"Supervivencia",smartReview:"Repaso inteligente",timeAttack:"Desafío contrarreloj",vocabGame:"Minijuego de vocabulario",randomChallenge:"Mezcla aleatoria · desafío"},
-  it:{randomMix:"Mix casuale",randomAll:"Mix casuale · tutte le materie",bossMix:"Boss · grammatica, lessico e kanji",kanji:"Kanji",classic:"Ripasso classico",boss:"Boss",survival:"Sopravvivenza",smartReview:"Ripasso intelligente",timeAttack:"Sfida a tempo",vocabGame:"Minigioco di vocaboli",randomChallenge:"Mix casuale · sfida"},
-  ne:{randomMix:"अनियमित मिश्रण",randomAll:"अनियमित मिश्रण · सबै विषय",bossMix:"Boss · व्याकरण, शब्दावली र कान्जी",kanji:"कान्जी",classic:"सामान्य पुनरावृत्ति",boss:"Boss",survival:"जीवित रहने मोड",smartReview:"स्मार्ट पुनरावृत्ति",timeAttack:"समयबद्ध चुनौती",vocabGame:"शब्दावलीको सानो खेल",randomChallenge:"अनियमित मिश्रण · चुनौती"},
-  my:{randomMix:"ကျပန်းရောစပ်",randomAll:"ကျပန်းရောစပ် · ဘာသာရပ်အားလုံး",bossMix:"Boss · သဒ္ဒါ၊ ဝေါဟာရနှင့် ခန်းဂျီ",kanji:"ခန်းဂျီ",classic:"ပုံမှန်ပြန်လည်လေ့ကျင့်",boss:"Boss",survival:"ရှင်သန်မှုမုဒ်",smartReview:"စမတ်ပြန်လည်လေ့ကျင့်",timeAttack:"အချိန်ကန့်သတ်စိန်ခေါ်မှု",vocabGame:"ဝေါဟာရဂိမ်းအသေးစား",randomChallenge:"ကျပန်းရောစပ် · စိန်ခေါ်မှု"},
-  be:{randomMix:"Выпадковая сумесь",randomAll:"Выпадковая сумесь · усе прадметы",bossMix:"Boss · граматыка, лексіка і кандзі",kanji:"Кандзі",classic:"Звычайнае паўтарэнне",boss:"Boss",survival:"Рэжым выжывання",smartReview:"Разумнае паўтарэнне",timeAttack:"Заданне на час",vocabGame:"Міні-гульня са словамі",randomChallenge:"Выпадковая сумесь · выклік"}
+  fr:{randomMix:"Mix aléatoire",randomAll:"Mix aléatoire · toutes les matières",bossMix:"Boss · mélange des cinq matières",kanji:"Kanji",classic:"Révision classique",boss:"Boss",survival:"Survie",smartReview:"Révision intelligente",timeAttack:"Time Attack",vocabGame:"Mini-jeu de vocabulaire",randomChallenge:"Mix aléatoire · défi"},
+  en:{randomMix:"Random mix",randomAll:"Random mix · all subjects",bossMix:"Boss · all five subjects",kanji:"Kanji",classic:"Classic review",boss:"Boss",survival:"Survival",smartReview:"Smart Review",timeAttack:"Time Attack",vocabGame:"Vocabulary mini-game",randomChallenge:"Random mix · challenge"},
+  vi:{randomMix:"Trộn ngẫu nhiên",randomAll:"Trộn ngẫu nhiên · tất cả môn",bossMix:"Boss · cả năm môn học",kanji:"Kanji",classic:"Ôn tập thường",boss:"Boss",survival:"Sinh tồn",smartReview:"Ôn tập thông minh",timeAttack:"Thử thách tính giờ",vocabGame:"Trò chơi từ vựng",randomChallenge:"Trộn ngẫu nhiên · thử thách"},
+  "zh-CN":{randomMix:"随机混合",randomAll:"随机混合 · 全部科目",bossMix:"Boss · 五门科目混合",kanji:"汉字",classic:"常规复习",boss:"Boss",survival:"生存模式",smartReview:"智能复习",timeAttack:"限时挑战",vocabGame:"词汇小游戏",randomChallenge:"随机混合 · 挑战"},
+  "zh-TW":{randomMix:"隨機混合",randomAll:"隨機混合 · 所有科目",bossMix:"Boss · 五個科目混合",kanji:"漢字",classic:"一般複習",boss:"Boss",survival:"生存模式",smartReview:"智慧複習",timeAttack:"限時挑戰",vocabGame:"詞彙小遊戲",randomChallenge:"隨機混合 · 挑戰"},
+  ko:{randomMix:"랜덤 믹스",randomAll:"랜덤 믹스 · 모든 과목",bossMix:"Boss · 5개 과목 혼합",kanji:"한자",classic:"일반 복습",boss:"Boss",survival:"생존 모드",smartReview:"스마트 복습",timeAttack:"시간 제한 도전",vocabGame:"어휘 미니 게임",randomChallenge:"랜덤 믹스 · 도전"},
+  es:{randomMix:"Mezcla aleatoria",randomAll:"Mezcla aleatoria · todas las materias",bossMix:"Boss · mezcla de las cinco materias",kanji:"Kanji",classic:"Repaso clásico",boss:"Boss",survival:"Supervivencia",smartReview:"Repaso inteligente",timeAttack:"Desafío contrarreloj",vocabGame:"Minijuego de vocabulario",randomChallenge:"Mezcla aleatoria · desafío"},
+  it:{randomMix:"Mix casuale",randomAll:"Mix casuale · tutte le materie",bossMix:"Boss · mix di tutte e cinque le materie",kanji:"Kanji",classic:"Ripasso classico",boss:"Boss",survival:"Sopravvivenza",smartReview:"Ripasso intelligente",timeAttack:"Sfida a tempo",vocabGame:"Minigioco di vocaboli",randomChallenge:"Mix casuale · sfida"},
+  ne:{randomMix:"अनियमित मिश्रण",randomAll:"अनियमित मिश्रण · सबै विषय",bossMix:"Boss · पाँचै विषयको मिश्रण",kanji:"कान्जी",classic:"सामान्य पुनरावृत्ति",boss:"Boss",survival:"जीवित रहने मोड",smartReview:"स्मार्ट पुनरावृत्ति",timeAttack:"समयबद्ध चुनौती",vocabGame:"शब्दावलीको सानो खेल",randomChallenge:"अनियमित मिश्रण · चुनौती"},
+  my:{randomMix:"ကျပန်းရောစပ်",randomAll:"ကျပန်းရောစပ် · ဘာသာရပ်အားလုံး",bossMix:"Boss · ဘာသာရပ်ငါးခုလုံး ရောနှောထားသည်",kanji:"ခန်းဂျီ",classic:"ပုံမှန်ပြန်လည်လေ့ကျင့်",boss:"Boss",survival:"ရှင်သန်မှုမုဒ်",smartReview:"စမတ်ပြန်လည်လေ့ကျင့်",timeAttack:"အချိန်ကန့်သတ်စိန်ခေါ်မှု",vocabGame:"ဝေါဟာရဂိမ်းအသေးစား",randomChallenge:"ကျပန်းရောစပ် · စိန်ခေါ်မှု"},
+  be:{randomMix:"Выпадковая сумесь",randomAll:"Выпадковая сумесь · усе прадметы",bossMix:"Boss · сумесь усіх пяці прадметаў",kanji:"Кандзі",classic:"Звычайнае паўтарэнне",boss:"Boss",survival:"Рэжым выжывання",smartReview:"Разумнае паўтарэнне",timeAttack:"Заданне на час",vocabGame:"Міні-гульня са словамі",randomChallenge:"Выпадковая сумесь · выклік"}
 };
 function mixedModeCopy(key,locale){const language=locale||state.lang;return (MIXED_MODE_COPY[language]||MIXED_MODE_COPY.en)[key]||MIXED_MODE_COPY.en[key]||"";}
 function mixedModeLabel(mode,locale){const keys={classic:"classic",boss:"boss",survival:"survival",smart:"smartReview",timed:"timeAttack","vocab-game":"vocabGame","random-all":"randomChallenge"};return mixedModeCopy(keys[mode]||"classic",locale);}
@@ -814,7 +814,7 @@ function sessionQuizBank(session){
  if(String(session.subjectId||"").startsWith("theme-betsu-"))return {questions:Array.isArray(session.themeQuestionBank)?session.themeQuestionBank:[]};
  if(session.subjectId==="smart-review")return {questions:Array.isArray(session.smartQuestionBank)?session.smartQuestionBank:[]};
  if(session.subjectId==="boss-mix"&&Array.isArray(session.bossQuestionBank))return {questions:session.bossQuestionBank};
- if(session.subjectId==="boss-mix")return BOSS_QUIZ_DATA;
+ if(session.subjectId==="boss-mix")return getBossQuizData();
  if(session.subjectId==="vocabulary")return window.VOCABULARY_QUIZ_DATA||DATA;
  if(session.subjectId==="n3-grammar"&&Array.isArray(session.n3QuestionBank))return {questions:session.n3QuestionBank};
  if(session.subjectId==="kanji"&&Array.isArray(session.kanjiQuestionBank))return {questions:session.kanjiQuestionBank};
@@ -1437,7 +1437,7 @@ function startSession(mode="classic",customOrder=null,customSize=null){
   if(bank!==DATA&&!bank.questions.length){alert(t("questionBankError"));return;}
   const isVocabulary=bank===window.VOCABULARY_QUIZ_DATA;
   const isRandomAll=!!bank._randomAll;
-  const isBossMixed=mode==="boss"||bank===BOSS_QUIZ_DATA;
+  const isBossMixed=mode==="boss"||!!bank._bossMixed;
   const isSmartReview=mode==="smart";
   const previousVocabularyCategory=state.vocabularyCategory||window.ACTIVE_VOCABULARY_CATEGORY||"all";
   const vocabularyWeeks=({w1:[1],w2:[2],w3:[3],w12:[1,2],w23:[2,3],all:[1,2,3]})[previousVocabularyCategory]||[1,2,3];
