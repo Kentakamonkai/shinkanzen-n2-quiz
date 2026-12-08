@@ -3378,7 +3378,7 @@ async function assertThemeBetsuHistoryDetailsAndDelete(page, category) {
     }
     return {
       sessionId,
-      prompt: question.prompt,
+      prompt: question.kind === "blank" ? question.prompt.replace(/（[　\\s]*）/, question.choices[question.answer]) : question.prompt,
       correct: question.choices[question.answer],
       wrong: question.choices[wrong],
       subjectId: session.subjectId
