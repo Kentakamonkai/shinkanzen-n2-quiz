@@ -3762,3 +3762,68 @@ test("Theme-betsu grammar feedback uses the selected locale and keeps the gramma
     .toContainText(fixture.grammarName);
   await expect(page.locator("#theme-feedback")).not.toContainText(fixture.meaning);
 });
+
+
+test("N2 extra grammar sessions resume with the exact English translation after reload", async ({ page }) => {
+  await prepare(page);
+  const fixture = await page.evaluate(() => {
+    if (!window.setAppLanguage?.("en") || window.getAppLanguage() !== "en") {
+      throw new Error("Could not set the application language to English");
+    }
+    const bank = window.GRAMMAR_QUIZ_DATA?.questions || [];
+    const index = bank.findIndex(question =>
+      String(question.id || "").startsWith("n2-extra-") &&
+      typeof question.translations?.en === "string" && question.translations.en.trim() &&
+      Array.isArray(question.choices) && question.choices.length > 1 &&
+      Number.isInteger(question.answer) &&
+      typeof window.localizedTranslation === "function"
+    );
+    if (index < 0) throw new Error("No real N2 extra question with an English translation is available");
+    const question = bank[index];
+    const translation = window.localizedTranslation(question);
+    if (translation !== question.translations.en) {
+      throw new Error("The N2 extra translation resolver did not return the English text for the active locale");
+    }
+    const sessionId = "audit-n2-extra-resume-english-translation";
+    localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify([{
+      sessionId,
+      subjectId: "grammar-n2",
+      subjectLabel: "文法N2",
+      createdAt: "2026-12-08T10:00:00.000Z",
+      updatedAt: "2026-12-08T10:01:00.000Z",
+      completed: false,
+      paused: false,
+      mode: "classic",
+      modeLabel: "Classic",
+      order: [index],
+      index: 0,
+      answers: {},
+      fifties: 0,
+      usedFifty: {}
+    }]));
+    return {
+      sessionId,
+      id: String(question.id),
+      prompt: question.prompt,
+      translation,
+      wrong: (question.answer + 1) % question.choices.length
+    };
+  });
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await expect.poll(() => page.evaluate(() => window.getAppLanguage())).toBe("en");
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).toHaveAttribute("data-question-id", fixture.id);
+  await expect(page.locator("#question-prompt")).toContainText(fixture.prompt);
+  await page.locator("#options button").nth(fixture.wrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.translation);
+  await expect(page.locator("#feedback .feedback-translation")).not.toContainText("Traduction indisponible");
+});
