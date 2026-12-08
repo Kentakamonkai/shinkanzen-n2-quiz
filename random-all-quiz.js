@@ -98,7 +98,7 @@
     const uniqueKanji=[...new Map(kanji.filter(row=>row.word&&row.reading).map(row=>[row.word+"|"+row.reading,row])).values()];
     uniqueKanji.forEach((row,i)=>{
       const options=choicesWithAnswer(String(row.reading),uniqueKanji.map(x=>x.reading),"kanji-study");
-      if(options)add({id:"mix-kanji-study-"+i,prompt:"「"+String(row.word)+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",_randomSubject:"漢字",_randomChapter:row.step||null,_randomNumber:row.number||null,hint:"漢字"});
+      if(options)add({id:"mix-kanji-study-"+i,prompt:"「"+String(row.word)+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",_randomSubject:"漢字",_randomChapter:row.step||null,_randomNumber:row.number||null,example:row.example||"",term:row.word,word:row.word,kanji:row.kanji||row.word,reading:row.reading,hint:"漢字"});
     });
     return out;
   }
