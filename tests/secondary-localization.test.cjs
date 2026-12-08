@@ -119,5 +119,5 @@ test("secondary localization assets have refreshed cache versions", () => {
   for (const file of ["pwa.js", "music-challenges.js"]) {
     assert.ok(html.includes(file + "?v=20261205-secondary-i18n1"), file + " cache version");
   }
-  assert.ok(html.includes("study-companion.js?v=20261207-hide-during-exercise1"), "study-companion.js cache version");
+  assert.ok(html.includes("study-companion.js?v=20261208-language-fix1"), "study-companion.js cache version");
 });
