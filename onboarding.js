@@ -791,7 +791,7 @@ function showGameExplanation(mode){
   };
 }
 document.addEventListener("click",event=>{
- const game=event.target.closest(".game-card[data-mode],.mode-card[data-mode]");
+ const game=event.target.closest(".mode-card[data-mode]");
  if(game){event.preventDefault();event.stopImmediatePropagation();showGameExplanation(game.dataset.mode);}
 },true);
 function updateExamCountdown(){
