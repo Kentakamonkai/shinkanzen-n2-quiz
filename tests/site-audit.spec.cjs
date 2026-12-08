@@ -2543,7 +2543,7 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
   await openTrainingModes(page);
   await page.evaluate(() => startSelectedMode("timed"));
   await expect(page.locator("#screen-timed-select")).toHaveClass(/active/);
-  await page.locator('[data-time-attack-subject="grammar-n2"]').click();
+  await page.locator('[data-time-attack-subject="文法N2"]').click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect.poll(() => page.locator("#question-count").textContent()).toMatch(/\d+:\d{2}/);
 
