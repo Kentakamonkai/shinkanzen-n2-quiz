@@ -3823,3 +3823,79 @@ body[data-theme="night"] #admin-section-errors .admin-client-error.critical {
 body[data-theme="night"] #admin-section-errors .admin-monitor-empty {
   border-style: dashed !important;
 }
+
+
+/* NIGHT THEME AUDIT 3 — complete dynamic surfaces on stats, mistakes and sessions.
+   Some late-rendered cards use component-specific classes or inline light backgrounds.
+   These structural selectors deliberately cover the whole screen, not just known cards. */
+body[data-theme="night"] #screen-progress :is(
+  article, details, .progress-chart-panel, .progress-chart-heading,
+  .subject-stat-list > *, .mode-stat-list > *,
+  [class*="progress-panel"], [class*="progress-stat"], [class*="stat-card"],
+  [class*="chart-panel"], [class*="chart-card"], [class*="session-stat"],
+  [class*="subject-stat"], [class*="mode-stat"]
+) {
+  background-color: #17263d !important;
+  color: #eaf1ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-mistakes :is(
+  article, details, .mistake-notebook-overview, .mistake-notebook-toolbar,
+  .mistake-notebook-search-wrap, .mistake-notebook-filters,
+  .mistake-notebook-list > *, [class*="mistake-card"], [class*="mistake-row"],
+  [class*="mistake-item"], [class*="notebook-card"], [class*="notebook-item"],
+  [class*="error-card"], [class*="error-item"]
+) {
+  background-color: #17263d !important;
+  color: #eaf1ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-sessions :is(
+  article, details, #sessions-list > *, .save-list > *,
+  [class*="session-card"], [class*="session-item"], [class*="session-detail"],
+  [class*="session-summary"], [class*="session-progress"], [class*="session-result"],
+  [class*="session-error"], [class*="save-session"], [class*="save-error"]
+) {
+  background-color: #17263d !important;
+  color: #eaf1ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] :is(#screen-progress,#screen-mistakes,#screen-sessions) :is(
+  input,select,textarea
+) {
+  background-color: #101c2e !important;
+  color: #edf2ff !important;
+  border-color: #405779 !important;
+}
+body[data-theme="night"] :is(#screen-progress,#screen-mistakes,#screen-sessions) :is(
+  input,textarea
+)::placeholder {
+  color: #91a2bc !important;
+}
+body[data-theme="night"] :is(#screen-progress,#screen-mistakes,#screen-sessions) :is(
+  button,[role="button"]
+) {
+  color: #e6efff;
+}
+body[data-theme="night"] :is(#screen-progress,#screen-mistakes,#screen-sessions) :is(
+  h1,h2,h3,h4,strong,b,label
+) {
+  color: #edf3ff;
+}
+body[data-theme="night"] :is(#screen-progress,#screen-mistakes,#screen-sessions) :is(
+  p,small,.muted,[class*="description"],[class*="subtitle"],[class*="meta"]
+) {
+  color: #aebdd4;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-filters button,
+body[data-theme="night"] #screen-sessions .save-actions button,
+body[data-theme="night"] #screen-progress button {
+  background-color: #263954 !important;
+  color: #e6efff !important;
+  border-color: #405779 !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-filters button.active {
+  background: linear-gradient(135deg,#315f91,#24466e) !important;
+  color: #fff !important;
+  border-color: #6c9bd0 !important;
+}
