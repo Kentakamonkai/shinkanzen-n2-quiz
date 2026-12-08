@@ -4103,3 +4103,173 @@ body[data-theme="night"] #screen-n3-quiz .n3-feedback-section{
 body[data-theme="night"] #screen-n3-quiz .n3-feedback-section strong{
   color:#b9cbe5!important;
 }
+
+
+/* NIGHT THEME AUDIT 4 — quiz answer cards, saved-session nested cards and
+   late-added study surfaces. Keep this block last so component defaults cannot
+   reintroduce pale surfaces or low-contrast inherited text. */
+body[data-theme="night"] #screen-quiz :is(.question-card,.grammar-card,.question-panel) {
+  background: linear-gradient(150deg,#17263d,#111e32) !important;
+  color: #edf3ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-quiz .option-btn {
+  background: #142238 !important;
+  border-color: #405779 !important;
+  color: #e5edfc !important;
+}
+body[data-theme="night"] #screen-quiz .option-btn:hover:not(:disabled) {
+  background: #1c304b !important;
+  border-color: #6b91bd !important;
+}
+body[data-theme="night"] #screen-quiz .option-btn.correct,
+body[data-theme="night"] #screen-quiz .option-btn.is-correct {
+  background: #18372f !important;
+  border-color: #4e9b7e !important;
+  color: #e4fff3 !important;
+}
+body[data-theme="night"] #screen-quiz .option-btn.incorrect,
+body[data-theme="night"] #screen-quiz .option-btn.is-wrong {
+  background: #3a252c !important;
+  border-color: #b56a78 !important;
+  color: #ffe9ed !important;
+}
+body[data-theme="night"] #screen-quiz .option-btn.revealed-answer {
+  background: #4a3b20 !important;
+  border-color: #c59b4d !important;
+  color: #fff0c7 !important;
+}
+body[data-theme="night"] #screen-quiz :is(.answer-compare,.answer-chip) {
+  background: #142238 !important;
+  color: #e5edfc !important;
+  border-color: #405779 !important;
+}
+body[data-theme="night"] #screen-quiz .answer-chip-correct {
+  background: #18372f !important;
+  border-color: #39765e !important;
+}
+body[data-theme="night"] #screen-quiz .answer-chip-user {
+  background: #38262d !important;
+  border-color: #80505d !important;
+}
+body[data-theme="night"] #screen-quiz .answer-chip :is(small,strong,b,span),
+body[data-theme="night"] #screen-quiz .answer-compare :is(small,strong,b,span) {
+  color: inherit !important;
+}
+body[data-theme="night"] #screen-quiz :is(.feedback-explanation,.feedback-review-location,.feedback-grammar) {
+  color: #e5edfc !important;
+}
+body[data-theme="night"] #screen-quiz .feedback-explanation :is(b,strong,p,span) {
+  color: inherit !important;
+}
+
+/* Saved sessions: nested category statistics and open accordion headers were
+   still using their light-theme backgrounds inside an otherwise dark card. */
+body[data-theme="night"] #screen-sessions :is(
+  .sessions-category-summary,.sessions-category-card,.sessions-category-subgroup,
+  .sessions-flat-item,.sessions-flat-list,.saved-session,.mode-stat-category,
+  .mode-stat-accordion,.progress-stat-line,.progress-stat-line.nested
+) {
+  background: #17263d !important;
+  color: #eaf1ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-sessions :is(
+  .sessions-category-card[open]>summary,.sessions-category-subgroup,
+  .mode-stat-category[open]>summary,.mode-stat-accordion[open]>summary,
+  .sessions-flat-item>summary,.saved-session>summary
+) {
+  background: #1b2d46 !important;
+  color: #edf3ff !important;
+  border-color: #405779 !important;
+}
+body[data-theme="night"] #screen-sessions :is(
+  .sessions-category-subgroup h3,.sessions-category-subgroup h4,
+  .sessions-category-subgroup strong,.sessions-category-card strong,
+  .sessions-flat-item strong,.saved-session strong
+) { color: #edf3ff !important; }
+body[data-theme="night"] #screen-sessions :is(
+  .sessions-category-subgroup p,.sessions-category-subgroup small,
+  .sessions-category-card p,.sessions-category-card small,
+  .sessions-flat-item p,.sessions-flat-item small,
+  .sessions-category-total
+) { color: #b9c8df !important; }
+body[data-theme="night"] #screen-sessions :is(
+  .sessions-category-subgroup .subject-stat-track,.sessions-category-subgroup .subject-stat-track i
+) { border-color: #405779 !important; }
+
+/* N3 selection, active question and results must use the same night palette,
+   not only the answer-feedback component. */
+body[data-theme="night"] #screen-n3-quiz :is(
+  .n3-question-card,.n3-result-panel,.n3-chapter-card,.n3-selection-footer,
+  .n3-supplement-card
+) {
+  background: linear-gradient(150deg,#17263d,#111e32) !important;
+  color: #eaf1ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-n3-quiz .n3-chapter-card.selected,
+body[data-theme="night"] #screen-n3-quiz .n3-supplement-card.selected {
+  background: linear-gradient(145deg,#263954,#1b2d46) !important;
+  border-color: #8d79b8 !important;
+}
+body[data-theme="night"] #screen-n3-quiz :is(
+  .n3-question-card,.n3-result-panel,.n3-chapter-card,.n3-selection-footer
+) :is(h1,h2,h3,h4,strong,b,label) { color: #edf3ff !important; }
+body[data-theme="night"] #screen-n3-quiz :is(
+  .n3-question-card,.n3-result-panel,.n3-chapter-card,.n3-selection-footer
+) :is(p,small,span,.muted) { color: #b9c8df; }
+
+/* Other frequently visited screens: remove hard-coded white cards and make
+   secondary copy readable without recolouring media or decorative artwork. */
+body[data-theme="night"] :is(
+  #screen-dashboard,#screen-settings,#screen-progress,#screen-mistakes,
+  #screen-result,#screen-feedback,#screen-kanji,#screen-vocabulary,
+  #screen-theme,#screen-n3,#screen-n2
+) :is(
+  .dashboard-main-card,.settings-card,.mode-card,.progress-panel,
+  .progress-stats article,.progress-kpis article,.progress-chart-panel,
+  .subject-stat-card,.daily-mission-card,.profile-card,.player-summary-card,
+  .mistake-notebook-card,.mistake-notebook-form,.mistake-notebook-example,
+  .kanji-range-option,.n3-result-panel,.grammar-card
+) {
+  background-color: #17263d !important;
+  color: #eaf1ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] :is(
+  #screen-dashboard,#screen-settings,#screen-progress,#screen-mistakes,
+  #screen-result,#screen-feedback,#screen-kanji,#screen-vocabulary,
+  #screen-theme,#screen-n3,#screen-n2
+) :is(
+  .dashboard-main-card,.settings-card,.mode-card,.progress-panel,
+  .progress-stats article,.progress-kpis article,.progress-chart-panel,
+  .subject-stat-card,.daily-mission-card,.profile-card,.player-summary-card,
+  .mistake-notebook-card,.mistake-notebook-form,.mistake-notebook-example,
+  .kanji-range-option,.grammar-card
+) :is(h1,h2,h3,h4,strong,b,label) { color: #edf3ff !important; }
+body[data-theme="night"] :is(
+  #screen-dashboard,#screen-settings,#screen-progress,#screen-mistakes,
+  #screen-result,#screen-feedback,#screen-kanji,#screen-vocabulary,
+  #screen-theme,#screen-n3,#screen-n2
+) :is(
+  .dashboard-main-card,.settings-card,.mode-card,.progress-panel,
+  .progress-stats article,.progress-kpis article,.progress-chart-panel,
+  .subject-stat-card,.daily-mission-card,.profile-card,.player-summary-card,
+  .mistake-notebook-card,.mistake-notebook-form,.mistake-notebook-example,
+  .kanji-range-option,.grammar-card
+) :is(p,small,.muted,[class*="description"],[class*="subtitle"]) { color: #b9c8df !important; }
+body[data-theme="night"] :is(
+  #screen-dashboard,#screen-settings,#screen-progress,#screen-mistakes,
+  #screen-result,#screen-feedback,#screen-kanji,#screen-vocabulary,
+  #screen-theme,#screen-n3,#screen-n2
+) :is(input,select,textarea) {
+  background: #101c2e !important;
+  color: #edf2ff !important;
+  border-color: #405779 !important;
+}
+body[data-theme="night"] :is(
+  #screen-dashboard,#screen-settings,#screen-progress,#screen-mistakes,
+  #screen-result,#screen-feedback,#screen-kanji,#screen-vocabulary,
+  #screen-theme,#screen-n3,#screen-n2
+) :is(input,textarea)::placeholder { color: #91a2bc !important; }
