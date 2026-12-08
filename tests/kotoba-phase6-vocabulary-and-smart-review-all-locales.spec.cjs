@@ -36,14 +36,14 @@ test("real vocabulary feedback and missing-definition fallback stay localized in
     const bank = window.VOCABULARY_QUIZ_DATA?.questions || [];
     const vocabulary = window.PANDA_VOCAB || {};
     const aliases = term => String(term || "").split(/[／/｜]/).map(value => value.trim()).filter(Boolean);
-    const localizedEntry = bank.find(question => {
+    const localizedEntries = bank.filter(question => {
       const entry = aliases(question.term).map(alias => vocabulary[alias]).find(Boolean);
       return entry?.meaning && locales.every(locale =>
         typeof entry.meaning[locale] === "string" && entry.meaning[locale].trim()
       ) && Array.isArray(question.choices) && question.choices.length > 1 &&
         Number.isInteger(question.answer);
     });
-    if (!localizedEntry) throw new Error("A real vocabulary question with definitions in all 11 locales is required");
+    if (localizedEntries.length < 2) throw new Error("Two distinct real vocabulary questions with definitions in all 11 locales are required");
     const fallbackSource = bank.find(question =>
       Array.isArray(question.choices) && question.choices.length > 1 &&
       Number.isInteger(question.answer) && question.hint
@@ -55,29 +55,31 @@ test("real vocabulary feedback and missing-definition fallback stay localized in
       hint: "文脈に合う様子・状態",
       _sourceSubject: "vocabulary"
     };
-    return { localized: localizedEntry, fallback };
+    return { localized: localizedEntries.slice(0, 2), fallback };
   }, locales);
 
   for (const locale of locales) {
-    await page.evaluate(({ locale, question }) => {
+    await page.evaluate(({ locale, questions }) => {
       if (!window.setAppLanguage?.(locale) || window.getAppLanguage() !== locale) {
         throw new Error("Could not switch application locale to " + locale);
       }
-      window.VOCABULARY_QUIZ_DATA.questions = [question];
+      window.VOCABULARY_QUIZ_DATA.questions = questions;
       window.ACTIVE_QUIZ_DATA = window.VOCABULARY_QUIZ_DATA;
       window.ACTIVE_VOCABULARY_CATEGORY = "all";
-      window.startSession("classic", [0, 0], 2);
-    }, { locale, question: fixture.localized });
+      window.startSession("classic", [0, 1], 2);
+    }, { locale, questions: fixture.localized });
 
-    const expectedDefinition = await page.evaluate(question => window.localizedVocabularyDefinition(question), fixture.localized);
-    expect(expectedDefinition).toBeTruthy();
-    await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
-    await expect(page.locator("#question-prompt")).toHaveAttribute("data-question-id", String(fixture.localized.id));
-    await page.locator("#options button").nth(fixture.localized.answer).click();
-    await expect(page.locator("#feedback .feedback-translation")).toHaveText(expectedDefinition);
-    await page.locator("#next-btn").click();
-    await page.locator("#options button").nth((fixture.localized.answer + 1) % fixture.localized.choices.length).click();
-    await expect(page.locator("#feedback .feedback-translation")).toHaveText(expectedDefinition);
+    for (let index = 0; index < fixture.localized.length; index++) {
+      const question = fixture.localized[index];
+      const expectedDefinition = await page.evaluate(question => window.localizedVocabularyDefinition(question), question);
+      expect(expectedDefinition).toBeTruthy();
+      await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+      await expect(page.locator("#question-prompt")).toHaveAttribute("data-question-id", String(question.id));
+      const answerIndex = index === 0 ? question.answer : (question.answer + 1) % question.choices.length;
+      await page.locator("#options button").nth(answerIndex).click();
+      await expect(page.locator("#feedback .feedback-translation")).toHaveText(expectedDefinition);
+      if (index === 0) await page.locator("#next-btn").click();
+    }
 
     await page.evaluate(({ locale, question }) => {
       window.setAppLanguage(locale);
