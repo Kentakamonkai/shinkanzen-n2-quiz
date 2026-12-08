@@ -8333,7 +8333,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "kanji-step2-n87-8986e1fdbeb0be84",
+    "id": "kanji-step2-n87-cca1d83ec41b7cc6",
     "module": "漢字",
     "category": "漢字",
     "chapter": "step-2-51-100",
@@ -8350,7 +8350,7 @@
     "status": "draft",
     "provenance": {
       "sourceFile": "kanji-study-data-1-90.js",
-      "sourceId": "legacy-8986e1fdbeb0be84",
+      "sourceId": "legacy-cca1d83ec41b7cc6",
       "notes": "Imported from the legacy kanji study row; the row identity is content-derived, not array-position-derived."
     },
     "translations": {},
@@ -8362,7 +8362,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "kanji-step2-n87-22617b4023f3b5a5",
+    "id": "kanji-step2-n87-869c95b6e3bf5717",
     "module": "漢字",
     "category": "漢字",
     "chapter": "step-2-51-100",
@@ -8379,7 +8379,7 @@
     "status": "draft",
     "provenance": {
       "sourceFile": "kanji-study-data-1-90.js",
-      "sourceId": "legacy-22617b4023f3b5a5",
+      "sourceId": "legacy-869c95b6e3bf5717",
       "notes": "Imported from the legacy kanji study row; the row identity is content-derived, not array-position-derived."
     },
     "translations": {},
