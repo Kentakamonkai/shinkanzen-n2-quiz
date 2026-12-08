@@ -3717,7 +3717,7 @@ test("N3 answer feedback and question action are readable in night mode on mobil
     feedbackColor: getComputedStyle(document.querySelector("#n3-question-feedback")).color,
     nextPosition: getComputedStyle(document.querySelector("#n3-question-next")).position
   }));
-  expect(result.actionPosition).toBe("static");
+  expect(result.actionPosition).toBe("sticky");
   expect(result.actionBackgroundImage).toBe("none");
   expect(result.nextPosition).toBe("static");
   expect(["rgb(237, 243, 255)", "rgb(224, 248, 235)", "rgb(255, 232, 237)"]).toContain(result.feedbackColor);
