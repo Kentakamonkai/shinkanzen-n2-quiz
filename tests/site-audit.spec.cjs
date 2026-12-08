@@ -945,7 +945,7 @@ test("player nickname and avatar survive settings changes and a full reload", as
 test("automatic update manager is loaded and checks the published page without cache", async ({ page }) => {
   const updateChecks = [];
   page.on("request", request => {
-    if (request.url().includes("__app_update_check=")) updateChecks.push(request);
+    if (request.url().includes("_update_probe=")) updateChecks.push(request);
   });
   await prepare(page);
   await expect.poll(() => updateChecks.length).toBeGreaterThan(0);
@@ -956,7 +956,7 @@ test("automatic update manager is loaded and checks the published page without c
   }));
   expect(audit.scriptLoaded).toBe(true);
   expect(audit.updateNoticeInitiallyHidden).toBe(true);
-  expect(updateChecks[0].url()).toContain("index.html?__app_update_check=");
+  expect(updateChecks[0].url()).toContain("index.html?_update_probe=");
   expect(updateChecks[0].headers()["cache-control"]).toContain("no-cache");
 });
 
