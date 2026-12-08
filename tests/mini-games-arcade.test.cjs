@@ -1,0 +1,47 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.join(__dirname, "..");
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
+
+test("Mini-jeux dashboard uses the new arcade cards and accessible launch dialog", () => {
+  assert.match(html, /class="game-zone arcade-zone"/);
+  assert.match(html, /class="game-grid arcade-grid"/);
+  for (const mode of ["boss", "survival", "smart", "timed"]) {
+    assert.match(html, new RegExp('class="game-card arcade-card[^"]*" data-mode="' + mode + '"'));
+  }
+  assert.match(html, /id="mini-game-dialog" class="arcade-dialog-backdrop" hidden/);
+  assert.match(html, /role="dialog" aria-modal="true"/);
+  assert.match(html, /id="mini-game-dialog-start"/);
+});
+
+test("Mini-jeux cards open a localized confirmation dialog before launching", () => {
+  assert.match(app, /const MINI_GAME_DIALOG_COPY=/);
+  for (const language of ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"]) {
+    assert.match(app, new RegExp(language.replace("-", "\\-") + ":\\{start:"));
+  }
+  assert.match(app, /openMiniGameDialog\(button\.dataset\.mode\)/);
+  assert.match(app, /startSelectedMode\(mode\)/);
+  assert.match(app, /event\.key==="Escape"[^\n]*closeMiniGameDialog/);
+  assert.match(app, /mode!=="smart"\|\|smartUnlocked\(\)/);
+});
+
+test("Time Attack keeps all five subject choices in the refreshed selection screen", () => {
+  for (const subject of ["all", "文法N2", "文法N3", "テーマ別", "語彙", "漢字"]) {
+    assert.ok(html.includes('data-time-attack-subject="' + subject + '"'), "missing subject " + subject);
+  }
+  assert.match(app, /startTimeAttackForSubject\(button\.dataset\.timeAttackSubject\)/);
+});
+
+test("Arcade redesign has responsive metallic blue styling and a refreshed PWA cache", () => {
+  assert.match(css, /\.game-zone\.arcade-zone/);
+  assert.match(css, /\.arcade-dialog-backdrop/);
+  assert.match(css, /@media\(max-width:650px\)/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.match(worker, /akamonkai-study-pwa-v32/);
+});
