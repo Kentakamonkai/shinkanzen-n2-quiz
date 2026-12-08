@@ -3889,3 +3889,58 @@ test("N3 answer feedback and question action are readable in night mode on mobil
   expect(["rgb(237, 243, 255)", "rgb(224, 248, 235)", "rgb(255, 232, 237)"]).toContain(result.feedbackColor);
   await page.screenshot({ path: "artifacts/site-audit/quiz-n3-feedback-mobile-night.png", fullPage: true, animations: "disabled" });
 });
+
+
+test("saved-session nested cards and accordions stay dark and readable in night mode", async ({ page }) => {
+  await prepare(page);
+  const fixture = await page.evaluate(() => {
+    const bank = window.GRAMMAR_QUIZ_DATA?.questions || [];
+    const index = bank.findIndex(question =>
+      Array.isArray(question.choices) && question.choices.length > 1 &&
+      Number.isInteger(question.answer)
+    );
+    if (index < 0) throw new Error("No real grammar question is available for the saved-session visual fixture");
+    const sessionId = "audit-night-saved-session-visual";
+    localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify([{
+      sessionId,
+      subjectId: "grammar-n2",
+      subjectLabel: "文法N2",
+      createdAt: "2026-12-08T10:00:00.000Z",
+      updatedAt: "2026-12-08T10:01:00.000Z",
+      completed: false,
+      paused: false,
+      mode: "classic",
+      modeLabel: "Classic",
+      order: [index],
+      index: 0,
+      answers: {},
+      fifties: 0,
+      usedFifty: {}
+    }]));
+    return { sessionId };
+  });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.evaluate(() => document.body.setAttribute("data-theme", "night"));
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  const result = await page.evaluate(() => {
+    const card = document.querySelector(".saved-session");
+    const subgroup = document.querySelector("#screen-sessions .sessions-category-subgroup");
+    const summary = card?.querySelector(":scope > summary");
+    const sample = el => el ? {
+      background: getComputedStyle(el).backgroundColor,
+      color: getComputedStyle(el).color,
+      border: getComputedStyle(el).borderTopColor
+    } : null;
+    return { card: sample(card), summary: sample(summary), subgroup: sample(subgroup) };
+  });
+  for (const [name, value] of Object.entries(result)) {
+    if (!value) continue;
+    expect(value.background, name + " must not retain a light surface").not.toMatch(/rgb\(\s*255,\s*255,\s*255\s*\)|rgb\(\s*250,\s*250,\s*250\s*\)/);
+    expect(value.color, name + " text must be light and readable").toBe("rgb(234, 241, 255)");
+  }
+  await page.screenshot({ path: "artifacts/site-audit/sessions-night-regression.png", fullPage: true, animations: "disabled" });
+});
