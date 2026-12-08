@@ -3944,3 +3944,71 @@ test("saved-session nested cards and accordions stay dark and readable in night 
   }
   await page.screenshot({ path: "artifacts/site-audit/sessions-night-regression.png", fullPage: true, animations: "disabled" });
 });
+
+
+test("final night-mode selection surfaces are dark and Theme-betsu chapter labels stay Japanese", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => document.body.setAttribute("data-theme", "night"));
+
+  const collective = await page.evaluate(() => {
+    const host = document.querySelector("#collective-subject-stats");
+    host.innerHTML = '<article class="collective-subject-item"><strong>文法N2</strong><span>80 %</span><small>8 / 10 réponses · 2 sessions</small><i><b style="width:80%"></b></i></article>';
+    const el = host.firstElementChild;
+    return { background: getComputedStyle(el).backgroundColor, text: getComputedStyle(el.querySelector("strong")).color };
+  });
+  expect(collective.background).not.toBe("rgb(255, 255, 255)");
+  expect(collective.text).toBe("rgb(237, 243, 255)");
+
+  await page.locator("#dashboard-theme-betsu").click();
+  await page.locator('[data-theme-cat="vocab"]').click();
+  await expect(page.locator("#theme-chapter-grid .theme-chapter-card").nth(1)).toContainText("第１課");
+  await expect(page.locator("#theme-chapter-grid .theme-chapter-card").nth(2)).toContainText("第２課");
+  const themeStyles = await page.locator("#theme-session-controls").evaluate(el => ({
+    background: getComputedStyle(el).backgroundColor,
+    text: getComputedStyle(el.querySelector("h2")).color,
+    sizeBackground: getComputedStyle(el.querySelector("[data-theme-size]")).backgroundColor
+  }));
+  expect(themeStyles.background).not.toBe("rgb(255, 255, 255)");
+  expect(themeStyles.text).toBe("rgb(237, 243, 255)");
+  expect(themeStyles.sizeBackground).not.toBe("rgb(255, 255, 255)");
+
+  await page.evaluate(() => {
+    const host = document.querySelector("#kanji-range-grid");
+    host.innerHTML = '<button class="kanji-range-option"><strong>Step 1</strong><small>11 mots</small><em>＋ Sélectionner</em></button>';
+    document.querySelector("#screen-theme-betsu").classList.remove("active");
+    document.querySelector("#screen-kanji-study").classList.add("active");
+  });
+  const kanjiStyles = await page.locator("#kanji-range-grid .kanji-range-option").evaluate(el => ({
+    background: getComputedStyle(el).backgroundColor,
+    text: getComputedStyle(el.querySelector("strong")).color
+  }));
+  expect(kanjiStyles.background).not.toBe("rgb(255, 255, 255)");
+  expect(kanjiStyles.text).toBe("rgb(237, 243, 255)");
+});
+
+
+test("N3 chapter selection and personal question-list headings keep readable night contrast", async ({ page }) => {
+  await prepare(page);
+  await page.evaluate(() => {
+    document.body.setAttribute("data-theme", "night");
+    document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+    document.querySelector("#screen-n3-world").classList.add("active");
+  });
+  const n3 = await page.locator("#screen-n3-world .n3-selection-heading h2").evaluate(el => getComputedStyle(el).color);
+  expect(n3).toBe("rgb(237, 243, 255)");
+  const n3Card = await page.locator("#screen-n3-world .n3-chapter-card").first().evaluate(el => ({
+    background: getComputedStyle(el).backgroundColor,
+    text: getComputedStyle(el.querySelector("strong")).color
+  }));
+  expect(n3Card.background).not.toBe("rgb(255, 255, 255)");
+  expect(n3Card.text).toBe("rgb(237, 243, 255)");
+
+  await page.evaluate(() => {
+    document.querySelector("#screen-n3-world").classList.remove("active");
+    document.querySelector("#screen-question-lists").classList.add("active");
+  });
+  const listHeading = await page.locator("#question-lists-title").evaluate(el => getComputedStyle(el).color);
+  expect(listHeading).toBe("rgb(237, 243, 255)");
+  const listPanel = await page.locator("#question-lists-workspace").evaluate(el => getComputedStyle(el).color);
+  expect(listPanel).toBe("rgb(237, 243, 255)");
+});

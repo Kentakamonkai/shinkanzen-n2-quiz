@@ -4273,3 +4273,120 @@ body[data-theme="night"] :is(
   #screen-result,#screen-feedback,#screen-kanji,#screen-vocabulary,
   #screen-theme,#screen-n3,#screen-n2
 ) :is(input,textarea)::placeholder { color: #91a2bc !important; }
+
+
+/* NIGHT THEME FINAL POLISH — collective revision cards and shared selection UI. */
+body[data-theme="night"] #screen-collective .collective-panel,
+body[data-theme="night"] #screen-collective .collective-panel-content,
+body[data-theme="night"] #screen-collective .collective-subject-item {
+  background: linear-gradient(150deg,#17263d,#111e32) !important;
+  color: #edf3ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-collective .collective-panel-heading,
+body[data-theme="night"] #screen-collective .collective-subject-item,
+body[data-theme="night"] #screen-collective .collective-subject-item :is(strong,span,small,b) { color: #edf3ff !important; }
+body[data-theme="night"] #screen-collective .collective-subject-item small { color: #b9c8df !important; }
+body[data-theme="night"] #screen-collective .collective-subject-item > i { background: #263954 !important; }
+body[data-theme="night"] #screen-collective .collective-subject-item > i b { background: linear-gradient(90deg,#6f9ed5,#e4c27b) !important; }
+
+/* Reuse the N2/N3 blue-and-gold selection language in Kanji and Theme-betsu. */
+body[data-theme="night"] #screen-kanji-study .kanji-panel,
+body[data-theme="night"] #screen-kanji-study .kanji-range-option,
+body[data-theme="night"] #screen-theme-betsu .theme-chapter-panel,
+body[data-theme="night"] #screen-theme-betsu .theme-chapter-group,
+body[data-theme="night"] #screen-theme-betsu .theme-chapter-card,
+body[data-theme="night"] #screen-theme-betsu #theme-session-controls,
+body[data-theme="night"] #screen-theme-betsu #theme-session-controls .n2-session-copy {
+  background: linear-gradient(150deg,#17263d,#111e32) !important;
+  color: #edf3ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-kanji-study .kanji-range-option :is(strong,small,em),
+body[data-theme="night"] #screen-kanji-study .kanji-panel :is(h2,h3,p,span,strong,small),
+body[data-theme="night"] #screen-theme-betsu .theme-chapter-panel :is(h2,h3,p,span,strong,small),
+body[data-theme="night"] #screen-theme-betsu .theme-chapter-card { color: #edf3ff !important; }
+body[data-theme="night"] #screen-kanji-study .kanji-range-option small,
+body[data-theme="night"] #screen-kanji-study .kanji-panel p,
+body[data-theme="night"] #screen-theme-betsu #theme-session-controls p { color: #b9c8df !important; }
+body[data-theme="night"] #screen-kanji-study .kanji-range-option.selected,
+body[data-theme="night"] #screen-theme-betsu .theme-chapter-card.selected {
+  background: linear-gradient(145deg,#263954,#1b2d46) !important;
+  border-color: #d2ad65 !important;
+  box-shadow: 0 0 0 2px rgba(210,173,101,.14),0 12px 26px rgba(0,0,0,.2) !important;
+}
+body[data-theme="night"] #screen-theme-betsu .theme-chapter-card:hover { background: #203650 !important; border-color: #d2ad65 !important; }
+body[data-theme="night"] #screen-theme-betsu #theme-session-controls .n2-size-options button {
+  background: #142238 !important; color: #e5edfc !important; border-color: #405779 !important;
+}
+body[data-theme="night"] #screen-theme-betsu #theme-session-controls .n2-size-options button.selected {
+  background: linear-gradient(135deg,#315f91,#24466e) !important; color: #fff !important; border-color: #d2ad65 !important;
+}
+body[data-theme="night"] #screen-theme-betsu #theme-session-controls .n2-selection-footer { color: #e5edfc !important; }
+body[data-theme="night"] #screen-theme-betsu #theme-session-controls .n2-start-btn,
+body[data-theme="night"] #screen-kanji-study .kanji-selection-footer .primary-btn {
+  background: linear-gradient(135deg,#315f91,#24466e) !important; color: #fff !important; border-color: #d2ad65 !important;
+}
+
+/* Prevent inherited light-theme ink from becoming black-on-black in selection screens. */
+body[data-theme="night"] :is(#screen-n2-world,#screen-n3-quiz,#screen-theme-betsu,#screen-kanji-study) :is(
+  .section-heading,h1,h2,h3,h4,.eyebrow,.n2-section-kicker,.n2-session-copy,
+  .n2-session-copy h2,.n2-session-copy p,.n2-selection-footer p,
+  .n2-selection-hint,.n2-world-heading,.n3-selection-heading
+) { color: #edf3ff !important; }
+body[data-theme="night"] :is(#screen-n2-world,#screen-n3-quiz,#screen-theme-betsu,#screen-kanji-study) :is(
+  .section-heading p,.n2-session-copy p,.n2-selection-hint,.n2-chapter-card small,
+  .n3-chapter-card small,.kanji-panel-heading p
+) { color: #b9c8df !important; }
+
+
+/* N3 world and personal question lists were separate selection screens. */
+body[data-theme="night"] #screen-n3-world :is(
+  .n3-world-hero,.n3-selection-heading,.n3-world-note,.n3-selection-footer
+) { color: #edf3ff !important; }
+body[data-theme="night"] #screen-n3-world :is(
+  .n3-world-hero h1,.n3-world-hero p,.n3-world-stats,.n3-selection-heading h2,
+  .n3-selection-heading p,.n3-selection-counter,.n3-selection-footer,
+  .n3-selection-footer p,.n3-world-note p
+) { color: #edf3ff !important; }
+body[data-theme="night"] #screen-n3-world .n3-chapter-card {
+  background: linear-gradient(150deg,#17263d,#111e32) !important;
+  color: #edf3ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-n3-world .n3-chapter-card small { color: #b9c8df !important; }
+body[data-theme="night"] #screen-n3-world .n3-chapter-card.selected {
+  background: linear-gradient(145deg,#263954,#1b2d46) !important;
+  border-color: #d2ad65 !important;
+}
+body[data-theme="night"] #screen-question-lists :is(
+  .section-heading,h1,h2,h3,h4,p,.question-lists-sidebar,
+  .question-lists-main,.question-lists-manager,.question-list-active-header,
+  .question-list-entries,.question-list-create-form label
+) { color: #edf3ff !important; }
+body[data-theme="night"] #screen-question-lists :is(
+  .question-lists-sidebar,.question-lists-main,.question-lists-manager,
+  .question-list-active-header,.question-list-entries,.question-list-create-form
+) {
+  background-color: #17263d !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-question-lists :is(
+  .muted,.section-heading p,.question-list-empty,.question-list-description,
+  .question-list-meta,.question-list-entry small
+) { color: #b9c8df !important; }
+body[data-theme="night"] #screen-question-lists input {
+  background: #101c2e !important;
+  color: #edf2ff !important;
+  border-color: #405779 !important;
+}
+body[data-theme="night"] #screen-question-lists input::placeholder { color: #91a2bc !important; }
+
+
+/* Final text-contrast sweep for the named selection copy and list workspace. */
+body[data-theme="night"] #screen-n2-world .n2-selection-heading p,
+body[data-theme="night"] #screen-n2-world .n2-world-lead,
+body[data-theme="night"] #screen-n2-world .n2-world-note p { color: #b9c8df !important; }
+body[data-theme="night"] #screen-question-lists .question-lists-workspace {
+  color: #edf3ff !important;
+}
