@@ -122,8 +122,9 @@ test("Smart Review feedback remains attached to the restored question in all 11 
       window.ACTIVE_QUIZ_DATA = window.GRAMMAR_QUIZ_DATA;
       window.startSession("smart", indices, 2);
       const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
-      const session = sessions.filter(item => item.subjectId === "smart-review" && item.mode === "smart").slice(-1)[0];
-      if (!session) throw new Error("Smart Review session was not saved");
+      const sessionId = state.sessionId;
+      const session = sessions.find(item => item.sessionId === sessionId && item.subjectId === "smart-review" && item.mode === "smart");
+      if (!session) throw new Error("The current Smart Review session was not saved");
       const bank = session.smartQuestionBank || [];
       const first = bank[session.order[session.index]];
       const second = bank[session.order[session.index + 1]];
