@@ -23,7 +23,7 @@ test("Mini-jeux dashboard uses the new arcade cards and accessible launch dialog
 test("Mini-jeux cards open a localized confirmation dialog before launching", () => {
   assert.match(app, /const MINI_GAME_DIALOG_COPY=/);
   for (const language of ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"]) {
-    assert.match(app, new RegExp(language.replace("-", "\\-") + ":\\{start:"));
+    assert.ok(app.includes(language + ":{start:") || app.includes('"' + language + '":{start:'), "missing localized copy for " + language);
   }
   assert.match(app, /openMiniGameDialog\(button\.dataset\.mode\)/);
   assert.match(app, /startSelectedMode\(mode\)/);
