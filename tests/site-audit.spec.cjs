@@ -4076,7 +4076,7 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
     smartBackground: getComputedStyle(el.querySelector(".arcade-smart")).backgroundColor,
     smartText: getComputedStyle(el.querySelector(".arcade-smart strong")).color
   }));
-  expect(arcade.columns.trim().split(/\\s+/)).toHaveLength(2);
+  expect(arcade.columns.trim().split(/\s+/)).toHaveLength(2);
   expect(arcade.smartBackground).not.toBe("rgb(255, 255, 255)");
   expect(arcade.smartText).not.toBe("rgb(255, 255, 255)");
 });
