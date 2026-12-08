@@ -4,6 +4,9 @@
   if (!bank || !Array.isArray(bank.questions)) return;
 
   const corrections = {
+    "n2-extra-06-171": {
+      choices: ["ばかりか", "はもとより", "に限って", "のみならず"]
+    },
     "n2-extra-04-094": {
       prompt: "この会社では、若い社員（　　　）、多くの人が新しい企画に参加している。",
       translations: {
@@ -59,6 +62,9 @@
     if (!question) {
       console.error("[N2 extra corrections] Missing question:", id);
       continue;
+    }
+    if (Array.isArray(correction.choices) && Array.isArray(question.choices)) {
+      question.choices = correction.choices.slice();
     }
     question.prompt = correction.prompt;
     question.translations = correction.translations;
