@@ -1,6 +1,19 @@
 const { test, expect } = require("@playwright/test");
 
 const locales = ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"];
+const fallbackByLocale = {
+  fr: "Définition non disponible pour cette entrée.",
+  en: "No definition is available for this entry.",
+  vi: "Chưa có định nghĩa cho mục từ này.",
+  "zh-CN": "暂未提供该词条的释义。",
+  "zh-TW": "尚未提供此詞條的釋義。",
+  ko: "이 항목의 뜻은 아직 제공되지 않습니다.",
+  es: "No hay una definición disponible para esta entrada.",
+  it: "La definizione di questa voce non è disponibile.",
+  ne: "यस प्रविष्टिको अर्थ उपलब्ध छैन।",
+  my: "ဤစကားလုံးအတွက် အဓိပ္ပာယ် မရရှိသေးပါ။",
+  be: "Тлумачэнне гэтага слова пакуль недаступнае."
+};
 
 async function prepare(page) {
   await page.addInitScript(() => {
@@ -73,12 +86,10 @@ test("real vocabulary feedback and missing-definition fallback stay localized in
       window.ACTIVE_VOCABULARY_CATEGORY = "all";
       window.startSession("classic", [0], 1);
     }, { locale, question: fixture.fallback });
-    const fallbackText = await page.evaluate(() => window.VOCAB_DEFINITION_FALLBACK[window.getAppLanguage()]);
-    expect(fallbackText).toBeTruthy();
     await page.locator("#options button").nth(fixture.fallback.answer).click();
-    await expect(page.locator("#feedback .feedback-translation")).toHaveText(fallbackText);
+    await expect(page.locator("#feedback .feedback-translation")).toHaveText(fallbackByLocale[locale]);
     if (locale !== "fr") {
-      await expect(page.locator("#feedback .feedback-translation")).not.toContainText("Définition non disponible");
+      await expect(page.locator("#feedback .feedback-translation")).not.toContainText(fallbackByLocale.fr);
     }
   }
 });
