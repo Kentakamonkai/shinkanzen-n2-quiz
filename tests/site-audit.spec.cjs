@@ -2448,7 +2448,7 @@ test("Time Attack restores the exact localized feedback for an answered question
   await card.locator("summary").click();
   await card.locator('[data-action="resume"]').click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
-  await expect(page.locator("#question-prompt")).toContainText(fixture.sentence);
+  await expect(page.locator("#question-prompt")).toContainText(fixture.prompt);
   await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.expected);
   await expect(page.locator("#question-count")).toContainText(/\d+:\d{2}/);
   await expect(page.locator("#next-btn")).toBeVisible();
