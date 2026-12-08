@@ -1,7 +1,7 @@
 # KOToba-01 — Audit de couverture de l'étape 6
 
 **Date :** 2026-12-08  
-**Base examinée :** `main`, commit `823db2ab25702de441ede45ff571df799c88a72c` (après PR #189 ; PR #171 et #186 hors périmètre KOToba-01)  
+**Base examinée :** `main`, commit `c4cab962c6b06350bd590f43005472b1ce004aef` (après PR #190 ; PR #171 et #186 hors périmètre KOToba-01)  
 **Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
 
 Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
@@ -31,7 +31,7 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 |---|---|---|---|
 | Session commune classique N2 (fixture générique) | **Vérifié** par le test des actions communes | **Vérifié** par le même test | **Vérifié** par le même test |
 | 文法N2 base | PR #169 ouvre le bilan d’une session construite depuis une question réelle de la banque et vérifie prompt, bonne et mauvaise réponse. | **Vérifié** — PR #133 | PR #169 vérifie la suppression de la session N2 base depuis l’historique commun. |
-| 文法N2 supplémentaire | **Vérifié** — PR #173 ouvre le bilan depuis une question réelle `n2-extra-*` après reload | **Non confirmé** — pas de reprise ciblée retrouvée | **Vérifié** — PR #173 vérifie la suppression après reload |
+| 文法N2 supplémentaire | **Vérifié** — PR #173 ouvre le bilan depuis une question réelle `n2-extra-*` après reload | **Vérifié** — PR #191 reprend une vraie question `n2-extra-*` après reload et compare le feedback à sa traduction localisée | **Vérifié** — PR #173 vérifie la suppression après reload |
 | 文法N3 autonome + pont commun | **Vérifié** — PR #150 ouvre le bilan depuis la liste commune après reload | **Vérifié** — PR #150 utilise le bouton commun `resume`, routé vers `N3Study.resumeSession()`, et vérifie la question restaurée | **Vérifié** — PR #150 vérifie la suppression de la copie commune et du record `shinkanzen-n3-study-v1` |
 | 語彙 / historique commun | PR #165 ouvre le bilan d’une session construite depuis une question réelle de la banque vocabulaire et vérifie prompt, bonne et mauvaise réponse. | **Vérifié** — PR #135 | PR #165 confirme la suppression de l’enregistrement vocabulaire commun après reload. |
 | 漢字 / historique dédié `kanji-study-sessions-v1` | **Vérifié** — PR #124 ouvre le bilan après reload | **Non applicable dans l'UI actuelle** — le bouton reprendre n'est volontairement pas rendu pour `subjectId === "kanji"` | **Vérifié** — PR #126 confirme que la suppression commune efface aussi l'enregistrement dédié |
@@ -127,3 +127,10 @@ L'étape 6 reste ouverte. Ces preuves techniques ne constituent pas une validati
 La PR #190 ajoute un test E2E qui prend une question N3 générée (`source: new`) et une question N3 manuelle (`source: manual`) issues de la banque chargée. Après sélection et réponse, le test compare la section « phrase » du feedback à la traduction française attachée à l'ID de chaque question. La couverture reste partielle : deux exemples représentatifs ne valident ni toutes les questions ni toutes les langues.
 
 L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôture KOToba-01.
+
+
+## Mise à jour — PR #191 (en cours)
+
+La PR #191 ajoute un test E2E de reprise d'une session `grammar-n2` dont l'ordre pointe sur une question réelle `n2-extra-*`. Après reload et reprise depuis l'historique commun, le test vérifie l'ID, le prompt, puis le feedback localisé après une réponse incorrecte. La case de reprise ne sera confirmée qu'après réussite de la CI et fusion.
+
+L'étape 6 reste ouverte ; les preuves techniques ne valident pas la qualité linguistique des traductions. L'étape 4 reste bloquante.
