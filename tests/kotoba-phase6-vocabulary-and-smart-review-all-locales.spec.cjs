@@ -34,7 +34,7 @@ test("real vocabulary feedback and missing-definition fallback stay localized in
   await prepare(page);
   const fixture = await page.evaluate(locales => {
     const bank = window.VOCABULARY_QUIZ_DATA?.questions || [];
-    const vocabulary = window.PANDA_VOCAB || {};
+    const vocabulary = typeof PANDA_VOCAB !== "undefined" ? PANDA_VOCAB : {};
     const aliases = term => String(term || "").split(/[／/｜]/).map(value => value.trim()).filter(Boolean);
     const localizedEntries = bank.filter(question => {
       const entry = aliases(question.term).map(alias => vocabulary[alias]).find(Boolean);
