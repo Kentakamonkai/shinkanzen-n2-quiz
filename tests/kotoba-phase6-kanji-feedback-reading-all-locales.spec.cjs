@@ -10,12 +10,13 @@ const reviewLabels = {
 
 test("kanji study feedback preserves the active word and reading in all 11 locales", async ({ page }) => {
   for (const locale of locales) {
-    await page.addInitScript(({ locale }) => {
-      localStorage.setItem("shinkanzenN2Language", locale);
-      localStorage.removeItem("kanji-study-progress-v1");
-    }, { locale });
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+    await page.evaluate(locale => {
+      localStorage.setItem("shinkanzenN2Language", locale);
+      localStorage.removeItem("kanji-study-progress-v1");
+      if (!window.setAppLanguage?.(locale) || window.getAppLanguage() !== locale) throw new Error("Could not switch kanji study locale to " + locale);
+    }, locale);
     await page.locator("#dashboard-kanji").click();
     await expect(page.locator("#screen-kanji-study")).toBeVisible();
 
