@@ -63,4 +63,4 @@ test("Time Attack restores the active N2 extra question and its own feedback in 
       await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
     }
   }
-}
+});
