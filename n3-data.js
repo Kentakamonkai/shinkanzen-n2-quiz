@@ -55,7 +55,7 @@ window.N3_QUIZ_DATA = (() => {
     "4": {title:"Chapitre 4 · ～とは違って",points:["～に対して","～反面","～一方で","～というより","～かわりに"],templates:[
       ["兄が外で遊ぶの（　）、弟は家で本を読む。",["に対して","反面","というより","かわりに"],0,"に対して oppose clairement deux personnes ou deux situations."],
       ["{{A}}は料理が得意なの（　）、{{B}}は料理が苦手だ。",["に対して","反面","一方で","というより"],0,"On met deux profils en contraste."],
-      ["この仕事は給料が高い（　）、休みが少ない。",["反面","に対して","というより","かわりに"],0,"反面 présente deux aspects opposés d’une même chose."],
+      ["この仕事は給料が高い（　）、休みが少ない。",["反面","に対して","というより","ついでに"],0,"反面 présente deux aspects opposés d’une même chose."],
       ["都会は便利な（　）、生活費が高い。",["反面","に対して","というより","ついでに"],0,"Un avantage est accompagné d’un inconvénient."],
       ["彼女は教師をする（　）、作家としても活動している。",["一方で","に対して","というより","くらいなら"],0,"一方で présente une autre facette ou une activité parallèle."],
       ["仕事を進める（　）、後輩の相談にも乗っている。",["一方で","反面","に対して","ほど"],0,"Deux actions ou facettes coexistent."],
