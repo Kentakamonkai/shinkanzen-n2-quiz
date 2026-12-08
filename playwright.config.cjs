@@ -2,7 +2,7 @@ const { defineConfig } = require("@playwright/test");
 
 module.exports = defineConfig({
   testDir: "./tests",
-  testMatch: "site-audit.spec.cjs",
+  testMatch: ["site-audit.spec.cjs", "kotoba-phase6-vocabulary-and-smart-review-all-locales.spec.cjs"],
   fullyParallel: false,
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : undefined,
