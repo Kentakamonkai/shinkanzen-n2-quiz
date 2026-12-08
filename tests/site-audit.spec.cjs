@@ -3507,3 +3507,88 @@ test("Survival and Time Attack history open their real question results and dele
     session.sessionId)).toBe(false);
   }
 });
+
+
+test("N2 extra grammar feedback resolves a real additional-bank question", async ({ page }) => {
+  await prepare(page);
+  const fixture = await page.evaluate(() => {
+    const bank = window.GRAMMAR_QUIZ_DATA?.questions || [];
+    const question = bank.find(item =>
+      String(item.id || "").startsWith("n2-extra-") &&
+      Array.isArray(item.choices) && item.choices.length > 1 &&
+      Number.isInteger(item.answer) && typeof window.localizedTranslation === "function" &&
+      Boolean(window.localizedTranslation(item))
+    );
+    if (!question) throw new Error("No real N2 extra question with a French translation is available");
+    const wrong = (question.answer + 1) % question.choices.length;
+    window.ACTIVE_QUIZ_DATA = { questions: [question] };
+    window.startSession("classic", [0], 1);
+    return {
+      id: String(question.id),
+      prompt: question.prompt,
+      expected: window.localizedTranslation(question),
+      wrong
+    };
+  });
+
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).toHaveAttribute("data-question-id", fixture.id);
+  await expect(page.locator("#question-prompt")).toContainText(fixture.prompt);
+  await page.locator("#options button").nth(fixture.wrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.expected);
+});
+
+test("Theme-betsu kanji session resumes from common history with its exact saved bank", async ({ page }) => {
+  await prepare(page);
+  const fixture = await page.evaluate(() => {
+    const sessionId = "audit-theme-kanji-resume-common-history";
+    const questions = [{
+      id: "audit-theme-kanji-resume-q1",
+      prompt: "漢字の読みを答えてください：景色",
+      choices: ["けしき", "けいしょく", "けしょく", "けいしき"],
+      answer: 0,
+      kind: "kanji",
+      kanji: "景色",
+      meaning: "",
+      ch: 2,
+      _sourceSubject: "theme-betsu-kanji"
+    }];
+    const ok = window.themeBetsuBridge.save({
+      sessionId,
+      createdAt: "2026-12-08T09:00:00.000Z",
+      updatedAt: "2026-12-08T09:01:00.000Z",
+      category: "kanji",
+      chapter: 2,
+      questions,
+      answers: {},
+      completed: false
+    });
+    const session = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]")
+      .find(item => item.sessionId === sessionId);
+    if (!ok || !session || session.subjectId !== "theme-betsu-kanji") {
+      throw new Error("Theme-betsu kanji session was not persisted in common history");
+    }
+    return { sessionId, questionId: questions[0].id, prompt: questions[0].prompt };
+  });
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).toHaveText(fixture.prompt);
+  await expect(page.locator("#options button")).toHaveCount(4);
+  const restored = await page.evaluate(() => ({
+    subjectId: state.subjectId,
+    questionId: window.ACTIVE_QUIZ_DATA.questions[state.order[state.index]].id,
+    answers: { ...state.answers }
+  }));
+  expect(restored.subjectId).toBe("theme-betsu-kanji");
+  expect(restored.questionId).toBe(fixture.questionId);
+  expect(restored.answers).toEqual({});
+});
