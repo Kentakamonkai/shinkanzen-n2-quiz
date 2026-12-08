@@ -70,7 +70,8 @@ test("real vocabulary feedback and missing-definition fallback stay localized in
     }, { locale, questions: fixture.localized });
 
     for (let index = 0; index < fixture.localized.length; index++) {
-      const question = fixture.localized[index];
+      const question = await page.evaluate(() => window.ACTIVE_QUIZ_DATA.questions[state.order[state.index]]);
+      expect(fixture.localized.some(item => String(item.id) === String(question.id))).toBe(true);
       const expectedDefinition = await page.evaluate(question => window.localizedVocabularyDefinition(question), question);
       expect(expectedDefinition).toBeTruthy();
       await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
