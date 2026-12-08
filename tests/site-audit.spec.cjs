@@ -2574,6 +2574,8 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
     return {
       sessionId: session.sessionId,
       subject: session.subjectId,
+      subjectLabel: session.subjectLabel,
+      selectedSubjects: [...new Set((session.randomAllQuestionBank || []).map(item => item._randomSubject))],
       mode: session.mode,
       order: session.order,
       index: session.index,
@@ -2583,7 +2585,9 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
       prompt: question?.prompt
     };
   });
-  expect(saved.subject).toBe("grammar-n2");
+  expect(saved.subject).toBe("random-all");
+  expect(saved.subjectLabel).toContain("文法N2");
+  expect(saved.selectedSubjects).toEqual(["文法N2"]);
   expect(saved.mode).toBe("timed");
   expect(saved.index).toBe(1);
   expect(saved.answers).toEqual({ "0": firstAnswer });
