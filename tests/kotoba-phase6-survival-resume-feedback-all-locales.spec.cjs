@@ -61,4 +61,4 @@ test("Survival restores the active N2 extra question and its own feedback in all
       await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
     }
   }
-}
+});
