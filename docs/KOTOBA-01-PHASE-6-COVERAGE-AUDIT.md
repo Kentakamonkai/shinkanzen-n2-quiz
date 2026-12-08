@@ -1,7 +1,7 @@
 # KOToba-01 — Audit de couverture de l'étape 6
 
-**Date :** 2026-12-06  
-**Base examinée :** `main`, commit `724b73399fd4cdf3621e103be043c13793be7187` (après PR #171 ; PR #171 hors périmètre KOToba-01)  
+**Date :** 2026-12-08  
+**Base examinée :** `main`, commit `788d71d643dca0f07642f1aaf8c3546b0382af5c` (après PR #173 ; PR #171 et #186 hors périmètre KOToba-01)  
 **Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
 
 Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
@@ -35,7 +35,9 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 | 文法N3 autonome + pont commun | **Vérifié** — PR #150 ouvre le bilan depuis la liste commune après reload | **Vérifié** — PR #150 utilise le bouton commun `resume`, routé vers `N3Study.resumeSession()`, et vérifie la question restaurée | **Vérifié** — PR #150 vérifie la suppression de la copie commune et du record `shinkanzen-n3-study-v1` |
 | 語彙 / historique commun | PR #165 ouvre le bilan d’une session construite depuis une question réelle de la banque vocabulaire et vérifie prompt, bonne et mauvaise réponse. | **Vérifié** — PR #135 | PR #165 confirme la suppression de l’enregistrement vocabulaire commun après reload. |
 | 漢字 / historique dédié `kanji-study-sessions-v1` | **Vérifié** — PR #124 ouvre le bilan après reload | **Non applicable dans l'UI actuelle** — le bouton reprendre n'est volontairement pas rendu pour `subjectId === "kanji"` | **Vérifié** — PR #126 confirme que la suppression commune efface aussi l'enregistrement dédié |
-| テーマ別 / pont commun | PR #166 ouvre le bilan d’une session テーマ別 vocabulaire sauvegardée par le pont et compare prompt, bonne et mauvaise réponse. | **Vérifié** — PR #123 et reprise commune | PR #166 vérifie la disparition de la session commune après suppression depuis l’historique. Le nettoyage du stockage autonome reste à contrôler séparément. |
+| テーマ別 grammaire / pont commun | **À vérifier** — test ciblé ajouté dans la PR KOToba-01 en cours : bilan après reload, prompt et réponses comparés à la question sauvegardée. | **Vérifié** — PR #123 et test de restauration du snapshot grammaire | **À vérifier** — test ciblé ajouté dans la PR KOToba-01 en cours : suppression depuis l’historique commun après reload. |
+| テーマ別 kanji / pont commun | **À vérifier** — test ciblé ajouté dans la PR KOToba-01 en cours : bilan après reload, prompt, lecture correcte et réponse incorrecte. | **Non applicable au parcours kanji autonome** ; pour le pont テーマ別, reprise commune non encore prouvée | **À vérifier** — test ciblé ajouté dans la PR KOToba-01 en cours : suppression depuis l’historique commun après reload. |
+| テーマ別 vocabulaire / pont commun | PR #166 ouvre le bilan d’une session vocabulaire sauvegardée par le pont et compare prompt, bonne et mauvaise réponse. | **Vérifié** — reprise commune couverte par PR #123 et tests ciblés | PR #166 vérifie la disparition de la session commune après suppression depuis l’historique. |
 | Random All | PR #167 ouvre le bilan d’une session mixte réelle, vérifie la bonne et la mauvaise réponse de la question source. | **Vérifié** — PR #160 et test de reprise du snapshot mixte | PR #167 vérifie la suppression de la session Random All depuis l’historique. |
 | Boss | PR #168 ouvre le bilan d’une session mixte issue de la banque Boss réelle et compare la bonne et la mauvaise réponse. | **Vérifié** — PR #137 et reprise du snapshot mixte | PR #168 vérifie la suppression de la session Boss depuis l’historique commun. |
 | Smart Review | PR #170 ouvre le bilan d’un snapshot Smart Review contenant une question réelle et compare prompt, bonne et mauvaise réponse. | **Vérifié** — PR #140/#142 | PR #170 vérifie la suppression du snapshot depuis l’historique commun. |
@@ -98,3 +100,12 @@ Ces PR ajoutent des preuves ciblées aux parcours concernés ; elles ne valident
 ## Mise à jour — PR #172 (en attente de CI)
 
 La PR #172 ajoute des tests Playwright ciblés pour le bilan et la suppression des sessions 文法N2 supplémentaire (`n2-extra-*`), Survival et Time Attack. Les tests utilisent des questions réelles de la banque N2 et vérifient le prompt, la bonne réponse et la réponse incorrecte dans le bilan. La suppression est contrôlée après rechargement. Les statuts de cette matrice ne seront considérés comme confirmés qu'après réussite des contrôles requis et fusion de la PR.
+
+
+## Mise à jour — PR KOToba-01 : historique テーマ別 grammaire et kanji (2026-12-08)
+
+Deux tests Playwright ciblés ont été ajoutés :
+- **テーマ別 grammaire :** création d'une session via `themeBetsuBridge.save()`, vérification de la persistance du snapshot, rechargement, ouverture du bilan depuis l'historique commun, comparaison du prompt, de la bonne réponse et de la réponse incorrecte, puis suppression et vérification de la disparition de la session.
+- **テーマ別 kanji :** même parcours, avec une question de lecture kanji et comparaison de la lecture attendue et de la lecture incorrecte.
+
+Ces tests couvrent les actions du pont テーマ別 et le stockage commun `shinkanzen-n2-quiz-sessions-v2`. Ils ne prétendent pas couvrir un stockage autonome supplémentaire : le code actuel du pont enregistre ces sessions dans l'historique commun et ne déclare pas de second magasin propre à テーマ別. Les statuts de la matrice ne passeront à « vérifié » qu'après réussite de la CI et fusion de la PR.
