@@ -4390,3 +4390,17 @@ body[data-theme="night"] #screen-n2-world .n2-world-note p { color: #b9c8df !imp
 body[data-theme="night"] #screen-question-lists .question-lists-workspace {
   color: #edf3ff !important;
 }
+
+
+/* Furigana in answer feedback: compact readings above kanji terms. */
+.answer-furigana {
+  ruby-position: over;
+  ruby-align: center;
+}
+.answer-furigana rt {
+  font-size: 0.58em;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--muted, currentColor);
+  letter-spacing: 0;
+}
