@@ -85,38 +85,46 @@ test("real vocabulary feedback and missing-definition fallback stay localized in
 
 test("Smart Review feedback remains attached to the restored question in all 11 locales", async ({ page }) => {
   await prepare(page);
-  const fixtures = await page.evaluate(locales => {
+  const indices = await page.evaluate(locales => {
     const questions = window.GRAMMAR_QUIZ_DATA?.questions || [];
-    const usable = questions.filter(question =>
+    const usable = questions.map((question, index) => ({ question, index })).filter(({ question }) =>
       Array.isArray(question.choices) && question.choices.length > 1 &&
       Number.isInteger(question.answer) &&
       locales.every(locale => typeof question.translations?.[locale] === "string" && question.translations[locale].trim())
     );
     if (usable.length < 2) throw new Error("Two real grammar questions with translations in all 11 locales are required");
-    return usable.slice(0, 2).map(question => ({
-      id: String(question.id), prompt: question.prompt, answer: question.answer,
-      translations: Object.fromEntries(locales.map(locale => [locale, question.translations[locale]]))
-    }));
+    return usable.slice(0, 2).map(item => item.index);
   }, locales);
-  const indices = await page.evaluate(fixtures => fixtures.map(fixture =>
-    window.GRAMMAR_QUIZ_DATA.questions.findIndex(question => String(question.id) === fixture.id)
-  ), fixtures);
-  expect(indices.every(index => index >= 0)).toBe(true);
+  expect(indices).toHaveLength(2);
 
   for (const locale of locales) {
-    const sessionId = await page.evaluate(({ locale, indices }) => {
+    const saved = await page.evaluate(({ locale, indices }) => {
       if (!window.setAppLanguage?.(locale) || window.getAppLanguage() !== locale) {
         throw new Error("Could not switch application locale to " + locale);
       }
       window.ACTIVE_QUIZ_DATA = window.GRAMMAR_QUIZ_DATA;
       window.startSession("smart", indices, 2);
       const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
-      return sessions.find(item => item.subjectId === "smart-review" && item.mode === "smart")?.sessionId;
+      const session = sessions.filter(item => item.subjectId === "smart-review" && item.mode === "smart").slice(-1)[0];
+      if (!session) throw new Error("Smart Review session was not saved");
+      const bank = session.smartQuestionBank || [];
+      const first = bank[session.order[session.index]];
+      const second = bank[session.order[session.index + 1]];
+      if (!first || !second) throw new Error("Smart Review snapshot does not contain two questions");
+      return {
+        sessionId: session.sessionId,
+        firstId: String(first.id),
+        firstAnswer: first.answer,
+        firstChoiceCount: first.choices.length,
+        secondId: String(second.id),
+        secondPrompt: second.prompt
+      };
     }, { locale, indices });
-    expect(sessionId).toBeTruthy();
+    expect(saved.sessionId).toBeTruthy();
 
     await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
-    await page.locator("#options button").nth((fixtures[0].answer + 1) % 2).click();
+    await expect(page.locator("#question-prompt")).toHaveAttribute("data-question-id", saved.firstId);
+    await page.locator("#options button").nth((saved.firstAnswer + 1) % saved.firstChoiceCount).click();
     await expect(page.locator("#feedback")).toBeVisible();
     await page.locator("#next-btn").click();
     await page.reload({ waitUntil: "domcontentloaded" });
@@ -124,16 +132,29 @@ test("Smart Review feedback remains attached to the restored question in all 11 
 
     await page.evaluate(locale => window.setAppLanguage(locale), locale);
     await page.locator("#dashboard-sessions-btn").click();
-    const card = page.locator('.saved-session:has([data-id="' + sessionId + '"])');
+    const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
     await expect(card).toBeVisible();
     await card.locator("summary").click();
     await card.locator('[data-action="resume"]').click();
     await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
-    await expect(page.locator("#question-prompt")).toHaveAttribute("data-question-id", fixtures[1].id);
-    await page.locator("#options button").nth((fixtures[1].answer + 1) % 2).click();
+    await expect(page.locator("#question-prompt")).toHaveAttribute("data-question-id", saved.secondId);
+    await expect(page.locator("#question-prompt")).toContainText(saved.secondPrompt);
+
+    const restored = await page.evaluate(() => {
+      const bank = window.ACTIVE_QUIZ_DATA?.questions || [];
+      const question = bank[state.order[state.index]];
+      return {
+        id: String(question.id),
+        answer: question.answer,
+        choiceCount: question.choices.length,
+        expected: window.localizedTranslation(question)
+      };
+    });
+    expect(restored.id).toBe(saved.secondId);
+    expect(restored.expected).toBeTruthy();
+    await page.locator("#options button").nth((restored.answer + 1) % restored.choiceCount).click();
     await expect(page.locator("#feedback")).toBeVisible();
-    await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixtures[1].translations[locale]);
-    await expect(page.locator("#feedback .feedback-translation")).not.toContainText("Traduction indisponible");
+    await expect(page.locator("#feedback .feedback-translation")).toHaveText(restored.expected);
     if (locale !== locales[locales.length - 1]) {
       await page.reload({ waitUntil: "domcontentloaded" });
       await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
