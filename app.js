@@ -685,6 +685,44 @@ function renderSmartReviewStatus(){
  if(status)status.textContent=ready?repeated.length+" "+copy.count:copy.status;
 }
 function renderTraining(){renderSmartReviewStatus();}
+
+const TIME_ATTACK_COPY={
+ fr:{all:"Toutes les matières",title:"Choisir les matières",lead:"Sélectionne une matière ou mélange-les toutes. 5 minutes · 10 questions tirées au hasard.",back:"Retour",unavailable:"Cette matière ne contient pas assez de questions pour lancer le Time Attack.",failed:"Impossible de charger les questions du Time Attack."},
+ en:{all:"All subjects",title:"Choose subjects",lead:"Choose one subject or mix them all. 5 minutes · 10 random questions.",back:"Back",unavailable:"There are not enough questions in this subject to start Time Attack.",failed:"Unable to load Time Attack questions."},
+ vi:{all:"Tất cả môn học",title:"Chọn môn học",lead:"Chọn một môn hoặc trộn tất cả. 5 phút · 10 câu hỏi ngẫu nhiên.",back:"Quay lại",unavailable:"Không đủ câu hỏi trong môn này để bắt đầu.",failed:"Không thể tải câu hỏi."},
+ "zh-CN":{all:"全部科目",title:"选择科目",lead:"选择一个科目或混合全部科目。5分钟 · 随机抽取10题。",back:"返回",unavailable:"该科目的题目不足，无法开始。",failed:"无法加载限时挑战题目。"},
+ "zh-TW":{all:"所有科目",title:"選擇科目",lead:"選擇一個科目或混合所有科目。5分鐘 · 隨機抽取10題。",back:"返回",unavailable:"此科目的題目不足，無法開始。",failed:"無法載入限時挑戰題目。"},
+ ko:{all:"모든 과목",title:"과목 선택",lead:"한 과목을 선택하거나 모든 과목을 섞으세요. 5분 · 무작위 10문항.",back:"뒤로",unavailable:"이 과목은 시작하기에 문제가 부족합니다.",failed:"문제를 불러올 수 없습니다."},
+ es:{all:"Todas las materias",title:"Elegir materias",lead:"Elige una materia o mézclalas todas. 5 minutos · 10 preguntas aleatorias.",back:"Volver",unavailable:"No hay suficientes preguntas en esta materia.",failed:"No se pudieron cargar las preguntas."},
+ it:{all:"Tutte le materie",title:"Scegli le materie",lead:"Scegli una materia o mescolale tutte. 5 minuti · 10 domande casuali.",back:"Indietro",unavailable:"Non ci sono abbastanza domande in questa materia.",failed:"Impossibile caricare le domande."},
+ ne:{all:"सबै विषय",title:"विषय छान्नुहोस्",lead:"एउटा विषय छान्नुहोस् वा सबै मिसाउनुहोस्। ५ मिनेट · १० अनियमित प्रश्न।",back:"फर्कनुहोस्",unavailable:"यस विषयमा पर्याप्त प्रश्न छैनन्।",failed:"प्रश्नहरू लोड गर्न सकिएन।"},
+ my:{all:"ဘာသာရပ်အားလုံး",title:"ဘာသာရပ်ရွေးပါ",lead:"ဘာသာရပ်တစ်ခု သို့မဟုတ် အားလုံးကို ရွေးပါ။ ၅ မိနစ် · ကျပန်းမေးခွန်း ၁၀ ခု။",back:"နောက်သို့",unavailable:"ဤဘာသာရပ်တွင် မေးခွန်းမလုံလောက်ပါ။",failed:"မေးခွန်းများကို မဖွင့်နိုင်ပါ။"},
+ be:{all:"Усе прадметы",title:"Выберы прадметы",lead:"Выберы адзін прадмет або змяшай усе. 5 хвілін · 10 выпадковых пытанняў.",back:"Назад",unavailable:"У гэтым прадмеце недастаткова пытанняў.",failed:"Не ўдалося загрузіць пытанні."}
+};
+function renderTimeAttackSubjectSelection(){
+ const copy=TIME_ATTACK_COPY[state.lang]||TIME_ATTACK_COPY.en;
+ const title=$("time-attack-title"),lead=$("time-attack-lead"),back=$("time-attack-back"),grid=$("time-attack-subject-grid");
+ if(title)title.textContent=copy.title;if(lead)lead.textContent=copy.lead;if(back)back.textContent=copy.back;
+ if(grid){grid.querySelector('[data-time-attack-subject="all"] strong').textContent=copy.all;}
+}
+function startTimeAttackForSubject(subject){
+ const copy=TIME_ATTACK_COPY[state.lang]||TIME_ATTACK_COPY.en;
+ const all=window.randomAllQuiz?.collectQuestions?.();
+ if(!Array.isArray(all)||!all.length){alert(copy.failed);return;}
+ const selectedPool=subject==="all"?all:all.filter(question=>question._randomSubject===subject);
+ if(selectedPool.length<10){alert(copy.unavailable);return;}
+ let chosen;
+ if(subject==="all"){
+  chosen=window.randomAllQuiz?.selectBalancedQuestions?.(selectedPool,10)||shuffle(selectedPool).slice(0,10);
+ }else{
+  chosen=window.studyQuestionSelection?.selectQuestions(selectedPool,"time-attack",10)||shuffle(selectedPool).slice(0,10);
+ }
+ if(!Array.isArray(chosen)||chosen.length<10){alert(copy.unavailable);return;}
+ const subjectLabel=subject==="all"?copy.all:subject;
+ window.ACTIVE_QUIZ_DATA={questions:chosen,_randomAll:true,_timeAttackLabel:subjectLabel+" · Time Attack"};
+ startSession("timed",chosen.map((_,i)=>i),10);
+}
+
 function sessionQuizBank(session){
  if(session.subjectId==="random-all")return {questions:Array.isArray(session.randomAllQuestionBank)?session.randomAllQuestionBank:[],_randomAll:true};
  if(String(session.subjectId||"").startsWith("theme-betsu-"))return {questions:Array.isArray(session.themeQuestionBank)?session.themeQuestionBank:[]};
@@ -1025,7 +1063,7 @@ function startSelectedMode(mode){
  window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
  if(activeMode==="smart"){if(!smartUnlocked()){renderSmartReviewStatus();return;}const smartBank=createSmartReviewBank();if(!smartBank){alert(appCopy("smartNoErrors"));return;}window.ACTIVE_QUIZ_DATA=smartBank;startSession("smart",shuffle(smartBank.questions.map((_,i)=>i)).slice(0,25));return;}
  if(activeMode==="boss"){const rows=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[];const readings=[...new Set(rows.map(row=>String(row.reading||"").trim()).filter(Boolean))];const kanjiQuestions=rows.filter(row=>row.word&&row.reading).map((row,index)=>{const wrong=shuffle(readings.filter(value=>value!==row.reading)).slice(0,3);if(wrong.length!==3)return null;const choices=shuffle([row.reading,...wrong]);return {id:"boss-kanji-"+index,_sourceSubject:"kanji",kind:"kanji-reading",prompt:"「"+row.word+"」の読み方として正しいものはどれですか。",choices,answer:choices.indexOf(row.reading),term:row.word,grammar:row.kanji,step:row.step,number:row.number,hint:row.reading,reading:row.reading,example:row.example};}).filter(Boolean);const pool=[...DATA.questions.map(q=>({...q,_sourceSubject:"grammar"})),...(window.VOCABULARY_QUIZ_DATA?.questions||[]).map(q=>({...q,_sourceSubject:"vocabulary"})),...kanjiQuestions];if(pool.length<20){alert(appCopy("bossNotEnough"));return;}const groups={grammar:pool.filter(q=>q._sourceSubject==="grammar"),vocabulary:pool.filter(q=>q._sourceSubject==="vocabulary"),kanji:pool.filter(q=>q._sourceSubject==="kanji")};const quotas={grammar:7,vocabulary:7,kanji:6};const selected=Object.keys(quotas).flatMap(id=>shuffle(groups[id]).slice(0,Math.min(quotas[id],groups[id].length)));if(selected.length<20){const used=new Set(selected);selected.push(...shuffle(pool.filter(q=>!used.has(q))).slice(0,20-selected.length));}if(selected.length<20){alert(appCopy("bossNotEnough"));return;}const finalQuestions=shuffle(selected).slice(0,20);window.ACTIVE_QUIZ_DATA={questions:finalQuestions};startSession("boss",finalQuestions.map((_,i)=>i));}
- else if(activeMode==="timed")startSession("timed",shuffle(DATA.questions.map((_,i)=>i)).slice(0,10));
+ else if(activeMode==="timed"){renderTimeAttackSubjectSelection();screen("timed-select");}
  else startSession(activeMode,shuffle(DATA.questions.map((_,i)=>i)));
 }
 
@@ -1316,7 +1354,7 @@ function startSession(mode="classic",customOrder=null,customSize=null){
   const pool=customOrder|| (isVocabulary?vocabularyPool:bank.questions.map((item,index)=>index));
   const sessionSize=isVocabulary?(Number.isInteger(customSize)?customSize:50):(Number.isInteger(customSize)?customSize:(mode==="classic"?25:pool.length));
   const order=prioritizeQuestionIndices(pool,bank.questions,isRandomAll?"random-all":(isVocabulary?"vocabulary":(isBossMixed?"boss-mix":(isSmartReview?"smart-review":"grammar-n2"))),sessionSize);
-  state={lang:lang,experienceMode:getExperienceMode(),subjectId:isRandomAll?"random-all":(isSmartReview?"smart-review":(isBossMixed?"boss-mix":(isVocabulary?"vocabulary":"grammar-n2"))),subjectLabel:isRandomAll?mixedModeCopy("randomAll",lang):(isSmartReview?mixedModeCopy("smartReview",lang):(isBossMixed?mixedModeCopy("bossMix",lang):(isVocabulary?(window.ACTIVE_VOCABULARY_LABEL||((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙")):"文法N2"))),smartQuestionBank:isSmartReview?bank.questions:null,randomAllQuestionBank:isRandomAll?bank.questions.slice():null,bossQuestionBank:isBossMixed?bank.questions.slice():null,boss:isBossMixed?{hp:70,maxHp:70,hearts:3,maxHearts:3,won:false,lost:false,skipped:[],expired:[],subjects:{grammar:{correct:0,total:0},vocabulary:{correct:0,total:0},kanji:{correct:0,total:0}}}:null,order:order,vocabularyCategory:isVocabulary?(window.ACTIVE_VOCABULARY_CATEGORY||"all"):null,mode:mode,modeLabel:mixedModeLabel(mode,lang),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  state={lang:lang,experienceMode:getExperienceMode(),subjectId:isRandomAll?"random-all":(isSmartReview?"smart-review":(isBossMixed?"boss-mix":(isVocabulary?"vocabulary":"grammar-n2"))),subjectLabel:isRandomAll?(bank._timeAttackLabel||mixedModeCopy("randomAll",lang)):(isSmartReview?mixedModeCopy("smartReview",lang):(isBossMixed?mixedModeCopy("bossMix",lang):(isVocabulary?(window.ACTIVE_VOCABULARY_LABEL||((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙")):"文法N2"))),smartQuestionBank:isSmartReview?bank.questions:null,randomAllQuestionBank:isRandomAll?bank.questions.slice():null,bossQuestionBank:isBossMixed?bank.questions.slice():null,boss:isBossMixed?{hp:70,maxHp:70,hearts:3,maxHearts:3,won:false,lost:false,skipped:[],expired:[],subjects:{grammar:{correct:0,total:0},vocabulary:{correct:0,total:0},kanji:{correct:0,total:0}}}:null,order:order,vocabularyCategory:isVocabulary?(window.ACTIVE_VOCABULARY_CATEGORY||"all"):null,mode:mode,modeLabel:mixedModeLabel(mode,lang),index:0,answers:{},fifties:0,usedFifty:{},pandaBags:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   if(mode==="timed"){state.timeRemainingMs=300000;state.timeDeadline=Date.now()+state.timeRemainingMs;}
   saveSession();renderQuestion();screen("quiz");setMascot("neutral");
 }
@@ -2469,6 +2507,8 @@ $("mistake-notebook-filters").addEventListener("click",event=>{const button=even
 $("mistake-notebook-search").addEventListener("input",event=>{mistakeNotebookSearch=event.target.value||"";renderMistakeNotebook();});
 $("training-back").addEventListener("click",()=>screen("dashboard"));
 document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.mode;if(mode==="classic"){state.lang=$("dashboard-language-select").value||"fr";$("language-select").value=state.lang;translateUi();screen("subject");}else startSelectedMode(mode);}));
+$("time-attack-back")?.addEventListener("click",()=>screen("training"));
+$("time-attack-subject-grid")?.addEventListener("click",event=>{const button=event.target.closest("[data-time-attack-subject]");if(button)startTimeAttackForSubject(button.dataset.timeAttackSubject);});
 $("title-gallery").addEventListener("click",event=>{const button=event.target.closest("[data-title]");if(!button||button.disabled)return;player.title=button.dataset.title;savePlayer();renderProfile();});
 $("achievement-gallery").addEventListener("click",event=>{const button=event.target.closest("[data-badge]");if(!button||button.disabled)return;player.pinnedBadge=String(player.pinnedBadge||"")===String(button.dataset.badge)?null:String(button.dataset.badge);savePlayer();updateAvatar();renderProfile();});
 
