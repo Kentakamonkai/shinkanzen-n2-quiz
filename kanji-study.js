@@ -162,7 +162,6 @@
   if(!items.length)return false;
   sessionItems=items;sessionStartedAt=record.startedAt;sessionTotal=Number(record.total)||items.length;sessionType=record.type||"selected";sessionId=record.id;
   sessionAnswers={...(record.answers||{})};sessionMistakes=(record.errors||[]).map(item=>({...item}));
-  const byId=new Map(items.map(item=>[key(item),item]));
   sessionReviewedKeys=new Set(Array.isArray(record.reviewedKeys)?record.reviewedKeys:Object.keys(sessionAnswers).map(index=>key(items[Number(index)])).filter(Boolean));
   sessionFirstAnswers=new Set();seenKeys=new Set(Array.isArray(record.seenKeys)?record.seenKeys:sessionReviewedKeys);seen=Number(record.seen)||seenKeys.size;total=items.length;answered=!!record.currentAnswered;currentIsReview=!!record.currentIsReview;
   deck=Array.isArray(record.deckIds)?record.deckIds.map(id=>byId.get(id)).filter(Boolean):items.filter((item,index)=>!Object.prototype.hasOwnProperty.call(sessionAnswers,index));
