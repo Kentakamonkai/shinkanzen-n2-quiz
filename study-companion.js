@@ -20,7 +20,12 @@
   };
   const $ = id => document.getElementById(id);
   let current = null, timer = null, offerIndex = -1;
-  const lang = () => ( $("dashboard-language-select")?.value || $("language-select")?.value || localStorage.getItem("shinkanzen-language") || "fr" );
+  const lang = () => {
+    const saved = localStorage.getItem("shinkanzenN2Language");
+    if (saved && copy[saved]) return saved;
+    const selected = $("settings-language-select")?.value || $("language-select")?.value || "fr";
+    return copy[selected] ? selected : "fr";
+  };
   const strings = () => copy[lang()] || copy.fr;
   const choices = () => [
     { key:"mistakes", button:"dashboard-mistakes-btn", icon:"✎" },
@@ -91,6 +96,7 @@
   window.addEventListener("languagechange",refreshLabels);
   $("language-select")?.addEventListener("change",refreshLabels);
   $("dashboard-language-select")?.addEventListener("change",refreshLabels);
+  $("settings-language-select")?.addEventListener("change",refreshLabels);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule(15000);});
   document.addEventListener("click",e=>{
     if(e.target.closest("#study-companion-accept,#study-companion-decline"))return;
