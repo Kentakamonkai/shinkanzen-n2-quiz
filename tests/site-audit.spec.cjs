@@ -3717,3 +3717,48 @@ test("N2 extra grammar sessions resume the real saved question and localized fee
   await expect(page.locator("#feedback")).toBeVisible();
   await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.translation);
 });
+
+
+test("Theme-betsu grammar feedback uses the selected locale and keeps the grammar point separate", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-theme-betsu").click();
+  await page.locator('[data-theme-cat="grammar"]').click();
+  await page.locator('[data-theme-ch="all"]').click();
+  await page.locator("#theme-selection-start").click();
+  await expect(page.locator("#theme-practice-panel")).toBeVisible();
+
+  const fixture = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+    const session = [...sessions].reverse().find(item => item.subjectId === "theme-betsu-grammar");
+    const question = session?.themeQuestionBank?.[0];
+    if (!question || !question.grammarName || !question.meaning ||
+        !Array.isArray(question.choices) || question.choices.length !== 4 ||
+        !Number.isInteger(question.answer)) {
+      throw new Error("A real Theme-betsu grammar question with its grammar point and gloss is required");
+    }
+    return {
+      prompt: question.prompt,
+      grammarName: question.grammarName,
+      meaning: question.meaning,
+      correct: question.choices[question.answer],
+      answerIndex: question.answer
+    };
+  });
+
+  await expect(page.locator("#theme-question-prompt")).toContainText(fixture.prompt);
+  await page.evaluate(() => {
+    if (!window.setAppLanguage?.("en") || window.getAppLanguage() !== "en") {
+      throw new Error("Could not switch the active Theme-betsu session to English");
+    }
+  });
+
+  const wrong = fixture.answerIndex === 0 ? 1 : 0;
+  await page.locator('#theme-answer-area [data-theme-option="' + wrong + '"]').click();
+  await expect(page.locator("#theme-feedback")).toBeVisible();
+  await expect(page.locator("#theme-feedback .theme-sentence-translation"))
+    .toHaveText("Sentence translation is unavailable in this language.");
+  await expect(page.locator("#theme-feedback")).toContainText(fixture.correct);
+  await expect(page.locator("#theme-feedback .feedback-review-location"))
+    .toContainText(fixture.grammarName);
+  await expect(page.locator("#theme-feedback")).not.toContainText(fixture.meaning);
+});
