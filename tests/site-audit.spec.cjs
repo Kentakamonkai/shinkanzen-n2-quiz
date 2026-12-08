@@ -2415,7 +2415,7 @@ test("Survival restores the exact localized feedback for an answered question", 
   await card.locator('[data-action="resume"]').click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect(page.locator("#survival-life-notice")).toBeVisible();
-  await expect(page.locator("#question-prompt")).toContainText(fixture.sentence);
+  await expect(page.locator("#question-prompt")).toContainText(fixture.prompt);
   await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.expected);
   await expect(page.locator("#next-btn")).toBeVisible();
 });
@@ -3057,7 +3057,7 @@ test("Theme-betsu kanji feedback shows the expected reading without inventing a 
       translation: question.translation || question.translations?.fr || ""
     };
   });
-  expect(fixture.sentence).toBeTruthy();
+  expect(fixture.prompt).toBeTruthy();
   expect(fixture.translation).toBe("");
 
   await page.locator("#theme-text-answer").fill(fixture.answer + "x");
