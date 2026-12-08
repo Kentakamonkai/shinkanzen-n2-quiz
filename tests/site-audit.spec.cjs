@@ -3660,3 +3660,66 @@ test("N3 generated and manual questions keep their own French sentence translati
     }
   }
 });
+
+
+test("quiz feedback and next-question actions remain dark and in document flow on desktop and mobile", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-start").click();
+  for (const block of await page.locator("[data-n2-block]").all()) await block.click();
+  await page.locator("#n2-start-test").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await page.locator("#options button").first().click();
+  await expect(page.locator("#feedback")).toBeVisible();
+
+  await page.evaluate(() => document.body.setAttribute("data-theme", "night"));
+  for (const viewport of [
+    { width: 1366, height: 900, name: "desktop" },
+    { width: 390, height: 844, name: "mobile" }
+  ]) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    const n2 = await page.evaluate(() => {
+      const actions = document.querySelector("#screen-quiz .question-actions");
+      const next = document.querySelector("#next-btn");
+      const feedback = document.querySelector("#feedback");
+      return {
+        actionsPosition: getComputedStyle(actions).position,
+        actionsBackground: getComputedStyle(actions).backgroundColor,
+        actionsImage: getComputedStyle(actions).backgroundImage,
+        nextPosition: getComputedStyle(next).position,
+        nextBackground: getComputedStyle(next).backgroundColor,
+        feedbackBackground: getComputedStyle(feedback).backgroundColor,
+        feedbackColor: getComputedStyle(feedback).color
+      };
+    });
+    expect(n2.actionsPosition, viewport.name + " N2 action bar must stay in flow").toBe("static");
+    expect(n2.actionsImage, viewport.name + " N2 action bar must not paint a gradient").toBe("none");
+    expect(n2.nextPosition, viewport.name + " N2 next button must not be viewport-fixed").toBe("static");
+    expect(n2.feedbackColor, viewport.name + " N2 feedback text must be light").toBe("rgb(237, 243, 255)");
+    await page.screenshot({ path: `artifacts/site-audit/quiz-n2-feedback-${viewport.name}-night.png`, fullPage: true, animations: "disabled" });
+  }
+});
+
+test("N3 answer feedback and question action are readable in night mode on mobile", async ({ page }) => {
+  await prepare(page);
+  await page.locator("#dashboard-n3-open").click();
+  for (const block of await page.locator("[data-n3-block]").all()) await block.click();
+  await page.locator("#n3-start-test").click();
+  await expect(page.locator("#screen-n3-quiz")).toHaveClass(/active/);
+  await page.locator("#n3-question-choices button").first().click();
+  const feedback = page.locator("#n3-question-feedback");
+  await expect(feedback).toBeVisible();
+  await page.evaluate(() => document.body.setAttribute("data-theme", "night"));
+  await page.setViewportSize({ width: 390, height: 844 });
+  const result = await page.evaluate(() => ({
+    actionPosition: getComputedStyle(document.querySelector(".n3-question-actions")).position,
+    actionBackgroundImage: getComputedStyle(document.querySelector(".n3-question-actions")).backgroundImage,
+    feedbackBackground: getComputedStyle(document.querySelector("#n3-question-feedback")).backgroundColor,
+    feedbackColor: getComputedStyle(document.querySelector("#n3-question-feedback")).color,
+    nextPosition: getComputedStyle(document.querySelector("#n3-question-next")).position
+  }));
+  expect(result.actionPosition).toBe("static");
+  expect(result.actionBackgroundImage).toBe("none");
+  expect(result.nextPosition).toBe("static");
+  expect(result.feedbackColor).toBe("rgb(237, 243, 255)");
+  await page.screenshot({ path: "artifacts/site-audit/quiz-n3-feedback-mobile-night.png", fullPage: true, animations: "disabled" });
+});
