@@ -3592,3 +3592,71 @@ test("Theme-betsu kanji session resumes from common history with its exact saved
   expect(restored.questionId).toBe(fixture.questionId);
   expect(restored.answers).toEqual({});
 });
+
+
+test("N3 generated and manual questions keep their own French sentence translations in feedback", async ({ page }) => {
+  await prepare(page);
+  const fixtures = await page.evaluate(() => {
+    const data = window.N3_QUIZ_DATA;
+    if (!data || !Array.isArray(data.questions) || !window.N3Study || !window.studyQuestionSelection) {
+      throw new Error("N3 question bank and selection API are required");
+    }
+    const generatedSource = data.questions.find(question =>
+      question.source === "new" && question.promptTranslations?.fr &&
+      Array.isArray(question.choices) && question.choices.length > 1 &&
+      Number.isInteger(question.answer)
+    );
+    const manualSource = data.questions.find(question =>
+      question.source === "manual" && question.promptTranslations?.fr &&
+      Array.isArray(question.choices) && question.choices.length > 1 &&
+      Number.isInteger(question.answer)
+    );
+    if (!generatedSource || !manualSource) {
+      throw new Error("Both translated generated and manual N3 fixtures are required");
+    }
+    const generated = { ...generatedSource, block: "1", blocks: ["1"] };
+    const manual = { ...manualSource, block: "1", blocks: ["1"] };
+    const pool = [generated, manual, ...Array.from({ length: 23 }, (_, index) => ({
+      ...manual,
+      id: String(manual.id) + "-audit-pool-" + index
+    }))];
+    data.questions.splice(0, data.questions.length, ...pool);
+    window.studyQuestionSelection.selectQuestions = questions => {
+      window.__n3AuditSelected = questions.slice(0, 2);
+      return questions.slice(0, 2);
+    };
+    window.N3Study.toggleBlock("1");
+    window.N3Study.startSession();
+    return {
+      questions: [generated, manual].map(question => ({
+        id: question.id,
+        source: question.source,
+        prompt: question.prompt,
+        translation: question.promptTranslations.fr
+      }))
+    };
+  });
+
+  await expect(page.locator("#screen-n3-quiz")).toHaveClass(/active/);
+  for (let index = 0; index < fixtures.questions.length; index++) {
+    const fixture = fixtures.questions[index];
+    await expect(page.locator("#n3-question-prompt")).toContainText(fixture.prompt);
+    const current = await page.evaluate(index => ({
+      id: window.__n3AuditSelected[index].id,
+      source: window.__n3AuditSelected[index].source
+    }), index);
+    expect(current.id).toBe(fixture.id);
+    expect(current.source).toBe(fixture.source);
+
+    await page.locator("#n3-question-choices button").first().click();
+    const feedback = page.locator("#n3-question-feedback");
+    await expect(feedback).toBeVisible();
+    await expect(feedback.locator(".n3-feedback-section")).toHaveCount(3);
+    await expect(feedback.locator(".n3-feedback-section p").nth(0)).toHaveText(fixture.translation);
+    await expect(feedback.locator(".n3-feedback-section p").nth(1)).not.toBeEmpty();
+
+    if (index === 0) {
+      await page.locator("#n3-question-next").click();
+    }
+  }
+});

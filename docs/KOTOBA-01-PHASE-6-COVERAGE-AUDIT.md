@@ -1,7 +1,7 @@
 # KOToba-01 — Audit de couverture de l'étape 6
 
 **Date :** 2026-12-08  
-**Base examinée :** `main`, commit `07682ce90a1e3f9ee517271a21858990d4ac2b3e` (après PR #187 ; PR #171 et #186 hors périmètre KOToba-01)  
+**Base examinée :** `main`, commit `823db2ab25702de441ede45ff571df799c88a72c` (après PR #189 ; PR #171 et #186 hors périmètre KOToba-01)  
 **Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
 
 Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
@@ -12,7 +12,7 @@ Cet audit classe la **preuve existante**, pas la qualité linguistique des tradu
 |---|---|---|
 | 文法N2 base | PR #130 vérifie le feedback de la question de base réellement affichée via son `translationIndex`. PR #133 vérifie le feedback de la question restaurée après reload. | **Vérifié** — parcours ciblé en français |
 | 文法N2 supplémentaire | Le test générique exerce la branche `n2-extra-` avec une fixture synthétique. La PR #189 ajoute un test E2E sur une question réelle `n2-extra-*` dont la traduction française est disponible, en comparant le feedback à la traduction résolue pour cette question. `n2-localization.test.cjs` vérifie la structure des 240 traductions et explications dans les 11 langues. | **Partiel** — preuve E2E réelle en français, mais pas exhaustive par chapitre ni par langue ; aucune revue linguistique complète |
-| 文法N3 | Le test du quiz réel vérifie les trois sections non vides (phrase, règle, contexte). Le test de reprise N3 contrôle les trois textes d'une fixture déterministe. Le test générique exerce aussi le routage N3 avec une fixture synthétique. | **Partiel** — propriété exacte question/traduction sur les banques réelles générées et manuelles non exhaustive |
+| 文法N3 | Le test du quiz réel vérifie les trois sections non vides. La PR #190 ajoute un test qui isole une vraie question générée et une vraie question manuelle, puis compare le texte de la section phrase à la traduction française propre à chacune. Le test de reprise N3 contrôle les trois textes d'une fixture déterministe. | **Partiel** — preuve ciblée sur un exemple généré et un manuel en français ; pas exhaustive par question ni par langue |
 | 語彙 | Le test utilise la question active de la banque réelle, calcule sa définition localisée et compare le feedback rendu. PR #135 refait cette vérification après reprise. | **Vérifié** — cas représentatif en français ; pas une revue linguistique des 606 entrées |
 | 漢字 autonome | PR #132 compare le mot et la lecture du feedback à la carte active et exclut l'exemple japonais. Le test d'historique sauvegarde aussi la réponse et les erreurs. | **Vérifié** — sémantique flashcard (mot/lecture), pas traduction de phrase |
 | 漢字 dans Boss | PR #127 force une question kanji du mélange Boss et vérifie le message localisé d'indisponibilité, sans fuite de l'exemple japonais. | **Vérifié** — branche kanji non traduite en français |
@@ -120,3 +120,10 @@ La PR #187 ajoute deux tests E2E ciblés pour les sessions テーマ別 grammair
 La PR #189 ajoute une preuve E2E de feedback sur une question réelle de la banque 文法N2 supplémentaire (n2-extra-*) dont la traduction française est disponible. Elle ajoute également une preuve de reprise après reload d'une session テーマ別 kanji dans l'historique commun, avec vérification de l'identité de la banque et de la question restaurée. Les cases correspondantes ne seront confirmées qu'après réussite de la CI et fusion.
 
 L'étape 6 reste ouverte. Ces preuves techniques ne constituent pas une validation linguistique des traductions ; l'étape 4 reste un bloqueur obligatoire de clôture KOToba-01.
+
+
+## Mise à jour — PR #190 (en cours)
+
+La PR #190 ajoute un test E2E qui prend une question N3 générée (`source: new`) et une question N3 manuelle (`source: manual`) issues de la banque chargée. Après sélection et réponse, le test compare la section « phrase » du feedback à la traduction française attachée à l'ID de chaque question. La couverture reste partielle : deux exemples représentatifs ne valident ni toutes les questions ni toutes les langues.
+
+L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôture KOToba-01.
