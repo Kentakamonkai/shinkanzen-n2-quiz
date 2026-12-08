@@ -4,6 +4,9 @@
   if (!bank || !Array.isArray(bank.questions)) return;
 
   const corrections = {
+    "n2-extra-06-171": {
+      choices: ["ばかりか", "はもとより", "に限って", "のみならず"]
+    },
     "n2-extra-04-094": {
       prompt: "この会社では、若い社員（　　　）、多くの人が新しい企画に参加している。",
       translations: {
@@ -60,8 +63,13 @@
       console.error("[N2 extra corrections] Missing question:", id);
       continue;
     }
-    question.prompt = correction.prompt;
-    question.translations = correction.translations;
+    if (Array.isArray(correction.choices) && Array.isArray(question.choices)) {
+      question.choices = correction.choices.slice();
+    }
+    if (typeof correction.prompt === "string") question.prompt = correction.prompt;
+    if (correction.translations && typeof correction.translations === "object") {
+      question.translations = correction.translations;
+    }
   }
-  window.N2_EXTRA_QUESTION_CORRECTIONS = Object.keys(corrections);
+  window.N2_EXTRA_QUESTION_CORRECTIONS = Object.keys(corrections).filter(id => corrections[id].translations);
 })();
