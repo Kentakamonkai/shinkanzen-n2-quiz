@@ -715,7 +715,7 @@ function startTimeAttackForSubject(subject){
  if(subject==="all"){
   chosen=window.randomAllQuiz?.selectBalancedQuestions?.(selectedPool,10)||shuffle(selectedPool).slice(0,10);
  }else{
-  chosen=window.studyQuestionSelection?.selectQuestions(selectedPool,"time-attack",10)||shuffle(selectedPool).slice(0,10);
+  chosen=window.studyQuestionSelection?.selectQuestions?.(selectedPool,"time-attack",10)||shuffle(selectedPool).slice(0,10);
  }
  if(!Array.isArray(chosen)||chosen.length<10){alert(copy.unavailable);return;}
  const subjectLabel=subject==="all"?copy.all:subject;
