@@ -3999,44 +3999,42 @@ body[data-theme="night"] #screen-mistakes .mistake-notebook-empty {
 @media(max-width:700px){
   #screen-quiz .question-actions,
   #screen-n3-quiz .n3-question-actions{
-    position:static!important;
-    inset:auto!important;
-    z-index:auto!important;
+    position:sticky!important;
+    bottom:calc(8px + env(safe-area-inset-bottom));
+    z-index:30;
     display:flex;
-    flex-direction:column;
-    align-items:stretch;
-    justify-content:flex-start;
-    gap:10px;
-    margin-top:18px;
-    padding:12px 0 0!important;
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    padding:9px 0!important;
     background:transparent!important;
     background-image:none!important;
     box-shadow:none!important;
   }
   #screen-quiz .question-actions #next-btn:not(.hidden){
-    position:static!important;
-    inset:auto!important;
-    transform:none!important;
-    width:100%!important;
+    position:fixed!important;
+    left:50%;
+    bottom:calc(12px + env(safe-area-inset-bottom));
+    transform:translateX(-50%)!important;
+    z-index:80;
+    width:min(420px,calc(100vw - 30px))!important;
     max-width:none!important;
-    min-height:48px;
+    min-height:52px;
     margin:0!important;
-    align-self:stretch;
+    border-radius:12px;
+    box-shadow:0 8px 24px rgba(20,35,60,.24);
   }
-  #screen-quiz .question-actions #next-btn:not(.hidden):hover{transform:none!important}
+  #screen-quiz .question-actions #next-btn:not(.hidden):hover{transform:translateX(-50%)!important}
   #screen-quiz .question-actions .assist-actions{
     width:100%;
     justify-content:flex-start;
+    padding-bottom:0!important;
   }
   #screen-n3-quiz .n3-question-actions .n3-start-btn{
-    width:100%;
     min-height:48px;
     margin:0;
   }
-}
-#screen-quiz .question-actions,
-#screen-n3-quiz .n3-question-actions{
-  background-image:none;
 }
 body[data-theme="night"] #screen-quiz .feedback{
   background:linear-gradient(145deg,#1b2d43,#17263a)!important;
