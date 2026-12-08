@@ -18,7 +18,9 @@ test("night palette overrides shared surfaces and controls", () => {
   assert.match(courseCss, /body\[data-theme="night"\] \.course-switcher/);
   assert.match(courseCss, /body\[data-theme="night"\] \.course-code-dialog/);
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  assert.match(html, /styles\.css\?v=20261208-arcade-redesign1/);
+  const appVersion = html.match(/<meta name="app-version" content="([^"]+)"/)?.[1];
+  assert.ok(appVersion, "app version metadata should be present");
+  assert.ok(html.includes("styles.css?v=" + appVersion), "main stylesheet should match the current app version");
   assert.match(html, /course-structure\.css\?v=20261208-night-theme-audit1/);
 });
 test("index has no literal escaped newline between script tags", () => {
