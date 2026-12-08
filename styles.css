@@ -4480,6 +4480,25 @@ body.arcade-dialog-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.game-card.arcade-card,.arcade-dialog-backdrop,.arcade-dialog,.time-attack-subject-card{animation:none!important;transition:none!important}}
 
 
+/* 2026-12-08 // Mini-games compact pass */
+.game-zone.arcade-zone{padding:18px 20px;border-radius:18px}
+.arcade-heading{margin-bottom:14px}
+.arcade-heading h2{font-size:24px}
+.arcade-heading p:last-child{font-size:11px}
+.game-grid.arcade-grid{gap:10px}
+.game-card.arcade-card{min-height:142px;padding:13px 15px 11px;gap:6px;border-radius:13px}
+.game-card.arcade-card .game-icon{width:34px;height:34px;border-radius:10px;font-size:19px}
+.game-card.arcade-card strong{font-size:15px}
+.game-card.arcade-card p{min-height:0;font-size:10px;line-height:1.45}
+.arcade-card-bottom{padding-top:6px}
+.game-card.arcade-card small{font-size:9px}
+.arcade-footer{margin-top:11px;padding-top:9px}
+.arcade-smart .game-icon{color:#8dc4ff!important;border-color:rgba(91,160,244,.28)!important;background:linear-gradient(145deg,rgba(45,127,224,.2),rgba(20,44,71,.5))!important}
+body[data-theme="night"] .game-card.arcade-smart{background:linear-gradient(145deg,rgba(28,41,57,.96),rgba(12,20,30,.98))!important;border-color:var(--arcade-line)!important;color:#edf5ff!important}
+body[data-theme="night"] .arcade-smart .game-icon{color:#8dc4ff!important;border-color:rgba(91,160,244,.28)!important;background:linear-gradient(145deg,rgba(45,127,224,.2),rgba(20,44,71,.5))!important}
+@media(max-width:650px){.game-card.arcade-card{min-height:126px;padding:12px 14px}.game-card.arcade-card p{font-size:10px}.arcade-heading{margin-bottom:12px}}
+
+
 /* Furigana in answer feedback: compact readings above kanji terms. */
 .answer-furigana {
   ruby-position: over;

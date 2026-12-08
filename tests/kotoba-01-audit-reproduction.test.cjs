@@ -355,8 +355,10 @@ test("KOT-VERIFY-010 Boss kanji: missing localized examples fail closed instead 
   assert.equal(vm.runInContext("localizedTranslation(q)",ctx),"[translation unavailable]");
   vm.runInNewContext(fn(app,"questionExplanation"),ctx);
   assert.equal(vm.runInContext("questionExplanation(q)",ctx),"[translation unavailable]");
-  assert.ok(!fn(app,"startSelectedMode").includes("meaning:row.example"));
-  assert.ok(fn(app,"startSelectedMode").includes("example:row.example"));
+  const mixedQuiz = read("random-all-quiz.js");
+  const collectQuestions = fn(mixedQuiz,"collectQuestions");
+  assert.ok(!collectQuestions.includes("meaning:row.example"));
+  assert.ok(collectQuestions.includes("example:row.example"));
 });
 
 test("KOT-VERIFY-011 Smart Review and random-all session reconstruction use explicit question-bank snapshots", () => {

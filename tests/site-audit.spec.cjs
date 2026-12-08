@@ -2261,7 +2261,8 @@ test("Boss saved sessions resume the exact mixed bank and heart state", async ({
   });
   expect(saved.bankKeys).toHaveLength(20);
   expect(new Set(saved.bankKeys).size).toBe(20);
-  expect(saved.sources).toEqual(["grammar", "kanji", "vocabulary"]);
+  expect(saved.sources).toEqual(expect.arrayContaining(["grammar", "kanji", "n3", "vocabulary"]));
+  expect(saved.sources.some(source => source.startsWith("theme-betsu-"))).toBeTruthy();
   expect(saved.index).toBe(1);
   expect(saved.answers).toEqual({ "0": firstWrong });
   expect(saved.hearts).toBe(2);
