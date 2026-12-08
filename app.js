@@ -2984,3 +2984,23 @@ console.info("赤門会 N2 grammar practice ready",DATA.questions.length,"questi
   },15000);
 })();
 
+
+
+// UPDATE-01: persist and resume the active learning session across an explicit app reload.
+window.addEventListener("app-update-before-reload",()=>{
+  try{
+    if(state&&state.sessionId&&(document.getElementById("screen-quiz")?.classList.contains("active")||document.getElementById("screen-pause")?.classList.contains("active"))){
+      saveSession();
+      sessionStorage.setItem("akamonkai-update-resume",JSON.stringify({kind:"main",id:state.sessionId}));
+    }
+  }catch(error){console.warn("[UPDATE-01] Could not save the active N2 session",error);}
+});
+window.addEventListener("load",()=>{
+  let pending=null;
+  try{pending=JSON.parse(sessionStorage.getItem("akamonkai-update-resume")||"null");}catch(error){}
+  if(!pending)return;
+  try{sessionStorage.removeItem("akamonkai-update-resume");}catch(error){}
+  if(pending.kind==="main"&&pending.id)resumeSession(pending.id);
+  else if(pending.kind==="n3"&&pending.id)window.N3Study?.resumeSession(pending.id);
+  else if(pending.kind==="kanji"&&pending.id)window.KanjiStudy?.resumeSession(pending.id);
+},{once:true});
