@@ -2938,7 +2938,7 @@ window.addEventListener("app-update-before-reload",()=>{
     }
   }catch(error){}
 });
-setTimeout(()=>{
+window.addEventListener("load",()=>{
   let pending=null;
   try{pending=JSON.parse(sessionStorage.getItem("akamonkai-update-resume")||"null");}catch(error){}
   if(!pending)return;
@@ -2946,4 +2946,4 @@ setTimeout(()=>{
   if(pending.kind==="main"&&pending.id)resumeSession(pending.id);
   else if(pending.kind==="n3"&&pending.id)window.N3Study?.resumeSession(pending.id);
   else if(pending.kind==="kanji"&&pending.id)window.KanjiStudy?.resumeSession(pending.id);
-},0);
+},{once:true});
