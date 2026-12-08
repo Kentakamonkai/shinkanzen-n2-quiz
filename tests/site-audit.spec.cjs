@@ -3660,3 +3660,60 @@ test("N3 generated and manual questions keep their own French sentence translati
     }
   }
 });
+
+
+test("N2 extra grammar sessions resume the real saved question and localized feedback", async ({ page }) => {
+  await prepare(page);
+  const fixture = await page.evaluate(() => {
+    const bank = window.GRAMMAR_QUIZ_DATA?.questions || [];
+    const index = bank.findIndex(question =>
+      String(question.id || "").startsWith("n2-extra-") &&
+      Array.isArray(question.choices) && question.choices.length > 1 &&
+      Number.isInteger(question.answer) &&
+      typeof window.localizedTranslation === "function" &&
+      Boolean(window.localizedTranslation(question))
+    );
+    if (index < 0) throw new Error("No real translated N2 extra question is available for resume");
+    const question = bank[index];
+    const sessionId = "audit-n2-extra-resume-real-question";
+    const wrong = (question.answer + 1) % question.choices.length;
+    localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify([{
+      sessionId,
+      subjectId: "grammar-n2",
+      subjectLabel: "文法N2",
+      createdAt: "2026-12-08T09:00:00.000Z",
+      updatedAt: "2026-12-08T09:01:00.000Z",
+      completed: false,
+      paused: true,
+      mode: "classic",
+      modeLabel: "Classique",
+      order: [index],
+      index: 0,
+      answers: {},
+      fifties: 0,
+      usedFifty: {}
+    }]));
+    return {
+      sessionId,
+      id: String(question.id),
+      prompt: question.prompt,
+      translation: window.localizedTranslation(question),
+      wrong
+    };
+  });
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator("#dashboard-sessions-btn").click();
+  const card = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
+  await expect(card).toBeVisible();
+  await card.locator("summary").click();
+  await card.locator('[data-action="resume"]').click();
+
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#question-prompt")).toHaveAttribute("data-question-id", fixture.id);
+  await expect(page.locator("#question-prompt")).toContainText(fixture.prompt);
+  await page.locator("#options button").nth(fixture.wrong).click();
+  await expect(page.locator("#feedback")).toBeVisible();
+  await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.translation);
+});
