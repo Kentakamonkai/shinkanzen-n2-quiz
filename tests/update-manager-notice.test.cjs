@@ -17,7 +17,7 @@ test("update notice can be dismissed without clearing the pending update", () =>
   assert.match(manager, /function onSafeNavigation\(\)[\s\S]*if \(updatePending\) reloadIfSafe\(\)/);
 });
 
-test("dismissible update notice ships with refreshed assets", () => {
+test("dismissible update notice ships with refreshed assets and cache", () => {
   assert.match(html, /update-manager\.js\?v=20261208-dismissible-notice1/);
-  assert.match(worker, /akamonkai-study-pwa-v29/);
+  assert.match(worker, /akamonkai-study-pwa-v30/);
 });
