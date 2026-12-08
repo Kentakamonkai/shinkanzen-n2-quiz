@@ -69,12 +69,12 @@
   currentIsReview=seenKeys.has(key(current));
   againQueue.forEach(entry=>{entry.wait=Math.max(0,entry.wait-1)});
   const due=againQueue.filter(entry=>entry.wait===0);againQueue=againQueue.filter(entry=>entry.wait>0);due.forEach(entry=>deck.push(entry.item));
-  seenKeys.add(key(current));seen=seenKeys.size;answered=false;draw();
+  seenKeys.add(key(current));seen=seenKeys.size;answered=false;draw();saveStudySession(false);
  }
  function saveStudySession(completed){
   if(!sessionStartedAt||!sessionId)return;
   const questions=sessionItems.map(x=>({id:key(x)}));
-  const record={id:sessionId,startedAt:sessionStartedAt,updatedAt:new Date().toISOString(),completedAt:completed?new Date().toISOString():null,completed:!!completed,reviewed:sessionReviewedKeys.size,total:sessionTotal,type:sessionType,questions,answers:{...sessionAnswers},errors:sessionMistakes.map(item=>({questionIndex:item.questionIndex,wrong:item.wrong})),attempts:Object.keys(sessionAnswers).length};
+  const record={id:sessionId,startedAt:sessionStartedAt,updatedAt:new Date().toISOString(),completedAt:completed?new Date().toISOString():null,completed:!!completed,reviewed:sessionReviewedKeys.size,total:sessionTotal,type:sessionType,questions,answers:{...sessionAnswers},reviewedKeys:Array.from(sessionReviewedKeys),seenKeys:Array.from(seenKeys),currentId:current?key(current):null,currentAnswered:!!answered,currentIsReview:!!currentIsReview,deckIds:deck.map(key),delayedIds:delayed.map(key),againQueue:againQueue.map(entry=>({id:key(entry.item),wait:entry.wait})),seen,errors:sessionMistakes.map(item=>({questionIndex:item.questionIndex,wrong:item.wrong})),attempts:Object.keys(sessionAnswers).length};
   try{const history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");const index=history.findIndex(item=>item.id===sessionId);if(index>=0)history[index]=record;else history.unshift(record);localStorage.setItem("kanji-study-sessions-v1",JSON.stringify(history));}catch(e){}
   window.dispatchEvent(new CustomEvent("kanji-study-session-saved",{detail:record}));
  }
@@ -154,6 +154,23 @@
   const list=rows().filter(x=>record(x).stage==="mastered");$("kanji-mastered-list").innerHTML=list.length?list.map(x=>'<div class="kanji-mastered-row"><div><strong>'+x.word+'</strong><small> · '+x.kanji+' · '+(x.example||"")+'</small></div><button data-reset="'+key(x)+'">'+tr().reset+'</button></div>').join(""):"<p>"+tr().empty+"</p>";
   $("kanji-mastered-list").querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{const x=list.find(y=>key(y)===b.dataset.reset);put(x,{mistakes:0,stage:"new",easyCount:0});mastered();home()});
  }
+ function resumeSession(id){
+  let history=[];try{history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");}catch(error){}
+  const record=history.find(item=>item.id===id);if(!record||!Array.isArray(record.questions))return false;
+  const byId=new Map(rows().map(item=>[key(item),item]));
+  const items=record.questions.map(q=>byId.get(q.id)).filter(Boolean);
+  if(!items.length)return false;
+  sessionItems=items;sessionStartedAt=record.startedAt;sessionTotal=Number(record.total)||items.length;sessionType=record.type||"selected";sessionId=record.id;
+  sessionAnswers={...(record.answers||{})};sessionMistakes=(record.errors||[]).map(item=>({...item}));
+  sessionReviewedKeys=new Set(Array.isArray(record.reviewedKeys)?record.reviewedKeys:Object.keys(sessionAnswers).map(index=>key(items[Number(index)])).filter(Boolean));
+  sessionFirstAnswers=new Set();seenKeys=new Set(Array.isArray(record.seenKeys)?record.seenKeys:sessionReviewedKeys);seen=Number(record.seen)||seenKeys.size;total=items.length;answered=!!record.currentAnswered;currentIsReview=!!record.currentIsReview;
+  deck=Array.isArray(record.deckIds)?record.deckIds.map(id=>byId.get(id)).filter(Boolean):items.filter((item,index)=>!Object.prototype.hasOwnProperty.call(sessionAnswers,index));
+  delayed=Array.isArray(record.delayedIds)?record.delayedIds.map(id=>byId.get(id)).filter(Boolean):[];
+  againQueue=Array.isArray(record.againQueue)?record.againQueue.map(entry=>({item:byId.get(entry.id),wait:Number(entry.wait)||0})).filter(entry=>entry.item):[];
+  current=record.currentId?byId.get(record.currentId)||null:null;
+  const quiz=$("kanji-quiz-view");quiz.querySelectorAll(".kanji-quiz-top,.kanji-progress-track,.kanji-flashcard,.kanji-quiz-foot").forEach(el=>el.hidden=false);
+  screen("kanji-study");view("quiz");if(current){draw();}else next();return true;
+ }
  function init(){
   if(!$("dashboard-kanji"))return;
   $("dashboard-kanji").onclick=()=>{selected.clear();home();view("home");screen("kanji-study")};
@@ -167,4 +184,15 @@
   home();
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+
+ window.addEventListener("app-update-before-reload",()=>{
+   try{
+     if(sessionId&&document.getElementById("screen-kanji-study")?.classList.contains("active")){
+       saveStudySession(false);
+       sessionStorage.setItem("akamonkai-update-resume",JSON.stringify({kind:"kanji",id:sessionId}));
+     }
+   }catch(error){console.warn("[UPDATE-01] Could not save the active Kanji session",error);}
+ });
+ window.KanjiStudy={resumeSession};
+
 })();
