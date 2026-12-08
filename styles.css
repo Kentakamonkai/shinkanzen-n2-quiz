@@ -3899,3 +3899,96 @@ body[data-theme="night"] #screen-mistakes .mistake-notebook-filters button.activ
   color: #fff !important;
   border-color: #6c9bd0 !important;
 }
+
+
+/* NIGHT THEME — actual saved mistake notebook cards and nested content.
+   These are the exact classes emitted by renderMistakeNotebook() in app.js. */
+body[data-theme="night"] #screen-mistakes .mistake-notebook-card {
+  background: linear-gradient(150deg,#17263d,#111e32) !important;
+  color: #eaf1ff !important;
+  border: 1px solid #344a68 !important;
+  box-shadow: 0 10px 26px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.025) !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-card h2 {
+  color: #f0f4ff !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-card .mistake-notebook-detail {
+  color: #b9c8df !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-card-top {
+  background: transparent !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-type-tag,
+body[data-theme="night"] #screen-mistakes .mistake-source-tag,
+body[data-theme="night"] #screen-mistakes .mistake-count-tag {
+  background: #263954 !important;
+  color: #e4edfc !important;
+  border: 1px solid #405779 !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-form,
+body[data-theme="night"] #screen-mistakes .mistake-notebook-example,
+body[data-theme="night"] #screen-mistakes .mistake-notebook-answers {
+  background: #101c2e !important;
+  color: #e5edfc !important;
+  border: 1px solid #2d405d !important;
+  box-shadow: none !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-form small,
+body[data-theme="night"] #screen-mistakes .mistake-notebook-example small,
+body[data-theme="night"] #screen-mistakes .mistake-notebook-answers small {
+  color: #9eafc8 !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-form code {
+  background: #1b2b43 !important;
+  color: #edf3ff !important;
+  border-color: #405779 !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-example p,
+body[data-theme="night"] #screen-mistakes .mistake-notebook-answers strong {
+  color: #e1eafb !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-answers p {
+  background: transparent !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-card footer {
+  color: #9eafc8 !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-overview article {
+  background: linear-gradient(150deg,#17263d,#111e32) !important;
+  color: #eaf1ff !important;
+  border: 1px solid #344a68 !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-overview article span,
+body[data-theme="night"] #screen-mistakes .mistake-notebook-overview article small {
+  color: #aebdd4 !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-overview article strong {
+  color: #f0d48b !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-toolbar,
+body[data-theme="night"] #screen-mistakes .mistake-notebook-search-wrap {
+  background: #142238 !important;
+  border-color: #344a68 !important;
+  color: #dce8fa !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-search-wrap input {
+  background: #101c2e !important;
+  color: #edf2ff !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-filters button {
+  background: #263954 !important;
+  color: #e6efff !important;
+  border-color: #405779 !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-filters button.active {
+  background: linear-gradient(135deg,#315f91,#24466e) !important;
+  color: #fff !important;
+  border-color: #6c9bd0 !important;
+}
+body[data-theme="night"] #screen-mistakes .mistake-notebook-empty {
+  background: #17263d !important;
+  color: #eaf1ff !important;
+  border-color: #344a68 !important;
+}
