@@ -1,7 +1,7 @@
 # KOToba-01 — Audit de couverture de l'étape 6
 
 **Date :** 2026-12-08  
-**Base examinée :** `main`, commit `abb58739e53c496eee9906dc0c57ed9dd5699233` (après PR #191 ; PR #171 et #186 hors périmètre KOToba-01)  
+**Base examinée :** `main`, commit `e13872aa7045185c32a5af8660ba6943f6749b78` (après PR #191 et mises à jour ultérieures hors périmètre ; PR #171 et #186 hors périmètre KOToba-01)  
 **Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
 
 Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
@@ -35,8 +35,8 @@ Les actions communes sont construites par `renderSaves()` : consulter le bilan (
 | 文法N3 autonome + pont commun | **Vérifié** — PR #150 ouvre le bilan depuis la liste commune après reload | **Vérifié** — PR #150 utilise le bouton commun `resume`, routé vers `N3Study.resumeSession()`, et vérifie la question restaurée | **Vérifié** — PR #150 vérifie la suppression de la copie commune et du record `shinkanzen-n3-study-v1` |
 | 語彙 / historique commun | PR #165 ouvre le bilan d’une session construite depuis une question réelle de la banque vocabulaire et vérifie prompt, bonne et mauvaise réponse. | **Vérifié** — PR #135 | PR #165 confirme la suppression de l’enregistrement vocabulaire commun après reload. |
 | 漢字 / historique dédié `kanji-study-sessions-v1` | **Vérifié** — PR #124 ouvre le bilan après reload | **Non applicable dans l'UI actuelle** — le bouton reprendre n'est volontairement pas rendu pour `subjectId === "kanji"` | **Vérifié** — PR #126 confirme que la suppression commune efface aussi l'enregistrement dédié |
-| テーマ別 grammaire / pont commun | **À vérifier** — test ciblé ajouté dans la PR KOToba-01 en cours : bilan après reload, prompt et réponses comparés à la question sauvegardée. | **Vérifié** — PR #123 et test de restauration du snapshot grammaire | **À vérifier** — test ciblé ajouté dans la PR KOToba-01 en cours : suppression depuis l’historique commun après reload. |
-| テーマ別 kanji / pont commun | **À vérifier** — test ciblé ajouté dans la PR KOToba-01 en cours : bilan après reload, prompt, lecture correcte et réponse incorrecte. | **Non applicable au parcours kanji autonome** ; pour le pont テーマ別, reprise commune non encore prouvée | **À vérifier** — test ciblé ajouté dans la PR KOToba-01 en cours : suppression depuis l’historique commun après reload. |
+| テーマ別 grammaire / pont commun | **Vérifié** — PR #187 ouvre le bilan après reload et compare le prompt, la bonne réponse et la réponse incorrecte. | **Vérifié** — PR #123 et test de restauration du snapshot grammaire | **Vérifié** — PR #187 confirme la suppression depuis l’historique commun après reload. |
+| テーマ別 kanji / pont commun | **Vérifié** — PR #187 ouvre le bilan après reload et compare le prompt, la lecture correcte et la réponse incorrecte. | **Vérifié** — PR #189 reprend la session commune et vérifie la banque et la question exactes | **Vérifié** — PR #187 confirme la suppression depuis l’historique commun après reload. |
 | テーマ別 vocabulaire / pont commun | PR #166 ouvre le bilan d’une session vocabulaire sauvegardée par le pont et compare prompt, bonne et mauvaise réponse. | **Vérifié** — reprise commune couverte par PR #123 et tests ciblés | PR #166 vérifie la disparition de la session commune après suppression depuis l’historique. |
 | Random All | PR #167 ouvre le bilan d’une session mixte réelle, vérifie la bonne et la mauvaise réponse de la question source. | **Vérifié** — PR #160 et test de reprise du snapshot mixte | PR #167 vérifie la suppression de la session Random All depuis l’historique. |
 | Boss | PR #168 ouvre le bilan d’une session mixte issue de la banque Boss réelle et compare la bonne et la mauvaise réponse. | **Vérifié** — PR #137 et reprise du snapshot mixte | PR #168 vérifie la suppression de la session Boss depuis l’historique commun. |
@@ -115,23 +115,23 @@ Ces tests couvrent les actions du pont テーマ別 et le stockage commun `shink
 
 La PR #187 ajoute deux tests E2E ciblés pour les sessions テーマ別 grammaire et kanji : ouverture du bilan après rechargement, comparaison du contenu de la question et des réponses, puis suppression depuis l'historique commun. La CI a réussi sur le commit fusionné. Les deux parcours sont désormais vérifiés pour les actions « consulter le bilan » et « supprimer ».
 
-## Mise à jour — PR #189 (en cours)
+## Mise à jour — PR #189 (fusionnée, 2026-12-08)
 
-La PR #189 ajoute une preuve E2E de feedback sur une question réelle de la banque 文法N2 supplémentaire (n2-extra-*) dont la traduction française est disponible. Elle ajoute également une preuve de reprise après reload d'une session テーマ別 kanji dans l'historique commun, avec vérification de l'identité de la banque et de la question restaurée. Les cases correspondantes ne seront confirmées qu'après réussite de la CI et fusion.
+La PR #189 ajoute une preuve E2E de feedback sur une question réelle de la banque 文法N2 supplémentaire (n2-extra-*) dont la traduction française est disponible. Elle ajoute également une preuve de reprise après reload d'une session テーマ別 kanji dans l'historique commun, avec vérification de l'identité de la banque et de la question restaurée. Les deux contrôles ciblés ont réussi avant fusion ; les cases de feedback N2 supplémentaire (exemple français) et de reprise kanji テーマ別 (banque/question exacte) sont désormais vérifiées pour ces exemples.
 
 L'étape 6 reste ouverte. Ces preuves techniques ne constituent pas une validation linguistique des traductions ; l'étape 4 reste un bloqueur obligatoire de clôture KOToba-01.
 
 
-## Mise à jour — PR #190 (en cours)
+## Mise à jour — PR #190 (fusionnée, 2026-12-08)
 
-La PR #190 ajoute un test E2E qui prend une question N3 générée (`source: new`) et une question N3 manuelle (`source: manual`) issues de la banque chargée. Après sélection et réponse, le test compare la section « phrase » du feedback à la traduction française attachée à l'ID de chaque question. La couverture reste partielle : deux exemples représentatifs ne valident ni toutes les questions ni toutes les langues.
+La PR #190 ajoute un test E2E qui prend une question N3 générée (`source: new`) et une question N3 manuelle (`source: manual`) issues de la banque chargée. Après sélection et réponse, le test compare la section « phrase » du feedback à la traduction française attachée à l'ID de chaque question. La CI a réussi avant fusion. La couverture reste partielle : deux exemples représentatifs ne valident ni toutes les questions ni toutes les langues.
 
 L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôture KOToba-01.
 
 
-## Mise à jour — PR #191 (en cours)
+## Mise à jour — PR #191 (fusionnée, 2026-12-08)
 
-La PR #191 ajoute un test E2E de reprise d'une session `grammar-n2` dont l'ordre pointe sur une question réelle `n2-extra-*`. Après reload et reprise depuis l'historique commun, le test vérifie l'ID, le prompt, puis le feedback localisé après une réponse incorrecte. La case de reprise ne sera confirmée qu'après réussite de la CI et fusion.
+La PR #191 ajoute un test E2E de reprise d'une session `grammar-n2` dont l'ordre pointe sur une question réelle `n2-extra-*`. Après reload et reprise depuis l'historique commun, le test vérifie l'ID, le prompt, puis le feedback localisé après une réponse incorrecte. La CI a réussi avant fusion. La reprise de 文法N2 supplémentaire est désormais vérifiée pour un exemple réel en français.
 
 L'étape 6 reste ouverte ; les preuves techniques ne valident pas la qualité linguistique des traductions. L'étape 4 reste bloquante.
 \n\n## Mise à jour — PR #192 (en cours)\n\nLa PR #192 ajoute un test E2E sur une vraie question テーマ別 grammaire : changement de langue pendant la session, fallback explicite anglais, affichage du point grammatical dans l'emplacement de révision et absence de fuite de la glose dans la zone de traduction de phrase. Le statut de cette preuve reste en attente de CI et de fusion.\n\nL'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôture KOToba-01.\n
