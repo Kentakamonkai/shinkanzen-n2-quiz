@@ -170,3 +170,14 @@ Les contrôles de localisation, quality gate et audit navigateur ont réussi pou
 **Limites conservées :** ces tests utilisent des échantillons déterministes et ne couvrent pas chaque question publiée. Les preuves Random All, Boss, Survival et Time Attack restent ciblées sur les sources/questions exercées ; elles ne remplacent pas l'audit exhaustif de toutes les combinaisons. Les banques テーマ別 grammaire et vocabulaire ne disposent pas d'une traduction de phrase localisée dans ces cas : les tests vérifient les fallbacks et la séparation entre glose et traduction. La qualité linguistique des traductions reste à valider à l'étape 4.
 
 L'étape 6 reste ouverte.
+
+
+## Mise à jour — PR #221 et #223–#226 (2026-12-08)
+
+- **PR #221 :** correction de distracteurs ambigus dans une question N2 supplémentaire et trois questions N3, plus correction des lectures 一昨日 et 一昨年 dans les données canonique et legacy. Il s'agit d'une correction de contenu ciblée, pas d'une revue linguistique globale.
+- **PR #223 :** test navigateur du feedback de révision 漢字 pour une fiche réelle, vérifiant mot actif, lecture en hiragana et emplacement de révision dans les 11 locales.
+- **PR #224 :** parcours de réponse correcte d'une question manuelle 文法N3 ; phrase, règle et contexte restent liés à la question active dans les 11 locales.
+- **PR #225 :** même preuve de réponse correcte pour une question N3 générée dans les 11 locales.
+- **PR #226 :** parcours de lecture incorrecte en 漢字 ; feedback de correction révèle le mot et sa lecture exacte, avec emplacement localisé, dans les 11 locales.
+
+Ces tests sont des fixtures représentatives. Ils n'exhaustent pas toutes les questions ni toutes les combinaisons de mode. La validation linguistique exhaustive reste l'étape 4 ; l'étape 6 demeure ouverte.
