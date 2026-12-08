@@ -2506,6 +2506,7 @@ $("mistakes-back").addEventListener("click",()=>screen("dashboard"));
 $("mistake-notebook-filters").addEventListener("click",event=>{const button=event.target.closest("[data-mistake-filter]");if(!button)return;mistakeNotebookFilter=button.dataset.mistakeFilter;renderMistakeNotebook();});
 $("mistake-notebook-search").addEventListener("input",event=>{mistakeNotebookSearch=event.target.value||"";renderMistakeNotebook();});
 $("training-back").addEventListener("click",()=>screen("dashboard"));
+document.querySelectorAll(".game-card").forEach(button=>button.addEventListener("click",()=>startSelectedMode(button.dataset.mode)));
 document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.mode;if(mode==="classic"){state.lang=$("dashboard-language-select").value||"fr";$("language-select").value=state.lang;translateUi();screen("subject");}else startSelectedMode(mode);}));
 $("time-attack-back")?.addEventListener("click",()=>screen("training"));
 $("time-attack-subject-grid")?.addEventListener("click",event=>{const button=event.target.closest("[data-time-attack-subject]");if(button)startTimeAttackForSubject(button.dataset.timeAttackSubject);});
