@@ -1,7 +1,7 @@
 # KOToba-01 — Audit de couverture de l'étape 6
 
 **Date :** 2026-12-08  
-**Base examinée :** `main`, commit `c4cab962c6b06350bd590f43005472b1ce004aef` (après PR #190 ; PR #171 et #186 hors périmètre KOToba-01)  
+**Base examinée :** `main`, commit `abb58739e53c496eee9906dc0c57ed9dd5699233` (après PR #191 ; PR #171 et #186 hors périmètre KOToba-01)  
 **Périmètre :** preuves automatisées présentes dans `tests/site-audit.spec.cjs`, les tests Node associés et les adaptateurs/actions de session dans `app.js`, `n3.js`, `kanji-study.js` et `theme-betsu.js`.
 
 Cet audit classe la **preuve existante**, pas la qualité linguistique des traductions ni l'absence de défaut en production. « Non confirmé » signifie qu'aucun test ciblé retrouvé ne démontre la combinaison ; cela ne prouve pas que le code est défectueux.
@@ -134,3 +134,4 @@ L'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôtu
 La PR #191 ajoute un test E2E de reprise d'une session `grammar-n2` dont l'ordre pointe sur une question réelle `n2-extra-*`. Après reload et reprise depuis l'historique commun, le test vérifie l'ID, le prompt, puis le feedback localisé après une réponse incorrecte. La case de reprise ne sera confirmée qu'après réussite de la CI et fusion.
 
 L'étape 6 reste ouverte ; les preuves techniques ne valident pas la qualité linguistique des traductions. L'étape 4 reste bloquante.
+\n\n## Mise à jour — PR #192 (en cours)\n\nLa PR #192 ajoute un test E2E sur une vraie question テーマ別 grammaire : changement de langue pendant la session, fallback explicite anglais, affichage du point grammatical dans l'emplacement de révision et absence de fuite de la glose dans la zone de traduction de phrase. Le statut de cette preuve reste en attente de CI et de fusion.\n\nL'étape 6 reste ouverte et l'étape 4 demeure le bloqueur obligatoire de clôture KOToba-01.\n
