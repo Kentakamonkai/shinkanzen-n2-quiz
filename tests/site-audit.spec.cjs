@@ -3684,7 +3684,7 @@ test("N2 extra grammar sessions resume the real saved question and localized fee
       createdAt: "2026-12-08T09:00:00.000Z",
       updatedAt: "2026-12-08T09:01:00.000Z",
       completed: false,
-      paused: true,
+      paused: false,
       mode: "classic",
       modeLabel: "Classique",
       order: [index],
