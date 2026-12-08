@@ -4495,7 +4495,7 @@ body.arcade-dialog-open{overflow:hidden}
 .app-update-dialog h2{margin:0 0 10px;font-size:19px;line-height:1.35;color:#f2f6ff}
 .app-update-dialog p{margin:0;color:#bfcee4;font-size:13px;line-height:1.7}
 .app-update-actions{display:grid;gap:9px;margin-top:20px}
-.app-update-actions button{min-height:43px;padding:10px 14px;border-radius:10px;font:700 13px/1.3 inherit;cursor:pointer}
+.app-update-actions button{min-height:43px;padding:10px 14px;border-radius:10px;font-family:inherit;font-size:13px;font-weight:700;line-height:1.3;cursor:pointer}
 .app-update-now{border:1px solid #4b91ed;background:linear-gradient(110deg,#2678db,#315fc0);color:#fff;box-shadow:0 5px 16px rgba(28,102,205,.25)}
 .app-update-later{border:1px solid #435675;background:#1c2b42;color:#dce8fa}
 .app-update-actions button:focus-visible,.app-update-indicator:focus-visible{outline:2px solid #a8ceff;outline-offset:3px}
