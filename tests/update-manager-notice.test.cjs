@@ -16,7 +16,7 @@ test("update notice is localized, discreet, and offers an explicit reload choice
     assert.match(manager, new RegExp('"' + language.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '":\\{label:'));
   }
   assert.match(manager, /function ensureIcon\(\)/);
-  assert.match(manager, /id="app-update-indicator"/);
+  assert.match(manager, /icon\.id="app-update-indicator"/);
   assert.match(manager, /function openDialog\(\)/);
   assert.match(manager, /function reloadNow\(\)/);
   assert.match(manager, /now\.textContent=t\.now/);
