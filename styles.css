@@ -4338,3 +4338,46 @@ body[data-theme="night"] :is(#screen-n2-world,#screen-n3-quiz,#screen-theme-bets
   .section-heading p,.n2-session-copy p,.n2-selection-hint,.n2-chapter-card small,
   .n3-chapter-card small,.kanji-panel-heading p
 ) { color: #b9c8df !important; }
+
+
+/* N3 world and personal question lists were separate selection screens. */
+body[data-theme="night"] #screen-n3-world :is(
+  .n3-world-hero,.n3-selection-heading,.n3-world-note,.n3-selection-footer
+) { color: #edf3ff !important; }
+body[data-theme="night"] #screen-n3-world :is(
+  .n3-world-hero h1,.n3-world-hero p,.n3-world-stats,.n3-selection-heading h2,
+  .n3-selection-heading p,.n3-selection-counter,.n3-selection-footer,
+  .n3-selection-footer p,.n3-world-note p
+) { color: #edf3ff !important; }
+body[data-theme="night"] #screen-n3-world .n3-chapter-card {
+  background: linear-gradient(150deg,#17263d,#111e32) !important;
+  color: #edf3ff !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-n3-world .n3-chapter-card small { color: #b9c8df !important; }
+body[data-theme="night"] #screen-n3-world .n3-chapter-card.selected {
+  background: linear-gradient(145deg,#263954,#1b2d46) !important;
+  border-color: #d2ad65 !important;
+}
+body[data-theme="night"] #screen-question-lists :is(
+  .section-heading,h1,h2,h3,h4,p,.question-lists-sidebar,
+  .question-lists-main,.question-lists-manager,.question-list-active-header,
+  .question-list-entries,.question-list-create-form label
+) { color: #edf3ff !important; }
+body[data-theme="night"] #screen-question-lists :is(
+  .question-lists-sidebar,.question-lists-main,.question-lists-manager,
+  .question-list-active-header,.question-list-entries,.question-list-create-form
+) {
+  background-color: #17263d !important;
+  border-color: #344a68 !important;
+}
+body[data-theme="night"] #screen-question-lists :is(
+  .muted,.section-heading p,.question-list-empty,.question-list-description,
+  .question-list-meta,.question-list-entry small
+) { color: #b9c8df !important; }
+body[data-theme="night"] #screen-question-lists input {
+  background: #101c2e !important;
+  color: #edf2ff !important;
+  border-color: #405779 !important;
+}
+body[data-theme="night"] #screen-question-lists input::placeholder { color: #91a2bc !important; }
