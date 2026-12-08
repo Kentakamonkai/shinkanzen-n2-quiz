@@ -2022,15 +2022,15 @@ window.KANJI_STUDY_DATA = (window.KANJI_STUDY_DATA || []).concat(
     "number": 87,
     "kanji": "昨",
     "word": "一昨日",
-    "reading": "おととい",
-    "example": "一昨日はおとといのことだ。"
+    "reading": "いっさくじつ",
+    "example": "一昨日、友達に会った。"
   },
   {
     "step": 2,
     "number": 87,
     "kanji": "昨",
     "word": "一昨年",
-    "reading": "おととし",
+    "reading": "いっさくねん",
     "example": "一昨年、日本へ来た。"
   },
   {
