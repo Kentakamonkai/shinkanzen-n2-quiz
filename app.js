@@ -2931,7 +2931,7 @@ console.info("赤門会 N2 grammar practice ready",DATA.questions.length,"questi
 // UPDATE-01: persist and resume the active learning session across an explicit app reload.
 window.addEventListener("app-update-before-reload",()=>{
   try{
-    if(state&&state.sessionId){
+    if(state&&state.sessionId&&(document.getElementById("screen-quiz")?.classList.contains("active")||document.getElementById("screen-pause")?.classList.contains("active"))){
       saveSession();
       sessionStorage.setItem("akamonkai-update-resume",JSON.stringify({kind:"main",id:state.sessionId}));
       return;
