@@ -175,3 +175,14 @@ Le test E2E N3 passe désormais par la liste commune après reload : il ouvre le
 - **Time Attack :** même contrôle de feedback après reprise dans les 11 locales, avec conservation de l'échéance absolue (PR #219).
 
 Les quatre dernières lignes sont des preuves E2E représentatives, pas une certification exhaustive de toutes les questions ou de toutes les combinaisons banque × mode. L'étape 6 reste en cours ; l'étape 4 reste le bloqueur obligatoire de clôture KOToba-01.
+
+
+## Mise à jour de couverture — PR #221 et #223–#226 (2026-12-08)
+
+- **Données source :** distracteurs N2-extra/N3 corrigés et lectures 一昨日／一昨年 harmonisées entre canonique et legacy (PR #221).
+- **漢字 — réponse correcte :** feedback de la fiche active, lecture correcte et libellé de localisation de révision dans les 11 locales (PR #223).
+- **文法N3 manuel — réponse correcte :** feedback phrase/règle/contexte vérifié dans les 11 locales (PR #224).
+- **文法N3 généré — réponse correcte :** même vérification sur une question générée dans les 11 locales (PR #225).
+- **漢字 — lecture incorrecte :** correction, mot et lecture attendue, ainsi que le libellé localisé de révision, vérifiés dans les 11 locales (PR #226).
+
+Les preuves 漢字 et N3 restent déterministes et représentatives. Elles ne certifient pas toutes les entrées publiées. L'étape 6 reste en cours ; l'étape 4 reste le bloqueur obligatoire de clôture.
