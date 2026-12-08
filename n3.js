@@ -350,6 +350,7 @@
   $("n3-quiz-back")?.addEventListener("click",backToWorld);
   $("n3-result-back")?.addEventListener("click",backToWorld);
   $("n3-result-retry")?.addEventListener("click",startSession);
-  window.N3Study={renderSelection,toggleBlock,startSession,resumeSession,translate};
+  window.N3Study={renderSelection,toggleBlock,startSession,resumeSession,translate,saveCurrentSession:()=>saveSession(false),getCurrentSessionId:()=>sessionId};
+  window.addEventListener("app-update-before-reload",()=>{if(sessionId){saveSession(false);try{sessionStorage.setItem("akamonkai-update-resume",JSON.stringify({kind:"n3",id:sessionId}));}catch(error){}}});
   translate();
 })();
