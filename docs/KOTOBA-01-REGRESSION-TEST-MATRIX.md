@@ -164,9 +164,11 @@ Le test E2E N3 passe désormais par la liste commune après reload : il ouvre le
 
 ## Mise à jour de couverture — PR #211 à #219 (2026-12-08)
 
-- **文法N2 base / 文法N2 supplémentaire :** feedback après réponse correcte et contrôle de plusieurs questions distinctes dans les 11 locales (PR #211, #214, #215). La reprise N2 supplémentaire après reload est également couverte dans les 11 locales par les preuves précédentes de PR #207 et les parcours ciblés.
-- **テーマ別 vocabulaire :** quatre fixtures vérifiées dans les 11 locales ; la définition du mot actif est affichée dans le bon emplacement et n'est pas confondue avec une traduction de phrase (PR #212).
-- **テーマ別 grammaire :** fallback localisé vérifié dans les 11 locales et absence de fuite de la glose source (PR #213). La banque ne fournit pas de traduction de phrase localisée pour ce parcours.
+- **文法N2 base :** feedback après réponse correcte dans les 11 locales (PR #210).
+- **文法N2 supplémentaire :** feedback après réponse correcte et contrôle de trois questions distinctes contre leur propre traduction dans les 11 locales (PR #212 et #215). La reprise après reload est également testée dans les 11 locales par PR #207.
+- **文法N3 manuel :** phrase, règle et contexte de la question active vérifiés dans les 11 locales (PR #211).
+- **テーマ別 vocabulaire :** quatre fixtures vérifiées dans les 11 locales ; la définition du mot actif est affichée dans le bon emplacement et n'est pas confondue avec une traduction de phrase (PR #213).
+- **テーマ別 grammaire :** fallback localisé vérifié dans les 11 locales et absence de fuite de la glose source (PR #214). La banque ne fournit pas de traduction de phrase localisée pour ce parcours.
 - **Random All :** grammaire N2, vocabulaire et kanji — feedback lié à la source active vérifié dans les 11 locales (PR #216).
 - **Boss :** grammaire, vocabulaire et kanji — feedback lié à la source active vérifié dans les 11 locales ; l'exemple kanji est exclu de la zone de traduction (PR #217).
 - **Survival :** feedback de la question N2 supplémentaire restauré après reload dans les 11 locales (PR #218).
