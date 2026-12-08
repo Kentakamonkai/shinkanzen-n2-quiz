@@ -4021,3 +4021,62 @@ test("N3 chapter selection and personal question-list headings keep readable nig
   const listPanel = await page.locator("#question-lists-workspace").evaluate(el => getComputedStyle(el).color);
   expect(listPanel).toBe("rgb(237, 243, 255)");
 });
+
+
+test("arcade mini-games use all five real subject pools and keep a compact readable two-column layout", async ({ page }) => {
+  await prepare(page);
+  const poolCounts = await page.evaluate(() => {
+    const questions = window.randomAllQuiz?.collectQuestions?.() || [];
+    return window.randomAllQuiz?.subjectCounts?.(questions) || {};
+  });
+  for (const subject of ["文法N2", "文法N3", "語彙", "テーマ別", "漢字"]) {
+    expect(poolCounts[subject], subject + " must have a real question pool").toBeGreaterThanOrEqual(10);
+  }
+
+  const copy = await page.locator(".game-zone.arcade-zone").evaluate(el => ({
+    lead: el.querySelector('[data-onboarding="gameLead"]')?.textContent,
+    boss: el.querySelector('[data-onboarding="bossDesc"]')?.textContent
+  }));
+  expect(copy.lead).toBe("Gagne beaucoup d'XP et monte de niveau facilement.");
+  for (const label of ["文法N2", "文法N3", "テーマ別", "語彙", "漢字"]) expect(copy.boss).toContain(label);
+
+  await page.locator('.game-card[data-mode="boss"]').click();
+  await expect(page.locator("#mini-game-dialog")).toBeVisible();
+  await expect(page.locator("#mini-game-dialog-description")).toContainText("grammaire N2 et N3");
+  await page.locator("#mini-game-dialog-start").click();
+  const bossSubjects = await page.evaluate(() =>
+    [...new Set((window.ACTIVE_QUIZ_DATA?.questions || []).map(question => question._randomSubject))]
+  );
+  for (const subject of ["文法N2", "文法N3", "語彙", "テーマ別", "漢字"]) expect(bossSubjects).toContain(subject);
+
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+  await page.locator('.game-card[data-mode="timed"]').click();
+  await page.locator("#mini-game-dialog-start").click();
+  await expect(page.locator("#screen-timed-select")).toHaveClass(/active/);
+  await expect(page.locator("#time-attack-subject-grid [data-time-attack-subject]")).toHaveCount(6);
+  for (const subject of ["all", "文法N2", "文法N3", "テーマ別", "語彙", "漢字"]) {
+    const button = page.locator('#time-attack-subject-grid [data-time-attack-subject="' + subject + '"]');
+    await expect(button).toBeVisible();
+  }
+  await page.locator('#time-attack-subject-grid [data-time-attack-subject="文法N3"]').click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  const timedQuestions = await page.evaluate(() => window.ACTIVE_QUIZ_DATA?.questions || []);
+  expect(timedQuestions).toHaveLength(10);
+  expect(timedQuestions.every(question => question._randomSubject === "文法N3")).toBe(true);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => {
+    document.querySelectorAll(".screen").forEach(screen => screen.classList.remove("active"));
+    document.querySelector("#screen-dashboard").classList.add("active");
+    document.body.removeAttribute("data-theme");
+  });
+  const arcade = await page.locator(".game-grid.arcade-grid").evaluate(el => ({
+    columns: getComputedStyle(el).gridTemplateColumns,
+    smartBackground: getComputedStyle(el.querySelector(".arcade-smart")).backgroundColor,
+    smartText: getComputedStyle(el.querySelector(".arcade-smart strong")).color
+  }));
+  expect(arcade.columns.trim().split(/\\s+/)).toHaveLength(2);
+  expect(arcade.smartBackground).not.toBe("rgb(255, 255, 255)");
+  expect(arcade.smartText).not.toBe("rgb(255, 255, 255)");
+});
