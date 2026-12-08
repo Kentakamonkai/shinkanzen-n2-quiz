@@ -2425,6 +2425,8 @@ test("Time Attack restores the exact localized feedback for an answered question
   await prepare(page);
   await openTrainingModes(page);
   await page.evaluate(() => startSelectedMode("timed"));
+  await expect(page.locator("#screen-timed-select")).toHaveClass(/active/);
+  await page.locator('[data-time-attack-subject="all"]').click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   const fixture = await page.evaluate(() => {
     const question = window.ACTIVE_QUIZ_DATA.questions[state.order[state.index]];
@@ -2540,6 +2542,8 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
   await prepare(page);
   await openTrainingModes(page);
   await page.evaluate(() => startSelectedMode("timed"));
+  await expect(page.locator("#screen-timed-select")).toHaveClass(/active/);
+  await page.locator('[data-time-attack-subject="文法N2"]').click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect.poll(() => page.locator("#question-count").textContent()).toMatch(/\d+:\d{2}/);
 
@@ -2566,10 +2570,12 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
   const saved = await page.evaluate(() => {
     const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
     const session = sessions.find(item => item.mode === "timed");
-    const question = window.GRAMMAR_QUIZ_DATA.questions[session.order[session.index]];
+    const question = window.ACTIVE_QUIZ_DATA.questions[session.order[session.index]];
     return {
       sessionId: session.sessionId,
       subject: session.subjectId,
+      subjectLabel: session.subjectLabel,
+      selectedSubjects: [...new Set((session.randomAllQuestionBank || []).map(item => item._randomSubject))],
       mode: session.mode,
       order: session.order,
       index: session.index,
@@ -2579,7 +2585,9 @@ test("Time Attack countdown starts and advances while the quiz stays active", as
       prompt: question?.prompt
     };
   });
-  expect(saved.subject).toBe("grammar-n2");
+  expect(saved.subject).toBe("random-all");
+  expect(saved.subjectLabel).toContain("文法N2");
+  expect(saved.selectedSubjects).toEqual(["文法N2"]);
   expect(saved.mode).toBe("timed");
   expect(saved.index).toBe(1);
   expect(saved.answers).toEqual({ "0": firstAnswer });
