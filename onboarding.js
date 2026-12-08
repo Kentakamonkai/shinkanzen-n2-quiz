@@ -816,17 +816,17 @@ syncFloatingAvatar();setInterval(syncFloatingAvatar,1200);
 
 function syncV2GameCopy(){
  const copy={
- fr:["Les mini-jeux sont le moyen de gagner de l'XP et de faire monter ton niveau.","Un mélange aléatoire de toutes les notions de grammaire N2.","5 minutes pour répondre au maximum de questions."],
- en:["Play mini-games to earn XP and level up.","A random mix of all N2 grammar topics.","5 minutes to answer as many questions as possible."],
- vi:["Chơi mini-game để kiếm XP và lên cấp.","Kết hợp ngẫu nhiên tất cả các chủ điểm ngữ pháp N2.","5 phút để trả lời nhiều câu hỏi nhất có thể."],
- "zh-CN":["通过迷你游戏获得 XP 并提升等级。","随机混合所有 N2 语法知识点。","用 5 分钟尽可能多地回答问题。"],
- "zh-TW":["透過迷你遊戲獲得 XP 並提升等級。","隨機混合所有 N2 文法項目。","用 5 分鐘盡可能回答更多題目。"],
- ko:["미니 게임을 플레이해 XP를 얻고 레벨을 올리세요.","모든 N2 문법 항목을 무작위로 섞어 출제합니다.","5분 동안 최대한 많은 문제에 답하세요."],
- es:["Juega a los minijuegos para ganar XP y subir de nivel.","Una mezcla aleatoria de todos los temas de gramática N2.","Tienes 5 minutos para responder la mayor cantidad de preguntas posible."],
- it:["Gioca ai minigiochi per ottenere XP e salire di livello.","Un mix casuale di tutti gli argomenti di grammatica N2.","5 minuti per rispondere al maggior numero possibile di domande."],
- ne:["XP कमाउन र स्तर बढाउन मिनी-गेम खेल्नुहोस्।","N2 व्याकरणका सबै विषयहरूबाट अनियमित मिश्रण।","५ मिनेटमा सकेसम्म धेरै प्रश्नको उत्तर दिनुहोस्।"],
- my:["XP ရယူပြီး အဆင့်တက်ရန် မီနီဂိမ်းများ ကစားပါ။","N2 သဒ္ဒါအကြောင်းအရာအားလုံးကို ကျပန်းရောနှောထားသည်။","၅ မိနစ်အတွင်း မေးခွန်းများကို အများဆုံးဖြေပါ။"],
- be:["Гуляй у міні-гульні, каб зарабляць XP і павышаць узровень.","Выпадковая сумесь усіх тэм граматыкі N2.","5 хвілін, каб адказаць на як мага большую колькасць пытанняў."]
+ fr:["Gagne beaucoup d'XP et monte de niveau facilement.","20 questions mêlant 文法N2, 文法N3, テーマ別, 語彙 et 漢字. 3 cœurs pour vaincre le Boss.","5 minutes pour répondre au maximum de questions."],
+ en:["Earn lots of XP and level up easily.","20 questions mixing 文法N2, 文法N3, テーマ別, 語彙 and 漢字. 3 hearts to defeat the Boss.","5 minutes to answer as many questions as possible."],
+ vi:["Kiếm thật nhiều XP và lên cấp dễ dàng.","20 câu hỏi kết hợp cả năm môn học: 文法N2, 文法N3, テーマ別, 語彙 và 漢字. Có 3 trái tim để đánh bại Boss.","5 phút để trả lời nhiều câu hỏi nhất có thể."],
+ "zh-CN":["获得大量 XP，轻松升级。","20 道题目混合五个科目：文法N2、文法N3、テーマ別、語彙和漢字。用 3 颗心击败 Boss。","用 5 分钟尽可能多地回答问题。"],
+ "zh-TW":["獲得大量 XP，輕鬆升級。","20 題混合五個科目：文法N2、文法N3、テーマ別、語彙和漢字。用 3 顆愛心擊敗 Boss。","用 5 分鐘盡可能回答更多題目。"],
+ ko:["XP를 많이 얻고 쉽게 레벨을 올리세요.","文法N2, 文法N3, テーマ別, 語彙, 漢字 다섯 과목이 섞인 20문제입니다. 하트 3개로 보스를 물리치세요.","5분 동안 최대한 많은 문제에 답하세요."],
+ es:["Gana mucha XP y sube de nivel fácilmente.","20 preguntas que combinan las cinco materias: 文法N2, 文法N3, テーマ別, 語彙 y 漢字. Tienes 3 corazones para derrotar al Boss.","Tienes 5 minutos para responder la mayor cantidad de preguntas posible."],
+ it:["Ottieni molti XP e sali di livello facilmente.","20 domande che mescolano le cinque materie: 文法N2, 文法N3, テーマ別, 語彙 e 漢字. Hai 3 cuori per sconfiggere il Boss.","5 minuti per rispondere al maggior numero possibile di domande."],
+ ne:["धेरै XP कमाउनुहोस् र सजिलै स्तर बढाउनुहोस्।","पाँचै विषयका २० प्रश्न: 文法N2, 文法N3, テーマ別, 語彙 र 漢字। Boss लाई हराउन ३ जीवन छन्।","५ मिनेटमा सकेसम्म धेरै प्रश्नको उत्तर दिनुहोस्।"],
+ my:["XP များများရယူပြီး အဆင့်ကို လွယ်ကူစွာ မြှင့်တင်ပါ။","ဘာသာရပ်ငါးခုလုံးပါဝင်သော မေးခွန်း ၂၀: 文法N2၊ 文法N3၊ テーマ別၊ 語彙 နှင့် 漢字။ Boss ကို အနိုင်ယူရန် အသက် ၃ ခုရှိသည်။","၅ မိနစ်အတွင်း မေးခွန်းများကို အများဆုံးဖြေပါ။"],
+ be:["Атрымлівай шмат XP і лёгка павышай узровень.","20 пытанняў па пяці прадметах: 文法N2, 文法N3, テーマ別, 語彙 і 漢字. 3 сэрцы, каб перамагчы Боса.","5 хвілін, каб адказаць на як мага большую колькасць пытанняў."]
  };
  const values=copy[state.lang]||copy.fr;
  const lead=document.querySelector('[data-onboarding="gameLead"]'),boss=document.querySelector('[data-onboarding="bossDesc"]'),timed=document.querySelector('[data-onboarding="timedDesc"]');
