@@ -24,7 +24,7 @@ test("canonical IDs are accepted as bounded metadata without changing legacy que
 
 test("missing or malformed canonical IDs fall back to legacy sync identity", () => {
   const api = loadTestApi();
-  for (const value of ["", "   ", "x".repeat(161), "bad\nvalue"]) {
+  for (const value of ["", "   ", "x".repeat(161), "bad\nvalue", "bad/id"]) {
     assert.equal(api.canonicalQuestionId({ _canonicalQuestionId: value }), null);
   }
   const legacy = { id: "legacy-theme", _sourceSubject: "theme-betsu-kanji", term: "漢字", group: "A" };
