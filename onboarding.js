@@ -309,7 +309,7 @@ function applyOnboardingTranslations(){
  const navRoot=$("mobile-nav");if(navRoot)navRoot.setAttribute("aria-label",pageText("navMain"));
 
  const greeting=$("dashboard-greeting");if(greeting)greeting.textContent=player.name||tr("playerDefault");
- const smart=$("dashboard-smart-status");if(smart)smart.textContent=tr("smartDesc");
+ const smart=$("dashboard-smart-status");if(smart)smart.textContent=tr("smartXp");
  const title=$("training-heading");if(title)title.textContent=tr("trainingTitle");
  const intro=$("training-intro");if(intro)intro.textContent=tr("trainingLead");
  const progress=$("progress-heading");if(progress)progress.textContent=tr("progressTitle");
