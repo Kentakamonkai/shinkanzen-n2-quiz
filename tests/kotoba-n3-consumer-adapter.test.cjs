@@ -125,7 +125,7 @@ test("all live N3 legacy questions match their canonical Japanese prompt, choice
   for (const question of legacyQuestions) {
     const display = adapter.toDisplayQuestion(question);
     assert.ok(display, "Missing canonical mapping for " + question.id);
-    const canonical = index.get(question.id);
+    const canonical = canonicalBank.find(record => record.provenance.sourceId === question.id);
     assert.equal(display.prompt, canonical.source.prompt, question.id);
     assert.deepEqual(Array.from(display.choices), Array.from(question.choices), question.id);
     assert.equal(display.answer, question.answer, question.id);
