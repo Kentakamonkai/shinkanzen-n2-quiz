@@ -1,9 +1,9 @@
 # KOToba-01 — Cartographie des consommateurs de questions et traductions
 
-**État au :** 2026-12-09  
-**Branche d'audit :** `kotoba-01/phase-3-theme-betsu-consumer`  
-**Base vérifiée :** `main` après fusion des PR #244–#245 ; intégration N2 commun portée par PR #246 ; intégration N3 autonome portée par PR #247 ; intégration flashcards 漢字 portée par PR #248.  
-**Statut :** intégration progressive en cours ; moteur commun N2 base et supplémentaire branché sur les identités canoniques, le parcours autonome テーマ別 est également raccordé par PR #249 ; Random All et Boss portent les identités canoniques explicites pour leurs sources non-N2 (PR #250 et intégration Boss #251). La synchronisation collective reçoit maintenant ces IDs comme métadonnées sans changer les clés legacy d'idempotence.
+**État au :** 2026-12-10  
+**Branche d'audit :** `main` après fusion des PR #244–#251  
+**Base vérifiée :** `main` après fusion des PR #244–#251, couvrant le runtime, les consommateurs N2/N3/漢字/テーマ別, Random All, Boss et la synchronisation collective.  
+**Statut :** phase 3 — intégration technique des identités canoniques dans les consommateurs — terminée sur le périmètre documenté. Les PR #246–#251 raccordent le moteur commun N2, N3, 漢字, テーマ別, Random All, Boss et la synchronisation collective. La revue linguistique exhaustive et la certification des traductions restent hors de ce périmètre.
 
 ## 1. Conclusion exécutive
 
@@ -16,7 +16,7 @@ Le runtime réel est distribué entre :
 - des sources et dictionnaires localisés chargés séparément ;
 - la synchronisation collective qui construit ses propres clés de question.
 
-**Conséquence :** le premier consommateur partagé est intégré sans changer le format des sessions. Le consommateur autonome テーマ別 est intégré par PR #249 ; les portions non-N2 des banques mixtes et la synchronisation collective doivent encore être adaptées. Le chargement n'est pas déclenché au démarrage de l'application.
+**Conséquence :** les consommateurs recensés disposent désormais d'un raccordement canonique explicite, avec chargement différé et conservation des structures legacy. Cette clôture ne certifie ni l'exhaustivité de chaque parcours ni la qualité linguistique des traductions. Le chargement des banques canoniques n'est pas déclenché au démarrage initial de l'application.
 
 ## 2. Sources de données et construction des banques
 
@@ -151,3 +151,23 @@ La prochaine livraison doit transformer ces risques en contrats d'adaptation tes
 - Le RPC à quatre arguments reste disponible pour les clients précédents. Le nouveau RPC à cinq arguments enregistre l'ID canonique et met à jour l'agrégat canonique seulement après une insertion d'événement inédite.
 - La migration `20261209080627_collective_canonical_question_ids` a été appliquée au projet Supabase ; la colonne, la table, les droits et les deux signatures RPC ont été vérifiés. La table agrégée n'est pas directement lisible par les rôles `anon` ou `authenticated`; l'accès aux agrégats passe par le RPC authentifié.
 - Les identifiants canoniques sont des métadonnées seulement : aucun prompt, choix, traduction ou réponse canonique `needs_review` n'est activé par cette étape.
+
+
+## 13. Clôture de l'intégration des consommateurs — phase 3 (2026-12-10)
+
+**Statut : terminée sur le périmètre d'intégration des identités canoniques.**
+
+La phase 3 a raccordé les consommateurs recensés dans cette cartographie :
+
+- **PR #246 :** moteur commun N2 base et supplémentaire ;
+- **PR #247 :** parcours autonome 文法N3 ;
+- **PR #248 :** flashcards 漢字 ;
+- **PR #249 :** parcours autonome テーマ別 ;
+- **PR #250 :** Random All ;
+- **PR #251 :** synchronisation collective et lancement Boss.
+
+Les adaptateurs reposent sur des identités ou provenances explicites et des validations exactes. Ils n'utilisent pas de rapprochement approximatif ni d'index du pool mélangé comme identité canonique. Les IDs canoniques restent des métadonnées distinctes des identifiants legacy ; les snapshots, clés d'idempotence, réponses, progression et historiques ne sont pas réécrits par cette intégration. Les traductions canoniques non vérifiées restent désactivées.
+
+Les workflows requis des PR #246–#251 ont été vérifiés sur leurs commits de PR avant fusion. Les contrôles post-fusion déclenchés sur `main` peuvent terminer indépendamment ; leur état ne doit pas être déduit des contrôles de PR.
+
+**Limites :** cette clôture porte sur le raccordement technique des consommateurs recensés. Elle ne certifie pas l'exhaustivité des tests de chaque question, la compatibilité de tout ancien snapshot ni la qualité linguistique des traductions. La revue linguistique exhaustive de l'étape 4 reste distincte et nécessaire avant la clôture globale de KOToba-01.
