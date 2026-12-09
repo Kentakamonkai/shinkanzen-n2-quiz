@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
+const vm = require("node:vm");
 const { indexCanonicalBanks } = require("../scripts/kotoba-canonical-runtime.js");
 const { createThemeBetsuAdapter } = require("../scripts/kotoba-theme-betsu-adapter.js");
 
@@ -16,7 +17,6 @@ test("the theme-betsu adapter indexes all 240 canonical records by explicit lega
   assert.equal(adapter.size, 240);
   assert.deepEqual(adapter.categoryCounts, { vocabulary: 109, grammar: 43, kanji: 88 });
   for (const record of bank) {
-    const answer = createThemeBetsuAdapter.answerText ? createThemeBetsuAdapter.answerText(record) : null;
     const expectedAnswer = record.answer.text || record.choices.find(choice => choice.id === record.answer.choiceId).text;
     const question = {
       _canonicalSourceId: record.provenance.sourceId,
@@ -73,4 +73,41 @@ test("the adapter rejects incomplete, duplicate, or wrong-module canonical input
   const wrongBank = bank.map(record => ({ ...record, module: "語彙" }));
   const wrongIndex = indexCanonicalBanks(wrongBank);
   assert.throws(() => createThemeBetsuAdapter(wrongIndex, wrongBank), /Invalid canonical/);
+});
+
+test("all canonical source IDs point to their exact legacy source rows", () => {
+  const source = fs.readFileSync(path.join(ROOT, "theme-betsu-data.js"), "utf8");
+  const sandbox = { window: {} };
+  vm.runInNewContext(source, sandbox);
+  const data = sandbox.window.THEME_BETSU_DATA;
+  const bank = loadBanks()[5];
+  for (const record of bank) {
+    const sourceId = record.provenance.sourceId;
+    if (record.category === "vocabulary") {
+      const match = /^vocabulary-(\\d+)-(\\d+)$/.exec(sourceId);
+      assert.ok(match, sourceId);
+      const row = data.vocabulary[Number(match[2]) - 1];
+      assert.ok(row, sourceId);
+      assert.equal(row[0], record.chapter);
+      assert.equal(row[1], record.term);
+    } else if (record.category === "grammar") {
+      const match = /^grammar-(\\d+)-(\\d+)-example-(\\d+)$/.exec(sourceId);
+      assert.ok(match, sourceId);
+      const row = data.grammar[Number(match[2]) - 1];
+      assert.ok(row, sourceId);
+      assert.equal(row[0], record.chapter);
+      assert.equal(row[1], record.grammarName);
+      assert.equal(row[3], record.form);
+      assert.equal(row[4][Number(match[3]) - 1], record.source.explanation);
+    } else {
+      const match = /^kanji-(\\d+)-(\\d+)$/.exec(sourceId);
+      assert.ok(match, sourceId);
+      const row = data.kanji[Number(match[2]) - 1];
+      assert.ok(row, sourceId);
+      assert.equal(row[0], record.chapter);
+      assert.equal(row[1], record.word);
+      assert.equal(row[2], record.reading);
+      assert.equal(row[3], record.group);
+    }
+  }
 });
