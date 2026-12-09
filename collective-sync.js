@@ -4,7 +4,7 @@
     const value = question && (question._canonicalQuestionId || question.canonicalId);
     if (typeof value !== "string") return null;
     const id = value.trim();
-    if (!id || id.length > 160 || /[\u0000-\u001f\u007f]/.test(id)) return null;
+    if (!/^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$/.test(id)) return null;
     return id;
   }
 
