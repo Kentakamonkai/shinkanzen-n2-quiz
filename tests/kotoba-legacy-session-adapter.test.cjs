@@ -46,8 +46,13 @@ test("session serialization keeps the legacy payload and position-keyed answers 
   assert.match(snapshot, /questionIndex/);
 });
 
-test("adapter is deliberately not loaded into the production page in this phase", () => {
+test("canonical runtime and legacy adapter load after every legacy consumer", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-  assert.doesNotMatch(html, /kotoba-canonical-legacy-adapter\.js/);
-  assert.doesNotMatch(html, /kotoba-canonical-runtime\.js/);
+  const required = [
+    "exam-calendar.js",
+    "scripts/kotoba-canonical-runtime.js",
+    "scripts/kotoba-canonical-legacy-adapter.js"
+  ].map(path => html.indexOf(path));
+  assert.ok(required.every(index => index >= 0), "all runtime scripts are present");
+  assert.deepEqual(required, required.slice().sort((a, b) => a - b));
 });
