@@ -84,14 +84,14 @@ test("all canonical source IDs point to their exact legacy source rows", () => {
   for (const record of bank) {
     const sourceId = record.provenance.sourceId;
     if (record.category === "vocabulary") {
-      const match = /^vocabulary-(\\d+)-(\\d+)$/.exec(sourceId);
+      const match = /^vocabulary-(\d+)-(\d+)$/.exec(sourceId);
       assert.ok(match, sourceId);
       const row = data.vocabulary[Number(match[2]) - 1];
       assert.ok(row, sourceId);
       assert.equal(row[0], record.chapter);
       assert.equal(row[1], record.term);
     } else if (record.category === "grammar") {
-      const match = /^grammar-(\\d+)-(\\d+)-example-(\\d+)$/.exec(sourceId);
+      const match = /^grammar-(\d+)-(\d+)-example-(\d+)$/.exec(sourceId);
       assert.ok(match, sourceId);
       const row = data.grammar[Number(match[2]) - 1];
       assert.ok(row, sourceId);
@@ -100,7 +100,7 @@ test("all canonical source IDs point to their exact legacy source rows", () => {
       assert.equal(row[3], record.form);
       assert.equal(row[4][Number(match[3]) - 1], record.source.explanation);
     } else {
-      const match = /^kanji-(\\d+)-(\\d+)$/.exec(sourceId);
+      const match = /^kanji-(\d+)-(\d+)$/.exec(sourceId);
       assert.ok(match, sourceId);
       const row = data.kanji[Number(match[2]) - 1];
       assert.ok(row, sourceId);
