@@ -53,5 +53,6 @@ test("source consumers retain canonical IDs in the objects sent to collective sy
   assert.match(theme, /_canonicalQuestionId:q\._canonicalQuestionId\|\|q\.canonicalId\|\|null/);
   assert.match(vocabulary, /question\._canonicalQuestionId=record\.id/);
   assert.match(app, /async function startSelectedMode\(mode\)/);
-  assert.match(app, /createRandomAllAdapter\(result\.index,result\.banks\)/);\n  assert.match(app, /_bossMixed:true/);
+  assert.match(app, /createRandomAllAdapter\(result\.index,result\.banks\)/);
+  assert.match(app, /_bossMixed:true/);
 });
