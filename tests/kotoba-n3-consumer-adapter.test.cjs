@@ -5,8 +5,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
 const runtime = require("../scripts/kotoba-canonical-runtime.js");
-const legacyAdapter = require("../scripts/kotoba-canonical-legacy-adapter.js");
 const n3AdapterApi = require("../scripts/kotoba-n3-consumer-adapter.js");
+const canonicalBank = require("../data/kotoba-n3.v1.json");
 
 function fixture() {
   const bank = Array.from({ length: 400 }, (_, index) => {
@@ -23,7 +23,7 @@ function fixture() {
     };
   });
   const index = runtime.indexCanonicalBanks([bank]);
-  return { bank, adapter: n3AdapterApi.createN3ConsumerAdapter(index, bank, legacyAdapter) };
+  return { bank, adapter: n3AdapterApi.createN3ConsumerAdapter(index, bank) };
 }
 
 function legacy(record, order = [0, 1, 2, 3]) {
@@ -71,11 +71,11 @@ test("N3 adapter rejects prompt, choice and answer mismatches without fuzzy matc
 
 test("N3 adapter rejects incomplete banks and untrusted provenance", () => {
   const { bank } = fixture();
-  assert.throws(() => n3AdapterApi.createN3ConsumerAdapter(new Map(), bank.slice(1), legacyAdapter), /400/);
+  assert.throws(() => n3AdapterApi.createN3ConsumerAdapter(new Map(), bank.slice(1)), /400/);
   const invalid = bank.map(record => ({ ...record }));
   invalid[0] = { ...invalid[0], provenance: { sourceFile: "unknown.js", sourceId: invalid[0].id } };
   const index = runtime.indexCanonicalBanks([invalid]);
-  assert.throws(() => n3AdapterApi.createN3ConsumerAdapter(index, invalid, legacyAdapter), /Invalid canonical N3/);
+  assert.throws(() => n3AdapterApi.createN3ConsumerAdapter(index, invalid), /Invalid canonical N3/);
 });
 
 test("N3 production consumer lazily initializes canonical banks and keeps legacy session storage intact", () => {
@@ -90,4 +90,23 @@ test("N3 production consumer lazily initializes canonical banks and keeps legacy
   assert.match(html, /scripts\/kotoba-n3-consumer-adapter\.js/);
   assert.match(worker, /akamonkai-study-pwa-v39/);
   assert.match(worker, /\.\/scripts\/kotoba-n3-consumer-adapter\.js/);
+});
+
+test("real canonical N3 bank contains 400 unique stable source IDs with approved source files", () => {
+  assert.equal(canonicalBank.length, 400);
+  assert.equal(new Set(canonicalBank.map(record => record.id)).size, 400);
+  for (const record of canonicalBank) {
+    assert.equal(record.module, "文法N3");
+    assert.equal(record.provenance.sourceId, record.id);
+    assert.ok(["n3-data.js", "n3-manual-data.js"].includes(record.provenance.sourceFile));
+  }
+  const index = runtime.indexCanonicalBanks([canonicalBank]);
+  const adapter = n3AdapterApi.createN3ConsumerAdapter(index, canonicalBank);
+  for (const record of canonicalBank) {
+    const choices = record.choices.map(choice => choice.text);
+    const answer = record.choices.findIndex(choice => choice.id === record.answer.choiceId);
+    const view = adapter.toDisplayQuestion({ id: record.id, prompt: record.source.prompt, choices, answer });
+    assert.equal(view.canonicalId, record.id);
+    assert.equal(view.answer, answer);
+  }
 });
