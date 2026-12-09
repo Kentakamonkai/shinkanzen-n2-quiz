@@ -78,7 +78,13 @@
     function legacyKeyFor(question) {
       if (!question || typeof question !== "object") return null;
       if (typeof question.id === "string" && question.id.startsWith("n2-extra-")) return question.id;
-      if (Number.isInteger(question.translationIndex)) return "translationIndex:" + question.translationIndex;
+      if (typeof question.id === "string" && question.id.startsWith("mix-n2-n2-extra-")) {
+        return question.id.slice("mix-n2-".length);
+      }
+      if (Number.isInteger(question.translationIndex) &&
+          question.translationIndex >= 0 && question.translationIndex < EXPECTED_BASE_COUNT) {
+        return "translationIndex:" + question.translationIndex;
+      }
       return null;
     }
 
