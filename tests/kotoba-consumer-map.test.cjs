@@ -18,7 +18,7 @@ function scriptPosition(file) {
 test("canonical runtime APIs are loaded without eagerly loading canonical banks", () => {
   assert.ok(scriptPosition("scripts/kotoba-canonical-runtime.js") > scriptPosition("exam-calendar.js"));
   assert.ok(scriptPosition("scripts/kotoba-canonical-legacy-adapter.js") > scriptPosition("scripts/kotoba-canonical-runtime.js"));
-  assert.doesNotMatch(html, /data\\/kotoba-[a-z-]+\\.v1\\.json/);
+  assert.equal(html.includes("data/kotoba-"), false, "canonical JSON files are not loaded as script tags");
 
   const runtime = read("scripts/kotoba-canonical-runtime.js");
   const adapter = read("scripts/kotoba-canonical-legacy-adapter.js");
