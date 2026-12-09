@@ -19,19 +19,25 @@ test("canonical runtime APIs are loaded without eagerly loading canonical banks"
   assert.ok(scriptPosition("scripts/kotoba-canonical-runtime.js") > scriptPosition("exam-calendar.js"));
   assert.ok(scriptPosition("scripts/kotoba-canonical-legacy-adapter.js") > scriptPosition("scripts/kotoba-canonical-runtime.js"));
   assert.ok(scriptPosition("scripts/kotoba-canonical-browser-bootstrap.js") > scriptPosition("scripts/kotoba-canonical-legacy-adapter.js"));
-  assert.ok(scriptPosition("scripts/kotoba-main-consumer-adapter.js") > scriptPosition("scripts/kotoba-canonical-browser-bootstrap.js"));\n  assert.ok(scriptPosition("scripts/kotoba-kanji-study-adapter.js") > scriptPosition("scripts/kotoba-canonical-browser-bootstrap.js"));\n  assert.ok(scriptPosition("scripts/kotoba-kanji-study-adapter.js") > scriptPosition("kanji-study.js"));
+  assert.ok(scriptPosition("scripts/kotoba-main-consumer-adapter.js") > scriptPosition("scripts/kotoba-canonical-browser-bootstrap.js"));
+  assert.ok(scriptPosition("scripts/kotoba-kanji-study-adapter.js") > scriptPosition("scripts/kotoba-canonical-browser-bootstrap.js"));
+  assert.ok(scriptPosition("scripts/kotoba-kanji-study-adapter.js") > scriptPosition("kanji-study.js"));
   assert.ok(scriptPosition("app.js") < scriptPosition("scripts/kotoba-main-consumer-adapter.js"));
   assert.equal(html.includes("data/kotoba-"), false, "canonical JSON files are not loaded as script tags");
 
   const runtime = read("scripts/kotoba-canonical-runtime.js");
   const adapter = read("scripts/kotoba-canonical-legacy-adapter.js");
-  const mainConsumer = read("scripts/kotoba-main-consumer-adapter.js");\n  const kanjiConsumer = read("scripts/kotoba-kanji-study-adapter.js");
+  const mainConsumer = read("scripts/kotoba-main-consumer-adapter.js");
+  const kanjiConsumer = read("scripts/kotoba-kanji-study-adapter.js");
   assert.match(runtime, /function loadCanonicalBanks/);
   assert.match(runtime, /function indexCanonicalBanks/);
   assert.match(adapter, /function createLegacyQuestionAdapter/);
   assert.match(mainConsumer, /function createMainConsumerAdapter/);
   assert.match(mainConsumer, /translationIndex/);
-  assert.match(mainConsumer, /n2-extra-/);\n  assert.match(kanjiConsumer, /function createKanjiStudyAdapter/);\n  assert.match(kanjiConsumer, /function hash64/);\n  assert.match(kanjiConsumer, /provenance.sourceId/);
+  assert.match(mainConsumer, /n2-extra-/);
+  assert.match(kanjiConsumer, /function createKanjiStudyAdapter/);
+  assert.match(kanjiConsumer, /function hash64/);
+  assert.match(kanjiConsumer, /provenance.sourceId/);
 });
 test("legacy data and consumers load in their required order", () => {
   assert.ok(scriptPosition("data.js") < scriptPosition("n2-extra-questions.js"));
