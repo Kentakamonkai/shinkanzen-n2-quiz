@@ -25,13 +25,13 @@
         throw new TypeError("Invalid canonical N3 consumer record");
       }
       if (seen.has(record.id)) throw new TypeError("Duplicate canonical N3 question ID: " + record.id);
+      if (canonicalIndex.get(record.id) !== record) throw new Error("N3 canonical index does not reference the supplied bank record: " + record.id);
       seen.add(record.id);
     }
     if (seen.size !== EXPECTED_COUNT) throw new Error("Canonical N3 identity map is incomplete");
 
-    // The shared adapter validates Japanese prompt, choice content/order and answer.
-    // N3 sessions can persist a shuffled choice order, so resolve against the saved
-    // exact choice strings first and then validate using a temporary canonical order.
+    // N3 sessions persist shuffled choices, so resolve by exact choice text while
+    // preserving the saved order and its corresponding answer index.
     const mappings = new Map(bank.map(record => [record.id, record]));
     function resolve(question) {
       if (!question || typeof question !== "object" || typeof question.id !== "string") return null;
