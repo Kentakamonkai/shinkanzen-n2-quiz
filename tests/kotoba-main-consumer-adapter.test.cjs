@@ -111,6 +111,12 @@ test("shared app starts lazy canonical loading and renders N2 from the explicit 
   assert.match(app, /canonicalMainQuestionForDisplay\(current\(\)\)/);
   assert.match(app, /hasCanonicalMainQuestion\(restoredBank\)\)ensureCanonicalMainConsumer\(\)/);
   assert.match(app, /dataset\.canonicalQuestionId/);
+  const translationStart = app.indexOf("function localizedTranslation(");
+  const translationEnd = app.indexOf("\\nfunction ", translationStart + 10);
+  const translationResolver = app.slice(translationStart, translationEnd);
+  assert.match(translationResolver, /Number\\.isInteger\\(question\\?\\.translationIndex\\)/);
+  assert.doesNotMatch(translationResolver, /questionIndex|activeBank\\.questions\\.indexOf/);
+
   assert.ok(html.indexOf("scripts/kotoba-canonical-browser-bootstrap.js") < html.indexOf("scripts/kotoba-main-consumer-adapter.js"));
   assert.ok(html.indexOf("app.js") < html.indexOf("scripts/kotoba-main-consumer-adapter.js"));
   assert.match(worker, /akamonkai-study-pwa-v38/);
