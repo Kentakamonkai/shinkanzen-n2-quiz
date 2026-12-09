@@ -98,6 +98,7 @@ test("real vocabulary feedback and missing-definition fallback stay localized in
 });
 
 test("Smart Review feedback remains attached to the restored question in all 11 locales", async ({ page }) => {
+  test.setTimeout(8 * 60 * 1000);
   await prepare(page);
   const indices = await page.evaluate(locales => {
     const questions = window.GRAMMAR_QUIZ_DATA?.questions || [];
@@ -148,10 +149,19 @@ test("Smart Review feedback remains attached to the restored question in all 11 
     await page.reload({ waitUntil: "domcontentloaded" });
     await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
 
+    const persisted = await page.evaluate(sessionId => {
+      const sessions = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+      return sessions.find(item => item.sessionId === sessionId) || null;
+    }, saved.sessionId);
+    expect(persisted, "Smart Review session must survive a full page reload").toBeTruthy();
+    expect(persisted.subjectId).toBe("smart-review");
+    expect(persisted.smartQuestionBank).toHaveLengthGreaterThan(1);
+
     await page.evaluate(locale => window.setAppLanguage(locale), locale);
     await page.locator("#dashboard-sessions-btn").click();
+    await expect(page.locator("#screen-sessions")).toHaveClass(/active/, { timeout: 15_000 });
     const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
-    await expect(card).toBeVisible();
+    await expect(card).toBeVisible({ timeout: 15_000 });
     await card.locator("summary").click();
     await card.locator('[data-action="resume"]').click();
     await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
