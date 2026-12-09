@@ -2236,7 +2236,6 @@ function canonicalQuestionTranslation(question,locale,unavailable){
 function localizedTranslation(question,questionIndex){
   const canonical=canonicalQuestionTranslation(question,state.lang,t("translationUnavailable"));
   if(canonical!==null)return canonical;
-  const activeBank=window.ACTIVE_QUIZ_DATA||DATA;
   const source=String(question&&question._sourceSubject||"");
   if(source==="n3"||source==="n3-grammar"){const prompt=question.promptTranslations?.[state.lang];if(typeof prompt==="string"&&prompt.trim())return prompt;return question.translations?.[state.lang]||question.translation?.[state.lang]||(state.lang==="fr"?question.translation:"")||t("translationUnavailable");}
   if(source==="kanji"){const translated=question.translations?.[state.lang]||question.translation?.[state.lang];return typeof translated==="string"&&translated.trim()?translated:t("translationUnavailable");}
@@ -2251,7 +2250,8 @@ function localizedTranslation(question,questionIndex){
     return t("translationUnavailable");
   }
   if(isVocabularyQuestion(question))return localizedVocabularyDefinition(question);
-  const index=Number.isInteger(question?.translationIndex)?question.translationIndex:(Number.isInteger(questionIndex)?questionIndex:activeBank.questions.indexOf(question));
+  const index=Number.isInteger(question?.translationIndex)?question.translationIndex:null;
+  if(index===null)return t("translationUnavailable");
   const bank=window.N2_QUESTION_TRANSLATIONS||{};
   const translated=bank[state.lang]&&bank[state.lang][index];
   return translated||t("translationUnavailable");
