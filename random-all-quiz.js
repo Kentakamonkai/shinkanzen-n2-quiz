@@ -67,23 +67,23 @@
     const n2=window.GRAMMAR_QUIZ_DATA?.questions||[];
     n2.forEach((q,i)=>add({...q,id:"mix-n2-"+(q.id||i),_sourceSubject:"grammar",_randomSubject:"文法N2",_randomChapter:q.ch||q.chapter||null}));
     const n3=window.N3_QUIZ_DATA?.questions||[];
-    n3.forEach((q,i)=>add({...q,id:"mix-n3-"+(q.id||i),_sourceSubject:"n3",_randomSubject:"文法N3",_randomChapter:q.block||q.ch||q.chapter||null,kind:q.kind||"blank"}));
+    n3.forEach((q,i)=>add({...q,id:"mix-n3-"+(q.id||i),_canonicalSourceId:q.id||null,_sourceSubject:"n3",_randomSubject:"文法N3",_randomChapter:q.block||q.ch||q.chapter||null,kind:q.kind||"blank"}));
     const vocab=window.VOCABULARY_QUIZ_DATA?.questions||[];
-    vocab.forEach((q,i)=>add({...q,id:"mix-vocab-"+(q.id||i),_sourceSubject:"vocabulary",_randomSubject:"語彙",_randomChapter:q.week?{week:q.week,day:q.day||null}:null}));
+    vocab.forEach((q,i)=>add({...q,id:"mix-vocab-"+(q.id||i),_canonicalSourceId:q.id||null,_sourceSubject:"vocabulary",_randomSubject:"語彙",_randomChapter:q.week?{week:q.week,day:q.day||null}:null}));
 
     const theme=window.THEME_BETSU_DATA;
     const themeVocab=theme?.vocabulary||[];
-    const readings=themeVocab.filter(row=>row[1]&&row[2]).map(row=>({chapter:row[0]||null,word:String(row[1]),reading:String(row[2]),meaning:String(row[3]||"")}));
+    const readings=themeVocab.map((row,sourceIndex)=>({chapter:row[0]||null,word:String(row[1]||""),reading:String(row[2]||""),meaning:String(row[3]||""),_canonicalSourceId:"vocabulary-"+row[0]+"-"+(sourceIndex+1)})).filter(row=>row.word&&row.reading);
     readings.forEach((row,i)=>{
       const options=choicesWithAnswer(row.reading,readings.map(x=>x.reading),"theme-vocab");
-      if(options)add({id:"mix-theme-vocab-"+i,prompt:"「"+row.word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-vocab",_randomSubject:"テーマ別",_randomSubcategory:"語彙",_randomChapter:row.chapter||null,term:row.word,meaning:row.meaning,translation:row.meaning,hint:"テーマ別 · 語彙"});
+      if(options)add({id:"mix-theme-vocab-"+i,prompt:"「"+row.word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-vocab",_randomSubject:"テーマ別",_randomSubcategory:"語彙",_randomChapter:row.chapter||null,_canonicalSourceId:row._canonicalSourceId,term:row.word,meaning:row.meaning,translation:row.meaning,hint:"テーマ別 · 語彙"});
     });
     const themeKanji=theme?.kanji||[];
     themeKanji.forEach((row,i)=>{
       const word=String(row[1]||""),reading=String(row[2]||"");
       if(!word||!reading)return;
       const options=choicesWithAnswer(reading,themeKanji.map(x=>x[2]),"theme-kanji");
-      if(options)add({id:"mix-theme-kanji-"+i,prompt:"「"+word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-kanji",_randomSubject:"テーマ別",_randomSubcategory:"漢字",_randomChapter:row[0]||null,hint:"テーマ別 · 漢字"});
+      if(options)add({id:"mix-theme-kanji-"+i,prompt:"「"+word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-kanji",_randomSubject:"テーマ別",_randomSubcategory:"漢字",_randomChapter:row[0]||null,_canonicalSourceId:"kanji-"+row[0]+"-"+(themeKanji.indexOf(row)+1),word:word,hint:"テーマ別 · 漢字"});
     });
     const grammar=theme?.grammar||[];
     const grammarNames=grammar.map(row=>String(row[1]||"")).filter(Boolean);
@@ -91,14 +91,15 @@
       const pattern=String(row[1]||""),examples=Array.isArray(row[4])?row[4]:[];
       examples.forEach((example,j)=>{
         const options=choicesWithAnswer(pattern,grammarNames,"theme-grammar");
-        if(options)add({id:"mix-theme-grammar-"+i+"-"+j,prompt:"次の文で使われている文型はどれですか？\\n"+String(example),kind:"continuation",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-grammar",_randomSubject:"テーマ別",_randomSubcategory:"文法",_randomChapter:row[0]||null,meaning:row[2]||"",grammarName:pattern,form:row[3]||"",example:String(example),hint:"テーマ別 · 文法"});
+        if(options)add({id:"mix-theme-grammar-"+i+"-"+j,prompt:"次の文で使われている文型はどれですか？\\n"+String(example),kind:"continuation",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-grammar",_randomSubject:"テーマ別",_randomSubcategory:"文法",_randomChapter:row[0]||null,_canonicalSourceId:"grammar-"+row[0]+"-"+(i+1)+"-example-"+(examples.indexOf(example)+1),meaning:row[2]||"",grammarName:pattern,form:row[3]||"",example:String(example),hint:"テーマ別 · 文法"});
       });
     });
     const kanji=window.KANJI_STUDY_DATA||[];
+    const hash64=value=>{let hash=14695981039346656037n;const mask=(1n<<64n)-1n;for(let index=0;index<value.length;index++){hash^=BigInt(value.charCodeAt(index));hash=(hash*1099511628211n)&mask;}return hash.toString(16).padStart(16,"0");};
     const uniqueKanji=[...new Map(kanji.filter(row=>row.word&&row.reading).map(row=>[row.word+"|"+row.reading,row])).values()];
     uniqueKanji.forEach((row,i)=>{
       const options=choicesWithAnswer(String(row.reading),uniqueKanji.map(x=>x.reading),"kanji-study");
-      if(options)add({id:"mix-kanji-study-"+i,prompt:"「"+String(row.word)+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",_randomSubject:"漢字",_randomChapter:row.step||null,_randomNumber:row.number||null,example:row.example||"",term:row.word,word:row.word,kanji:row.kanji||row.word,reading:row.reading,hint:"漢字"});
+      if(options)add({id:"mix-kanji-study-"+i,prompt:"「"+String(row.word)+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",_randomSubject:"漢字",_randomChapter:row.step||null,_randomNumber:row.number||null,example:row.example||"",term:row.word,word:row.word,kanji:row.kanji||row.word,reading:row.reading,_canonicalSourceId:"legacy-"+hash64(JSON.stringify([row.step,row.number,row.kanji,row.word,row.reading,row.example])),hint:"漢字"});
     });
     return out;
   }

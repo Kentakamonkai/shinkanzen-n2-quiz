@@ -3,7 +3,7 @@
 **État au :** 2026-12-09  
 **Branche d'audit :** `kotoba-01/phase-3-theme-betsu-consumer`  
 **Base vérifiée :** `main` après fusion des PR #244–#245 ; intégration N2 commun portée par PR #246 ; intégration N3 autonome portée par PR #247 ; intégration flashcards 漢字 portée par PR #248.  
-**Statut :** intégration progressive en cours ; moteur commun N2 base et supplémentaire branché sur les identités canoniques, le parcours autonome テーマ別 est également raccordé par PR #249 ; les portions non-N2 des banques mixtes et la synchronisation collective restent legacy.
+**Statut :** intégration progressive en cours ; moteur commun N2 base et supplémentaire branché sur les identités canoniques, le parcours autonome テーマ別 est également raccordé par PR #249 ; Random All porte maintenant les identités canoniques explicites pour ses sources non-N2 (PR #250) ; la synchronisation collective reste à intégrer.
 
 ## 1. Conclusion exécutive
 
@@ -41,7 +41,7 @@ Les scripts de données sont chargés dans `index.html` avant leurs consommateur
 | `vocabulary-bridge.js` | `VOCABULARY_QUIZ_DATA.questions`, filtrées par semaine/jour. | Feedback commun ; définitions via `PANDA_VOCAB` et les tables de définitions, avec message de définition indisponible. | Utilise `startSession()` et les snapshots du moteur commun. |
 | `theme-betsu.js` | Génère dynamiquement vocabulaire, phrases de grammaire et questions kanji depuis `THEME_BETSU_DATA`. | Feedback autonome. La traduction de phrase de grammaire accepte uniquement `promptTranslations` ou `sentenceTranslations` ; la glose reste une explication. | `themeBank` et `themeAnswers` sauvegardés par `themeBetsuBridge`; clés de question et statistiques collectives distinctes A/B après #109. |
 | `kanji-study.js` | `KANJI_STUDY_DATA`, parcours de flashcards indépendant. | Affiche mot, lecture, exemple et feedback japonais ; ne partage pas le feedback de quiz générique. | Progression dans `kanji-study-progress-v1`, sessions dans `kanji-study-sessions-v1`. Les clés de progression reposent sur `id` si présent, sinon `__studyId` basé sur l'index, avec une clé legacy de secours `[step, number, word, example]`. PR #248 expose l'ID canonique séparément sans le substituer à ces clés legacy. |
-| `random-all-quiz.js` | Construit une banque synthétique depuis N2, N3, vocabulaire, pools テーマ別 et kanji. Les IDs sont préfixés `mix-*`. | Feedback générique de `app.js`, guidé par `_sourceSubject`. Certains objets synthétiques n'ont pas de lien canonique direct explicite dans le format courant. | Délègue à `startSession("random-all")`. Depuis #105, le snapshot complet de la banque est conservé dans la session. |
+| `random-all-quiz.js` | Construit une banque synthétique depuis N2, N3, vocabulaire, pools テーマ別 et kanji. Les IDs sont préfixés `mix-*`. | Feedback générique de `app.js`, guidé par `_sourceSubject`. PR #250 ajoute des IDs canoniques explicites aux sources N3, vocabulaire, kanji et テーマ別 ; les énoncés synthétiques thème/kanji gardent leur prompt legacy et ne sont pas remplacés par le prompt source | Délègue à `startSession("random-all")`. Depuis #105, le snapshot complet de la banque est conservé dans la session. |
 | `collective-sync.js` | Reçoit les objets legacy des différents modes, sans charger lui-même les banques. | Construit une clé à partir de `_sourceSubject`, ID ou texte/terme de secours. Pour `theme-betsu-kanji`, ajoute le groupe A/B. | Enregistre réponses et sessions dans le système collectif ; ses clés doivent rester compatibles lors d'une migration. |
 
 ## 4. Résolution actuelle des traductions
@@ -133,3 +133,11 @@ La prochaine livraison doit transformer ces risques en contrats d'adaptation tes
 - Les distracteurs restent ceux du parcours legacy et conservent leur ordre aléatoire ; l'identifiant de question historique reste inchangé. Les sessions sauvegardées, les réponses, les statistiques et les clés collectives ne sont pas réécrites.
 - Le chargement canonique est paresseux et ne commence qu'au lancement d'une session テーマ別. En cas d'échec du runtime ou de correspondance non disponible, le parcours legacy reste utilisable.
 - Aucune traduction canonique n'est activée. Les champs legacy et le résolveur de feedback existant restent inchangés ; les statuts canoniques non vérifiés ne sont pas promus.
+
+
+## 12. Intégration progressive — Random All (PR #250)
+
+- Le constructeur Random All transmet une provenance source explicite pour N3 et 語彙 (`question.id`), pour テーマ別 (`_canonicalSourceId` de la ligne/phrase source) et pour 漢字 (signature de contenu FNV-1a 64 bits identique à l'adaptateur flashcard). Aucun index de la banque mélangée n'est utilisé comme identité canonique.
+- L'adaptateur indexe les 2 019 enregistrements non-N2 par `provenance.sourceId` et vérifie l'index canonique global. N3 et 語彙 valident le prompt, les choix et la bonne réponse ; les questions synthétiques テーマ別 et 漢字 valident leurs champs source exacts, puis conservent leur énoncé généré.
+- Les identifiants `mix-*`, l'ordre de session, les snapshots, les choix aléatoires, les réponses et les traductions legacy restent inchangés. L'ID canonique est attaché séparément pour affichage/diagnostic et statistiques collectives.
+- Le runtime est initialisé seulement au démarrage de Random All. Si le chargement ou la validation échoue, la banque legacy complète reste utilisable. Aucune traduction `needs_review` n'est activée.

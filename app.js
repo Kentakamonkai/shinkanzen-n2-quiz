@@ -1665,7 +1665,7 @@ function answer(choice){
   if(selected!==-1)recordQuestionAttempt(current(),state.subjectId,selected>=0&&selected===Number(current().answer));
   if(state.mode==="classic"&&selected>=0){addExperience(1);savePlayer();}
   if(window.collectiveSync&&typeof window.collectiveSync.recordAnswer==="function"){
-    void window.collectiveSync.recordAnswer(current(),selected===-2?-1:selected,state);
+    void window.collectiveSync.recordAnswer(canonicalMainQuestionForDisplay(current()),selected===-2?-1:selected,state);
   }
   saveSession();showAnswer(selected,false);
 }
