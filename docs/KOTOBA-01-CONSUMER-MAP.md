@@ -16,7 +16,7 @@ Le runtime réel est distribué entre :
 - des sources et dictionnaires localisés chargés séparément ;
 - la synchronisation collective qui construit ses propres clés de question.
 
-**Conséquence :** le premier consommateur partagé est intégré sans changer le format des sessions. Les consommateurs autonomes N3, 漢字 et テーマ別, les banques mixtes et la synchronisation collective doivent encore être adaptés. Le chargement n'est pas déclenché au démarrage de l'application.
+**Conséquence :** le premier consommateur partagé est intégré sans changer le format des sessions. Les consommateurs autonomes N3, 漢字 et テーマ別, les portions non-N2 des banques mixtes et la synchronisation collective doivent encore être adaptés. Le chargement n'est pas déclenché au démarrage de l'application.
 
 ## 2. Sources de données et construction des banques
 
@@ -104,4 +104,4 @@ La prochaine livraison doit transformer ces risques en contrats d'adaptation tes
 - Avant projection, l'adaptateur contrôle le prompt japonais, le nombre et l'ordre des choix, ainsi que la bonne réponse. Le renderer reçoit ensuite le prompt, les choix et la réponse de la banque canonique, tout en conservant les autres champs legacy nécessaires au feedback existant.
 - Les snapshots de session, les réponses indexées, l'ordre, les historiques, la progression et les statistiques ne sont pas migrés ni réécrits. L'ID canonique est exposé dans `data-canonical-question-id` pour diagnostic ; les clés legacy existantes restent inchangées.
 - Les traductions canoniques restent en `needs_review` et ne sont pas lues par cette intégration. Les traductions legacy sont conservées sur leur chemin actuel jusqu'à la revue linguistique de l'étape 4 ; cette PR ne les certifie pas.
-- Les consommateurs autonomes N3, 漢字 et テーマ別, ainsi que Random All/Boss, les sessions mixtes et la synchronisation collective, restent à intégrer dans des PR distinctes.
+- Les questions N2 incluses dans Random All et Boss utilisent aussi cet adaptateur : l'ID stable supplémentaire est récupéré depuis le préfixe déterministe `mix-n2-`, tandis que N2 base conserve `translationIndex`. Les portions N3, vocabulaire, kanji et テーマ別 de ces banques mixtes, les consommateurs autonomes et la synchronisation collective restent à intégrer dans des PR distinctes.
