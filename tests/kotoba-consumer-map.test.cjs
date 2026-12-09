@@ -22,6 +22,7 @@ test("canonical runtime APIs are loaded without eagerly loading canonical banks"
   assert.ok(scriptPosition("scripts/kotoba-main-consumer-adapter.js") > scriptPosition("scripts/kotoba-canonical-browser-bootstrap.js"));
   assert.ok(scriptPosition("scripts/kotoba-kanji-study-adapter.js") > scriptPosition("scripts/kotoba-canonical-browser-bootstrap.js"));
   assert.ok(scriptPosition("scripts/kotoba-theme-betsu-adapter.js") > scriptPosition("scripts/kotoba-canonical-browser-bootstrap.js"));
+  assert.ok(scriptPosition("scripts/kotoba-random-all-adapter.js") > scriptPosition("scripts/kotoba-canonical-browser-bootstrap.js"));
   assert.ok(scriptPosition("scripts/kotoba-theme-betsu-adapter.js") > scriptPosition("theme-betsu.js"));
   assert.ok(scriptPosition("scripts/kotoba-kanji-study-adapter.js") > scriptPosition("kanji-study.js"));
   assert.ok(scriptPosition("app.js") < scriptPosition("scripts/kotoba-main-consumer-adapter.js"));
@@ -32,6 +33,7 @@ test("canonical runtime APIs are loaded without eagerly loading canonical banks"
   const mainConsumer = read("scripts/kotoba-main-consumer-adapter.js");
   const kanjiConsumer = read("scripts/kotoba-kanji-study-adapter.js");
   const themeConsumer = read("scripts/kotoba-theme-betsu-adapter.js");
+  const randomAllConsumer = read("scripts/kotoba-random-all-adapter.js");
   assert.match(runtime, /function loadCanonicalBanks/);
   assert.match(runtime, /function indexCanonicalBanks/);
   assert.match(adapter, /function createLegacyQuestionAdapter/);
@@ -43,6 +45,8 @@ test("canonical runtime APIs are loaded without eagerly loading canonical banks"
   assert.match(kanjiConsumer, /provenance.sourceId/);
   assert.match(themeConsumer, /function createThemeBetsuAdapter/);
   assert.match(themeConsumer, /provenance.sourceId/);
+  assert.match(randomAllConsumer, /function createRandomAllAdapter/);
+  assert.match(randomAllConsumer, /_canonicalSourceId/);
 });
 test("legacy data and consumers load in their required order", () => {
   assert.ok(scriptPosition("data.js") < scriptPosition("n2-extra-questions.js"));
