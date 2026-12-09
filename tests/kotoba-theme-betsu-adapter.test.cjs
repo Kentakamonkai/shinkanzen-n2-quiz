@@ -71,7 +71,7 @@ test("the adapter rejects incomplete, duplicate, or wrong-module canonical input
   const duplicate = [...bank, bank[0]];
   assert.throws(() => createThemeBetsuAdapter(index, duplicate), /240/);
   const wrongBank = bank.map(record => ({ ...record, module: "語彙" }));
-  const wrongIndex = indexCanonicalBanks(wrongBank);
+  const wrongIndex = indexCanonicalBanks([wrongBank]);
   assert.throws(() => createThemeBetsuAdapter(wrongIndex, wrongBank), /Invalid canonical/);
 });
 
