@@ -33,7 +33,7 @@
     // N3 sessions persist shuffled choices, so resolve by exact choice text while
     // preserving the saved order and its corresponding answer index.
     const mappings = new Map(bank.map(record => [record.provenance.sourceId, record]));
-    function resolve(question) {
+    function resolveDisplay(question) {
       if (!question || typeof question !== "object" || typeof question.id !== "string") return null;
       const canonical = mappings.get(question.id);
       if (!canonical) return null;
@@ -61,17 +61,26 @@
       if (matched[question.answer].id !== canonical.answer.choiceId) {
         throw new Error("N3 legacy correct answer does not match canonical source: " + question.id);
       }
-      return canonical;
+      return Object.freeze({
+        canonical,
+        choices: Object.freeze(matched.map(choice => choice.text)),
+        answer: question.answer
+      });
+    }
+
+    function resolve(question) {
+      const resolved = resolveDisplay(question);
+      return resolved ? resolved.canonical : null;
     }
 
     function toDisplayQuestion(question) {
-      const canonical = resolve(question);
-      if (!canonical) return null;
+      const resolved = resolveDisplay(question);
+      if (!resolved) return null;
       return Object.freeze({
-        canonicalId: canonical.id,
-        prompt: canonical.source.prompt,
-        choices: Object.freeze(question.choices.slice()),
-        answer: question.answer
+        canonicalId: resolved.canonical.id,
+        prompt: resolved.canonical.source.prompt,
+        choices: resolved.choices,
+        answer: resolved.answer
       });
     }
 
