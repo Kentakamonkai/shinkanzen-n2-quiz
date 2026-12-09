@@ -168,6 +168,14 @@ test("legacy-to-canonical adapter validates every choice question in all four ru
     assert.deepEqual(Array.from(view.choices), canonical.choices.map(choice => choice.text));
     assert.equal(view.answer, canonical.choices.findIndex(choice => choice.id === canonical.answer.choiceId));
   }
+  n2Base.forEach((question, index) => {
+    const mixed = { ...question, id: "mix-n2-" + (question.id || index), _sourceSubject: "grammar" };
+    assert.ok(mainConsumerAdapter.resolve(mixed), "Random All/Boss N2 base resolves by translationIndex");
+  });
+  n2Extra.forEach(question => {
+    const mixed = { ...question, id: "mix-n2-" + question.id, _sourceSubject: "grammar" };
+    assert.ok(mainConsumerAdapter.resolve(mixed), "Random All/Boss N2 extra resolves by stable wrapped ID");
+  });
 
   assert.equal(n2BaseMappings.length, 200);
   assert.equal(n2ExtraMappings.length, 240);
