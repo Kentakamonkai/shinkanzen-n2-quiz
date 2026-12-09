@@ -18,29 +18,31 @@
     for (const record of bank) {
       if (!record || record.schemaVersion !== 1 || record.module !== "文法N3" ||
           record.kind !== "choice" || typeof record.id !== "string" ||
-          !record.provenance || record.provenance.sourceId !== record.id ||
+          !record.provenance || typeof record.provenance.sourceId !== "string" || !record.provenance.sourceId.trim() ||
           !ALLOWED_SOURCE_FILES.has(record.provenance.sourceFile) ||
           !Array.isArray(record.choices) || !record.answer ||
           typeof record.answer.choiceId !== "string") {
         throw new TypeError("Invalid canonical N3 consumer record");
       }
-      if (seen.has(record.id)) throw new TypeError("Duplicate canonical N3 question ID: " + record.id);
+      if (seen.has(record.provenance.sourceId)) throw new TypeError("Duplicate N3 legacy source ID: " + record.provenance.sourceId);
       if (canonicalIndex.get(record.id) !== record) throw new Error("N3 canonical index does not reference the supplied bank record: " + record.id);
-      seen.add(record.id);
+      seen.add(record.provenance.sourceId);
     }
     if (seen.size !== EXPECTED_COUNT) throw new Error("Canonical N3 identity map is incomplete");
 
     // N3 sessions persist shuffled choices, so resolve by exact choice text while
     // preserving the saved order and its corresponding answer index.
-    const mappings = new Map(bank.map(record => [record.id, record]));
+    const mappings = new Map(bank.map(record => [record.provenance.sourceId, record]));
     function resolve(question) {
       if (!question || typeof question !== "object" || typeof question.id !== "string") return null;
       const canonical = mappings.get(question.id);
       if (!canonical) return null;
-      if (question.prompt !== canonical.source.prompt || !Array.isArray(question.choices) ||
-          !Number.isInteger(question.answer) || question.answer < 0 ||
-          question.answer >= question.choices.length) {
-        throw new Error("N3 legacy question shape does not match canonical source: " + question.id);
+      if (question.prompt !== canonical.source.prompt) {
+        throw new Error("N3 legacy prompt does not match canonical source: " + question.id);
+      }
+      if (!Array.isArray(question.choices) || !Number.isInteger(question.answer) ||
+          question.answer < 0 || question.answer >= question.choices.length) {
+        throw new Error("N3 legacy question shape is invalid: " + question.id);
       }
       if (question.choices.length !== canonical.choices.length) {
         throw new Error("N3 legacy choice count does not match canonical source: " + question.id);
