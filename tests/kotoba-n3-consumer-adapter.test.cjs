@@ -65,7 +65,7 @@ test("N3 adapter rejects prompt, choice and answer mismatches without fuzzy matc
   const { bank, adapter } = fixture();
   const q = legacy(bank[5]);
   assert.throws(() => adapter.resolve({ ...q, prompt: "別の質問" }), /prompt/);
-  assert.throws(() => adapter.resolve({ ...q, choices: ["A", "B", "D", "C"] }), /choice content/);
+  assert.throws(() => adapter.resolve({ ...q, choices: ["A", "B", "X", "D"] }), /choice content/);
   assert.throws(() => adapter.resolve({ ...q, answer: 0 }), /correct answer/);
   assert.equal(adapter.resolve({ ...q, id: undefined }), null);
 });
