@@ -65,7 +65,7 @@ test("N3 adapter rejects prompt, choice and answer mismatches without fuzzy matc
   const { bank, adapter } = fixture();
   const q = legacy(bank[5]);
   assert.throws(() => adapter.resolve({ ...q, prompt: "別の質問" }), /prompt/);
-  assert.throws(() => adapter.resolve({ ...q, choices: ["B", "A", "C", "D"] }), /choice content/);
+  assert.throws(() => adapter.resolve({ ...q, choices: ["A", "B", "D", "C"] }), /choice content/);
   assert.throws(() => adapter.resolve({ ...q, answer: 0 }), /correct answer/);
   assert.equal(adapter.resolve({ ...q, id: undefined }), null);
 });
@@ -107,7 +107,7 @@ test("real canonical N3 bank contains 400 unique stable source IDs with approved
   for (const record of canonicalBank) {
     const choices = record.choices.map(choice => choice.text);
     const answer = record.choices.findIndex(choice => choice.id === record.answer.choiceId);
-    const view = adapter.toDisplayQuestion({ id: record.id, prompt: record.source.prompt, choices, answer });
+    const view = adapter.toDisplayQuestion({ id: record.provenance.sourceId, prompt: record.source.prompt, choices, answer });
     assert.equal(view.canonicalId, record.id);
     assert.equal(view.answer, answer);
   }
@@ -127,7 +127,7 @@ test("all live N3 legacy questions match their canonical Japanese prompt, choice
     assert.ok(display, "Missing canonical mapping for " + question.id);
     const canonical = index.get(question.id);
     assert.equal(display.prompt, canonical.source.prompt, question.id);
-    assert.deepEqual(Array.from(display.choices), question.choices, question.id);
+    assert.deepEqual(Array.from(display.choices), Array.from(question.choices), question.id);
     assert.equal(display.answer, question.answer, question.id);
   }
 });
