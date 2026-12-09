@@ -75,9 +75,27 @@
     host.querySelector("#vocab-select-all")?.addEventListener("click",()=>{dayKeys.forEach(key=>selectedDays.add(key));applyLabels();});
     host.querySelector("#vocab-clear-all")?.addEventListener("click",()=>{selectedDays.clear();applyLabels();});
     host.querySelectorAll("[data-vocab-size]").forEach(btn=>btn.addEventListener("click",()=>{questionCount=Number(btn.dataset.vocabSize);applyLabels();}));
-    host.querySelector("#vocab-start")?.addEventListener("click",()=>{
+    host.querySelector("#vocab-start")?.addEventListener("click",async()=>{
       const pool=data.questions.map((q,index)=>({q,index})).filter(item=>selectedDays.has(item.q.week+"-"+item.q.day)).map(item=>item.index);
       if(!pool.length)return;
+      try{
+        const bootstrap=window.KOTOBA_CANONICAL_BROWSER_BOOTSTRAP;
+        if(bootstrap&&typeof bootstrap.initializeCanonicalBanks==="function"){
+          const result=await bootstrap.initializeCanonicalBanks();
+          const records=new Map(result.banks[3].map(record=>[record.provenance.sourceId,record]));
+          pool.forEach(index=>{
+            const question=data.questions[index],record=records.get(question.id);
+            if(!record||record.source.prompt!==question.prompt||!Array.isArray(question.choices)||
+              !Number.isInteger(question.answer)||question.answer<0||question.answer>=question.choices.length)return;
+            const correct=record.choices.find(choice=>choice.id===record.answer.choiceId)?.text;
+            const texts=record.choices.map(choice=>choice.text);
+            if(typeof correct!=="string"||question.choices.length!==texts.length||
+              texts.some(text=>question.choices.filter(value=>value===text).length!==1)||
+              question.choices[question.answer]!==correct)return;
+            question._canonicalQuestionId=record.id;
+          });
+        }
+      }catch(error){console.warn("[KOToba-01] Vocabulary canonical identity unavailable; keeping legacy question data",error);}
       window.ACTIVE_QUIZ_DATA=data;
       window.ACTIVE_VOCABULARY_LABEL=l.subject;
       window.ACTIVE_VOCABULARY_CATEGORY=[...selectedDays].join(",");
