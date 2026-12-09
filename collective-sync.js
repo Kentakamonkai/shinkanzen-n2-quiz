@@ -1,5 +1,13 @@
 "use strict";
 (function () {
+  function canonicalQuestionId(question) {
+    const value = question && (question._canonicalQuestionId || question.canonicalId);
+    if (typeof value !== "string") return null;
+    const id = value.trim();
+    if (!id || id.length > 160 || /[\u0000-\u001f\u007f]/.test(id)) return null;
+    return id;
+  }
+
   // Playwright (and other WebDriver-controlled browsers) must never create
   // anonymous Supabase identities or contribute to real class statistics.
   const IS_AUTOMATED_TEST = navigator.webdriver === true ||
@@ -11,6 +19,8 @@
       flush: async () => false,
       pendingCount: () => 0,
       recordAnswer: async () => false,
+      questionKey,
+      canonicalQuestionId,
       recordSession: async () => false,
       getOverview: async () => ({}),
       getWeakPoints: noData,
@@ -180,7 +190,8 @@
         p_session_id: String(quizState.sessionId),
         p_question_key: questionKey(question, quizState.subjectId),
         p_subject_id: subjectId,
-        p_is_correct: selectedIndex >= 0 && selectedIndex === Number(question.answer)
+        p_is_correct: selectedIndex >= 0 && selectedIndex === Number(question.answer),
+      p_canonical_question_id: canonicalQuestionId(question)
       };
       const id = "answer:" + args.p_session_id + ":" + args.p_question_key;
       return enqueue("answer", id, args);
@@ -355,6 +366,8 @@
     pendingCount: () => readOutbox().length,
     recordAnswer,
     recordSession,
+    questionKey,
+    canonicalQuestionId,
     getOverview,
     getWeakPoints,
     getSubjectStats,
