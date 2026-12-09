@@ -7,7 +7,7 @@
 
 ## 1. Conclusion exécutive
 
-Le modèle legacy reste la base des sessions et des données persistées, mais le runtime canonique et son bootstrap sont maintenant chargés par `index.html`. Les six banques sont téléchargées paresseusement au premier démarrage d'une session N2, N3 ou 漢字 qui utilise le runtime canonique. La PR #246 connecte les 200 questions N2 base par leur `translationIndex` explicite et les 240 questions N2 supplémentaires par leur ID legacy stable. L'adaptateur vérifie le prompt japonais, l'ordre des choix et la réponse correcte avant de fournir au renderer commun le prompt, les choix et la réponse issus du canonique.
+Le modèle legacy reste la base des sessions et des données persistées, mais le runtime canonique et son bootstrap sont maintenant chargés par `index.html`. Les six banques sont téléchargées paresseusement au premier démarrage d'une session N2, N3, 漢字 ou テーマ別 qui utilise le runtime canonique. La PR #246 connecte les 200 questions N2 base par leur `translationIndex` explicite et les 240 questions N2 supplémentaires par leur ID legacy stable. L'adaptateur vérifie le prompt japonais, l'ordre des choix et la réponse correcte avant de fournir au renderer commun le prompt, les choix et la réponse issus du canonique.
 
 Le runtime réel est distribué entre :
 - un moteur de quiz commun dans `app.js` ;
@@ -16,7 +16,7 @@ Le runtime réel est distribué entre :
 - des sources et dictionnaires localisés chargés séparément ;
 - la synchronisation collective qui construit ses propres clés de question.
 
-**Conséquence :** le premier consommateur partagé est intégré sans changer le format des sessions. Le consommateur autonome テーマ別, les portions non-N2 des banques mixtes et la synchronisation collective doivent encore être adaptés. Le chargement n'est pas déclenché au démarrage de l'application.
+**Conséquence :** le premier consommateur partagé est intégré sans changer le format des sessions. Le consommateur autonome テーマ別 est intégré par PR #249 ; les portions non-N2 des banques mixtes et la synchronisation collective doivent encore être adaptées. Le chargement n'est pas déclenché au démarrage de l'application.
 
 ## 2. Sources de données et construction des banques
 
