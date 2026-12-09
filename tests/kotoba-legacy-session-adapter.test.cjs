@@ -51,7 +51,9 @@ test("canonical runtime and legacy adapter load after every legacy consumer", ()
   const required = [
     "exam-calendar.js",
     "scripts/kotoba-canonical-runtime.js",
-    "scripts/kotoba-canonical-legacy-adapter.js"
+    "scripts/kotoba-canonical-legacy-adapter.js",
+    "scripts/kotoba-canonical-browser-bootstrap.js",
+    "scripts/kotoba-main-consumer-adapter.js"
   ].map(path => html.indexOf(path));
   assert.ok(required.every(index => index >= 0), "all runtime scripts are present");
   assert.deepEqual(required, required.slice().sort((a, b) => a - b));

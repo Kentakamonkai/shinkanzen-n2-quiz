@@ -1,13 +1,13 @@
 # KOToba-01 — Cartographie des consommateurs de questions et traductions
 
-**État au :** 2026-12-06  
-**Branche d'audit :** `kotoba-01/phase-3-consumer-map`  
-**Base vérifiée :** `main` au commit `7af34943226c2e9dc516d9b75cd66f3e5559cf72` (fusion PR #109).  
-**Statut :** cartographie des points d'entrée et consommateurs identifiés ; aucune intégration de production.
+**État au :** 2026-12-09  
+**Branche d'audit :** `kotoba-01/phase-3-main-consumer-adapter`  
+**Base vérifiée :** `main` après fusion des PR #244–#245 ; intégration N2 commun portée par PR #246.  
+**Statut :** intégration progressive en cours ; moteur commun N2 base et supplémentaire branché sur les identités canoniques, autres consommateurs encore legacy.
 
 ## 1. Conclusion exécutive
 
-Le site utilise encore le modèle legacy comme source d'exécution. Les six banques JSON canoniques existent et leurs identités ont été auditées, mais elles ne sont pas chargées par la page. Le moteur `scripts/kotoba-canonical-runtime.js` et le pont `scripts/kotoba-canonical-legacy-bridge.js` ne figurent pas dans les balises script de `index.html`.
+Le modèle legacy reste la base des sessions et des données persistées, mais le runtime canonique et son bootstrap sont maintenant chargés par `index.html`. Les six banques sont téléchargées paresseusement à la première session du moteur commun contenant des questions N2. La PR #246 connecte les 200 questions N2 base par leur `translationIndex` explicite et les 240 questions N2 supplémentaires par leur ID legacy stable. L'adaptateur vérifie le prompt japonais, l'ordre des choix et la réponse correcte avant de fournir au renderer commun le prompt, les choix et la réponse issus du canonique.
 
 Le runtime réel est distribué entre :
 - un moteur de quiz commun dans `app.js` ;
@@ -16,7 +16,7 @@ Le runtime réel est distribué entre :
 - des sources et dictionnaires localisés chargés séparément ;
 - la synchronisation collective qui construit ses propres clés de question.
 
-**Conséquence :** ajouter simplement le script du résolveur canonique à `index.html` ne basculerait pas l'application. Il faudrait adapter plusieurs consommateurs et préserver les formats de session existants.
+**Conséquence :** le premier consommateur partagé est intégré sans changer le format des sessions. Les consommateurs autonomes N3, 漢字 et テーマ別, les portions non-N2 des banques mixtes et la synchronisation collective doivent encore être adaptés. Le chargement n'est pas déclenché au démarrage de l'application.
 
 ## 2. Sources de données et construction des banques
 
@@ -35,7 +35,7 @@ Les scripts de données sont chargés dans `index.html` avant leurs consommateur
 
 | Consommateur | Questions consommées | Affichage / traduction | Session, historique ou progression |
 |---|---|---|---|
-| `app.js` — moteur commun | N2, N2 extra, vocabulaire, banques mixtes et banques passées par `ACTIVE_QUIZ_DATA`. Construit aussi le pool Boss à partir de N2 base, vocabulaire et kanji. | `localizedTranslation()`, `questionExplanation()`, `localizedVocabularyDefinition()`. Reconnaissance par `_sourceSubject`, préfixes d'ID et `translationIndex`. | `startSession()`, `sessionQuizBank()`, `sessionSnapshot()`, `viewSessionResults()`, `resumeSession()`, Smart Review, carnet d'erreurs et historique. |
+| `app.js` — moteur commun | N2, N2 extra, vocabulaire, banques mixtes et banques passées par `ACTIVE_QUIZ_DATA`. Construit aussi le pool Boss à partir de N2 base, vocabulaire et kanji. | `canonicalMainQuestionForDisplay()`, `localizedTranslation()`, `questionExplanation()`, `localizedVocabularyDefinition()`. N2 base et supplémentaire sont projetés depuis le canonique après validation par ID métier explicite ; la résolution des traductions legacy N2 base utilise exclusivement `translationIndex` (plus aucun fallback par index visuel). Les champs de traduction legacy restent séparés de la projection canonique. | `startSession()`, `sessionQuizBank()`, `sessionSnapshot()`, `viewSessionResults()`, `resumeSession()`, Smart Review, carnet d'erreurs et historique. |
 | `n2.js` | Sélection par chapitre dans `GRAMMAR_QUIZ_DATA.questions`. | Délègue au moteur commun. | Appelle `startSession()` avec les index sélectionnés. |
 | `n3.js` | `N3_QUIZ_DATA.questions`, questions générées et manuelles. Les questions de session reçoivent `_sourceSubject: "n3-grammar"`. | Feedback autonome : `promptTranslations`, `ruleTranslations`, `contextTranslations`, explications localisées. Ne dépend pas du renderer générique de `app.js`. | Historique et sessions propres dans localStorage ; `resumeSession()` reconstruit les questions depuis l'enregistrement local. Synchronisation collective sous `n3-grammar`. |
 | `vocabulary-bridge.js` | `VOCABULARY_QUIZ_DATA.questions`, filtrées par semaine/jour. | Feedback commun ; définitions via `PANDA_VOCAB` et les tables de définitions, avec message de définition indisponible. | Utilise `startSession()` et les snapshots du moteur commun. |
@@ -46,7 +46,7 @@ Les scripts de données sont chargés dans `index.html` avant leurs consommateur
 
 ## 4. Résolution actuelle des traductions
 
-Dans `app.js`, `canonicalQuestionTranslation()` reconnaît un objet `schemaVersion: 1` et ne retourne un champ canonique que si la traduction de la locale a le statut `verified`. Mais les banques canoniques ne sont pas chargées par la page ; le flux normal continue donc vers les résolveurs legacy.
+Dans `app.js`, `canonicalQuestionTranslation()` reconnaît un objet `schemaVersion: 1` et ne retourne un champ canonique que si la traduction de la locale a le statut `verified`. Pour le moteur commun N2, `canonicalMainQuestionForDisplay()` résout les identités depuis les banques chargées paresseusement et projette uniquement le prompt source, les choix et la réponse ; il ne copie pas les traductions canoniques. Les traductions legacy continuent donc d'emprunter le résolveur existant, sans promotion de statut. Pour N2 base, le lookup de traduction est strictement indexé par `translationIndex` ; si la clé manque, la traduction est indisponible plutôt que recherchée à une position supposée.
 
 Le résolveur legacy `localizedTranslation()` traite explicitement :
 - N3 / N3 grammar via `promptTranslations`, puis champs legacy ;
@@ -56,7 +56,7 @@ Le résolveur legacy `localizedTranslation()` traite explicitement :
 - vocabulaire via `localizedVocabularyDefinition()` ;
 - N2 base via `N2_QUESTION_TRANSLATIONS[locale][index]`, avec `translationIndex` prioritaire, mais un index de question ou la position dans la banque reste un fallback de compatibilité.
 
-Ce dernier fallback positionnel doit être supprimé ou strictement isolé pendant l'intégration canonique. Le champ métier `translationIndex` du N2 base est la seule clé autorisée pour son pont de traduction ; il ne faut pas remplacer une clé absente par l'index visuel d'une question.
+Le fallback positionnel a été supprimé dans le moteur commun par PR #246. Le champ métier `translationIndex` du N2 base est la seule clé autorisée pour son pont de traduction ; une clé absente entraîne une traduction indisponible.
 
 Les explications sont un chemin distinct : `questionExplanation()` utilise notamment `N2_QUESTION_EXPLANATIONS`, `N3_GENERATED_EXPLANATIONS_I18N`, `PANDA_VOCAB`, et les champs `meaning` / `explanations` selon le module. Une glose d'explication ne constitue pas automatiquement une traduction de phrase.
 
@@ -72,13 +72,13 @@ Aucune migration ne doit supprimer, écraser ou réindexer les données locales 
 
 ## 6. Risques bloquants avant intégration
 
-1. **Choix legacy vs canonique :** legacy utilise souvent `choices: string[]` et `answer: number`; canonique utilise des IDs de choix et `answer.choiceId`. L'adaptateur doit conserver les correspondances exactes et l'ordre affiché.
+1. **Choix legacy vs canonique :** pour N2 base et N2 supplémentaire dans `app.js`, l'adaptateur valide les correspondances exactes entre `choices: string[]` / `answer: number` et les IDs de choix canoniques. Les autres consommateurs doivent encore être intégrés.
 2. **Identité des questions synthétiques :** random-all et Boss créent des objets et des IDs préfixés ; aucun matching par texte ou position n'est acceptable. Les sources doivent être conservées dans des champs de provenance explicites.
 3. **Modules autonomes :** N3, kanji et テーマ別 ne passent pas tous par les mêmes fonctions de rendu/traduction. Leur intégration doit être explicite, pas implicite.
 4. **Sessions existantes :** les snapshots et formats historiques ne doivent pas être réinterprétés à travers les nouvelles banques.
 5. **Clés de progression / analytics :** les clés kanji et les clés de statistiques collectives doivent être préservées ou migrées par table explicite.
 6. **Traductions non vérifiées :** les banques importées restent `needs_review`. Une activation qui ne rendrait que les champs `verified` affichera des traductions indisponibles jusqu'à la revue linguistique ; il est interdit de promouvoir artificiellement les statuts.
-7. **N2 base :** aucune association de traduction ne doit retomber sur un index de tableau si `translationIndex` manque.
+7. **N2 base :** le moteur commun n'utilise plus de fallback de traduction par index de tableau ; si `translationIndex` manque, la traduction est indisponible. L'adaptateur canonique refuse aussi toute association sans clé métier explicite.
 
 ## 7. Périmètre de cette cartographie
 
@@ -95,3 +95,13 @@ La prochaine livraison doit transformer ces risques en contrats d'adaptation tes
 - `npm test`
 - `npm run test:visual`
 - `node --test tests/kotoba-consumer-map.test.cjs`
+
+
+## 8. Intégration progressive — moteur commun N2 (PR #246)
+
+- Le bootstrap `initializeCanonicalBanks()` est déclenché au premier démarrage ou à la reprise d'une session commune contenant des questions N2 ; aucun JSON canonique n'est téléchargé au chargement initial de la page.
+- Les 200 questions N2 base sont identifiées exclusivement par la provenance `translationIndex:N` ; les 240 questions supplémentaires par leur ID legacy stable. Aucun index de tableau, texte de prompt ou rapprochement approximatif n'est utilisé pour établir une identité.
+- Avant projection, l'adaptateur contrôle le prompt japonais, le nombre et l'ordre des choix, ainsi que la bonne réponse. Le renderer reçoit ensuite le prompt, les choix et la réponse de la banque canonique, tout en conservant les autres champs legacy nécessaires au feedback existant.
+- Les snapshots de session, les réponses indexées, l'ordre, les historiques, la progression et les statistiques ne sont pas migrés ni réécrits. L'ID canonique est exposé dans `data-canonical-question-id` pour diagnostic ; les clés legacy existantes restent inchangées.
+- Les traductions canoniques restent en `needs_review` et ne sont pas lues par cette intégration. Les traductions legacy sont conservées sur leur chemin actuel jusqu'à la revue linguistique de l'étape 4 ; cette PR ne les certifie pas.
+- Les questions N2 incluses dans Random All et Boss utilisent aussi cet adaptateur : l'ID stable supplémentaire est récupéré depuis le préfixe déterministe `mix-n2-`, tandis que N2 base conserve `translationIndex`. Les portions N3, vocabulaire, kanji et テーマ別 de ces banques mixtes, les consommateurs autonomes et la synchronisation collective restent à intégrer dans des PR distinctes.

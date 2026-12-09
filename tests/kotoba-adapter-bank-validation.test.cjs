@@ -11,6 +11,7 @@ const { createLegacyQuestionAdapter, adaptLegacySession } =
 const { createAuditedLegacyMappings } = require("../scripts/kotoba-audited-legacy-mappings.cjs");
 const { createN2BaseTranslationIndexMappings } =
   require("../scripts/kotoba-n2-base-index-mappings.cjs");
+const { createMainConsumerAdapter } = require("../scripts/kotoba-main-consumer-adapter.js");
 const { loadN2ExtraRuntimeQuestions } = require("../scripts/build-n2-extra-canonical.cjs");
 const { loadN3RuntimeQuestions } = require("../scripts/build-n3-canonical.cjs");
 const { loadLegacyQuestions: loadVocabularyQuestions } =
@@ -157,6 +158,24 @@ test("legacy-to-canonical adapter validates every choice question in all four ru
     ...vocabularyMappings
   ];
   const adapter = createLegacyQuestionAdapter(canonicalIndex, allMappings);
+  const mainConsumerAdapter = createMainConsumerAdapter(canonicalIndex, banks, { createLegacyQuestionAdapter });
+  assert.equal(mainConsumerAdapter.size, 440);
+  for (const question of [...n2Base, ...n2Extra]) {
+    const canonical = mainConsumerAdapter.resolve(question);
+    assert.ok(canonical, "shared main consumer resolves " + (question.id || question.translationIndex));
+    const view = mainConsumerAdapter.toDisplayQuestion(question);
+    assert.equal(view.prompt, canonical.source.prompt);
+    assert.deepEqual(Array.from(view.choices), canonical.choices.map(choice => choice.text));
+    assert.equal(view.answer, canonical.choices.findIndex(choice => choice.id === canonical.answer.choiceId));
+  }
+  n2Base.forEach((question, index) => {
+    const mixed = { ...question, id: "mix-n2-" + (question.id || index), _sourceSubject: "grammar" };
+    assert.ok(mainConsumerAdapter.resolve(mixed), "Random All/Boss N2 base resolves by translationIndex");
+  });
+  n2Extra.forEach(question => {
+    const mixed = { ...question, id: "mix-n2-" + question.id, _sourceSubject: "grammar" };
+    assert.ok(mainConsumerAdapter.resolve(mixed), "Random All/Boss N2 extra resolves by stable wrapped ID");
+  });
 
   assert.equal(n2BaseMappings.length, 200);
   assert.equal(n2ExtraMappings.length, 240);
