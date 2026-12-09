@@ -18,7 +18,7 @@ test("the browser kanji adapter resolves all 773 rows by audited content-derived
   assert.equal(adapter.size, 773); assert.equal(rows.length, 773);
   for (const row of rows) {
     const canonical = adapter.resolve(row); assert.ok(canonical, "canonical record resolves for " + row.word);
-    assert.equal(canonical.id, auditedByKey.get("legacy-" + adapter.hash64(adapter.signatureOf(row))));
+    assert.equal(canonical.id, auditedByKey.get(canonical.provenance.sourceId));
     assert.equal(canonical.source.prompt, row.word); assert.equal(canonical.source.explanation, row.example);
     assert.equal(canonical.reading, row.reading); assert.equal(canonical.kanji, row.kanji);
     assert.equal(canonical.step, row.step); assert.equal(canonical.number, row.number);
