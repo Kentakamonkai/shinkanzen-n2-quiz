@@ -243,7 +243,8 @@ return shuffle(D.kanji.filter(x=>selectedChapters.has(x[0])).map(k=>({type:"text
 async function begin(){
 if(!themeCanonicalAdapter)await ensureThemeCanonicalAdapter();
 const sourcePool=makeQuestions();
-const projectedPool=themeCanonicalAdapter?sourcePool.map(q=>themeCanonicalAdapter.toDisplayQuestion(q,category)||q):sourcePool;
+let projectedPool=sourcePool;
+if(themeCanonicalAdapter){try{projectedPool=sourcePool.map(q=>themeCanonicalAdapter.toDisplayQuestion(q,category)||q);}catch(error){console.warn("[KOTOBA-01] Canonical テーマ別 projection mismatch; keeping the complete legacy question pool",error);projectedPool=sourcePool;}}
 const pool=buildThemeQuestionPool(projectedPool,category);
 questions=window.studyQuestionSelection?window.studyQuestionSelection.selectQuestions(pool,"theme-betsu-"+category,questionCount):shuffle(pool).slice(0,questionCount);
 pos=0;correct=0;checked=false;themeAnswers={};themeBank=questions.map(q=>({id:q.id,term:category==="vocab"?(q.term||q.answer):"",grammar:category==="grammar"?(q.grammarName||""):"",grammarName:q.grammarName||"",kanji:category==="kanji"?q.prompt:"",prompt:q.prompt,choices:q.type==="choice"?q.choices.slice():[q.answer,"","",""],answer:q.type==="choice"?q.choices.indexOf(q.answer):0,ch:q.chapter||0,kind:category==="kanji"?"kanji":"blank",meaning:q.meaning||"",form:q.form||"",example:q.example||"",_sourceSubject:"theme-betsu-"+category}));
