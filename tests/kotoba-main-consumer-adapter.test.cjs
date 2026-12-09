@@ -112,7 +112,7 @@ test("shared app starts lazy canonical loading and renders N2 from the explicit 
   assert.match(app, /hasCanonicalMainQuestion\(restoredBank\)\)ensureCanonicalMainConsumer\(\)/);
   assert.match(app, /dataset\.canonicalQuestionId/);
   const translationStart = app.indexOf("function localizedTranslation(");
-  const translationEnd = app.indexOf("function questionExplanation(", translationStart);
+  const translationEnd = app.indexOf("const REVIEW_LOCATION_COPY", translationStart);
   const translationResolver = app.slice(translationStart, translationEnd);
   assert.ok(translationResolver.includes("Number.isInteger(question?.translationIndex)"));
   const translationBody = translationResolver.slice(translationResolver.indexOf("{") + 1);
