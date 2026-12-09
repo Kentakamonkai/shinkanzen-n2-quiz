@@ -1,0 +1,93 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { test } = require("node:test");
+const runtime = require("../scripts/kotoba-canonical-runtime.js");
+const legacyAdapter = require("../scripts/kotoba-canonical-legacy-adapter.js");
+const n3AdapterApi = require("../scripts/kotoba-n3-consumer-adapter.js");
+
+function fixture() {
+  const bank = Array.from({ length: 400 }, (_, index) => {
+    const id = "n3-question-" + String(index + 1).padStart(3, "0");
+    const sourceFile = index < 293 ? "n3-data.js" : "n3-manual-data.js";
+    const choices = ["A", "B", "C", "D"].map((text, choice) => ({
+      id: id + ":choice:" + choice, text
+    }));
+    return {
+      schemaVersion: 1, id, module: "文法N3", kind: "choice",
+      source: { language: "ja", prompt: "日本語の質問 " + id },
+      choices, answer: { choiceId: choices[1].id },
+      provenance: { sourceFile, sourceId: id }
+    };
+  });
+  const index = runtime.indexCanonicalBanks([bank]);
+  return { bank, adapter: n3AdapterApi.createN3ConsumerAdapter(index, bank, legacyAdapter) };
+}
+
+function legacy(record, order = [0, 1, 2, 3]) {
+  return {
+    id: record.id,
+    prompt: record.source.prompt,
+    choices: order.map(position => record.choices[position].text),
+    answer: order.indexOf(1),
+    block: "1",
+    source: "new"
+  };
+}
+
+test("N3 adapter indexes all 400 canonical questions using stable IDs and source provenance", () => {
+  const { adapter } = fixture();
+  assert.equal(adapter.size, 400);
+});
+
+test("N3 adapter resolves exact Japanese source and projects the canonical question", () => {
+  const { bank, adapter } = fixture();
+  const q = legacy(bank[12]);
+  const view = adapter.toDisplayQuestion(q);
+  assert.equal(view.canonicalId, bank[12].id);
+  assert.equal(view.prompt, bank[12].source.prompt);
+  assert.deepEqual(Array.from(view.choices), q.choices);
+  assert.equal(view.answer, q.answer);
+});
+
+test("N3 adapter preserves saved shuffled choice order and the corresponding answer index", () => {
+  const { bank, adapter } = fixture();
+  const q = legacy(bank[18], [2, 1, 3, 0]);
+  const view = adapter.toDisplayQuestion(q);
+  assert.deepEqual(Array.from(view.choices), q.choices);
+  assert.equal(view.answer, 1);
+});
+
+test("N3 adapter rejects prompt, choice and answer mismatches without fuzzy matching", () => {
+  const { bank, adapter } = fixture();
+  const q = legacy(bank[5]);
+  assert.throws(() => adapter.resolve({ ...q, prompt: "別の質問" }), /prompt/);
+  assert.throws(() => adapter.resolve({ ...q, choices: ["B", "A", "C", "D"] }), /choice content/);
+  assert.throws(() => adapter.resolve({ ...q, answer: 0 }), /correct answer/);
+  assert.equal(adapter.resolve({ ...q, id: undefined }), null);
+});
+
+test("N3 adapter rejects incomplete banks and untrusted provenance", () => {
+  const { bank } = fixture();
+  assert.throws(() => n3AdapterApi.createN3ConsumerAdapter(new Map(), bank.slice(1), legacyAdapter), /400/);
+  const invalid = bank.map(record => ({ ...record }));
+  invalid[0] = { ...invalid[0], provenance: { sourceFile: "unknown.js", sourceId: invalid[0].id } };
+  const index = runtime.indexCanonicalBanks([invalid]);
+  assert.throws(() => n3AdapterApi.createN3ConsumerAdapter(index, invalid, legacyAdapter), /Invalid canonical N3/);
+});
+
+test("N3 production consumer lazily initializes canonical banks and keeps legacy session storage intact", () => {
+  const root = path.join(__dirname, "..");
+  const n3 = fs.readFileSync(path.join(root, "n3.js"), "utf8");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
+  assert.match(n3, /function ensureCanonicalN3Consumer\(/);
+  assert.match(n3, /initializeCanonicalBanks\(/);
+  assert.match(n3, /_canonicalQuestionId/);
+  assert.match(n3, /shinkanzen-n3-study-v1/);
+  assert.match(html, /scripts\/kotoba-n3-consumer-adapter\.js/);
+  assert.match(worker, /akamonkai-study-pwa-v39/);
+  assert.match(worker, /\.\/scripts\/kotoba-n3-consumer-adapter\.js/);
+});
