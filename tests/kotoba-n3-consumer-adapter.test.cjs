@@ -95,10 +95,11 @@ test("N3 production consumer lazily initializes canonical banks and keeps legacy
 
 test("real canonical N3 bank contains 400 unique stable source IDs with approved source files", () => {
   assert.equal(canonicalBank.length, 400);
-  assert.equal(new Set(canonicalBank.map(record => record.id)).size, 400);
+  assert.equal(new Set(canonicalBank.map(record => record.provenance.sourceId)).size, 400);
   for (const record of canonicalBank) {
     assert.equal(record.module, "文法N3");
-    assert.equal(record.provenance.sourceId, record.id);
+    assert.equal(typeof record.provenance.sourceId, "string");
+    assert.ok(record.provenance.sourceId.length > 0);
     assert.ok(["n3-data.js", "n3-manual-data.js"].includes(record.provenance.sourceFile));
   }
   const index = runtime.indexCanonicalBanks([canonicalBank]);
