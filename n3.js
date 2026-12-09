@@ -86,6 +86,28 @@
   let n3QuestionCount=25;
   const questionCountText=value=>String(value).replaceAll("25",String(n3QuestionCount));
   const STORE="shinkanzen-n3-study-v1";
+  let canonicalN3AdapterPromise=null;
+  let n3Starting=false;
+  function ensureCanonicalN3Consumer(){
+    if(window.KOTOBA_N3_CONSUMER_ADAPTER)return Promise.resolve(window.KOTOBA_N3_CONSUMER_ADAPTER);
+    if(canonicalN3AdapterPromise)return canonicalN3AdapterPromise;
+    const bootstrap=window.KOTOBA_CANONICAL_BROWSER_BOOTSTRAP;
+    const api=window.KOTOBA_N3_CONSUMER_ADAPTER_API;
+    if(!bootstrap||typeof bootstrap.initializeCanonicalBanks!=="function"||!api)return Promise.reject(new Error("Canonical N3 runtime or adapter is unavailable"));
+    canonicalN3AdapterPromise=bootstrap.initializeCanonicalBanks(window.fetch.bind(window)).then(result=>{
+      const adapter=api.createN3ConsumerAdapter(result.index,result.banks[2]);
+      window.KOTOBA_N3_CONSUMER_ADAPTER=adapter;
+      return adapter;
+    }).catch(error=>{canonicalN3AdapterPromise=null;throw error;});
+    return canonicalN3AdapterPromise;
+  }
+  function projectCanonicalN3Question(question){
+    const adapter=window.KOTOBA_N3_CONSUMER_ADAPTER;
+    if(!adapter)return {...question};
+    const display=adapter.toDisplayQuestion(question);
+    if(!display)return {...question};
+    return {...question,prompt:display.prompt,choices:Array.from(display.choices),answer:display.answer,_canonicalQuestionId:display.canonicalId};
+  }
   const LANG={
     fr:{chapter:"Chapitre",supplement:"Supplément J",doors:["Première porte","Deuxième porte","Troisième porte","Quatrième porte","Cinquième porte","Sixième porte","Septième porte","Huitième porte","Porte secrète"],blocks:"BLOCS",perSession:"QUESTIONS PAR SESSION",combinations:"COMBINAISONS",path:"TON PARCOURS",choose:"Choisis tes chapitres",selectHelp:"Sélectionne de 1 à 9 blocs. Les questions seront mélangées pour créer un test unique de 25 questions.",selected:"sélectionné",available:"questions disponibles",block:"Bloc",supplementShort:"Supplément",emptyHint:"Choisis au moins un bloc pour préparer ton parcours.",start:"Commencer · 25 questions",chooseBlock:"Choisis un bloc",note:"Chaque session contient 25 phrases à compléter, tirées au hasard parmi les blocs sélectionnés. Les questions du manuel et les questions inédites sont mélangées.",pending:" questions originales sont temporairement exclues du tirage, car plusieurs réponses semblent possibles.",back:"Retour",backChapters:"← Chapitres",source:"GRAMMAIRE N3",manual:"EXERCICE DU MANUEL",new:"QUESTION INÉDITE",next:"Question suivante →",results:"Voir le bilan →",tooFew:"Il faut au moins 25 questions disponibles pour lancer une session.",correct:"Bonne réponse",incorrect:"À revoir",answer:"Réponse :",footnote:"25 questions · 4 propositions · une seule bonne réponse",finishedKicker:"N3 // SESSION TERMINÉE",finished:"Ton parcours est terminé",review:"Réponses à revoir",retry:"Recommencer",backWorld:"Retour aux chapitres",none:"Aucune erreur dans cette session.",yourAnswer:"Ta réponse : ",rightAnswer:"Bonne réponse : ",excellent:"Excellent ! Toutes les réponses sont correctes.",veryGood:"Très bon travail. Revois les quelques points ci-dessous.",keepGoing:"Continue à t’entraîner : les explications sont là pour t’aider à progresser.",genericExplanation:"Cette explication résume le point grammatical évalué dans cette question.",heldNote:"Les questions originales ambiguës sont conservées, mais ne sont pas proposées pour éviter une correction incertaine.",sentenceTranslation:"Traduction de la phrase",translationPending:"Traduction de cette phrase non encore disponible.",grammarRule:"Règle grammaticale",contextWhy:"Pourquoi cette réponse ?",contextPending:"La justification liée au contexte n’est pas encore séparée pour cette question.",chapterExplanations:{
       "1":"Le chapitre 1 porte sur les repères temporels : うちに, 間・間に, てからでないと et ところ.",
