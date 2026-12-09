@@ -38,7 +38,7 @@
       requireChoiceQuestion(record, "data.js");
       const sourceId = record.provenance.sourceId;
       const match = typeof sourceId === "string"
-        ? /^translationIndex:(0|[1-9]\\d*)$/.exec(sourceId)
+        ? /^translationIndex:(0|[1-9]\d*)$/.exec(sourceId)
         : null;
       if (!match) throw new TypeError("N2 base record is missing explicit translationIndex provenance");
       const index = Number(match[1]);
