@@ -95,6 +95,7 @@
       });
     });
     const kanji=window.KANJI_STUDY_DATA||[];
+    const hash64=value=>{let hash=14695981039346656037n;const mask=(1n<<64n)-1n;for(let index=0;index<value.length;index++){hash^=BigInt(value.charCodeAt(index));hash=(hash*1099511628211n)&mask;}return hash.toString(16).padStart(16,"0");};
     const uniqueKanji=[...new Map(kanji.filter(row=>row.word&&row.reading).map(row=>[row.word+"|"+row.reading,row])).values()];
     uniqueKanji.forEach((row,i)=>{
       const options=choicesWithAnswer(String(row.reading),uniqueKanji.map(x=>x.reading),"kanji-study");
