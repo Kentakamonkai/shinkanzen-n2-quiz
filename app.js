@@ -1144,15 +1144,24 @@ function grantSessionRewards(){
  player.lastSessionXP=earned+survivalClearBonus;player.lastSessionBonus=survivalClearBonus;player.completed=[...done,s.sessionId];savePlayer();
 }
 function startTimeAttackClock(){if(modeTimer)clearInterval(modeTimer);if(!state.timeDeadline&&state.timeRemainingMs)state.timeDeadline=Date.now()+state.timeRemainingMs;modeTimer=setInterval(()=>{const remaining=Math.max(0,(state.timeDeadline||Date.now())-Date.now());const el=$("question-count");if(el)el.textContent=mixedModeCopy("timeAttack",state.lang)+" · "+Math.floor(remaining/60000)+":"+String(Math.ceil((remaining%60000)/1000)).padStart(2,"0");if(remaining<=0){clearInterval(modeTimer);modeTimer=null;finish();}},250);}
-function startSelectedMode(mode){
+async function startSelectedMode(mode){
  activeMode=mode||"classic";
  window.ACTIVE_QUIZ_DATA=window.GRAMMAR_QUIZ_DATA;
  if(activeMode==="smart"){if(!smartUnlocked()){renderSmartReviewStatus();return;}const smartBank=createSmartReviewBank();if(!smartBank){alert(appCopy("smartNoErrors"));return;}window.ACTIVE_QUIZ_DATA=smartBank;startSession("smart",shuffle(smartBank.questions.map((_,i)=>i)).slice(0,25));return;}
  if(activeMode==="boss"){
   const mixedPool=window.randomAllQuiz?.collectQuestions?.()||[];
-  const selected=window.randomAllQuiz?.selectBalancedQuestions?.(mixedPool,20)||shuffle(mixedPool).slice(0,20);
+  let selected=window.randomAllQuiz?.selectBalancedQuestions?.(mixedPool,20)||shuffle(mixedPool).slice(0,20);
   if(!Array.isArray(selected)||selected.length<20){alert(appCopy("bossNotEnough"));return;}
-  window.ACTIVE_QUIZ_DATA={questions:selected};
+  try{
+   const bootstrap=window.KOTOBA_CANONICAL_BROWSER_BOOTSTRAP,api=window.KOTOBA_RANDOM_ALL_ADAPTER_API;
+   if(bootstrap&&typeof bootstrap.initializeCanonicalBanks==="function"&&api&&typeof api.createRandomAllAdapter==="function"){
+    const result=await bootstrap.initializeCanonicalBanks();
+    const adapter=api.createRandomAllAdapter(result.index,result.banks);
+    selected=selected.map(question=>adapter.toDisplayQuestion(question)||question);
+    window.KOTOBA_RANDOM_ALL_ADAPTER=adapter;
+   }
+  }catch(error){console.warn("[KOToba-01] Boss mixed canonical adapter unavailable; retaining legacy question bank",error);}
+  window.ACTIVE_QUIZ_DATA={questions:selected,_bossMixed:true};
   startSession("boss",selected.map((_,i)=>i));
 }
  else if(activeMode==="timed"){renderTimeAttackSubjectSelection();screen("timed-select");}
@@ -1256,6 +1265,7 @@ function kanjiRecordAsSession(record){
   const id=String(typeof stored==="string"?stored:(stored.id||stored.__studyId||("kanji-"+index)));
   const base=sourceRows.find((item,rowIndex)=>String(item.id||item.__studyId||("kanji-row-"+rowIndex))===id)||{};
   const question={...base,...(typeof stored==="object"?stored:{}),id,__studyId:id,_sourceSubject:"kanji",answer:0};
+  const canonical=window.KOTOBA_KANJI_STUDY_ADAPTER?.resolve(base);if(canonical)question._canonicalQuestionId=canonical.id;
   const errors=(record.errors||[]).filter(item=>Number(item.questionIndex)===index);
   question.choices=[question.term||question.word||question.kanji||"漢字",errors[0]?.wrong||pt("reviewMistakes")];
   return question;
