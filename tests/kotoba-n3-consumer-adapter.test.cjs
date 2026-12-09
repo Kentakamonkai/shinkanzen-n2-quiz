@@ -3,6 +3,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 const { test } = require("node:test");
 const runtime = require("../scripts/kotoba-canonical-runtime.js");
 const n3AdapterApi = require("../scripts/kotoba-n3-consumer-adapter.js");
@@ -108,5 +109,24 @@ test("real canonical N3 bank contains 400 unique stable source IDs with approved
     const view = adapter.toDisplayQuestion({ id: record.id, prompt: record.source.prompt, choices, answer });
     assert.equal(view.canonicalId, record.id);
     assert.equal(view.answer, answer);
+  }
+});
+
+test("all live N3 legacy questions match their canonical Japanese prompt, choices and answer", () => {
+  const root = path.join(__dirname, "..");
+  const context = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, "n3-manual-data.js"), "utf8"), context);
+  vm.runInNewContext(fs.readFileSync(path.join(root, "n3-data.js"), "utf8"), context);
+  const legacyQuestions = context.window.N3_QUIZ_DATA.questions;
+  assert.equal(legacyQuestions.length, 400);
+  const index = runtime.indexCanonicalBanks([canonicalBank]);
+  const adapter = n3AdapterApi.createN3ConsumerAdapter(index, canonicalBank);
+  for (const question of legacyQuestions) {
+    const display = adapter.toDisplayQuestion(question);
+    assert.ok(display, "Missing canonical mapping for " + question.id);
+    const canonical = index.get(question.id);
+    assert.equal(display.prompt, canonical.source.prompt, question.id);
+    assert.deepEqual(Array.from(display.choices), question.choices, question.id);
+    assert.equal(display.answer, question.answer, question.id);
   }
 });
