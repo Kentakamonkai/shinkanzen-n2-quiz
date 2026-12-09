@@ -205,21 +205,27 @@
     }).catch(error=>console.warn("[N3 collective sync]",error));
     return record;
   }
-  function startSession(){
-    if(!n3SelectedBlocks.size)return;
-    lastBlocks=Array.from(n3SelectedBlocks);
-    const pool=data.questions.filter(q=>!q.reviewRequired&&(q.blocks||[q.block]).some(id=>n3SelectedBlocks.has(id)));
-    if(pool.length<n3QuestionCount){$("n3-selection-hint").textContent=questionCountText(tr().tooFew);return;}
-    const balancedPool=pool.map(q=>{const copy={...q,_sourceSubject:"n3-grammar"};if(copy.source!=="new")return copy;const order=shuffle(copy.choices.map((_,i)=>i));return {...copy,choices:order.map(i=>copy.choices[i]),answer:order.indexOf(copy.answer)};});
-    sessionQuestions=window.studyQuestionSelection?.selectQuestions(balancedPool,"n3-grammar",n3QuestionCount)||shuffle(balancedPool).slice(0,n3QuestionCount);index=0;answers=[];selected=false;
-    sessionId="n3-session-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);sessionStartedAt=new Date().toISOString();
-    saveSession(false);renderQuestion();screen("n3-quiz");
+  async function startSession(){
+    if(!n3SelectedBlocks.size||n3Starting)return;
+    n3Starting=true;
+    try{
+      try{await ensureCanonicalN3Consumer();}catch(error){console.warn("[KOToba-01 N3 canonical fallback]",error);}
+      lastBlocks=Array.from(n3SelectedBlocks);
+      const pool=data.questions.filter(q=>!q.reviewRequired&&(q.blocks||[q.block]).some(id=>n3SelectedBlocks.has(id)));
+      if(pool.length<n3QuestionCount){$("n3-selection-hint").textContent=questionCountText(tr().tooFew);return;}
+      const canonicalPool=pool.map(q=>{try{return projectCanonicalN3Question(q);}catch(error){console.warn("[KOToba-01 N3 question fallback]",q.id,error);return {...q};}});
+      const balancedPool=canonicalPool.map(q=>{const copy={...q,_sourceSubject:"n3-grammar"};if(copy.source!=="new")return copy;const order=shuffle(copy.choices.map((_,i)=>i));return {...copy,choices:order.map(i=>copy.choices[i]),answer:order.indexOf(copy.answer)};});
+      sessionQuestions=window.studyQuestionSelection?.selectQuestions(balancedPool,"n3-grammar",n3QuestionCount)||shuffle(balancedPool).slice(0,n3QuestionCount);index=0;answers=[];selected=false;
+      sessionId="n3-session-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);sessionStartedAt=new Date().toISOString();
+      saveSession(false);renderQuestion();screen("n3-quiz");
+    }finally{n3Starting=false;}
   }
-  function resumeSession(id){
+  async function resumeSession(id){
     let history=[];try{history=JSON.parse(localStorage.getItem(STORE)||"{}").sessions||[];}catch(error){}
     const record=history.find(item=>item.id===id);if(!record||!Array.isArray(record.questions))return false;
+    try{await ensureCanonicalN3Consumer();}catch(error){console.warn("[KOToba-01 N3 resume fallback]",error);}
     sessionId=record.id;sessionStartedAt=record.startedAt;lastBlocks=record.blocks||[];
-    sessionQuestions=record.questions.map(q=>({...q,_sourceSubject:"n3-grammar"}));
+    sessionQuestions=record.questions.map(q=>{try{return {...projectCanonicalN3Question(q),_sourceSubject:"n3-grammar"};}catch(error){console.warn("[KOToba-01 N3 saved question fallback]",q.id,error);return {...q,_sourceSubject:"n3-grammar"};}});
     answers=sessionQuestions.map((_,position)=>Object.prototype.hasOwnProperty.call(record.answers||{},position)?{choice:Number(record.answers[position]),correct:Number(record.answers[position])===Number(sessionQuestions[position].answer)}:null);
     index=answers.findIndex(entry=>!entry);if(index<0){finishSession();return true;}
     selected=false;renderQuestion();screen("n3-quiz");return true;
@@ -317,7 +323,7 @@
     $("n3-question-block").textContent=blockLabel(q.block);
     $("n3-question-origin").textContent=q.source==="manual"?t.manual:t.new;
     const reportButton=$("n3-report-question-btn");if(reportButton){const reportCopy=REPORT_COPY[lang()]||REPORT_COPY.en;reportButton.title=reportCopy.label;reportButton.setAttribute("aria-label",reportCopy.label);reportButton.disabled=false;}
-    const prompt=$("n3-question-prompt");if(prompt){const protectedTerms=[...(q.choices||[]),q.answer,q.term,q.word,q.grammar,q.grammarName,q.rule].filter(Boolean);prompt.innerHTML=window.contextualDictionary?window.contextualDictionary.render(q.prompt,{excludeTerms:protectedTerms}):q.prompt;}
+    const prompt=$("n3-question-prompt");if(prompt){prompt.dataset.canonicalQuestionId=q._canonicalQuestionId||"";const protectedTerms=[...(q.choices||[]),q.answer,q.term,q.word,q.grammar,q.grammarName,q.rule].filter(Boolean);prompt.innerHTML=window.contextualDictionary?window.contextualDictionary.render(q.prompt,{excludeTerms:protectedTerms}):q.prompt;}
     $("n3-question-feedback").classList.add("hidden");
     const next=$("n3-question-next");next.disabled=true;next.textContent=index===total-1?t.results:t.next;
     const choices=$("n3-question-choices");choices.innerHTML="";
