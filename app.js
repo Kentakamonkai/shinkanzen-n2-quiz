@@ -1152,6 +1152,7 @@ async function startSelectedMode(mode){
   const mixedPool=window.randomAllQuiz?.collectQuestions?.()||[];
   let selected=window.randomAllQuiz?.selectBalancedQuestions?.(mixedPool,20)||shuffle(mixedPool).slice(0,20);
   if(!Array.isArray(selected)||selected.length<20){alert(appCopy("bossNotEnough"));return;}
+  window.ACTIVE_QUIZ_DATA={questions:selected,_bossMixed:true};
   try{
    const bootstrap=window.KOTOBA_CANONICAL_BROWSER_BOOTSTRAP,api=window.KOTOBA_RANDOM_ALL_ADAPTER_API;
    if(bootstrap&&typeof bootstrap.initializeCanonicalBanks==="function"&&api&&typeof api.createRandomAllAdapter==="function"){
@@ -1161,7 +1162,7 @@ async function startSelectedMode(mode){
     window.KOTOBA_RANDOM_ALL_ADAPTER=adapter;
    }
   }catch(error){console.warn("[KOToba-01] Boss mixed canonical adapter unavailable; retaining legacy question bank",error);}
-  window.ACTIVE_QUIZ_DATA={questions:selected,_bossMixed:true};
+  window.ACTIVE_QUIZ_DATA.questions=selected;
   startSession("boss",selected.map((_,i)=>i));
 }
  else if(activeMode==="timed"){renderTimeAttackSubjectSelection();screen("timed-select");}
