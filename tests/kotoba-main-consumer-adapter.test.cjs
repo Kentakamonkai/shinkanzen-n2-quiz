@@ -77,6 +77,9 @@ test("N2 extra questions resolve by their stable legacy question ID", () => {
   assert.equal(view.prompt, canonical.source.prompt);
   assert.deepEqual(Array.from(view.choices), canonical.choices.map(choice => choice.text));
   assert.equal(view.answer, 1);
+  const mixed = { ...legacy, id: "mix-n2-" + canonical.id, _sourceSubject: "grammar" };
+  assert.equal(adapter.resolve(mixed).id, canonical.id);
+  assert.equal(adapter.toDisplayQuestion(mixed).canonicalId, canonical.id);
 });
 
 test("explicit mappings reject prompt, choice-order and correct-answer mismatches", () => {
