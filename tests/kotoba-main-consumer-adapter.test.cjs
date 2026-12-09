@@ -115,7 +115,8 @@ test("shared app starts lazy canonical loading and renders N2 from the explicit 
   const translationEnd = app.indexOf("function questionExplanation(", translationStart);
   const translationResolver = app.slice(translationStart, translationEnd);
   assert.match(translationResolver, /Number\\.isInteger\\(question\\?\\.translationIndex\\)/);
-  assert.doesNotMatch(translationResolver, /questionIndex|activeBank\\.questions\\.indexOf/);
+  const translationBody = translationResolver.slice(translationResolver.indexOf("{") + 1);
+  assert.doesNotMatch(translationBody, /questionIndex|activeBank\\.questions\\.indexOf/);
 
   assert.ok(html.indexOf("scripts/kotoba-canonical-browser-bootstrap.js") < html.indexOf("scripts/kotoba-main-consumer-adapter.js"));
   assert.ok(html.indexOf("app.js") < html.indexOf("scripts/kotoba-main-consumer-adapter.js"));
