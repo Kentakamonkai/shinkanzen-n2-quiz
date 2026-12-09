@@ -201,6 +201,8 @@ const USAGE_SENTENCES={
   "列": "店の前には、開店を待つ人たちの長い（　）ができていた。",
   "信じる": "彼は約束を守る人だから、私は彼の言葉を（　）。"
 };
+let themeCanonicalAdapter=null,themeCanonicalInitialization=null;
+async function ensureThemeCanonicalAdapter(){if(themeCanonicalAdapter)return true;if(themeCanonicalInitialization)return themeCanonicalInitialization;const bootstrap=window.KOTOBA_CANONICAL_BROWSER_BOOTSTRAP,api=window.KOTOBA_THEME_BETSU_ADAPTER_API;if(!bootstrap||typeof bootstrap.initializeCanonicalBanks!=="function"||!api||typeof api.createThemeBetsuAdapter!=="function")return false;themeCanonicalInitialization=(async()=>{try{const result=await bootstrap.initializeCanonicalBanks();themeCanonicalAdapter=api.createThemeBetsuAdapter(result.index,result.banks[5]);return true}catch(error){console.warn("[KOTOBA-01] Canonical テーマ別 adapter unavailable; keeping legacy questions",error);return false}finally{themeCanonicalInitialization=null}})();return themeCanonicalInitialization}
 function themeQuestionHash(q,category,discriminator=""){
  const raw=[category,q.chapter,q.prompt,q.answer,q.term,q.grammarName].join("|")+(discriminator?"|"+discriminator:"");let hash=0;for(let i=0;i<raw.length;i++)hash=((hash<<5)-hash+raw.charCodeAt(i))|0;return "theme-"+category+"-"+q.chapter+"-"+Math.abs(hash).toString(36);
 }
@@ -220,25 +222,30 @@ function buildThemeQuestionPool(sourceQuestions,category){
  });
 }
 function makeQuestions(){
-if(category==="vocab"){const words=D.vocabulary.filter(x=>selectedChapters.has(x[0]));return shuffle(words.map(w=>{const answer=w[1]==="それほど～ない"?"それほど":w[1].replace(/^～/,"");const choices=choiceSet(answer,words.filter(x=>x!==w).map(x=>x[1]==="それほど～ない"?"それほど":x[1].replace(/^～/,"")));return {type:"choice",prompt:USAGE_SENTENCES[w[1]],label:L().vocabBlankLabel,answer,choices,term:w[1],meaning:w[3]||"",chapter:w[0]};}).filter(q=>q.choices.length===4));}
+if(category==="vocab"){const words=D.vocabulary.filter(x=>selectedChapters.has(x[0]));return shuffle(words.map(w=>{const answer=w[1]==="それほど～ない"?"それほど":w[1].replace(/^～/,"");const choices=choiceSet(answer,words.filter(x=>x!==w).map(x=>x[1]==="それほど～ない"?"それほど":x[1].replace(/^～/,"")));return {type:"choice",prompt:USAGE_SENTENCES[w[1]],label:L().vocabBlankLabel,answer,choices,term:w[1],meaning:w[3]||"",chapter:w[0],_canonicalSourceId:"vocabulary-"+w[0]+"-"+(D.vocabulary.indexOf(w)+1)};}).filter(q=>q.choices.length===4));}
 if(category==="grammar"){
 const gs=D.grammar.filter(x=>selectedChapters.has(x[0])),out=[];
 gs.forEach(g=>{
+const grammarIndex=D.grammar.indexOf(g)+1;
 const targets=GAP_TARGETS[g[1]]||[];
 const examples=g[4].map((sentence,i)=>({sentence,target:targets[i]||""})).filter(x=>x.target&&x.sentence.includes(x.target));
 if(!examples.length)return;
 for(const source of examples){
 const target=source.target;
 
-const choices=choiceSet(target,gs.filter(x=>x!==g).flatMap(x=>GAP_TARGETS[x[1]]||[]));if(choices.length!==4)return;out.push({type:"choice",prompt:source.sentence.replace(target,"（　）"),label:L().grammarBlankLabel,answer:target,choices,grammarName:g[1],meaning:g[2],form:g[3],example:source.sentence,chapter:g[0]});
+const choices=choiceSet(target,gs.filter(x=>x!==g).flatMap(x=>GAP_TARGETS[x[1]]||[]));if(choices.length!==4)return;out.push({type:"choice",prompt:source.sentence.replace(target,"（　）"),label:L().grammarBlankLabel,answer:target,choices,grammarName:g[1],meaning:g[2],form:g[3],example:source.sentence,chapter:g[0],_canonicalSourceId:"grammar-"+g[0]+"-"+grammarIndex+"-example-"+(g[4].indexOf(source.sentence)+1)});
 }
 });
 return shuffle(out);
 }
-return shuffle(D.kanji.filter(x=>selectedChapters.has(x[0])).map(k=>({type:"text",prompt:k[1],answer:k[2],label:"",group:k[3],chapter:k[0]})));
+return shuffle(D.kanji.filter(x=>selectedChapters.has(x[0])).map(k=>({type:"text",prompt:k[1],answer:k[2],label:"",group:k[3],chapter:k[0],_canonicalSourceId:"kanji-"+k[0]+"-"+(D.kanji.indexOf(k)+1)})));
 }
-function begin(){
-const pool=buildThemeQuestionPool(makeQuestions(),category);
+async function begin(){
+if(!themeCanonicalAdapter)await ensureThemeCanonicalAdapter();
+const sourcePool=makeQuestions();
+let projectedPool=sourcePool;
+if(themeCanonicalAdapter){try{projectedPool=sourcePool.map(q=>themeCanonicalAdapter.toDisplayQuestion(q,category)||q);}catch(error){console.warn("[KOTOBA-01] Canonical テーマ別 projection mismatch; keeping the complete legacy question pool",error);projectedPool=sourcePool;}}
+const pool=buildThemeQuestionPool(projectedPool,category);
 questions=window.studyQuestionSelection?window.studyQuestionSelection.selectQuestions(pool,"theme-betsu-"+category,questionCount):shuffle(pool).slice(0,questionCount);
 pos=0;correct=0;checked=false;themeAnswers={};themeBank=questions.map(q=>({id:q.id,term:category==="vocab"?(q.term||q.answer):"",grammar:category==="grammar"?(q.grammarName||""):"",grammarName:q.grammarName||"",kanji:category==="kanji"?q.prompt:"",prompt:q.prompt,choices:q.type==="choice"?q.choices.slice():[q.answer,"","",""],answer:q.type==="choice"?q.choices.indexOf(q.answer):0,ch:q.chapter||0,kind:category==="kanji"?"kanji":"blank",meaning:q.meaning||"",form:q.form||"",example:q.example||"",_sourceSubject:"theme-betsu-"+category}));
 themeSessionId="theme-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);themeSessionCreatedAt=new Date().toISOString();persistThemeSession(false);

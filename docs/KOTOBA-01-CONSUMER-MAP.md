@@ -1,13 +1,13 @@
 # KOToba-01 — Cartographie des consommateurs de questions et traductions
 
 **État au :** 2026-12-09  
-**Branche d'audit :** `kotoba-01/phase-3-kanji-consumer`  
+**Branche d'audit :** `kotoba-01/phase-3-theme-betsu-consumer`  
 **Base vérifiée :** `main` après fusion des PR #244–#245 ; intégration N2 commun portée par PR #246 ; intégration N3 autonome portée par PR #247 ; intégration flashcards 漢字 portée par PR #248.  
-**Statut :** intégration progressive en cours ; moteur commun N2 base et supplémentaire branché sur les identités canoniques, autres consommateurs encore legacy.
+**Statut :** intégration progressive en cours ; moteur commun N2 base et supplémentaire branché sur les identités canoniques, le parcours autonome テーマ別 est également raccordé par PR #249 ; les portions non-N2 des banques mixtes et la synchronisation collective restent legacy.
 
 ## 1. Conclusion exécutive
 
-Le modèle legacy reste la base des sessions et des données persistées, mais le runtime canonique et son bootstrap sont maintenant chargés par `index.html`. Les six banques sont téléchargées paresseusement au premier démarrage d'une session N2, N3 ou 漢字 qui utilise le runtime canonique. La PR #246 connecte les 200 questions N2 base par leur `translationIndex` explicite et les 240 questions N2 supplémentaires par leur ID legacy stable. L'adaptateur vérifie le prompt japonais, l'ordre des choix et la réponse correcte avant de fournir au renderer commun le prompt, les choix et la réponse issus du canonique.
+Le modèle legacy reste la base des sessions et des données persistées, mais le runtime canonique et son bootstrap sont maintenant chargés par `index.html`. Les six banques sont téléchargées paresseusement au premier démarrage d'une session N2, N3, 漢字 ou テーマ別 qui utilise le runtime canonique. La PR #246 connecte les 200 questions N2 base par leur `translationIndex` explicite et les 240 questions N2 supplémentaires par leur ID legacy stable. L'adaptateur vérifie le prompt japonais, l'ordre des choix et la réponse correcte avant de fournir au renderer commun le prompt, les choix et la réponse issus du canonique.
 
 Le runtime réel est distribué entre :
 - un moteur de quiz commun dans `app.js` ;
@@ -16,7 +16,7 @@ Le runtime réel est distribué entre :
 - des sources et dictionnaires localisés chargés séparément ;
 - la synchronisation collective qui construit ses propres clés de question.
 
-**Conséquence :** le premier consommateur partagé est intégré sans changer le format des sessions. Le consommateur autonome テーマ別, les portions non-N2 des banques mixtes et la synchronisation collective doivent encore être adaptés. Le chargement n'est pas déclenché au démarrage de l'application.
+**Conséquence :** le premier consommateur partagé est intégré sans changer le format des sessions. Le consommateur autonome テーマ別 est intégré par PR #249 ; les portions non-N2 des banques mixtes et la synchronisation collective doivent encore être adaptées. Le chargement n'est pas déclenché au démarrage de l'application.
 
 ## 2. Sources de données et construction des banques
 
@@ -123,3 +123,13 @@ La prochaine livraison doit transformer ces risques en contrats d'adaptation tes
 - Le chargement du runtime est déclenché à l'ouverture du parcours 漢字 ; aucun JSON canonique n'est téléchargé au chargement initial de l'application. En cas d'échec, les flashcards legacy restent utilisables.
 - L'ID canonique est conservé dans `canonicalId` pour diagnostic. Les champs `id` et `__studyId` ne sont ni créés ni remplacés par l'adaptateur ; les clés `kanji-study-progress-v1`, `kanji-study-sessions-v1`, les snapshots, les réponses, les files de révision et les statistiques existantes restent inchangés.
 - Les traductions canoniques, y compris l'unique exemple espagnol importé avec `needs_review`, ne sont pas activées. Le parcours continue d'utiliser ses données de traduction legacy existantes. Cette PR ne certifie aucune traduction ni aucun contenu linguistique.
+
+
+## 11. Intégration progressive — parcours autonome テーマ別 (PR #249)
+
+- Les 240 questions canoniques sont réparties en 109 questions de vocabulaire, 43 questions de grammaire et 88 questions de kanji. L'adaptateur vérifie ces volumes, l'unicité des identifiants canoniques et des `provenance.sourceId`, ainsi que l'appartenance de chaque enregistrement à l'index global.
+- Les questions legacy reçoivent une clé source explicite issue de la ligne d'origine : `vocabulary-chapter-index`, `grammar-chapter-index-example-index` et `kanji-chapter-index`. Aucun rapprochement par texte ou position dans une banque mélangée n'est utilisé.
+- Avant projection, l'adaptateur vérifie la catégorie, le chapitre, l'énoncé japonais et la réponse exacte. Il vérifie aussi le terme source du vocabulaire, la phrase d'exemple, la règle et la forme grammaticale, ou le mot, la lecture et le groupe A/B du kanji.
+- Les distracteurs restent ceux du parcours legacy et conservent leur ordre aléatoire ; l'identifiant de question historique reste inchangé. Les sessions sauvegardées, les réponses, les statistiques et les clés collectives ne sont pas réécrites.
+- Le chargement canonique est paresseux et ne commence qu'au lancement d'une session テーマ別. En cas d'échec du runtime ou de correspondance non disponible, le parcours legacy reste utilisable.
+- Aucune traduction canonique n'est activée. Les champs legacy et le résolveur de feedback existant restent inchangés ; les statuts canoniques non vérifiés ne sont pas promus.
