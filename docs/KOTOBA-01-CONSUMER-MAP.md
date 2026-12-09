@@ -7,7 +7,7 @@
 
 ## 1. Conclusion exécutive
 
-Le modèle legacy reste la base des sessions et des données persistées, mais le runtime canonique et son bootstrap sont maintenant chargés par `index.html`. Les six banques sont téléchargées paresseusement au premier démarrage d'une session N2, N3, 漢字 ou テーマ別 qui utilise le runtime canonique. La PR #246 connecte les 200 questions N2 base par leur `translationIndex` explicite et les 240 questions N2 supplémentaires par leur ID legacy stable. L'adaptateur vérifie le prompt japonais, l'ordre des choix et la réponse correcte avant de fournir au renderer commun le prompt, les choix et la réponse issus du canonique.
+Le modèle legacy reste la base des sessions et des données persistées, mais le runtime canonique et son bootstrap sont maintenant chargés par `index.html`. Les banques canoniques sont téléchargées paresseusement au premier démarrage d'une session N2, N3, 漢字, テーマ別, Random All ou Boss qui utilise le runtime canonique. La PR #246 connecte les 200 questions N2 base par leur `translationIndex` explicite et les 240 questions N2 supplémentaires par leur ID legacy stable. L'adaptateur vérifie le prompt japonais, l'ordre des choix et la réponse correcte avant de fournir au renderer commun le prompt, les choix et la réponse issus du canonique.
 
 Le runtime réel est distribué entre :
 - un moteur de quiz commun dans `app.js` ;
@@ -88,7 +88,7 @@ Cette livraison documente les consommateurs de questions identifiés dans les sc
 - la couverture de chaque fonction de feedback par des tests de bout en bout ;
 - la qualité linguistique des traductions.
 
-La prochaine livraison doit transformer ces risques en contrats d'adaptation testés, avant tout chargement du runtime canonique dans `index.html`.
+Les contrats d'adaptation des consommateurs recensés sont désormais intégrés par les PR #246–#251. Les limites d'exhaustivité, de compatibilité historique et de validation linguistique restent explicitement ouvertes ; elles ne doivent pas être confondues avec un consommateur non raccordé.
 
 ## 8. Commandes de vérification
 
