@@ -8,16 +8,12 @@
   const EXPECTED_COUNT = 400;
   const ALLOWED_SOURCE_FILES = new Set(["n3-data.js", "n3-manual-data.js"]);
 
-  function createN3ConsumerAdapter(canonicalIndex, bank, legacyAdapterApi) {
+  function createN3ConsumerAdapter(canonicalIndex, bank) {
     if (!(canonicalIndex instanceof Map)) throw new TypeError("A canonical ID index is required");
     if (!Array.isArray(bank) || bank.length !== EXPECTED_COUNT) {
       throw new Error("Expected exactly 400 canonical N3 questions");
     }
-    if (!legacyAdapterApi || typeof legacyAdapterApi.createLegacyQuestionAdapter !== "function") {
-      throw new TypeError("The canonical legacy question adapter API is required");
-    }
 
-    const entries = [];
     const seen = new Set();
     for (const record of bank) {
       if (!record || record.schemaVersion !== 1 || record.module !== "文法N3" ||
@@ -30,18 +26,12 @@
       }
       if (seen.has(record.id)) throw new TypeError("Duplicate canonical N3 question ID: " + record.id);
       seen.add(record.id);
-      entries.push({
-        legacyKey: record.id,
-        canonicalId: record.id,
-        choiceIdsByLegacyIndex: record.choices.map(choice => choice.id)
-      });
     }
     if (seen.size !== EXPECTED_COUNT) throw new Error("Canonical N3 identity map is incomplete");
 
     // The shared adapter validates Japanese prompt, choice content/order and answer.
     // N3 sessions can persist a shuffled choice order, so resolve against the saved
     // exact choice strings first and then validate using a temporary canonical order.
-    const canonicalChoicesById = new Map(bank.map(record => [record.id, record.choices]));
     const mappings = new Map(bank.map(record => [record.id, record]));
     function resolve(question) {
       if (!question || typeof question !== "object" || typeof question.id !== "string") return null;
