@@ -1,10 +1,11 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v36";
+const CACHE_NAME = "akamonkai-study-pwa-v37";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./scripts/kotoba-canonical-runtime.js",
   "./scripts/kotoba-canonical-legacy-adapter.js",
+  "./scripts/kotoba-canonical-browser-bootstrap.js",
   "./exam-calendar.js",
   "./exam-calendar.css",
   "./error-monitor.js",
