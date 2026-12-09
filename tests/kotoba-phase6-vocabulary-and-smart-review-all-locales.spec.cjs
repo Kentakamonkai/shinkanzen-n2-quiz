@@ -155,7 +155,7 @@ test("Smart Review feedback remains attached to the restored question in all 11 
     }, saved.sessionId);
     expect(persisted, "Smart Review session must survive a full page reload").toBeTruthy();
     expect(persisted.subjectId).toBe("smart-review");
-    expect(persisted.smartQuestionBank).toHaveLengthGreaterThan(1);
+    expect(persisted.smartQuestionBank.length).toBeGreaterThan(1);
 
     await page.evaluate(locale => window.setAppLanguage(locale), locale);
     await page.locator("#dashboard-sessions-btn").click();
