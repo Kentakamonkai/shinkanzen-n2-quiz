@@ -2,7 +2,7 @@
 
 **État au :** 2026-12-09  
 **Branche d'audit :** `kotoba-01/phase-3-main-consumer-adapter`  
-**Base vérifiée :** `main` après fusion des PR #244–#245 ; intégration N2 commun portée par PR #246.  
+**Base vérifiée :** `main` après fusion des PR #244–#245 ; intégration N2 commun portée par PR #246 ; intégration N3 autonome portée par PR #247.  
 **Statut :** intégration progressive en cours ; moteur commun N2 base et supplémentaire branché sur les identités canoniques, autres consommateurs encore legacy.
 
 ## 1. Conclusion exécutive
@@ -16,7 +16,7 @@ Le runtime réel est distribué entre :
 - des sources et dictionnaires localisés chargés séparément ;
 - la synchronisation collective qui construit ses propres clés de question.
 
-**Conséquence :** le premier consommateur partagé est intégré sans changer le format des sessions. Les consommateurs autonomes N3, 漢字 et テーマ別, les portions non-N2 des banques mixtes et la synchronisation collective doivent encore être adaptés. Le chargement n'est pas déclenché au démarrage de l'application.
+**Conséquence :** le premier consommateur partagé est intégré sans changer le format des sessions. Les consommateurs autonomes 漢字 et テーマ別, les portions non-N2 des banques mixtes et la synchronisation collective doivent encore être adaptés. Le chargement n'est pas déclenché au démarrage de l'application.
 
 ## 2. Sources de données et construction des banques
 
@@ -37,7 +37,7 @@ Les scripts de données sont chargés dans `index.html` avant leurs consommateur
 |---|---|---|---|
 | `app.js` — moteur commun | N2, N2 extra, vocabulaire, banques mixtes et banques passées par `ACTIVE_QUIZ_DATA`. Construit aussi le pool Boss à partir de N2 base, vocabulaire et kanji. | `canonicalMainQuestionForDisplay()`, `localizedTranslation()`, `questionExplanation()`, `localizedVocabularyDefinition()`. N2 base et supplémentaire sont projetés depuis le canonique après validation par ID métier explicite ; la résolution des traductions legacy N2 base utilise exclusivement `translationIndex` (plus aucun fallback par index visuel). Les champs de traduction legacy restent séparés de la projection canonique. | `startSession()`, `sessionQuizBank()`, `sessionSnapshot()`, `viewSessionResults()`, `resumeSession()`, Smart Review, carnet d'erreurs et historique. |
 | `n2.js` | Sélection par chapitre dans `GRAMMAR_QUIZ_DATA.questions`. | Délègue au moteur commun. | Appelle `startSession()` avec les index sélectionnés. |
-| `n3.js` | `N3_QUIZ_DATA.questions`, questions générées et manuelles. Les questions de session reçoivent `_sourceSubject: "n3-grammar"`. | Feedback autonome : `promptTranslations`, `ruleTranslations`, `contextTranslations`, explications localisées. Ne dépend pas du renderer générique de `app.js`. | Historique et sessions propres dans localStorage ; `resumeSession()` reconstruit les questions depuis l'enregistrement local. Synchronisation collective sous `n3-grammar`. |
+| `n3.js` | `N3_QUIZ_DATA.questions`, questions générées et manuelles. Les questions de session reçoivent `_sourceSubject: "n3-grammar"`. | PR #247 projette le prompt japonais, les choix et la réponse depuis les 400 identités canoniques après validation stricte par ID, contenu et réponse. Les traductions et explications restent sur le chemin legacy tant que les statuts canoniques ne sont pas `verified`. | Historique et sessions propres dans localStorage ; `resumeSession()` réconcilie aussi les snapshots sauvegardés par ID sans changer l'ordre des choix ni les index de réponses. Synchronisation collective sous `n3-grammar`. |
 | `vocabulary-bridge.js` | `VOCABULARY_QUIZ_DATA.questions`, filtrées par semaine/jour. | Feedback commun ; définitions via `PANDA_VOCAB` et les tables de définitions, avec message de définition indisponible. | Utilise `startSession()` et les snapshots du moteur commun. |
 | `theme-betsu.js` | Génère dynamiquement vocabulaire, phrases de grammaire et questions kanji depuis `THEME_BETSU_DATA`. | Feedback autonome. La traduction de phrase de grammaire accepte uniquement `promptTranslations` ou `sentenceTranslations` ; la glose reste une explication. | `themeBank` et `themeAnswers` sauvegardés par `themeBetsuBridge`; clés de question et statistiques collectives distinctes A/B après #109. |
 | `kanji-study.js` | `KANJI_STUDY_DATA`, parcours de flashcards indépendant. | Affiche mot, lecture, exemple et feedback japonais ; ne partage pas le feedback de quiz générique. | Progression dans `kanji-study-progress-v1`, sessions dans `kanji-study-sessions-v1`. Les clés de progression reposent sur `id` si présent, sinon `__studyId` basé sur l'index, avec une clé legacy de secours `[step, number, word, example]`. |
@@ -105,3 +105,12 @@ La prochaine livraison doit transformer ces risques en contrats d'adaptation tes
 - Les snapshots de session, les réponses indexées, l'ordre, les historiques, la progression et les statistiques ne sont pas migrés ni réécrits. L'ID canonique est exposé dans `data-canonical-question-id` pour diagnostic ; les clés legacy existantes restent inchangées.
 - Les traductions canoniques restent en `needs_review` et ne sont pas lues par cette intégration. Les traductions legacy sont conservées sur leur chemin actuel jusqu'à la revue linguistique de l'étape 4 ; cette PR ne les certifie pas.
 - Les questions N2 incluses dans Random All et Boss utilisent aussi cet adaptateur : l'ID stable supplémentaire est récupéré depuis le préfixe déterministe `mix-n2-`, tandis que N2 base conserve `translationIndex`. Les portions N3, vocabulaire, kanji et テーマ別 de ces banques mixtes, les consommateurs autonomes et la synchronisation collective restent à intégrer dans des PR distinctes.
+
+
+## 9. Intégration progressive — parcours autonome 文法N3 (PR #247)
+
+- Les 400 questions de la banque canonique N3 sont indexées par leur ID stable ; la provenance doit pointer vers `n3-data.js` ou `n3-manual-data.js` et reprendre exactement cet ID.
+- Le chargement canonique reste paresseux et n'est déclenché qu'au démarrage ou à la reprise d'un parcours N3. En cas d'échec du chargement, le parcours legacy reste utilisable.
+- Avant projection, l'adaptateur compare exactement le prompt japonais, l'ensemble des choix et la réponse correcte. Les sessions sauvegardées dont l'ordre des choix a été mélangé sont validées par correspondance exacte des textes de choix, puis conservent cet ordre et leur index de réponse.
+- Le snapshot legacy, le format `shinkanzen-n3-study-v1`, les IDs de session, les réponses, les tentatives, les statistiques et les clés de synchronisation collective restent inchangés.
+- Les traductions canoniques restent non publiées tant qu'elles ne sont pas `verified`. Les traductions, règles et explications legacy sont conservées sans certification linguistique par cette PR.
