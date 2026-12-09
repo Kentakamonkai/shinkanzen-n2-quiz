@@ -1430,9 +1430,45 @@ function renderReview(){
     return '<details class="chapter-accordion" '+(ch===1?"open":"")+'><summary><span>'+escapeHtml(chapterTitle)+'</span><small>'+escapeHtml(itemCount)+'</small></summary><div class="grammar-grid">'+cards+'</div></details>';
   }).join("");
 }
+function ensureCanonicalMainConsumer(){
+  if(window.KOTOBA_MAIN_CONSUMER_INIT_PROMISE||window.KOTOBA_MAIN_CONSUMER_ADAPTER)return;
+  const bootstrap=window.KOTOBA_CANONICAL_BROWSER_BOOTSTRAP;
+  const api=window.KOTOBA_MAIN_CONSUMER_ADAPTER_API;
+  const legacyAdapter=window.KOTOBA_CANONICAL_LEGACY_ADAPTER;
+  if(!bootstrap||!api||!legacyAdapter)return;
+  const pending=bootstrap.initializeCanonicalBanks().then(result=>{
+    window.KOTOBA_MAIN_CONSUMER_ADAPTER=api.createMainConsumerAdapter(result.index,result.banks,legacyAdapter);
+    console.info("[KOToba-01] Shared N2 consumer connected to canonical IDs",window.KOTOBA_MAIN_CONSUMER_ADAPTER.size);
+    return window.KOTOBA_MAIN_CONSUMER_ADAPTER;
+  }).catch(error=>{
+    console.warn("[KOToba-01] Canonical N2 adapter unavailable; retaining the legacy question view",error);
+    window.KOTOBA_MAIN_CONSUMER_INIT_PROMISE=null;
+    return null;
+  });
+  window.KOTOBA_MAIN_CONSUMER_INIT_PROMISE=pending;
+}
+function canonicalMainQuestionForDisplay(question){
+  const adapter=window.KOTOBA_MAIN_CONSUMER_ADAPTER;
+  if(!adapter)return question;
+  try{
+    const view=adapter.toDisplayQuestion(question);
+    if(!view)return question;
+    return {...question,prompt:view.prompt,choices:view.choices.slice(),answer:view.answer,_canonicalQuestionId:view.canonicalId};
+  }catch(error){
+    console.error("[KOToba-01] Canonical N2 identity mismatch; refusing canonical projection",error);
+    return question;
+  }
+}
+function hasCanonicalMainQuestion(bank){
+  return !!(bank&&Array.isArray(bank.questions)&&bank.questions.some(question=>
+    Number.isInteger(question&&question.translationIndex)||
+    String(question&&question.id||"").startsWith("n2-extra-")
+  ));
+}
 function startSession(mode="classic",customOrder=null,customSize=null){
   stopBossClock();
   const bank=window.ACTIVE_QUIZ_DATA||DATA;
+  if(hasCanonicalMainQuestion(bank))ensureCanonicalMainConsumer();
   if(bank===DATA&&(!Array.isArray(bank.questions)||bank.questions.length<100)){alert(t("questionBankError"));return;}
   if(bank!==DATA&&!bank.questions.length){alert(t("questionBankError"));return;}
   const isVocabulary=bank===window.VOCABULARY_QUIZ_DATA;
@@ -1517,7 +1553,7 @@ function renderQuestion(){
   if(bossHud)bossHud.classList.toggle("hidden",!isBossMode);
   if(bossPlayerHud)bossPlayerHud.classList.toggle("hidden",!isBossMode);
   if(isBossMode)updateBossHud();
-  const question=current(),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
+  const question=canonicalMainQuestionForDisplay(current()),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
   if(window.questionLists){
     const source=question._sourceSubject||state.subjectId||"grammar-n2";
     const choices=Array.isArray(question.choices)?question.choices:[];
@@ -1557,7 +1593,7 @@ be:{reading:"Выберы правільнае чытанне",word:"Выбер�
   document.querySelectorAll('#screen-quiz [data-i18n="subjectName"]').forEach(el=>el.textContent=state.subjectId==="random-all"?mixedModeCopy("randomMix",state.lang):(state.subjectId==="boss-mix"?mixedModeCopy("bossMix",state.lang):(state.subjectId==="kanji"?mixedModeCopy("kanji",state.lang):(state.subjectId==="vocabulary"?((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[state.lang]&&window.VOCABULARY_UI_LABELS[state.lang].subject)||"語彙"):t("subjectName")))));
   const jumpInput=$("jump-input");if(jumpInput)jumpInput.max=String(state.order.length);
   $("progress-fill").style.width=((state.index+1)/state.order.length*100)+"%";
-  const promptNode=$("question-prompt");if(promptNode){promptNode.dataset.questionId=String(question.id||"");promptNode.dataset.translationIndex=Number.isInteger(question.translationIndex)?String(question.translationIndex):"";const isVocabContext=state.subjectId==="vocabulary"||isVocabularyQuestion(question)||question._sourceSubject==="vocabulary";const protectedTerms=[...(question.choices||[]),question.choices?.[question.answer],question.term,question.word,question.grammar,question.grammarName,question.answerText].filter(Boolean);const dictionaryOptions={disabled:isVocabContext||question._sourceSubject==="kanji"||state.subjectId==="kanji",excludeTerms:protectedTerms};promptNode.innerHTML=window.contextualDictionary&&!dictionaryOptions.disabled?window.contextualDictionary.render(question.prompt,dictionaryOptions):rubyHtml(question.prompt);}
+  const promptNode=$("question-prompt");if(promptNode){promptNode.dataset.questionId=String(question.id||"");promptNode.dataset.translationIndex=Number.isInteger(question.translationIndex)?String(question.translationIndex):"";promptNode.dataset.canonicalQuestionId=String(question._canonicalQuestionId||"");const isVocabContext=state.subjectId==="vocabulary"||isVocabularyQuestion(question)||question._sourceSubject==="vocabulary";const protectedTerms=[...(question.choices||[]),question.choices?.[question.answer],question.term,question.word,question.grammar,question.grammarName,question.answerText].filter(Boolean);const dictionaryOptions={disabled:isVocabContext||question._sourceSubject==="kanji"||state.subjectId==="kanji",excludeTerms:protectedTerms};promptNode.innerHTML=window.contextualDictionary&&!dictionaryOptions.disabled?window.contextualDictionary.render(question.prompt,dictionaryOptions):rubyHtml(question.prompt);}
   $("options").innerHTML=question.choices.map((choice,index)=>'<button class="option-btn" data-choice="'+index+'" '+(answered?"disabled":"")+'><span class="letter">'+ "ABCD"[index] +'</span><span>'+rubyHtml(choice)+'</span></button>').join("");
   document.querySelectorAll(".option-btn").forEach(button=>button.addEventListener("click",()=>answer(Number(button.dataset.choice))));
   $("feedback").className="feedback hidden";$("feedback").innerHTML="";
@@ -2518,6 +2554,7 @@ function viewSessionResults(id){
   if(!session)return;
   const selectedLanguage=state.lang||$("language-select").value||"fr";
   const restoredBank=sessionQuizBank(session);
+  if(hasCanonicalMainQuestion(restoredBank))ensureCanonicalMainConsumer();
   if(session.subjectId==="random-all"&&!restoredBank.questions.length){alert(t("questionBankError"));return;}
   window.ACTIVE_QUIZ_DATA=restoredBank;
   state={...session,lang:selectedLanguage};savesUseJapanese=false;
