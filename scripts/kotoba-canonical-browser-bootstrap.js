@@ -1,8 +1,8 @@
 (function (root, factory) {
-  const api = factory();
+  const api = factory(root);
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.KOTOBA_CANONICAL_BROWSER_BOOTSTRAP = api;
-})(typeof window !== "undefined" ? window : globalThis, function () {
+})(typeof window !== "undefined" ? window : globalThis, function (root) {
   "use strict";
 
   const EXPECTED_BANK_COUNTS = Object.freeze([200, 240, 400, 606, 773, 240]);
