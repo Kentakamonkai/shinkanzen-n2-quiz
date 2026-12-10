@@ -59492,7 +59492,96 @@
       "sourceId": "w3d3_001",
       "notes": "Imported from the legacy vocabulary quiz bank; localized definitions remain needs_review."
     },
-    "translations": {}
+    "translations": {
+      "vi": {
+        "definition": "Giận dữ nhìn chằm chằm vào đối phương。",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "zh-CN": {
+        "definition": "怒视对方。",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "zh-TW": {
+        "definition": "怒視對方。",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "ko": {
+        "definition": "상대를 노려보다.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "es": {
+        "definition": "Mirar con enfado a la otra persona.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "it": {
+        "definition": "Guardare l'altra persona con rabbia.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "ne": {
+        "definition": "अर्को व्यक्तिलाई रिसले घुर्नु।",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "my": {
+        "definition": "တစ်ဖက်လူကို ဒေါသတကြီး စိုက်ကြည့်သည်။",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "fr": {
+        "definition": "Regarder l’autre personne d’un air furieux.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "en": {
+        "definition": "To glare at the other person.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "be": {
+        "definition": "Злосна глядзець на іншага чалавека.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      }
+    }
   },
   {
     "schemaVersion": 1,
@@ -63925,7 +64014,96 @@
       "sourceId": "w3d4_006",
       "notes": "Imported from the legacy vocabulary quiz bank; localized definitions remain needs_review."
     },
-    "translations": {}
+    "translations": {
+      "vi": {
+        "definition": "Không còn cách nào khác; đành chịu.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "zh-CN": {
+        "definition": "没办法；无可奈何。",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "zh-TW": {
+        "definition": "沒辦法；無可奈何。",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "ko": {
+        "definition": "어쩔 수 없다.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "es": {
+        "definition": "No se puede evitar; no hay más remedio.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "it": {
+        "definition": "Non c'è niente da fare; non ci sono alternative.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "ne": {
+        "definition": "उपाय छैन; स्वीकार गर्नैपर्छ।",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "my": {
+        "definition": "မတတ်သာဘူး၊ အခြားနည်းလမ်းမရှိဘူး။",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "fr": {
+        "definition": "On n’y peut rien ; il n’y a pas d’autre solution.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "en": {
+        "definition": "It can't be helped; there is no other choice.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      },
+      "be": {
+        "definition": "Нічога не зробіш; іншага выйсця няма.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+        }
+      }
+    }
   },
   {
     "schemaVersion": 1,
