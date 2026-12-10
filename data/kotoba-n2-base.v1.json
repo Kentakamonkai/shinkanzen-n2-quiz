@@ -4554,7 +4554,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Cela fait déjà dix ans que je fréquente ce magasin.",
+        "prompt": "J'ai commencé à fréquenter ce magasin il y a dix ans.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4562,7 +4562,7 @@
         }
       },
       "en": {
-        "prompt": "I have been going to this shop for ten years already.",
+        "prompt": "I started visiting this shop ten years ago.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4570,7 +4570,7 @@
         }
       },
       "vi": {
-        "prompt": "Đã mười năm kể từ khi tôi bắt đầu ghé cửa hàng này.",
+        "prompt": "Tôi bắt đầu thường xuyên đến cửa hàng này cách đây mười năm.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4578,7 +4578,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "从开始常来这家店算起，已经十年了。",
+        "prompt": "我十年前开始常去这家店。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4586,7 +4586,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "从開始常來這家店算起，已經十年了。",
+        "prompt": "我十年前開始常去這家店。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4594,7 +4594,7 @@
         }
       },
       "ko": {
-        "prompt": "이 가게에 다니기 시작한 지 벌써 10년이 되었다.",
+        "prompt": "나는 10년 전에 이 가게에 다니기 시작했다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4602,7 +4602,7 @@
         }
       },
       "es": {
-        "prompt": "Ya han pasado diez años desde que empecé a frecuentar esta tienda.",
+        "prompt": "Empecé a frecuentar esta tienda hace diez años.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4610,7 +4610,7 @@
         }
       },
       "it": {
-        "prompt": "Sono già passati dieci anni da quando ho iniziato a frequentare questo negozio.",
+        "prompt": "Ho iniziato a frequentare questo negozio dieci anni fa.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4618,7 +4618,7 @@
         }
       },
       "ne": {
-        "prompt": "यो पसलमा आउन थालेको दस वर्ष भइसकेछ।",
+        "prompt": "मैले दस वर्षअघि यो पसलमा आउन थालेँ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4626,7 +4626,7 @@
         }
       },
       "my": {
-        "prompt": "ဤဆိုင်သို့ စတင်လာခဲ့သည်မှာ ဆယ်နှစ်ရှိပြီ။",
+        "prompt": "ဤဆိုင်သို့ လာရောက်ခြင်းကို လွန်ခဲ့သော ဆယ်နှစ်က စတင်ခဲ့သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4634,7 +4634,7 @@
         }
       },
       "be": {
-        "prompt": "Я ўжо дзесяць гадоў хаджу ў гэтую краму.",
+        "prompt": "Я пачаў хадзіць у гэтую краму дзесяць гадоў таму.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4683,7 +4683,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Vous ne pouvez pas modifier le médicament avant d'avoir consulté un médecin.",
+        "prompt": "Tout changement de médicament nécessite un avis médical.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4691,7 +4691,7 @@
         }
       },
       "en": {
-        "prompt": "You must not change the medication before consulting a doctor.",
+        "prompt": "Any change in medication requires medical advice.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4699,7 +4699,7 @@
         }
       },
       "vi": {
-        "prompt": "Không thể đổi thuốc trước khi được bác sĩ khám.",
+        "prompt": "Mọi thay đổi về thuốc đều cần có ý kiến của bác sĩ.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4707,7 +4707,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "没有接受医生诊察之前，不能更换药物。",
+        "prompt": "任何药物调整都需要医生的意见。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4715,7 +4715,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "沒有接受醫生診察之前，不能更换药物。",
+        "prompt": "任何藥物調整都需要醫生的意見。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4723,7 +4723,7 @@
         }
       },
       "ko": {
-        "prompt": "의사의 진찰을 받기 전에는 약을 바꿀 수 없다.",
+        "prompt": "약을 변경하려면 의사의 조언이 필요하다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4731,7 +4731,7 @@
         }
       },
       "es": {
-        "prompt": "No se puede cambiar el medicamento sin consultar antes al médico.",
+        "prompt": "Cualquier cambio de medicación requiere el consejo de un médico.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4739,7 +4739,7 @@
         }
       },
       "it": {
-        "prompt": "Non si può cambiare il farmaco senza prima aver consultato un medico.",
+        "prompt": "Qualsiasi modifica della terapia farmacologica richiede il parere di un medico.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4747,7 +4747,7 @@
         }
       },
       "ne": {
-        "prompt": "डाक्टरको जाँच नगराई औषधि परिवर्तन गर्न मिल्दैन।",
+        "prompt": "औषधिमा कुनै पनि परिवर्तन गर्न चिकित्सकको सल्लाह आवश्यक हुन्छ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4755,7 +4755,7 @@
         }
       },
       "my": {
-        "prompt": "ဆရာဝန်၏ စစ်ဆေးမှုမခံယူမီ ဆေးကို ပြောင်းလဲ၍ မရပါ။",
+        "prompt": "ဆေးဝါးပြောင်းလဲမှုတိုင်းအတွက် ဆရာဝန်၏ အကြံဉာဏ် လိုအပ်သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4763,7 +4763,7 @@
         }
       },
       "be": {
-        "prompt": "Нельга змяняць лекі, не пракансультаваўшыся з урачом.",
+        "prompt": "Любая змена лекаў патрабуе кансультацыі з урачом.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4812,7 +4812,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "On ne peut pas comprendre cette difficulté sans l'avoir vécue soi-même.",
+        "prompt": "Cette difficulté est complexe. L'expérience personnelle joue un rôle important pour la comprendre.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4820,7 +4820,7 @@
         }
       },
       "en": {
-        "prompt": "You cannot understand this difficulty without experiencing it yourself.",
+        "prompt": "This difficulty is complex. Personal experience plays an important role in understanding it.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4828,7 +4828,7 @@
         }
       },
       "vi": {
-        "prompt": "Nếu không tự trải nghiệm, không thể hiểu được sự vất vả đó.",
+        "prompt": "Khó khăn này rất phức tạp. Trải nghiệm cá nhân đóng vai trò quan trọng trong việc hiểu nó.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4836,7 +4836,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "不亲身经历，就无法理解那份辛苦。",
+        "prompt": "这个困难很复杂。个人经历对理解它有重要作用。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4844,7 +4844,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "不親身經歷，就無法理解那份辛苦。",
+        "prompt": "這個困難很複雜。個人經歷對理解它有重要作用。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4852,7 +4852,7 @@
         }
       },
       "ko": {
-        "prompt": "직접 경험하지 않고서는 그 고생을 이해할 수 없다.",
+        "prompt": "이 어려움은 복잡하다. 이를 이해하는 데 개인적인 경험이 중요한 역할을 한다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4860,7 +4860,7 @@
         }
       },
       "es": {
-        "prompt": "No se puede comprender ese sufrimiento sin haberlo experimentado uno mismo.",
+        "prompt": "Esta dificultad es compleja. La experiencia personal desempeña un papel importante para comprenderla.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4868,7 +4868,7 @@
         }
       },
       "it": {
-        "prompt": "Non si può comprendere quella fatica senza averla provata personalmente.",
+        "prompt": "Questa difficoltà è complessa. L'esperienza personale svolge un ruolo importante per comprenderla.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4876,7 +4876,7 @@
         }
       },
       "ne": {
-        "prompt": "आफैँ अनुभव नगरी त्यो कष्ट बुझ्न सकिँदैन।",
+        "prompt": "यो कठिनाइ जटिल छ। यसलाई बुझ्न व्यक्तिगत अनुभवले महत्त्वपूर्ण भूमिका खेल्छ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4884,7 +4884,7 @@
         }
       },
       "my": {
-        "prompt": "ကိုယ်တိုင် မကြုံတွေ့ဘဲ ထိုအခက်အခဲကို နားလည်နိုင်မည် မဟုတ်ပါ။",
+        "prompt": "ဤအခက်အခဲသည် ရှုပ်ထွေးသည်။ ၎င်းကို နားလည်ရာတွင် ကိုယ်ပိုင်အတွေ့အကြုံက အရေးပါသော အခန်းကဏ္ဍမှ ပါဝင်သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4892,7 +4892,7 @@
         }
       },
       "be": {
-        "prompt": "Немагчыма зразумець гэтую цяжкасць, не перажыўшы яе на ўласным досведзе.",
+        "prompt": "Гэтая цяжкасць складаная. Асабісты досвед адыгрывае важную ролю ў яе разуменні.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4941,7 +4941,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Je vous répondrai après avoir vérifié les disponibilités de réservation.",
+        "prompt": "Je vous répondrai au sujet des disponibilités de réservation.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4949,7 +4949,7 @@
         }
       },
       "en": {
-        "prompt": "I will reply after checking the reservation availability.",
+        "prompt": "I will reply to you about the reservation availability.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4957,7 +4957,7 @@
         }
       },
       "vi": {
-        "prompt": "Sau khi kiểm tra tình trạng đặt chỗ, tôi sẽ trả lời.",
+        "prompt": "Tôi sẽ trả lời bạn về tình trạng chỗ đặt trước.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4965,7 +4965,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "确认预约情况后，我会回复您。",
+        "prompt": "我会回复您有关预约名额的情况。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4973,7 +4973,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "確認預約情況后，我會回復您。",
+        "prompt": "我會回覆您有關預約名額的情況。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4981,7 +4981,7 @@
         }
       },
       "ko": {
-        "prompt": "예약 상황을 확인한 후 답변드리겠습니다.",
+        "prompt": "예약 가능 여부에 관해 답변드리겠습니다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4989,7 +4989,7 @@
         }
       },
       "es": {
-        "prompt": "Le responderé después de comprobar la disponibilidad de las reservas.",
+        "prompt": "Le responderé sobre la disponibilidad de reservas.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4997,7 +4997,7 @@
         }
       },
       "it": {
-        "prompt": "Le risponderò dopo aver verificato la situazione delle prenotazioni.",
+        "prompt": "Le risponderò in merito alla disponibilità delle prenotazioni.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5005,7 +5005,7 @@
         }
       },
       "ne": {
-        "prompt": "आरक्षणको अवस्था जाँच गरेपछि म जवाफ दिनेछु।",
+        "prompt": "आरक्षणको उपलब्धताबारे म तपाईंलाई जवाफ दिनेछु।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5013,7 +5013,7 @@
         }
       },
       "my": {
-        "prompt": "ကြိုတင်မှာယူမှု အခြေအနေကို စစ်ဆေးပြီးနောက် ပြန်လည်ဖြေကြားပါမည်။",
+        "prompt": "ကြိုတင်မှာယူနိုင်မှုနှင့် ပတ်သက်၍ ပြန်လည်ဖြေကြားပါမည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5021,7 +5021,7 @@
         }
       },
       "be": {
-        "prompt": "Я адкажу пасля таго, як праверу наяўнасць свабоднага часу для браніравання.",
+        "prompt": "Я адкажу вам наконт наяўнасці свабодных месцаў для браніравання.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5070,7 +5070,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "En commençant par Kyoto, j'ai visité de vieilles rues dans différentes régions du Japon.",
+        "prompt": "J'ai visité de vieilles rues dans plusieurs régions du Japon. Kyoto faisait partie de mon voyage.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5078,7 +5078,7 @@
         }
       },
       "en": {
-        "prompt": "Starting with Kyoto, I visited old streets in various regions of Japan.",
+        "prompt": "I visited old streets in several regions of Japan. Kyoto was part of my trip.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5086,7 +5086,7 @@
         }
       },
       "vi": {
-        "prompt": "Tôi đã thăm những con phố cổ ở nhiều nơi tại Nhật Bản, bắt đầu từ Kyoto.",
+        "prompt": "Tôi đã tham quan những con phố cổ ở nhiều vùng của Nhật Bản. Kyoto cũng nằm trong chuyến đi của tôi.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5094,7 +5094,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "我游览了日本各地的老街，其中以京都为首。",
+        "prompt": "我游览了日本多个地区的老街。京都也在我的行程之中。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5102,7 +5102,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "我游览了日本各地的老街，其中以京都為首。",
+        "prompt": "我遊覽了日本多個地區的老街。京都也在我的行程之中。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5110,7 +5110,7 @@
         }
       },
       "ko": {
-        "prompt": "교토를 비롯해 일본 각지의 오래된 거리를 둘러보았다.",
+        "prompt": "일본 여러 지역의 오래된 거리를 방문했다. 교토도 여행 일정에 포함되어 있었다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5118,7 +5118,7 @@
         }
       },
       "es": {
-        "prompt": "Visité las antiguas calles de distintas regiones de Japón, empezando por Kioto.",
+        "prompt": "Visité calles antiguas de varias regiones de Japón. Kioto formó parte del viaje.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5126,7 +5126,7 @@
         }
       },
       "it": {
-        "prompt": "Ho visitato le vecchie strade di varie località del Giappone, a cominciare da Kyoto.",
+        "prompt": "Ho visitato le strade antiche di diverse regioni del Giappone. Kyoto faceva parte del viaggio.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5134,7 +5134,7 @@
         }
       },
       "ne": {
-        "prompt": "क्योटोबाट सुरु गरेर मैले जापानका विभिन्न ठाउँका पुराना गल्लीहरू घुमेँ।",
+        "prompt": "मैले जापानका विभिन्न क्षेत्रका पुराना गल्लीहरू घुमेँ। क्योटो पनि मेरो यात्रामा परेको थियो।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5142,7 +5142,7 @@
         }
       },
       "my": {
-        "prompt": "ကျိုတိုကို အစပြု၍ ဂျပန်နိုင်ငံတစ်ဝန်းရှိ ရှေးဟောင်းလမ်းများကို လည်ပတ်ခဲ့သည်။",
+        "prompt": "ဂျပန်နိုင်ငံ၏ ဒေသအမျိုးမျိုးရှိ ရှေးဟောင်းလမ်းများကို လည်ပတ်ခဲ့သည်။ ကျိုတိုလည်း ခရီးစဉ်တွင် ပါဝင်ခဲ့သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -5150,7 +5150,7 @@
         }
       },
       "be": {
-        "prompt": "Пачаўшы з Кіёта, я наведаў старыя вуліцы ў розных рэгіёнах Японіі.",
+        "prompt": "Я наведаў старыя вуліцы ў некалькіх рэгіёнах Японіі. Кіёта таксама ўваходзіла ў мой маршрут.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
