@@ -13,8 +13,8 @@ function fixture() {
 test("translation policy accepts all current canonical translations without changing them", () => {
   const report = validateTranslationPolicy(fixture());
   assert.deepEqual(report.errors, []);
-  assert.equal(report.totals.translations, 16037);
-  assert.equal(report.totals.needs_review, 16037);
+  assert.equal(report.totals.translations, 16059);
+  assert.equal(report.totals.needs_review, 16059);
   assert.equal(report.totals.verified, 0);
   assert.equal(report.totals.draft, 0);
   assert.equal(report.totals.rejected, 0);
