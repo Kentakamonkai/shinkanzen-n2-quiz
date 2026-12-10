@@ -21,7 +21,7 @@ test("all generated N3 questions retain a usable prompt in every supported local
       const translation = question.translations[locale];
       assert.ok(translation?.prompt?.trim(), question.id + "/" + locale + " localized prompt");
       assert.equal(translation.status, "needs_review", question.id + "/" + locale + " must not be auto-certified");
-      assert.doesNotMatch(translation.prompt, /\\{[a-zA-Z][a-zA-Z0-9_-]*\\}/, question.id + "/" + locale + " must not expose an unresolved template token");
+      assert.doesNotMatch(translation.prompt, /\{[a-zA-Z][a-zA-Z0-9_-]*\}/, question.id + "/" + locale + " must not expose an unresolved template token");
     }
   }
 });
