@@ -942,7 +942,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "À peine s'était-il assis qu'il s'est endormi.",
+        "prompt": "À peine s'était-il assis que…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -950,7 +950,7 @@
         }
       },
       "en": {
-        "prompt": "No sooner had he sat down than he fell asleep.",
+        "prompt": "No sooner had he sat down than…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -958,7 +958,7 @@
         }
       },
       "vi": {
-        "prompt": "Anh ấy vừa ngồi xuống thì đã ngủ thiếp đi.",
+        "prompt": "Anh ấy vừa ngồi xuống thì…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -966,7 +966,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "他刚坐下就睡着了。",
+        "prompt": "他刚一坐下，……",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -974,7 +974,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "他剛坐下就睡着了。",
+        "prompt": "他剛一坐下，……",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -982,7 +982,7 @@
         }
       },
       "ko": {
-        "prompt": "그는 의자에 앉자마자 잠들어 버렸다.",
+        "prompt": "그는 의자에 앉았나 싶더니…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -990,7 +990,7 @@
         }
       },
       "es": {
-        "prompt": "Apenas se sentó en la silla, se quedó dormido.",
+        "prompt": "Apenas se había sentado cuando…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -998,7 +998,7 @@
         }
       },
       "it": {
-        "prompt": "Si è appena seduto sulla sedia che si è addormentato.",
+        "prompt": "Non appena si fu seduto, …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1006,7 +1006,7 @@
         }
       },
       "ne": {
-        "prompt": "ऊ कुर्सीमा बस्नेबित्तिकै निदायो।",
+        "prompt": "ऊ कुर्सीमा बसेको के थियो कि…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1014,7 +1014,7 @@
         }
       },
       "my": {
-        "prompt": "သူသည် ကုလားထိုင်ပေါ် ထိုင်လိုက်သည်နှင့် အိပ်ပျော်သွားသည်။",
+        "prompt": "သူ ကုလားထိုင်ပေါ် ထိုင်လိုက်သည်နှင့်…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1022,7 +1022,7 @@
         }
       },
       "be": {
-        "prompt": "Не паспеў ён сесці, як адразу заснуў.",
+        "prompt": "Не паспеў ён сесці, як…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
