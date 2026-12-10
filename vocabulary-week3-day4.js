@@ -470,7 +470,7 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
     "day": 4,
     "term": "熱中になる",
     "kind": "blank",
-    "prompt": "彼は趣味の写真撮影に（　　　）と、時間を忘れてしまう。",
+    "prompt": "彼は趣味の写真撮影に（　　　）、時間を忘れてしまう。",
     "choices": [
       "熱中すると",
       "退屈すると",

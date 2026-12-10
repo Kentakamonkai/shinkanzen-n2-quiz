@@ -11876,7 +11876,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "この講座は日本語学習者（　　　）に作られている。"
+      "prompt": "この講座は日本語学習者（　　　）作られている。"
     },
     "choices": [
       {
@@ -11885,7 +11885,7 @@
       },
       {
         "id": "n2-base-093:choice:02",
-        "text": "向け"
+        "text": "向けに"
       },
       {
         "id": "n2-base-093:choice:03",

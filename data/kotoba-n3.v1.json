@@ -4779,7 +4779,7 @@
       },
       {
         "id": "n3-2-new-04:choice:03",
-        "text": "ように"
+        "text": "よう"
       },
       {
         "id": "n3-2-new-04:choice:04",
@@ -5046,12 +5046,12 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "場合（　）は、予定を変更することがあります。"
+      "prompt": "場合（　）、予定を変更することがあります。"
     },
     "choices": [
       {
         "id": "n3-2-new-10:choice:01",
-        "text": "によって"
+        "text": "に対して"
       },
       {
         "id": "n3-2-new-10:choice:02",
@@ -6866,20 +6866,20 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "先生が書いた（　）に、ノートにまとめてください。"
+      "prompt": "先生が書いた（　）、ノートにまとめてください。"
     },
     "choices": [
       {
         "id": "n3-2-new-31:choice:01",
-        "text": "とおり"
+        "text": "とおりに"
       },
       {
         "id": "n3-2-new-31:choice:02",
-        "text": "どおり"
+        "text": "どおりに"
       },
       {
         "id": "n3-2-new-31:choice:03",
-        "text": "たびに"
+        "text": "たび"
       },
       {
         "id": "n3-2-new-31:choice:04",
@@ -7006,20 +7006,20 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "山田先生が書いた（　）に、ノートにまとめてください。"
+      "prompt": "山田先生が書いた（　）、ノートにまとめてください。"
     },
     "choices": [
       {
         "id": "n3-2-new-32:choice:01",
-        "text": "とおり"
+        "text": "とおりに"
       },
       {
         "id": "n3-2-new-32:choice:02",
-        "text": "どおり"
+        "text": "どおりに"
       },
       {
         "id": "n3-2-new-32:choice:03",
-        "text": "たびに"
+        "text": "たび"
       },
       {
         "id": "n3-2-new-32:choice:04",
@@ -7146,20 +7146,20 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "友人が書いた（　）に、ノートにまとめてください。"
+      "prompt": "友人が書いた（　）、ノートにまとめてください。"
     },
     "choices": [
       {
         "id": "n3-2-new-33:choice:01",
-        "text": "とおり"
+        "text": "とおりに"
       },
       {
         "id": "n3-2-new-33:choice:02",
-        "text": "どおり"
+        "text": "どおりに"
       },
       {
         "id": "n3-2-new-33:choice:03",
-        "text": "たびに"
+        "text": "たび"
       },
       {
         "id": "n3-2-new-33:choice:04",

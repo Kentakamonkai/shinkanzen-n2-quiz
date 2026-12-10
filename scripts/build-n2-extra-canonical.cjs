@@ -13,7 +13,15 @@ const EXPECTED_PER_CHAPTER = 30;
 const CORRECTED_IDS = Object.freeze([
   "n2-extra-04-094",
   "n2-extra-04-120",
-  "n2-extra-07-197"
+  "n2-extra-07-197",
+  "n2-extra-02-032",
+  "n2-extra-02-033",
+  "n2-extra-02-034",
+  "n2-extra-02-035",
+  "n2-extra-08-235",
+  "n2-extra-08-236",
+  "n2-extra-08-238",
+  "n2-extra-08-240"
 ]);
 
 function runBrowserSource(context, fileName) {
