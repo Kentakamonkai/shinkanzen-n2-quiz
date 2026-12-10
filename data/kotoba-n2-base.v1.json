@@ -1974,7 +1974,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Dans cette ville, la population est un sujet de préoccupation.",
+        "prompt": "Dans cette ville, la population (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1982,7 +1982,7 @@
         }
       },
       "en": {
-        "prompt": "The town's population is a matter of concern.",
+        "prompt": "In this town, the population (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1990,7 +1990,7 @@
         }
       },
       "vi": {
-        "prompt": "Dân số của thị trấn này là một vấn đề đáng quan tâm.",
+        "prompt": "Ở thị trấn này, dân số (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1998,7 +1998,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "这个城镇的人口问题值得关注。",
+        "prompt": "这个城镇的人口（　　　）。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2006,7 +2006,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "這個城鎮的人口問題值得關注。",
+        "prompt": "這個城鎮的人口（　　　）。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2014,7 +2014,7 @@
         }
       },
       "ko": {
-        "prompt": "이 마을의 인구는 관심을 기울여야 할 문제이다.",
+        "prompt": "이 마을의 인구는 (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2022,7 +2022,7 @@
         }
       },
       "es": {
-        "prompt": "La población de esta localidad es motivo de preocupación.",
+        "prompt": "En esta localidad, la población (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2030,7 +2030,7 @@
         }
       },
       "it": {
-        "prompt": "La popolazione di questa città è motivo di preoccupazione.",
+        "prompt": "In questa città, la popolazione (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2038,7 +2038,7 @@
         }
       },
       "ne": {
-        "prompt": "यस सहरको जनसङ्ख्या चासोको विषय हो।",
+        "prompt": "यस सहरको जनसङ्ख्या (　　　)।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2046,7 +2046,7 @@
         }
       },
       "my": {
-        "prompt": "ဤမြို့၏ လူဦးရေသည် စိုးရိမ်ဖွယ်ရာကိစ္စတစ်ခုဖြစ်သည်။",
+        "prompt": "ဤမြို့၏ လူဦးရေသည် (　　　)။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2054,7 +2054,7 @@
         }
       },
       "be": {
-        "prompt": "Насельніцтва гэтага горада выклікае занепакоенасць.",
+        "prompt": "У гэтым горадзе насельніцтва (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
