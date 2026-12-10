@@ -56,3 +56,18 @@ test("n2-base-011 through n2-base-015 localized prompts preserve the grammar gap
     }
   }
 });
+
+
+test("n2-base-016 through n2-base-020 localized prompts preserve the grammar gap", () => {
+  const expectedLocales = ["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"];
+  const expected = {"n2-base-016":{"fr":"Dans cette ville, la population est un sujet de préoccupation.","en":"The town's population is a matter of concern.","vi":"Dân số của thị trấn này là một vấn đề đáng quan tâm.","zh-CN":"这个城镇的人口问题值得关注。","zh-TW":"這個城鎮的人口問題值得關注。","ko":"이 마을의 인구는 관심을 기울여야 할 문제이다.","es":"La población de esta localidad es motivo de preocupación.","it":"La popolazione di questa città è motivo di preoccupazione.","ne":"यस सहरको जनसङ्ख्या चासोको विषय हो।","my":"ဤမြို့၏ လူဦးရေသည် စိုးရိမ်ဖွယ်ရာကိစ္စတစ်ခုဖြစ်သည်။","be":"Насельніцтва гэтага горада выклікае занепакоенасць."},"n2-base-017":{"fr":"Le train est à quai.","en":"The train is at the platform.","vi":"Tàu đang ở sân ga.","zh-CN":"列车停在站台上。","zh-TW":"列車停在月台上。","ko":"열차가 승강장에 서 있다.","es":"El tren está en el andén.","it":"Il treno è al binario.","ne":"रेल प्लेटफर्ममा छ।","my":"ရထားသည် ပလက်ဖောင်းပေါ်တွင် ရှိနေသည်။","be":"Цягнік знаходзіцца на платформе."},"n2-base-018":{"fr":"La rue commerçante de cette région connaît des changements.","en":"The shopping street in this region is undergoing changes.","vi":"Khu phố mua sắm ở địa phương này đang có những thay đổi.","zh-CN":"当地的商业街出现了一些变化。","zh-TW":"當地的商業街出現了一些變化。","ko":"이 지역의 상점가에는 변화가 나타나고 있다.","es":"La zona comercial de esta región está experimentando cambios.","it":"La zona commerciale di questa regione sta attraversando dei cambiamenti.","ne":"यस क्षेत्रको बजार क्षेत्रमा केही परिवर्तन भइरहेका छन्।","my":"ဤဒေသရှိ ဈေးဝယ်လမ်းတွင် အပြောင်းအလဲများ ဖြစ်ပေါ်နေသည်။","be":"На мясцовай гандлёвай вуліцы адбываюцца змены."},"n2-base-019":{"fr":"Il a repensé à son échec. Il a ensuite élaboré le projet suivant.","en":"He reflected on his failure. He then planned his next project.","vi":"Anh ấy suy ngẫm về thất bại của mình. Sau đó, anh ấy lập kế hoạch tiếp theo.","zh-CN":"他反思了自己的失败。随后，他制定了下一个计划。","zh-TW":"他反思了自己的失敗。隨後，他制定了下一個計畫。","ko":"그는 자신의 실패를 되돌아보았다. 그 후 다음 계획을 세웠다.","es":"Reflexionó sobre su fracaso. Después preparó el siguiente proyecto.","it":"Rifletté sul proprio fallimento. In seguito preparò il progetto successivo.","ne":"उनले आफ्नो असफलताबारे समीक्षा गरे। त्यसपछि अर्को योजना बनाए।","my":"သူသည် မိမိ၏ရှုံးနိမ့်မှုကို ပြန်လည်သုံးသပ်ခဲ့သည်။ ထို့နောက် နောက်အစီအစဉ်ကို ရေးဆွဲခဲ့သည်။","be":"Ён прааналізаваў сваю няўдачу. Пасля гэтага ён падрыхтаваў наступны праект."},"n2-base-020":{"fr":"Nous écoutions les explications ; …","en":"We were listening to the explanation; …","vi":"Chúng tôi đang nghe phần giải thích thì…","zh-CN":"我们正在听说明，……","zh-TW":"我們正在聽說明，……","ko":"우리는 설명을 듣고 있었다. …","es":"Estábamos escuchando la explicación; …","it":"Stavamo ascoltando la spiegazione; …","ne":"हामी व्याख्या सुनिरहेका थियौँ; …","my":"ကျွန်ုပ်တို့သည် ရှင်းလင်းချက်ကို နားထောင်နေခဲ့သည်။ …","be":"Мы слухалі тлумачэнне; …"}};
+  for (const [id, byLocale] of Object.entries(expected)) {
+    const question = bank.find(item => item.id === id);
+    assert.ok(question, id + " must exist");
+    assert.deepEqual(Object.keys(question.translations).sort(), [...expectedLocales].sort());
+    for (const locale of expectedLocales) {
+      assert.equal(question.translations[locale].prompt, byLocale[locale], id + " " + locale + " prompt must preserve the answer boundary");
+      assert.equal(question.translations[locale].status, "needs_review", id + " " + locale + " must remain pending human review");
+    }
+  }
+});

@@ -1974,7 +1974,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Dans cette ville, la population ne cesse de diminuer.",
+        "prompt": "Dans cette ville, la population est un sujet de préoccupation.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1982,7 +1982,7 @@
         }
       },
       "en": {
-        "prompt": "The population of this city keeps decreasing.",
+        "prompt": "The town's population is a matter of concern.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1990,7 +1990,7 @@
         }
       },
       "vi": {
-        "prompt": "Dân số ở thị trấn này liên tục giảm.",
+        "prompt": "Dân số của thị trấn này là một vấn đề đáng quan tâm.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1998,7 +1998,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "这个城市的人口持续减少。",
+        "prompt": "这个城镇的人口问题值得关注。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2006,7 +2006,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "這個城市的人口持續減少。",
+        "prompt": "這個城鎮的人口問題值得關注。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2014,7 +2014,7 @@
         }
       },
       "ko": {
-        "prompt": "이 마을에서는 인구가 계속 줄고 있다.",
+        "prompt": "이 마을의 인구는 관심을 기울여야 할 문제이다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2022,7 +2022,7 @@
         }
       },
       "es": {
-        "prompt": "En esta ciudad, la población no deja de disminuir.",
+        "prompt": "La población de esta localidad es motivo de preocupación.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2030,7 +2030,7 @@
         }
       },
       "it": {
-        "prompt": "In questa città la popolazione continua a diminuire.",
+        "prompt": "La popolazione di questa città è motivo di preoccupazione.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2038,7 +2038,7 @@
         }
       },
       "ne": {
-        "prompt": "यस सहरमा जनसङ्ख्या निरन्तर घट्दै गएको छ।",
+        "prompt": "यस सहरको जनसङ्ख्या चासोको विषय हो।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2046,7 +2046,7 @@
         }
       },
       "my": {
-        "prompt": "ဤမြို့တွင် လူဦးရေ ဆက်လက်လျော့နည်းနေသည်။",
+        "prompt": "ဤမြို့၏ လူဦးရေသည် စိုးရိမ်ဖွယ်ရာကိစ္စတစ်ခုဖြစ်သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2054,7 +2054,7 @@
         }
       },
       "be": {
-        "prompt": "Насельніцтва гэтага горада працягвае змяншацца.",
+        "prompt": "Насельніцтва гэтага горада выклікае занепакоенасць.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2103,7 +2103,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Le train est sur le point de partir.",
+        "prompt": "Le train est à quai.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2111,7 +2111,7 @@
         }
       },
       "en": {
-        "prompt": "The train is about to depart.",
+        "prompt": "The train is at the platform.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2119,7 +2119,7 @@
         }
       },
       "vi": {
-        "prompt": "Tàu sắp khởi hành.",
+        "prompt": "Tàu đang ở sân ga.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2127,7 +2127,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "列车马上就要出发了。",
+        "prompt": "列车停在站台上。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2135,7 +2135,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "列車马上就要出發了。",
+        "prompt": "列車停在月台上。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2143,7 +2143,7 @@
         }
       },
       "ko": {
-        "prompt": "열차는 곧 출발하려고 한다.",
+        "prompt": "열차가 승강장에 서 있다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2151,7 +2151,7 @@
         }
       },
       "es": {
-        "prompt": "El tren está a punto de salir.",
+        "prompt": "El tren está en el andén.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2159,7 +2159,7 @@
         }
       },
       "it": {
-        "prompt": "Il treno sta per partire.",
+        "prompt": "Il treno è al binario.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2167,7 +2167,7 @@
         }
       },
       "ne": {
-        "prompt": "रेल अब छिट्टै छुट्न लागेको छ।",
+        "prompt": "रेल प्लेटफर्ममा छ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2175,7 +2175,7 @@
         }
       },
       "my": {
-        "prompt": "ရထားသည် မကြာမီ ထွက်ခွာတော့မည်။",
+        "prompt": "ရထားသည် ပလက်ဖောင်းပေါ်တွင် ရှိနေသည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2183,7 +2183,7 @@
         }
       },
       "be": {
-        "prompt": "Цягнік вось-вось адправіцца.",
+        "prompt": "Цягнік знаходзіцца на платформе.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2232,7 +2232,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Les rues commerçantes locales sont en train de décliner peu à peu.",
+        "prompt": "La rue commerçante de cette région connaît des changements.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2240,7 +2240,7 @@
         }
       },
       "en": {
-        "prompt": "The local shopping streets are gradually declining.",
+        "prompt": "The shopping street in this region is undergoing changes.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2248,7 +2248,7 @@
         }
       },
       "vi": {
-        "prompt": "Khu phố mua sắm địa phương đang dần suy thoái.",
+        "prompt": "Khu phố mua sắm ở địa phương này đang có những thay đổi.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2256,7 +2256,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "地方商店街正在逐渐衰退。",
+        "prompt": "当地的商业街出现了一些变化。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2264,7 +2264,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "地方商店街正在逐漸衰退。",
+        "prompt": "當地的商業街出現了一些變化。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2272,7 +2272,7 @@
         }
       },
       "ko": {
-        "prompt": "지방 상점가는 조금씩 쇠퇴하고 있다.",
+        "prompt": "이 지역의 상점가에는 변화가 나타나고 있다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2280,7 +2280,7 @@
         }
       },
       "es": {
-        "prompt": "La zona comercial de esta localidad está decayendo poco a poco.",
+        "prompt": "La zona comercial de esta región está experimentando cambios.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2288,7 +2288,7 @@
         }
       },
       "it": {
-        "prompt": "La zona commerciale locale sta gradualmente decadendo.",
+        "prompt": "La zona commerciale di questa regione sta attraversando dei cambiamenti.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2296,7 +2296,7 @@
         }
       },
       "ne": {
-        "prompt": "स्थानीय बजार क्षेत्र बिस्तारै ओरालो लाग्दै छ।",
+        "prompt": "यस क्षेत्रको बजार क्षेत्रमा केही परिवर्तन भइरहेका छन्।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2304,7 +2304,7 @@
         }
       },
       "my": {
-        "prompt": "ဒေသခံ ဈေးဝယ်လမ်းသည် တဖြည်းဖြည်း ယိုယွင်းလာနေသည်။",
+        "prompt": "ဤဒေသရှိ ဈေးဝယ်လမ်းတွင် အပြောင်းအလဲများ ဖြစ်ပေါ်နေသည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2312,7 +2312,7 @@
         }
       },
       "be": {
-        "prompt": "Мясцовыя гандлёвыя вуліцы паступова занепадаюць.",
+        "prompt": "На мясцовай гандлёвай вуліцы адбываюцца змены.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2361,7 +2361,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Il a réfléchi à son échec tout en préparant le prochain projet.",
+        "prompt": "Il a repensé à son échec. Il a ensuite élaboré le projet suivant.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2369,7 +2369,7 @@
         }
       },
       "en": {
-        "prompt": "He reflected on his failure while preparing the next project.",
+        "prompt": "He reflected on his failure. He then planned his next project.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2377,7 +2377,7 @@
         }
       },
       "vi": {
-        "prompt": "Anh ấy vừa nhìn nhận thất bại vừa lập kế hoạch tiếp theo.",
+        "prompt": "Anh ấy suy ngẫm về thất bại của mình. Sau đó, anh ấy lập kế hoạch tiếp theo.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2385,7 +2385,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "他一边反省失败，一边制定下一个计划。",
+        "prompt": "他反思了自己的失败。随后，他制定了下一个计划。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2393,7 +2393,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "他一边反省失敗，一边制定下一個計劃。",
+        "prompt": "他反思了自己的失敗。隨後，他制定了下一個計畫。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2401,7 +2401,7 @@
         }
       },
       "ko": {
-        "prompt": "그는 실패를 반성하면서 다음 계획을 세웠다.",
+        "prompt": "그는 자신의 실패를 되돌아보았다. 그 후 다음 계획을 세웠다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2409,7 +2409,7 @@
         }
       },
       "es": {
-        "prompt": "Reflexionó sobre su error mientras preparaba el siguiente plan.",
+        "prompt": "Reflexionó sobre su fracaso. Después preparó el siguiente proyecto.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2417,7 +2417,7 @@
         }
       },
       "it": {
-        "prompt": "Ha riflettuto sul proprio errore mentre preparava il piano successivo.",
+        "prompt": "Rifletté sul proprio fallimento. In seguito preparò il progetto successivo.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2425,7 +2425,7 @@
         }
       },
       "ne": {
-        "prompt": "उनले आफ्नो असफलताबारे सोच्दै अर्को योजना बनाए।",
+        "prompt": "उनले आफ्नो असफलताबारे समीक्षा गरे। त्यसपछि अर्को योजना बनाए।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2433,7 +2433,7 @@
         }
       },
       "my": {
-        "prompt": "သူသည် မိမိအမှားကို ပြန်လည်သုံးသပ်ရင်း နောက်အစီအစဉ်ကို ရေးဆွဲခဲ့သည်။",
+        "prompt": "သူသည် မိမိ၏ရှုံးနိမ့်မှုကို ပြန်လည်သုံးသပ်ခဲ့သည်။ ထို့နောက် နောက်အစီအစဉ်ကို ရေးဆွဲခဲ့သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2441,7 +2441,7 @@
         }
       },
       "be": {
-        "prompt": "Ён разважаў пра сваю няўдачу, адначасова рыхтуючы наступны праект.",
+        "prompt": "Ён прааналізаваў сваю няўдачу. Пасля гэтага ён падрыхтаваў наступны праект.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2490,7 +2490,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Pendant que nous écoutions les explications, l'alarme incendie s'est soudain déclenchée.",
+        "prompt": "Nous écoutions les explications ; …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2498,7 +2498,7 @@
         }
       },
       "en": {
-        "prompt": "While we were listening to the explanation, the fire alarm suddenly went off.",
+        "prompt": "We were listening to the explanation; …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2506,7 +2506,7 @@
         }
       },
       "vi": {
-        "prompt": "Đang nghe giải thích thì chuông báo cháy đột nhiên reo.",
+        "prompt": "Chúng tôi đang nghe phần giải thích thì…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2514,7 +2514,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "正在听说明时，火灾警报器突然响了。",
+        "prompt": "我们正在听说明，……",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2522,7 +2522,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "正在聽說明時，火灾警報器突然響了。",
+        "prompt": "我們正在聽說明，……",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2530,7 +2530,7 @@
         }
       },
       "ko": {
-        "prompt": "설명을 듣고 있는 도중에 갑자기 화재경보기가 울렸다.",
+        "prompt": "우리는 설명을 듣고 있었다. …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2538,7 +2538,7 @@
         }
       },
       "es": {
-        "prompt": "Mientras escuchábamos la explicación, sonó de repente la alarma contra incendios.",
+        "prompt": "Estábamos escuchando la explicación; …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2546,7 +2546,7 @@
         }
       },
       "it": {
-        "prompt": "Mentre ascoltavamo la spiegazione, è scattato all'improvviso l'allarme antincendio.",
+        "prompt": "Stavamo ascoltando la spiegazione; …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2554,7 +2554,7 @@
         }
       },
       "ne": {
-        "prompt": "व्याख्या सुनिरहेको बेला अचानक आगलागीको अलार्म बज्यो।",
+        "prompt": "हामी व्याख्या सुनिरहेका थियौँ; …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2562,7 +2562,7 @@
         }
       },
       "my": {
-        "prompt": "ရှင်းလင်းချက်ကို နားထောင်နေစဉ် မီးဘေးအချက်ပေးသံ ရုတ်တရက် မြည်လာသည်။",
+        "prompt": "ကျွန်ုပ်တို့သည် ရှင်းလင်းချက်ကို နားထောင်နေခဲ့သည်။ …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2570,7 +2570,7 @@
         }
       },
       "be": {
-        "prompt": "Пакуль мы слухалі тлумачэнні, раптам спрацавала пажарная сігналізацыя.",
+        "prompt": "Мы слухалі тлумачэнне; …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
