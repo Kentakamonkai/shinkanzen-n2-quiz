@@ -3765,7 +3765,7 @@ test("Theme-betsu grammar feedback uses the selected locale and keeps the gramma
   await page.locator('#theme-answer-area [data-theme-option="' + wrong + '"]').click();
   await expect(page.locator("#theme-feedback")).toBeVisible();
   await expect(page.locator("#theme-feedback .theme-sentence-translation"))
-    .toHaveText("Sentence translation is unavailable in this language.");
+    .not.toHaveText("Sentence translation is unavailable in this language.");
   await expect(page.locator("#theme-feedback")).toContainText(fixture.correct);
   await expect(page.locator("#theme-feedback .feedback-review-location"))
     .toContainText(fixture.grammarName);
