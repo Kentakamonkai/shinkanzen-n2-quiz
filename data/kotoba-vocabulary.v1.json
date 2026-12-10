@@ -59493,6 +59493,22 @@
       "notes": "Imported from the legacy vocabulary quiz bank; localized definitions remain needs_review."
     },
     "translations": {
+      "fr": {
+        "definition": "Regarder l’autre personne d’un air furieux.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
+        }
+      },
+      "en": {
+        "definition": "To glare at the other person.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
+        }
+      },
       "vi": {
         "definition": "Giận dữ nhìn chằm chằm vào đối phương。",
         "status": "needs_review",
@@ -59551,22 +59567,6 @@
       },
       "my": {
         "definition": "တစ်ဖက်လူကို ဒေါသတကြီး စိုက်ကြည့်သည်။",
-        "status": "needs_review",
-        "provenance": {
-          "source": "PANDA_VOCAB term lookup",
-          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
-        }
-      },
-      "fr": {
-        "definition": "Regarder l’autre personne d’un air furieux.",
-        "status": "needs_review",
-        "provenance": {
-          "source": "PANDA_VOCAB term lookup",
-          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
-        }
-      },
-      "en": {
-        "definition": "To glare at the other person.",
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
@@ -64015,6 +64015,22 @@
       "notes": "Imported from the legacy vocabulary quiz bank; localized definitions remain needs_review."
     },
     "translations": {
+      "fr": {
+        "definition": "On n’y peut rien ; il n’y a pas d’autre solution.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
+        }
+      },
+      "en": {
+        "definition": "It can't be helped; there is no other choice.",
+        "status": "needs_review",
+        "provenance": {
+          "source": "PANDA_VOCAB term lookup",
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
+        }
+      },
       "vi": {
         "definition": "Không còn cách nào khác; đành chịu.",
         "status": "needs_review",
@@ -64073,22 +64089,6 @@
       },
       "my": {
         "definition": "မတတ်သာဘူး၊ အခြားနည်းလမ်းမရှိဘူး။",
-        "status": "needs_review",
-        "provenance": {
-          "source": "PANDA_VOCAB term lookup",
-          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
-        }
-      },
-      "fr": {
-        "definition": "On n’y peut rien ; il n’y a pas d’autre solution.",
-        "status": "needs_review",
-        "provenance": {
-          "source": "PANDA_VOCAB term lookup",
-          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
-        }
-      },
-      "en": {
-        "definition": "It can't be helped; there is no other choice.",
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
