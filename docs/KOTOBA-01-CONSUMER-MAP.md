@@ -3,7 +3,7 @@
 **État au :** 2026-12-10  
 **Branche d'audit :** `main` après fusion des PR #244–#251  
 **Base vérifiée :** `main` après fusion des PR #244–#251, couvrant le runtime, les consommateurs N2/N3/漢字/テーマ別, Random All, Boss et la synchronisation collective.  
-**Statut :** phase 3 — intégration technique des identités canoniques dans les consommateurs — terminée sur le périmètre documenté. Les PR #246–#251 raccordent le moteur commun N2, N3, 漢字, テーマ別, Random All, Boss et la synchronisation collective. La revue linguistique exhaustive et la certification des traductions restent hors de ce périmètre.
+**Statut :** phase 3 — intégration technique des identités canoniques dans les consommateurs — terminée sur le périmètre documenté. Les PR #246–#251 raccordent le moteur commun N2, N3, 漢字, テーマ別, Random All, Boss et la synchronisation collective. Phase 4 — revue linguistique exhaustive — ouverte par le protocole PR #253 ; aucun inventaire ni aucune certification linguistique ne sont encore déclarés.
 
 ## 1. Conclusion exécutive
 
