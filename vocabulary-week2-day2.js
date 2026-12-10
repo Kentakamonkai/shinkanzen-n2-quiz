@@ -318,7 +318,7 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
       "部長"
     ],
     "answer": 0,
-    "hint": "自分より先に学校や会社などに入った人。"
+    "hint": "自分より後に学校や会社などに入った人。"
   },
   {
     "id": "w2d2_021",

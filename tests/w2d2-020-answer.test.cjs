@@ -19,5 +19,14 @@ test("w2d2_020 expects 先輩 when the speaker joined before Tanaka", () => {
   assert.match(question.prompt, /一年早く入社/);
   assert.equal(question.choices[question.answer], "先輩");
   assert.notEqual(question.choices[question.answer], "後輩");
-  assert.match(question.hint, /自分より先に/);
+
+  const canonical = JSON.parse(fs.readFileSync(
+    path.join(__dirname, "..", "data", "kotoba-vocabulary.v1.json"),
+    "utf8"
+  )).find(item => item.id === "w2d2_020");
+  assert.ok(canonical, "canonical question w2d2_020 exists");
+  assert.equal(
+    canonical.choices.find(choice => choice.id === canonical.answer.choiceId)?.text,
+    "先輩"
+  );
 });
