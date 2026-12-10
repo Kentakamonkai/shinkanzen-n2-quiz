@@ -7,7 +7,7 @@ const { LOCALES, validateQuestionCollection } = require("./kotoba-question-valid
 
 const ROOT = path.resolve(__dirname, "..");
 const OUTPUT = path.join(ROOT, "data", "kotoba-vocabulary.v1.json");
-const EXPECTED = Object.freeze({ total: 606, translated: 604 });
+const EXPECTED = Object.freeze({ total: 606, translated: 606 });
 const SOURCE_FILES = Object.freeze([
   "vocabulary.js",
   "vocabulary-day2.js",
@@ -179,7 +179,7 @@ function buildVocabularyCanonical(questions = loadLegacyQuestions(), dictionarie
     }
   }
   const missingIds = records.filter(record => Object.keys(record.translations).length === 0).map(record => record.id);
-  if (missingIds.join(",") !== "w3d3_001,w3d4_006") {
+  if (missingIds.length !== 0) {
     throw new Error("Unexpected missing vocabulary definitions: " + missingIds.join(","));
   }
   return records;
