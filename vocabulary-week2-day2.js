@@ -317,7 +317,7 @@ window.VOCABULARY_QUIZ_DATA.questions.push(...[
       "上司",
       "部長"
     ],
-    "answer": 1,
+    "answer": 0,
     "hint": "自分より後に学校や会社などに入った人。"
   },
   {
