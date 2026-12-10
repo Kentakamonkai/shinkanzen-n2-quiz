@@ -10,64 +10,49 @@ const {
   summarizeReviewInventory
 } = require("../scripts/export-kotoba-review-inventory.cjs");
 
-test("review inventory covers every canonical question and locale", () => {
+test("review inventory covers every canonical question, locale, and applicable field", () => {
   const rows = buildReviewInventory(loadCanonicalBanks());
   const summary = summarizeReviewInventory(rows);
-  assert.equal(rows.length, 2459 * LOCALES.length);
-  assert.equal(summary.reviewUnits, 31449);
+  assert.equal(rows.length, 31449);
+  assert.equal(rows.length, summary.present + summary.missing);
   assert.equal(summary.present, 19367);
   assert.equal(summary.missing, 12082);
-  assert.equal(summary.present + summary.missing, summary.reviewUnits);
   assert.equal(Object.keys(summary.byBank).length, BANKS.length);
   assert.equal(Object.keys(summary.byLocale).length, LOCALES.length);
 });
 
-test("review inventory distinguishes absent fields from fields outside a bank's scope", () => {
+test("review inventory separates N3 prompt gaps from existing explanations", () => {
   const rows = buildReviewInventory(loadCanonicalBanks());
-  const n3Manual = rows.find(row => row.bank_file === "kotoba-n3.v1.json" &&
-    row.question_id.includes("manual") && row.locale === "fr");
-  assert.ok(n3Manual);
-  assert.equal(n3Manual.prompt_status, "missing");
-  assert.equal(n3Manual.explanation_status, "present");
-  assert.equal(n3Manual.definition_status, "not_applicable");
-
-  const kanjiFrench = rows.find(row => row.bank_file === "kotoba-kanji.v1.json" && row.locale === "fr");
-  assert.ok(kanjiFrench);
-  assert.equal(kanjiFrench.explanation_status, "missing");
-  assert.equal(kanjiFrench.prompt_status, "not_applicable");
+  const prompt = rows.find(row => row.bank === "n3" && row.question_id.includes("manual") &&
+    row.locale === "fr" && row.field === "prompt");
+  const explanation = rows.find(row => row.bank === "n3" && row.question_id.includes("manual") &&
+    row.locale === "fr" && row.field === "explanation");
+  assert.ok(prompt);
+  assert.ok(explanation);
+  assert.equal(prompt.field_status, "missing");
+  assert.equal(explanation.field_status, "present");
 });
 
-test("CSV output escapes delimiters and preserves explicit missing markers", () => {
+test("review inventory marks absent kanji explanations without inventing translations", () => {
+  const row = buildReviewInventory(loadCanonicalBanks()).find(item =>
+    item.bank === "kanji" && item.locale === "fr" && item.field === "explanation");
+  assert.ok(row);
+  assert.equal(row.field_status, "missing");
+  assert.equal(row.translation_status, "missing_translation");
+});
+
+test("CSV output escapes delimiters and preserves missing markers", () => {
   const csv = renderReviewInventoryCsv([{
-    bank_file: 'bank,"quoted".json',
+    bank: 'bank,"quoted"',
     question_id: "q-1",
-    module: "文法N2",
-    category: "",
-    kind: "choice",
     locale: "fr",
+    field: "prompt",
+    field_status: "missing",
     translation_status: "needs_review",
-    translation_source: "",
     reviewer: "",
-    reviewed_at: "",
-    source_prompt: '日本語, "source"',
-    source_explanation: "",
-    source_lexeme: "",
-    source_reading: "",
-    source_form: "",
-    prompt_status: "missing",
-    prompt_value: "",
-    definition_status: "not_applicable",
-    definition_value: "",
-    explanation_status: "not_applicable",
-    explanation_value: "",
-    example_status: "not_applicable",
-    example_value: "",
-    reading_status: "not_applicable",
-    reading_value: "",
-    term_status: "not_applicable",
-    term_value: ""
+    reviewed_at: ""
   }]);
-  assert.match(csv, /"bank,""quoted""\.json"/);
-  assert.match(csv, /"日本語, ""source"""/);
-  assert.match(csv, /,missing,,not_applicable,/);
+  assert.match(csv, /"bank,""quoted"""/);
+  assert.match(csv, /,missing,needs_review,,/);
+  assert.ok(csv.endsWith("\n"));
 });
