@@ -24,7 +24,7 @@ test("vocabulary migration preserves all 606 questions and their week/day distri
   assert.deepEqual(validateQuestionCollection(records), []);
 });
 
-test("all 11 locales preserve exactly 604 non-generic definitions as needs_review", () => {
+test("all 11 locales preserve definitions for all 606 questions as needs_review", () => {
   const records = buildVocabularyCanonical();
   for (const locale of LOCALES) {
     const translated = records.filter(record => record.translations[locale]?.definition);
@@ -36,14 +36,19 @@ test("all 11 locales preserve exactly 604 non-generic definitions as needs_revie
   }
 });
 
-test("the two source entries without specific definitions remain untranslated", () => {
+test("the two formerly missing lexical definitions are now present in all 11 locales", () => {
   const records = buildVocabularyCanonical();
-  const missing = records.filter(record => Object.keys(record.translations).length === 0);
-  assert.deepEqual(Array.from(missing, record => record.id), ["w3d3_001", "w3d4_006"]);
-  for (const record of missing) {
-    assert.ok(record.explanationSource);
-    assert.ok(Object.values(record.translations).every(value => value.definition !== record.explanationSource));
+  for (const id of ["w3d3_001", "w3d4_006"]) {
+    const record = records.find(item => item.id === id);
+    assert.ok(record, "missing vocabulary record " + id);
+    for (const locale of LOCALES) {
+      const translation = record.translations[locale];
+      assert.ok(translation?.definition, id + " / " + locale);
+      assert.equal(translation.status, "needs_review");
+      assert.ok(translation.provenance?.source);
+    }
   }
+  assert.equal(records.filter(record => Object.keys(record.translations).length === 0).length, 0);
 });
 
 test("question, choices, answer, term, week/day and source provenance remain associated", () => {
