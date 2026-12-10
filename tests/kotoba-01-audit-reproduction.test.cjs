@@ -201,7 +201,7 @@ test("KOT-VERIFY-004 vocabulary: all 606 questions have unique IDs and valid cho
   }
 });
 
-test("KOT-VERIFY-005 vocabulary: exhaustive definition resolution finds 604/606 direct definitions and inventories both missing entries in all 11 locales", () => {
+test("KOT-VERIFY-005 vocabulary: exhaustive definition resolution finds direct definitions for all 606 questions in all 11 locales", () => {
   const window = {};
   const ctx = vm.createContext({ window, state: { lang: "fr" } });
   for (const marker of ["const PANDA_VOCAB", "const VOCABULARY_HINT_DEFINITIONS", "const VOCAB_DEFINITION_FALLBACK", "const PANDA_VOCAB_EN_BE"]) {
@@ -243,7 +243,7 @@ test("KOT-VERIFY-005 vocabulary: exhaustive definition resolution finds 604/606 
     fallbackByLocale[lang] = { byTerm, byHint, missing: missing.sort() };
   }
   console.log("[KOT-VERIFY] vocabulary definitions by locale", JSON.stringify(fallbackByLocale));
-  assert.deepEqual(fallbackByLocale.fr.missing, ["w3d3_001", "w3d4_006"]);
+  assert.deepEqual(fallbackByLocale.fr.missing, []);
 });
 
 test("KOT-VERIFY-006 kanji: all 773 rows are inventoried; Step 2 has no translations or permanent IDs", () => {
