@@ -93,7 +93,7 @@ Deno.serve(async (req: Request) => {
     const vapidPublic = Deno.env.get("VAPID_PUBLIC_KEY");
     const vapidPrivate = Deno.env.get("VAPID_PRIVATE_KEY");
     const vapidSubject = Deno.env.get("VAPID_SUBJECT");
-    if (!vapidPublic || !vapidPrivate || !vapidSubject || !/^(mailto:|https:\\/\\/)/i.test(vapidSubject)) return json({ error: "VAPID keys or subject are not configured" }, 503);
+    if (!vapidPublic || !vapidPrivate || !vapidSubject || !/^(mailto:|https:\/\/)/i.test(vapidSubject)) return json({ error: "VAPID keys or subject are not configured" }, 503);
     webpush.setVapidDetails(vapidSubject, vapidPublic, vapidPrivate);
 
     const { data: subscriptions, error } = await admin.from("web_push_subscriptions")
