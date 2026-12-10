@@ -3264,7 +3264,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Allons admirer les cerisiers avant que les fleurs ne tombent.",
+        "prompt": "La floraison des cerisiers est magnifique. Allons les admirer.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3272,7 +3272,7 @@
         }
       },
       "en": {
-        "prompt": "Let's go and see the cherry blossoms before the flowers fall.",
+        "prompt": "The cherry blossoms are beautiful. Let's go and see them.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3280,7 +3280,7 @@
         }
       },
       "vi": {
-        "prompt": "Hãy đi ngắm hoa trước khi cánh hoa anh đào rụng.",
+        "prompt": "Hoa anh đào đang rất đẹp. Chúng ta hãy đi ngắm hoa.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3288,7 +3288,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "趁樱花还没凋谢，我们去赏花吧。",
+        "prompt": "樱花开得很美。我们去赏花吧。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3296,7 +3296,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "趁櫻花還沒凋谢，我們去赏花吧。",
+        "prompt": "櫻花開得很美。我們去賞花吧。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3304,7 +3304,7 @@
         }
       },
       "ko": {
-        "prompt": "벚꽃이 져 버리기 전에 꽃구경을 가자.",
+        "prompt": "벚꽃이 아름답게 피었다. 꽃구경을 가자.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3312,7 +3312,7 @@
         }
       },
       "es": {
-        "prompt": "Vayamos a ver los cerezos antes de que se caigan las flores.",
+        "prompt": "Los cerezos están preciosos. Vamos a contemplarlos.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3320,7 +3320,7 @@
         }
       },
       "it": {
-        "prompt": "Andiamo a vedere i ciliegi prima che i fiori cadano.",
+        "prompt": "I ciliegi sono splendidi. Andiamo ad ammirarli.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3328,7 +3328,7 @@
         }
       },
       "ne": {
-        "prompt": "चेरीका फूल झर्नुअघि नै फूल हेर्न जाऔँ।",
+        "prompt": "चेरीका फूल निकै राम्रा छन्। फूल हेर्न जाऔँ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3336,7 +3336,7 @@
         }
       },
       "my": {
-        "prompt": "ချယ်ရီပန်းများ မကြွေမီ ပန်းကြည့်ရန် သွားကြစို့။",
+        "prompt": "ချယ်ရီပန်းများ လှပစွာ ပွင့်နေသည်။ သွားကြည့်ကြစို့။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3344,7 +3344,7 @@
         }
       },
       "be": {
-        "prompt": "Давайце палюбуемся сакурамі, пакуль кветкі не апалі.",
+        "prompt": "Сакуры цудоўна цвітуць. Давайце палюбуемся імі.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3393,7 +3393,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Mon frère est sociable, tandis que mon petit frère a du mal à parler devant les gens.",
+        "prompt": "Mon frère aîné est sociable. Mon cadet a du mal à parler devant les gens.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3401,7 +3401,7 @@
         }
       },
       "en": {
-        "prompt": "My older brother is sociable, whereas my younger brother finds it difficult to speak in front of people.",
+        "prompt": "My older brother is sociable. My younger brother finds it difficult to speak in front of people.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3409,7 +3409,7 @@
         }
       },
       "vi": {
-        "prompt": "Anh trai tôi hòa đồng, trái lại em trai tôi không giỏi nói trước đám đông.",
+        "prompt": "Anh trai tôi hòa đồng. Em trai tôi gặp khó khăn khi nói trước mọi người.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3417,7 +3417,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "哥哥很善于交际，而弟弟不擅长在人前讲话。",
+        "prompt": "哥哥很善于交际。弟弟不擅长在人前讲话。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3425,7 +3425,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "哥哥很善于交際，而弟弟不擅長在人前講话。",
+        "prompt": "哥哥很善於交際。弟弟不擅長在人前講話。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3433,7 +3433,7 @@
         }
       },
       "ko": {
-        "prompt": "형은 사교적인 반면 남동생은 사람들 앞에서 말하는 것을 어려워한다.",
+        "prompt": "형은 사교적이다. 남동생은 사람들 앞에서 말하는 것을 어려워한다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3441,7 +3441,7 @@
         }
       },
       "es": {
-        "prompt": "Mi hermano es sociable, mientras que el menor tiene dificultades para hablar en público.",
+        "prompt": "Mi hermano mayor es sociable. Al menor le cuesta hablar delante de la gente.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3449,7 +3449,7 @@
         }
       },
       "it": {
-        "prompt": "Mio fratello maggiore è socievole, mentre il minore fatica a parlare davanti agli altri.",
+        "prompt": "Mio fratello maggiore è socievole. Il minore fatica a parlare davanti agli altri.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3457,7 +3457,7 @@
         }
       },
       "ne": {
-        "prompt": "दाइ मिलनसार हुनुहुन्छ, तर भाइ मानिसहरूका अगाडि बोल्न अप्ठ्यारो मान्छ।",
+        "prompt": "दाइ मिलनसार हुनुहुन्छ। भाइलाई मानिसहरूका अगाडि बोल्न गाह्रो हुन्छ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3465,7 +3465,7 @@
         }
       },
       "my": {
-        "prompt": "အစ်ကိုသည် ပေါင်းသင်းဆက်ဆံရေးကောင်းသော်လည်း ညီသည် လူရှေ့တွင် စကားပြောရန် အခက်အခဲရှိသည်။",
+        "prompt": "အစ်ကိုသည် ပေါင်းသင်းဆက်ဆံရေးကောင်းသည်။ ညီသည် လူရှေ့တွင် စကားပြောရန် အခက်အခဲရှိသည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3473,7 +3473,7 @@
         }
       },
       "be": {
-        "prompt": "Мой старэйшы брат таварыскі, а малодшаму цяжка размаўляць перад людзьмі.",
+        "prompt": "Мой старэйшы брат таварыскі. Малодшаму цяжка размаўляць перад людзьмі.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3522,7 +3522,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Ce n'est qu'après avoir vécu à l'étranger que j'ai remarqué les qualités de ma propre culture.",
+        "prompt": "J'ai vécu à l'étranger. J'ai remarqué les qualités de ma propre culture.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3530,7 +3530,7 @@
         }
       },
       "en": {
-        "prompt": "Only after living abroad did I notice the good points of my own culture.",
+        "prompt": "I lived abroad. I noticed the good points of my own culture.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3538,7 +3538,7 @@
         }
       },
       "vi": {
-        "prompt": "Chỉ sau khi sống ở nước ngoài, tôi mới nhận ra những điều tốt đẹp của văn hóa nước mình.",
+        "prompt": "Tôi đã sống ở nước ngoài. Tôi nhận ra những điểm tốt đẹp trong văn hóa của mình.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3546,7 +3546,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "在国外生活之后，我才发现自己国家文化的优点。",
+        "prompt": "我曾在国外生活。我注意到了自己文化的优点。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3554,7 +3554,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "在國外生活之后，我才發現自己國家文化的優點。",
+        "prompt": "我曾在國外生活。我注意到了自己文化的優點。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3562,7 +3562,7 @@
         }
       },
       "ko": {
-        "prompt": "해외에서 생활하고 나서야 자국 문화의 장점을 깨달았다.",
+        "prompt": "해외에서 생활했다. 자국 문화의 장점을 깨달았다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3570,7 +3570,7 @@
         }
       },
       "es": {
-        "prompt": "Solo después de vivir en el extranjero me di cuenta de las virtudes de la cultura de mi país.",
+        "prompt": "Viví en el extranjero. Me di cuenta de las virtudes de mi propia cultura.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3578,7 +3578,7 @@
         }
       },
       "it": {
-        "prompt": "Solo dopo aver vissuto all'estero ho notato i pregi della cultura del mio paese.",
+        "prompt": "Ho vissuto all'estero. Ho notato i pregi della mia cultura.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3586,7 +3586,7 @@
         }
       },
       "ne": {
-        "prompt": "विदेशमा बसेपछि मात्र मैले आफ्नै देशको संस्कृतिका राम्रा पक्षहरू बुझें।",
+        "prompt": "म विदेशमा बसेँ। मैले आफ्नै संस्कृतिका राम्रा पक्षहरू थाहा पाएँ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3594,7 +3594,7 @@
         }
       },
       "my": {
-        "prompt": "နိုင်ငံခြားတွင် နေထိုင်ပြီးမှသာ မိမိနိုင်ငံ၏ ယဉ်ကျေးမှုကောင်းကျိုးများကို သတိပြုမိခဲ့သည်။",
+        "prompt": "နိုင်ငံခြားတွင် နေထိုင်ခဲ့သည်။ မိမိယဉ်ကျေးမှု၏ ကောင်းမွန်သောအချက်များကို သတိပြုမိခဲ့သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3602,7 +3602,7 @@
         }
       },
       "be": {
-        "prompt": "Толькі пажыўшы за мяжой, я заўважыў вартасці ўласнай культуры.",
+        "prompt": "Я жыў за мяжой. Я заўважыў вартасці ўласнай культуры.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3651,7 +3651,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Après avoir examiné attentivement le contenu, je voudrais décider si nous concluons le contrat.",
+        "prompt": "J'ai examiné attentivement le contenu. Je voudrais décider si nous concluons le contrat.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3659,7 +3659,7 @@
         }
       },
       "en": {
-        "prompt": "After carefully examining the details, I would like to decide whether to sign the contract.",
+        "prompt": "I carefully examined the details. I would like to decide whether to sign the contract.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3667,7 +3667,7 @@
         }
       },
       "vi": {
-        "prompt": "Sau khi xem xét kỹ nội dung, tôi muốn quyết định có ký hợp đồng hay không.",
+        "prompt": "Tôi đã xem xét kỹ nội dung. Tôi muốn quyết định có ký hợp đồng hay không.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3675,7 +3675,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "充分研究内容后，我想决定是否签订合同。",
+        "prompt": "我仔细研究了内容。我想决定是否签订合同。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3683,7 +3683,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "充分研究内容后，我想決定是否簽訂合同。",
+        "prompt": "我仔細研究了內容。我想決定是否簽訂合同。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3691,7 +3691,7 @@
         }
       },
       "ko": {
-        "prompt": "내용을 충분히 검토한 뒤 계약을 체결할지 결정하고 싶다.",
+        "prompt": "내용을 충분히 검토했다. 계약을 체결할지 결정하고 싶다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3699,7 +3699,7 @@
         }
       },
       "es": {
-        "prompt": "Después de examinar detenidamente el contenido, quiero decidir si firmamos el contrato.",
+        "prompt": "He examinado detenidamente el contenido. Quiero decidir si firmamos el contrato.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3707,7 +3707,7 @@
         }
       },
       "it": {
-        "prompt": "Dopo aver esaminato attentamente il contenuto, vorrei decidere se stipulare il contratto.",
+        "prompt": "Ho esaminato attentamente il contenuto. Vorrei decidere se stipulare il contratto.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3715,7 +3715,7 @@
         }
       },
       "ne": {
-        "prompt": "विषयवस्तु राम्ररी जाँच गरेपछि सम्झौता गर्ने कि नगर्ने निर्णय गर्न चाहन्छु।",
+        "prompt": "मैले विषयवस्तु ध्यानपूर्वक जाँचेँ। सम्झौता गर्ने कि नगर्ने निर्णय गर्न चाहन्छु।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3723,7 +3723,7 @@
         }
       },
       "my": {
-        "prompt": "အကြောင်းအရာကို သေချာစွာ စစ်ဆေးပြီးနောက် စာချုပ်ချုပ်ဆိုမည်၊ မဆိုမည်ကို ဆုံးဖြတ်လိုသည်။",
+        "prompt": "အကြောင်းအရာကို သေချာစွာ စစ်ဆေးခဲ့သည်။ စာချုပ်ချုပ်ဆိုမည်၊ မဆိုမည်ကို ဆုံးဖြတ်လိုသည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3731,7 +3731,7 @@
         }
       },
       "be": {
-        "prompt": "Пасля ўважлівага вывучэння зместу я хацеў бы вырашыць, ці заключаць кантракт.",
+        "prompt": "Я ўважліва вывучыў змест. Я хацеў бы вырашыць, ці заключаць кантракт.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3780,7 +3780,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Je vous informerai dès que les résultats seront connus.",
+        "prompt": "Je vous informerai. Les résultats seront bientôt disponibles.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3788,7 +3788,7 @@
         }
       },
       "en": {
-        "prompt": "I will let you know as soon as the results are available.",
+        "prompt": "I will inform you. The results will be available.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3796,7 +3796,7 @@
         }
       },
       "vi": {
-        "prompt": "Ngay khi biết kết quả, tôi sẽ thông báo ngay.",
+        "prompt": "Tôi sẽ thông báo cho bạn. Kết quả sẽ có.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3804,7 +3804,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "一旦知道结果，我就马上通知您。",
+        "prompt": "我会通知您。结果将会公布。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3812,7 +3812,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "一旦知道結果，我就马上通知您。",
+        "prompt": "我會通知您。結果將會公布。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3820,7 +3820,7 @@
         }
       },
       "ko": {
-        "prompt": "결과를 알게 되는 대로 바로 알려 드리겠습니다.",
+        "prompt": "알려 드리겠습니다. 결과가 나올 예정입니다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3828,7 +3828,7 @@
         }
       },
       "es": {
-        "prompt": "Le avisaré en cuanto se conozca el resultado.",
+        "prompt": "Se lo comunicaré. Los resultados estarán disponibles.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3836,7 +3836,7 @@
         }
       },
       "it": {
-        "prompt": "La informerò non appena si conoscerà il risultato.",
+        "prompt": "La informerò. I risultati saranno disponibili.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3844,7 +3844,7 @@
         }
       },
       "ne": {
-        "prompt": "नतिजा थाहा हुनेबित्तिकै म तपाईंलाई खबर गर्नेछु।",
+        "prompt": "म तपाईंलाई जानकारी दिनेछु। नतिजा उपलब्ध हुनेछ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3852,7 +3852,7 @@
         }
       },
       "my": {
-        "prompt": "ရလဒ်ကို သိရသည်နှင့် ချက်ချင်း အသိပေးပါမည်။",
+        "prompt": "အသိပေးပါမည်။ ရလဒ်များကို ရရှိနိုင်မည်ဖြစ်သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3860,7 +3860,7 @@
         }
       },
       "be": {
-        "prompt": "Я паведамлю вам, як толькі будуць вядомыя вынікі.",
+        "prompt": "Я паведамлю вам. Вынікі будуць вядомыя.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
