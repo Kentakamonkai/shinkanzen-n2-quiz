@@ -2619,7 +2619,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Pendant que l'enfant dormait, j'ai préparé le dîner.",
+        "prompt": "L'enfant dormait. J'ai terminé les préparatifs du dîner.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2627,7 +2627,7 @@
         }
       },
       "en": {
-        "prompt": "While the child was sleeping, I prepared dinner.",
+        "prompt": "The child was asleep. I finished preparing dinner.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2635,7 +2635,7 @@
         }
       },
       "vi": {
-        "prompt": "Trong lúc đứa trẻ ngủ, tôi đã chuẩn bị bữa tối.",
+        "prompt": "Đứa trẻ đang ngủ. Tôi đã chuẩn bị xong bữa tối.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2643,7 +2643,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "孩子睡觉时，我把晚饭准备好了。",
+        "prompt": "孩子睡着了。我把晚饭准备好了。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2651,7 +2651,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "孩子睡覺時，我把晚飯準備好了。",
+        "prompt": "孩子睡著了。我把晚飯準備好了。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2659,7 +2659,7 @@
         }
       },
       "ko": {
-        "prompt": "아이가 자는 동안 저녁 준비를 마쳤다.",
+        "prompt": "아이는 잠들어 있었다. 나는 저녁 준비를 마쳤다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2667,7 +2667,7 @@
         }
       },
       "es": {
-        "prompt": "Mientras el niño dormía, terminé de preparar la cena.",
+        "prompt": "El niño dormía. Terminé de preparar la cena.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2675,7 +2675,7 @@
         }
       },
       "it": {
-        "prompt": "Mentre il bambino dormiva, ho finito di preparare la cena.",
+        "prompt": "Il bambino dormiva. Ho terminato di preparare la cena.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2683,7 +2683,7 @@
         }
       },
       "ne": {
-        "prompt": "बच्चा सुतिरहेको समयमा मैले बेलुकाको खाना तयार पारेँ।",
+        "prompt": "बच्चा सुतिरहेको थियो। मैले बेलुकाको खाना तयार पारेँ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2691,7 +2691,7 @@
         }
       },
       "my": {
-        "prompt": "ကလေးအိပ်နေစဉ် ညစာပြင်ဆင်ပြီးစီးခဲ့သည်။",
+        "prompt": "ကလေး အိပ်ပျော်နေသည်။ ညစာပြင်ဆင်မှုကို ပြီးစီးစေခဲ့သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2699,7 +2699,7 @@
         }
       },
       "be": {
-        "prompt": "Пакуль дзіця спала, я прыгатаваў вячэру.",
+        "prompt": "Дзіця спала. Я скончыў рыхтаваць вячэру.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2748,7 +2748,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Les prix ne cessent d'augmenter et la charge sur les ménages s'alourdit.",
+        "prompt": "Le coût de la vie est élevé et les ménages ressentent une forte pression financière.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2756,7 +2756,7 @@
         }
       },
       "en": {
-        "prompt": "Prices keep rising, and the burden on households is growing.",
+        "prompt": "The cost of living is high, and households are under considerable financial pressure.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2764,7 +2764,7 @@
         }
       },
       "vi": {
-        "prompt": "Giá cả tiếp tục tăng, khiến gánh nặng chi tiêu gia đình lớn hơn.",
+        "prompt": "Chi phí sinh hoạt cao và các hộ gia đình chịu áp lực tài chính lớn.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2772,7 +2772,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "物价不断上涨，家庭负担越来越重。",
+        "prompt": "生活成本较高，家庭承受着较大的经济压力。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2780,7 +2780,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "物價不斷上漲，家庭負擔越來越重。",
+        "prompt": "生活成本較高，家庭承受著較大的經濟壓力。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2788,7 +2788,7 @@
         }
       },
       "ko": {
-        "prompt": "물가는 계속 오르고 가계 부담도 커지고 있다.",
+        "prompt": "생활비가 높아 가계가 큰 경제적 부담을 느끼고 있다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2796,7 +2796,7 @@
         }
       },
       "es": {
-        "prompt": "Los precios siguen subiendo y la carga para los hogares aumenta.",
+        "prompt": "El coste de la vida es elevado y los hogares soportan una gran presión económica.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2804,7 +2804,7 @@
         }
       },
       "it": {
-        "prompt": "I prezzi continuano a salire e il peso sulle famiglie aumenta.",
+        "prompt": "Il costo della vita è elevato e le famiglie sentono una forte pressione economica.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2812,7 +2812,7 @@
         }
       },
       "ne": {
-        "prompt": "वस्तुको मूल्य बढ्दै गएको छ र घरपरिवारको आर्थिक भार पनि बढिरहेको छ।",
+        "prompt": "जीवनयापनको खर्च उच्च छ र परिवारहरू ठूलो आर्थिक दबाबमा छन्।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2820,7 +2820,7 @@
         }
       },
       "my": {
-        "prompt": "ကုန်ဈေးနှုန်းများ ဆက်လက်မြင့်တက်နေပြီး အိမ်ထောင်စုများ၏ ဝန်ထုပ်ဝန်ပိုးလည်း ပိုများလာသည်။",
+        "prompt": "လူနေမှုစရိတ် မြင့်မားပြီး အိမ်ထောင်စုများသည် ငွေကြေးဖိအားများစွာ ခံစားနေရသည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2828,7 +2828,7 @@
         }
       },
       "be": {
-        "prompt": "Цэны працягваюць расці, і цяжар для хатніх гаспадарак павялічваецца.",
+        "prompt": "Кошт жыцця высокі, і хатнія гаспадаркі адчуваюць значны фінансавы ціск.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2877,7 +2877,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Elle allait dire quelque chose, mais a finalement gardé le silence.",
+        "prompt": "Elle a hésité. Finalement, elle n'a rien dit.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2885,7 +2885,7 @@
         }
       },
       "en": {
-        "prompt": "She was about to say something, but in the end she remained silent.",
+        "prompt": "She hesitated. In the end, she said nothing.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2893,7 +2893,7 @@
         }
       },
       "vi": {
-        "prompt": "Cô ấy định nói điều gì đó nhưng cuối cùng lại im lặng.",
+        "prompt": "Cô ấy do dự. Cuối cùng, cô ấy không nói gì.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2901,7 +2901,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "她正想说些什么，最后却沉默了。",
+        "prompt": "她犹豫了一下。最后什么也没说。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2909,7 +2909,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "她正想說些什么，最后却沈默了。",
+        "prompt": "她猶豫了一下。最後什麼也沒說。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2917,7 +2917,7 @@
         }
       },
       "ko": {
-        "prompt": "그녀는 무언가 말하려고 했지만 결국 입을 다물었다.",
+        "prompt": "그녀는 망설였다. 결국 아무 말도 하지 않았다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2925,7 +2925,7 @@
         }
       },
       "es": {
-        "prompt": "Ella iba a decir algo, pero al final se quedó callada.",
+        "prompt": "Ella dudó. Al final, no dijo nada.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2933,7 +2933,7 @@
         }
       },
       "it": {
-        "prompt": "Stava per dire qualcosa, ma alla fine è rimasta in silenzio.",
+        "prompt": "Esitò. Alla fine non disse nulla.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2941,7 +2941,7 @@
         }
       },
       "ne": {
-        "prompt": "उनी केही भन्न लागेकी थिइन्, तर अन्ततः चुप लागिन्।",
+        "prompt": "उनी हिचकिचाइन्। अन्ततः केही बोलिनन्।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2949,7 +2949,7 @@
         }
       },
       "my": {
-        "prompt": "သူမသည် တစ်ခုခုပြောရန် ကြိုးစားခဲ့သော်လည်း နောက်ဆုံးတွင် တိတ်ဆိတ်သွားသည်။",
+        "prompt": "သူမ တွန့်ဆုတ်ခဲ့သည်။ နောက်ဆုံးတွင် ဘာမျှမပြောခဲ့ပါ။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -2957,7 +2957,7 @@
         }
       },
       "be": {
-        "prompt": "Яна ўжо збіралася нешта сказаць, але ўрэшце прамаўчала.",
+        "prompt": "Яна завагалася. Урэшце нічога не сказала.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3006,7 +3006,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "À mesure que la technologie progresse, il faut aussi revoir les méthodes traditionnelles.",
+        "prompt": "La technologie et les méthodes traditionnelles sont toutes deux à prendre en considération.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3014,7 +3014,7 @@
         }
       },
       "en": {
-        "prompt": "As technology advances, traditional methods also need to be reconsidered.",
+        "prompt": "Both technology and traditional methods deserve consideration.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3022,7 +3022,7 @@
         }
       },
       "vi": {
-        "prompt": "Khi công nghệ tiến bộ, cũng cần xem xét lại các phương pháp truyền thống.",
+        "prompt": "Cả công nghệ và các phương pháp truyền thống đều cần được cân nhắc.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3030,7 +3030,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "随着技术进步，也有必要重新审视传统方法。",
+        "prompt": "技术和传统方法都值得考虑。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3038,7 +3038,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "隨着技術進步，也有必要重新審视傳統方法。",
+        "prompt": "技術和傳統方法都值得考慮。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3046,7 +3046,7 @@
         }
       },
       "ko": {
-        "prompt": "기술이 발전함에 따라 기존의 방법도 재검토할 필요가 있다.",
+        "prompt": "기술과 전통적인 방법 모두 고려할 필요가 있다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3054,7 +3054,7 @@
         }
       },
       "es": {
-        "prompt": "A medida que avanza la tecnología, también es necesario revisar los métodos tradicionales.",
+        "prompt": "Tanto la tecnología como los métodos tradicionales merecen consideración.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3062,7 +3062,7 @@
         }
       },
       "it": {
-        "prompt": "Con il progresso della tecnologia, è necessario rivedere anche i metodi tradizionali.",
+        "prompt": "Sia la tecnologia sia i metodi tradizionali meritano di essere presi in considerazione.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3070,7 +3070,7 @@
         }
       },
       "ne": {
-        "prompt": "प्रविधि अगाडि बढ्दै जाँदा परम्परागत तरिकाहरू पनि पुनर्विचार गर्न आवश्यक छ।",
+        "prompt": "प्रविधि र परम्परागत विधि दुवैलाई विचार गर्नुपर्छ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3078,7 +3078,7 @@
         }
       },
       "my": {
-        "prompt": "နည်းပညာ တိုးတက်လာသည်နှင့်အမျှ ရိုးရာနည်းလမ်းများကိုလည်း ပြန်လည်သုံးသပ်ရန် လိုအပ်သည်။",
+        "prompt": "နည်းပညာနှင့် ရိုးရာနည်းလမ်းများကို နှစ်မျိုးစလုံး ထည့်သွင်းစဉ်းစားသင့်သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3086,7 +3086,7 @@
         }
       },
       "be": {
-        "prompt": "Па меры развіцця тэхналогій трэба таксама пераглядаць традыцыйныя метады.",
+        "prompt": "Варта ўлічваць як тэхналогіі, так і традыцыйныя метады.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3135,7 +3135,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "J'ai comparé les documents tout en prenant la décision finale.",
+        "prompt": "J'ai comparé les documents, puis j'ai pris la décision finale.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3143,7 +3143,7 @@
         }
       },
       "en": {
-        "prompt": "I compared the documents while making the final decision.",
+        "prompt": "I compared the documents and then made the final decision.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3151,7 +3151,7 @@
         }
       },
       "vi": {
-        "prompt": "Tôi vừa so sánh tài liệu vừa đưa ra quyết định cuối cùng.",
+        "prompt": "Tôi đã so sánh các tài liệu rồi đưa ra quyết định cuối cùng.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3159,7 +3159,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "我一边比较资料，一边做出了最终判断。",
+        "prompt": "我比较了资料，然后作出了最终决定。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3167,7 +3167,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "我一边比较資料，一边做出了最终判斷。",
+        "prompt": "我比較了資料，然後作出了最終決定。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3175,7 +3175,7 @@
         }
       },
       "ko": {
-        "prompt": "자료를 비교하면서 최종 판단을 내렸다.",
+        "prompt": "자료를 비교한 다음 최종 결정을 내렸다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3183,7 +3183,7 @@
         }
       },
       "es": {
-        "prompt": "Comparé los documentos mientras tomaba la decisión definitiva.",
+        "prompt": "Comparé los documentos y después tomé la decisión definitiva.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3191,7 +3191,7 @@
         }
       },
       "it": {
-        "prompt": "Ho confrontato i documenti mentre prendevo la decisione finale.",
+        "prompt": "Ho confrontato i documenti e poi ho preso la decisione finale.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3199,7 +3199,7 @@
         }
       },
       "ne": {
-        "prompt": "मैले सामग्रीहरू तुलना गर्दै अन्तिम निर्णय गरेँ।",
+        "prompt": "मैले कागजातहरू तुलना गरेँ र त्यसपछि अन्तिम निर्णय गरेँ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3207,7 +3207,7 @@
         }
       },
       "my": {
-        "prompt": "စာရွက်စာတမ်းများကို နှိုင်းယှဉ်ရင်း နောက်ဆုံးဆုံးဖြတ်ချက်ကို ချခဲ့သည်။",
+        "prompt": "စာရွက်စာတမ်းများကို နှိုင်းယှဉ်ပြီးနောက် နောက်ဆုံးဆုံးဖြတ်ချက်ကို ချခဲ့သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3215,7 +3215,7 @@
         }
       },
       "be": {
-        "prompt": "Я параўноўваў дакументы, адначасова прымаючы канчатковае рашэнне.",
+        "prompt": "Я параўнаў дакументы, а потым прыняў канчатковае рашэнне.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
