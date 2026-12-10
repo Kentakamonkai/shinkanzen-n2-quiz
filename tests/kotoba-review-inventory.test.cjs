@@ -21,12 +21,12 @@ test("review inventory covers every canonical question, locale, and applicable f
   assert.equal(Object.keys(summary.byLocale).length, LOCALES.length);
 });
 
-test("review inventory separates N3 prompt gaps from existing explanations", () => {
+test("review inventory separates N3 manual prompt gaps from existing explanations", () => {
   const rows = buildReviewInventory(loadCanonicalBanks());
-  const prompt = rows.find(row => row.bank === "n3" && row.question_id.includes("manual") &&
-    row.locale === "fr" && row.field === "prompt");
-  const explanation = rows.find(row => row.bank === "n3" && row.question_id.includes("manual") &&
-    row.locale === "fr" && row.field === "explanation");
+  const prompt = rows.find(row => row.bank === "n3" && row.question_id === "n3-manual-001" &&
+    row.locale === "en" && row.field === "prompt");
+  const explanation = rows.find(row => row.bank === "n3" && row.question_id === "n3-manual-001" &&
+    row.locale === "en" && row.field === "explanation");
   assert.ok(prompt);
   assert.ok(explanation);
   assert.equal(prompt.field_status, "missing");
