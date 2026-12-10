@@ -1,124 +1,79 @@
-# KOToba-01 — Étape 4 : protocole de revue linguistique
+# KOToba-01 — Étape 4 : qualité linguistique pragmatique
 
-**Statut :** protocole de travail proposé ; aucune traduction n'est déclarée vérifiée par ce document.  
-**Périmètre :** toutes les données pédagogiques canoniques et tous les champs localisés effectivement proposés à l'utilisateur.  
-**Référence de couverture :** `docs/KOTOBA-01-TRANSLATION-COVERAGE.md` et commande `npm run report:kotoba-coverage`.
+**Statut :** protocole de clôture pragmatique. Ce document ne certifie aucune traduction individuellement.
+**Objectif :** rendre les contenus effectivement utilisés dans l'application suffisamment corrects, compréhensibles et cohérents pour l'apprentissage du japonais, sans transformer le projet en dictionnaire multilingue.
 
-## 1. Objectif et règle de sécurité
+## 1. Principe de proportionnalité
 
-L'étape 4 consiste à comparer chaque champ localisé au japonais source correspondant, question par question et langue par langue. La présence d'une chaîne, son association technique correcte, sa grammaire apparente ou sa génération par un modèle ne constituent pas une validation linguistique.
+L'étape 4 ne vise plus la certification exhaustive de chaque couple question × langue × champ. Les inventaires de couverture restent des outils de diagnostic technique ; leur nombre d'unités ne constitue ni une quantité de corrections obligatoires ni un critère de clôture.
 
-Aucune entrée ne peut passer à `verified` sur la seule base :
-- d'un test automatisé ;
-- d'une traduction automatique ou d'une reformulation par IA non relue ;
-- d'une traduction dans une autre langue ;
-- d'une explication localisée qui ne traduit pas le champ examiné ;
-- d'une ressemblance avec une entrée voisine ou un texte répété.
+Le travail porte sur :
+- les erreurs manifestes qui changent le sens ou rendent un exercice trompeur ;
+- les traductions manquantes nécessaires à la compréhension d'un exercice ou de son feedback ;
+- les associations incorrectes entre question, langue, prompt, réponse et explication ;
+- les fallbacks qui pourraient afficher une autre langue, une autre question ou un champ de nature différente ;
+- les données pédagogiques indispensables (mot, lecture, sens et exemple japonais lorsqu'ils sont réellement utilisés).
 
-La revue doit être effectuée par une personne compétente dans la langue cible et capable de comprendre le japonais source. Si cette compétence n'est pas disponible, l'entrée reste `needs_review` ou passe à `rejected`/correction requise selon le constat. Ne jamais inventer le nom d'un reviewer ni renseigner une validation fictive.
+Les améliorations stylistiques mineures, les variantes de formulation acceptables et les traductions d'exemples japonais qui ne sont pas nécessaires à l'exercice ne sont pas des travaux obligatoires.
 
-## 2. Unité de revue
+## 2. Règles de publication et de statut
 
-L'unité minimale est le couple **question canonique × langue × champ**. Un même objet peut donc nécessiter plusieurs validations indépendantes.
+- Ne jamais présenter une traduction d'une autre question ou d'une autre langue comme fallback.
+- Ne jamais présenter une explication, une glose, une définition ou une lecture comme la traduction du prompt.
+- Ne jamais inventer une traduction absente. Si aucune traduction adaptée n'existe, conserver le japonais source ou afficher un fallback explicitement prévu par le produit.
+- Les champs qui doivent rester en japonais pour des raisons pédagogiques (notamment les choix de grammaire et les exemples de kanji) restent en japonais.
+- Ne pas promouvoir automatiquement des entrées `needs_review` vers `verified`.
+- Une correction ciblée peut être fusionnée sans certifier toutes les autres entrées de la banque.
+- Les métadonnées de revue humaine ne sont renseignées que lorsqu'une personne compétente a réellement effectué cette revue.
 
-Pour chaque unité, le reviewer doit avoir sous les yeux :
-1. l'ID permanent et la provenance de la question ;
-2. le prompt japonais original et son contexte pédagogique ;
-3. le champ localisé exact et la langue cible ;
-4. les choix japonais/localisés lorsqu'ils existent ;
-5. la bonne réponse et sa justification ;
-6. l'explication source et le champ d'explication localisé, s'ils existent.
+## 3. Priorités de correction
 
-Les champs ne doivent jamais être confondus :
-- `prompt` : traduction de l'énoncé ;
-- `definition` : définition du terme, pas traduction automatique du prompt ;
-- `explanation` : explication pédagogique ;
-- `meaning`, `form`, `reading`, exemple japonais : données distinctes, qui ne doivent pas être présentées comme une traduction de phrase.
+Ordre de priorité :
 
-Les choix qui doivent rester en japonais pour des raisons pédagogiques ne doivent pas recevoir de traduction artificielle.
+1. **Bloquant :** mauvaise question ou mauvaise langue affichée, réponse révélée par le prompt, négation/polarité inversée, traduction qui contredit la réponse ou l'explication.
+2. **Important :** contresens manifeste, prompt indispensable manquant sans fallback acceptable, explication qui enseigne une règle erronée.
+3. **Utile :** définition absente ou manifestement incorrecte pour un mot effectivement enseigné ; incohérence terminologique qui gêne la compréhension.
+4. **Non bloquant :** préférence stylistique, synonymes acceptables, enrichissement encyclopédique, traduction d'exemples non nécessaires.
 
-## 3. Contrôles linguistiques obligatoires
+Les PR doivent corriger des groupes cohérents de problèmes confirmés. Les anomalies détectées automatiquement sont des pistes à examiner, pas des erreurs à corriger aveuglément.
 
-Pour chaque champ, contrôler et consigner :
+## 4. Périmètre par banque
 
-- **Sens :** fidélité au japonais, sans ajout ni omission.
-- **Grammaire testée :** la traduction conserve précisément la structure ou la notion évaluée.
-- **Négation et polarité :** négation, interdiction, affirmation, restriction et double négation.
-- **Relations logiques :** condition, concession, cause, conséquence, opposition, but et hypothèse.
-- **Temps et aspect :** passé/présent/futur, accomplissement, habitude, simultanéité et ordre des actions.
-- **Modalité :** obligation, possibilité, intention, probabilité, conseil et interdiction.
-- **Référents et contexte :** sujet, objet, agent, destinataire, pronoms omis et contexte de la phrase.
-- **Registre :** niveau de langue, politesse, ton et naturel dans la langue cible.
-- **Terminologie :** cohérence des termes grammaticaux et du vocabulaire dans le module.
-- **Réponses :** la traduction ne doit ni révéler une mauvaise réponse ni rendre plusieurs choix corrects.
-- **Explication :** elle doit expliquer la réponse réellement attendue et ne pas contredire le prompt.
+| Banque | Travail attendu pour l'étape 4 | Hors périmètre |
+|---|---|---|
+| 文法N2 | Corriger les défauts manifestes de prompts, réponses, explications et associations de langue ; conserver les tests de frontières de réponse. | Relecture stylistique exhaustive de toutes les traductions. |
+| 文法N3 | Vérifier les parcours générés et manuels, les prompts réellement localisés et les fallbacks ; corriger les incohérences pédagogiques. | Traduire systématiquement chaque champ dans les onze langues. |
+| 語彙 | Corriger les définitions manquantes ou manifestement fausses qui sont utilisées par l'interface. | Développer un dictionnaire exhaustif de synonymes et d'exemples. |
+| 漢字 | Préserver l'exactitude des caractères, lectures, sens et exemples japonais ; corriger les erreurs manifestes dans les champs effectivement affichés. | Traduire les 738 exemples dans toutes les langues. |
+| テーマ別 | Corriger les confusions entre prompt, glose, explication et feedback ; garantir un fallback cohérent. | Localiser intégralement toutes les phrases dans toutes les langues. |
 
-Un texte acceptable mais ambigu dans le contexte d'un exercice doit être signalé ; la revue ne se limite pas à corriger les fautes de langue.
+Les nombres issus des rapports précédents doivent être recalculés sur le commit courant avant d'être cités. Ils ne sont pas des quotas de traduction.
 
-## 4. Couverture connue et ordre de traitement
+## 5. Contrôles techniques obligatoires
 
-Les chiffres ci-dessous proviennent des inventaires et rapports déjà présents dans le dépôt. Ils décrivent la couverture technique de référence, pas le nombre de traductions déjà validées. Ils doivent être recalculés sur le commit courant avant toute campagne de correction.
+Les PR de l'étape 4 doivent, selon leur périmètre :
+- préserver les identifiants canoniques et la provenance des questions ;
+- vérifier que la langue demandée ne reçoit jamais le texte d'une autre langue par simple substitution ;
+- vérifier les correspondances question ↔ prompt ↔ réponse ↔ explication ;
+- protéger les prompts à trou et les frontières de réponse ;
+- vérifier qu'un champ absent reste absent ou utilise un fallback explicitement autorisé ;
+- exécuter les tests unitaires et validations canoniques existants.
 
-| Banque | Inventaire connu | Priorité de revue |
-|---|---:|---|
-| 文法N2 base | 200 questions ; 11 locales | Revoir chaque prompt et chaque champ localisé proposé ; vérifier les associations historiques indexées |
-| 文法N2 supplémentaire | 240 questions ; 11 locales | Priorité initiale : vérifier chaque prompt par ID, notamment après la correction des anciennes associations croisées |
-| 文法N3 | 400 questions au total : générées et manuelles | Séparer les 293 générées des 107 manuelles ; ne pas assimiler explications localisées et prompts traduits |
-| 語彙 | 606 questions ; définitions spécifiques recensées pour 604 | Vérifier les définitions par terme et leur exactitude ; conserver explicitement les deux absences documentées |
-| 漢字 | 773 fiches | Vérifier séparément mot, lecture, sens et exemple si ces champs sont proposés ; ne pas traduire un exemple absent |
-| テーマ別 | 240 questions canoniques issues de 218 sources | Séparer grammaire, vocabulaire et kanji ; les 152 contenus français existants ne couvrent pas les 88 entrées kanji ni les autres langues |
+Les tests automatiques vérifient la cohérence structurelle et les régressions connues. Ils ne constituent pas une certification linguistique.
 
-Les banques N2 et N3 peuvent comporter plusieurs champs localisés par question. Le rapport de couverture reste la source de vérité pour les nombres exacts de couples question × langue et pour les champs présents/absents. Ne pas additionner les lignes du tableau pour annoncer un total de traductions : les unités de revue sont différentes selon les banques.
+## 6. Critères de clôture de l'étape 4
 
-### Ordre opérationnel
+L'étape 4 peut être déclarée terminée lorsque :
 
-1. Recalculer l'inventaire et exporter la liste des unités à revoir depuis les données canoniques.
-2. Traiter les associations à risque de 文法N2 supplémentaire avant toute validation de contenu.
-3. Traiter 文法N2 base et 文法N3, en séparant prompts, explications et variantes.
-4. Traiter les définitions 語彙, puis les champs 漢字.
-5. Traiter テーマ別 par catégorie et par champ.
-6. Rejouer le rapport de couverture et contrôler toutes les absences, rejets et exceptions.
+1. les banques 文法N2, 文法N3, 語彙, 漢字 et テーマ別 ont chacune reçu le traitement pragmatique prévu ;
+2. les anomalies bloquantes et importantes découvertes pendant ces travaux sont corrigées ou explicitement documentées ;
+3. les lacunes de traduction indispensables disposent d'une traduction utilisable ou d'un fallback produit honnête ;
+4. aucune association connue ne mélange question, langue ou champ ;
+5. les tests de non-régression pertinents passent sur le commit final ;
+6. un rapport final liste les limites acceptées et les contenus non certifiés.
 
-Cet ordre organise le travail ; il ne permet pas de promouvoir une banque entière sur la base d'un échantillon.
+La clôture ne dépend **pas** du passage de toutes les entrées à `verified`, de la disparition de `needs_review`, ni de la traduction exhaustive des exemples ou contenus pédagogiques.
 
-## 5. Registre et traçabilité
+## 7. Traçabilité
 
-Chaque décision doit être rattachée à un ID canonique, une langue et un champ. Pour une entrée validée, les métadonnées requises par le schéma sont :
-- statut `verified` ;
-- identifiant réel du reviewer compétent ;
-- date/heure de revue au format ISO 8601 avec fuseau ;
-- provenance décrivant la revue et la comparaison avec le japonais.
-
-Pour une correction, conserver la valeur avant/après dans l'historique Git et expliquer la nature de la correction dans la PR. Ne pas écraser la provenance d'import. Une entrée rejetée ou incomplète ne doit pas être publiée dans la langue concernée.
-
-Les doublons détectés par `npm run audit:kotoba-duplicates` sont des signaux de revue uniquement. Une répétition peut être correcte ; toute modification doit être justifiée par le japonais source et le contexte.
-
-## 6. Lots de travail et critères d'acceptation
-
-- Chaque lot de revue doit être borné et traçable (banque, langue, champ, plage d'IDs).
-- Les PR de données doivent contenir un résumé des IDs traités, des corrections, des rejets et des entrées laissées en attente.
-- Les tests structurels doivent confirmer que les IDs, langues, champs et métadonnées restent conformes.
-- Le rapport de couverture doit être régénéré après chaque lot.
-- Les tests et audits techniques requis doivent réussir avant fusion.
-- Une entrée n'est comptée comme validée que si sa revue linguistique est documentée ; les tests automatisés ne peuvent pas créer cette preuve.
-
-L'étape 4 ne sera terminée que lorsque 100 % des champs localisés effectivement proposés auront été revus, que les absences auront été explicitement traitées (traduction réalisée puis relue, ou langue/champ non proposé), et qu'une seconde passe aura confirmé le résultat. Les entrées sans reviewer compétent restent ouvertes et bloquent la clôture globale.
-
-## 7. Limites et décisions à ne pas masquer
-
-- Le dépôt ne peut pas prouver la compétence linguistique d'un reviewer à partir d'un nom ou d'un champ texte.
-- Un statut `verified` ne doit être ajouté qu'après une revue humaine réelle.
-- Les traductions manquantes ne doivent pas être remplies automatiquement pour améliorer artificiellement les statistiques.
-- Les contenus d'une langue ne peuvent pas être certifiés par un reviewer qui ne maîtrise pas cette langue et le japonais.
-- Une couverture technique de 100 % ne signifie pas une qualité linguistique de 100 %.
-
-## 8. Commandes de contrôle
-
-```sh
-npm run report:kotoba-coverage
-npm run audit:kotoba-duplicates
-npm run validate:kotoba
-npm test
-```
-
-Les résultats doivent être enregistrés dans la PR avec le commit exact testé. Ce protocole ne modifie aucune banque ni aucun statut de traduction.
+Chaque PR décrit les identifiants, langues et champs effectivement modifiés, les anomalies corrigées, les contrôles exécutés et les limites restantes. Les corrections restent auditables dans l'historique Git. Ne jamais inventer de reviewer, de validation humaine ou de résultat de test.
