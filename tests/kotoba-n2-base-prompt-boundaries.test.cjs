@@ -24,3 +24,20 @@ test("n2-base-004 localized prompts do not reveal the answer choice", () => {
       locale + " prompt must not disclose that it started raining");
   }
 });
+
+
+test("n2-base-008 localized prompts do not reveal the answer choice", () => {
+  const question = bank.find(item => item.id === "n2-base-008");
+  assert.ok(question, "canonical question must exist");
+  assert.equal(question.source.prompt, "彼は椅子に座ったかと思ったら、");
+  assert.equal(question.choices.find(choice => choice.id === question.answer.choiceId).text, "もう眠ってしまった。");
+  const expectedLocales = ["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"];
+  assert.deepEqual(Object.keys(question.translations).sort(), [...expectedLocales].sort());
+  for (const locale of expectedLocales) {
+    const prompt = question.translations[locale].prompt;
+    assert.ok(typeof prompt === "string" && prompt.trim(), locale + " prompt must exist");
+    assert.ok(!/眠ってしまった|fell asleep|se durmió|se quedó dormido|addormentat|निदायो|အိပ်ပျော်သွား|заснуў|ngủ thiếp đi|睡着了|잠들어 버렸다/i.test(prompt),
+      locale + " prompt must not disclose that the character fell asleep");
+    assert.equal(question.translations[locale].status, "needs_review", locale + " must remain pending human review");
+  }
+});
