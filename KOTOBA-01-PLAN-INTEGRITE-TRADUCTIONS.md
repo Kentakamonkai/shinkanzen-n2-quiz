@@ -2,7 +2,7 @@
 
 **Nom du chantier :** KOToba-01 (*Question & Output Translation Assurance*)  
 **Dépôt :** Kentakamonkai/shinkanzen-n2-quiz  
-**Statut actuel :** Chantier en cours (étape 6 — tests de non-régression ; étapes 3 et 4 restent ouvertes selon leurs critères respectifs). L'étape 4 est un bloqueur obligatoire de clôture KOToba-01. Ce document est le registre maître persistant ; aucune étape n'est réputée terminée sans preuve (rapport, test, validation ou commit).
+**Statut actuel :** étapes 3 et 4 terminées selon leur périmètre documenté ; étape 6 techniquement clôturée par la PR #241 et sa clôture documentaire est portée par la PR #243, encore ouverte ; étape 7 non démarrée. La décision pragmatique de l'étape 4 (PR #267–#275) remplace l'ancien objectif de certification exhaustive et est détaillée dans [le protocole courant](docs/KOTOBA-01-PHASE-4-LINGUISTIC-REVIEW.md). L'étape 9 reste nécessaire pour le rapport final. Ce document est le registre maître persistant ; les états sont fondés sur preuves fusionnées ou PR de clôture explicitement identifiées.
 
 ## Objectif
 
@@ -69,16 +69,15 @@ Exemple conceptuel à adapter, pas à appliquer aveuglément :
 - Tester changement de langue en cours de session et reprise d'une session existante.
 **Livrable :** moteur centralisé et suppression des chemins d'affichage fragiles.
 
-### 4. Correction de 100 % des données existantes
-- Sauvegarder les données initiales et conserver la traçabilité des corrections.
-- Migrer les banques sans perdre IDs, choix, réponses, explications ou provenance.
-- Réassocier chaque traduction à la bonne source en examinant son contenu et sa provenance, pas seulement l'ordre des tableaux.
-- Contrôler linguistiquement chaque traduction dans chaque langue effectivement proposée pour cette question : sens, nuance, négation, condition, temps, registre et contexte grammatical.
-- Contrôler aussi les choix, le corrigé et les explications.
-- Ne pas inventer de traduction manquante : la marquer « à traduire / à vérifier » et ne pas la publier dans cette langue.
-- Faire valider les cas ambigus par une personne compétente ; noter statut, date et trace de validation.
-- Effectuer une seconde passe après migration et correction.
-**Livrable :** banques corrigées, registre de changements et matrice de validation question × langue.
+### 4. Correction pragmatique des données
+- Corriger les anomalies confirmées qui changent le sens, rendent un exercice trompeur ou mélangent question, langue, prompt, réponse ou explication.
+- Fournir ou corriger les traductions indispensables à la compréhension d'un exercice ou de son feedback ; utiliser un fallback explicite lorsqu'une traduction adaptée manque.
+- Préserver IDs, choix, réponses et provenance ; ne jamais promouvoir automatiquement une traduction `needs_review` vers `verified`.
+- Documenter les limites acceptées par banque ; les préférences stylistiques, la traduction exhaustive des exemples et la complétude de dictionnaire ne sont pas des critères.
+- Garder distinctes les preuves techniques et les validations humaines ; ne jamais revendiquer une certification linguistique non réalisée.
+**Livrable :** banques et notes de disposition mises à jour, anomalies importantes corrigées ou documentées, contrôles de non-régression réussis et limites explicites.
+
+La clôture pragmatique de cette étape est documentée dans [le protocole](docs/KOTOBA-01-PHASE-4-LINGUISTIC-REVIEW.md) et les PR #267–#275.
 
 ### 5. Validation permanente des données
 Créer un validateur à l'import, en développement et dans la CI. Vérifier au minimum :
@@ -126,12 +125,12 @@ Définir un cycle de vie explicite (par exemple `draft` → `needs_review` → `
 
 ### 9. Audit final et clôture
 - Rejouer l'audit exhaustif après les corrections.
-- Vérifier 100 % des questions publiées et 100 % de leurs traductions effectivement proposées dans chaque langue.
+- Rejouer les contrôles de couverture et vérifier les anomalies et parcours ciblés par le périmètre pragmatique ; énumérer les absences et limites acceptées.
 - Vérifier la couverture de tous les modules et modes par les tests pertinents.
 - Confirmer qu'aucune association fragile par index ne subsiste dans les parcours concernés.
 - Confirmer qu'une traduction absente ne peut pas afficher le texte d'une autre question.
 - Comparer avant/après : banques, questions, traductions par langue, anomalies détectées/corrigées et exceptions.
-- Obtenir la validation linguistique compétente ; distinguer preuves techniques et linguistiques.
+- Documenter les validations linguistiques réellement obtenues ; distinguer clairement preuves techniques, validations humaines et contenus restant non certifiés.
 - Publier rapport final, commits, limites résiduelles et décision de clôture.
 **Livrable :** rapport final et preuves satisfaisant les critères d'acceptation.
 
@@ -140,7 +139,7 @@ Définir un cycle de vie explicite (par exemple `draft` → `needs_review` → `
 - [ ] Toutes les banques et tous les modules concernés sont inventoriés.
 - [ ] Chaque question publiée possède un ID stable et unique.
 - [ ] Chaque traduction affichée est associée par ID, jamais par simple position.
-- [ ] Chaque traduction proposée a été vérifiée linguistiquement face au japonais.
+- [ ] Les anomalies linguistiques bloquantes ou majeures confirmées sont corrigées ou explicitement documentées ; les limites et contenus non certifiés sont déclarés.
 - [ ] Choix, bonne réponse et explication appartiennent à la même question.
 - [ ] Tous les modes, changements de langue et reprises de session sont testés.
 - [ ] Une traduction absente ne peut jamais afficher celle d'une autre question.
@@ -148,7 +147,7 @@ Définir un cycle de vie explicite (par exemple `draft` → `needs_review` → `
 - [ ] Sauvegarde et rollback sont documentés.
 - [ ] Rapport final avec chiffres, preuves et limites est publié.
 
-**Cible : zéro erreur d'association et 100 % des traductions proposées contrôlées.** Ne pas prétendre à une garantie au-delà du périmètre effectivement audité ; déclarer toute limite.
+**Cible technique : zéro erreur d'association confirmée dans les parcours audités.** La clôture pragmatique ne certifie pas 100 % des traductions ; déclarer les limites et ne pas prétendre à une couverture non prouvée.
 
 ## Tableau de suivi persistant
 
@@ -158,11 +157,11 @@ Mettre à jour ce tableau à chaque session. Une étape ne devient « terminée 
 |---|---|---|
 | 1. Audit exhaustif | Terminé (inventaire structurel et anomalies reproductibles) | [Rapport final de phase 1](docs/KOToba-01-phase-1-final-audit.md) — N2 de base : 200 index alignés sur 11 langues ; N2 supplémentaire : 240 questions, 237 associations erronées détectées (230 traductions non vides mais croisées, 7 absentes), hors 3 IDs déjà corrigés ; N3 : 293 questions générées vérifiées et 107 manuelles dont les prompts sont traduits en français uniquement ; vocabulaire : 606 questions, définitions spécifiques pour 604/606 ; kanji : 773 entrées, Step 2 sans IDs permanents ni cartes de traduction ; テーマ別 : 218 entrées sources, prompts générés sans traductions localisées ; défauts transversaux random-all, N3 générique, Boss kanji et Smart Review reproduits. Tests de caractérisation et reproduction navigateur fusionnés dans `main` (PR #87 et #88). La validation linguistique exhaustive reste à effectuer à l'étape 4. |
 | 2. Modèle canonique | Terminé (migration structurelle des six banques) | Schéma v1, validateur, adaptateurs et six banques canoniques fusionnés dans `main` via PR #89–#96. Inventaire : 200 文法N2 base, 240 文法N2 supplémentaire, 400 文法N3, 606 語彙, 773 漢字 et 240 テーマ別, soit 2 459 questions. Les traductions importées restent `needs_review` ; aucune validation linguistique n'est présumée. Preuves : PR #90–#96 et artefacts `data/kotoba-*.v1.json`. |
-| 3. Moteur d'affichage | En cours (intégration progressive des consommateurs ; N2 commun intégré, parcours autonomes restants) | Socle résolveur par ID et pont strict (PR #97–#98), identités des six banques et mappings audités (PR #99–#103), corrections transversales (#105–#109), puis chargement du runtime et bootstrap paresseux (PR #244–#245). La PR #246 intègre le moteur commun `app.js` pour les 200 questions N2 base et 240 questions N2 supplémentaires : identité explicite par `translationIndex` ou ID legacy, vérification du prompt, de l'ordre des choix et de la bonne réponse, projection du prompt/choix/réponse depuis le canonique. Le fallback positionnel de traduction N2 base est supprimé. Les sessions, réponses, progression, statistiques et traductions legacy ne sont pas réécrites ; aucune traduction canonique `needs_review` n'est promue. Les consommateurs autonomes N3, 漢字 et テーマ別, ainsi que les portions N3/vocabulaire/kanji des banques mixtes et la synchronisation collective, restent à intégrer. Preuves : PR #244–#246 et `tests/kotoba-main-consumer-adapter.test.cjs`. |
-| 4. Correction des données | En cours | 文法N2 supplémentaire : décalage structurel corrigé ; les 2 640 chaînes restent à revoir linguistiquement. 文法N2 de base : 2 200 traductions importées en `needs_review`. 文法N3 : 400 questions migrées, prompts générés × 11 langues et prompts manuels en français uniquement, toutes les entrées en `needs_review`. 語彙 : 606 questions, 604 définitions × 11 langues et deux absences documentées, toutes en `needs_review`. 漢字 : 773 lignes migrées structurellement, une seule traduction espagnole en `needs_review`. テーマ別 : 240 questions canoniques générées ; 152 occurrences de définitions/explications françaises (issues de 130 textes sources distincts) en `needs_review`, autres langues absentes et 88 questions kanji sans traduction localisée. Aucune revue linguistique n'est effectuée. Voir les rapports de migration dédiés. |
+| 3. Moteur d'affichage | Terminé (périmètre technique des consommateurs canoniques) | PR #246–#251 intègrent N2 commun, N3 autonome, 漢字, テーマ別, Random All, Boss et synchronisation collective ; PR #252 clôt la phase pour ce périmètre. Les adaptateurs stricts préservent les sessions et clés legacy ; les traductions canoniques non vérifiées restent inactives. Limite : cette clôture technique ne certifie pas chaque question, combinaison de mode ni ancienne session. Preuve : [clôture phase 3](docs/KOTOBA-01-PHASE-3-CONSUMER-CLOSEOUT.md). |
+| 4. Correction des données | Terminée (périmètre pragmatique adopté) | PR #267–#275 fusionnées : critère proportionné, défauts structurels N2/N3, fallbacks sûrs, dispositions des banques, deux définitions vocabulaire manquantes et trois nuances N2 corrigées. Les limites acceptées restent consignées ; les traductions demeurent `needs_review`, sans certification exhaustive ni dictionnaire complet. Preuves : [protocole courant](docs/KOTOBA-01-PHASE-4-LINGUISTIC-REVIEW.md), PR #267–#275. |
 | 5. Validation permanente | Terminé (structure, couverture, politique, import et triage) | PR #113 : validateur structurel ; PR #114 : couverture question × langue ; PR #115 : politique des traductions ; PR #116 : provenance et règles d'import ; PR #117 : triage reproductible des doublons. |
-| 6. Tests de non-régression | En cours | PR #118–#200 : modes spéciaux, snapshots, historique, feedback par banque et premiers audits de couverture. PR #201–#210 : corrections mode nuit et extensions de tests N2/N3/テーマ別. PR #211–#215 : feedback N3 manuel, N2 supplémentaire (réponse correcte et trois questions distinctes), vocabulaire テーマ別 et fallback grammaire テーマ別 dans les 11 locales. PR #210 couvre le feedback N2 base après réponse correcte. PR #216–#219 : feedback multi-source Random All et Boss dans les 11 locales, puis feedback Survival et Time Attack restauré après reload dans les 11 locales. Matrice et audit de couverture synchronisés par PR #220. Les preuves restent représentatives et l'étape 6 n'est pas close ; l'étape 4 — revue linguistique exhaustive — reste bloquante. |
-| 7. Déploiement sécurisé | À faire | — |
+| 6. Tests de non-régression | Clôture technique prête à fusionner (#243) | PR #241 fournit les dernières preuves ciblées et ses workflows requis sont verts. La PR #243 formalise la clôture représentative ; ses checks étaient verts avant la présente mise à jour, qui les relance. À considérer terminée après fusion de #243 et checks verts sur son nouveau commit. Limite : couverture représentative, non exhaustive ; cases partielles et non applicables documentées. Preuves : [audit phase 6](docs/KOTOBA-01-PHASE-6-COVERAGE-AUDIT.md), [PR #243](https://github.com/Kentakamonkai/shinkanzen-n2-quiz/pull/243). |
+| 7. Déploiement sécurisé | À faire après la clôture de #243 | Préparer une branche dédiée, sauvegarder le commit et les données de référence, vérifier les workflows et le déploiement Pages actuel, tester tout changement de données en préproduction, réaliser une revue manuelle représentative, vérifier le site/PWA/cache après déploiement et consigner la procédure de rollback. Ne pas activer de traductions `needs_review`. |
 | 8. Prévention | À faire | — |
 | 9. Vérification finale | À faire | — |
 

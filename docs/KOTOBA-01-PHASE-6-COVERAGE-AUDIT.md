@@ -201,4 +201,32 @@ L'étape 6 peut être marquée **terminée** lorsque :
 4. Les tests phase 6, l'audit navigateur complet, la validation KOToba et la quality gate réussissent sur le commit proposé à fusion.
 5. La matrice et ce registre ne contiennent plus de prochaine action technique déjà réalisée, et les limites restantes sont explicites.
 
-**Limite de clôture :** ce critère certifie la couverture technique représentative, pas chaque question de chaque banque ni la qualité de chaque traduction. L'étape 4 — revue linguistique exhaustive — reste distincte et bloque toujours la clôture globale de KOToba-01.
+**Limite de clôture :** ce critère certifie la couverture technique représentative, pas chaque question de chaque banque ni la qualité de chaque traduction. L'étape 4 est terminée selon le périmètre pragmatique adopté par les PR #267–#275 ; cela ne certifie pas toutes les traductions. La clôture globale et son rapport restent l'objet de l'étape 9.
+
+## Clôture technique — étape 6 (2026-12-09)
+
+**Statut : TERMINÉE — périmètre de couverture technique représentative.**
+
+La réconciliation ci-dessus est désormais achevée à la suite de la fusion de la PR #241 dans `main` (commit `6d4c3a95ec43d82c6e418ee87ed4078678755ce9`). Les éléments qui restaient explicitement prioritaires dans les mises à jour précédentes ont reçu des preuves ciblées :
+
+- **文法N2 supplémentaire :** PR #211–#215 étendent les vérifications de feedback à plusieurs questions réelles et aux 11 locales ; PR #218 et #219 couvrent la reprise après reload dans Survival et Time Attack.
+- **文法N3 :** PR #211, #224 et #225 vérifient les branches manuelle et générée, les réponses correctes et le feedback localisé dans les 11 locales.
+- **テーマ別 vocabulaire :** PR #213 vérifie plusieurs entrées et leurs définitions dans les 11 locales ; les tests de fallback vérifient l'absence de divulgation silencieuse du français.
+- **Random All et Boss :** PR #216 et #217 vérifient les sources représentatives dans les 11 locales.
+- **Historique et modes restaurés :** les PR ciblées recensées dans la matrice couvrent les actions applicables du bilan, de la reprise et de la suppression, ainsi que les nettoyages de stockage source ; les PR #218 et #219 vérifient aussi le feedback après reprise en Survival et Time Attack.
+- **語彙 autonome et Smart Review :** la PR #241 ajoute les scénarios réels multilingues manquants dans les 11 locales, y compris les réponses correctes/incorrectes, le fallback de définition, la persistance après reload et la reprise Smart Review sur la question exacte.
+
+### Vérification de la PR de clôture
+
+La PR #241 est fusionnée. Sur son commit de fusion, les trois workflows requis ont terminé avec succès :
+- N2 localization regression — success ;
+- Required quality gate — success ;
+- Full site visual and functional audit — success.
+
+Les tests et audits de cette clôture sont donc exécutés et verts sur le commit fusionné, et non simplement lancés ou en attente.
+
+### Limites explicites
+
+Cette clôture certifie une **couverture technique représentative et testée**, pas une preuve exhaustive de chaque question, de chaque combinaison possible de mode ni de la qualité linguistique de chaque traduction. Les statuts « partiel » de la matrice décrivent ces limites de profondeur/exhaustivité ; ils ne constituent pas une action technique bloquante restante pour le périmètre défini de l'étape 6. La reprise kanji autonome reste non applicable dans l'interface actuelle, comme indiqué dans la matrice.
+
+**Conclusion : l'étape 6 de KOToba-01 est clôturée sur son périmètre technique représentatif. L'étape 4 est clôturée selon le périmètre pragmatique adopté ; elle ne certifie pas toutes les traductions. L'étape 7 — déploiement sécurisé — est la prochaine étape, puis l'étape 9 établira le rapport final et les limites restantes.**
