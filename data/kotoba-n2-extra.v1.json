@@ -558,7 +558,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Avant l’entretien, éteignez votre téléphone portable."
+        "prompt": "Lors de l’entretien, éteignez votre téléphone portable."
       },
       "en": {
         "status": "needs_review",
@@ -566,7 +566,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Before the interview, turn off your mobile phone."
+        "prompt": "When attending the interview, turn off your mobile phone."
       },
       "vi": {
         "status": "needs_review",
@@ -574,7 +574,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Trước buổi phỏng vấn, hãy tắt điện thoại di động."
+        "prompt": "Khi phỏng vấn, vui lòng tắt điện thoại di động."
       },
       "zh-CN": {
         "status": "needs_review",
@@ -582,7 +582,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "面试前，请关闭手机电源。"
+        "prompt": "面试时，请关闭手机电源。"
       },
       "zh-TW": {
         "status": "needs_review",
@@ -590,7 +590,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "面試前，請關閉手機電源。"
+        "prompt": "面試時，請關閉手機電源。"
       },
       "ko": {
         "status": "needs_review",
@@ -598,7 +598,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "면접 전에 휴대전화 전원을 꺼 주세요."
+        "prompt": "면접 시 휴대전화 전원을 꺼 주세요."
       },
       "es": {
         "status": "needs_review",
@@ -606,7 +606,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Antes de la entrevista, apaga el teléfono móvil."
+        "prompt": "Durante la entrevista, apaga el teléfono móvil."
       },
       "it": {
         "status": "needs_review",
@@ -614,7 +614,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Prima del colloquio, spegni il cellulare."
+        "prompt": "Durante il colloquio, spegni il cellulare."
       },
       "ne": {
         "status": "needs_review",
@@ -622,7 +622,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "अन्तर्वार्ताअघि मोबाइल फोन बन्द गर्नुहोस्।"
+        "prompt": "अन्तर्वार्ताको बेला मोबाइल फोन बन्द गर्नुहोस्।"
       },
       "my": {
         "status": "needs_review",
@@ -630,7 +630,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "အင်တာဗျူးမတိုင်မီ မိုဘိုင်းဖုန်းကို ပိတ်ထားပါ။"
+        "prompt": "အင်တာဗျူးပြုလုပ်ချိန်တွင် မိုဘိုင်းဖုန်းကို ပိတ်ပါ။"
       },
       "be": {
         "status": "needs_review",
@@ -638,7 +638,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Перад сумоўем выключыце мабільны тэлефон."
+        "prompt": "Падчас сумоўя выключыце мабільны тэлефон."
       }
     },
     "category": "sai",
@@ -6621,7 +6621,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Những tòa nhà cũ trong thị trấn đang dần được thay mới."
+        "prompt": "Những tòa nhà cũ trong thị trấn đang dần được cải tạo."
       },
       "zh-CN": {
         "status": "needs_review",
@@ -6685,7 +6685,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Les vieux bâtiments de la ville sont progressivement remplacés par de nouveaux."
+        "prompt": "Les anciens bâtiments de la ville se modernisent peu à peu."
       },
       "en": {
         "status": "needs_review",
@@ -6693,7 +6693,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "The town’s old buildings are gradually being replaced with new ones."
+        "prompt": "The town’s old buildings are gradually being modernized."
       },
       "be": {
         "status": "needs_review",
@@ -17328,7 +17328,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Khi sử dụng, xin hãy tuân thủ phép lịch sự."
+        "prompt": "Một khi đã chọn sử dụng, xin hãy tuân thủ phép lịch sự."
       },
       "zh-CN": {
         "status": "needs_review",
@@ -17376,7 +17376,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "प्रयोग गर्दा शिष्टाचार पालना गर्नुहोस्।"
+        "prompt": "प्रयोग गर्ने भएपछि शिष्टाचार पालना गर्नुहोस्।"
       },
       "my": {
         "status": "needs_review",
@@ -17384,7 +17384,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "အသုံးပြုသည့်အခါ ယဉ်ကျေးမှုစည်းကမ်းများကို လိုက်နာပါ။"
+        "prompt": "အသုံးပြုရန် ရွေးချယ်ပြီးသည်နှင့် ယဉ်ကျေးမှုစည်းကမ်းများကို လိုက်နာပါ။"
       },
       "fr": {
         "status": "needs_review",
@@ -17392,7 +17392,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Lorsque vous l’utilisez, veuillez respecter les règles de savoir-vivre."
+        "prompt": "Dès lors que vous choisissez de l’utiliser, veuillez respecter les règles de savoir-vivre."
       },
       "en": {
         "status": "needs_review",
@@ -17400,7 +17400,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Please observe proper etiquette when using it."
+        "prompt": "Once you choose to use it, please observe proper etiquette."
       },
       "be": {
         "status": "needs_review",
@@ -17408,7 +17408,7 @@
           "source": "n2-extra-questions.js",
           "notes": "Imported from translations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Карыстаючыся гэтым, выконвайце правілы этыкету."
+        "prompt": "Раз вы карыстаецеся гэтым, выконвайце правілы этыкету."
       }
     },
     "category": "kagiri_wa",

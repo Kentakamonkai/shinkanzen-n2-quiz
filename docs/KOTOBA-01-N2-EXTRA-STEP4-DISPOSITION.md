@@ -7,13 +7,13 @@
 
 La pré-revue comparative enregistrée dans [KOTOBA-01-N2-EXTRA-PROMPT-PRE-REVIEW.md](KOTOBA-01-N2-EXTRA-PROMPT-PRE-REVIEW.md) couvre les 240 prompts japonais et leurs 11 versions localisées. Elle ne relève aucun contresens manifeste confirmé ni association évidente à une autre question.
 
-Trois nuances restent signalées, sans être classées comme erreurs confirmées :
+Les trois nuances relevées dans la pré-revue ont reçu des corrections ciblées dans les locales identifiées ci-dessous. Les chaînes restent `needs_review` : ce changement ne constitue pas une certification linguistique humaine.
 
-- `n2-extra-01-005` — `面接の際` : « avant l'entretien » explicite le contexte.
-- `n2-extra-02-052` — `新しくなりつつある` : certaines formulations évoquent un remplacement plutôt qu'une modernisation progressive.
-- `n2-extra-05-135` — `利用する以上` : la nuance de responsabilité liée au fait d'utiliser le service est atténuée dans certaines versions.
+- `n2-extra-01-005` — `面接の際` : reformulé dans les 11 locales pour exprimer « lors de l’entretien » sans imposer « avant ».
+- `n2-extra-02-052` — `新しくなりつつある` : reformulé en fr/en/vi pour exprimer une modernisation progressive, sans présumer un remplacement.
+- `n2-extra-05-135` — `利用する以上` : reformulé en fr/en/vi/ne/my/be pour rendre plus explicite la condition assortie d’une obligation.
 
-Aucune correction linguistique n'est imposée sans preuve suffisante ou relecture compétente de la langue cible. Ces trois points restent visibles comme réserves non bloquantes ; ils ne sont ni effacés ni promus au statut `verified`.
+Les autres traductions et les réponses, choix et sources japonaises restent inchangés. Les statuts de traduction restent `needs_review`; aucune revue humaine ni certification n'est revendiquée.
 
 ## Garde-fous
 
