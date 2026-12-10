@@ -49,3 +49,12 @@ Aucune correction n'est appliquée dans cette PR documentaire.
 4. Rejouer `npm run report:kotoba-coverage`, `npm run audit:kotoba-duplicates`, `npm run validate:kotoba` et `npm test` après toute correction de données.
 
 **Conclusion :** la première passe ciblée a révélé un défaut de contenu qui peut donner la réponse dans le prompt localisé. Il est documenté pour correction, mais aucune traduction n'est déclarée vérifiée.
+
+
+## 6. Suivi de correction sur main
+
+**État vérifié le 10 décembre 2026 :** l'anomalie structurelle relevée pour `n2-base-004` dans cette pré-revue est corrigée dans la banque canonique actuelle. Les onze prompts localisés conservent désormais uniquement le segment introductif correspondant à `空が急に暗くなったかと思うと、` et ne contiennent plus la proposition de la bonne réponse.
+
+Le test `tests/kotoba-n2-base-prompt-boundaries.test.cjs` vérifie les onze locales et protège cette frontière de réponse contre une régression. Les statuts restent `needs_review` : ce correctif structurel et ce test ne constituent pas une certification linguistique humaine.
+
+La note initiale ci-dessus est conservée comme trace historique de la détection ; elle ne doit plus être interprétée comme l'état actuel du défaut.
