@@ -426,7 +426,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "À peine le ciel s'est-il assombri que la pluie s'est mise à tomber.",
+        "prompt": "À peine le ciel s’était-il soudain assombri que…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -434,7 +434,7 @@
         }
       },
       "en": {
-        "prompt": "Hardly had the sky darkened when it began to rain.",
+        "prompt": "Hardly had the sky suddenly darkened when…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -442,7 +442,7 @@
         }
       },
       "vi": {
-        "prompt": "Trời vừa tối sầm lại thì mưa bắt đầu rơi.",
+        "prompt": "Vừa lúc bầu trời đột nhiên tối sầm lại thì…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -450,7 +450,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "天空刚暗下来，雨就开始下了。",
+        "prompt": "天空刚一突然暗下来，紧接着……",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -458,7 +458,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "天空剛暗下來，雨就開始下了。",
+        "prompt": "天空剛一突然暗下來，緊接著……",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -466,7 +466,7 @@
         }
       },
       "ko": {
-        "prompt": "하늘이 갑자기 어두워지더니 곧 비가 내리기 시작했다.",
+        "prompt": "하늘이 갑자기 어두워졌나 싶더니…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -474,7 +474,7 @@
         }
       },
       "es": {
-        "prompt": "En cuanto el cielo se oscureció de repente, empezó a llover.",
+        "prompt": "Apenas se oscureció de repente el cielo cuando…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -482,7 +482,7 @@
         }
       },
       "it": {
-        "prompt": "Non appena il cielo si è fatto improvvisamente buio, ha cominciato a piovere.",
+        "prompt": "Non appena il cielo si è improvvisamente oscurato, …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -490,7 +490,7 @@
         }
       },
       "ne": {
-        "prompt": "आकाश अचानक अँध्यारो हुनासाथ पानी पर्न थाल्यो।",
+        "prompt": "आकाश अचानक अँध्यारो भएलगत्तै, …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -498,7 +498,7 @@
         }
       },
       "my": {
-        "prompt": "ကောင်းကင်ရုတ်တရက် မှောင်လာသည်နှင့် မိုးစတင်ရွာလာသည်။",
+        "prompt": "ကောင်းကင်ရုတ်တရက် မှောင်လာသည်နှင့်တစ်ပြိုင်နက်…",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -506,7 +506,7 @@
         }
       },
       "be": {
-        "prompt": "Не паспела неба пацямнець, як пачаўся дождж.",
+        "prompt": "Як толькі неба раптам пацямнела, …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
