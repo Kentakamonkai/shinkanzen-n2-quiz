@@ -1329,7 +1329,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Pour commencer son nouveau travail, il a d'abord rassemblé les informations nécessaires.",
+        "prompt": "À l'occasion de commencer un nouvel emploi, …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1337,7 +1337,7 @@
         }
       },
       "en": {
-        "prompt": "To start his new job, he first gathered the necessary information.",
+        "prompt": "When starting a new job, …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1345,7 +1345,7 @@
         }
       },
       "vi": {
-        "prompt": "Khi bắt đầu công việc mới, trước tiên anh ấy thu thập thông tin cần thiết.",
+        "prompt": "Khi bắt đầu công việc mới, …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1353,7 +1353,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "开始新工作时，他先收集了必要的信息。",
+        "prompt": "开始新工作时，……",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1361,7 +1361,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "開始新工作時，他先收集了必要的信息。",
+        "prompt": "開始新工作時，……",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1369,7 +1369,7 @@
         }
       },
       "ko": {
-        "prompt": "새 일을 시작하면서 먼저 필요한 정보를 모았다.",
+        "prompt": "새 일을 시작할 때, …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1377,7 +1377,7 @@
         }
       },
       "es": {
-        "prompt": "Al comenzar su nuevo trabajo, primero reunió la información necesaria.",
+        "prompt": "Al comenzar un nuevo trabajo, …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1385,7 +1385,7 @@
         }
       },
       "it": {
-        "prompt": "All'inizio del nuovo lavoro, ha prima raccolto le informazioni necessarie.",
+        "prompt": "Quando si inizia un nuovo lavoro, …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1393,7 +1393,7 @@
         }
       },
       "ne": {
-        "prompt": "नयाँ काम सुरु गर्दा उनले पहिले आवश्यक जानकारी सङ्कलन गरे।",
+        "prompt": "नयाँ काम सुरु गर्ने क्रममा, …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1401,7 +1401,7 @@
         }
       },
       "my": {
-        "prompt": "အလုပ်အသစ် စတင်သည့်အခါ လိုအပ်သော အချက်အလက်များကို ဦးစွာ စုဆောင်းခဲ့သည်။",
+        "prompt": "အလုပ်အသစ် စတင်သည့်အခါ၊ …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1409,7 +1409,7 @@
         }
       },
       "be": {
-        "prompt": "Каб пачаць новую працу, ён спачатку сабраў неабходную інфармацыю.",
+        "prompt": "Прыступаючы да новай працы, …",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1458,7 +1458,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Au moment de partir, veuillez rendre la clé à l'accueil.",
+        "prompt": "Veuillez rendre la clé à l'accueil (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1466,7 +1466,7 @@
         }
       },
       "en": {
-        "prompt": "When you leave, please return the key to reception.",
+        "prompt": "Please return the key to reception (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1474,7 +1474,7 @@
         }
       },
       "vi": {
-        "prompt": "Khi rời đi, vui lòng trả chìa khóa tại quầy lễ tân.",
+        "prompt": "Vui lòng trả chìa khóa tại quầy lễ tân (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1482,7 +1482,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "离开时，请在前台归还钥匙。",
+        "prompt": "请在前台归还钥匙（　　　）。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1490,7 +1490,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "離開時，請在前台歸還钥匙。",
+        "prompt": "請在前台歸還鑰匙（　　　）。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1498,7 +1498,7 @@
         }
       },
       "ko": {
-        "prompt": "돌아가실 때에는 접수처에 열쇠를 돌려주세요.",
+        "prompt": "열쇠를 접수처에 반납해 주세요 (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1506,7 +1506,7 @@
         }
       },
       "es": {
-        "prompt": "Al marcharse, devuelva la llave en recepción.",
+        "prompt": "Devuelva la llave en recepción (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1514,7 +1514,7 @@
         }
       },
       "it": {
-        "prompt": "Al momento di andare via, restituisca la chiave alla reception.",
+        "prompt": "Restituisca la chiave alla reception (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1522,7 +1522,7 @@
         }
       },
       "ne": {
-        "prompt": "फर्कने बेला कृपया स्वागत कक्षमा चाबी बुझाउनुहोस्।",
+        "prompt": "कृपया चाबी स्वागत कक्षमा बुझाउनुहोस् (　　　)।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1530,7 +1530,7 @@
         }
       },
       "my": {
-        "prompt": "ပြန်သွားသည့်အခါ ဧည့်ကြိုကောင်တာတွင် သော့ကို ပြန်အပ်ပေးပါ။",
+        "prompt": "ကျေးဇူးပြု၍ ဧည့်ကြိုကောင်တာတွင် သော့ကို ပြန်အပ်ပါ (　　　)။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1538,7 +1538,7 @@
         }
       },
       "be": {
-        "prompt": "Перад сыходам, калі ласка, вярніце ключ на стойку рэгістрацыі.",
+        "prompt": "Калі ласка, вярніце ключ на стойку рэгістрацыі (　　　).",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1587,7 +1587,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Dès qu'on a appelé son nom, il s'est levé.",
+        "prompt": "On a appelé son nom ; il s'est levé.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1595,7 +1595,7 @@
         }
       },
       "en": {
-        "prompt": "As soon as his name was called, he stood up.",
+        "prompt": "His name was called; he stood up.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1603,7 +1603,7 @@
         }
       },
       "vi": {
-        "prompt": "Ngay khi nghe gọi tên mình, anh ấy đứng dậy.",
+        "prompt": "Tên anh ấy được gọi; anh ấy đứng dậy.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1611,7 +1611,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "一听到有人叫自己的名字，他就站了起来。",
+        "prompt": "有人叫了他的名字，他站了起来。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1619,7 +1619,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "一聽到有人叫自己的名字，他就站了起來。",
+        "prompt": "有人叫了他的名字，他站了起來。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1627,7 +1627,7 @@
         }
       },
       "ko": {
-        "prompt": "이름이 불리자마자 그는 일어섰다.",
+        "prompt": "그의 이름이 불렸다. 그는 자리에서 일어섰다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1635,7 +1635,7 @@
         }
       },
       "es": {
-        "prompt": "En cuanto oyó que lo llamaban por su nombre, se levantó.",
+        "prompt": "Lo llamaron por su nombre; se levantó.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1643,7 +1643,7 @@
         }
       },
       "it": {
-        "prompt": "Appena ha sentito pronunciare il suo nome, si è alzato.",
+        "prompt": "Qualcuno pronunciò il suo nome; lui si alzò.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1651,7 +1651,7 @@
         }
       },
       "ne": {
-        "prompt": "आफ्नो नाम बोलाइएको सुन्नासाथ उनी उभिए।",
+        "prompt": "उनको नाम बोलाइयो; उनी उठे।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1659,7 +1659,7 @@
         }
       },
       "my": {
-        "prompt": "မိမိအမည်ကို ခေါ်သံကြားသည်နှင့် သူသည် မတ်တပ်ရပ်လိုက်သည်။",
+        "prompt": "သူ့အမည်ကို ခေါ်ခဲ့သည်။ သူ မတ်တပ်ရပ်လိုက်သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1667,7 +1667,7 @@
         }
       },
       "be": {
-        "prompt": "Як толькі назвалі яго імя, ён устаў.",
+        "prompt": "Назвалі яго імя; ён устаў.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1716,7 +1716,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Je suis en pleine réunion, donc je ne peux pas répondre au téléphone.",
+        "prompt": "Je ne peux pas répondre au téléphone en ce moment : j'ai une réunion.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1724,7 +1724,7 @@
         }
       },
       "en": {
-        "prompt": "I'm in the middle of a meeting, so I can't answer the phone.",
+        "prompt": "I can't answer the phone right now; I have a meeting.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1732,7 +1732,7 @@
         }
       },
       "vi": {
-        "prompt": "Tôi đang họp nên không thể nghe điện thoại.",
+        "prompt": "Hiện giờ tôi không thể nghe điện thoại; tôi có cuộc họp.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1740,7 +1740,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "我正在开会，无法接电话。",
+        "prompt": "我现在不能接电话；我有一个会议。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1748,7 +1748,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "我正在開會，無法接電话。",
+        "prompt": "我現在不能接電話；我有一個會議。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1756,7 +1756,7 @@
         }
       },
       "ko": {
-        "prompt": "회의 중이라 전화를 받을 수 없습니다.",
+        "prompt": "지금은 전화를 받을 수 없습니다. 회의가 있습니다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1764,7 +1764,7 @@
         }
       },
       "es": {
-        "prompt": "Estoy en plena reunión, así que no puedo atender el teléfono.",
+        "prompt": "Ahora no puedo atender el teléfono; tengo una reunión.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1772,7 +1772,7 @@
         }
       },
       "it": {
-        "prompt": "Sono nel bel mezzo di una riunione, quindi non posso rispondere al telefono.",
+        "prompt": "Al momento non posso rispondere al telefono; ho una riunione.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1780,7 +1780,7 @@
         }
       },
       "ne": {
-        "prompt": "म बैठकको बीचमा छु, त्यसैले फोन उठाउन सक्दिनँ।",
+        "prompt": "अहिले म फोन उठाउन सक्दिनँ; मेरो बैठक छ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1788,7 +1788,7 @@
         }
       },
       "my": {
-        "prompt": "အစည်းအဝေးအလယ်တွင် ရှိနေသောကြောင့် ဖုန်းမဖြေနိုင်ပါ။",
+        "prompt": "အခု ဖုန်းမဖြေနိုင်ပါ။ အစည်းအဝေးရှိသည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1796,7 +1796,7 @@
         }
       },
       "be": {
-        "prompt": "Я зараз на нарадзе, таму не магу адказаць на тэлефон.",
+        "prompt": "Зараз я не магу адказаць на тэлефанаванне; у мяне нарада.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1845,7 +1845,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Veuillez le déguster pendant qu'il est encore chaud.",
+        "prompt": "Le plat est encore chaud. Veuillez le déguster.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1853,7 +1853,7 @@
         }
       },
       "en": {
-        "prompt": "Please enjoy it while it is still hot.",
+        "prompt": "The dish is still hot. Please enjoy it.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1861,7 +1861,7 @@
         }
       },
       "vi": {
-        "prompt": "Vui lòng dùng khi còn nóng.",
+        "prompt": "Món ăn vẫn còn nóng. Mời bạn thưởng thức.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1869,7 +1869,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "请趁热享用。",
+        "prompt": "菜还热着。请慢慢享用。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1877,7 +1877,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "請趁熱享用。",
+        "prompt": "菜還熱著。請慢慢享用。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1885,7 +1885,7 @@
         }
       },
       "ko": {
-        "prompt": "따뜻할 때 드세요.",
+        "prompt": "음식이 아직 따뜻합니다. 맛있게 드세요.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1893,7 +1893,7 @@
         }
       },
       "es": {
-        "prompt": "Por favor, cómalo mientras siga caliente.",
+        "prompt": "El plato todavía está caliente. Por favor, disfrútelo.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1901,7 +1901,7 @@
         }
       },
       "it": {
-        "prompt": "La consumi mentre è ancora calda.",
+        "prompt": "Il piatto è ancora caldo. La prego, lo assaggi.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1909,7 +1909,7 @@
         }
       },
       "ne": {
-        "prompt": "तातो छँदै खानुहोस्।",
+        "prompt": "खाना अझै तातो छ। कृपया खानुहोस्।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1917,7 +1917,7 @@
         }
       },
       "my": {
-        "prompt": "ပူနေစဉ် စားသုံးပေးပါ။",
+        "prompt": "အစားအစာက ပူနေသေးသည်။ သုံးဆောင်ပါ။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -1925,7 +1925,7 @@
         }
       },
       "be": {
-        "prompt": "Калі ласка, паспрабуйце гэта, пакуль яно яшчэ гарачае.",
+        "prompt": "Страва яшчэ гарачая. Калі ласка, частуйцеся.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
