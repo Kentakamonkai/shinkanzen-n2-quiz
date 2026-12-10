@@ -3909,7 +3909,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Depuis que j'ai obtenu mon diplôme, je n'ai pas revu mon professeur une seule fois.",
+        "prompt": "J'ai obtenu mon diplôme. Je n'ai pas revu mon professeur.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3917,7 +3917,7 @@
         }
       },
       "en": {
-        "prompt": "I haven't seen my teacher even once since I graduated.",
+        "prompt": "I graduated. I have not seen my teacher again.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3925,7 +3925,7 @@
         }
       },
       "vi": {
-        "prompt": "Kể từ khi tốt nghiệp, tôi chưa gặp lại thầy giáo lần nào.",
+        "prompt": "Tôi đã tốt nghiệp. Tôi chưa gặp lại giáo viên.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3933,7 +3933,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "毕业以来，我一次也没见过老师。",
+        "prompt": "我毕业了。之后一次也没见过老师。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3941,7 +3941,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "畢業以來，我一次也沒見過老师。",
+        "prompt": "我畢業了。之後一次也沒見過老師。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3949,7 +3949,7 @@
         }
       },
       "ko": {
-        "prompt": "졸업한 이후 선생님을 한 번도 만나지 못했다.",
+        "prompt": "졸업했다. 선생님을 다시 만난 적이 없다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3957,7 +3957,7 @@
         }
       },
       "es": {
-        "prompt": "Desde que me gradué, no he vuelto a ver al profesor ni una sola vez.",
+        "prompt": "Me gradué. No he vuelto a ver al profesor.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3965,7 +3965,7 @@
         }
       },
       "it": {
-        "prompt": "Da quando mi sono laureato, non ho più incontrato il professore nemmeno una volta.",
+        "prompt": "Mi sono laureato. Non ho più rivisto il professore.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3973,7 +3973,7 @@
         }
       },
       "ne": {
-        "prompt": "स्नातक गरेदेखि मैले शिक्षकलाई एकपटक पनि भेटेको छैन।",
+        "prompt": "मैले स्नातक गरेँ। शिक्षकलाई फेरि भेटेको छैन।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3981,7 +3981,7 @@
         }
       },
       "my": {
-        "prompt": "ဘွဲ့ရပြီးကတည်းက ဆရာကို တစ်ကြိမ်မျှ မတွေ့ခဲ့ပါ။",
+        "prompt": "ဘွဲ့ရခဲ့သည်။ ဆရာကို ထပ်မတွေ့ခဲ့ပါ။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -3989,7 +3989,7 @@
         }
       },
       "be": {
-        "prompt": "З таго часу, як я скончыў навучанне, я ні разу не бачыўся са сваім выкладчыкам.",
+        "prompt": "Я скончыў навучанне. Больш я не бачыўся з выкладчыкам.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4038,7 +4038,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Vous ne pouvez pas acheter l'article avant de l'avoir vérifié en personne.",
+        "prompt": "L'achat de cet article nécessite une vérification personnelle.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4046,7 +4046,7 @@
         }
       },
       "en": {
-        "prompt": "You cannot buy the item until you have checked it in person.",
+        "prompt": "Purchasing this item requires an in-person inspection.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4054,7 +4054,7 @@
         }
       },
       "vi": {
-        "prompt": "Bạn không thể mua hàng nếu chưa kiểm tra sản phẩm thực tế.",
+        "prompt": "Việc mua mặt hàng này cần được kiểm tra trực tiếp.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4062,7 +4062,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "不确认实物的话，就不能购买。",
+        "prompt": "购买这件商品需要亲自确认实物。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4070,7 +4070,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "不確認實物的话，就不能购買。",
+        "prompt": "購買這件商品需要親自確認實物。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4078,7 +4078,7 @@
         }
       },
       "ko": {
-        "prompt": "실물을 확인한 뒤가 아니면 구매할 수 없다.",
+        "prompt": "이 상품을 구매하려면 실물을 직접 확인해야 한다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4086,7 +4086,7 @@
         }
       },
       "es": {
-        "prompt": "No se puede comprar el artículo sin comprobarlo primero en persona.",
+        "prompt": "La compra de este artículo requiere una comprobación presencial.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4094,7 +4094,7 @@
         }
       },
       "it": {
-        "prompt": "Non è possibile acquistare l'articolo senza prima controllarlo di persona.",
+        "prompt": "L'acquisto di questo articolo richiede una verifica di persona.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4102,7 +4102,7 @@
         }
       },
       "ne": {
-        "prompt": "वास्तविक वस्तु जाँच नगरीकन किन्न सकिँदैन।",
+        "prompt": "यो सामान किन्न प्रत्यक्ष रूपमा जाँच गर्नुपर्छ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4110,7 +4110,7 @@
         }
       },
       "my": {
-        "prompt": "ပစ္စည်းအစစ်ကို မစစ်ဆေးဘဲ ဝယ်ယူ၍ မရပါ။",
+        "prompt": "ဤပစ္စည်းကို ဝယ်ယူရန် ကိုယ်တိုင်စစ်ဆေးရန် လိုအပ်သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4118,7 +4118,7 @@
         }
       },
       "be": {
-        "prompt": "Нельга купляць тавар, пакуль не праверыш яго асабіста.",
+        "prompt": "Для пакупкі гэтага тавару патрэбна асабістая праверка.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4167,7 +4167,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Ce n'est qu'après avoir travaillé réellement sur le terrain que j'ai compris à quel point ce travail était difficile.",
+        "prompt": "J'ai travaillé sur le terrain. J'ai compris la difficulté de ce travail.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4175,7 +4175,7 @@
         }
       },
       "en": {
-        "prompt": "Only after actually working in the field did I understand how difficult this job was.",
+        "prompt": "I worked in the field. I understood how difficult the job was.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4183,7 +4183,7 @@
         }
       },
       "vi": {
-        "prompt": "Chỉ sau khi thực sự làm việc tại hiện trường, tôi mới hiểu công việc vất vả thế nào.",
+        "prompt": "Tôi đã làm việc thực tế tại hiện trường. Tôi hiểu công việc này vất vả thế nào.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4191,7 +4191,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "真正到现场工作后，我才明白这份工作的辛苦。",
+        "prompt": "我在现场实际工作过。我明白了这份工作的辛苦。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4199,7 +4199,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "真正到現場工作后，我才明白這份工作的辛苦。",
+        "prompt": "我在現場實際工作過。我明白了這份工作的辛苦。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4207,7 +4207,7 @@
         }
       },
       "ko": {
-        "prompt": "실제 현장에서 일해 보고 나서야 그 일이 얼마나 힘든지 알았다.",
+        "prompt": "실제 현장에서 일했다. 그 일이 얼마나 힘든지 알게 되었다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4215,7 +4215,7 @@
         }
       },
       "es": {
-        "prompt": "Solo después de trabajar realmente sobre el terreno comprendí lo duro que era ese trabajo.",
+        "prompt": "Trabajé sobre el terreno. Comprendí lo duro que era ese trabajo.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4223,7 +4223,7 @@
         }
       },
       "it": {
-        "prompt": "Solo dopo aver lavorato davvero sul campo ho capito quanto fosse faticoso quel lavoro.",
+        "prompt": "Ho lavorato sul campo. Ho capito quanto fosse faticoso quel lavoro.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4231,7 +4231,7 @@
         }
       },
       "ne": {
-        "prompt": "वास्तविक कार्यस्थलमा काम गरेपछि मात्र त्यो काम कति गाह्रो रहेछ भन्ने बुझें।",
+        "prompt": "मैले कार्यस्थलमै काम गरेँ। त्यो काम कति कठिन छ भन्ने बुझेँ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4239,7 +4239,7 @@
         }
       },
       "my": {
-        "prompt": "လုပ်ငန်းခွင်တွင် တကယ်အလုပ်လုပ်ကြည့်ပြီးမှသာ ထိုအလုပ် မည်မျှခက်ခဲသည်ကို နားလည်ခဲ့သည်။",
+        "prompt": "လုပ်ငန်းခွင်တွင် အမှန်တကယ် အလုပ်လုပ်ခဲ့သည်။ ထိုအလုပ် မည်မျှခက်ခဲသည်ကို နားလည်ခဲ့သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4247,7 +4247,7 @@
         }
       },
       "be": {
-        "prompt": "Толькі пасля сапраўднай працы на месцы я зразумеў, наколькі гэта цяжкая праца.",
+        "prompt": "Я працаваў непасрэдна на месцы. Я зразумеў, наколькі гэта цяжкая праца.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4296,7 +4296,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "L'examen commencera une fois les documents nécessaires remis.",
+        "prompt": "L'examen des dossiers déposés est prévu.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4304,7 +4304,7 @@
         }
       },
       "en": {
-        "prompt": "The examination will begin once the necessary documents have been submitted.",
+        "prompt": "The submitted documents are subject to review.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4312,7 +4312,7 @@
         }
       },
       "vi": {
-        "prompt": "Việc xét duyệt sẽ bắt đầu sau khi nộp đủ giấy tờ cần thiết.",
+        "prompt": "Các giấy tờ đã nộp sẽ được xét duyệt.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4320,7 +4320,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "提交必要文件后，审查就会开始。",
+        "prompt": "已提交的文件将接受审查。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4328,7 +4328,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "提交必要文件后，審查就會開始。",
+        "prompt": "已提交的文件將接受審查。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4336,7 +4336,7 @@
         }
       },
       "ko": {
-        "prompt": "필요한 서류를 제출한 후 심사가 시작됩니다.",
+        "prompt": "제출된 서류는 심사 대상이다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4344,7 +4344,7 @@
         }
       },
       "es": {
-        "prompt": "La revisión comenzará una vez presentados los documentos necesarios.",
+        "prompt": "Los documentos presentados serán objeto de revisión.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4352,7 +4352,7 @@
         }
       },
       "it": {
-        "prompt": "La valutazione inizierà dopo la presentazione dei documenti necessari.",
+        "prompt": "I documenti presentati saranno sottoposti a valutazione.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4360,7 +4360,7 @@
         }
       },
       "ne": {
-        "prompt": "आवश्यक कागजात बुझाएपछि जाँच सुरु हुनेछ।",
+        "prompt": "बुझाइएका कागजातहरू जाँचको विषय हुनेछन्।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4368,7 +4368,7 @@
         }
       },
       "my": {
-        "prompt": "လိုအပ်သော စာရွက်စာတမ်းများ တင်သွင်းပြီးနောက် စိစစ်မှု စတင်မည်။",
+        "prompt": "တင်သွင်းထားသော စာရွက်စာတမ်းများကို စိစစ်မည်ဖြစ်သည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4376,7 +4376,7 @@
         }
       },
       "be": {
-        "prompt": "Праверка пачнецца пасля падачы ўсіх неабходных дакументаў.",
+        "prompt": "Пададзеныя дакументы будуць разгледжаныя.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4425,7 +4425,7 @@
     },
     "translations": {
       "fr": {
-        "prompt": "Dès que la personne responsable arrivera, nous commencerons la réunion.",
+        "prompt": "La personne responsable arrivera. Nous commencerons la réunion.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4433,7 +4433,7 @@
         }
       },
       "en": {
-        "prompt": "We will start the meeting as soon as the person in charge arrives.",
+        "prompt": "The person in charge will arrive. We will start the meeting.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4441,7 +4441,7 @@
         }
       },
       "vi": {
-        "prompt": "Ngay khi người phụ trách đến, chúng ta sẽ bắt đầu cuộc họp.",
+        "prompt": "Người phụ trách sẽ đến. Chúng ta sẽ bắt đầu cuộc họp.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4449,7 +4449,7 @@
         }
       },
       "zh-CN": {
-        "prompt": "负责人一到，我们就开始会议。",
+        "prompt": "负责人会到场。我们将开始会议。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4457,7 +4457,7 @@
         }
       },
       "zh-TW": {
-        "prompt": "負責人一到，我們就開始會议。",
+        "prompt": "負責人會到場。我們將開始會議。",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4465,7 +4465,7 @@
         }
       },
       "ko": {
-        "prompt": "담당자가 도착하는 대로 회의를 시작하겠습니다.",
+        "prompt": "담당자가 도착할 것이다. 회의를 시작하겠다.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4473,7 +4473,7 @@
         }
       },
       "es": {
-        "prompt": "En cuanto llegue la persona encargada, comenzaremos la reunión.",
+        "prompt": "La persona encargada llegará. Comenzaremos la reunión.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4481,7 +4481,7 @@
         }
       },
       "it": {
-        "prompt": "Non appena arriverà il responsabile, inizieremo la riunione.",
+        "prompt": "La persona responsabile arriverà. Inizieremo la riunione.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4489,7 +4489,7 @@
         }
       },
       "ne": {
-        "prompt": "जिम्मेवार व्यक्ति आइपुग्नेबित्तिकै बैठक सुरु गर्नेछौँ।",
+        "prompt": "जिम्मेवार व्यक्ति आइपुग्नुहुनेछ। हामी बैठक सुरु गर्नेछौँ।",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4497,7 +4497,7 @@
         }
       },
       "my": {
-        "prompt": "တာဝန်ခံ ရောက်လာသည်နှင့် အစည်းအဝေး စတင်ပါမည်။",
+        "prompt": "တာဝန်ခံ ရောက်လာမည်။ အစည်းအဝေးကို စတင်ပါမည်။",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
@@ -4505,7 +4505,7 @@
         }
       },
       "be": {
-        "prompt": "Як толькі прыбудзе адказная асоба, мы пачнём нараду.",
+        "prompt": "Адказная асоба прыбудзе. Мы пачнём нараду.",
         "status": "needs_review",
         "provenance": {
           "source": "question-translations.js",
