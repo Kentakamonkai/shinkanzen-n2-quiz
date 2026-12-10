@@ -9,3 +9,19 @@ test("vocabulary questions preserve Japanese gap prompts, unique choices and Fre
 test("grammar questions preserve all 43 usable Japanese examples and French glosses as needs_review",()=>{const r=buildThemeBetsuCanonical().filter(x=>x.themeCategory==="grammar");assert.equal(r.length,43);assert.ok(r.every(x=>x.kind==="choice"&&x.source.explanation&&x.grammarName&&x.form));assert.ok(r.every(x=>x.translations.fr?.status==="needs_review"));assert.ok(r.every(x=>x.choices.some(c=>c.id===x.answer.choiceId)));});
 test("kanji questions preserve word, reading and A/B group without invented translations",()=>{const r=buildThemeBetsuCanonical().filter(x=>x.themeCategory==="kanji");assert.equal(r.length,88);assert.ok(r.every(x=>x.kind==="text"&&x.word&&x.reading&&["A","B"].includes(x.group)));assert.ok(r.every(x=>Object.keys(x.translations).length===0));});
 test("generated canonical artifact is reproducible",()=>{const r=buildThemeBetsuCanonical();assert.equal(fs.readFileSync(path.join(root,"data","kotoba-theme-betsu.v1.json"),"utf8"),serialize(r));});
+
+test("theme-betsu French definitions remain distinct from sentence translations",()=>{
+  const records=buildThemeBetsuCanonical();
+  const localized=records.filter(x=>x.themeCategory==="vocabulary"||x.themeCategory==="grammar");
+  assert.equal(localized.length,152);
+  for(const record of localized){
+    assert.deepEqual(Object.keys(record.translations),["fr"],record.id);
+    assert.equal(record.translations.fr.status,"needs_review",record.id);
+    assert.ok(record.translations.fr.definition,record.id);
+    assert.equal(record.translations.fr.prompt,undefined,record.id);
+    assert.equal(record.translations.fr.explanation,undefined,record.id);
+  }
+  for(const record of records.filter(x=>x.themeCategory==="kanji")){
+    assert.deepEqual(Object.keys(record.translations),[],record.id);
+  }
+});
