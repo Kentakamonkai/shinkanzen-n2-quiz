@@ -34,7 +34,7 @@ La pratique kanji vise à écrire/reconnaître le caractère ou retrouver sa lec
 | Présents `needs_review` | 16 058 |
 | Présents `verified` | 0 |
 
-Le chiffre brut de 10 990 cases absentes inclut 9 471 cases kanji non applicables (773 cartes autonomes + 88 questions テーマ別 kanji, 11 locales chacune). Une fois ces lignes exclues, il reste 1 520 absences dans les champs localisés applicables de テーマ別 vocabulaire et grammaire.
+Le dénominateur brut contient 9 471 cases kanji non applicables (773 cartes autonomes + 88 questions テーマ別 kanji, 11 locales chacune). Une ancienne explication espagnole est présente dans l'une de ces cases; les 9 470 autres sont mécaniquement absentes. Une fois les 9 471 cases exclues, il reste 1 520 absences dans les champs localisés applicables de テーマ別 vocabulaire et grammaire.
 
 ### Composition de テーマ別
 
