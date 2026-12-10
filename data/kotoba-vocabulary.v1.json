@@ -59498,7 +59498,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "zh-CN": {
@@ -59506,7 +59506,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "zh-TW": {
@@ -59514,7 +59514,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "ko": {
@@ -59522,7 +59522,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "es": {
@@ -59530,7 +59530,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "it": {
@@ -59538,7 +59538,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "ne": {
@@ -59546,7 +59546,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "my": {
@@ -59554,7 +59554,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "fr": {
@@ -59562,7 +59562,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "en": {
@@ -59570,7 +59570,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "be": {
@@ -59578,7 +59578,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       }
     }
@@ -64020,7 +64020,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "zh-CN": {
@@ -64028,7 +64028,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "zh-TW": {
@@ -64036,7 +64036,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "ko": {
@@ -64044,7 +64044,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "es": {
@@ -64052,7 +64052,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "it": {
@@ -64060,7 +64060,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "ne": {
@@ -64068,7 +64068,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "my": {
@@ -64076,7 +64076,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "fr": {
@@ -64084,7 +64084,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "en": {
@@ -64092,7 +64092,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       },
       "be": {
@@ -64100,7 +64100,7 @@
         "status": "needs_review",
         "provenance": {
           "source": "PANDA_VOCAB term lookup",
-          "notes": "Added to fill a missing lexical definition; requires linguistic review against the Japanese term and question context."
+          "notes": "Imported from the legacy vocabulary definition resolver; not linguistically verified against the Japanese question."
         }
       }
     }
