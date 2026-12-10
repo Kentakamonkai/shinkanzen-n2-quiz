@@ -26,13 +26,13 @@ Résultat structurel :
 
 | Locale | Définitions importées |
 |---|---:|
-| fr, en, vi, zh-CN, zh-TW, ko, es, it, ne, my, be | 604 chacune |
+| fr, en, vi, zh-CN, zh-TW, ko, es, it, ne, my, be | 606 chacune |
 
-Deux entrées restent sans définition spécifique dans les onze langues :
-- `w3d3_001` — `相手をにらむ`
-- `w3d4_006` — `仕方（が）ない／しょうがない`
+Les deux lacunes initiales ont été comblées dans les onze langues :
+- `w3d3_001` — `相手をにらむ` : définitions ajoutées dans les onze langues.
+- `w3d4_006` — `仕方（が）ない／しょうがない` : définitions ajoutées dans les onze langues.
 
-Les textes génériques de catégorie ne sont pas convertis en définitions lexicales. Aucune définition n'a été inventée. Les 604 définitions importées sont toutes `needs_review` ; ce statut ne signifie pas qu'elles ont été validées linguistiquement.
+Les textes génériques de catégorie ne sont pas convertis en définitions lexicales. Les deux définitions ajoutées sont des propositions de traduction explicites, conservées en `needs_review` ; elles ne sont pas déclarées validées linguistiquement. Les 606 définitions de chaque langue restent `needs_review`.
 
 ## Artefacts et reproduction
 

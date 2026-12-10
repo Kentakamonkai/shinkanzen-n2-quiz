@@ -14,14 +14,14 @@ Les répétitions sont des **signaux à examiner**, pas des erreurs automatiques
 |---|---:|
 | Questions canoniques | 2 459 |
 | Emplacements question × langue | 27 049 |
-| Traductions présentes | 16 037 |
-| Traductions absentes | 11 012 |
-| Statut `needs_review` | 16 037 |
+| Traductions présentes | 16 059 |
+| Traductions absentes | 10 990 |
+| Statut `needs_review` | 16 059 |
 | Statut `verified` | 0 |
 
 ## Cas connus confirmés par le rapport
 
-- **語彙 :** 604 traductions présentes et 2 absentes par langue.
+- **語彙 :** 606 définitions présentes par langue ; les deux lacunes initiales sont comblées.
 - **漢字 :** aucune traduction dans 10 langues ; une seule entrée espagnole est présente.
 - **テーマ別 :** 152 traductions/explications françaises présentes et 88 entrées sans traduction française ; aucune traduction dans les 10 autres langues.
 - **文法N2 base, 文法N2 supplémentaire et 文法N3 :** toutes les entrées sont présentes dans les 11 langues, mais restent `needs_review`.

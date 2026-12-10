@@ -19,8 +19,8 @@ test("coverage report preserves known missing translation cases without inventin
   const report = summarizeTranslationCoverage(loadCanonicalBanks());
   const byFile = Object.fromEntries(report.banks.map(bank => [bank.file, bank]));
 
-  assert.equal(byFile["kotoba-vocabulary.v1.json"].locales.fr.missing, 2);
-  assert.equal(byFile["kotoba-vocabulary.v1.json"].locales.fr.needs_review, 604);
+  assert.equal(byFile["kotoba-vocabulary.v1.json"].locales.fr.missing, 0);
+  assert.equal(byFile["kotoba-vocabulary.v1.json"].locales.fr.needs_review, 606);
   assert.equal(byFile["kotoba-kanji.v1.json"].locales.es.present, 1);
   assert.equal(byFile["kotoba-kanji.v1.json"].locales.fr.missing, 773);
   assert.equal(byFile["kotoba-theme-betsu.v1.json"].locales.fr.present, 152);

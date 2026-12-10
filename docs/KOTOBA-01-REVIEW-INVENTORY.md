@@ -9,8 +9,8 @@
 | Mesure | Résultat |
 |---|---:|
 | Unités question × locale × champ applicables | 31 449 |
-| Champs présents à examiner | 19 367 |
-| Champs absents à traiter | 12 082 |
+| Champs présents à examiner | 19 389 |
+| Champs absents à traiter | 12 060 |
 | Traductions linguistiquement vérifiées | 0 |
 
 Une ligne du CSV représente une unité de revue. Les champs retenus sont ceux déclarés dans \`ALLOWED_FIELDS_BY_BANK\`, c'est-à-dire le contrat de traduction appliqué par le validateur du dépôt.
