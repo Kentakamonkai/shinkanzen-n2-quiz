@@ -138,7 +138,7 @@ window.GRAMMAR_QUIZ_DATA = (() => {
     q(8,"blank","判断は十分なデータ（　　　）行うべきだ。",["をもとに","に沿って","向けに","に基づいて"],3,"ni_motozuki","Les données fondent objectivement la décision."),
     q(8,"blank","マニュアル（　　　）、機械を操作してください。",["のもとで","に沿って","に基づいて","をもとに"],1,"ni_sotte","Il faut suivre une consigne préétablie."),
     q(8,"blank","専門家の指導の（　　　）、研究を進めた。",["向けで","基づいて","もとに","もとで"],3,"no_moto","L’action est conduite sous la supervision d’un expert."),
-    q(8,"blank","この講座は日本語学習者（　　　）に作られている。",["をもとに","向け","のもとで","に基づいて"],1,"mukeda","Le cours est destiné aux apprenants."),
+    q(8,"blank","この講座は日本語学習者（　　　）作られている。",["をもとに","向けに","のもとで","に基づいて"],1,"mukeda","Le cours est destiné aux apprenants."),
     q(8,"continuation","調査結果に基づいて、",["担当者の個人的な印象だけで方針を決めた。","調査結果は一切参考にしないことにした。","根拠を確認せずに結論を出した。","今後の方針を決定することになった。"],3,"ni_motozuki","Les résultats servent de fondement à la décision."),
     q(8,"blank","この映画は古い民話（　　　）制作された。",["に沿って","のもとで","をもとにして","向けに"],2,"wo_moto","Le conte sert de matériau source."),
     q(8,"blank","政府の定めた基準（　　　）、審査が行われる。",["向けて","のもとに","に沿って","をもとに"],2,"ni_sotte","L’examen suit les critères établis."),

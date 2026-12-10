@@ -4005,16 +4005,16 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "食事の（　　　）に、停電が起きた。"
+      "prompt": "食事の（　　　）だった。停電が起きた。"
     },
     "choices": [
       {
         "id": "n2-extra-02-032:choice:01",
-        "text": "うちに"
+        "text": "うち"
       },
       {
         "id": "n2-extra-02-032:choice:02",
-        "text": "一方だ"
+        "text": "一方"
       },
       {
         "id": "n2-extra-02-032:choice:03",
@@ -4134,12 +4134,12 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "試験の（　　　）に、火災報知器が鳴った。"
+      "prompt": "試験の（　　　）だった。火災報知器が鳴った。"
     },
     "choices": [
       {
         "id": "n2-extra-02-033:choice:01",
-        "text": "一方だ"
+        "text": "一方"
       },
       {
         "id": "n2-extra-02-033:choice:02",
@@ -4151,7 +4151,7 @@
       },
       {
         "id": "n2-extra-02-033:choice:04",
-        "text": "うちに"
+        "text": "うち"
       }
     ],
     "answer": {
@@ -4263,7 +4263,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "引っ越しの（　　　）に、友人が手伝いに来てくれた。"
+      "prompt": "引っ越しの（　　　）だった。友人が手伝いに来てくれた。"
     },
     "choices": [
       {
@@ -4276,11 +4276,11 @@
       },
       {
         "id": "n2-extra-02-034:choice:03",
-        "text": "うちに"
+        "text": "うち"
       },
       {
         "id": "n2-extra-02-034:choice:04",
-        "text": "一方だ"
+        "text": "一方"
       }
     ],
     "answer": {
@@ -4392,7 +4392,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "説明の（　　　）に、質問をするのは控えてください。"
+      "prompt": "説明の（　　　）だったので、質問をするのは控えてください。"
     },
     "choices": [
       {
@@ -4401,11 +4401,11 @@
       },
       {
         "id": "n2-extra-02-035:choice:02",
-        "text": "うちに"
+        "text": "うち"
       },
       {
         "id": "n2-extra-02-035:choice:03",
-        "text": "一方だ"
+        "text": "一方"
       },
       {
         "id": "n2-extra-02-035:choice:04",
@@ -30192,12 +30192,12 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "この教材は中級者（　　　）に作られている。"
+      "prompt": "この教材は中級者（　　　）作られている。"
     },
     "choices": [
       {
         "id": "n2-extra-08-235:choice:01",
-        "text": "向け"
+        "text": "向けに"
       },
       {
         "id": "n2-extra-08-235:choice:02",
@@ -30321,7 +30321,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "この本は子ども（　　　）に書かれている。"
+      "prompt": "この本は子ども（　　　）書かれている。"
     },
     "choices": [
       {
@@ -30338,7 +30338,7 @@
       },
       {
         "id": "n2-extra-08-236:choice:04",
-        "text": "向け"
+        "text": "向けに"
       }
     ],
     "answer": {
@@ -30579,7 +30579,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "このサービスは旅行者（　　　）に用意された。"
+      "prompt": "このサービスは旅行者（　　　）用意された。"
     },
     "choices": [
       {
@@ -30588,7 +30588,7 @@
       },
       {
         "id": "n2-extra-08-238:choice:02",
-        "text": "向け"
+        "text": "向けに"
       },
       {
         "id": "n2-extra-08-238:choice:03",
@@ -30837,7 +30837,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "この部屋は学生（　　　）に設計されている。"
+      "prompt": "この部屋は学生（　　　）設計されている。"
     },
     "choices": [
       {
@@ -30854,7 +30854,7 @@
       },
       {
         "id": "n2-extra-08-240:choice:04",
-        "text": "向け"
+        "text": "向けに"
       }
     ],
     "answer": {
