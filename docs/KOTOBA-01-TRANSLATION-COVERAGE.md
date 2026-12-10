@@ -16,7 +16,7 @@ Les répétitions sont des **signaux à examiner**, pas des erreurs automatiques
 | Emplacements question × langue | 27 049 |
 | Traductions présentes | 16 059 |
 | Traductions absentes | 10 990 |
-| Statut `needs_review` | 16 037 |
+| Statut `needs_review` | 16 059 |
 | Statut `verified` | 0 |
 
 ## Cas connus confirmés par le rapport
