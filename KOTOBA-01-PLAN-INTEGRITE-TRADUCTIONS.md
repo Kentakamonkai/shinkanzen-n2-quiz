@@ -2,7 +2,7 @@
 
 **Nom du chantier :** KOToba-01 (*Question & Output Translation Assurance*)  
 **Dépôt :** Kentakamonkai/shinkanzen-n2-quiz  
-**Statut actuel :** étapes 3 et 4 terminées selon leur périmètre documenté ; étape 6 techniquement clôturée par la PR #241 et sa clôture documentaire est portée par la PR #243, encore ouverte ; étape 7 non démarrée. La décision pragmatique de l'étape 4 (PR #267–#275) remplace l'ancien objectif de certification exhaustive et est détaillée dans [le protocole courant](docs/KOTOBA-01-PHASE-4-LINGUISTIC-REVIEW.md). L'étape 9 reste nécessaire pour le rapport final. Ce document est le registre maître persistant ; les états sont fondés sur preuves fusionnées ou PR de clôture explicitement identifiées.
+**Statut actuel :** étapes 3 à 6 terminées dans leurs périmètres documentés (étape 6 clôturée par la PR #243). L'étape 7 a été déployée et ses contrôles automatisés Pages, smoke public et Supabase Preview ont réussi après les PR #243 et #276 ; la revue manuelle sur navigateur mobile réel et l'installation/mise à jour PWA restent à faire. L'étape 8 de prévention est documentée dans la PR #277 ; l'étape 9 reste à réaliser. La décision pragmatique de l'étape 4 (PR #267–#275) remplace l'ancien objectif de certification exhaustive et est détaillée dans [le protocole courant](docs/KOTOBA-01-PHASE-4-LINGUISTIC-REVIEW.md). Ce document reste le registre maître persistant ; les états reposent sur des preuves fusionnées.
 
 ## Objectif
 
@@ -121,7 +121,7 @@ Définir un cycle de vie explicite (par exemple `draft` → `needs_review` → `
 - Documenter création, traduction, relecture, correction et publication.
 - Rendre visibles les traductions manquantes et statuts de revue dans l'outil d'administration si pertinent.
 - Permettre le signalement d'une erreur avec référence précise de question.
-**Livrable :** procédure de contribution, contrôles CI et mécanisme de signalement.
+**Livrable :** [procédure de contribution](docs/KOTOBA-01-CONTRIBUTION-PROCEDURE.md), contrôles CI et mécanisme de signalement.
 
 ### 9. Audit final et clôture
 - Rejouer l'audit exhaustif après les corrections.
@@ -160,9 +160,9 @@ Mettre à jour ce tableau à chaque session. Une étape ne devient « terminée 
 | 3. Moteur d'affichage | Terminé (périmètre technique des consommateurs canoniques) | PR #246–#251 intègrent N2 commun, N3 autonome, 漢字, テーマ別, Random All, Boss et synchronisation collective ; PR #252 clôt la phase pour ce périmètre. Les adaptateurs stricts préservent les sessions et clés legacy ; les traductions canoniques non vérifiées restent inactives. Limite : cette clôture technique ne certifie pas chaque question, combinaison de mode ni ancienne session. Preuve : [clôture phase 3](docs/KOTOBA-01-PHASE-3-CONSUMER-CLOSEOUT.md). |
 | 4. Correction des données | Terminée (périmètre pragmatique adopté) | PR #267–#275 fusionnées : critère proportionné, défauts structurels N2/N3, fallbacks sûrs, dispositions des banques, deux définitions vocabulaire manquantes et trois nuances N2 corrigées. Les limites acceptées restent consignées ; les traductions demeurent `needs_review`, sans certification exhaustive ni dictionnaire complet. Preuves : [protocole courant](docs/KOTOBA-01-PHASE-4-LINGUISTIC-REVIEW.md), PR #267–#275. |
 | 5. Validation permanente | Terminé (structure, couverture, politique, import et triage) | PR #113 : validateur structurel ; PR #114 : couverture question × langue ; PR #115 : politique des traductions ; PR #116 : provenance et règles d'import ; PR #117 : triage reproductible des doublons. |
-| 6. Tests de non-régression | Clôture technique prête à fusionner (#243) | PR #241 fournit les dernières preuves ciblées et ses workflows requis sont verts. La PR #243 formalise la clôture représentative ; ses checks étaient verts avant la présente mise à jour, qui les relance. À considérer terminée après fusion de #243 et checks verts sur son nouveau commit. Limite : couverture représentative, non exhaustive ; cases partielles et non applicables documentées. Preuves : [audit phase 6](docs/KOTOBA-01-PHASE-6-COVERAGE-AUDIT.md), [PR #243](https://github.com/Kentakamonkai/shinkanzen-n2-quiz/pull/243). |
-| 7. Déploiement sécurisé | À faire après la clôture de #243 | Préparer une branche dédiée, sauvegarder le commit et les données de référence, vérifier les workflows et le déploiement Pages actuel, tester tout changement de données en préproduction, réaliser une revue manuelle représentative, vérifier le site/PWA/cache après déploiement et consigner la procédure de rollback. Ne pas activer de traductions `needs_review`. |
-| 8. Prévention | À faire | — |
+| 6. Tests de non-régression | Terminée (couverture technique représentative) | PR #241 fournit les dernières preuves ciblées ; PR #243 clôt le registre d'audit. Ses quality-gate et browser-audit ont réussi avant fusion. Limite : couverture représentative, non exhaustive ; cases partielles et non applicables documentées. Preuves : [audit phase 6](docs/KOTOBA-01-PHASE-6-COVERAGE-AUDIT.md), [PR #243](https://github.com/Kentakamonkai/shinkanzen-n2-quiz/pull/243). |
+| 7. Déploiement sécurisé | Déployée; revue manuelle restante | Le déploiement Pages et son smoke test public sont verts après la PR #276; le contrôle Supabase Preview a aussi réussi sur son commit fusionné `96c25a05`. Aucun changement de banque ni migration de données n'a été déployé. La procédure de retour arrière existe dans [`ROLLBACK.md`](ROLLBACK.md). Reste à vérifier le site sur navigateur mobile réel et installer/mettre à jour la PWA sur appareil réel. |
+| 8. Prévention | Documentation en PR (#277) | Le validateur canonique est inclus dans `npm test`, le workflow `quality-gate` est un contrôle requis par le ruleset actif `Protect main`, et le signalement embarqué inclut une clé de question ainsi que l'ID canonique quand disponible. La PR #277 ajoute la procédure de contribution et actualise ce registre. |
 | 9. Vérification finale | À faire | — |
 
 ## Règles de reprise (à lire au début de chaque nouvelle session)
