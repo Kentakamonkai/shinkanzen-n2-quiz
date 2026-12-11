@@ -99,7 +99,7 @@ window.N3_MANUAL_PROMPT_TRANSLATIONS_FR = {
   "n3-manual-096": "Il fait un peu froid, certes, mais ( ). On peut encore le supporter ; il ne fait pas assez froid pour allumer le chauffage.",
   "n3-manual-097": "Je regarde bien la télévision, mais seulement les émissions d’actualités.",
   "n3-manual-098": "Un article indiquant que le patineur Aoki avait remporté la compétition de patinage de la veille était paru dans le journal.",
-  "n3-manual-099": "D’après l’épouse de M. Ishida, celui-ci devrait sortir de l’hôpital demain.",
+  "n3-manual-099": "D’après ce que l’épouse de M. Ishida a appris du médecin, M. Ishida sortira de l’hôpital demain.",
   "n3-manual-100": "En comptant directement les réponses au questionnaire, on constate que la plupart des personnes sont satisfaites de ce produit.",
   "n3-manual-101": "Professeur : « Le bus que vous prendrez demain ( ) à 8 heures devant la gare. Ne vous trompez ni d’endroit ni d’heure. »",
   "n3-manual-102": "D’après le professeur, même avec mon niveau actuel, si je fais des efforts, je devrais pouvoir réussir l’examen.",
