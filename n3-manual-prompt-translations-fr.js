@@ -89,7 +89,7 @@ window.N3_MANUAL_PROMPT_TRANSLATIONS_FR = {
   "n3-manual-086": "On dit qu’exposer la plante des pieds au soleil serait bon pour la santé. Est-ce vrai ?",
   "n3-manual-087": "A : « Demain, ( ). » B : « Oh non, quelle mauvaise nouvelle ! J’ai entraînement de baseball demain. »",
   "n3-manual-088": "On raconte qu’autrefois, cette région avait une coutume inhabituelle.",
-  "n3-manual-089": "On dit que le prix des terrains dans cette région ne devrait pas beaucoup augmenter à l’avenir.",
+  "n3-manual-089": "Selon les prévisions des spécialistes, le prix des terrains dans cette région ne devrait pas beaucoup augmenter à l’avenir.",
   "n3-manual-090": "Je fais pourtant tellement attention à ma santé. Il est impossible que ( ).",
   "n3-manual-091": "Puisque j’en ai parlé à M. Tanaka la semaine dernière, ( ).",
   "n3-manual-092": "Ce n’est pas une équipe très forte, mais cela ne signifie pas nécessairement qu’elle ( ).",
