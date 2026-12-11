@@ -50552,7 +50552,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Êtes-vous prêt à faire n’importe quel travail, même ( ) ?",
+        "prompt": "Êtes-vous prêt à faire n’importe quel travail du moment que le salaire est élevé ?",
         "explanation": "さえ～ば exprime une condition minimale. La question demande si la personne accepterait n’importe quel travail à condition que le salaire soit suffisamment élevé."
       },
       "en": {
@@ -51592,7 +51592,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "D’après ce que j’ai entendu, le mot « zubon » vient du français.",
+        "prompt": "D’après les explications du professeur, le mot « zubon » vient du français.",
         "explanation": "では introduit la source de l’information : selon les explications du professeur, le mot ズボン vient du français. La proposition qui suit rapporte le contenu de cette explication."
       },
       "en": {

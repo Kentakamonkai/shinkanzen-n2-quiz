@@ -46,3 +46,15 @@ test("N3 manual 056 French prompt identifies 台風15号 as typhoon number 15", 
   assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-056"], expected);
   assert.equal(canonical.find(question => question.id === "n3-manual-056").translations.fr.prompt, expected);
 });
+
+test("N3 manual 074 French prompt preserves the salary condition", () => {
+  const expected = "Êtes-vous prêt à faire n’importe quel travail du moment que le salaire est élevé ?";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-074"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-074").translations.fr.prompt, expected);
+});
+
+test("N3 manual 082 French prompt identifies the teacher as the source", () => {
+  const expected = "D’après les explications du professeur, le mot « zubon » vient du français.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-082"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-082").translations.fr.prompt, expected);
+});
