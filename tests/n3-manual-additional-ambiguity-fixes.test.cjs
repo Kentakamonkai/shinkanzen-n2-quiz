@@ -150,3 +150,26 @@ test("N3 manual additional ambiguity fixes stay synchronized across legacy and c
     }
   }
 });
+
+
+test("all 107 N3 manual prompts, choices, answers and French prompts are synchronized", () => {
+  const manual = legacyContext.window.N3_MANUAL_QUESTIONS.filter(question => question.id.startsWith("n3-manual-"));
+  assert.equal(manual.length, 107);
+
+  for (const question of manual) {
+    const canonicalQuestion = canonical.find(item => item.id === question.id);
+    assert.ok(canonicalQuestion, question.id + " canonical question exists");
+    assert.equal(canonicalQuestion.source.prompt, question.prompt, question.id + " Japanese prompt");
+    assert.deepEqual(canonicalQuestion.choices.map(choice => choice.text), Array.from(question.choices), question.id + " choices");
+    assert.equal(
+      canonicalQuestion.answer.choiceId,
+      question.id + ":choice:" + String(question.answer + 1).padStart(2, "0"),
+      question.id + " answer"
+    );
+    assert.equal(
+      frenchContext.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR[question.id],
+      canonicalQuestion.translations.fr.prompt,
+      question.id + " French prompt"
+    );
+  }
+});
