@@ -100,7 +100,7 @@ window.N3_MANUAL_PROMPT_TRANSLATIONS_FR = {
   "n3-manual-097": "Je regarde bien la télévision, mais seulement les émissions d’actualités.",
   "n3-manual-098": "Un article indiquant que le patineur Aoki avait remporté la compétition de patinage de la veille était paru dans le journal.",
   "n3-manual-099": "D’après l’épouse de M. Ishida, celui-ci devrait sortir de l’hôpital demain.",
-  "n3-manual-100": "D’après les résultats du questionnaire, la plupart des gens semblent satisfaits de ce produit.",
+  "n3-manual-100": "En comptant directement les réponses au questionnaire, on constate que la plupart des personnes sont satisfaites de ce produit.",
   "n3-manual-101": "Professeur : « Le bus que vous prendrez demain ( ) à 8 heures devant la gare. Ne vous trompez ni d’endroit ni d’heure. »",
   "n3-manual-102": "D’après le professeur, même avec mon niveau actuel, si je fais des efforts, je devrais pouvoir réussir l’examen.",
   "n3-manual-103": "J’ai beaucoup de travail, mais je devrais pouvoir le terminer d’ici demain : j’ai suffisamment de temps pour cela. Cependant, je crains de faire des erreurs.",
