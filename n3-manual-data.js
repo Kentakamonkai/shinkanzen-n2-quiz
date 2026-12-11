@@ -1772,7 +1772,7 @@ window.N3_MANUAL_QUESTIONS = [
       "自転車には乗りたくない",
       "どれも適切ではない"
     ],
-    "answer": 2,
+    "answer": 0,
     "reviewRequired": false,
     "explanation": "ことから présente un fait comme le point de départ d’une conclusion ou d’une mesure. L’augmentation des accidents de vélo a entraîné un renforcement des contrôles de police.",
     "explanations": {
