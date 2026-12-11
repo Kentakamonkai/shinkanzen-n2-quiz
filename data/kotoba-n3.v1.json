@@ -42882,7 +42882,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Ce tableau n’est pas un original, mais quand on le regarde, il semble presque ( ) authentique.",
+        "prompt": "Ce tableau n’est pas un original, mais plus on le regarde, plus il semble authentique.",
         "explanation": "La construction 見れば見るほど signifie « plus on regarde, plus… ». Ici, plus on observe cette peinture, plus elle semble être une œuvre authentique, même si elle ne l’est pas."
       },
       "vi": {

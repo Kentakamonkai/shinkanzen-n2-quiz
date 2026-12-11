@@ -16,3 +16,9 @@ test("N3 manual 001 French prompt translates 忘れないうちに as before for
   assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-001"], expected);
   assert.equal(canonical.find(question => question.id === "n3-manual-001").translations.fr.prompt, expected);
 });
+
+test("N3 manual 015 French prompt preserves the 見れば見るほど comparison", () => {
+  const expected = "Ce tableau n’est pas un original, mais plus on le regarde, plus il semble authentique.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-015"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-015").translations.fr.prompt, expected);
+});

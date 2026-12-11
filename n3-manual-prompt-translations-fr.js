@@ -15,7 +15,7 @@ window.N3_MANUAL_PROMPT_TRANSLATIONS_FR = {
   "n3-manual-012": "Un même insecte porte des noms différents selon les régions.",
   "n3-manual-013": "Demain, dans certains endroits, ( ).",
   "n3-manual-014": "À chaque rendez-vous, elle ( ). Elle arrive après l’heure convenue.",
-  "n3-manual-015": "Ce tableau n’est pas un original, mais quand on le regarde, il semble presque ( ) authentique.",
+  "n3-manual-015": "Ce tableau n’est pas un original, mais plus on le regarde, plus il semble authentique.",
   "n3-manual-016": "Pour le sashimi, plus c’est ( ) frais, meilleur c’est.",
   "n3-manual-017": "M. Kan est doué pour chanter tout en ( ) jouant du piano.",
   "n3-manual-018": "Puisque je suis allé à la banque, j’en ai profité pour ( ).",
