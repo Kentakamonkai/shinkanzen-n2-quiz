@@ -60,10 +60,10 @@ const cases = {
     french: "Un article indiquant que le patineur Aoki avait remporté la compétition de patinage de la veille était paru dans le journal."
   },
   "n3-manual-105": {
-    prompt: "練習すればだれでもピアノが上手になる( )。人によって上達の程度は違うからだ。",
+    prompt: "練習すればだれでもピアノが上手になる( )。何年練習しても上達しない人もいるからだ。",
     choices: ["なるに決まっている", "なるとは限らない", "ならないということだ", "どれも適切ではない"],
     answer: 1,
-    french: "Même avec de l’entraînement, tout le monde ne devient pas forcément bon au piano. Les progrès varient selon les personnes."
+    french: "Même avec de l’entraînement, tout le monde ne devient pas forcément bon au piano : certaines personnes ne progressent pas, même après des années de pratique."
   }
 };
 
