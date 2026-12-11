@@ -8140,7 +8140,7 @@
     "choices": [
       {
         "id": "n2-base-064:choice:01",
-        "text": "はもとより"
+        "text": "に関して"
       },
       {
         "id": "n2-base-064:choice:02",
@@ -8148,11 +8148,11 @@
       },
       {
         "id": "n2-base-064:choice:03",
-        "text": "ばかりか"
+        "text": "に対して"
       },
       {
         "id": "n2-base-064:choice:04",
-        "text": "のみならず"
+        "text": "に基づいて"
       }
     ],
     "answer": {
@@ -8277,11 +8277,11 @@
       },
       {
         "id": "n2-base-065:choice:03",
-        "text": "に限らず"
+        "text": "に関して"
       },
       {
         "id": "n2-base-065:choice:04",
-        "text": "ばかりか"
+        "text": "に対して"
       }
     ],
     "answer": {
@@ -8410,7 +8410,7 @@
       },
       {
         "id": "n2-base-066:choice:04",
-        "text": "上に"
+        "text": "に関して"
       }
     ],
     "answer": {
@@ -8535,11 +8535,11 @@
       },
       {
         "id": "n2-base-067:choice:03",
-        "text": "のみならず"
+        "text": "に関して"
       },
       {
         "id": "n2-base-067:choice:04",
-        "text": "ばかりか"
+        "text": "に対して"
       }
     ],
     "answer": {
@@ -8664,7 +8664,7 @@
       },
       {
         "id": "n2-base-068:choice:03",
-        "text": "のみならず"
+        "text": "に関して"
       },
       {
         "id": "n2-base-068:choice:04",
@@ -8914,11 +8914,11 @@
     "choices": [
       {
         "id": "n2-base-070:choice:01",
-        "text": "はもとより"
+        "text": "に関して"
       },
       {
         "id": "n2-base-070:choice:02",
-        "text": "ばかりか"
+        "text": "に対して"
       },
       {
         "id": "n2-base-070:choice:03",
@@ -9055,7 +9055,7 @@
       },
       {
         "id": "n2-base-071:choice:04",
-        "text": "のみならず"
+        "text": "に関して"
       }
     ],
     "answer": {
@@ -9176,7 +9176,7 @@
       },
       {
         "id": "n2-base-072:choice:02",
-        "text": "ばかりか"
+        "text": "に関して"
       },
       {
         "id": "n2-base-072:choice:03",
@@ -9184,7 +9184,7 @@
       },
       {
         "id": "n2-base-072:choice:04",
-        "text": "に限らず"
+        "text": "に対して"
       }
     ],
     "answer": {
@@ -9559,11 +9559,11 @@
     "choices": [
       {
         "id": "n2-base-075:choice:01",
-        "text": "のみならず"
+        "text": "に関して"
       },
       {
         "id": "n2-base-075:choice:02",
-        "text": "ばかりか"
+        "text": "に対して"
       },
       {
         "id": "n2-base-075:choice:03",
@@ -9825,7 +9825,7 @@
       },
       {
         "id": "n2-base-077:choice:03",
-        "text": "をめぐって"
+        "text": "にかけては"
       },
       {
         "id": "n2-base-077:choice:04",
@@ -9946,7 +9946,7 @@
     "choices": [
       {
         "id": "n2-base-078:choice:01",
-        "text": "にかけては"
+        "text": "に沿って"
       },
       {
         "id": "n2-base-078:choice:02",
@@ -9958,7 +9958,7 @@
       },
       {
         "id": "n2-base-078:choice:04",
-        "text": "に関して"
+        "text": "にかけては"
       }
     ],
     "answer": {
@@ -11377,7 +11377,7 @@
       },
       {
         "id": "n2-base-089:choice:04",
-        "text": "に基づいて"
+        "text": "に関して"
       }
     ],
     "answer": {
@@ -11494,7 +11494,7 @@
     "choices": [
       {
         "id": "n2-base-090:choice:01",
-        "text": "をもとに"
+        "text": "に関して"
       },
       {
         "id": "n2-base-090:choice:02",
@@ -11631,11 +11631,11 @@
       },
       {
         "id": "n2-base-091:choice:03",
-        "text": "に基づいて"
+        "text": "に関して"
       },
       {
         "id": "n2-base-091:choice:04",
-        "text": "をもとに"
+        "text": "にこたえて"
       }
     ],
     "answer": {
@@ -12139,7 +12139,7 @@
     "choices": [
       {
         "id": "n2-base-095:choice:01",
-        "text": "に沿って"
+        "text": "に関して"
       },
       {
         "id": "n2-base-095:choice:02",
@@ -12280,7 +12280,7 @@
       },
       {
         "id": "n2-base-096:choice:04",
-        "text": "をもとに"
+        "text": "に関して"
       }
     ],
     "answer": {
@@ -22592,7 +22592,7 @@
       },
       {
         "id": "n2-base-176:choice:02",
-        "text": "をめぐって"
+        "text": "に沿って"
       },
       {
         "id": "n2-base-176:choice:03",
@@ -22721,7 +22721,7 @@
       },
       {
         "id": "n2-base-177:choice:02",
-        "text": "をめぐって"
+        "text": "に沿って"
       },
       {
         "id": "n2-base-177:choice:03",
@@ -22850,7 +22850,7 @@
       },
       {
         "id": "n2-base-178:choice:02",
-        "text": "をめぐって"
+        "text": "に沿って"
       },
       {
         "id": "n2-base-178:choice:03",
