@@ -45,7 +45,7 @@ window.N3_MANUAL_PROMPT_TRANSLATIONS_FR = {
   "n3-manual-042": "Aujourd’hui, la température a brusquement baissé ; ce n’était pas simplement frais, c’était plutôt froid.",
   "n3-manual-043": "Chez nous, Tiro le chien est moins un animal de compagnie qu’un ( ).",
   "n3-manual-044": "Ce travail à temps partiel est pénible, mais en contrepartie ( ).",
-  "n3-manual-045": "Au lieu de ( ) le soir, j’étudie en me levant tôt le matin.",
+  "n3-manual-045": "Je me couche tôt le soir et, en contrepartie, je me lève tôt le matin pour étudier.",
   "n3-manual-046": "La semaine prochaine, je pense que je serai encore plus occupé que cette semaine.",
   "n3-manual-047": "Il n’y a rien de plus pénible que de perdre son travail.",
   "n3-manual-048": "Je n’ai rencontré cette personne qu’une fois, mais elle a des caractéristiques si particulières qu’on peut s’en souvenir immédiatement.",

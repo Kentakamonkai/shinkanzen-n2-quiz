@@ -112,3 +112,9 @@ test("N3 manual 017 French prompt reads naturally and preserves the source meani
   assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-017"], expected);
   assert.equal(canonical.find(question => question.id === "n3-manual-017").translations.fr.prompt, expected);
 });
+
+test("N3 manual 045 French prompt preserves the reciprocal schedule", () => {
+  const expected = "Je me couche tôt le soir et, en contrepartie, je me lève tôt le matin pour étudier.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-045"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-045").translations.fr.prompt, expected);
+});

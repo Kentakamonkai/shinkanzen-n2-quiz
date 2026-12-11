@@ -46782,7 +46782,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Au lieu de ( ) le soir, j’étudie en me levant tôt le matin.",
+        "prompt": "Je me couche tôt le soir et, en contrepartie, je me lève tôt le matin pour étudier.",
         "explanation": "かわりに indique une action qui en remplace une autre. La personne se couche tôt le soir et compense en se levant tôt le matin pour étudier, plutôt que de faire ses études tard le soir."
       },
       "en": {
