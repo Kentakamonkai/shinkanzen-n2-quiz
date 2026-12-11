@@ -29,6 +29,27 @@ const cases = {
     choices: ["あした発売になる", "あまり人気がない", "すぐに売り切れた", "どれも適切ではない"],
     answer: 1
   },
+  "n3-manual-040": {
+    prompt: "自動化は人の労働を減らしてくれる一方で、人の工夫する能力を( )。自分で考える機会が減るためだ。",
+    choices: ["伸ばしてくれる", "高くしてくれる", "低くしてしまう", "どれも適切ではない"],
+    answer: 2
+  },
+  "n3-manual-080": {
+    prompt: "そんなにほめ言葉を( )、かえって恥ずかしいです。",
+    choices: ["言われては", "言われたからといって", "言われさえすれば", "どれも適切ではない"],
+    answer: 0
+  },
+  "n3-manual-103": {
+    prompt: "仕事がたくさんあるが、あしたまでに( )。必要な作業時間は確保できている。でも、ミスが出ないか心配だ。",
+    choices: ["できることはできる", "できるはずがない", "できるとは限らない", "どれも適切ではない"],
+    answer: 0,
+    french: "J’ai beaucoup de travail, mais je devrais pouvoir le terminer d’ici demain : j’ai suffisamment de temps pour cela. Cependant, je crains de faire des erreurs."
+  },
+  "n3-manual-104": {
+    prompt: "わたしはよくこの店でパンを買うが、この店が特に( )ない。",
+    choices: ["好きのわけでは", "好きなわけでは", "好きとのことでは", "どれも適切ではない"],
+    answer: 1
+  },
   "n3-manual-041": {
     prompt: "山口君は( )一方で、静かに本を読むのも好きだと言う。",
     choices: ["図書館で静かに過ごす", "サッカーに夢中になる", "本をたくさん読む", "どれも適切ではない"],
