@@ -47791,7 +47791,7 @@
     "choices": [
       {
         "id": "n3-manual-053:choice:01",
-        "text": "というより"
+        "text": "の反面"
       },
       {
         "id": "n3-manual-053:choice:02",
@@ -47799,7 +47799,7 @@
       },
       {
         "id": "n3-manual-053:choice:03",
-        "text": "し"
+        "text": "ながら"
       },
       {
         "id": "n3-manual-053:choice:04",
@@ -51296,20 +51296,20 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "そんなにほめ言葉を( )、かえって恥ずかしいです。"
+      "prompt": "そんなにほめ言葉を言われては、かえって恥ずかしくて( )。"
     },
     "choices": [
       {
         "id": "n3-manual-080:choice:01",
-        "text": "言われては"
+        "text": "困ります"
       },
       {
         "id": "n3-manual-080:choice:02",
-        "text": "言われたからといって"
+        "text": "うれしいです"
       },
       {
         "id": "n3-manual-080:choice:03",
-        "text": "言われさえすれば"
+        "text": "安心します"
       },
       {
         "id": "n3-manual-080:choice:04",
