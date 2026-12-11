@@ -56,6 +56,12 @@ const cases = {
     answer: 2,
     french: "Selon les prévisions des spécialistes, le prix des terrains dans cette région ne devrait pas beaucoup augmenter à l’avenir."
   },
+  "n3-manual-099": {
+    prompt: "石田さんの奥さんが医師から聞いた話では、石田さんはあした退院する( )。",
+    choices: ["とのことです", "と言いました", "と言われています", "どれも適切ではない"],
+    answer: 0,
+    french: "D’après ce que l’épouse de M. Ishida a appris du médecin, M. Ishida sortira de l’hôpital demain."
+  },
   "n3-manual-100": {
     prompt: "アンケートの回答を実際に数えてみると、ほとんどの人がこの商品に満足している( )。",
     choices: ["と言われている", "とのことだ", "ことがわかる", "どれも適切ではない"],
