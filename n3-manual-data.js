@@ -2946,7 +2946,7 @@ window.N3_MANUAL_QUESTIONS = [
       "8"
     ],
     "source": "manual",
-    "prompt": "ねえ、この記事見て。きのうのスケート大会、青木選手が( )。",
+    "prompt": "きのうのスケート大会で青木選手が優勝した( )記事が新聞に載っていた。",
     "choices": [
       "優勝したとか",
       "優勝したんだって",
@@ -2955,7 +2955,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "という rapporte ici le contenu de l’article dans un style plutôt écrit : l’article indique que le patineur Aoki a remporté la compétition. んだって serait plus conversationnel et とか plus vague.",
+    "explanation": "という relie ici la proposition « 青木選手が優勝した » au nom 記事 : il s’agit d’« un article indiquant que le patineur Aoki a remporté la compétition ». Cette construction de modification nominale convient au contexte journalistique écrit. んだって et とか ne conviennent pas devant le nom 記事.",
     "explanations": {
       "en": "という以较书面的方式转述文章内容：青木选手赢得了滑冰比赛。",
       "vi": "という thuật lại nội dung bài báo theo văn phong viết: vận động viên Aoki đã vô địch giải trượt băng.",
