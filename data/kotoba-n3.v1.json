@@ -48176,7 +48176,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "台風15号によって( )。"
+      "prompt": "先月の台風15号によって、( )。"
     },
     "choices": [
       {
@@ -49606,7 +49606,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "ハンドルさえ直せばこの自転車は( )だろう。"
+      "prompt": "ハンドルさえ直せばこの自転車は( )だろう。ほかの部分に問題はないからだ。"
     },
     "choices": [
       {
