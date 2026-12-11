@@ -1675,7 +1675,7 @@ window.N3_MANUAL_QUESTIONS = [
       "5"
     ],
     "source": "manual",
-    "prompt": "台風15号によって( )。",
+    "prompt": "先月の台風15号によって、( )。",
     "choices": [
       "橋が流された",
       "明日は大雨だろう",
@@ -2005,7 +2005,7 @@ window.N3_MANUAL_QUESTIONS = [
       "6"
     ],
     "source": "manual",
-    "prompt": "ハンドルさえ直せばこの自転車は( )だろう。",
+    "prompt": "ハンドルさえ直せばこの自転車は( )だろう。ほかの部分に問題はないからだ。",
     "choices": [
       "もう使えない",
       "まだ使える",
