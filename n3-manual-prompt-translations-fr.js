@@ -105,7 +105,7 @@ window.N3_MANUAL_PROMPT_TRANSLATIONS_FR = {
   "n3-manual-102": "D’après le professeur, même avec mon niveau actuel, si je fais des efforts, je devrais pouvoir réussir l’examen.",
   "n3-manual-103": "J’ai beaucoup de travail, mais je devrais pouvoir le terminer d’ici demain : j’ai suffisamment de temps pour cela. Cependant, je crains de faire des erreurs.",
   "n3-manual-104": "J’achète souvent du pain dans cette boutique, mais je ne peux pas dire que cette boutique soit particulièrement ( ).",
-  "n3-manual-105": "Même avec de l’entraînement, tout le monde ne devient pas forcément bon au piano. Les progrès varient selon les personnes.",
+  "n3-manual-105": "Même avec de l’entraînement, tout le monde ne devient pas forcément bon au piano : certaines personnes ne progressent pas, même après des années de pratique.",
   "n3-manual-106": "Même les professionnels n’y arrivent pas toujours ; alors, moi, je ne peux certainement pas ( ).",
   "n3-manual-107": "Akemi n’a pas pu avoir ( ) cette année. Il y a dix ans, elle était déjà au collège."
 };
