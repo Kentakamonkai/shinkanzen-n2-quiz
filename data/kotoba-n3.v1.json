@@ -41062,7 +41062,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "( ) Tant que je m’en souviens, mieux vaut noter ce que j’ai entendu.",
+        "prompt": "Avant d’oublier, mieux vaut noter ce que j’ai entendu.",
         "explanation": "忘れないうちに signifie « avant d’oublier ». La phrase conseille de noter immédiatement ce que l’on vient d’entendre, tant que l’information est encore en mémoire."
       },
       "en": {

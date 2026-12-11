@@ -1,7 +1,7 @@
 "use strict";
 // Traductions françaises des phrases des 107 questions originales N3.
 window.N3_MANUAL_PROMPT_TRANSLATIONS_FR = {
-  "n3-manual-001": "( ) Tant que je m’en souviens, mieux vaut noter ce que j’ai entendu.",
+  "n3-manual-001": "Avant d’oublier, mieux vaut noter ce que j’ai entendu.",
   "n3-manual-002": "J’ai été distrait par autre chose ( ) et le temps de manger a fini par passer.",
   "n3-manual-003": "Pendant que je ( ) prenais un bain, le livreur semble être arrivé.",
   "n3-manual-004": "Je suis resté chez un ami américain pendant ( ) les vacances d’été.",

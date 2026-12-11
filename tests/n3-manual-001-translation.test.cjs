@@ -1,0 +1,18 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.join(__dirname, "..");
+const context = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(root, "n3-manual-prompt-translations-fr.js"), "utf8"), context);
+const canonical = JSON.parse(fs.readFileSync(path.join(root, "data", "kotoba-n3.v1.json"), "utf8"));
+
+test("N3 manual 001 French prompt translates 忘れないうちに as before forgetting", () => {
+  const expected = "Avant d’oublier, mieux vaut noter ce que j’ai entendu.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-001"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-001").translations.fr.prompt, expected);
+});
