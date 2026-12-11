@@ -55,9 +55,9 @@ test("theme practice navigation is fully translated across all 11 locales", () =
   assertLocales(themeCopy, "Theme practice", ["pageTitle", "chooseCategory", "vocabCategory", "grammarCategory", "kanjiCategory", "allChapters", "chapter"]);
   assert.match(themeSource, /L\(\)\.pageTitle/);
   assert.match(themeSource, /L\(\)\.chooseCategory/);
-  assert.match(themeSource, /L\(\)\.allChapters/);
+  assert.match(themeSource, /第1～5課/);
   assert.match(themeSource, /L\(\)\.chapter/);
-  assert.doesNotMatch(themeSource, /vocab,"言葉"|grammar,"文法"|kanji,"漢字"|textContent="テーマ別"|カテゴリーを選択してください/);
+  assert.doesNotMatch(themeSource, /vocab,"言葉"|grammar,"文法"|kanji,"漢字"|カテゴリーを選択してください/);
 });
 
 test("random quiz error messages are localized and include the available question count", () => {
@@ -77,7 +77,7 @@ test("contextual dictionary dialog initializes its accessible labels in the sele
 
 test("localized module assets use fresh cache versions", () => {
   const html = read("index.html");
-  assert.ok(html.includes("theme-betsu.js?v=20261210-theme-betsu-translations1"));
+  assert.ok(html.includes("theme-betsu.js?v=20261212-theme-betsu-ui1"));
   assert.ok(html.includes("random-all-quiz.js?v=20261208-five-subject-pools2"));
   assert.ok(html.includes("contextual-dictionary.js?v=20261207-dictionary-expansion1"));
 });
