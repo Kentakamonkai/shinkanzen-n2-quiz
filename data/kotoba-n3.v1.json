@@ -51332,7 +51332,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Recevoir autant de compliments est au contraire embarrassant.",
+        "prompt": "Recevoir autant de compliments me met au contraire mal à l’aise.",
         "explanation": "～ては présente une situation qui entraîne un résultat gênant ou négatif. Être autant complimenté met le locuteur mal à l’aise, au lieu de lui faire simplement plaisir."
       },
       "en": {
