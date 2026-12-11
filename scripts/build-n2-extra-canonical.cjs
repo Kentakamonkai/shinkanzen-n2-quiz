@@ -21,7 +21,7 @@ const CORRECTED_IDS = Object.freeze([
   "n2-extra-08-235",
   "n2-extra-08-236",
   "n2-extra-08-238",
-  "n2-extra-08-240"
+  "n2-extra-08-240",
   "n2-extra-06-151",
   "n2-extra-06-152",
   "n2-extra-06-153",
