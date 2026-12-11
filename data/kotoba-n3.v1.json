@@ -46231,7 +46231,7 @@
     "choices": [
       {
         "id": "n3-manual-041:choice:01",
-        "text": "よく図書館に行く"
+        "text": "図書館で静かに過ごす"
       },
       {
         "id": "n3-manual-041:choice:02",
@@ -46239,7 +46239,7 @@
       },
       {
         "id": "n3-manual-041:choice:03",
-        "text": "本をたくさん買う"
+        "text": "本をたくさん読む"
       },
       {
         "id": "n3-manual-041:choice:04",
@@ -46365,11 +46365,11 @@
       },
       {
         "id": "n3-manual-042:choice:02",
-        "text": "暖かい"
+        "text": "涼しさ"
       },
       {
         "id": "n3-manual-042:choice:03",
-        "text": "暑い"
+        "text": "涼しくて"
       },
       {
         "id": "n3-manual-042:choice:04",
@@ -48566,20 +48566,20 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "自転車の事故が増えたことから、( )。"
+      "prompt": "自転車の事故が増えたことから、警察は取り締まりを( )。"
     },
     "choices": [
       {
         "id": "n3-manual-059:choice:01",
-        "text": "気をつけよう"
+        "text": "強めた"
       },
       {
         "id": "n3-manual-059:choice:02",
-        "text": "自転車には乗りたくない"
+        "text": "気をつけよう"
       },
       {
         "id": "n3-manual-059:choice:03",
-        "text": "警察の取り締まりが厳しくなった"
+        "text": "自転車には乗りたくない"
       },
       {
         "id": "n3-manual-059:choice:04",
@@ -49355,11 +49355,11 @@
       },
       {
         "id": "n3-manual-065:choice:02",
-        "text": "仕事を休んでもいいよ"
+        "text": "仕事が順調に進むだろう"
       },
       {
         "id": "n3-manual-065:choice:03",
-        "text": "あした仕事をしよう"
+        "text": "仕事が早く終わるだろう"
       },
       {
         "id": "n3-manual-065:choice:04",
@@ -49741,7 +49741,7 @@
     "choices": [
       {
         "id": "n3-manual-068:choice:01",
-        "text": "よくない案でも"
+        "text": "いい案だったら"
       },
       {
         "id": "n3-manual-068:choice:02",
@@ -49749,7 +49749,7 @@
       },
       {
         "id": "n3-manual-068:choice:03",
-        "text": "案を考えなくても"
+        "text": "案がなかったら"
       },
       {
         "id": "n3-manual-068:choice:04",
