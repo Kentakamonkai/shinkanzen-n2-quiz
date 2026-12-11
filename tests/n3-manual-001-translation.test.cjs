@@ -58,3 +58,21 @@ test("N3 manual 082 French prompt identifies the teacher as the source", () => {
   assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-082"], expected);
   assert.equal(canonical.find(question => question.id === "n3-manual-082").translations.fr.prompt, expected);
 });
+
+test("N3 manual 101 French prompt preserves the source meaning", () => {
+  const expected = "Professeur : « Le bus que vous prendrez demain partira de la place située devant la gare à 8 heures. Ne vous trompez ni d’endroit ni d’heure. »";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-101"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-101").translations.fr.prompt, expected);
+});
+
+test("N3 manual 106 French prompt preserves the source meaning", () => {
+  const expected = "Puisque même les professionnels n’y arrivent pas bien, moi, je ne peux certainement pas ( ).";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-106"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-106").translations.fr.prompt, expected);
+});
+
+test("N3 manual 107 French prompt preserves the source meaning", () => {
+  const expected = "Akemi ne peut pas avoir ( ) cette année. Il y a dix ans, elle était déjà au collège.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-107"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-107").translations.fr.prompt, expected);
+});

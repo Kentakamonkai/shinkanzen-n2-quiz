@@ -54062,7 +54062,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Professeur : « Le bus que vous prendrez demain ( ) à 8 heures devant la gare. Ne vous trompez ni d’endroit ni d’heure. »",
+        "prompt": "Professeur : « Le bus que vous prendrez demain partira de la place située devant la gare à 8 heures. Ne vous trompez ni d’endroit ni d’heure. »",
         "explanation": "出発します est une annonce directe et polie faite par l’enseignant aux personnes qui vont prendre le bus. Les autres choix rapporteraient une information entendue ou une rumeur, alors que le professeur communique ici l’horaire."
       },
       "en": {
@@ -54712,7 +54712,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Même les professionnels n’y arrivent pas toujours ; alors, moi, je ne peux certainement pas ( ).",
+        "prompt": "Puisque même les professionnels n’y arrivent pas bien, moi, je ne peux certainement pas ( ).",
         "explanation": "わけがない exprime une négation très forte : si même un professionnel n’y arrive pas bien, le locuteur estime qu’il lui est impossible d’y parvenir."
       },
       "en": {
@@ -54842,7 +54842,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Akemi n’a pas pu avoir ( ) cette année. Il y a dix ans, elle était déjà au collège.",
+        "prompt": "Akemi ne peut pas avoir ( ) cette année. Il y a dix ans, elle était déjà au collège.",
         "explanation": "はずがない exprime une conclusion négative fondée sur un indice. Si Akemi était déjà au collège il y a dix ans, elle ne peut logiquement pas avoir vingt ans cette année."
       },
       "en": {
