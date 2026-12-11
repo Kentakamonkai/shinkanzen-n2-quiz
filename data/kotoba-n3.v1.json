@@ -47952,7 +47952,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Obtenir de l’argent par une méthode pareille me semble moins intelligent que malhonnête.",
+        "prompt": "Gagner de l’argent par une telle méthode me semble plus malhonnête qu’intelligent.",
         "explanation": "というより corrige la première caractérisation : cette façon de gagner de l’argent relève moins de l’intelligence que de la ruse, voire de la malhonnêteté."
       },
       "en": {
@@ -48212,7 +48212,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "À cause du quinzième typhon du mois dernier, ( ).",
+        "prompt": "À cause du typhon n° 15 du mois dernier, ( ).",
         "explanation": "によって indique ici la cause dans une phrase passive. Le typhon numéro 15 est l’agent de l’événement : le pont a été emporté par la tempête."
       },
       "en": {

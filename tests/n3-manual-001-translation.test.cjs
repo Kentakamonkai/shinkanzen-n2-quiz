@@ -34,3 +34,15 @@ test("N3 manual 026 French prompt preserves the repeated comparison ～ば～ほ
   assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-026"], expected);
   assert.equal(canonical.find(question => question.id === "n3-manual-026").translations.fr.prompt, expected);
 });
+
+test("N3 manual 054 French prompt preserves the contrast in というより", () => {
+  const expected = "Gagner de l’argent par une telle méthode me semble plus malhonnête qu’intelligent.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-054"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-054").translations.fr.prompt, expected);
+});
+
+test("N3 manual 056 French prompt identifies 台風15号 as typhoon number 15", () => {
+  const expected = "À cause du typhon n° 15 du mois dernier, ( ).";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-056"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-056").translations.fr.prompt, expected);
+});
