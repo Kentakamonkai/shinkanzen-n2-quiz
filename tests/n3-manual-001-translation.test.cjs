@@ -22,3 +22,15 @@ test("N3 manual 015 French prompt preserves the 見れば見るほど comparison
   assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-015"], expected);
   assert.equal(canonical.find(question => question.id === "n3-manual-015").translations.fr.prompt, expected);
 });
+
+test("N3 manual 022 French prompt preserves the meaning of 確かめる", () => {
+  const expected = "Je ne peux rien répondre tant que je ne l’ai pas vérifié de mes propres yeux.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-022"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-022").translations.fr.prompt, expected);
+});
+
+test("N3 manual 026 French prompt preserves the repeated comparison ～ば～ほど", () => {
+  const expected = "Plus on monte le chemin de montagne, plus le paysage s’étend devant nous.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-026"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-026").translations.fr.prompt, expected);
+});

@@ -43792,7 +43792,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Je ne peux rien répondre tant que je ne l’ai pas vu de mes propres yeux.",
+        "prompt": "Je ne peux rien répondre tant que je ne l’ai pas vérifié de mes propres yeux.",
         "explanation": "てからでないと exprime une étape indispensable avant la suite. Tant que la personne n’a pas vérifié elle-même de ses propres yeux, elle ne peut pas donner de réponse fiable."
       },
       "en": {
@@ -44312,7 +44312,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "À mesure que l’on avance sur le chemin de montagne, le paysage qui s’offre à nous s’élargit.",
+        "prompt": "Plus on monte le chemin de montagne, plus le paysage s’étend devant nous.",
         "explanation": "登れば登るほど est la structure corrélative « plus on monte, plus… ». À mesure que l’on gravit le chemin de montagne, le paysage visible s’élargit."
       },
       "en": {
