@@ -50,6 +50,12 @@ const cases = {
     answer: 0,
     french: "Recevoir autant de compliments me met au contraire mal à l’aise."
   },
+  "n3-manual-089": {
+    prompt: "専門家の予測では、この地域の土地の値段は今後もあまり高く( )という。",
+    choices: ["なりません", "ならなかった", "ならないだろう", "どれも適切ではない"],
+    answer: 2,
+    french: "Selon les prévisions des spécialistes, le prix des terrains dans cette région ne devrait pas beaucoup augmenter à l’avenir."
+  },
   "n3-manual-100": {
     prompt: "アンケートの回答を実際に数えてみると、ほとんどの人がこの商品に満足している( )。",
     choices: ["と言われている", "とのことだ", "ことがわかる", "どれも適切ではない"],
