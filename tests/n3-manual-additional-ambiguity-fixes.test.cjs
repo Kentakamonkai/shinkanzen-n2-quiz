@@ -70,7 +70,7 @@ const cases = {
   },
   "n3-manual-103": {
     prompt: "仕事がたくさんあるが、あしたまでに( )。必要な作業時間は確保できている。でも、ミスが出ないか心配だ。",
-    choices: ["できることはできる", "できるはずがない", "できるとは限らない", "どれも適切ではない"],
+    choices: ["できることはできる", "できるはずがない", "できると限らない", "どれも適切ではない"],
     answer: 0,
     french: "J’ai beaucoup de travail, mais je devrais pouvoir le terminer d’ici demain : j’ai suffisamment de temps pour cela. Cependant, je crains de faire des erreurs."
   },
