@@ -358,7 +358,17 @@ function setExperienceMode(){
   return "personalized";
 }
 function currentHomeScreen(){return "dashboard";}
-function openSettings(){screen("settings");}
+let settingsReturnScreen="dashboard";
+function openSettings(){
+  const activeScreen=document.querySelector(".screen.active");
+  const current=activeScreen?.id?.startsWith("screen-")?activeScreen.id.slice(7):"";
+  if(current&&current!=="settings")settingsReturnScreen=current;
+  screen("settings");
+}
+function returnFromSettings(){
+  const target=document.getElementById("screen-"+settingsReturnScreen)?settingsReturnScreen:currentHomeScreen();
+  screen(target);
+}
 
 
 const PLAYER_KEY="n2-player-profile-v1";
@@ -2632,7 +2642,7 @@ $("n3-world-back")?.addEventListener("click",()=>screen("dashboard"));
 $("n3-chapter-grid")?.addEventListener("click",event=>{const card=event.target.closest("[data-n3-block]");if(!card)return;if(window.N3Study)window.N3Study.toggleBlock(card.dataset.n3Block);});
 
 $("settings-open").addEventListener("click",openSettings);
-$("settings-back").addEventListener("click",()=>screen(currentHomeScreen()));
+$("settings-back").addEventListener("click",returnFromSettings);
 $("dashboard-start").addEventListener("click",()=>{
   state.lang=localStorage.getItem(LANGUAGE_PREF_KEY)||state.lang||"fr";
   $("language-select").value=state.lang;
