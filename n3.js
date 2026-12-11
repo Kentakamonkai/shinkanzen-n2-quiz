@@ -231,10 +231,12 @@
       try{await ensureCanonicalN3Consumer();}catch(error){console.warn("[KOToba-01 N3 canonical fallback]",error);}
       lastBlocks=Array.from(n3SelectedBlocks);
       const pool=data.questions.filter(q=>!q.reviewRequired&&(q.blocks||[q.block]).some(id=>n3SelectedBlocks.has(id)));
-      const canonicalPool=uniqueSessionQuestions(pool.map(q=>{try{return projectCanonicalN3Question(q);}catch(error){console.warn("[KOToba-01 N3 question fallback]",q.id,error);return {...q};}}));
-      if(canonicalPool.length<n3QuestionCount){$("n3-selection-hint").textContent=questionCountText(tr().tooFew);return;}
+      if(pool.length<n3QuestionCount){$("n3-selection-hint").textContent=questionCountText(tr().tooFew);return;}
+      const canonicalPool=pool.map(q=>{try{return projectCanonicalN3Question(q);}catch(error){console.warn("[KOToba-01 N3 question fallback]",q.id,error);return {...q};}});
       const balancedPool=canonicalPool.map(q=>{const copy={...q,_sourceSubject:"n3-grammar"};if(copy.source!=="new")return copy;const order=shuffle(copy.choices.map((_,i)=>i));return {...copy,choices:order.map(i=>copy.choices[i]),answer:order.indexOf(copy.answer)};});
-      const selectedPool=window.studyQuestionSelection?.selectQuestions(balancedPool,"n3-grammar",n3QuestionCount)||shuffle(balancedPool).slice(0,n3QuestionCount);
+      const selectedPool=typeof window.studyQuestionSelection?.selectQuestions==="function"
+        ?window.studyQuestionSelection.selectQuestions(balancedPool,"n3-grammar",n3QuestionCount)
+        :shuffle(uniqueSessionQuestions(balancedPool)).slice(0,n3QuestionCount);
       sessionQuestions=uniqueSessionQuestions(selectedPool);index=0;answers=[];selected=false;
       sessionId="n3-session-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);sessionStartedAt=new Date().toISOString();
       saveSession(false);renderQuestion();screen("n3-quiz");
