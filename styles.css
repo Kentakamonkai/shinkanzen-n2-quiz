@@ -4542,3 +4542,15 @@ body:not([data-theme="night"]) .game-card.arcade-smart small{color:#8dc4ff!impor
   .app-update-indicator{width:40px;height:40px;left:max(12px,env(safe-area-inset-left));bottom:max(76px,calc(env(safe-area-inset-bottom) + 64px))}
   .app-update-dialog{padding:20px}
 }
+
+
+/* Keep question actions compact so the question metadata stays aligned. */
+.question-meta-actions{display:flex;flex:0 0 auto;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:nowrap;margin-left:auto}
+.question-meta-actions .question-list-add-btn,.question-meta-actions .question-report-btn{position:relative;display:inline-grid;place-items:center;flex:0 0 34px;width:34px;height:34px;min-height:34px;padding:0;border:1px solid var(--line,#d9dfeb);border-radius:10px;font-size:0;line-height:1;white-space:nowrap}
+.question-meta-actions .question-list-add-btn::before,.question-meta-actions .question-report-btn::before{font-size:16px;line-height:1}
+.question-meta-actions .question-list-add-btn::before{content:"＋"}
+.question-meta-actions .question-report-btn::before{content:"⚑"}
+.question-meta-actions .question-list-add-btn{border-color:rgba(76,132,225,.35);background:rgba(45,105,210,.08);color:var(--blue,#3978d4)}
+.question-meta-actions .question-report-btn{color:var(--muted,#68748a)}
+.question-meta-actions .question-list-add-btn:hover,.question-meta-actions .question-report-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(20,35,58,.1)}
+.question-meta-actions .question-list-add-btn:focus-visible,.question-meta-actions .question-report-btn:focus-visible{outline:3px solid rgba(76,132,225,.38);outline-offset:2px}
