@@ -59,7 +59,7 @@ window.N3_MANUAL_PROMPT_TRANSLATIONS_FR = {
   "n3-manual-056": "À cause du quinzième typhon, ( ).",
   "n3-manual-057": "Grâce à une technologie avancée, il est devenu possible d’effectuer des contrôles de santé détaillés.",
   "n3-manual-058": "Une petite inattention peut parfois provoquer un grave problème.",
-  "n3-manual-059": "Comme les accidents de vélo ont augmenté, ( ).",
+  "n3-manual-059": "À la suite de l’augmentation des accidents de vélo, la police a renforcé les contrôles.",
   "n3-manual-060": "À cause de mon petit frère, ( ).",
   "n3-manual-061": "Grâce à ce médicament, ( ) j’ai pu guérir la maladie.",
   "n3-manual-062": "Maintenant que j’ai enfin obtenu mon permis de conduire, la prochaine étape est ( ).",
