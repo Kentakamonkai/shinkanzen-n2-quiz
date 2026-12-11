@@ -41062,7 +41062,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "( ) Tant que je m’en souviens, mieux vaut noter ce que j’ai entendu.",
+        "prompt": "Avant d’oublier, mieux vaut noter ce que j’ai entendu.",
         "explanation": "忘れないうちに signifie « avant d’oublier ». La phrase conseille de noter immédiatement ce que l’on vient d’entendre, tant que l’information est encore en mémoire."
       },
       "en": {
@@ -41192,7 +41192,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "J’ai été distrait par autre chose ( ) et le temps de manger a fini par passer.",
+        "prompt": "Pendant que j’étais distrait par autre chose, le temps de manger a fini par passer.",
         "explanation": "Dans 気を取られる, l’attention est détournée par autre chose. 取られているうちに décrit la période pendant laquelle on est distrait ; avant de s’en rendre compte, le temps disponible pour manger est passé."
       },
       "en": {
@@ -41322,7 +41322,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Pendant que je ( ) prenais un bain, le livreur semble être arrivé.",
+        "prompt": "Le livreur semble être arrivé pendant que je prenais un bain.",
         "explanation": "入っている間に présente le bain comme une activité en cours et 間に situe l’arrivée du livreur à l’intérieur de cette période. L’événement de livraison est ponctuel, d’où 間に plutôt que 間."
       },
       "en": {
@@ -41452,7 +41452,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Je suis resté chez un ami américain pendant ( ) les vacances d’été.",
+        "prompt": "Je suis resté chez un ami américain pendant les vacances d’été.",
         "explanation": "夏休みの間 désigne toute la durée des vacances d’été. 間 s’emploie ici pour indiquer qu’il est resté chez son ami pendant cette période, sans mettre l’accent sur un événement ponctuel."
       },
       "en": {
@@ -41582,7 +41582,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Si je ne ( ) à quatre heures, je n’arriverai pas à temps pour l’avion.",
+        "prompt": "Si je ne me lève pas à quatre heures, je n’arriverai pas à temps pour l’avion.",
         "explanation": "La phrase signifie « si je ne me lève pas à 4 heures, je n’arriverai pas à temps pour l’avion ». 起きなければ exprime la condition négative nécessaire ; 起きてからでなければ signifierait « pas avant m’être levé », ce qui ne convient pas à cette construction."
       },
       "en": {
@@ -42456,7 +42456,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "この虫は地方によって呼び方が( )そうだ。"
+      "prompt": "この虫は地方によって呼び方が( )そうだ。同じ虫でも、地域ごとに別々の名前で呼ばれている。"
     },
     "choices": [
       {
@@ -42492,7 +42492,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Il paraît que le nom de cet insecte varie ( ) selon les régions.",
+        "prompt": "Un même insecte porte des noms différents selon les régions.",
         "explanation": "によって indique ici que quelque chose varie selon un facteur. Le nom de cet insecte n’est pas le même dans toutes les régions : il diffère d’une région à l’autre."
       },
       "vi": {
@@ -42716,7 +42716,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "彼女はデートのたびに( )。"
+      "prompt": "彼女はデートのたびに( )。待ち合わせの時間を過ぎてから来るのだ。"
     },
     "choices": [
       {
@@ -42752,7 +42752,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "À chaque rendez-vous, elle ( ).",
+        "prompt": "À chaque rendez-vous, elle ( ). Elle arrive après l’heure convenue.",
         "explanation": "名詞のたびに signifie « chaque fois que… ». 遅れてくる décrit le comportement qui se répète à chaque rendez-vous : elle arrive en retard à chaque date."
       },
       "vi": {
@@ -42882,7 +42882,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Ce tableau n’est pas un original, mais quand on le regarde, il semble presque ( ) authentique.",
+        "prompt": "Ce tableau n’est pas un original, mais plus on le regarde, plus il semble authentique.",
         "explanation": "La construction 見れば見るほど signifie « plus on regarde, plus… ». Ici, plus on observe cette peinture, plus elle semble être une œuvre authentique, même si elle ne l’est pas."
       },
       "vi": {
@@ -43012,7 +43012,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Pour le sashimi, plus c’est ( ) frais, meilleur c’est.",
+        "prompt": "Pour le sashimi, plus il est frais, meilleur c’est.",
         "explanation": "La structure ～なら～ほど exprime une proportion : plus le sashimi est frais, meilleur il est. 新鮮なら reprend le même adjectif avant 新鮮なほど."
       },
       "vi": {
@@ -43142,7 +43142,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "M. Kan est doué pour chanter tout en ( ) jouant du piano.",
+        "prompt": "M. Kan sait bien chanter tout en jouant du piano.",
         "explanation": "ながら relie deux actions simultanées accomplies par le même sujet. Kān joue du piano tout en chantant ; たびに évoquerait des répétitions successives et ついでに une action secondaire."
       },
       "vi": {
@@ -43505,7 +43505,7 @@
       },
       {
         "id": "n3-manual-020:choice:02",
-        "text": "たびに"
+        "text": "ながら"
       },
       {
         "id": "n3-manual-020:choice:03",
@@ -43792,7 +43792,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Je ne peux rien répondre tant que je ne l’ai pas vu de mes propres yeux.",
+        "prompt": "Je ne peux rien répondre tant que je ne l’ai pas vérifié de mes propres yeux.",
         "explanation": "てからでないと exprime une étape indispensable avant la suite. Tant que la personne n’a pas vérifié elle-même de ses propres yeux, elle ne peut pas donner de réponse fiable."
       },
       "en": {
@@ -44312,7 +44312,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "À mesure que l’on avance sur le chemin de montagne, le paysage qui s’offre à nous s’élargit.",
+        "prompt": "Plus on monte le chemin de montagne, plus le paysage s’étend devant nous.",
         "explanation": "登れば登るほど est la structure corrélative « plus on monte, plus… ». À mesure que l’on gravit le chemin de montagne, le paysage visible s’élargit."
       },
       "en": {
@@ -44801,7 +44801,7 @@
     "choices": [
       {
         "id": "n3-manual-030:choice:01",
-        "text": "凍った"
+        "text": "凍らせた"
       },
       {
         "id": "n3-manual-030:choice:02",
@@ -45191,7 +45191,7 @@
     "choices": [
       {
         "id": "n3-manual-033:choice:01",
-        "text": "いい仕事がない"
+        "text": "いい仕事がなければ"
       },
       {
         "id": "n3-manual-033:choice:02",
@@ -45836,7 +45836,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "旧製品は長い間よく売れているのに対して、この新製品は( )。"
+      "prompt": "旧製品は長い間よく売れているのに対して、この新製品は発売後も( )。"
     },
     "choices": [
       {
@@ -45872,7 +45872,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "L’ancien produit se vend bien depuis longtemps, tandis que ce nouveau produit ( ).",
+        "prompt": "L’ancien produit se vend bien depuis longtemps, tandis que, même après son lancement, ce nouveau produit ( ).",
         "explanation": "に対して oppose les résultats de deux produits : l’ancien se vendait bien depuis longtemps, contrairement au nouveau qui n’a pas beaucoup de succès."
       },
       "en": {
@@ -46096,12 +46096,12 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "自動化は人の労働を減らしてくれる一方で、人の工夫する能力を( )。"
+      "prompt": "自動化は人の労働を減らしてくれる一方で、人の工夫する能力を( )。自分で考える機会が減るためだ。"
     },
     "choices": [
       {
         "id": "n3-manual-040:choice:01",
-        "text": "変えてくれる"
+        "text": "伸ばしてくれる"
       },
       {
         "id": "n3-manual-040:choice:02",
@@ -46132,7 +46132,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "L’automatisation réduit le travail humain, mais d’un autre côté, elle ( ) la capacité des gens à faire preuve d’ingéniosité.",
+        "prompt": "L’automatisation réduit le travail humain, mais d’un autre côté, elle ( ) la capacité des gens à faire preuve d’ingéniosité, car ils ont moins souvent l’occasion de réfléchir par eux-mêmes.",
         "explanation": "一方で introduit l’autre face d’une situation. L’automatisation réduit le travail humain, mais elle peut aussi diminuer la capacité des personnes à faire preuve d’initiative."
       },
       "en": {
@@ -46231,7 +46231,7 @@
     "choices": [
       {
         "id": "n3-manual-041:choice:01",
-        "text": "よく図書館に行く"
+        "text": "図書館で静かに過ごす"
       },
       {
         "id": "n3-manual-041:choice:02",
@@ -46239,7 +46239,7 @@
       },
       {
         "id": "n3-manual-041:choice:03",
-        "text": "本をたくさん買う"
+        "text": "本をたくさん読む"
       },
       {
         "id": "n3-manual-041:choice:04",
@@ -46365,11 +46365,11 @@
       },
       {
         "id": "n3-manual-042:choice:02",
-        "text": "暖かい"
+        "text": "涼しく"
       },
       {
         "id": "n3-manual-042:choice:03",
-        "text": "暑い"
+        "text": "涼しくて"
       },
       {
         "id": "n3-manual-042:choice:04",
@@ -46782,7 +46782,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Au lieu de ( ) le soir, j’étudie en me levant tôt le matin.",
+        "prompt": "Je me couche tôt le soir et, en contrepartie, je me lève tôt le matin pour étudier.",
         "explanation": "かわりに indique une action qui en remplace une autre. La personne se couche tôt le soir et compense en se levant tôt le matin pour étudier, plutôt que de faire ses études tard le soir."
       },
       "en": {
@@ -47791,7 +47791,7 @@
     "choices": [
       {
         "id": "n3-manual-053:choice:01",
-        "text": "というより"
+        "text": "の反面"
       },
       {
         "id": "n3-manual-053:choice:02",
@@ -47799,7 +47799,7 @@
       },
       {
         "id": "n3-manual-053:choice:03",
-        "text": "し"
+        "text": "ながら"
       },
       {
         "id": "n3-manual-053:choice:04",
@@ -47952,7 +47952,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Obtenir de l’argent par une méthode pareille me semble moins intelligent que malhonnête.",
+        "prompt": "Gagner de l’argent par une telle méthode me semble plus malhonnête qu’intelligent.",
         "explanation": "というより corrige la première caractérisation : cette façon de gagner de l’argent relève moins de l’intelligence que de la ruse, voire de la malhonnêteté."
       },
       "en": {
@@ -48046,7 +48046,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "パソコンがこわれてしまったために、( )。"
+      "prompt": "パソコンがこわれてしまったために、( )ので、会議で発表できなかった。"
     },
     "choices": [
       {
@@ -48082,7 +48082,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Comme mon ordinateur est tombé en panne, ( ).",
+        "prompt": "Comme l’ordinateur est tombé en panne, ( ), si bien que je n’ai pas pu faire ma présentation à la réunion.",
         "explanation": "ために exprime la cause d’un résultat. L’ordinateur est tombé en panne ; c’est pour cette raison que les documents n’ont pas pu être préparés."
       },
       "en": {
@@ -48176,7 +48176,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "台風15号によって( )。"
+      "prompt": "先月の台風15号によって、( )。"
     },
     "choices": [
       {
@@ -48212,7 +48212,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "À cause du quinzième typhon, ( ).",
+        "prompt": "À cause du typhon n° 15 du mois dernier, ( ).",
         "explanation": "によって indique ici la cause dans une phrase passive. Le typhon numéro 15 est l’agent de l’événement : le pont a été emporté par la tempête."
       },
       "en": {
@@ -48566,20 +48566,20 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "自転車の事故が増えたことから、( )。"
+      "prompt": "自転車の事故が増えたことから、警察は取り締まりを( )。"
     },
     "choices": [
       {
         "id": "n3-manual-059:choice:01",
-        "text": "気をつけよう"
+        "text": "強めた"
       },
       {
         "id": "n3-manual-059:choice:02",
-        "text": "自転車には乗りたくない"
+        "text": "気をつけよう"
       },
       {
         "id": "n3-manual-059:choice:03",
-        "text": "警察の取り締まりが厳しくなった"
+        "text": "自転車には乗りたくない"
       },
       {
         "id": "n3-manual-059:choice:04",
@@ -48587,7 +48587,7 @@
       }
     ],
     "answer": {
-      "choiceId": "n3-manual-059:choice:03"
+      "choiceId": "n3-manual-059:choice:01"
     },
     "status": "draft",
     "provenance": {
@@ -48602,7 +48602,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Comme les accidents de vélo ont augmenté, ( ).",
+        "prompt": "À la suite de l’augmentation des accidents de vélo, la police a renforcé les contrôles.",
         "explanation": "ことから présente un fait comme le point de départ d’une conclusion ou d’une mesure. L’augmentation des accidents de vélo a entraîné un renforcement des contrôles de police."
       },
       "en": {
@@ -49086,20 +49086,20 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "先生、すみません。かぜをひいて( )、今日は休ませてください。"
+      "prompt": "先生、すみません。かぜをひいてしまった( )、今日は休ませてください。"
     },
     "choices": [
       {
         "id": "n3-manual-063:choice:01",
-        "text": "しまったので"
+        "text": "ので"
       },
       {
         "id": "n3-manual-063:choice:02",
-        "text": "しまったんですから"
+        "text": "のに"
       },
       {
         "id": "n3-manual-063:choice:03",
-        "text": "しまって"
+        "text": "のが"
       },
       {
         "id": "n3-manual-063:choice:04",
@@ -49355,11 +49355,11 @@
       },
       {
         "id": "n3-manual-065:choice:02",
-        "text": "仕事を休んでもいいよ"
+        "text": "仕事が順調に進むだろう"
       },
       {
         "id": "n3-manual-065:choice:03",
-        "text": "あした仕事をしよう"
+        "text": "仕事が早く終わるだろう"
       },
       {
         "id": "n3-manual-065:choice:04",
@@ -49606,7 +49606,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "ハンドルさえ直せばこの自転車は( )だろう。"
+      "prompt": "ハンドルさえ直せばこの自転車は( )だろう。ほかの部分に問題はないからだ。"
     },
     "choices": [
       {
@@ -49642,7 +49642,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Si l’on répare seulement le guidon, ce vélo devrait ( ).",
+        "prompt": "Si l’on répare seulement le guidon, ce vélo devrait ( ). Les autres parties ne présentent aucun problème.",
         "explanation": "さえ～ば met en avant le strict minimum nécessaire : si l’on répare seulement le guidon, le vélo pourra encore servir."
       },
       "en": {
@@ -49741,7 +49741,7 @@
     "choices": [
       {
         "id": "n3-manual-068:choice:01",
-        "text": "よくない案でも"
+        "text": "いい案だったら"
       },
       {
         "id": "n3-manual-068:choice:02",
@@ -49749,7 +49749,7 @@
       },
       {
         "id": "n3-manual-068:choice:03",
-        "text": "案を考えなくても"
+        "text": "案がなかったら"
       },
       {
         "id": "n3-manual-068:choice:04",
@@ -49996,7 +49996,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "ああ、よかった。気がつくのが( )大事になったかもしれない。"
+      "prompt": "ああ、よかった。もしあのとき気がつくのが( )、大事になっていたかもしれない。"
     },
     "choices": [
       {
@@ -50032,7 +50032,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Ah, heureusement que je m’en suis rendu compte. Si je l’avais remarqué plus tard, cela aurait pu devenir grave.",
+        "prompt": "Ah, heureusement. Si je m’en étais rendu compte plus tard à ce moment-là, cela aurait pu devenir grave.",
         "explanation": "遅かったら pose une condition hypothétique au passé. Le locuteur vient de comprendre qu’une prise de conscience plus tardive aurait pu entraîner une situation grave."
       },
       "en": {
@@ -50391,7 +50391,7 @@
     "choices": [
       {
         "id": "n3-manual-073:choice:01",
-        "text": "疲れたせいで"
+        "text": "疲れたせいに"
       },
       {
         "id": "n3-manual-073:choice:02",
@@ -50552,7 +50552,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Êtes-vous prêt à faire n’importe quel travail, même ( ) ?",
+        "prompt": "Êtes-vous prêt à faire n’importe quel travail du moment que le salaire est élevé ?",
         "explanation": "さえ～ば exprime une condition minimale. La question demande si la personne accepterait n’importe quel travail à condition que le salaire soit suffisamment élevé."
       },
       "en": {
@@ -50781,7 +50781,7 @@
     "choices": [
       {
         "id": "n3-manual-076:choice:01",
-        "text": "ほめられたのだから"
+        "text": "ほめられたからといって"
       },
       {
         "id": "n3-manual-076:choice:02",
@@ -51171,11 +51171,11 @@
     "choices": [
       {
         "id": "n3-manual-079:choice:01",
-        "text": "参加すれば"
+        "text": "参加したのに"
       },
       {
         "id": "n3-manual-079:choice:02",
-        "text": "参加するため"
+        "text": "参加したところで"
       },
       {
         "id": "n3-manual-079:choice:03",
@@ -51296,20 +51296,20 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "そんなにほめ言葉を( )、かえって恥ずかしいです。"
+      "prompt": "そんなにほめ言葉を言われては、かえって恥ずかしくて( )。"
     },
     "choices": [
       {
         "id": "n3-manual-080:choice:01",
-        "text": "言われては"
+        "text": "困ります"
       },
       {
         "id": "n3-manual-080:choice:02",
-        "text": "言われたのだから"
+        "text": "うれしいです"
       },
       {
         "id": "n3-manual-080:choice:03",
-        "text": "言われさえすれば"
+        "text": "安心します"
       },
       {
         "id": "n3-manual-080:choice:04",
@@ -51332,7 +51332,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Recevoir autant de compliments est au contraire embarrassant.",
+        "prompt": "Recevoir autant de compliments me met au contraire mal à l’aise.",
         "explanation": "～ては présente une situation qui entraîne un résultat gênant ou négatif. Être autant complimenté met le locuteur mal à l’aise, au lieu de lui faire simplement plaisir."
       },
       "en": {
@@ -51592,7 +51592,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "D’après ce que j’ai entendu, le mot « zubon » vient du français.",
+        "prompt": "D’après les explications du professeur, le mot « zubon » vient du français.",
         "explanation": "では introduit la source de l’information : selon les explications du professeur, le mot ズボン vient du français. La proposition qui suit rapporte le contenu de cette explication."
       },
       "en": {
@@ -51951,11 +51951,11 @@
     "choices": [
       {
         "id": "n3-manual-085:choice:01",
-        "text": "と聞いている"
+        "text": "らしい"
       },
       {
         "id": "n3-manual-085:choice:02",
-        "text": "と言われている"
+        "text": "ようだ"
       },
       {
         "id": "n3-manual-085:choice:03",
@@ -52466,7 +52466,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "この地域の土地の値段は今後もあまり高く( )という。"
+      "prompt": "専門家の予測では、この地域の土地の値段は今後もあまり高く( )という。"
     },
     "choices": [
       {
@@ -52502,7 +52502,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "On dit que le prix des terrains dans cette région ne devrait pas beaucoup augmenter à l’avenir.",
+        "prompt": "Selon les prévisions des spécialistes, le prix des terrains dans cette région ne devrait pas beaucoup augmenter à l’avenir.",
         "explanation": "だろう exprime une prévision ou une supposition. という rapporte cette prévision : on dit que le prix des terrains dans la région ne devrait pas beaucoup augmenter à l’avenir."
       },
       "en": {
@@ -53125,7 +53125,7 @@
       },
       {
         "id": "n3-manual-094:choice:02",
-        "text": "いっしょにいることもある"
+        "text": "いつもけんかしている"
       },
       {
         "id": "n3-manual-094:choice:03",
@@ -53376,7 +53376,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "少し寒いことは寒いが、( )。"
+      "prompt": "少し寒いことは寒いが、( )。まだ我慢できるし、暖房をつけるほどではない。"
     },
     "choices": [
       {
@@ -53412,7 +53412,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Il fait un peu froid, certes, mais ( ).",
+        "prompt": "Il fait un peu froid, certes, mais ( ). On peut encore le supporter ; il ne fait pas assez froid pour allumer le chauffage.",
         "explanation": "ことは～が sert à reconnaître un fait avant d’ajouter une réserve. Il fait effectivement un peu froid, mais ce n’est pas au point d’avoir besoin de mettre le chauffage."
       },
       "en": {
@@ -53636,7 +53636,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "ねえ、この記事見て。きのうのスケート大会、青木選手が( )。"
+      "prompt": "きのうのスケート大会で青木選手が優勝した( )記事が新聞に載っていた。"
     },
     "choices": [
       {
@@ -53672,8 +53672,8 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Hé, regarde cet article. Lors de la compétition de patinage d’hier, le concurrent Aoki ( ).",
-        "explanation": "という rapporte ici le contenu de l’article dans un style plutôt écrit : l’article indique que le patineur Aoki a remporté la compétition. んだって serait plus conversationnel et とか plus vague."
+        "prompt": "Un article indiquant que le patineur Aoki avait remporté la compétition de patinage de la veille était paru dans le journal.",
+        "explanation": "という relie ici la proposition « 青木選手が優勝した » au nom 記事 : il s’agit d’« un article indiquant que le patineur Aoki a remporté la compétition ». Cette construction de modification nominale convient au contexte journalistique écrit. んだって et とか ne conviennent pas devant le nom 記事."
       },
       "en": {
         "status": "needs_review",
@@ -53766,7 +53766,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "石田さんの奥さんの話では、石田さんはあした退院する( )。"
+      "prompt": "石田さんの奥さんが医師から聞いた話では、石田さんはあした退院する( )。"
     },
     "choices": [
       {
@@ -53802,7 +53802,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "D’après l’épouse de M. Ishida, celui-ci devrait sortir de l’hôpital demain.",
+        "prompt": "D’après ce que l’épouse de M. Ishida a appris du médecin, M. Ishida sortira de l’hôpital demain.",
         "explanation": "とのことです rapporte poliment une information transmise par une personne précise, ici l’épouse de M. Ishida. Cette formule convient à une information indirecte reçue d’un tiers."
       },
       "en": {
@@ -53896,7 +53896,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "アンケートの結果から、ほとんどの人がこの商品に満足している( )。"
+      "prompt": "アンケートの回答を実際に数えてみると、ほとんどの人がこの商品に満足している( )。"
     },
     "choices": [
       {
@@ -53932,7 +53932,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "D’après les résultats du questionnaire, la plupart des gens semblent satisfaits de ce produit.",
+        "prompt": "En comptant directement les réponses au questionnaire, on constate que la plupart des personnes sont satisfaites de ce produit.",
         "explanation": "ことがわかる exprime une conclusion tirée d’éléments observés. Les résultats du questionnaire permettent de constater que presque tous les répondants sont satisfaits du produit."
       },
       "en": {
@@ -54062,7 +54062,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Professeur : « Le bus que vous prendrez demain ( ) à 8 heures devant la gare. Ne vous trompez ni d’endroit ni d’heure. »",
+        "prompt": "Professeur : « Le bus que vous prendrez demain partira de la place située devant la gare à 8 heures. Ne vous trompez ni d’endroit ni d’heure. »",
         "explanation": "出発します est une annonce directe et polie faite par l’enseignant aux personnes qui vont prendre le bus. Les autres choix rapporteraient une information entendue ou une rumeur, alors que le professeur communique ici l’horaire."
       },
       "en": {
@@ -54286,7 +54286,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "仕事がたくさんあるが、あしたまでに( )。でも、ミスが出ないか心配だ。"
+      "prompt": "仕事がたくさんあるが、あしたまでに( )。必要な作業時間は確保できている。でも、ミスが出ないか心配だ。"
     },
     "choices": [
       {
@@ -54299,7 +54299,7 @@
       },
       {
         "id": "n3-manual-103:choice:03",
-        "text": "できるとは限らない"
+        "text": "できると限らない"
       },
       {
         "id": "n3-manual-103:choice:04",
@@ -54322,7 +54322,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "J’ai beaucoup de travail, mais je devrais pouvoir tout terminer d’ici demain. Cependant, je crains de faire des erreurs.",
+        "prompt": "J’ai beaucoup de travail, mais je devrais pouvoir le terminer d’ici demain : j’ai suffisamment de temps pour cela. Cependant, je crains de faire des erreurs.",
         "explanation": "できることはできる reconnaît qu’une chose est effectivement possible, tout en laissant entendre une réserve. Le locuteur pense pouvoir terminer le travail pour le lendemain, mais il s’inquiète de la possibilité de faire des erreurs."
       },
       "en": {
@@ -54421,7 +54421,7 @@
     "choices": [
       {
         "id": "n3-manual-104:choice:01",
-        "text": "好きでないことは"
+        "text": "好きのわけでは"
       },
       {
         "id": "n3-manual-104:choice:02",
@@ -54546,12 +54546,12 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "練習すればだれでもピアノが上手に( )。"
+      "prompt": "練習すればだれでもピアノが上手になる( )。何年練習しても上達しない人もいるからだ。"
     },
     "choices": [
       {
         "id": "n3-manual-105:choice:01",
-        "text": "なるわけがない"
+        "text": "なるに決まっている"
       },
       {
         "id": "n3-manual-105:choice:02",
@@ -54582,7 +54582,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Avec de l’entraînement, n’importe qui peut devenir bon au piano.",
+        "prompt": "Même avec de l’entraînement, tout le monde ne devient pas forcément bon au piano : certaines personnes ne progressent pas, même après des années de pratique.",
         "explanation": "とは限らない signifie « ce n’est pas nécessairement le cas ». Même en s’entraînant, tout le monde ne devient pas forcément bon au piano."
       },
       "en": {
@@ -54712,7 +54712,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Même les professionnels n’y arrivent pas toujours ; alors, moi, je ne peux certainement pas ( ).",
+        "prompt": "Puisque même les professionnels n’y arrivent pas bien, moi, je ne peux certainement pas ( ).",
         "explanation": "わけがない exprime une négation très forte : si même un professionnel n’y arrive pas bien, le locuteur estime qu’il lui est impossible d’y parvenir."
       },
       "en": {
@@ -54842,7 +54842,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Akemi n’a pas pu avoir ( ) cette année. Il y a dix ans, elle était déjà au collège.",
+        "prompt": "Akemi ne peut pas avoir ( ) cette année. Il y a dix ans, elle était déjà au collège.",
         "explanation": "はずがない exprime une conclusion négative fondée sur un indice. Si Akemi était déjà au collège il y a dix ans, elle ne peut logiquement pas avoir vingt ans cette année."
       },
       "en": {

@@ -337,7 +337,7 @@ window.N3_MANUAL_QUESTIONS = [
       "2"
     ],
     "source": "manual",
-    "prompt": "この虫は地方によって呼び方が( )そうだ。",
+    "prompt": "この虫は地方によって呼び方が( )そうだ。同じ虫でも、地域ごとに別々の名前で呼ばれている。",
     "choices": [
       "違う",
       "同じだ",
@@ -397,7 +397,7 @@ window.N3_MANUAL_QUESTIONS = [
       "2"
     ],
     "source": "manual",
-    "prompt": "彼女はデートのたびに( )。",
+    "prompt": "彼女はデートのたびに( )。待ち合わせの時間を過ぎてから来るのだ。",
     "choices": [
       "元気がない",
       "遅れてくる",
@@ -582,7 +582,7 @@ window.N3_MANUAL_QUESTIONS = [
     "prompt": "先生の説明を聞いている( )だんだんわかってきた。",
     "choices": [
       "うちに",
-      "たびに",
+      "ながら",
       "ところを",
       "どれも適切ではない"
     ],
@@ -888,7 +888,7 @@ window.N3_MANUAL_QUESTIONS = [
     "source": "manual",
     "prompt": "きのうは本当に寒くて、体が( )くらいだった。",
     "choices": [
-      "凍った",
+      "凍らせた",
       "凍るかと思う",
       "凍るかどうか",
       "どれも適切ではない"
@@ -978,7 +978,7 @@ window.N3_MANUAL_QUESTIONS = [
     "source": "manual",
     "prompt": "( )くらいなら、今の生活レベルでがまんしよう。",
     "choices": [
-      "いい仕事がない",
+      "いい仕事がなければ",
       "仕事がほしい",
       "きつい仕事をする",
       "どれも適切ではない"
@@ -1126,7 +1126,7 @@ window.N3_MANUAL_QUESTIONS = [
       "4"
     ],
     "source": "manual",
-    "prompt": "旧製品は長い間よく売れているのに対して、この新製品は( )。",
+    "prompt": "旧製品は長い間よく売れているのに対して、この新製品は発売後も( )。",
     "choices": [
       "あした発売になる",
       "あまり人気がない",
@@ -1186,9 +1186,9 @@ window.N3_MANUAL_QUESTIONS = [
       "4"
     ],
     "source": "manual",
-    "prompt": "自動化は人の労働を減らしてくれる一方で、人の工夫する能力を( )。",
+    "prompt": "自動化は人の労働を減らしてくれる一方で、人の工夫する能力を( )。自分で考える機会が減るためだ。",
     "choices": [
-      "変えてくれる",
+      "伸ばしてくれる",
       "高くしてくれる",
       "低くしてしまう",
       "どれも適切ではない"
@@ -1218,9 +1218,9 @@ window.N3_MANUAL_QUESTIONS = [
     "source": "manual",
     "prompt": "山口君は( )一方で、静かに本を読むのも好きだと言う。",
     "choices": [
-      "よく図書館に行く",
+      "図書館で静かに過ごす",
       "サッカーに夢中になる",
-      "本をたくさん買う",
+      "本をたくさん読む",
       "どれも適切ではない"
     ],
     "answer": 1,
@@ -1249,8 +1249,8 @@ window.N3_MANUAL_QUESTIONS = [
     "prompt": "今日は急に気温が下がって、( )というより寒かった。",
     "choices": [
       "涼しい",
-      "暖かい",
-      "暑い",
+      "涼しく",
+      "涼しくて",
       "どれも適切ではない"
     ],
     "answer": 0,
@@ -1586,9 +1586,9 @@ window.N3_MANUAL_QUESTIONS = [
     "source": "manual",
     "prompt": "年を取ると覚える力は弱くなる( )、深く考えられるようになる。",
     "choices": [
-      "というより",
+      "の反面",
       "反面",
-      "し",
+      "ながら",
       "どれも適切ではない"
     ],
     "answer": 1,
@@ -1645,7 +1645,7 @@ window.N3_MANUAL_QUESTIONS = [
       "5"
     ],
     "source": "manual",
-    "prompt": "パソコンがこわれてしまったために、( )。",
+    "prompt": "パソコンがこわれてしまったために、( )ので、会議で発表できなかった。",
     "choices": [
       "新しいのを買おう",
       "資料が作れなかった",
@@ -1675,7 +1675,7 @@ window.N3_MANUAL_QUESTIONS = [
       "5"
     ],
     "source": "manual",
-    "prompt": "台風15号によって( )。",
+    "prompt": "先月の台風15号によって、( )。",
     "choices": [
       "橋が流された",
       "明日は大雨だろう",
@@ -1765,14 +1765,14 @@ window.N3_MANUAL_QUESTIONS = [
       "5"
     ],
     "source": "manual",
-    "prompt": "自転車の事故が増えたことから、( )。",
+    "prompt": "自転車の事故が増えたことから、警察は取り締まりを( )。",
     "choices": [
+      "強めた",
       "気をつけよう",
       "自転車には乗りたくない",
-      "警察の取り締まりが厳しくなった",
       "どれも適切ではない"
     ],
-    "answer": 2,
+    "answer": 0,
     "reviewRequired": false,
     "explanation": "ことから présente un fait comme le point de départ d’une conclusion ou d’une mesure. L’augmentation des accidents de vélo a entraîné un renforcement des contrôles de police.",
     "explanations": {
@@ -1885,11 +1885,11 @@ window.N3_MANUAL_QUESTIONS = [
       "5"
     ],
     "source": "manual",
-    "prompt": "先生、すみません。かぜをひいて( )、今日は休ませてください。",
+    "prompt": "先生、すみません。かぜをひいてしまった( )、今日は休ませてください。",
     "choices": [
-      "しまったので",
-      "しまったんですから",
-      "しまって",
+      "ので",
+      "のに",
+      "のが",
       "どれも適切ではない"
     ],
     "answer": 0,
@@ -1948,8 +1948,8 @@ window.N3_MANUAL_QUESTIONS = [
     "prompt": "体の調子が悪くては( )。",
     "choices": [
       "仕事が進まないだろう",
-      "仕事を休んでもいいよ",
-      "あした仕事をしよう",
+      "仕事が順調に進むだろう",
+      "仕事が早く終わるだろう",
       "どれも適切ではない"
     ],
     "answer": 0,
@@ -2005,7 +2005,7 @@ window.N3_MANUAL_QUESTIONS = [
       "6"
     ],
     "source": "manual",
-    "prompt": "ハンドルさえ直せばこの自転車は( )だろう。",
+    "prompt": "ハンドルさえ直せばこの自転車は( )だろう。ほかの部分に問題はないからだ。",
     "choices": [
       "もう使えない",
       "まだ使える",
@@ -2037,9 +2037,9 @@ window.N3_MANUAL_QUESTIONS = [
     "source": "manual",
     "prompt": "たとえどんなに( )、賛成する人が少なければ実行できない。",
     "choices": [
-      "よくない案でも",
+      "いい案だったら",
       "いい案でも",
-      "案を考えなくても",
+      "案がなかったら",
       "どれも適切ではない"
     ],
     "answer": 1,
@@ -2095,7 +2095,7 @@ window.N3_MANUAL_QUESTIONS = [
       "6"
     ],
     "source": "manual",
-    "prompt": "ああ、よかった。気がつくのが( )大事になったかもしれない。",
+    "prompt": "ああ、よかった。もしあのとき気がつくのが( )、大事になっていたかもしれない。",
     "choices": [
       "遅いと",
       "遅いなら",
@@ -2189,7 +2189,7 @@ window.N3_MANUAL_QUESTIONS = [
     "source": "manual",
     "prompt": "今日は( )、早く家に帰りたい。",
     "choices": [
-      "疲れたせいで",
+      "疲れたせいに",
       "疲れたのでは",
       "疲れたから",
       "どれも適切ではない"
@@ -2282,7 +2282,7 @@ window.N3_MANUAL_QUESTIONS = [
     "source": "manual",
     "prompt": "ひろしは絵を( )、デザインの仕事に興味を持ったようだ。",
     "choices": [
-      "ほめられたのだから",
+      "ほめられたからといって",
       "ほめられたことから",
       "ほめられさえすれば",
       "どれも適切ではない"
@@ -2375,8 +2375,8 @@ window.N3_MANUAL_QUESTIONS = [
     "source": "manual",
     "prompt": "ホームステイに( )、早く申し込みをしたほうがいいですよ。",
     "choices": [
-      "参加すれば",
-      "参加するため",
+      "参加したのに",
+      "参加したところで",
       "参加するなら",
       "どれも適切ではない"
     ],
@@ -2404,11 +2404,11 @@ window.N3_MANUAL_QUESTIONS = [
       "6"
     ],
     "source": "manual",
-    "prompt": "そんなにほめ言葉を( )、かえって恥ずかしいです。",
+    "prompt": "そんなにほめ言葉を言われては、かえって恥ずかしくて( )。",
     "choices": [
-      "言われては",
-      "言われたのだから",
-      "言われさえすれば",
+      "困ります",
+      "うれしいです",
+      "安心します",
       "どれも適切ではない"
     ],
     "answer": 0,
@@ -2557,8 +2557,8 @@ window.N3_MANUAL_QUESTIONS = [
     "source": "manual",
     "prompt": "今、テレビの天気予報で見たんだけど、あしたは全国的に雨だ( )よ。",
     "choices": [
-      "と聞いている",
-      "と言われている",
+      "らしい",
+      "ようだ",
       "そうだ",
       "どれも適切ではない"
     ],
@@ -2675,7 +2675,7 @@ window.N3_MANUAL_QUESTIONS = [
       "7"
     ],
     "source": "manual",
-    "prompt": "この地域の土地の値段は今後もあまり高く( )という。",
+    "prompt": "専門家の予測では、この地域の土地の値段は今後もあまり高く( )という。",
     "choices": [
       "なりません",
       "ならなかった",
@@ -2828,7 +2828,7 @@ window.N3_MANUAL_QUESTIONS = [
     "prompt": "わたしたち兄弟は仲がよくないことはないが、( )。",
     "choices": [
       "いつもいっしょにいる",
-      "いっしょにいることもある",
+      "いつもけんかしている",
       "いっしょにいることは少ない",
       "どれも適切ではない"
     ],
@@ -2885,7 +2885,7 @@ window.N3_MANUAL_QUESTIONS = [
       "8"
     ],
     "source": "manual",
-    "prompt": "少し寒いことは寒いが、( )。",
+    "prompt": "少し寒いことは寒いが、( )。まだ我慢できるし、暖房をつけるほどではない。",
     "choices": [
       "暖房は必要ない",
       "暖房を入れよう",
@@ -2946,7 +2946,7 @@ window.N3_MANUAL_QUESTIONS = [
       "8"
     ],
     "source": "manual",
-    "prompt": "ねえ、この記事見て。きのうのスケート大会、青木選手が( )。",
+    "prompt": "きのうのスケート大会で青木選手が優勝した( )記事が新聞に載っていた。",
     "choices": [
       "優勝したとか",
       "優勝したんだって",
@@ -2955,7 +2955,7 @@ window.N3_MANUAL_QUESTIONS = [
     ],
     "answer": 2,
     "reviewRequired": false,
-    "explanation": "という rapporte ici le contenu de l’article dans un style plutôt écrit : l’article indique que le patineur Aoki a remporté la compétition. んだって serait plus conversationnel et とか plus vague.",
+    "explanation": "という relie ici la proposition « 青木選手が優勝した » au nom 記事 : il s’agit d’« un article indiquant que le patineur Aoki a remporté la compétition ». Cette construction de modification nominale convient au contexte journalistique écrit. んだって et とか ne conviennent pas devant le nom 記事.",
     "explanations": {
       "en": "という以较书面的方式转述文章内容：青木选手赢得了滑冰比赛。",
       "vi": "という thuật lại nội dung bài báo theo văn phong viết: vận động viên Aoki đã vô địch giải trượt băng.",
@@ -2977,7 +2977,7 @@ window.N3_MANUAL_QUESTIONS = [
       "8"
     ],
     "source": "manual",
-    "prompt": "石田さんの奥さんの話では、石田さんはあした退院する( )。",
+    "prompt": "石田さんの奥さんが医師から聞いた話では、石田さんはあした退院する( )。",
     "choices": [
       "とのことです",
       "と言いました",
@@ -3008,7 +3008,7 @@ window.N3_MANUAL_QUESTIONS = [
       "8"
     ],
     "source": "manual",
-    "prompt": "アンケートの結果から、ほとんどの人がこの商品に満足している( )。",
+    "prompt": "アンケートの回答を実際に数えてみると、ほとんどの人がこの商品に満足している( )。",
     "choices": [
       "と言われている",
       "とのことだ",
@@ -3101,11 +3101,11 @@ window.N3_MANUAL_QUESTIONS = [
       "8"
     ],
     "source": "manual",
-    "prompt": "仕事がたくさんあるが、あしたまでに( )。でも、ミスが出ないか心配だ。",
+    "prompt": "仕事がたくさんあるが、あしたまでに( )。必要な作業時間は確保できている。でも、ミスが出ないか心配だ。",
     "choices": [
       "できることはできる",
       "できるはずがない",
-      "できるとは限らない",
+      "できると限らない",
       "どれも適切ではない"
     ],
     "answer": 0,
@@ -3134,7 +3134,7 @@ window.N3_MANUAL_QUESTIONS = [
     "source": "manual",
     "prompt": "わたしはよくこの店でパンを買うが、この店が特に( )ない。",
     "choices": [
-      "好きでないことは",
+      "好きのわけでは",
       "好きなわけでは",
       "好きとのことでは",
       "どれも適切ではない"
@@ -3163,9 +3163,9 @@ window.N3_MANUAL_QUESTIONS = [
       "8"
     ],
     "source": "manual",
-    "prompt": "練習すればだれでもピアノが上手に( )。",
+    "prompt": "練習すればだれでもピアノが上手になる( )。何年練習しても上達しない人もいるからだ。",
     "choices": [
-      "なるわけがない",
+      "なるに決まっている",
       "なるとは限らない",
       "ならないということだ",
       "どれも適切ではない"
