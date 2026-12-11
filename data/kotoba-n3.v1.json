@@ -48046,7 +48046,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "パソコンがこわれてしまったために、( )。"
+      "prompt": "パソコンがこわれてしまったために、( )ので、会議で発表できなかった。"
     },
     "choices": [
       {
@@ -49086,20 +49086,20 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "先生、すみません。かぜをひいて( )、今日は休ませてください。"
+      "prompt": "先生、すみません。かぜをひいてしまった( )、今日は休ませてください。"
     },
     "choices": [
       {
         "id": "n3-manual-063:choice:01",
-        "text": "しまったので"
+        "text": "ので"
       },
       {
         "id": "n3-manual-063:choice:02",
-        "text": "しまったんですから"
+        "text": "のに"
       },
       {
         "id": "n3-manual-063:choice:03",
-        "text": "しまって"
+        "text": "のが"
       },
       {
         "id": "n3-manual-063:choice:04",
@@ -49996,7 +49996,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "ああ、よかった。気がつくのが( )大事になったかもしれない。"
+      "prompt": "ああ、よかった。もしあのとき気がつくのが( )、大事になっていたかもしれない。"
     },
     "choices": [
       {
@@ -51171,11 +51171,11 @@
     "choices": [
       {
         "id": "n3-manual-079:choice:01",
-        "text": "参加すれば"
+        "text": "参加したのに"
       },
       {
         "id": "n3-manual-079:choice:02",
-        "text": "参加するため"
+        "text": "参加したところで"
       },
       {
         "id": "n3-manual-079:choice:03",
@@ -51951,11 +51951,11 @@
     "choices": [
       {
         "id": "n3-manual-085:choice:01",
-        "text": "と聞いている"
+        "text": "らしい"
       },
       {
         "id": "n3-manual-085:choice:02",
-        "text": "と言われている"
+        "text": "ようだ"
       },
       {
         "id": "n3-manual-085:choice:03",
@@ -53125,7 +53125,7 @@
       },
       {
         "id": "n3-manual-094:choice:02",
-        "text": "いっしょにいることもある"
+        "text": "いつもけんかしている"
       },
       {
         "id": "n3-manual-094:choice:03",
@@ -53376,7 +53376,7 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "少し寒いことは寒いが、( )。"
+      "prompt": "少し寒いことは寒いが、( )。まだ我慢できるし、暖房をつけるほどではない。"
     },
     "choices": [
       {
@@ -54546,12 +54546,12 @@
     "kind": "choice",
     "source": {
       "language": "ja",
-      "prompt": "練習すればだれでもピアノが上手に( )。"
+      "prompt": "練習すればだれでもピアノが上手になる( )。人によって上達の程度は違うからだ。"
     },
     "choices": [
       {
         "id": "n3-manual-105:choice:01",
-        "text": "なるわけがない"
+        "text": "なるに決まっている"
       },
       {
         "id": "n3-manual-105:choice:02",
