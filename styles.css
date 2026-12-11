@@ -468,8 +468,7 @@
 #screen-quiz .mascot-stage{animation:panda-greet 4.6s ease-in-out infinite}
 #screen-pause .pause-art img{animation:panda-float 4.2s ease-in-out infinite}
 #screen-subject.active:after,
-#screen-review.active:after,
-#screen-result.active:after{
+#screen-review.active:after{
   content:"";position:fixed;right:18px;bottom:12px;z-index:4;
   width:76px;height:76px;pointer-events:none;
   background:url("assets/panda-chibi.svg") center/contain no-repeat;
@@ -488,13 +487,13 @@
   .subject-icon{width:68px;height:68px;flex-basis:68px;border-radius:13px}
   .subject-icon b{font-size:24px}
   .subject-icon span{font-size:12px}
-  #screen-subject.active:after,#screen-review.active:after,#screen-result.active:after{
+  #screen-subject.active:after,#screen-review.active:after{
     right:8px;bottom:8px;width:56px;height:56px;opacity:.9
   }
 }
 @media(prefers-reduced-motion:reduce){
   #screen-quiz .mascot-stage,#screen-pause .pause-art img,
-  #screen-subject.active:after,#screen-review.active:after,#screen-result.active:after,
+  #screen-subject.active:after,#screen-review.active:after,
   .home-panda{animation:none!important}
 }
 
@@ -915,7 +914,7 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 #mascot-prank-button::before{content:none!important;display:none!important;background:none!important}
 #mascot-prank-button img{display:none!important}
 #floating-player-avatar{position:relative;z-index:2;display:grid;place-items:center;width:100%;height:100%;font-size:35px;line-height:1;background:transparent}
-.site-disclaimer{margin:10px auto 0;max-width:900px;text-align:center;color:#7b857f;font-size:11px;line-height:1.5;padding:0 14px}
+
 @media(max-width:700px){#screen-progress .progress-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#screen-progress .progress-kpis article{min-height:104px;padding:13px}#screen-progress .progress-kpis article>strong{font-size:26px}}
 
 /* Saved sessions: one chronological list plus a separate category summary */
@@ -1100,7 +1099,7 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .mode-stat-category>summary,.mode-stat-accordion>summary{position:relative;padding-right:34px}
 .mode-stat-category>summary::after,.mode-stat-accordion>summary::after{content:"⌄";position:absolute;right:14px;top:17px;font-size:17px;line-height:1;color:#7b8798;transition:transform .18s ease}
 .mode-stat-category[open]>summary::after,.mode-stat-accordion[open]>summary::after{transform:rotate(180deg)}
-.site-disclaimer{max-width:1040px;margin:26px auto 18px;padding:12px 16px;text-align:center;color:#7b8798;font-size:11px;line-height:1.5;border-top:1px solid #e7ebf0}
+
 
 /* Player dashboard, avatar containment and badge-pin stability */
 .player-summary-card{position:relative;isolation:isolate;gap:18px;padding:20px;border:1px solid #dce6f2;border-radius:23px;background:linear-gradient(125deg,#fff,#f7faff 58%,#edf4ff);box-shadow:0 14px 34px rgba(28,62,108,.09)}
@@ -1903,7 +1902,7 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .sessions-category-content .sessions-category-total{display:block;margin-top:12px;padding-top:10px;border-top:1px solid #edf1f6;color:#718096;font-size:10px}
 .dashboard-admin-entry{display:flex;justify-content:center;padding:8px 16px 0}
 .dashboard-admin-signature{margin:4px 0 22px;text-align:center;color:var(--muted,#8792a3);font-family:"Noto Serif JP",serif;font-size:10px;letter-spacing:.18em}
-#screen-dashboard .site-disclaimer{margin:22px auto 4px}
+
 @media(max-width:580px){.sessions-category-card>summary{padding:12px}.sessions-category-content{padding:10px}}
 
 

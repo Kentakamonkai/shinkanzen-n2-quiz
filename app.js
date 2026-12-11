@@ -1212,8 +1212,6 @@ function translateUi(){
   const names=LANGUAGE_NAMES_NATIVE;
   if(names)Array.from($("language-select").options).forEach(option=>{option.textContent=names[option.value]||option.textContent;});
   const languageSelect=$("language-select");if(languageSelect)languageSelect.setAttribute("aria-label",t("languageLabel"));
-  const disclaimer={fr:"Site amateur : des erreurs peuvent subsister.",en:"This is an amateur project; some errors may remain.",vi:"Đây là trang web do cá nhân thực hiện; có thể vẫn còn lỗi.", "zh-CN":"本网站为个人业余项目，内容可能存在错误。","zh-TW":"本網站為個人業餘專案，內容可能有誤。",ko:"이 사이트는 개인이 만든 비공식 사이트이며 오류가 있을 수 있습니다.",es:"Este es un sitio amateur; puede contener errores.",it:"Questo è un sito amatoriale; potrebbero esserci degli errori.",ne:"यो व्यक्तिगत रुचिमा बनाइएको साइट हो; यसमा त्रुटिहरू हुन सक्छन्।",my:"ဤဝဘ်ဆိုက်သည် ဝါသနာအရ ပြုလုပ်ထားခြင်းဖြစ်ပြီး အမှားများ ပါဝင်နိုင်သည်။",be:"Гэты сайт створаны аматарам, таму ў ім могуць быць памылкі."};
-  const disclaimerNode=$("site-disclaimer");if(disclaimerNode)disclaimerNode.textContent=disclaimer[state.lang]||disclaimer.fr;
   const homeButton=$("global-home-btn");if(homeButton)homeButton.setAttribute("aria-label",t("home"));
   const brandLink=document.querySelector(".brand");if(brandLink)brandLink.setAttribute("aria-label",t("home"));
   const homePanda=$("home-panda-image"),quizPanda=$("panda-image"),pausePanda=$("pause-panda-image");
@@ -2516,7 +2514,8 @@ function renderResult(result){
   $("score-progress-fill").style.width=(result.accuracy||0)+"%";
   $("result-continue").classList.toggle("hidden",!partial||state.subjectId==="n3-grammar");
   $("result-restart").classList.toggle("hidden",partial||state.subjectId==="n3-grammar");
-  $("chapter-stats").innerHTML=state.subjectId==="random-all"&&result.randomAllReport?renderRandomAllChapterStats(result.randomAllReport):(state.mode==="boss"?(result.subjects||[]).map(row=>{const percent=row.total?Math.round(row.correct/row.total*100):0;return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(row.label)+'</strong><span>'+row.correct+'/'+row.total+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div></div>';}).join(""):result.chapters.map(row=>{
+  const resultChapters=state.subjectId==="vocabulary"?result.chapters.filter(row=>row.total>0):result.chapters;
+  $("chapter-stats").innerHTML=state.subjectId==="random-all"&&result.randomAllReport?renderRandomAllChapterStats(result.randomAllReport):(state.mode==="boss"?(result.subjects||[]).map(row=>{const percent=row.total?Math.round(row.correct/row.total*100):0;return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(row.label)+'</strong><span>'+row.correct+'/'+row.total+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div></div>';}).join(""):resultChapters.map(row=>{
     const percent=row.answered?Math.round(row.correct/row.answered*100):0;
     const chapterName=state.subjectId==="n3-grammar"?(row.label||progressCopy().chapter+" "+row.ch):(state.subjectId==="kanji"?"ステップ "+(row.label||row.ch):(state.subjectId==="vocabulary"?progressCopy().week+" "+(row.label||row.ch):t("chapterShort")+" "+(row.label||row.ch)));return '<div class="chapter-row"><div class="chapter-row-head"><strong>'+escapeHtml(chapterName)+'</strong><span>'+row.correct+'/'+row.answered+' · '+percent+'%</span></div><div class="chapter-bar"><i style="width:'+percent+'%"></i></div><small>'+escapeHtml(t("chapterAnswered"))+' '+row.answered+'/'+row.total+'</small></div>';
   }).join(""));
