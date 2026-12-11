@@ -49,6 +49,12 @@ const cases = {
     choices: ["言われては", "言われたからといって", "言われさえすれば", "どれも適切ではない"],
     answer: 0
   },
+  "n3-manual-100": {
+    prompt: "アンケートの回答を実際に数えてみると、ほとんどの人がこの商品に満足している( )。",
+    choices: ["と言われている", "とのことだ", "ことがわかる", "どれも適切ではない"],
+    answer: 2,
+    french: "En comptant directement les réponses au questionnaire, on constate que la plupart des personnes sont satisfaites de ce produit."
+  },
   "n3-manual-103": {
     prompt: "仕事がたくさんあるが、あしたまでに( )。必要な作業時間は確保できている。でも、ミスが出ないか心配だ。",
     choices: ["できることはできる", "できるはずがない", "できるとは限らない", "どれも適切ではない"],
