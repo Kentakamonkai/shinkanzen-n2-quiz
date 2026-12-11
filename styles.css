@@ -4604,3 +4604,17 @@ body[data-theme="night"] .mobile-nav button:focus-visible{
 @media(prefers-reduced-motion:reduce){
   body[data-theme="night"] .mobile-nav button{transition:none}
 }
+
+
+/* Theme-betsu chapter selection: centered labels and a fully themed night-mode footer. */
+#screen-theme-betsu .theme-chapter-card { text-align: center; }
+#screen-theme-betsu .theme-chapter-card span { display: block; width: 100%; text-align: center; }
+body[data-theme="night"] #screen-theme-betsu #theme-session-controls .n2-selection-footer {
+  background: linear-gradient(150deg,#17263d,#111e32) !important;
+  border-color: #344a68 !important;
+  color: #edf3ff !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.18) !important;
+}
+body[data-theme="night"] #screen-theme-betsu #theme-session-controls .n2-selection-footer p {
+  color: #d5e1f4 !important;
+}
