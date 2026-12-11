@@ -41192,7 +41192,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "J’ai été distrait par autre chose ( ) et le temps de manger a fini par passer.",
+        "prompt": "Pendant que j’étais distrait par autre chose, le temps de manger a fini par passer.",
         "explanation": "Dans 気を取られる, l’attention est détournée par autre chose. 取られているうちに décrit la période pendant laquelle on est distrait ; avant de s’en rendre compte, le temps disponible pour manger est passé."
       },
       "en": {
@@ -41322,7 +41322,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Pendant que je ( ) prenais un bain, le livreur semble être arrivé.",
+        "prompt": "Le livreur semble être arrivé pendant que je prenais un bain.",
         "explanation": "入っている間に présente le bain comme une activité en cours et 間に situe l’arrivée du livreur à l’intérieur de cette période. L’événement de livraison est ponctuel, d’où 間に plutôt que 間."
       },
       "en": {
@@ -41452,7 +41452,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Je suis resté chez un ami américain pendant ( ) les vacances d’été.",
+        "prompt": "Je suis resté chez un ami américain pendant les vacances d’été.",
         "explanation": "夏休みの間 désigne toute la durée des vacances d’été. 間 s’emploie ici pour indiquer qu’il est resté chez son ami pendant cette période, sans mettre l’accent sur un événement ponctuel."
       },
       "en": {
@@ -41582,7 +41582,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Si je ne ( ) à quatre heures, je n’arriverai pas à temps pour l’avion.",
+        "prompt": "Si je ne me lève pas à quatre heures, je n’arriverai pas à temps pour l’avion.",
         "explanation": "La phrase signifie « si je ne me lève pas à 4 heures, je n’arriverai pas à temps pour l’avion ». 起きなければ exprime la condition négative nécessaire ; 起きてからでなければ signifierait « pas avant m’être levé », ce qui ne convient pas à cette construction."
       },
       "en": {
@@ -43012,7 +43012,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Pour le sashimi, plus c’est ( ) frais, meilleur c’est.",
+        "prompt": "Pour le sashimi, plus il est frais, meilleur c’est.",
         "explanation": "La structure ～なら～ほど exprime une proportion : plus le sashimi est frais, meilleur il est. 新鮮なら reprend le même adjectif avant 新鮮なほど."
       },
       "vi": {
@@ -43142,7 +43142,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "M. Kan est doué pour chanter tout en ( ) jouant du piano.",
+        "prompt": "M. Kan sait bien chanter tout en jouant du piano.",
         "explanation": "ながら relie deux actions simultanées accomplies par le même sujet. Kān joue du piano tout en chantant ; たびに évoquerait des répétitions successives et ついでに une action secondaire."
       },
       "vi": {

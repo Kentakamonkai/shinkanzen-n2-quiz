@@ -76,3 +76,39 @@ test("N3 manual 107 French prompt preserves the source meaning", () => {
   assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-107"], expected);
   assert.equal(canonical.find(question => question.id === "n3-manual-107").translations.fr.prompt, expected);
 });
+
+test("N3 manual 002 French prompt reads naturally and preserves the source meaning", () => {
+  const expected = "Pendant que j’étais distrait par autre chose, le temps de manger a fini par passer.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-002"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-002").translations.fr.prompt, expected);
+});
+
+test("N3 manual 003 French prompt reads naturally and preserves the source meaning", () => {
+  const expected = "Le livreur semble être arrivé pendant que je prenais un bain.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-003"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-003").translations.fr.prompt, expected);
+});
+
+test("N3 manual 004 French prompt reads naturally and preserves the source meaning", () => {
+  const expected = "Je suis resté chez un ami américain pendant les vacances d’été.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-004"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-004").translations.fr.prompt, expected);
+});
+
+test("N3 manual 005 French prompt reads naturally and preserves the source meaning", () => {
+  const expected = "Si je ne me lève pas à quatre heures, je n’arriverai pas à temps pour l’avion.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-005"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-005").translations.fr.prompt, expected);
+});
+
+test("N3 manual 016 French prompt reads naturally and preserves the source meaning", () => {
+  const expected = "Pour le sashimi, plus il est frais, meilleur c’est.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-016"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-016").translations.fr.prompt, expected);
+});
+
+test("N3 manual 017 French prompt reads naturally and preserves the source meaning", () => {
+  const expected = "M. Kan sait bien chanter tout en jouant du piano.";
+  assert.equal(context.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR["n3-manual-017"], expected);
+  assert.equal(canonical.find(question => question.id === "n3-manual-017").translations.fr.prompt, expected);
+});
