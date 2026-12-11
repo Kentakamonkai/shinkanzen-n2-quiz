@@ -47,7 +47,8 @@ const cases = {
   "n3-manual-080": {
     prompt: "そんなにほめ言葉を言われては、かえって恥ずかしくて( )。",
     choices: ["困ります", "うれしいです", "安心します", "どれも適切ではない"],
-    answer: 0
+    answer: 0,
+    french: "Recevoir autant de compliments me met au contraire mal à l’aise."
   },
   "n3-manual-100": {
     prompt: "アンケートの回答を実際に数えてみると、ほとんどの人がこの商品に満足している( )。",
@@ -95,6 +96,11 @@ const cases = {
   "n3-manual-076": {
     prompt: "ひろしは絵を( )、デザインの仕事に興味を持ったようだ。",
     choices: ["ほめられたからといって", "ほめられたことから", "ほめられさえすれば", "どれも適切ではない"],
+    answer: 1
+  },
+  "n3-manual-053": {
+    prompt: "年を取ると覚える力は弱くなる( )、深く考えられるようになる。",
+    choices: ["の反面", "反面", "ながら", "どれも適切ではない"],
     answer: 1
   },
   "n3-manual-056": {
