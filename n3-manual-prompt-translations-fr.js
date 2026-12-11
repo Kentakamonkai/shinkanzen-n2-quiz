@@ -98,7 +98,7 @@ window.N3_MANUAL_PROMPT_TRANSLATIONS_FR = {
   "n3-manual-095": "L’adresse de M. Yamada est bien celle qui est écrite ici, mais elle date de dix ans.",
   "n3-manual-096": "Il fait un peu froid, certes, mais ( ).",
   "n3-manual-097": "Je regarde bien la télévision, mais seulement les émissions d’actualités.",
-  "n3-manual-098": "Hé, regarde cet article. Lors de la compétition de patinage d’hier, le concurrent Aoki ( ).",
+  "n3-manual-098": "Un article indiquant que le patineur Aoki avait remporté la compétition de patinage de la veille était paru dans le journal.",
   "n3-manual-099": "D’après l’épouse de M. Ishida, celui-ci devrait sortir de l’hôpital demain.",
   "n3-manual-100": "D’après les résultats du questionnaire, la plupart des gens semblent satisfaits de ce produit.",
   "n3-manual-101": "Professeur : « Le bus que vous prendrez demain ( ) à 8 heures devant la gare. Ne vous trompez ni d’endroit ni d’heure. »",
