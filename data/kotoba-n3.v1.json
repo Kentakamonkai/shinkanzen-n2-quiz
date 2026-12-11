@@ -42492,7 +42492,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Il paraît que le nom de cet insecte varie ( ) selon les régions.",
+        "prompt": "Un même insecte porte des noms différents selon les régions.",
         "explanation": "によって indique ici que quelque chose varie selon un facteur. Le nom de cet insecte n’est pas le même dans toutes les régions : il diffère d’une région à l’autre."
       },
       "vi": {
@@ -42752,7 +42752,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "À chaque rendez-vous, elle ( ).",
+        "prompt": "À chaque rendez-vous, elle ( ). Elle arrive après l’heure convenue.",
         "explanation": "名詞のたびに signifie « chaque fois que… ». 遅れてくる décrit le comportement qui se répète à chaque rendez-vous : elle arrive en retard à chaque date."
       },
       "vi": {
@@ -45872,7 +45872,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "L’ancien produit se vend bien depuis longtemps, tandis que ce nouveau produit ( ).",
+        "prompt": "L’ancien produit se vend bien depuis longtemps, tandis que, même après son lancement, ce nouveau produit ( ).",
         "explanation": "に対して oppose les résultats de deux produits : l’ancien se vendait bien depuis longtemps, contrairement au nouveau qui n’a pas beaucoup de succès."
       },
       "en": {
@@ -46132,7 +46132,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "L’automatisation réduit le travail humain, mais d’un autre côté, elle ( ) la capacité des gens à faire preuve d’ingéniosité.",
+        "prompt": "L’automatisation réduit le travail humain, mais d’un autre côté, elle ( ) la capacité des gens à faire preuve d’ingéniosité, car ils ont moins souvent l’occasion de réfléchir par eux-mêmes.",
         "explanation": "一方で introduit l’autre face d’une situation. L’automatisation réduit le travail humain, mais elle peut aussi diminuer la capacité des personnes à faire preuve d’initiative."
       },
       "en": {
@@ -48082,7 +48082,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Comme mon ordinateur est tombé en panne, ( ).",
+        "prompt": "Comme l’ordinateur est tombé en panne, ( ), si bien que je n’ai pas pu faire ma présentation à la réunion.",
         "explanation": "ために exprime la cause d’un résultat. L’ordinateur est tombé en panne ; c’est pour cette raison que les documents n’ont pas pu être préparés."
       },
       "en": {
@@ -48212,7 +48212,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "À cause du quinzième typhon, ( ).",
+        "prompt": "À cause du quinzième typhon du mois dernier, ( ).",
         "explanation": "によって indique ici la cause dans une phrase passive. Le typhon numéro 15 est l’agent de l’événement : le pont a été emporté par la tempête."
       },
       "en": {
@@ -48602,7 +48602,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Comme les accidents de vélo ont augmenté, ( ).",
+        "prompt": "À la suite de l’augmentation des accidents de vélo, la police a renforcé les contrôles.",
         "explanation": "ことから présente un fait comme le point de départ d’une conclusion ou d’une mesure. L’augmentation des accidents de vélo a entraîné un renforcement des contrôles de police."
       },
       "en": {
@@ -49642,7 +49642,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Si l’on répare seulement le guidon, ce vélo devrait ( ).",
+        "prompt": "Si l’on répare seulement le guidon, ce vélo devrait ( ). Les autres parties ne présentent aucun problème.",
         "explanation": "さえ～ば met en avant le strict minimum nécessaire : si l’on répare seulement le guidon, le vélo pourra encore servir."
       },
       "en": {
@@ -50032,7 +50032,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Ah, heureusement que je m’en suis rendu compte. Si je l’avais remarqué plus tard, cela aurait pu devenir grave.",
+        "prompt": "Ah, heureusement. Si je m’en étais rendu compte plus tard à ce moment-là, cela aurait pu devenir grave.",
         "explanation": "遅かったら pose une condition hypothétique au passé. Le locuteur vient de comprendre qu’une prise de conscience plus tardive aurait pu entraîner une situation grave."
       },
       "en": {
@@ -52502,7 +52502,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "On dit que le prix des terrains dans cette région ne devrait pas beaucoup augmenter à l’avenir.",
+        "prompt": "Selon les prévisions des spécialistes, le prix des terrains dans cette région ne devrait pas beaucoup augmenter à l’avenir.",
         "explanation": "だろう exprime une prévision ou une supposition. という rapporte cette prévision : on dit que le prix des terrains dans la région ne devrait pas beaucoup augmenter à l’avenir."
       },
       "en": {
@@ -53412,7 +53412,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Il fait un peu froid, certes, mais ( ).",
+        "prompt": "Il fait un peu froid, certes, mais ( ). On peut encore le supporter ; il ne fait pas assez froid pour allumer le chauffage.",
         "explanation": "ことは～が sert à reconnaître un fait avant d’ajouter une réserve. Il fait effectivement un peu froid, mais ce n’est pas au point d’avoir besoin de mettre le chauffage."
       },
       "en": {
@@ -53802,7 +53802,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "D’après l’épouse de M. Ishida, celui-ci devrait sortir de l’hôpital demain.",
+        "prompt": "D’après ce que l’épouse de M. Ishida a appris du médecin, M. Ishida sortira de l’hôpital demain.",
         "explanation": "とのことです rapporte poliment une information transmise par une personne précise, ici l’épouse de M. Ishida. Cette formule convient à une information indirecte reçue d’un tiers."
       },
       "en": {
@@ -53932,7 +53932,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "D’après les résultats du questionnaire, la plupart des gens semblent satisfaits de ce produit.",
+        "prompt": "En comptant directement les réponses au questionnaire, on constate que la plupart des personnes sont satisfaites de ce produit.",
         "explanation": "ことがわかる exprime une conclusion tirée d’éléments observés. Les résultats du questionnaire permettent de constater que presque tous les répondants sont satisfaits du produit."
       },
       "en": {
@@ -54322,7 +54322,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "J’ai beaucoup de travail, mais je devrais pouvoir tout terminer d’ici demain. Cependant, je crains de faire des erreurs.",
+        "prompt": "J’ai beaucoup de travail, mais je devrais pouvoir le terminer d’ici demain : j’ai suffisamment de temps pour cela. Cependant, je crains de faire des erreurs.",
         "explanation": "できることはできる reconnaît qu’une chose est effectivement possible, tout en laissant entendre une réserve. Le locuteur pense pouvoir terminer le travail pour le lendemain, mais il s’inquiète de la possibilité de faire des erreurs."
       },
       "en": {
@@ -54582,7 +54582,7 @@
           "source": "n3-manual-data.js",
           "notes": "Imported from promptTranslations without linguistic verification; review against the Japanese source before publication."
         },
-        "prompt": "Avec de l’entraînement, n’importe qui peut devenir bon au piano.",
+        "prompt": "Même avec de l’entraînement, tout le monde ne devient pas forcément bon au piano : certaines personnes ne progressent pas, même après des années de pratique.",
         "explanation": "とは限らない signifie « ce n’est pas nécessairement le cas ». Même en s’entraînant, tout le monde ne devient pas forcément bon au piano."
       },
       "en": {
