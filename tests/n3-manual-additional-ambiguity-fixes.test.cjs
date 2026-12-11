@@ -14,6 +14,21 @@ vm.runInNewContext(fs.readFileSync(path.join(root, "n3-manual-prompt-translation
 const canonical = JSON.parse(fs.readFileSync(path.join(root, "data", "kotoba-n3.v1.json"), "utf8"));
 
 const cases = {
+  "n3-manual-012": {
+    prompt: "この虫は地方によって呼び方が( )そうだ。同じ虫でも、地域ごとに別々の名前で呼ばれている。",
+    choices: ["違う", "同じだ", "似ている", "どれも適切ではない"],
+    answer: 0
+  },
+  "n3-manual-014": {
+    prompt: "彼女はデートのたびに( )。待ち合わせの時間を過ぎてから来るのだ。",
+    choices: ["元気がない", "遅れてくる", "忙しそうだ", "どれも適切ではない"],
+    answer: 1
+  },
+  "n3-manual-038": {
+    prompt: "旧製品は長い間よく売れているのに対して、この新製品は発売後も( )。",
+    choices: ["あした発売になる", "あまり人気がない", "すぐに売り切れた", "どれも適切ではない"],
+    answer: 1
+  },
   "n3-manual-041": {
     prompt: "山口君は( )一方で、静かに本を読むのも好きだと言う。",
     choices: ["図書館で静かに過ごす", "サッカーに夢中になる", "本をたくさん読む", "どれも適切ではない"],
