@@ -137,8 +137,12 @@
   const syncedAnswers=new Set(),syncedSessions=new Set();
   const shuffle=items=>{const copy=items.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;};
   function questionSessionKey(question){
-    const prompt=String(question?.prompt||question?.question||"").normalize("NFKC").replace(/\s+/g,"").trim();
-    return prompt||String(question?.id||"");
+    const normalize=value=>String(value??"").normalize("NFKC").replace(/\s+/g,"").trim();
+    const prompt=normalize(question?.prompt||question?.question);
+    if(!prompt)return String(question?.id||"");
+    const choices=Array.isArray(question?.choices)?question.choices.map(normalize).sort().join("|"):"";
+    const answer=Number.isInteger(question?.answer)?normalize(question.choices?.[question.answer]):normalize(question?.answer);
+    return [prompt,answer,choices].join("::");
   }
   function uniqueSessionEntries(questions,answerEntries){
     const seen=new Set(),entries=[];
