@@ -1,0 +1,62 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.join(__dirname, "..");
+const legacyContext = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(root, "n3-manual-data.js"), "utf8"), legacyContext);
+const frenchContext = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(root, "n3-manual-prompt-translations-fr.js"), "utf8"), frenchContext);
+const canonical = JSON.parse(fs.readFileSync(path.join(root, "data", "kotoba-n3.v1.json"), "utf8"));
+
+const cases = {
+  "n3-manual-041": {
+    prompt: "山口君は( )一方で、静かに本を読むのも好きだと言う。",
+    choices: ["図書館で静かに過ごす", "サッカーに夢中になる", "本をたくさん読む", "どれも適切ではない"],
+    answer: 1
+  },
+  "n3-manual-042": {
+    prompt: "今日は急に気温が下がって、( )というより寒かった。",
+    choices: ["涼しい", "涼しさ", "涼しくて", "どれも適切ではない"],
+    answer: 0
+  },
+  "n3-manual-059": {
+    prompt: "自転車の事故が増えたことから、警察は取り締まりを( )。",
+    choices: ["強めた", "気をつけよう", "自転車には乗りたくない", "どれも適切ではない"],
+    answer: 0,
+    french: "À la suite de l’augmentation des accidents de vélo, la police a renforcé les contrôles."
+  },
+  "n3-manual-065": {
+    prompt: "体の調子が悪くては( )。",
+    choices: ["仕事が進まないだろう", "仕事が順調に進むだろう", "仕事が早く終わるだろう", "どれも適切ではない"],
+    answer: 0
+  },
+  "n3-manual-068": {
+    prompt: "たとえどんなに( )、賛成する人が少なければ実行できない。",
+    choices: ["いい案だったら", "いい案でも", "案がなかったら", "どれも適切ではない"],
+    answer: 1
+  }
+};
+
+test("N3 manual additional ambiguity fixes stay synchronized across legacy and canonical sources", () => {
+  for (const [id, expected] of Object.entries(cases)) {
+    const legacy = legacyContext.window.N3_MANUAL_QUESTIONS.find(question => question.id === id);
+    const canonicalQuestion = canonical.find(question => question.id === id);
+    assert.ok(legacy, id + " legacy question exists");
+    assert.ok(canonicalQuestion, id + " canonical question exists");
+    assert.equal(legacy.prompt, expected.prompt, id + " legacy prompt");
+    assert.equal(canonicalQuestion.source.prompt, expected.prompt, id + " canonical prompt");
+    assert.deepEqual(Array.from(legacy.choices), expected.choices, id + " legacy choices");
+    assert.deepEqual(canonicalQuestion.choices.map(choice => choice.text), expected.choices, id + " canonical choices");
+    assert.equal(legacy.answer, expected.answer, id + " legacy answer");
+    assert.equal(canonicalQuestion.answer.choiceId, id + ":choice:0" + (expected.answer + 1), id + " canonical answer");
+    if (expected.french) {
+      assert.equal(frenchContext.window.N3_MANUAL_PROMPT_TRANSLATIONS_FR[id], expected.french, id + " French prompt");
+      assert.equal(canonicalQuestion.translations.fr.prompt, expected.french, id + " canonical French prompt");
+    }
+  }
+});
