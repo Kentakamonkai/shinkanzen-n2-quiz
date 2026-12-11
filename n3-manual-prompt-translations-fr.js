@@ -80,7 +80,7 @@ window.N3_MANUAL_PROMPT_TRANSLATIONS_FR = {
   "n3-manual-077": "La production d’électricité à partir de l’énergie solaire thermique est possible 24 heures sur 24.",
   "n3-manual-078": "J’économise actuellement de l’argent pour ( ) une moto.",
   "n3-manual-079": "Si vous souhaitez faire un séjour chez l’habitant, mieux vaut vous inscrire rapidement.",
-  "n3-manual-080": "Recevoir autant de compliments est au contraire embarrassant.",
+  "n3-manual-080": "Recevoir autant de compliments me met au contraire mal à l’aise.",
   "n3-manual-081": "Même si l’on achète de très beaux vêtements, cela ne sert à rien si l’on n’a pas l’occasion de les porter.",
   "n3-manual-082": "D’après ce que j’ai entendu, le mot « zubon » vient du français.",
   "n3-manual-083": "Selon le journal de ce matin, un nouveau médicament antidouleur va être mis en vente.",
