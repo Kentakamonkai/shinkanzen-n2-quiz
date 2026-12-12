@@ -35,8 +35,8 @@
     my: 'ဇာတ်ကောင်ပရိုဖိုင်ကို ဖွင့်ပါ',
     be: 'Адкрыць профіль персанажа'
   };
-  const languageSelect = document.getElementById('language-select') || document.getElementById('settings-language-select');
-  const profileLabel = () => profileLabels[languageSelect?.value] || profileLabels.fr;
+  let currentLanguage = document.getElementById('language-select')?.value || document.getElementById('settings-language-select')?.value || 'fr';
+  const profileLabel = () => profileLabels[currentLanguage] || profileLabels.fr;
   const updateProfileLabels = () => {
     const label = profileLabel();
     [document.getElementById('dashboard-avatar'), document.getElementById('dashboard-honorary-title')].forEach(element => {
@@ -78,6 +78,9 @@
     });
   }
   ['language-select', 'settings-language-select'].forEach(id => {
-    document.getElementById(id)?.addEventListener('change', updateProfileLabels);
+    document.getElementById(id)?.addEventListener('change', event => {
+      currentLanguage = event.target.value || currentLanguage;
+      updateProfileLabels();
+    });
   });
 })();
