@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v55";
+const CACHE_NAME = "akamonkai-study-pwa-v57";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -85,6 +85,7 @@ const APP_SHELL = [
   "./assets/app-icon.svg",
   "./assets/icons/stats-chart.svg",
   "./assets/icons/sessions-cassette.svg",
+  "./assets/icons/sessions-folder-play.svg",
   "./assets/icons/mistakes-target.svg",
   "./assets/icons/nav-home.svg",
   "./assets/icons/nav-profile.svg"
