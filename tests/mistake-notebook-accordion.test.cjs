@@ -61,7 +61,7 @@ test("app asset version and offline cache are refreshed", () => {
 test("saved sessions use the file-play icon and bottom navigation keeps grayscale detail", () => {
   assert.ok(html.includes('id="dashboard-sessions-btn"'));
   assert.ok(html.includes('data-screen="sessions"'));
-  assert.equal((html.match(/assets\\/icons\\/sessions-file\\.svg/g) || []).length, 2);
+  assert.equal(html.split("assets/icons/sessions-file.svg").length - 1, 2);
   assert.ok(css.includes("filter:grayscale(1) brightness(.9) contrast(.95)"));
   assert.ok(worker.includes('"./assets/icons/sessions-file.svg"'));
 });
