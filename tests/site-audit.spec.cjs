@@ -1514,7 +1514,7 @@ test("first-time player creation selects an avatar and persists the profile", as
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
   await expect(page.locator("#dashboard-avatar")).toBeVisible();
-  await expect(page.locator("#dashboard-avatar")).toHaveAttribute("aria-label", "Animer l’avatar du joueur");
+  await expect(page.locator("#dashboard-avatar")).toHaveAttribute("aria-label", "Ouvrir la fiche personnage");
 });
 
 test("dashboard avatar opens the character profile and remains keyboard accessible", async ({ page }) => {
