@@ -4698,3 +4698,10 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
  .mistake-notebook-error .mistake-notebook-answers{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.mistake-notebook-accordion,.mistake-notebook-chevron{animation:none;transition:none}}
+
+/* Repeat-question explanation and permanent exclusion */
+.question-repeat-note{margin:0 0 14px;padding:10px 12px;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--panel,#fff)}
+.question-repeat-link{border:0;background:transparent;color:var(--muted,#666);font:inherit;font-size:.86rem;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+.question-repeat-actions{padding-top:8px}
+.question-repeat-actions button{font-size:.82rem}
+#repeat-question-reason .dialog-card{max-width:440px}
