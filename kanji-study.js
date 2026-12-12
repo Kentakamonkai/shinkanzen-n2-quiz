@@ -176,6 +176,7 @@
  function init(){
   if(!$("dashboard-kanji"))return;
   $("dashboard-kanji").onclick=async()=>{await ensureCanonicalRows();selected.clear();home();view("home");screen("kanji-study")};
+  $("kanji-tests-back")?.addEventListener("click",()=>screen("tests"));
   $("kanji-start-selected").onclick=()=>{const items=rows().filter(x=>record(x).stage!=="mastered"&&Array.from(selected).some(i=>range(i).some(y=>key(y)===key(x))));if(items.length&&confirm(tr().ready(items.length)))begin(items,"selected")};
   $("kanji-start-errors").onclick=()=>begin(rows().filter(x=>record(x).mistakes>0&&record(x).stage!=="mastered"),"errors");
   $("kanji-open-mastered").onclick=()=>{mastered();view("mastered")};$("kanji-mastered-back").onclick=()=>view("home");
