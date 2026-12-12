@@ -5095,6 +5095,11 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 
 
 /* Supplied icon artwork: one crisp sprite shared by the dashboard shortcuts and bottom navigation. */
+.player-shortcut-icon{position:relative}
+.player-shortcut-icon img{opacity:0!important}
+.player-shortcut-icon .important-icon{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%)}
+
+/* Keep the legacy image hooks available to existing browser checks while rendering the supplied sprite. */
 .important-icon{
   display:block;
   width:25px;
