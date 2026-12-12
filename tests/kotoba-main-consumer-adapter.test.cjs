@@ -124,6 +124,6 @@ test("shared app starts lazy canonical loading and renders N2 from the explicit 
 
   assert.ok(html.indexOf("scripts/kotoba-canonical-browser-bootstrap.js") < html.indexOf("scripts/kotoba-main-consumer-adapter.js"));
   assert.ok(html.indexOf("app.js") < html.indexOf("scripts/kotoba-main-consumer-adapter.js"));
-  assert.match(worker, /akamonkai-study-pwa-v54/);
+  assert.match(worker, /akamonkai-study-pwa-v55/);
   assert.match(worker, /\.\/scripts\/kotoba-main-consumer-adapter\.js/);
 });
