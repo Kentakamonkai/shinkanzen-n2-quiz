@@ -1343,14 +1343,19 @@ test("admin design lab favorites persist and its back button restores the dashbo
   await page.locator("#admin-lab-open").click();
   await expect(page.locator("#admin-main-view")).toHaveClass(/hidden/);
   await expect(page.locator("#admin-lab-view")).not.toHaveClass(/hidden/);
-  await expect(page.locator(".admin-lab-categories button")).toHaveCount(0);
-  await expect(page.locator(".admin-lab-category")).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("#admin-player-card-experiments [data-favorite]")).toHaveCount(16);
+  await expect(page.locator(".admin-lab-categories button")).toHaveCount(2);
+  await expect(page.locator("[data-lab-category=\"player-card\"]")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-lab-category=\"homepage\"]")).toHaveAttribute("aria-pressed", "false");
   const favorite = page.locator("#admin-player-card-experiments [data-favorite]").first();
   const favoriteId = await favorite.getAttribute("data-favorite");
   await favorite.click();
   await expect(favorite).toHaveAttribute("aria-pressed", "true");
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("kimatsu-design-lab-favorites-v1") || "[]"))).toContain(favoriteId);
 
+  await page.locator("[data-lab-category=\"homepage\"]").click();
+  await expect(page.locator("#admin-homepage-experiments .home-lab-experiment")).toHaveCount(15);
+  await expect(page.locator("#admin-homepage-experiments .home-lab-primary-card")).toHaveCount(30);
   await page.locator("#admin-lab-back").click();
   await expect(page.locator("#admin-main-view")).not.toHaveClass(/hidden/);
   await page.locator("#admin-lab-open").click();
