@@ -3415,7 +3415,7 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     await expect(button.locator(".player-shortcut-icon svg")).toHaveAttribute("viewBox", "0 0 32 32");
     await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
     await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
-    await expect(button).toHaveAttribute("aria-label", /.+/);
+    await expect(button).toHaveAccessibleName(/.+/);
   }
   const secondaryLinks = [
     ["dashboard-profile-btn", "Ma fiche"],
