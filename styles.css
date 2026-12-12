@@ -5061,3 +5061,5 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   #screen-dashboard .player-card-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   #screen-dashboard .player-card-actions .profile-detail-btn{height:38px;min-height:38px}
 }
+
+#screen-dashboard .player-shortcut-icon img{display:block;width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
