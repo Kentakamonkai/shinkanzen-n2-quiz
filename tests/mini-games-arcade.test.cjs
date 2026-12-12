@@ -43,5 +43,5 @@ test("Arcade redesign has responsive metallic blue styling and a refreshed PWA c
   assert.match(css, /\.arcade-dialog-backdrop/);
   assert.match(css, /@media\(max-width:650px\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(worker, /akamonkai-study-pwa-v47/);
+  assert.match(worker, /akamonkai-study-pwa-v48/);
 });
