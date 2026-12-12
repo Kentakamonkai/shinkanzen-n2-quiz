@@ -3413,7 +3413,8 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     const button = page.locator("#" + id);
     await expect(button).toBeVisible();
     await expect(button.locator(".player-shortcut-icon img")).toBeVisible();
-    await expect(button.locator(".player-shortcut-icon img")).toHaveAttribute("src", /assets\/icons\/(stats-chart|sessions-cassette|mistakes-target)\.webp$/);
+    const expectedIcon = id === "dashboard-mistakes-btn" ? /assets\/icons\/mistakes-target\.svg$/ : id === "dashboard-progress-btn" ? /assets\/icons\/stats-chart\.webp$/ : /assets\/icons\/sessions-cassette\.webp$/;
+    await expect(button.locator(".player-shortcut-icon img")).toHaveAttribute("src", expectedIcon);
     await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
     await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
     await expect(button).toHaveAccessibleName(/.+/);

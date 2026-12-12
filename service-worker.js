@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v52";
+const CACHE_NAME = "akamonkai-study-pwa-v53";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -85,7 +85,7 @@ const APP_SHELL = [
   "./assets/app-icon.svg",
   "./assets/icons/stats-chart.webp",
   "./assets/icons/sessions-cassette.webp",
-  "./assets/icons/mistakes-target.webp"
+  "./assets/icons/mistakes-target.svg"
 ];
 function reportWorkerError(error, resource) {
   const payload = { type: "akamonkai-sw-error", errorName: error && error.name ? String(error.name) : "ServiceWorkerError", resource: String(resource || "service-worker.js").split("?")[0].slice(0, 120) };
