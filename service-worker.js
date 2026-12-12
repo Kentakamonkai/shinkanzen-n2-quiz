@@ -83,9 +83,9 @@ const APP_SHELL = [
   "./assets/panda-chibi-happy.svg",
   "./assets/panda-chibi-worried.svg",
   "./assets/app-icon.svg",
-  "./assets/icons/stats-chart.png",
-  "./assets/icons/sessions-cassette.png",
-  "./assets/icons/mistakes-target.png"
+  "./assets/icons/stats-chart.webp",
+  "./assets/icons/sessions-cassette.webp",
+  "./assets/icons/mistakes-target.webp"
 ];
 function reportWorkerError(error, resource) {
   const payload = { type: "akamonkai-sw-error", errorName: error && error.name ? String(error.name) : "ServiceWorkerError", resource: String(resource || "service-worker.js").split("?")[0].slice(0, 120) };
