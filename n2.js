@@ -40,6 +40,6 @@
  document.querySelectorAll("[data-n2-size]").forEach(button=>button.addEventListener("click",()=>setSize(button.dataset.n2Size)));
  $("n2-start-test")?.addEventListener("click",start);
  $("language-select")?.addEventListener("change",()=>{if($("screen-n2-world")?.classList.contains("active"))render();});
- $("n2-world-back")?.addEventListener("click",()=>{if(typeof screen==="function")screen("dashboard");});
+ $("n2-world-back")?.addEventListener("click",()=>{if(typeof screen==="function")screen("tests");});
  window.N2Study={open,render,toggleBlock,setSize,start};
 })();

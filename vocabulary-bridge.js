@@ -135,7 +135,7 @@
   document.getElementById("dashboard-vocabulary")?.addEventListener("click",()=>{
     window.ACTIVE_QUIZ_DATA=data;applyLabels();screen("vocabulary");
   });
-  document.getElementById("vocabulary-back")?.addEventListener("click",()=>screen("dashboard"));
+  document.getElementById("vocabulary-back")?.addEventListener("click",()=>screen("tests"));
   document.getElementById("language-select")?.addEventListener("change",applyLabels);
   document.getElementById("settings-language-select")?.addEventListener("change",applyLabels);
   applyLabels();

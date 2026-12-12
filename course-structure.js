@@ -30,9 +30,10 @@
         <span class="course-option-state" data-course-lock-label>🔒 コードで解錠</span>
       </button>
     </div>`;
-  dashboard.insertBefore(nav, dashboard.firstChild);
+  const playerCard = dashboard.querySelector(".player-summary-card");
+  if (playerCard) playerCard.append(nav); else dashboard.prepend(nav);
 
-  const existingSections = [...dashboard.children].filter(el => el !== nav);
+  const existingSections = [...dashboard.children].filter(el => el !== nav && el !== playerCard);
   const placeholder = document.createElement('section');
   placeholder.className = 'course-coming-soon hidden';
   placeholder.innerHTML = `
@@ -46,7 +47,7 @@
       <p class="course-coming-detail">2027年1月から、教材・科目・問題・学習機能を一緒に作っていきます。</p>
       <button type="button" class="secondary-btn" data-course-back>中級１に戻る</button>
     </div>`;
-  dashboard.insertBefore(placeholder, nav.nextSibling);
+  if (playerCard) playerCard.after(placeholder); else dashboard.append(placeholder);
 
   const modal = document.createElement('div');
   modal.className = 'course-code-overlay hidden';
