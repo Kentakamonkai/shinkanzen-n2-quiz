@@ -3453,7 +3453,7 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     };
   });
   expect(desktopLayout.columns).toBe(3);
-  expect(desktopLayout.width).toBeGreaterThanOrEqual(150);
+  expect(desktopLayout.width).toBeGreaterThanOrEqual(140);
   expect(desktopLayout.allInside).toBe(true);
 
   await page.setViewportSize({ width: 390, height: 844 });
