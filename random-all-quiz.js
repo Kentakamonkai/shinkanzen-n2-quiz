@@ -104,21 +104,35 @@
     return out;
   }
   const SUBJECT_ORDER=["文法N2","文法N3","語彙","テーマ別","漢字"];
+  function isReadingQuestion(question){
+    return !!question&&(question.kind==="reading"||/読み方は[？?]/.test(String(question.prompt||"")));
+  }
   function selectBalancedQuestions(all,limit){
     if(!all.some(question=>question._randomSubject))return null;
+    const readingQuestions=all.filter(isReadingQuestion);
+    const nonReadingQuestions=all.filter(question=>!isReadingQuestion(question));
+    if(!nonReadingQuestions.length)return shuffle(all).slice(0,limit);
+    // Keep 読み方 to at most one question in mixed random sessions of 10+ questions.
+    const readingAllowance=limit>=10&&readingQuestions.length?1:0;
+    const targetNonReading=Math.min(nonReadingQuestions.length,limit-readingAllowance);
     const chosen=[],chosenKeys=new Set();
     const keyOf=question=>window.studyQuestionSelection?.questionKey(question)||String(question.id||question.prompt||"");
     SUBJECT_ORDER.forEach(subject=>{
-      const group=all.filter(question=>question._randomSubject===subject);
-      if(!group.length||chosen.length>=limit)return;
+      const group=nonReadingQuestions.filter(question=>question._randomSubject===subject);
+      if(!group.length||chosen.length>=targetNonReading)return;
       const candidates=window.studyQuestionSelection?.selectQuestions(group,"random-all",1)||shuffle(group).slice(0,1);
       const picked=candidates.find(question=>!chosenKeys.has(keyOf(question)));
       if(picked){chosen.push(picked);chosenKeys.add(keyOf(picked));}
     });
-    const remaining=all.filter(question=>!chosenKeys.has(keyOf(question)));
-    const slots=Math.max(0,limit-chosen.length);
+    const remaining=nonReadingQuestions.filter(question=>!chosenKeys.has(keyOf(question)));
+    const slots=Math.max(0,targetNonReading-chosen.length);
     const rest=slots?(window.studyQuestionSelection?.selectQuestions(remaining,"random-all",slots)||shuffle(remaining).slice(0,slots)):[];
-    return shuffle([...chosen,...rest]).slice(0,limit);
+    const selected=[...chosen,...rest];
+    if(readingAllowance&&selected.length<limit){
+      const reading=shuffle(readingQuestions)[0];
+      if(reading)selected.push(reading);
+    }
+    return shuffle(selected).slice(0,limit);
   }
   function subjectCounts(questions){
     return Object.fromEntries(SUBJECT_ORDER.map(subject=>[subject,questions.filter(question=>question._randomSubject===subject).length]));
