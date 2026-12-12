@@ -437,6 +437,9 @@ window.claimCollectiveReward=(id,amount)=>{
 };
 function awardThemeAnswerXP(){addExperience(1);savePlayer();renderDashboard();}
 const QUESTION_REVIEW_DAY=24*60*60*1000;
+const REPEAT_QUESTION_COPY={"fr":{"why":"Cette question revient parce que tu t’es trompé la dernière fois.","never":"Ne plus jamais revoir cette question","title":"Pourquoi ne souhaites-tu plus revoir cette question ?","error":"Cette question comporte une erreur","other":"Autre","cancel":"Annuler","saved":"Cette question ne sera plus proposée.","failed":"Impossible d’enregistrer ce choix. Réessaie."},"en":{"why":"This question is appearing again because you answered it incorrectly last time.","never":"Never show this question again","title":"Why don’t you want to see this question again?","error":"This question contains an error","other":"Other","cancel":"Cancel","saved":"This question will no longer be shown.","failed":"Could not save this choice. Please try again."},"vi":{"why":"Câu hỏi này xuất hiện lại vì lần trước bạn đã trả lời sai.","never":"Không bao giờ hiển thị lại câu hỏi này","title":"Tại sao bạn không muốn xem lại câu hỏi này?","error":"Câu hỏi này có lỗi","other":"Lý do khác","cancel":"Hủy","saved":"Câu hỏi này sẽ không xuất hiện nữa.","failed":"Không thể lưu lựa chọn. Vui lòng thử lại."},"zh-CN":{"why":"这道题再次出现，是因为你上次答错了。","never":"不再显示这道题","title":"为什么不想再看到这道题？","error":"这道题有错误","other":"其他原因","cancel":"取消","saved":"这道题将不再出现。","failed":"无法保存此选择，请重试。"},"zh-TW":{"why":"這道題再次出現，是因為你上次答錯了。","never":"不再顯示這道題","title":"為什麼不想再看到這道題？","error":"這道題有錯誤","other":"其他原因","cancel":"取消","saved":"這道題將不再出現。","failed":"無法儲存此選擇，請再試一次。"},"ko":{"why":"이 문제가 다시 나온 이유는 지난번에 틀렸기 때문입니다.","never":"이 문제를 다시 표시하지 않기","title":"왜 이 문제를 다시 보고 싶지 않나요?","error":"이 문제에 오류가 있습니다","other":"기타","cancel":"취소","saved":"이 문제는 더 이상 표시되지 않습니다.","failed":"선택을 저장하지 못했습니다. 다시 시도해 주세요."},"es":{"why":"Esta pregunta vuelve a aparecer porque la respondiste mal la última vez.","never":"No volver a mostrar esta pregunta","title":"¿Por qué no quieres volver a ver esta pregunta?","error":"Esta pregunta contiene un error","other":"Otro motivo","cancel":"Cancelar","saved":"Esta pregunta ya no volverá a mostrarse.","failed":"No se pudo guardar la opción. Inténtalo de nuevo."},"it":{"why":"Questa domanda ricompare perché l’ultima volta hai risposto in modo errato.","never":"Non mostrare mai più questa domanda","title":"Perché non vuoi più vedere questa domanda?","error":"Questa domanda contiene un errore","other":"Altro","cancel":"Annulla","saved":"Questa domanda non verrà più mostrata.","failed":"Impossibile salvare la scelta. Riprova."},"ne":{"why":"यो प्रश्न फेरि आएको हो किनकि तपाईंले अघिल्लो पटक गलत उत्तर दिनुभयो।","never":"यो प्रश्न फेरि कहिल्यै नदेखाउनुहोस्","title":"तपाईं यो प्रश्न फेरि किन हेर्न चाहनुहुन्न?","error":"यो प्रश्नमा त्रुटि छ","other":"अन्य","cancel":"रद्द गर्नुहोस्","saved":"यो प्रश्न अब देखाइने छैन।","failed":"यो विकल्प सुरक्षित गर्न सकिएन। फेरि प्रयास गर्नुहोस्।"},"my":{"why":"ယခင်တစ်ကြိမ်က မှားဖြေခဲ့သောကြောင့် ဤမေးခွန်းကို ထပ်မံပြသထားပါသည်။","never":"ဤမေးခွန်းကို နောက်တစ်ကြိမ် မပြသပါနှင့်","title":"ဤမေးခွန်းကို ဘာကြောင့် ထပ်မမြင်ချင်ပါသလဲ။","error":"ဤမေးခွန်းတွင် အမှားရှိသည်","other":"အခြားအကြောင်းရင်း","cancel":"မလုပ်တော့ပါ","saved":"ဤမေးခွန်းကို နောက်တစ်ကြိမ် ပြသတော့မည်မဟုတ်ပါ။","failed":"ရွေးချယ်မှုကို သိမ်းဆည်း၍မရပါ။ ထပ်ကြိုးစားပါ။"},"be":{"why":"Гэтае пытанне з’явілася зноў, бо мінулы раз ты адказаў няправільна.","never":"Больш ніколі не паказваць гэтае пытанне","title":"Чаму ты больш не хочаш бачыць гэтае пытанне?","error":"У гэтым пытанні ёсць памылка","other":"Іншая прычына","cancel":"Скасаваць","saved":"Гэтае пытанне больш не будзе паказвацца.","failed":"Не ўдалося захаваць выбар. Паспрабуй яшчэ раз."}};
+function repeatQuestionCopy(key){return (REPEAT_QUESTION_COPY[state.lang]||REPEAT_QUESTION_COPY.en)[key];}
+function questionIsExcluded(question,subjectId){return !!subjectId&&!!getQuestionReviewHistory(question,subjectId)?.neverShowAgain;}
 function questionRunKey(question){
  if(!question||typeof question!=="object")return "";
  const normalize=value=>String(value==null?"":value).normalize("NFKC").replace(/\s+/g," ").trim();
@@ -523,13 +526,13 @@ function questionReviewRank(history,now=Date.now()){
  if((Number(entry.dueAt)||0)<=now)return -200000000+(Number(entry.dueAt)||0)/100000+mastery*1000;
  return 100000000+Math.min(3650,Math.max(0,(Number(entry.dueAt)-now)/QUESTION_REVIEW_DAY))*100+mastery*1000+(Number(entry.repetitions)||0);
 }
-function uniqueQuestionEntries(entries){
+function uniqueQuestionEntries(entries,subjectId){
  const seen=new Set(),unique=[];
- entries.forEach(entry=>{const key=questionRunKey(entry.question)||("id:"+String(entry.question&&entry.question.id||""));if(!key||seen.has(key))return;seen.add(key);unique.push(entry);});
+ entries.forEach(entry=>{if(questionIsExcluded(entry.question,subjectId))return;const key=questionRunKey(entry.question)||("id:"+String(entry.question&&entry.question.id||""));if(!key||seen.has(key))return;seen.add(key);unique.push(entry);});
  return unique;
 }
 function prioritizeQuestionIndices(indices,questions,subjectId,limit){
- const unique=uniqueQuestionEntries(indices.map(index=>({index,question:questions[index]})));
+ const unique=uniqueQuestionEntries(indices.map(index=>({index,question:questions[index]})),subjectId);
  return shuffle(unique).sort((a,b)=>{
   const ha=getQuestionReviewHistory(a.question,subjectId),hb=getQuestionReviewHistory(b.question,subjectId);
   return questionReviewRank(ha)-questionReviewRank(hb);
@@ -540,9 +543,9 @@ window.studyQuestionSelection={
  reviewKey:questionReviewKey,
  getReviewState(question,subjectId){return getQuestionReviewHistory(question,subjectId);},
  reviewRank:questionReviewRank,
- uniqueIndices(indices,questions){return uniqueQuestionEntries(indices.map(index=>({index,question:questions[index]}))).map(item=>item.index);},
- uniqueQuestions(pool){return uniqueQuestionEntries(pool.map((question,index)=>({question,index}))).map(item=>item.question);},
- selectQuestions(pool,subjectId,limit){const indexed=uniqueQuestionEntries(pool.map((question,index)=>({question,index})));return shuffle(indexed).sort((a,b)=>{
+ uniqueIndices(indices,questions,subjectId){return uniqueQuestionEntries(indices.map(index=>({index,question:questions[index]})),subjectId).map(item=>item.index);},
+ uniqueQuestions(pool,subjectId){return uniqueQuestionEntries(pool.map((question,index)=>({question,index})),subjectId).map(item=>item.question);},
+ selectQuestions(pool,subjectId,limit){const indexed=uniqueQuestionEntries(pool.map((question,index)=>({question,index})),subjectId);return shuffle(indexed).sort((a,b)=>{
   return questionReviewRank(getQuestionReviewHistory(a.question,subjectId))-questionReviewRank(getQuestionReviewHistory(b.question,subjectId));
  }).slice(0,limit).map(item=>item.question);},
  recordAttempt:recordQuestionAttempt
@@ -1538,29 +1541,30 @@ function renderScoreAccess(){
   if(button)button.classList.toggle("hidden",count<10||!!state.completed);
 }
 const QUESTION_REPORT_UI={"vi":{"label":"Báo lỗi câu hỏi","prompt":"Hãy mô tả vấn đề bạn gặp phải trong câu hỏi này:","ok":"Đã gửi báo cáo. Cảm ơn bạn!","fail":"Không thể gửi báo cáo. Vui lòng thử lại sau."},"zh-CN":{"label":"报告题目问题","prompt":"请描述这道题存在的问题：","ok":"问题已提交，感谢反馈！","fail":"提交失败，请稍后重试。"},"zh-TW":{"label":"回報題目問題","prompt":"請描述這道題目的問題：","ok":"問題已送出，感謝回報！","fail":"無法送出，請稍後再試。"},"ko":{"label":"문항 오류 신고","prompt":"이 문항의 문제를 설명해 주세요:","ok":"신고가 접수되었습니다. 감사합니다!","fail":"신고를 전송하지 못했습니다. 나중에 다시 시도해 주세요."},"es":{"label":"Informar de un problema","prompt":"Describe el problema de esta pregunta:","ok":"Informe enviado. ¡Gracias!","fail":"No se pudo enviar. Inténtalo más tarde."},"it":{"label":"Segnala un problema","prompt":"Descrivi il problema di questa domanda:","ok":"Segnalazione inviata. Grazie!","fail":"Invio non riuscito. Riprova più tardi."},"ne":{"label":"प्रश्नको समस्या रिपोर्ट गर्नुहोस्","prompt":"यस प्रश्नमा भएको समस्या वर्णन गर्नुहोस्:","ok":"रिपोर्ट पठाइयो। धन्यवाद!","fail":"रिपोर्ट पठाउन सकिएन। पछि फेरि प्रयास गर्नुहोस्।"},"my":{"label":"မေးခွန်းပြဿနာကို တိုင်ကြားရန်","prompt":"ဤမေးခွန်းတွင် တွေ့ရသော ပြဿနာကို ဖော်ပြပါ။","ok":"တိုင်ကြားချက် ပေးပို့ပြီးပါပြီ။ ကျေးဇူးတင်ပါသည်။","fail":"မပို့နိုင်ပါ။ နောက်မှ ထပ်ကြိုးစားပါ။"},"fr":{"label":"Signaler un problème","prompt":"Décris le problème rencontré dans cette question :","ok":"Signalement envoyé. Merci !","fail":"Impossible d’envoyer le signalement. Réessaie plus tard."},"en":{"label":"Report a problem","prompt":"Describe the problem with this question:","ok":"Report sent. Thank you!","fail":"Could not send the report. Please try again later."},"be":{"label":"Паведаміць пра праблему","prompt":"Апішы праблему ў гэтым пытанні:","ok":"Паведамленне адпраўлена. Дзякуй!","fail":"Не ўдалося адправіць. Паспрабуй пазней."}};
+function currentQuestionReportPayload(question,reportType,details){
+ const index=state.order[state.index],selected=Object.prototype.hasOwnProperty.call(state.answers,state.index)?state.answers[state.index]:null;
+ return {report_type:reportType||"problem",subject_id:state.subjectId||"grammar-n2",question_key:(question._sourceSubject||"grammar")+":"+(question.id||question.grammar||question.translationIndex),question_prompt:question.prompt||"",question_choices:question.choices||[],correct_answer:question.choices?.[question.answer]??"",selected_answer:selected===null?"":(selected===-1?"(non répondu)":(question.choices?.[selected]??"")),translation:localizedTranslation(question,question.translationIndex),language:state.lang||"fr",question_number:Number.isInteger(index)?index+1:null,session_id:state.sessionId||"",issue_details:details,browser_info:navigator.userAgent||""};
+}
+function saveNeverShowQuestion(reason){
+ const question=current();if(!question)return Promise.resolve(false);
+ if(!player.questionHistory||typeof player.questionHistory!=="object")player.questionHistory={};
+ const key=questionReviewKey(question,state.subjectId),legacyKey=legacyQuestionReviewKey(question,state.subjectId);
+ const entry=normalizeQuestionReviewEntry(player.questionHistory[key]||player.questionHistory[legacyKey]||{seen:0,correct:0,incorrect:0,wrongStreak:0});
+ entry.neverShowAgain=true;entry.neverShowReason=reason;entry.neverShowAt=Date.now();player.questionHistory[key]=entry;savePlayer();
+ if(reason==="question_error")return Promise.resolve(window.collectiveSync?.reportQuestion?.(currentQuestionReportPayload(question,"question_error","L’utilisateur indique que cette question comporte une erreur."))).then(Boolean);
+ return Promise.resolve(true);
+}
+function closeRepeatQuestionReason(){const panel=$("repeat-question-reason");if(panel){panel.classList.add("hidden");panel.setAttribute("aria-hidden","true");}}
+function handleNeverShowQuestion(reason){
+ const buttons=document.querySelectorAll("[data-repeat-reason]");buttons.forEach(button=>button.disabled=true);
+ saveNeverShowQuestion(reason).then(ok=>{if(ok){closeRepeatQuestionReason();$("question-repeat-note")?.classList.add("hidden");window.alert(repeatQuestionCopy("saved"));}else window.alert(repeatQuestionCopy("failed"));}).finally(()=>buttons.forEach(button=>button.disabled=false));
+}
 function reportCurrentQuestion(){
-  const question=current();if(!question)return;
-  const copy=QUESTION_REPORT_UI[state.lang]||QUESTION_REPORT_UI.en;
-  const details=window.prompt(copy.prompt);
-  if(details===null)return;
-  if(!details.trim()){window.alert(copy.prompt);return;}
-  const button=$("report-question-btn");if(button)button.disabled=true;
-  const index=state.order[state.index],selected=Object.prototype.hasOwnProperty.call(state.answers,state.index)?state.answers[state.index]:null;
-  const payload={
-    subject_id:state.subjectId||"grammar-n2",
-    question_key:(question._sourceSubject||"grammar")+":"+(question.id||question.grammar||question.translationIndex),
-    question_prompt:question.prompt||"",
-    question_choices:question.choices||[],
-    correct_answer:question.choices?.[question.answer]??"",
-    selected_answer:selected===null?"":(selected===-1?"(non répondu)":(question.choices?.[selected]??"")),
-    translation:localizedTranslation(question,question.translationIndex),
-    language:state.lang||"fr",
-    question_number:Number.isInteger(index)?index+1:null,
-    session_id:state.sessionId||"",
-    issue_details:details.trim(),
-    browser_info:navigator.userAgent||""
-  };
-  Promise.resolve(window.collectiveSync?.reportQuestion?.(payload)).then(ok=>window.alert(ok?copy.ok:copy.fail)).catch(()=>window.alert(copy.fail)).finally(()=>{if(button)button.disabled=false;});
+ const question=current();if(!question)return;
+ const copy=QUESTION_REPORT_UI[state.lang]||QUESTION_REPORT_UI.en,details=window.prompt(copy.prompt);
+ if(details===null)return;if(!details.trim()){window.alert(copy.prompt);return;}
+ const button=$("report-question-btn");if(button)button.disabled=true;
+ Promise.resolve(window.collectiveSync?.reportQuestion?.(currentQuestionReportPayload(question,"problem",details.trim()))).then(ok=>window.alert(ok?copy.ok:copy.fail)).catch(()=>window.alert(copy.fail)).finally(()=>{if(button)button.disabled=false;});
 }
 function renderQuestion(){
   if(!state.order.length)return;
@@ -1585,6 +1589,11 @@ function renderQuestion(){
     });
     window.questionLists.updateActionButtons(state.lang);
   }
+  const repeatNote=$("question-repeat-note"),repeatLink=$("question-repeat-link"),repeatAction=$("question-repeat-never");
+  const repeatHistory=getQuestionReviewHistory(question,state.subjectId),isWrongRepeat=!!repeatHistory&&repeatHistory.lastCorrect===false&&!answered;
+  if(repeatNote&&repeatLink&&repeatAction){repeatNote.classList.toggle("hidden",!isWrongRepeat);repeatLink.textContent=repeatQuestionCopy("why");repeatAction.textContent=repeatQuestionCopy("never");}
+  const reasonTitle=$("repeat-question-reason-title"),reasonError=document.querySelector('[data-repeat-reason="question_error"]'),reasonOther=document.querySelector('[data-repeat-reason="other"]'),reasonCancel=$("repeat-question-cancel");
+  if(reasonTitle)reasonTitle.textContent=repeatQuestionCopy("title");if(reasonError)reasonError.textContent=repeatQuestionCopy("error");if(reasonOther)reasonOther.textContent=repeatQuestionCopy("other");if(reasonCancel)reasonCancel.textContent=repeatQuestionCopy("cancel");
   const survivalNotice=document.getElementById("survival-life-notice");
   const survivalNoticeCopy={fr:"⚠ UNE SEULE VIE · 1 ERREUR = FIN",en:"⚠ ONE LIFE · 1 MISTAKE = GAME OVER",vi:"⚠ CHỈ 1 MẠNG · SAI 1 LẦN = KẾT THÚC", "zh-CN":"⚠ 仅有一次机会 · 答错即结束","zh-TW":"⚠ 只有一次機會 · 答錯即結束",ko:"⚠ 목숨은 단 하나 · 한 번 틀리면 종료",es:"⚠ UNA SOLA VIDA · 1 ERROR = FIN",it:"⚠ UNA SOLA VITA · 1 ERRORE = FINE",ne:"⚠ एउटा मात्र जीवन · एक गल्तीमै समाप्त",my:"⚠ အသက်တစ်ခုပဲ · တစ်ကြိမ်မှားလျှင် ပြီးဆုံး",be:"⚠ ТОЛЬКІ АДНО ЖЫЦЦЁ · ПАМЫЛКА = КАНЕЦ"};
   if(survivalNotice){survivalNotice.textContent=survivalNoticeCopy[state.lang]||survivalNoticeCopy.en;survivalNotice.classList.toggle("hidden",state.mode!=="survival");}
@@ -3006,6 +3015,10 @@ function appCopy(key,values={}){
  return String(template).replace(/\{(\w+)\}/g,(_,name)=>String(values[name]??""));
 }
 $("report-question-btn")?.addEventListener("click",reportCurrentQuestion);
+$("question-repeat-link")?.addEventListener("click",()=>$("question-repeat-actions")?.classList.toggle("hidden"));
+$("question-repeat-never")?.addEventListener("click",()=>{$("repeat-question-reason")?.classList.remove("hidden");$("repeat-question-reason")?.setAttribute("aria-hidden","false");});
+$("repeat-question-cancel")?.addEventListener("click",closeRepeatQuestionReason);
+document.querySelectorAll("[data-repeat-reason]").forEach(button=>button.addEventListener("click",()=>handleNeverShowQuestion(button.dataset.repeatReason)));
 $("dashboard-language-select").value=localStorage.getItem(LANGUAGE_PREF_KEY)||"fr";
 setExperienceMode(getExperienceMode());
 translateUi();

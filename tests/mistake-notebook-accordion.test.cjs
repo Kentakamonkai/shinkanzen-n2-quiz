@@ -52,8 +52,8 @@ test("compact mistake accordions have responsive and night-theme styling", () =>
 
 test("app asset version and offline cache are refreshed", () => {
   const version = html.match(/<meta name="app-version" content="([^"]+)"/)?.[1];
-  assert.equal(version, "20261212-mistake-notebook-accordion1");
+  assert.equal(version, "20261212-repeat-question-feedback1");
   assert.ok(html.includes("styles.css?v=" + version));
   assert.ok(html.includes("app.js?v=" + version));
-  assert.match(worker, /const CACHE_NAME = "akamonkai-study-pwa-v45"/);
+  assert.match(worker, /const CACHE_NAME = "akamonkai-study-pwa-v46"/);
 });
