@@ -2643,7 +2643,7 @@ const n3SelectedBlocks=new Set();
 function renderN3Selection(){if(window.N3Study)window.N3Study.renderSelection();}
 function openN3World(){renderN3Selection();screen("n3-world");}
 $("dashboard-n3-open")?.addEventListener("click",openN3World);
-$("n3-world-back")?.addEventListener("click",()=>screen("dashboard"));
+$("n3-world-back")?.addEventListener("click",()=>screen("tests"));
 $("n3-chapter-grid")?.addEventListener("click",event=>{const card=event.target.closest("[data-n3-block]");if(!card)return;if(window.N3Study)window.N3Study.toggleBlock(card.dataset.n3Block);});
 
 $("dashboard-countdown-btn")?.addEventListener("click",()=>screen("agenda"));
