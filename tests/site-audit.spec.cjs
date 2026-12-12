@@ -3413,7 +3413,7 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     const button = page.locator("#" + id);
     await expect(button).toBeVisible();
     await expect(button.locator(".player-shortcut-icon img")).toBeVisible();
-    const expectedIcon = id === "dashboard-mistakes-btn" ? /assets\/icons\/mistakes-target\.svg$/ : id === "dashboard-progress-btn" ? /assets\/icons\/stats-chart\.svg$/ : /assets\/icons\/sessions-cassette\.svg$/;
+    const expectedIcon = id === "dashboard-mistakes-btn" ? /assets\/icons\/mistakes-target\.svg$/ : id === "dashboard-progress-btn" ? /assets\/icons\/stats-chart\.svg$/ : /assets\/icons\/sessions-folder-play-reference\.svg$/;
     await expect(button.locator(".player-shortcut-icon img")).toHaveAttribute("src", expectedIcon);
     await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
     const iconFrame = await button.locator(".player-shortcut-icon").evaluate(node => ({
@@ -3427,6 +3427,8 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
     await expect(button).toHaveAccessibleName(/.+/);
   }
+  await expect(page.locator('button[data-screen="sessions"] img.mobile-nav-icon')).toHaveAttribute("src", /sessions-folder-play-reference\.svg$/);
+
   const secondaryLinks = [
     ["dashboard-profile-btn", "Ma fiche"],
     ["dashboard-question-lists-btn", "Mes listes de questions"],
