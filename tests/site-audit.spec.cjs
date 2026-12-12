@@ -1469,7 +1469,8 @@ test("primary back buttons return to their parent screen from every core study s
   const testRoutes = [
     ["#dashboard-start", "#screen-n2-world", "#n2-world-back"],
     ["#dashboard-n3-open", "#screen-n3-world", "#n3-world-back"],
-    ["#dashboard-vocabulary", "#screen-vocabulary", "#vocabulary-back"]
+    ["#dashboard-vocabulary", "#screen-vocabulary", "#vocabulary-back"],
+    ["#dashboard-theme-betsu", "#screen-theme-betsu", "#theme-back"]
   ];
 
   for (const [openButton, screen, backButton] of testRoutes) {
@@ -1479,6 +1480,12 @@ test("primary back buttons return to their parent screen from every core study s
     await page.locator(backButton).click();
     await expect(page.locator("#screen-tests")).toHaveClass(/active/);
   }
+
+  await page.locator("#dashboard-kanji").click();
+  await expect(page.locator("#screen-kanji-study")).toHaveClass(/active/);
+  await expect(page.locator("#kanji-tests-back")).toBeVisible();
+  await page.locator("#kanji-tests-back").click();
+  await expect(page.locator("#screen-tests")).toHaveClass(/active/);
 
   await page.locator("#tests-back").click();
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
