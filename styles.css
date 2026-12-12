@@ -4828,8 +4828,8 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
 #screen-dashboard .player-xp-track{height:4px;max-width:260px}
 #screen-dashboard .player-card-actions{
   grid-column:auto;
-  display:flex;
-  flex-wrap:nowrap;
+  display:grid;
+  grid-template-columns:repeat(3,42px);
   align-items:center;
   justify-content:flex-end;
   gap:6px;
@@ -4883,7 +4883,7 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
   #screen-dashboard .player-summary-copy>h1{font-size:17px}
   #screen-dashboard .dashboard-honorary-title{font-size:8px;margin-bottom:3px}
   #screen-dashboard .player-level-row{font-size:9px;margin:1px 0 3px}
-  #screen-dashboard .player-card-actions{gap:4px}
+  #screen-dashboard .player-card-actions{grid-template-columns:repeat(3,35px);gap:4px}
   #screen-dashboard .player-card-actions .profile-detail-btn{width:35px;height:35px;min-width:35px;min-height:35px;border-radius:10px}
   #screen-dashboard .player-shortcut-icon{width:27px;height:27px;flex-basis:27px;border-radius:8px}
   #screen-dashboard .player-shortcut-icon svg{width:19px;height:19px;flex-basis:19px}
@@ -4891,7 +4891,7 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
 @media(max-width:370px){
   #screen-dashboard .player-summary-card{grid-template-columns:42px minmax(0,1fr) auto;gap:6px;padding:8px}
   #screen-dashboard .dashboard-avatar{width:42px;height:42px;flex-basis:42px}
-  #screen-dashboard .player-card-actions{gap:3px}
+  #screen-dashboard .player-card-actions{grid-template-columns:repeat(3,32px);gap:3px}
   #screen-dashboard .player-card-actions .profile-detail-btn{width:32px;height:32px;min-width:32px;min-height:32px}
   #screen-dashboard .player-shortcut-icon{width:25px;height:25px;flex-basis:25px}
 }
