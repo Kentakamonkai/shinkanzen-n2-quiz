@@ -5118,3 +5118,7 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 #screen-dashboard .player-shortcut-icon .important-icon{width:27px;height:27px}
 #screen-dashboard .dashboard-quick-link-icon .important-icon{width:20px;height:20px}
 .mobile-nav-icon.important-icon{width:25px;height:25px;filter:grayscale(1) brightness(.24) contrast(1.2)}
+.mobile-nav button{position:relative}
+.mobile-nav-icon--legacy{opacity:0!important}
+.mobile-nav-sprite{position:absolute;top:4px;left:50%;transform:translateX(-50%);pointer-events:none}
+.mobile-nav button.active .mobile-nav-sprite{transform:translate(-50%,-1px)}
