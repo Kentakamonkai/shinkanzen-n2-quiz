@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Fichier de session avec lecture">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".58" stop-color="#e7edf5"/><stop offset="1" stop-color="#c5cfdd"/></linearGradient>
+    <linearGradient id="play" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f06a67"/><stop offset="1" stop-color="#c9343d"/></linearGradient>
+    <filter id="shadow" x="-25%" y="-20%" width="150%" height="155%"><feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#18243a" flood-opacity=".25"/></filter>
+  </defs>
+  <g filter="url(#shadow)" stroke="#465268" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M28 12h48l27 27v75H28Z" fill="url(#paper)"/>
+    <path d="M76 12v27h27" fill="#d5deea"/>
+    <path d="M42 53h42M42 64h25" fill="none" stroke="#9aa8bb" stroke-width="4" stroke-linecap="round"/>
+    <rect x="39" y="76" width="52" height="34" rx="8" fill="url(#play)" stroke="#8e3941" stroke-width="2.8"/>
+    <path d="m60 84 15 9-15 9Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+  <path d="M35 21h36" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+</svg>
