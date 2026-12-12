@@ -1,0 +1,20 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const app=fs.readFileSync("app.js","utf8");
+const random=fs.readFileSync("random-all-quiz.js","utf8");
+const html=fs.readFileSync("index.html","utf8");
+const worker=fs.readFileSync("service-worker.js","utf8");
+
+assert.match(app,/function restartCurrentSession\(\)/,"restarts must use the current session mode");
+assert.match(app,/startSession\(mode,order,order\?order\.length:null\)/,"non-classic restarts must preserve the selected question pool");
+assert.match(app,/closeRestartDialog\(\);restartCurrentSession\(\)/,"both restart-dialog actions must preserve the mode");
+assert.match(app,/result-restart[\s\S]{0,100}restartCurrentSession/,"the results restart button must preserve the mode");
+assert.match(app,/const jumpAllowed=state\.mode==="classic"&&state\.subjectId!=="vocabulary"/,"the jump control must remain hidden in random modes");
+assert.match(random,/function isReadingQuestion\(question\)/);
+assert.match(random,/const readingAllowance=limit>=10&&readingQuestions\.length\?1:0/,"mixed random sessions of at least 10 questions may include at most one reading question");
+assert.match(random,/const nonReadingQuestions=all\.filter\(question=>!isReadingQuestion\(question\)\)/);
+assert.match(random,/SUBJECT_ORDER\.forEach\(subject=>\{/);
+assert.match(html,/random-all-quiz\.js\?v=20261212-random-restart-reading1/);
+assert.match(worker,/akamonkai-study-pwa-v47/);
+console.log("Random restart and reading-frequency regression checks passed.");
