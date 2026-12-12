@@ -3413,9 +3413,17 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     const button = page.locator("#" + id);
     await expect(button).toBeVisible();
     await expect(button.locator(".player-shortcut-icon img")).toBeVisible();
-    const expectedIcon = id === "dashboard-mistakes-btn" ? /assets\/icons\/mistakes-target\.svg$/ : id === "dashboard-progress-btn" ? /assets\/icons\/stats-chart\.webp$/ : /assets\/icons\/sessions-cassette\.webp$/;
+    const expectedIcon = id === "dashboard-mistakes-btn" ? /assets\/icons\/mistakes-target\.svg$/ : id === "dashboard-progress-btn" ? /assets\/icons\/stats-chart\.svg$/ : /assets\/icons\/sessions-cassette\.svg$/;
     await expect(button.locator(".player-shortcut-icon img")).toHaveAttribute("src", expectedIcon);
     await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
+    const iconFrame = await button.locator(".player-shortcut-icon").evaluate(node => ({
+      background: getComputedStyle(node).backgroundColor,
+      border: getComputedStyle(node).borderTopStyle,
+      shadow: getComputedStyle(node).boxShadow
+    }));
+    expect(iconFrame.background).toBe("rgba(0, 0, 0, 0)");
+    expect(iconFrame.border).toBe("none");
+    expect(iconFrame.shadow).toBe("none");
     await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
     await expect(button).toHaveAccessibleName(/.+/);
   }
@@ -3472,6 +3480,20 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   expect(mobileLayout.columns).toBe(3);
   expect(mobileLayout.width).toBeGreaterThan(300);
   expect(mobileLayout.allInside).toBe(true);
+
+  await page.evaluate(() => document.body.setAttribute("data-theme", "night"));
+  for (const id of ids) {
+    const button = page.locator("#" + id);
+    const iconSize = await button.locator(".player-shortcut-icon img").evaluate(node => {
+      const icon = node.getBoundingClientRect();
+      const host = node.closest(".player-shortcut-icon").getBoundingClientRect();
+      return { width: icon.width, height: icon.height, centeredX: Math.abs((icon.left + icon.right) / 2 - (host.left + host.right) / 2), centeredY: Math.abs((icon.top + icon.bottom) / 2 - (host.top + host.bottom) / 2) };
+    });
+    expect(iconSize.width).toBeGreaterThan(30);
+    expect(iconSize.height).toBeGreaterThan(30);
+    expect(iconSize.centeredX).toBeLessThan(1);
+    expect(iconSize.centeredY).toBeLessThan(1);
+  }
 });
 
 

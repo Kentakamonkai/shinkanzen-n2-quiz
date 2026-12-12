@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Graphique de progression">
+  <defs>
+    <linearGradient id="barGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe6a0"/><stop offset=".55" stop-color="#d8a64d"/><stop offset="1" stop-color="#9a642c"/></linearGradient>
+    <linearGradient id="barRose" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc0b5"/><stop offset=".58" stop-color="#df827f"/><stop offset="1" stop-color="#a94e5b"/></linearGradient>
+    <linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b8d9f5"/><stop offset=".55" stop-color="#739dc7"/><stop offset="1" stop-color="#3d628e"/></linearGradient>
+    <linearGradient id="lineGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".55" stop-color="#d99f42"/><stop offset="1" stop-color="#875020"/></linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#18243a" flood-opacity=".28"/></filter>
+  </defs>
+  <g filter="url(#shadow)" stroke="#394052" stroke-linejoin="round" stroke-width="3">
+    <path d="M13 108h103" fill="none" stroke-linecap="round" stroke-width="4"/>
+    <rect x="20" y="73" width="17" height="35" rx="3" fill="url(#barBlue)"/>
+    <rect x="45" y="57" width="17" height="51" rx="3" fill="url(#barRose)"/>
+    <rect x="70" y="68" width="17" height="40" rx="3" fill="url(#barGold)"/>
+    <rect x="95" y="39" width="17" height="69" rx="3" fill="url(#barBlue)"/>
+    <path d="m17 65 27-22 23 11 34-34" fill="none" stroke="url(#lineGold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m89 19 17-3-3 18" fill="none" stroke="#815126" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m89 19 17-3-3 18" fill="none" stroke="#ffe7a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="17" cy="65" r="5" fill="#fff0bd"/><circle cx="44" cy="43" r="5" fill="#fff0bd"/><circle cx="67" cy="54" r="5" fill="#fff0bd"/><circle cx="101" cy="20" r="5" fill="#fff0bd"/>
+  </g>
+  <path d="M22 77v27M47 61v43M72 72v32M97 43v59" stroke="#fff6dc" stroke-opacity=".65" stroke-width="2" stroke-linecap="round"/>
+</svg>
