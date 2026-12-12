@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Cible avec flèche">
+  <defs>
+    <radialGradient id="red" cx="35%" cy="28%" r="75%"><stop offset="0" stop-color="#ffe0d9"/><stop offset=".62" stop-color="#e98683"/><stop offset="1" stop-color="#b94d58"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b1"/><stop offset=".45" stop-color="#d9a64c"/><stop offset="1" stop-color="#87521f"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1" dy="3" stdDeviation="2.2" flood-color="#101820" flood-opacity=".3"/></filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <circle cx="57" cy="61" r="45" fill="#f8f5ee" stroke="#3b3540" stroke-width="3"/>
+    <circle cx="57" cy="61" r="37" fill="url(#red)" stroke="#49343b" stroke-width="2.5"/>
+    <circle cx="57" cy="61" r="26" fill="#f7f3ed" stroke="#49343b" stroke-width="2.5"/>
+    <circle cx="57" cy="61" r="16" fill="url(#red)" stroke="#49343b" stroke-width="2.5"/>
+    <circle cx="57" cy="61" r="6" fill="#fff9ed" stroke="#49343b" stroke-width="2"/>
+    <path d="M57 8v106M4 61h106" fill="none" stroke="#39323c" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M57 61 100 17" fill="none" stroke="#60401e" stroke-width="7" stroke-linecap="round"/>
+    <path d="m93 15 18-8-7 19-4-7-7-4Z" fill="url(#gold)" stroke="#69451f" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="m95 21 8-8" stroke="#fff1c4" stroke-width="2" stroke-linecap="round"/>
+    <path d="M84 87c8-8 18-5 21 4 3 10-4 20-12 28-7-7-17-18-14-27 1-2 2-4 5-5Z" fill="url(#gold)" stroke="#714a28" stroke-width="2.5"/>
+    <path d="M84 91c5 5 10 10 17 15M87 85c2 6 5 12 10 17" fill="none" stroke="#fff0bd" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
