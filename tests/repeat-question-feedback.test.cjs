@@ -8,7 +8,7 @@ const migration=fs.readFileSync("supabase/migrations/20261212000100_repeat_quest
 assert.match(app,/repeatHistory\.lastCorrect===false&&!answered/,"only previously missed, unanswered questions show the repeat notice");
 assert.match(app,/questionIsExcluded\(entry\.question,state\.subjectId\)/,"permanently excluded questions are removed from selection pools");
 assert.match(app,/entry\.neverShowAgain=true/,"the exclusion is persisted in question history");
-assert.match(app,/report_type:"question_error"/,"the question-error reason is categorized for admin review");
+assert.match(app,/currentQuestionReportPayload\(question,"question_error"/,"the question-error reason is categorized for admin review");
 assert.match(html,/id="question-repeat-link"/);
 assert.match(html,/data-repeat-reason="question_error"/);
 assert.match(html,/data-repeat-reason="other"/);
