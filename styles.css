@@ -4618,3 +4618,36 @@ body[data-theme="night"] #screen-theme-betsu #theme-session-controls .n2-selecti
 body[data-theme="night"] #screen-theme-betsu #theme-session-controls .n2-selection-footer p {
   color: #d5e1f4 !important;
 }
+
+
+/* Question-list save dialog: keep its surface and controls readable in night mode. */
+body[data-theme="night"] .question-list-dialog {
+  background: linear-gradient(150deg,#17263d,#101b2d) !important;
+  border-color: #405779 !important;
+  color: #edf3ff !important;
+  box-shadow: 0 24px 72px rgba(0,0,0,.58), inset 0 1px rgba(255,255,255,.04) !important;
+}
+body[data-theme="night"] .question-list-dialog h2 { color: #f1f6ff !important; }
+body[data-theme="night"] .question-list-dialog > p,
+body[data-theme="night"] .question-list-modal-status { color: #b9c8df !important; }
+body[data-theme="night"] .question-list-modal-option {
+  background: rgba(255,255,255,.035) !important;
+  border-color: #3a506f !important;
+  color: #e2ebfa !important;
+}
+body[data-theme="night"] .question-list-modal-option:has(input:checked) {
+  background: rgba(55,112,190,.2) !important;
+  border-color: #6b9bd8 !important;
+}
+body[data-theme="night"] .question-list-modal-create input {
+  background: #0c1728 !important;
+  border-color: #405779 !important;
+  color: #edf3ff !important;
+}
+body[data-theme="night"] .question-list-modal-create input::placeholder { color: #91a2bc !important; }
+body[data-theme="night"] .question-list-modal-actions .secondary-btn,
+body[data-theme="night"] .question-list-modal-create .secondary-btn {
+  background: #263954 !important;
+  border-color: #405779 !important;
+  color: #e6efff !important;
+}
