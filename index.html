@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#23302d">
 <meta name="description" content="赤門会クラス向け・2026年12月9日期末テスト対策サイト。文法N2の復習ができます。">
-<meta name="app-version" content="20261212-random-restart-reading1">
+<meta name="app-version" content="20261212-home-player-compact1">
 <script src="./error-monitor.js?v=20261204-phase4-telemetry1"></script>
 <title>12月9日の期末テストの練習</title>
 <!-- Google Analytics 4 -->
@@ -22,8 +22,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261212-random-restart-reading1">
-<link rel="stylesheet" href="course-structure.css?v=20261208-night-theme-audit1">
+<link rel="stylesheet" href="styles.css?v=20261212-home-player-compact1">
+<link rel="stylesheet" href="course-structure.css?v=20261212-home-player-compact1">
 <link rel="stylesheet" href="exam-calendar.css?v=20261212-agenda-fixed1">
 </head>
 <body>
@@ -149,31 +149,19 @@
   <aside id="december-exam-message" class="december-exam-message hidden" hidden aria-live="polite"><span class="december-message-mark">✦</span><div><p class="december-message-kicker">12月9日 · EXAM DAY</p><h2 id="december-exam-title">Aujourd’hui, c’est le grand jour.</h2><p id="december-exam-copy">Respire, fais confiance à tout le travail accompli et donne le meilleur de toi-même. 頑張って！</p></div></aside>
   <section class="player-summary-card">
     <div id="dashboard-avatar" class="dashboard-avatar" aria-label="Player avatar"></div>
-    <div class="player-summary-copy"><p class="eyebrow" data-onboarding="playerCardLabel">PLAYER CARD</p><h1 id="dashboard-greeting">Player</h1><div class="dashboard-honorary-title" id="dashboard-honorary-title">Débutant</div><div class="player-level-row"><span id="dashboard-level">Level 1</span><span id="dashboard-xp">0 XP</span></div><div class="player-xp-track"><i id="dashboard-xp-fill"></i></div></div>
-    <nav class="player-card-actions" aria-label="Raccourcis de la fiche joueur">
-      <button id="dashboard-profile-btn" class="profile-detail-btn player-shortcut-profile" type="button">
-        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="5.2"/><path d="M5.5 27c.7-5.4 4.5-8.4 10.5-8.4s9.8 3 10.5 8.4"/><path d="M23.5 6.5 26 4m0 0v4m0-4h-4"/></svg></span>
-        <span class="player-shortcut-copy"><span class="player-shortcut-label" data-onboarding="playerDetails">Fiche personnage</span></span><b aria-hidden="true">↗</b>
+    <div class="player-summary-copy"><h1 id="dashboard-greeting">Player</h1><div class="dashboard-honorary-title" id="dashboard-honorary-title">Débutant</div><div class="player-level-row"><span id="dashboard-level">Level 1</span><span id="dashboard-xp">0 XP</span></div><div class="player-xp-track"><i id="dashboard-xp-fill"></i></div></div>
+    <nav class="player-card-actions" aria-label="Accès rapides aux statistiques">
+      <button id="dashboard-progress-btn" class="profile-detail-btn progress-prominent-btn player-shortcut-progress" type="button" aria-label="Progression et statistiques" title="Progression et statistiques">
+        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 26.5h22M8 22V16m7 6V11m7 11V6"/><path d="m7 12 5-4 4 2 8-7m-4 0h4v4"/></svg></span>
+        <span class="player-shortcut-copy"><span class="player-shortcut-label">Progression et stats</span></span>
       </button>
-      <button id="dashboard-progress-btn" class="profile-detail-btn progress-prominent-btn player-shortcut-progress" type="button">
-        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 26.5h22"/><rect x="7" y="17" width="4.5" height="9.5" rx="1.2"/><rect x="14" y="11.5" width="4.5" height="15" rx="1.2"/><rect x="21" y="5.5" width="4.5" height="21" rx="1.2"/><path d="m7.5 12 5-4 4.5 2 7-6"/></svg></span>
-        <span class="player-shortcut-copy"><span class="player-shortcut-label">Progression et stats</span></span><b aria-hidden="true">↗</b>
+      <button id="dashboard-sessions-btn" class="profile-detail-btn sessions-shortcut-btn player-shortcut-sessions" type="button" aria-label="Sessions enregistrées" title="Sessions enregistrées">
+        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="6" y="5.5" width="17" height="21" rx="3"/><path d="M11 11h7M11 16h5"/><circle cx="21.5" cy="21.5" r="6.5"/><path d="M21.5 18v3.8l2.4 1.3"/></svg></span>
+        <span class="player-shortcut-copy"><span class="player-shortcut-label">Sessions enregistrées</span></span>
       </button>
-      <button id="dashboard-sessions-btn" class="profile-detail-btn sessions-shortcut-btn player-shortcut-sessions" type="button">
-        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><rect x="6" y="5.5" width="17" height="21" rx="3"/><path d="M11 11h7M11 16h7M11 21h4"/><path d="M22.5 10.5h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-1"/></svg></span>
-        <span class="player-shortcut-copy"><span class="player-shortcut-label">Sessions enregistrées</span></span><b aria-hidden="true">↗</b>
-      </button>
-      <button id="dashboard-question-lists-btn" class="profile-detail-btn question-lists-shortcut-btn player-shortcut-lists" type="button">
-        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 6.5h15a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2Z"/><path d="M11 11h10M11 16h10M11 21h6"/><path d="M10 3.5h14a2 2 0 0 1 2 2"/></svg></span>
-        <span class="player-shortcut-copy"><span class="player-shortcut-label">Mes listes de questions</span></span><b aria-hidden="true">↗</b>
-      </button>
-      <button id="dashboard-countdown-btn" class="profile-detail-btn countdown-shortcut-btn player-shortcut-countdown" type="button">
-        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="10.5"/><path d="M16 11.5V18l4.5 2.5M12 3.5h8M16 3.5v4M23.5 9.5l2-2"/></svg></span>
-        <span class="player-shortcut-copy"><span class="player-shortcut-label">Agenda</span></span><b aria-hidden="true">↗</b>
-      </button>
-      <button id="dashboard-mistakes-btn" class="profile-detail-btn mistakes-shortcut-btn player-shortcut-mistakes" type="button">
-        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4.5 27 25H5L16 4.5Z"/><path d="M16 12v6.5M16 22.5v.1"/><path d="M23.5 6.5 26 4"/></svg></span>
-        <span class="player-shortcut-copy"><span class="player-shortcut-label">Erreurs</span></span><b aria-hidden="true">↗</b>
+      <button id="dashboard-mistakes-btn" class="profile-detail-btn mistakes-shortcut-btn player-shortcut-mistakes" type="button" aria-label="Erreurs fréquentes" title="Erreurs fréquentes">
+        <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="13.5" cy="13.5" r="8.5"/><path d="m20 20 7 7M13.5 9v5.5m0 3v.1"/></svg></span>
+        <span class="player-shortcut-copy"><span class="player-shortcut-label">Erreurs fréquentes</span></span>
       </button>
     </nav>
   </section>
@@ -209,6 +197,20 @@
       <button class="game-card arcade-card arcade-timed" data-mode="timed" type="button" aria-haspopup="dialog"><span class="arcade-card-top"><span class="game-icon">◷</span></span><strong>Time Attack</strong><p data-onboarding="timedDesc">5 minutes au chrono pour répondre à un maximum de questions.</p><span class="arcade-card-bottom"><small data-onboarding="timedXp">Bonus de performance +15 XP</small><b aria-hidden="true">↗</b></span></button>
     </div>
     <div class="arcade-footer"><span class="arcade-footer-mark">XP / REWARDS</span><p class="xp-rule-note" data-onboarding="xpRule">+8 XP par bonne réponse · bonus selon le mode · aucun retrait pour les indices.</p></div>
+  </section>
+  <section class="dashboard-quick-links" aria-label="Autres raccourcis">
+    <button id="dashboard-profile-btn" class="dashboard-quick-link" type="button">
+      <span class="dashboard-quick-link-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="5"/><path d="M5.5 27c.7-5.4 4.5-8.4 10.5-8.4s9.8 3 10.5 8.4"/></svg></span>
+      <span class="dashboard-quick-link-label" data-onboarding="playerDetails">Ma fiche</span><b aria-hidden="true">↗</b>
+    </button>
+    <button id="dashboard-question-lists-btn" class="dashboard-quick-link" type="button">
+      <span class="dashboard-quick-link-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M8 6.5h15a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2Z"/><path d="M11 11h10M11 16h10M11 21h6"/></svg></span>
+      <span class="dashboard-quick-link-label">Mes listes de questions</span><b aria-hidden="true">↗</b>
+    </button>
+    <button id="dashboard-countdown-btn" class="dashboard-quick-link" type="button">
+      <span class="dashboard-quick-link-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="10.5"/><path d="M16 11.5V18l4.5 2.5M12 3.5h8M16 3.5v4"/></svg></span>
+      <span class="dashboard-quick-link-label">Agenda</span><b aria-hidden="true">↗</b>
+    </button>
   </section>
   <div id="mini-game-dialog" class="arcade-dialog-backdrop" hidden>
     <section class="arcade-dialog" role="dialog" aria-modal="true" aria-labelledby="mini-game-dialog-title" aria-describedby="mini-game-dialog-description">
@@ -776,7 +778,8 @@
 <script src="live-localization.js?v=20261202-live-localization2"></script>
 <script src="update-manager.js?v=20261209-update-01"></script>
 <script src="question-lists.js?v=20261208-question-lists-live-language1"></script>
-<script src="course-structure.js?v=20261212-course-top1"></script>
+<script src="course-structure.js?v=20261212-home-player-compact1"></script>
+<script src="dashboard-home-layout.js?v=20261212-home-player-compact1"></script>
 <script src="exam-calendar.js?v=20261212-agenda-fixed1"></script>
 <script src="scripts/kotoba-canonical-runtime.js?v=20261209-kotoba-phase3-bootstrap1"></script>
 <script src="scripts/kotoba-canonical-legacy-adapter.js?v=20261209-kotoba-phase3-bootstrap1"></script>
