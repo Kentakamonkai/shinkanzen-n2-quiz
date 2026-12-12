@@ -10,8 +10,16 @@
   courseButtons.forEach(button => {
     const course = button.dataset.course;
     button.textContent = course === '1' ? '中級1' : '中級2';
-    button.setAttribute('aria-label', course === '1' ? '中級1' : '中級2 · code requis');
-    button.title = course === '1' ? '中級1' : '中級2 · code requis';
+    const updateCourseAccessLabel = () => {
+      const locked = course === '2' && button.classList.contains('course-option-locked');
+      const label = course === '1' ? '中級1' : (locked ? '中級2 · code requis' : '中級2 · 解錠済み');
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    };
+    updateCourseAccessLabel();
+    if (course === '2' && window.MutationObserver) {
+      new MutationObserver(updateCourseAccessLabel).observe(button, { attributes: true, attributeFilter: ['class'] });
+    }
   });
 
   const openProfile = () => {
