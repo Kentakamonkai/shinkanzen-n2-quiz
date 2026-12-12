@@ -3412,7 +3412,8 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   for (const id of ids) {
     const button = page.locator("#" + id);
     await expect(button).toBeVisible();
-    await expect(button.locator(".player-shortcut-icon svg")).toHaveAttribute("viewBox", "0 0 32 32");
+    await expect(button.locator(".player-shortcut-icon img")).toBeVisible();
+    await expect(button.locator(".player-shortcut-icon img")).toHaveAttribute("src", /assets\/icons\/(stats-chart|sessions-cassette|mistakes-target)\.webp$/);
     await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
     await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
     await expect(button).toHaveAccessibleName(/.+/);
