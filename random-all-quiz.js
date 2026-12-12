@@ -111,27 +111,26 @@
     if(!all.some(question=>question._randomSubject))return null;
     const readingQuestions=all.filter(isReadingQuestion);
     const nonReadingQuestions=all.filter(question=>!isReadingQuestion(question));
-    if(!nonReadingQuestions.length)return shuffle(all).slice(0,limit);
-    // Keep 読み方 to at most one question in mixed random sessions of 10+ questions.
-    const readingAllowance=limit>=10&&readingQuestions.length?1:0;
-    const targetNonReading=Math.min(nonReadingQuestions.length,limit-readingAllowance);
+    const targetNonReading=Math.min(nonReadingQuestions.length,readingQuestions.length?Math.max(0,limit-1):limit);
     const chosen=[],chosenKeys=new Set();
     const keyOf=question=>window.studyQuestionSelection?.questionKey(question)||String(question.id||question.prompt||"");
     SUBJECT_ORDER.forEach(subject=>{
-      const group=nonReadingQuestions.filter(question=>question._randomSubject===subject);
-      if(!group.length||chosen.length>=targetNonReading)return;
+      const regular=nonReadingQuestions.filter(question=>question._randomSubject===subject);
+      const group=regular.length?regular:readingQuestions.filter(question=>question._randomSubject===subject);
+      if(!group.length||chosen.length>=limit)return;
       const candidates=window.studyQuestionSelection?.selectQuestions(group,"random-all",1)||shuffle(group).slice(0,1);
       const picked=candidates.find(question=>!chosenKeys.has(keyOf(question)));
       if(picked){chosen.push(picked);chosenKeys.add(keyOf(picked));}
     });
+    const chosenNonReading=chosen.filter(question=>!isReadingQuestion(question)).length;
     const remaining=nonReadingQuestions.filter(question=>!chosenKeys.has(keyOf(question)));
-    const slots=Math.max(0,targetNonReading-chosen.length);
+    const slots=Math.max(0,targetNonReading-chosenNonReading);
     const rest=slots?(window.studyQuestionSelection?.selectQuestions(remaining,"random-all",slots)||shuffle(remaining).slice(0,slots)):[];
     const selected=[...chosen,...rest];
-    if(readingAllowance&&selected.length<limit){
-      const reading=shuffle(readingQuestions)[0];
-      if(reading)selected.push(reading);
-    }
+    // If the available non-reading pool is smaller than the requested session,
+    // fill the remaining slots rather than shortening the quiz.
+    const remainingReadings=shuffle(readingQuestions.filter(question=>!chosenKeys.has(keyOf(question))));
+    while(selected.length<limit&&remainingReadings.length)selected.push(remainingReadings.shift());
     return shuffle(selected).slice(0,limit);
   }
   function subjectCounts(questions){
