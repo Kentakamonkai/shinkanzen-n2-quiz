@@ -169,7 +169,7 @@
       </button>
       <button id="dashboard-countdown-btn" class="profile-detail-btn countdown-shortcut-btn player-shortcut-countdown" type="button">
         <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="18" r="10.5"/><path d="M16 11.5V18l4.5 2.5M12 3.5h8M16 3.5v4M23.5 9.5l2-2"/></svg></span>
-        <span class="player-shortcut-copy"><span class="player-shortcut-label">Compte à rebours</span></span><b aria-hidden="true">↗</b>
+        <span class="player-shortcut-copy"><span class="player-shortcut-label">Agenda</span></span><b aria-hidden="true">↗</b>
       </button>
       <button id="dashboard-mistakes-btn" class="profile-detail-btn mistakes-shortcut-btn player-shortcut-mistakes" type="button">
         <span class="player-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4.5 27 25H5L16 4.5Z"/><path d="M16 12v6.5M16 22.5v.1"/><path d="M23.5 6.5 26 4"/></svg></span>
@@ -177,8 +177,8 @@
       </button>
     </nav>
   </section>
-  <section class="collective-launch-panel"><div><p class="eyebrow">赤門会 // <span data-collective="eyebrowProgress">PROGRESSION DE LA CLASSE</span></p><h2 data-collective="launchTitle">Progression de la classe</h2><p data-collective="launchLead">Fais avancer toute la classe grâce à tes réponses.</p></div><button id="dashboard-collective-btn" class="profile-detail-btn" type="button"><span data-collective="open">Voir les statistiques</span><b>↗</b></button></section>
-  <section class="random-all-portal" aria-labelledby="random-all-title">
+<section class="revision-section main-revisions-section"><div class="dashboard-section-heading"><div><p class="eyebrow" data-onboarding="studyLabel">STUDY ZONE</p><h2 data-home-revision="title">Révisions principales</h2></div><span>期末テスト</span></div><div class="main-revisions-actions"><button id="dashboard-courses-btn" class="main-revision-button main-revision-courses" type="button"><span class="main-revision-kanji" aria-hidden="true">授業</span><span class="main-revision-copy"><strong data-home-revision="courses">Cours</strong><small>文法N2 · 文法N3 · 語彙 · 漢字 · テーマ別</small></span><b aria-hidden="true">↗</b></button><button id="dashboard-tests-btn" class="main-revision-button main-revision-tests" type="button"><span class="main-revision-kanji" aria-hidden="true">試験</span><span class="main-revision-copy"><strong data-home-revision="tests">Tests</strong><small>文法N2 · 文法N3 · 語彙 · 漢字 · テーマ別</small></span><b aria-hidden="true">↗</b></button></div></section>
+<section class="random-all-portal" aria-labelledby="random-all-title">
     <div class="random-all-spark random-all-spark-one" aria-hidden="true">✦</div>
     <div class="random-all-spark random-all-spark-two" aria-hidden="true">✧</div>
     <div class="random-all-art" aria-hidden="true"><span class="random-all-orbit"></span><img src="assets/panda-chibi-happy.svg" alt=""><span class="random-all-sticker">?</span></div>
@@ -199,16 +199,8 @@
       <p id="random-all-note" class="random-all-note">Questions mélangées de toutes les matières</p>
     </div>
   </section>
-  <section class="revision-section"><div class="dashboard-section-heading"><div><p class="eyebrow" data-onboarding="studyLabel">STUDY ZONE</p><h2 data-onboarding="revisionTitle">Révisions</h2></div><span data-onboarding="revisionSub">期末テスト</span></div>
-    <div class="revision-grid">
-      <button id="dashboard-start" class="revision-tile available revision-grammar" type="button"><span class="revision-icon">📘</span><strong>文法N2</strong><small>新完全マスター</small><span class="availability" data-onboarding="available">Disponible →</span></button>
-      <button id="dashboard-n3-open" class="revision-tile available revision-n3 n3-launch-tile" type="button"><span class="revision-icon">✧</span><strong>文法N3</strong><small>Nouvelle aventure grammaticale</small><span class="availability" data-onboarding="available">Disponible →</span></button>
-      <button id="dashboard-vocabulary" class="revision-tile available revision-vocabulary" type="button"><span class="revision-icon">📚</span><strong>語彙</strong><small>まとめ 語彙 · 50問ランダム</small><span class="availability" data-onboarding="available">Disponible →</span></button>
-      <button id="dashboard-kanji" class="revision-tile available revision-kanji" type="button"><span class="revision-icon">漢</span><strong>漢字</strong><small data-onboarding="testKanji">漢字を選んで練習</small><span class="availability" data-onboarding="available">Disponible →</span></button>
-      <button id="dashboard-theme-betsu" class="revision-tile available revision-wide revision-theme" type="button"><span class="revision-icon">🗂️</span><strong>テーマ別</strong><small>第1課〜第5課 · 言葉・文法・漢字</small><span class="availability" data-onboarding="available">Disponible →</span></button>
-    </div>
-  </section>
-  <section class="game-zone arcade-zone" aria-labelledby="arcade-title">
+<section class="collective-launch-panel"><div><p class="eyebrow">赤門会 // <span data-collective="eyebrowProgress">PROGRESSION DE LA CLASSE</span></p><h2 data-collective="launchTitle">Progression de la classe</h2><p data-collective="launchLead">Fais avancer toute la classe grâce à tes réponses.</p></div><button id="dashboard-collective-btn" class="profile-detail-btn" type="button"><span data-collective="open">Voir les statistiques</span><b>↗</b></button></section>
+<section class="game-zone arcade-zone" aria-labelledby="arcade-title">
     <div class="game-zone-heading arcade-heading"><div><p class="game-kicker">AKAMONKAI // ARCADE SYSTEM</p><h2 id="arcade-title" data-onboarding="gameTitle">MINI-JEUX</h2><p data-onboarding="gameLead">Quatre défis pour tester tes connaissances et gagner de l'XP.</p></div><div class="arcade-status"><span class="arcade-status-dot"></span><span>ARCADE ONLINE</span><b>✦</b></div></div>
     <div class="game-grid arcade-grid">
       <button class="game-card arcade-card arcade-boss" data-mode="boss" type="button" aria-haspopup="dialog"><span class="arcade-card-top"><span class="game-icon">♛</span></span><strong>Boss Battle</strong><p data-onboarding="bossDesc">20 questions · 3 cœurs : un mélange des cinq matières pour vaincre le Boss.</p><span class="arcade-card-bottom"><small data-onboarding="bossXp">Bonus de défi +15 XP</small><b aria-hidden="true">↗</b></span></button>
@@ -233,6 +225,17 @@
   <p class="dashboard-admin-signature">健太</p>
   <div class="dashboard-compat hidden" aria-hidden="true"><button id="dashboard-training"></button><select id="dashboard-language-select"><option value="fr">Français</option></select><span id="daily-mission-count"></span><i id="daily-mission-fill"></i><p id="daily-mission-status"></p><button id="daily-mission-start"></button></div>
 </section>
+<section id="screen-agenda" class="screen app-page agenda-screen"><div class="section-heading"><p class="eyebrow" data-home-revision="agendaKicker">AGENDA // 学習予定</p><h1 data-home-revision="agendaTitle">Agenda</h1><p class="muted" data-home-revision="agendaLead">Tes prochaines échéances, sous contrôle.</p></div><button id="agenda-back" class="secondary-btn agenda-back-btn" type="button" data-home-revision="back">← Retour à l'accueil</button></section>
+<section id="screen-tests" class="screen app-page tests-screen"><div class="section-heading"><p class="eyebrow">期末テスト // TESTS</p><h1 data-home-revision="testsTitle">Tests</h1><p class="muted" data-home-revision="chooseSubject">Choisis une matière pour commencer.</p></div><button id="tests-back" class="secondary-btn" type="button" data-home-revision="back">← Retour à l'accueil</button><section class="revision-section"><div class="dashboard-section-heading"><div><p class="eyebrow" data-onboarding="studyLabel">STUDY ZONE</p><h2 data-onboarding="revisionTitle">Révisions</h2></div><span data-onboarding="revisionSub">期末テスト</span></div>
+    <div class="revision-grid">
+      <button id="dashboard-start" class="revision-tile available revision-grammar" type="button"><span class="revision-icon">📘</span><strong>文法N2</strong><small>新完全マスター</small><span class="availability" data-onboarding="available">Disponible →</span></button>
+      <button id="dashboard-n3-open" class="revision-tile available revision-n3 n3-launch-tile" type="button"><span class="revision-icon">✧</span><strong>文法N3</strong><small>Nouvelle aventure grammaticale</small><span class="availability" data-onboarding="available">Disponible →</span></button>
+      <button id="dashboard-vocabulary" class="revision-tile available revision-vocabulary" type="button"><span class="revision-icon">📚</span><strong>語彙</strong><small>まとめ 語彙 · 50問ランダム</small><span class="availability" data-onboarding="available">Disponible →</span></button>
+      <button id="dashboard-kanji" class="revision-tile available revision-kanji" type="button"><span class="revision-icon">漢</span><strong>漢字</strong><small data-onboarding="testKanji">漢字を選んで練習</small><span class="availability" data-onboarding="available">Disponible →</span></button>
+      <button id="dashboard-theme-betsu" class="revision-tile available revision-wide revision-theme" type="button"><span class="revision-icon">🗂️</span><strong>テーマ別</strong><small>第1課〜第5課 · 言葉・文法・漢字</small><span class="availability" data-onboarding="available">Disponible →</span></button>
+    </div>
+  </section></section>
+<section id="screen-courses" class="screen app-page courses-screen"><div class="section-heading"><p class="eyebrow">授業 // STUDY MATERIAL</p><h1 data-home-revision="coursesTitle">Cours</h1><p class="muted" data-home-revision="coursesPending">Les supports de cours seront ajoutés après l'import des PDF.</p></div><div class="course-material-pending"><span aria-hidden="true">授業</span><p data-home-revision="coursesPending">Les supports de cours seront ajoutés après l'import des PDF.</p></div><button id="courses-back" class="secondary-btn" type="button" data-home-revision="back">← Retour à l'accueil</button></section>
 <section id="screen-admin" class="screen app-page admin-screen">
 <div class="section-heading"><p class="eyebrow" data-admin-i18n="adminEyebrow">ADMINISTRATION</p><h1>Admin</h1><p class="muted" data-admin-i18n="adminIntro">Centre de pilotage du site : activité pédagogique, retours des utilisateurs et audience.</p></div>
 <div id="admin-login-panel" class="admin-login-panel"><form id="admin-login-form" class="admin-login-form"><label for="admin-password" data-admin-i18n="password">Mot de passe</label><input id="admin-password" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="Mot de passe" data-admin-i18n-placeholder="password" required><button class="primary-btn" type="submit" data-admin-i18n="accessAdmin">Accéder à l'administration</button><p id="admin-login-error" class="admin-login-error" aria-live="polite"></p></form><div id="admin-panda-surprise" class="admin-panda-surprise" hidden role="status" aria-live="polite"><img src="assets/panda-chibi.svg" alt="" loading="lazy"><span data-admin-i18n="pandaNiceTry">Bien essayé !</span></div><p class="admin-security-note" data-admin-i18n="securityNote">Ce code masque simplement l'interface : il est intégré au JavaScript public et ne constitue pas une authentification sécurisée. Aucune donnée personnelle individuelle n'est affichée ici.</p></div>
@@ -408,22 +411,7 @@
   </div>
   <div class="sticky-actions"><button id="question-lists-back" class="secondary-btn" type="button">← Retour à l’accueil</button></div>
 </section>
-<section id="screen-countdown" class="screen app-page countdown-screen">
-  <div class="countdown-orbit orbit-one"></div><div class="countdown-orbit orbit-two"></div>
-  <div class="countdown-content">
-    <p class="eyebrow">MISSION // 期末テスト</p>
-    <h1>Le compte à rebours final</h1>
-    <p class="countdown-subtitle">中級1 · Mercredi 9 décembre 2026 · 13:30 (Japon)</p>
-    <div id="exam-countdown" class="countdown-digits" aria-live="off">
-      <div><strong data-countdown="days">---</strong><span>JOURS</span></div><i>:</i>
-      <div><strong data-countdown="hours">--</strong><span>HEURES</span></div><i>:</i>
-      <div><strong data-countdown="minutes">--</strong><span>MINUTES</span></div><i>:</i>
-      <div><strong data-countdown="seconds">--</strong><span>SECONDES</span></div>
-    </div>
-    <p class="countdown-motivation">Chaque minute compte. Révise intelligemment, pas dans la panique.</p>
-    <button id="countdown-back" class="primary-btn" type="button">Retour à l'accueil</button>
-  </div>
-</section>
+
 <section id="screen-profile" class="screen app-page">
   <div class="section-heading"><p class="eyebrow" data-onboarding="profileKicker">TON ESPACE</p><h1 id="profile-heading">Profil</h1><p class="muted" id="profile-intro">Personnalise ton personnage et consulte tes récompenses.</p></div>
   <section class="character-hero">

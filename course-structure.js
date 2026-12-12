@@ -30,9 +30,10 @@
         <span class="course-option-state" data-course-lock-label>🔒 コードで解錠</span>
       </button>
     </div>`;
-  dashboard.insertBefore(nav, dashboard.firstChild);
+  const playerCard = dashboard.querySelector(".player-summary-card");
+  if (playerCard) playerCard.after(nav); else dashboard.prepend(nav);
 
-  const existingSections = [...dashboard.children].filter(el => el !== nav);
+  const existingSections = [...dashboard.children].filter(el => el !== nav && el !== playerCard);
   const placeholder = document.createElement('section');
   placeholder.className = 'course-coming-soon hidden';
   placeholder.innerHTML = `
