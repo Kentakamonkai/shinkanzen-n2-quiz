@@ -5063,3 +5063,32 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 }
 
 #screen-dashboard .player-shortcut-icon img{display:block;width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+
+
+/* Dashboard shortcut artwork: let each illustration occupy the button itself. */
+#screen-dashboard .player-shortcut-icon{
+  display:grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  flex:1 1 auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  color:inherit!important;
+}
+#screen-dashboard .player-shortcut-icon img{
+  display:block;
+  width:calc(100% - 2px);
+  height:calc(100% - 2px);
+  max-width:42px;
+  max-height:42px;
+  object-fit:contain;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.2));
+}

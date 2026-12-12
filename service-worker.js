@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v53";
+const CACHE_NAME = "akamonkai-study-pwa-v54";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -83,8 +83,8 @@ const APP_SHELL = [
   "./assets/panda-chibi-happy.svg",
   "./assets/panda-chibi-worried.svg",
   "./assets/app-icon.svg",
-  "./assets/icons/stats-chart.webp",
-  "./assets/icons/sessions-cassette.webp",
+  "./assets/icons/stats-chart.svg",
+  "./assets/icons/sessions-cassette.svg",
   "./assets/icons/mistakes-target.svg"
 ];
 function reportWorkerError(error, resource) {
