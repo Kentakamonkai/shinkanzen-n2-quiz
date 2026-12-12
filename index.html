@@ -304,10 +304,9 @@
 
  <section id="admin-lab-view" class="admin-lab-view hidden" aria-labelledby="admin-lab-title">
   <div class="admin-lab-heading"><div><p class="eyebrow">KIMATSU / DESIGN LAB</p><h2 id="admin-lab-title">Laboratoire de design</h2><p class="muted">Des prototypes isolés du site réel. Compare les pistes, marque tes préférées et discutons avant toute intégration.</p></div><button id="admin-lab-back" class="secondary-btn" type="button">← Retour à l’administration</button></div>
-  <nav class="admin-lab-categories" aria-label="Catégorie du laboratoire"><span class="admin-lab-category is-active" data-lab-category="player-card" aria-current="page">Carte joueur <span>10 essais</span></span></nav>
-  <div class="admin-lab-category-intro"><span class="admin-lab-category-mark">01</span><div><strong>CARTE JOUEUR</strong><p>10 compositions compactes · bleu nuit · bleu électrique · or métallique · blanc froid</p></div></div>
-  <div id="admin-player-card-experiments" class="admin-player-card-experiments"></div>
-  <p class="admin-lab-footnote">Aperçus de démonstration : aucune donnée de profil n’est modifiée. Le compte à rebours est volontairement séparé de la carte joueur dans les 10 pistes.</p>
+  <nav class="admin-lab-categories" aria-label="Catégorie du laboratoire"><button class="admin-lab-category is-active" type="button" data-lab-category="player-card" aria-pressed="true">Carte joueur <span>20 essais</span></button><button class="admin-lab-category" type="button" data-lab-category="homepage" aria-pressed="false">Page principale <span>15 propositions</span></button></nav>
+  <section id="admin-player-card-lab-panel" class="admin-lab-panel"><div class="admin-lab-category-intro"><span class="admin-lab-category-mark">01</span><div><strong>CARTE JOUEUR</strong><p>20 compositions compactes · bleu nuit · bleu électrique · or métallique · blanc froid</p></div></div><div id="admin-player-card-experiments" class="admin-player-card-experiments"></div><p class="admin-lab-footnote">Aperçus de démonstration : aucune donnée de profil n’est modifiée.</p></section>
+  <section id="admin-homepage-lab-panel" class="admin-lab-panel hidden"><div class="admin-lab-category-intro"><span class="admin-lab-category-mark">02</span><div><strong>PAGE PRINCIPALE</strong><p>15 propositions statiques · duo rouge électrique / bleu électrique · organisation complète du tableau de bord</p></div></div><p class="admin-home-lab-intro">Compare les compositions sans modifier la vraie page d’accueil. Les cartes Cours et Tests sont des aperçus visuels uniquement ; les effets lumineux sont simulés dans chaque proposition.</p><div id="admin-homepage-experiments" class="admin-homepage-experiments"></div><p class="admin-lab-footnote">Les favoris sont enregistrés séparément de ceux de la carte joueur. Aucune navigation ni donnée réelle n’est déclenchée depuis ces aperçus.</p></section>
  </section>
 </div>
 <div class="sticky-actions"><button id="admin-back" class="secondary-btn" type="button">Retour à l'accueil</button></div></section>
@@ -783,6 +782,7 @@
 <script src="admin-changelog.js?v=20261205-release-notes1"></script>
 <script src="admin.js?v=20261212-random-restart-reading1"></script>
 <script src="admin-design-lab.js?v=20261205-title-lab2"></script>
+<script src="admin-homepage-lab.js?v=20261212-homepage-lab1"></script>
 <script src="pwa.js?v=20261205-secondary-i18n1"></script>
 <script src="study-companion.js?v=20261208-language-fix1"></script>
 <script src="live-localization.js?v=20261202-live-localization2"></script>
