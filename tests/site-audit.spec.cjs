@@ -89,6 +89,13 @@ test("N2 extra grammar corrections preserve the target forms and all 11 translat
   }
 });
 
+
+async function openTests(page) {
+  const testsButton = page.locator("#dashboard-tests-btn");
+  if (await testsButton.isVisible()) await testsButton.click();
+  await expect(page.locator("#revision-grid, .revision-grid")).toBeVisible();
+}
+
 async function prepareFirstTime(page) {
   await page.addInitScript(() => {
     if (!localStorage.getItem("shinkanzenN2Language")) localStorage.setItem("shinkanzenN2Language", "fr");
@@ -144,7 +151,9 @@ test("site boots without uncaught JavaScript errors or missing local assets", as
   await prepare(page);
   await page.waitForTimeout(1200);
   await expect(page.locator("#dashboard-greeting")).toContainText("Audit Playwright");
-  await expect(page.locator("#revision-grid, .revision-grid")).toBeVisible();
+  await expect(page.locator("#dashboard-courses-btn")).toBeVisible();
+  await expect(page.locator("#dashboard-tests-btn")).toBeVisible();
+  await expect(page.locator("#revision-grid, .revision-grid")).toBeHidden();
   await screenshot(page, "dashboard-desktop");
 
   expect(pageErrors, "Uncaught JavaScript errors").toEqual([]);
@@ -163,6 +172,8 @@ test("dashboard layout stays within all target viewport widths", async ({ page }
 
 test("contextual dictionary opens readable, localized word cards without affecting Kanji", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-start").click();
   for (const block of await page.locator("[data-n2-block]").all()) await block.click();
   await page.locator("#n2-start-test").click();
@@ -186,6 +197,8 @@ test("contextual dictionary opens readable, localized word cards without affecti
 
 test("N2 selection, quiz answer feedback and progression work", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-start").click();
   await expect(page.locator("#screen-n2-world")).toHaveClass(/active/);
   await expect(page.locator("[data-n2-block]")).toHaveCount(8);
@@ -208,6 +221,8 @@ test("N2 selection, quiz answer feedback and progression work", async ({ page })
 
 test("N3 chapter selection and quiz can be started", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-n3-open").click();
   await expect(page.locator("#screen-n3-world")).toHaveClass(/active/);
   await expect(page.locator("[data-n3-block]")).toHaveCount(9);
@@ -224,6 +239,8 @@ test("N3 chapter selection and quiz can be started", async ({ page }) => {
 
 test("N3 session selector sits beside Start and answer feedback omits contextual why and fixed footnote", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-n3-open").click();
   const footer = page.locator(".n3-selection-footer");
   await expect(footer.locator(".n3-session-size")).toBeVisible();
@@ -433,6 +450,8 @@ test("N3 common history opens results, resumes the standalone session and delete
 
 test("vocabulary selector renders its days and session controls", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-vocabulary").click();
   await expect(page.locator("#screen-vocabulary")).toHaveClass(/active/);
   await expect(page.locator("[data-vocab-day]").first()).toBeVisible();
@@ -444,6 +463,8 @@ test("vocabulary selector renders its days and session controls", async ({ page 
 
 test("theme-by-theme categories, chapter selection and practice work", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-theme-betsu").click();
   await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
   await expect(page.locator("[data-theme-cat]")).toHaveCount(3);
@@ -485,6 +506,8 @@ test("kanji dataset covers every expected study range with complete entries", as
 
 test("kanji selection and the appropriate flashcard answer path work", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-kanji").click();
   await expect(page.locator("#screen-kanji-study")).toHaveClass(/active/);
   await expect(page.locator("[data-range]")).toHaveCount(6);
@@ -542,6 +565,8 @@ test("kanji repeats are explicitly marked as review without increasing unique pr
     }
     localStorage.setItem("kanji-study-progress-v1", JSON.stringify(progress));
   });
+  await openTests(page);
+
   await page.locator("#dashboard-kanji").click();
   await page.locator("[data-range='0']").click();
   page.once("dialog", dialog => dialog.accept());
@@ -564,6 +589,8 @@ test("kanji repeats are explicitly marked as review without increasing unique pr
 
 test("kanji incorrect answers are saved to focused review", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-kanji").click();
   const target = await page.evaluate(() => {
     const rows = window.KANJI_STUDY_DATA || [];
@@ -679,6 +706,8 @@ test("secondary pages render and settings can change locale", async ({ page }) =
 
 test("kanji mastery requires two Easy ratings and persists after the session", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-kanji").click();
   const target = await page.evaluate(() => {
     const rows = window.KANJI_STUDY_DATA || [];
@@ -733,6 +762,8 @@ test("mobile navigation and quiz controls remain reachable", async ({ page }) =>
   await prepare(page);
   await page.setViewportSize({ width: 390, height: 844 });
   await assertNoHorizontalOverflow(page, "mobile-dashboard");
+  await openTests(page);
+
   await page.locator("#dashboard-start").click();
   for (const block of await page.locator("[data-n2-block]").all()) await block.click();
   await page.locator("#n2-start-test").click();
@@ -1529,6 +1560,9 @@ test("N2 question reports submit the current question context exactly once", asy
     else await dialog.accept();
   });
 
+  await openTests(page);
+
+
   await page.locator("#dashboard-start").click();
   await page.locator("[data-n2-block='1']").click();
   await page.locator("#n2-start-test").click();
@@ -1553,6 +1587,9 @@ test("N3 question reports submit the current question context exactly once", asy
     if (dialog.type() === "prompt") await dialog.accept("Traduction à vérifier");
     else await dialog.accept();
   });
+
+  await openTests(page);
+
 
   await page.locator("#dashboard-n3-open").click();
   await page.locator("[data-n3-block='1']").click();
@@ -1579,6 +1616,9 @@ test("kanji question reports submit the current word context exactly once", asyn
     else if (dialog.type() === "prompt") await dialog.accept("Lecture à vérifier");
     else await dialog.accept();
   });
+
+  await openTests(page);
+
 
   await page.locator("#dashboard-kanji").click();
   await page.locator("[data-range='0']").click();
@@ -1863,6 +1903,8 @@ test("theme-by-theme question reports submit the active question context once", 
     if (dialog.type() === "prompt") await dialog.accept("Question thématique à corriger");
     else await dialog.accept();
   });
+  await openTests(page);
+
   await page.locator("#dashboard-theme-betsu").click();
   await page.locator("[data-theme-cat='grammar']").click();
   await page.locator("[data-theme-ch='all']").click();
@@ -2844,6 +2886,8 @@ test("active quiz feedback displays only the translation belonging to its source
 
 test("N3 answer feedback renders its sentence and grammar sections without contextual why", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-n3-open").click();
   await expect(page.locator("#screen-n3-world")).toHaveClass(/active/);
   for (const block of await page.locator("[data-n3-block]").all()) await block.click();
@@ -2863,6 +2907,8 @@ test("N3 answer feedback renders its sentence and grammar sections without conte
 
 test("Vocabulary session answers show the localized definition in feedback", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-vocabulary").click();
   await expect(page.locator("#screen-vocabulary")).toHaveClass(/active/);
   await page.locator('[data-vocab-day="1-1"]').click();
@@ -2885,6 +2931,8 @@ test("Vocabulary session answers show the localized definition in feedback", asy
 
 test("Vocabulary saved sessions resume the exact question and localized definition", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-vocabulary").click();
   await page.locator('[data-vocab-day="1-1"]').click();
   await page.locator("#vocab-start").click();
@@ -2950,6 +2998,8 @@ test("Theme-betsu vocabulary feedback displays the French definition of the acti
     if (fixture.length !== 4) throw new Error("The four deterministic Theme-betsu vocabulary fixtures are required");
     window.THEME_BETSU_DATA.vocabulary = fixture;
   });
+  await openTests(page);
+
   await page.locator("#dashboard-theme-betsu").click();
   await page.locator('[data-theme-cat="vocab"]').click();
   await page.locator('[data-theme-ch="all"]').click();
@@ -3064,6 +3114,8 @@ test("Theme-betsu vocabulary resumed in the common quiz shows an explicit Englis
 
 test("Theme-betsu kanji feedback shows the expected reading without inventing a sentence translation", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-theme-betsu").click();
   await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
   await page.locator('[data-theme-cat="kanji"]').click();
@@ -3095,6 +3147,8 @@ test("Theme-betsu kanji feedback shows the expected reading without inventing a 
 
 test("Theme-betsu kanji practice keeps all 88 A/B entries including historical pairs", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-theme-betsu").click();
   await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
   await page.locator('[data-theme-cat="kanji"]').click();
@@ -3162,6 +3216,8 @@ test("deleting a kanji session from common history removes its dedicated record"
 
 test("N2 base feedback displays the translation mapped to the active question", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-start").click();
   await expect(page.locator("#screen-n2-world")).toHaveClass(/active/);
   for (const block of await page.locator("[data-n2-block]").all()) await block.click();
@@ -3746,6 +3802,8 @@ test("N2 extra grammar sessions resume the real saved question and localized fee
 
 test("Theme-betsu grammar feedback uses the selected locale and keeps the grammar point separate", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-theme-betsu").click();
   await page.locator('[data-theme-cat="grammar"]').click();
   await page.locator('[data-theme-ch="all"]').click();
@@ -3855,6 +3913,8 @@ test("N2 extra grammar sessions resume with the exact English translation after 
 
 test("quiz feedback and next-question actions remain dark and in document flow on desktop and mobile", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-start").click();
   for (const block of await page.locator("[data-n2-block]").all()) await block.click();
   await page.locator("#n2-start-test").click();
@@ -3892,6 +3952,8 @@ test("quiz feedback and next-question actions remain dark and in document flow o
 
 test("N3 answer feedback and question action are readable in night mode on mobile", async ({ page }) => {
   await prepare(page);
+  await openTests(page);
+
   await page.locator("#dashboard-n3-open").click();
   for (const block of await page.locator("[data-n3-block]").all()) await block.click();
   await page.locator("#n3-start-test").click();
@@ -3983,6 +4045,9 @@ test("final night-mode selection surfaces are dark and Theme-betsu chapter label
   });
   expect(collective.background).not.toBe("rgb(255, 255, 255)");
   expect(collective.text).toBe("rgb(237, 243, 255)");
+
+  await openTests(page);
+
 
   await page.locator("#dashboard-theme-betsu").click();
   await page.locator('[data-theme-cat="vocab"]').click();
