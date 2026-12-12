@@ -12,7 +12,7 @@ assert.match(app,/closeRestartDialog\(\);restartCurrentSession\(\)/,"both restar
 assert.match(app,/result-restart[\s\S]{0,100}restartCurrentSession/,"the results restart button must preserve the mode");
 assert.match(app,/const jumpAllowed=state\.mode==="classic"&&state\.subjectId!=="vocabulary"/,"the jump control must remain hidden in random modes");
 assert.match(random,/function isReadingQuestion\(question\)/);
-assert.match(random,/const readingAllowance=limit>=10&&readingQuestions\.length\?1:0/,"mixed random sessions of at least 10 questions may include at most one reading question");
+assert.match(random,/const targetNonReading=Math.min\\(nonReadingQuestions\\.length,readingQuestions\\.length\\?Math.max\\(0,limit-1\\):limit\\)/,"mixed random sessions prioritize non-reading questions when available");
 assert.match(random,/const nonReadingQuestions=all\.filter\(question=>!isReadingQuestion\(question\)\)/);
 assert.match(random,/SUBJECT_ORDER\.forEach\(subject=>\{/);
 assert.match(html,/random-all-quiz\.js\?v=20261212-random-restart-reading1/);
