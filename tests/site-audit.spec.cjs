@@ -671,7 +671,7 @@ test("homepage sections follow the requested order and keep main actions side by
   expect(order).toEqual(["player-summary-card", "revision-section main-revisions-section", "random-all-portal", "collective-launch-panel", "game-zone arcade-zone"]);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".main-revisions-actions")).toHaveCSS("grid-template-columns", /\S+\s+\S+/);
-  await expect(page.locator("#dashboard-countdown-btn .player-shortcut-label")).toHaveText("Agenda");
+  await expect(page.locator("#dashboard-countdown-btn .dashboard-quick-link-label")).toHaveText("Agenda");
 });
 
 test("secondary pages render and settings can change locale", async ({ page }) => {
@@ -1514,25 +1514,47 @@ test("first-time player creation selects an avatar and persists the profile", as
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
   await expect(page.locator("#dashboard-avatar")).toBeVisible();
-  await expect(page.locator("#dashboard-avatar")).toHaveAttribute("aria-label", "Animer l’avatar du joueur");
+  await expect(page.locator("#dashboard-avatar")).toHaveAttribute("aria-label", "Ouvrir la fiche personnage");
 });
 
-test("avatar controls are localized, keyboard accessible and respect reduced motion", async ({ page }) => {
+test("dashboard avatar opens the character profile and remains keyboard accessible", async ({ page }) => {
   await prepare(page);
   const dashboardAvatar = page.locator("#dashboard-avatar");
+  const profileLabels = {
+    fr: "Ouvrir la fiche personnage",
+    en: "Open character profile",
+    vi: "Mở hồ sơ nhân vật",
+    "zh-CN": "打开角色资料",
+    "zh-TW": "開啟角色資料",
+    ko: "캐릭터 프로필 열기",
+    es: "Abrir perfil del personaje",
+    it: "Apri il profilo del personaggio",
+    ne: "खेलाडीको प्रोफाइल खोल्नुहोस्",
+    my: "ဇာတ်ကောင်ပရိုဖိုင်ကို ဖွင့်ပါ",
+    be: "Адкрыць профіль персанажа"
+  };
   await expect(dashboardAvatar).toHaveAttribute("role", "button");
   await expect(dashboardAvatar).toHaveAttribute("tabindex", "0");
-  await expect(dashboardAvatar).toHaveAttribute("aria-label", "Animer l’avatar du joueur");
+  await expect(dashboardAvatar).toHaveAttribute("aria-label", profileLabels.fr);
 
   await dashboardAvatar.click();
-  await expect.poll(() => dashboardAvatar.locator(".avatar-3d").getAttribute("class"))
-    .toContain("avatar-click-replay");
+  await expect(page.locator("#screen-profile")).toHaveClass(/active/);
+  await page.locator("#global-home-btn").click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
 
   await dashboardAvatar.focus();
   await page.keyboard.press("Enter");
-  await expect.poll(() => dashboardAvatar.locator(".avatar-3d").getAttribute("class"))
-    .toContain("avatar-click-replay");
+  await expect(page.locator("#screen-profile")).toHaveClass(/active/);
 
+  await page.locator("#settings-open").click();
+  for (const [language, label] of Object.entries(profileLabels)) {
+    await page.locator("#settings-language-select").selectOption(language);
+    await expect(dashboardAvatar).toHaveAttribute("aria-label", label);
+    await expect(dashboardAvatar).toHaveAttribute("title", label);
+  }
+
+  await page.locator("#global-home-btn").click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
   await page.locator("#dashboard-profile-btn").click();
   const profileAvatar = page.locator("#profile-avatar");
   await expect(profileAvatar).toHaveAttribute("role", "button");
@@ -1541,33 +1563,8 @@ test("avatar controls are localized, keyboard accessible and respect reduced mot
   await expect.poll(() => profileAvatar.locator(".avatar-3d").getAttribute("class"))
     .toContain("avatar-click-replay");
 
-  const labels = {
-    fr: "Animer l’avatar du joueur",
-    en: "Animate player avatar",
-    vi: "Tạo hoạt ảnh cho nhân vật",
-    "zh-CN": "播放玩家角色动画",
-    "zh-TW": "播放玩家角色動畫",
-    ko: "플레이어 캐릭터 애니메이션",
-    es: "Animar el avatar del jugador",
-    it: "Anima l'avatar del giocatore",
-    ne: "खेलाडीको अवतार चलाउनुहोस्",
-    my: "ကစားသမားရုပ်ပုံကို လှုပ်ရှားစေပါ",
-    be: "Анімаваць аватар гульца"
-  };
-  await page.locator("#settings-open").click();
-  for (const [language, label] of Object.entries(labels)) {
-    await page.locator("#settings-language-select").selectOption(language);
-    await expect(dashboardAvatar).toHaveAttribute("aria-label", label);
-    await expect(profileAvatar).toHaveAttribute("aria-label", label);
-    await expect(dashboardAvatar).toHaveAttribute("title", /.+/);
-  }
-
-  await page.locator("#global-home-btn").click();
-  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
-
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await dashboardAvatar.click();
-  const animationName = await dashboardAvatar.locator(".avatar-3d .avatar-emoji")
+  const animationName = await profileAvatar.locator(".avatar-3d .avatar-emoji")
     .evaluate(element => getComputedStyle(element).animationName);
   expect(animationName).toBe("none");
 });
@@ -3402,18 +3399,15 @@ test("question action controls clearly distinguish saving from reporting", async
 });
 
 
-test("player card shows six distinct, accessible shortcut icons in a responsive grid", async ({ page }) => {
+test("player card shows three compact, accessible shortcut icons and moves secondary links below the games", async ({ page }) => {
   await prepare(page);
   const ids = [
-    "dashboard-profile-btn",
     "dashboard-progress-btn",
     "dashboard-sessions-btn",
-    "dashboard-question-lists-btn",
-    "dashboard-countdown-btn",
     "dashboard-mistakes-btn"
   ];
   const buttons = page.locator("#screen-dashboard .player-card-actions .profile-detail-btn");
-  await expect(buttons).toHaveCount(6);
+  await expect(buttons).toHaveCount(3);
   await expect(page.locator("#dashboard-question-lists-count")).toHaveCount(0);
   for (const id of ids) {
     const button = page.locator("#" + id);
@@ -3421,20 +3415,29 @@ test("player card shows six distinct, accessible shortcut icons in a responsive 
     await expect(button.locator(".player-shortcut-icon svg")).toHaveAttribute("viewBox", "0 0 32 32");
     await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
     await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
-    const iconAlignment = await button.locator(".player-shortcut-icon").evaluate(node => {
-      const style = getComputedStyle(node);
-      return [style.display, style.alignItems, style.justifyContent];
-    });
-    expect(iconAlignment).toEqual(["flex", "center", "center"]);
+    await expect(button).toHaveAccessibleName(/.+/);
   }
+  const secondaryLinks = [
+    ["dashboard-profile-btn", "Ma fiche"],
+    ["dashboard-question-lists-btn", "Mes listes de questions"],
+    ["dashboard-countdown-btn", "Agenda"]
+  ];
+  for (const [id, label] of secondaryLinks) {
+    const button = page.locator("#" + id);
+    await expect(button).toBeVisible();
+    await expect(button.locator(".dashboard-quick-link-label")).toHaveText(label);
+  }
+  const order = await page.locator("#screen-dashboard > .game-zone, #screen-dashboard > .dashboard-quick-links")
+    .evaluateAll(nodes => nodes.map(node => node.classList.contains("dashboard-quick-links") ? "quick-links" : "games"));
+  expect(order).toEqual(["games", "quick-links"]);
+
   await page.setViewportSize({ width: 1280, height: 900 });
   const desktopColumns = await buttons.first().evaluate(node => getComputedStyle(node.parentElement).gridTemplateColumns.split(" ").length);
   expect(desktopColumns).toBe(3);
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileColumns = await buttons.first().evaluate(node => getComputedStyle(node.parentElement).gridTemplateColumns.split(" ").length);
-  expect(mobileColumns).toBe(2);
+  expect(mobileColumns).toBe(3);
 });
-
 
 
 async function assertThemeBetsuHistoryDetailsAndDelete(page, category) {
