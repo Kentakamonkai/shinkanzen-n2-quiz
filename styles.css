@@ -5092,3 +5092,14 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   object-fit:contain;
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.2));
 }
+
+
+/* Saved-session artwork and every bottom-navigation icon use grayscale,
+   including the active destination. Keep the folder's play badge visible. */
+#screen-dashboard .player-shortcut-sessions .player-shortcut-icon img{
+  filter:grayscale(1) drop-shadow(0 2px 2px rgba(0,0,0,.2))!important;
+}
+.mobile-nav .mobile-nav-icon,
+.mobile-nav button.active .mobile-nav-icon{
+  filter:grayscale(1) brightness(.9) contrast(.95)!important;
+}
