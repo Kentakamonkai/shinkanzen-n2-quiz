@@ -2706,18 +2706,24 @@ function removeCurrentSession(){
   if(deleted?.subjectId==="kanji"){try{const history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");localStorage.setItem("kanji-study-sessions-v1",JSON.stringify(history.filter(item=>item.id!==id)));}catch(error){}}
   renderSaves();renderProgress();renderMistakeNotebook(true);
 }
+function restartCurrentSession(){
+  const mode=state.mode||"classic";
+  if(mode==="classic"){startSession();return;}
+  const order=Array.isArray(state.order)?shuffle(state.order.slice()):null;
+  startSession(mode,order,order?order.length:null);
+}
 $("restart-btn").addEventListener("click",openRestartDialog);
 $("restart-save").addEventListener("click",()=>{
-  state.paused=true;saveSession();closeRestartDialog();startSession();
+  state.paused=true;saveSession();closeRestartDialog();restartCurrentSession();
 });
 $("restart-discard").addEventListener("click",()=>{
-  removeCurrentSession();closeRestartDialog();startSession();
+  removeCurrentSession();closeRestartDialog();restartCurrentSession();
 });
 $("restart-cancel").addEventListener("click",closeRestartDialog);
 $("restart-dialog").addEventListener("click",event=>{if(event.target===$("restart-dialog"))closeRestartDialog();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("restart-dialog").classList.contains("hidden"))closeRestartDialog();});
 $("result-continue").addEventListener("click",returnToQuiz);
-$("result-restart").addEventListener("click",startSession);
+$("result-restart").addEventListener("click",restartCurrentSession);
 $("language-select").addEventListener("change",event=>setAppLanguage(event.target.value));
 $("sessions-list").addEventListener("click",event=>{
   const button=event.target.closest("button[data-action]");
