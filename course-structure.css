@@ -30,3 +30,64 @@ body[data-theme="night"] .course-code-dialog input::placeholder{color:#8292ad}
 body[data-theme="night"] .course-code-dialog .primary-btn{
   background:#3979df;color:#fff;border-color:#3979df;
 }
+
+
+/* Compact gold course selector: two clear course buttons, always side by side. */
+.course-switcher{
+  width:min(100%,560px);
+  margin:0 auto 14px;
+  padding:7px;
+  border:1px solid rgba(171,133,64,.36);
+  border-radius:12px;
+  background:linear-gradient(125deg,#f5ecd5,#e8d8b2 52%,#f7efd9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 5px 15px rgba(91,68,31,.08);
+}
+.course-switcher-heading{display:none!important}
+.course-switcher-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.course-switcher .course-option{
+  display:grid;
+  place-items:center;
+  min-height:38px;
+  padding:7px 10px;
+  border:1px solid rgba(156,122,59,.34);
+  border-radius:8px;
+  background:linear-gradient(180deg,rgba(255,252,242,.9),rgba(235,222,190,.88));
+  color:#554526;
+  text-align:center;
+  font-family:"Noto Serif JP",serif;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:.08em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 5px rgba(83,61,27,.08);
+  transition:transform .16s ease,filter .16s ease,border-color .16s ease;
+}
+.course-switcher .course-option>*{display:none!important}
+.course-switcher .course-option::before{content:attr(data-course-label)}
+.course-switcher .course-option[data-course="1"]::before{content:"中級1"}
+.course-switcher .course-option[data-course="2"]::before{content:"中級2"}
+.course-switcher .course-option.is-active{
+  border-color:#b58b3d;
+  background:linear-gradient(135deg,#80602a,#5a421e);
+  color:#fff3d2;
+  box-shadow:inset 0 1px 0 rgba(255,239,193,.4),inset 0 -2px 0 rgba(36,23,7,.3),0 3px 8px rgba(77,53,17,.2);
+}
+.course-switcher .course-option-locked:not(.is-active){border-style:dashed}
+.course-switcher .course-option:hover{transform:translateY(-1px);filter:brightness(1.04)}
+@media(max-width:600px){
+  .course-switcher{width:100%;margin-bottom:11px;padding:6px}
+  .course-switcher-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .course-switcher .course-option{min-height:36px;padding:6px;font-size:13px}
+}
+body[data-theme="night"] .course-switcher{
+  background:linear-gradient(125deg,#45391f,#302719 55%,#4a3b20);
+  border-color:#927442;
+}
+body[data-theme="night"] .course-switcher .course-option{
+  background:linear-gradient(180deg,#29344a,#1b2639);
+  border-color:#6c5a37;
+  color:#f3e4bd;
+}
+body[data-theme="night"] .course-switcher .course-option.is-active{
+  background:linear-gradient(135deg,#80602a,#5a421e);
+  color:#fff3d2;
+}
