@@ -16,5 +16,5 @@ assert.match(random,/const targetNonReading=Math.min\(nonReadingQuestions\.lengt
 assert.match(random,/const nonReadingQuestions=all\.filter\(question=>!isReadingQuestion\(question\)\)/);
 assert.match(random,/SUBJECT_ORDER\.forEach\(subject=>\{/);
 assert.match(html,/random-all-quiz\.js\?v=20261212-random-restart-reading1/);
-assert.match(worker,/akamonkai-study-pwa-v54/);
+assert.match(worker,/akamonkai-study-pwa-v55/);
 console.log("Random restart and reading-frequency regression checks passed.");
