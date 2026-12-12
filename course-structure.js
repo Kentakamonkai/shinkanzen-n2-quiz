@@ -31,7 +31,7 @@
       </button>
     </div>`;
   const playerCard = dashboard.querySelector(".player-summary-card");
-  if (playerCard) playerCard.append(nav); else dashboard.prepend(nav);
+  if (playerCard) dashboard.insertBefore(nav, playerCard); else dashboard.prepend(nav);
 
   const existingSections = [...dashboard.children].filter(el => el !== nav && el !== playerCard);
   const placeholder = document.createElement('section');
