@@ -3431,12 +3431,45 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     .evaluateAll(nodes => nodes.map(node => node.classList.contains("dashboard-quick-links") ? "quick-links" : "games"));
   expect(order).toEqual(["games", "quick-links"]);
 
+  const title = page.locator("#dashboard-honorary-title");
+  await expect(title).toBeVisible();
+  const titleSpacing = await title.evaluate(node => ({
+    paddingLeft: parseFloat(getComputedStyle(node).paddingLeft),
+    paddingRight: parseFloat(getComputedStyle(node).paddingRight),
+    starLeft: getComputedStyle(node, "::before").left
+  }));
+  expect(titleSpacing.paddingLeft).toBeGreaterThan(titleSpacing.paddingRight);
+  expect(titleSpacing.starLeft).not.toBe("auto");
+
   await page.setViewportSize({ width: 1280, height: 900 });
-  const desktopColumns = await buttons.first().evaluate(node => getComputedStyle(node.parentElement).gridTemplateColumns.split(" ").length);
-  expect(desktopColumns).toBe(3);
+  const desktopLayout = await buttons.first().evaluate(node => {
+    const parent = node.parentElement;
+    const rect = parent.getBoundingClientRect();
+    const childRects = [...parent.children].map(child => child.getBoundingClientRect());
+    return {
+      columns: getComputedStyle(parent).gridTemplateColumns.split(" ").length,
+      width: rect.width,
+      allInside: childRects.every(child => child.left >= rect.left && child.right <= rect.right)
+    };
+  });
+  expect(desktopLayout.columns).toBe(3);
+  expect(desktopLayout.width).toBeGreaterThanOrEqual(150);
+  expect(desktopLayout.allInside).toBe(true);
+
   await page.setViewportSize({ width: 390, height: 844 });
-  const mobileColumns = await buttons.first().evaluate(node => getComputedStyle(node.parentElement).gridTemplateColumns.split(" ").length);
-  expect(mobileColumns).toBe(3);
+  const mobileLayout = await buttons.first().evaluate(node => {
+    const parent = node.parentElement;
+    const rect = parent.getBoundingClientRect();
+    const childRects = [...parent.children].map(child => child.getBoundingClientRect());
+    return {
+      columns: getComputedStyle(parent).gridTemplateColumns.split(" ").length,
+      width: rect.width,
+      allInside: childRects.every(child => child.left >= rect.left && child.right <= rect.right)
+    };
+  });
+  expect(mobileLayout.columns).toBe(3);
+  expect(mobileLayout.width).toBeGreaterThan(300);
+  expect(mobileLayout.allInside).toBe(true);
 });
 
 
