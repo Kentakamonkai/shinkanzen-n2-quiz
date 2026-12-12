@@ -638,13 +638,24 @@ test("kanji incorrect answers are saved to focused review", async ({ page }) => 
   await screenshot(page, "kanji-wrong-answer-feedback");
 });
 
+test("homepage sections follow the requested order and keep main actions side by side", async ({ page }) => {
+  await prepare(page);
+  const order = await page.locator("#screen-dashboard > .player-summary-card, #screen-dashboard > .main-revisions-section, #screen-dashboard > .random-all-portal, #screen-dashboard > .collective-launch-panel, #screen-dashboard > .game-zone").evaluateAll(nodes => nodes.map(node => node.className));
+  expect(order).toEqual(["player-summary-card", "revision-section main-revisions-section", "random-all-portal", "collective-launch-panel", "game-zone arcade-zone"]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".main-revisions-actions")).toHaveCSS("grid-template-columns", /\\S+\\s+\\S+/);
+  await expect(page.locator("#dashboard-countdown-btn .player-shortcut-label")).toHaveText("Agenda");
+});
+
 test("secondary pages render and settings can change locale", async ({ page }) => {
   await prepare(page);
   const routes = [
     ["#dashboard-profile-btn", "#screen-profile", "profile"],
     ["#dashboard-progress-btn", "#screen-progress", "progress"],
     ["#dashboard-sessions-btn", "#screen-sessions", "sessions"],
-    ["#dashboard-countdown-btn", "#screen-countdown", "countdown"],
+    ["#dashboard-countdown-btn", "#screen-agenda", "agenda"],
+    ["#dashboard-courses-btn", "#screen-courses", "courses"],
+    ["#dashboard-tests-btn", "#screen-tests", "tests"],
     ["#dashboard-mistakes-btn", "#screen-mistakes", "mistakes"],
     ["#dashboard-collective-btn", "#screen-collective", "collective"],
     ["#admin-open", "#screen-admin", "admin"]

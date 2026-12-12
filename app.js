@@ -1202,7 +1202,7 @@ function screen(name){
   if(typeof applyOnboardingTranslations==="function")applyOnboardingTranslations();
   updateMobileNavLabels();
   document.querySelectorAll("#mobile-nav button").forEach(button=>button.classList.toggle("active",button.dataset.screen===name));
-  const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",getExperienceMode()==="personalized"&&["dashboard","training","sessions","progress","mistakes","profile","agenda"].includes(name));
+  const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",getExperienceMode()==="personalized"&&["dashboard","training","sessions","progress","mistakes","profile","countdown"].includes(name));
 }
 function translateUi(){
   document.querySelectorAll("[data-feedback-i18n]").forEach(el=>{const key=el.dataset.feedbackI18n;const dict=FEEDBACK_I18N[state.lang]||FEEDBACK_I18N.fr;if(dict&&dict[key])el.textContent=dict[key];});
@@ -2646,12 +2646,6 @@ $("dashboard-n3-open")?.addEventListener("click",openN3World);
 $("n3-world-back")?.addEventListener("click",()=>screen("dashboard"));
 $("n3-chapter-grid")?.addEventListener("click",event=>{const card=event.target.closest("[data-n3-block]");if(!card)return;if(window.N3Study)window.N3Study.toggleBlock(card.dataset.n3Block);});
 
-$("dashboard-countdown-btn")?.addEventListener("click",()=>screen("agenda"));
-$("dashboard-courses-btn")?.addEventListener("click",()=>screen("courses"));
-$("dashboard-tests-btn")?.addEventListener("click",()=>screen("tests"));
-$("agenda-back")?.addEventListener("click",()=>screen("dashboard"));
-$("courses-back")?.addEventListener("click",()=>screen("dashboard"));
-$("tests-back")?.addEventListener("click",()=>screen("dashboard"));
 $("settings-open").addEventListener("click",openSettings);
 $("settings-back").addEventListener("click",returnFromSettings);
 $("dashboard-start").addEventListener("click",()=>{
