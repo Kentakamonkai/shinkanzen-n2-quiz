@@ -1451,7 +1451,7 @@ test("primary back buttons return to the dashboard from every core study screen"
   await prepare(page);
   const routes = [
     ["#dashboard-sessions-btn", "#screen-sessions", "#sessions-back"],
-    ["#dashboard-countdown-btn", "#screen-countdown", "#countdown-back"],
+    ["#dashboard-countdown-btn", "#screen-agenda", "#agenda-back"],
     ["#dashboard-mistakes-btn", "#screen-mistakes", "#mistakes-back"],
     ["#settings-open", "#screen-settings", "#settings-back"],
     ["#dashboard-start", "#screen-n2-world", "#n2-world-back"],
