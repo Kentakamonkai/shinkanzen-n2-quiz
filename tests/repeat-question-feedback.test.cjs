@@ -6,7 +6,7 @@ const html=fs.readFileSync("index.html","utf8");
 const admin=fs.readFileSync("admin.js","utf8");
 const migration=fs.readFileSync("supabase/migrations/20261212000100_repeat_question_feedback.sql","utf8");
 assert.match(app,/repeatHistory\.lastCorrect===false&&!answered/,"only previously missed, unanswered questions show the repeat notice");
-assert.match(app,/questionIsExcluded(entry.question,subjectId)/,"permanently excluded questions are removed from selection pools");
+assert.match(app,/questionIsExcluded\\(entry\\.question,subjectId\\)/,"permanently excluded questions are removed from selection pools");
 assert.match(app,/entry\.neverShowAgain=true/,"the exclusion is persisted in question history");
 assert.match(app,/currentQuestionReportPayload\(question,"question_error"/,"the question-error reason is categorized for admin review");
 assert.match(html,/id="question-repeat-link"/);
