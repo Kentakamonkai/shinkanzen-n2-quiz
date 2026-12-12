@@ -643,7 +643,7 @@ test("homepage sections follow the requested order and keep main actions side by
   const order = await page.locator("#screen-dashboard > .player-summary-card, #screen-dashboard > .main-revisions-section, #screen-dashboard > .random-all-portal, #screen-dashboard > .collective-launch-panel, #screen-dashboard > .game-zone").evaluateAll(nodes => nodes.map(node => node.className));
   expect(order).toEqual(["player-summary-card", "revision-section main-revisions-section", "random-all-portal", "collective-launch-panel", "game-zone arcade-zone"]);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator(".main-revisions-actions")).toHaveCSS("grid-template-columns", /\\S+\\s+\\S+/);
+  await expect(page.locator(".main-revisions-actions")).toHaveCSS("grid-template-columns", /\S+\s+\S+/);
   await expect(page.locator("#dashboard-countdown-btn .player-shortcut-label")).toHaveText("Agenda");
 });
 
