@@ -55,5 +55,5 @@ test("app asset version and offline cache are refreshed", () => {
   assert.equal(version, "20261212-dashboard-icons1");
   assert.ok(html.includes("styles.css?v=" + version));
   assert.ok(html.includes("app.js?v=" + version));
-  assert.match(worker, /const CACHE_NAME = "akamonkai-study-pwa-v54"/);
+  assert.match(worker, /const CACHE_NAME = "akamonkai-study-pwa-v55"/);
 });
