@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Dossier avec bouton lecture">
+  <path d="M13 35c0-6 5-11 11-11h35l13 14h43c6 0 10 5 10 11v53c0 6-5 11-11 11H24c-6 0-11-5-11-11Z" fill="#d99b48" stroke="#49372d" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M18 48c0-6 5-11 11-11h83c6 0 10 5 10 11v47c0 6-5 11-11 11H29c-6 0-11-5-11-11Z" fill="#f4c66f" stroke="#49372d" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M14 70c0-6 5-11 11-11h34l13-13h43c6 0 10 5 10 11v38c0 6-5 11-11 11H25c-6 0-11-5-11-11Z" fill="#ffdf8e" stroke="#49372d" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="98" cy="91" r="24" fill="#e65e5b" stroke="#49372d" stroke-width="4.5"/>
+  <path d="M92 78 111 91 92 104Z" fill="#fff" stroke="#49372d" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>
