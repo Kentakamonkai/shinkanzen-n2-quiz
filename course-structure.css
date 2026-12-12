@@ -62,9 +62,6 @@ body[data-theme="night"] .course-code-dialog .primary-btn{
   transition:transform .16s ease,filter .16s ease,border-color .16s ease;
 }
 .course-switcher .course-option>*{display:none!important}
-.course-switcher .course-option::before{content:attr(data-course-label)}
-.course-switcher .course-option[data-course="1"]::before{content:"中級1"}
-.course-switcher .course-option[data-course="2"]::before{content:"中級2"}
 .course-switcher .course-option.is-active{
   border-color:#b58b3d;
   background:linear-gradient(135deg,#80602a,#5a421e);
