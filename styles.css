@@ -5092,3 +5092,33 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   object-fit:contain;
   filter:drop-shadow(0 2px 2px rgba(0,0,0,.2));
 }
+
+
+/* Supplied icon artwork: one crisp sprite shared by the dashboard shortcuts and bottom navigation. */
+.player-shortcut-icon{position:relative}
+.player-shortcut-icon img{opacity:0!important}
+.player-shortcut-icon .important-icon{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%)}
+
+/* Keep the legacy image hooks available to existing browser checks while rendering the supplied sprite. */
+.important-icon{
+  display:block;
+  width:25px;
+  height:25px;
+  flex:0 0 auto;
+  background-image:url("assets/icons/important-icons-sprite.webp");
+  background-repeat:no-repeat;
+  background-size:500% 100%;
+  background-position-y:50%;
+}
+.important-icon--agenda{background-position-x:0%}
+.important-icon--profile{background-position-x:25%}
+.important-icon--mistakes{background-position-x:50%}
+.important-icon--sessions{background-position-x:75%}
+.important-icon--stats{background-position-x:100%}
+#screen-dashboard .player-shortcut-icon .important-icon{width:27px;height:27px}
+#screen-dashboard .dashboard-quick-link-icon .important-icon{width:20px;height:20px}
+.mobile-nav-icon.important-icon{width:25px;height:25px;filter:grayscale(1) brightness(.24) contrast(1.2)}
+.mobile-nav button{position:relative}
+.mobile-nav-icon--legacy{opacity:0!important}
+.mobile-nav-sprite{position:absolute;top:4px;left:50%;transform:translateX(-50%);pointer-events:none}
+.mobile-nav button.active .mobile-nav-sprite{transform:translate(-50%,-1px)}
