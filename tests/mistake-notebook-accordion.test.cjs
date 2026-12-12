@@ -52,16 +52,16 @@ test("compact mistake accordions have responsive and night-theme styling", () =>
 
 test("app asset version and offline cache are refreshed", () => {
   const version = html.match(/<meta name="app-version" content="([^"]+)"/)?.[1];
-  assert.equal(version, "20261212-sessions-file-grayscale1");
+  assert.equal(version, "20261213-sessions-folder-play1");
   assert.ok(html.includes("styles.css?v=" + version));
   assert.ok(html.includes("app.js?v=" + version));
-  assert.match(worker, /const CACHE_NAME = "akamonkai-study-pwa-v56"/);
+  assert.match(worker, /const CACHE_NAME = "akamonkai-study-pwa-v57"/);
 });
 
 test("saved sessions use the file-play icon and bottom navigation keeps grayscale detail", () => {
   assert.ok(html.includes('id="dashboard-sessions-btn"'));
   assert.ok(html.includes('data-screen="sessions"'));
-  assert.equal(html.split("assets/icons/sessions-file.svg").length - 1, 2);
+  assert.equal(html.split("assets/icons/sessions-folder-play.svg").length - 1, 2);
   assert.ok(css.includes("filter:grayscale(1) brightness(.9) contrast(.95)"));
-  assert.ok(worker.includes('"./assets/icons/sessions-file.svg"'));
+  assert.ok(worker.includes('"./assets/icons/sessions-folder-play.svg"'));
 });
