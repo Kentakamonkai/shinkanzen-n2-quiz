@@ -1791,9 +1791,9 @@ test("mistake notebook search and subject filters update the visible results", a
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
   await page.locator("#dashboard-mistakes-btn").click();
-  const cards = page.locator("#mistake-notebook-list .mistake-notebook-card");
+  const cards = page.locator("#mistake-notebook-list .mistake-notebook-accordion");
   await expect(cards).toHaveCount(1);
-  const title = (await cards.first().locator("h2").innerText()).trim();
+  const title = (await cards.first().locator(".mistake-notebook-summary-title").innerText()).trim();
   await page.locator("#mistake-notebook-search").fill(title);
   await expect(cards).toHaveCount(1);
   await page.locator("#mistake-notebook-search").fill("aucun-resultat-audit");
