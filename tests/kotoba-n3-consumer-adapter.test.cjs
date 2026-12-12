@@ -89,7 +89,7 @@ test("N3 production consumer lazily initializes canonical banks and keeps legacy
   assert.match(n3, /_canonicalQuestionId/);
   assert.match(n3, /shinkanzen-n3-study-v1/);
   assert.match(html, /scripts\/kotoba-n3-consumer-adapter\.js/);
-  assert.match(worker, /akamonkai-study-pwa-v56/);
+  assert.match(worker, /akamonkai-study-pwa-v57/);
   assert.match(worker, /\.\/scripts\/kotoba-n3-consumer-adapter\.js/);
 });
 
