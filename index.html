@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#23302d">
 <meta name="description" content="赤門会クラス向け・2026年12月9日期末テスト対策サイト。文法N2の復習ができます。">
-<meta name="app-version" content="20261212-mistake-notebook-accordion1">
+<meta name="app-version" content="20261212-repeat-question-feedback1">
 <script src="./error-monitor.js?v=20261204-phase4-telemetry1"></script>
 <title>12月9日の期末テストの練習</title>
 <!-- Google Analytics 4 -->
@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261212-mistake-notebook-accordion1">
+<link rel="stylesheet" href="styles.css?v=20261212-repeat-question-feedback1">
 <link rel="stylesheet" href="course-structure.css?v=20261208-night-theme-audit1">
 <link rel="stylesheet" href="exam-calendar.css?v=20261212-agenda-toggle1">
 </head>
@@ -266,7 +266,7 @@
     </section>
     <section id="admin-section-reports" class="admin-subview hidden" aria-labelledby="admin-reports-title">
       <header class="admin-subview-heading"><div><p class="eyebrow"><span data-admin-i18n="adminEyebrow">ADMINISTRATION</span> / 03</p><h2 id="admin-reports-title">Retours & signalements</h2><p class="muted" data-admin-i18n="reportsLead">Contexte des problèmes signalés depuis les exercices.</p></div><button class="secondary-btn" type="button" data-admin-back data-admin-i18n="backAdmin">← Retour à l'administration</button></header>
-      <details class="admin-panel admin-accordion"><summary><span><small data-admin-i18n="usersCategory">UTILISATEURS</small><strong data-admin-i18n="problemReports">Signalements de problèmes</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content"><p class="muted" data-admin-i18n="reportsHelp">Les signalements incluent le contexte de la question et les informations nécessaires à sa correction.</p><div id="admin-question-reports" class="admin-question-reports"></div></div></details>
+      <details class="admin-panel admin-accordion"><summary><span><small data-admin-i18n="usersCategory">UTILISATEURS</small><strong data-admin-i18n="problemReports">Signalements de problèmes</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content"><p class="muted" data-admin-i18n="reportsHelp">Les signalements incluent le contexte de la question et les informations nécessaires à sa correction.</p><div id="admin-question-reports" class="admin-question-reports"></div><details class="admin-panel admin-accordion admin-question-error-subsection"><summary><span><small>À VÉRIFIER</small><strong>Questions signalées comme erronées</strong></span><i aria-hidden="true">＋</i></summary><div class="admin-accordion-content"><p class="muted">Questions que les élèves ont choisi de ne plus revoir parce qu’ils pensent qu’elles comportent une erreur.</p><div id="admin-question-error-reports" class="admin-question-reports"></div></div></details></div></details>
     </section>
     <section id="admin-section-errors" class="admin-subview hidden" aria-labelledby="admin-errors-title">
       <header class="admin-subview-heading"><div><p class="eyebrow"><span data-admin-i18n="adminEyebrow">ADMINISTRATION</span> / 04</p><h2 id="admin-errors-title">Erreurs techniques</h2><p class="muted" data-admin-i18n="errorsLead">Surveillance des incidents côté navigateur et services.</p></div><button class="secondary-btn" type="button" data-admin-back data-admin-i18n="backAdmin">← Retour à l'administration</button></header>
@@ -611,7 +611,7 @@
   <div class="quiz-layout">
     <article class="question-card">
       <div class="question-meta"><span id="question-kind">Choisis la bonne réponse</span><span data-i18n="subjectName">Grammaire N2</span><strong id="survival-life-notice" class="hidden" style="color:#ffcf70;background:rgba(255,177,65,.13);border:1px solid rgba(255,177,65,.4);border-radius:999px;padding:5px 9px;font-size:11px;letter-spacing:.04em">⚠ UNE SEULE VIE · 1 ERREUR = FIN</strong><div class="question-meta-actions"><button class="question-list-add-btn" type="button" aria-label="Ajouter la question à une liste" data-question-list-add="main">＋ Ajouter à une liste</button><button id="report-question-btn" class="question-report-btn" type="button" title="Signaler un problème" aria-label="Signaler un problème">⚑ Signaler un problème</button></div></div>
-      <p id="question-prompt" class="question-prompt"></p>
+      <div id="question-repeat-note" class="question-repeat-note hidden"><button id="question-repeat-link" class="question-repeat-link" type="button"></button><div id="question-repeat-actions" class="question-repeat-actions hidden"><button id="question-repeat-never" class="text-btn" type="button"></button></div></div><p id="question-prompt" class="question-prompt"></p>
       <div id="options" class="options"></div>
       <div id="feedback" class="feedback hidden" aria-live="polite"></div>
       <div class="question-actions">
@@ -642,6 +642,7 @@
       </div>
     </div>
   </div>
+<div id="repeat-question-reason" class="dialog-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="repeat-question-reason-title" aria-hidden="true"><div class="dialog-card"><p class="eyebrow">QUESTION</p><h2 id="repeat-question-reason-title">Pourquoi ne souhaites-tu plus revoir cette question ?</h2><div class="dialog-actions"><button class="primary-btn" type="button" data-repeat-reason="question_error">Cette question comporte une erreur</button><button class="secondary-btn" type="button" data-repeat-reason="other">Autre</button><button id="repeat-question-cancel" class="text-btn" type="button">Annuler</button></div></div></div>
 </section>
 
 <section id="screen-pause" class="screen pause-screen">
@@ -756,8 +757,8 @@
 <script src="n3-manual-prompt-translations-fr.js?v=20261204-n3-manual-prompts-fr1"></script>
 
 <script src="random-all-results.js?v=20261206-random-02-report1"></script>
-<script src="scripts/progress-chart-utils.js?v=20261212-mistake-notebook-accordion1"></script>
-<script src="app.js?v=20261212-mistake-notebook-accordion1"></script>
+<script src="scripts/progress-chart-utils.js?v=20261212-repeat-question-feedback1"></script>
+<script src="app.js?v=20261212-repeat-question-feedback1"></script>
 <script src="n3.js?v=20261207-personal-question-lists1"></script>
 <script src="n2.js?v=20261202-live-localization1"></script>
 <script src="kanji-study-data.js?v=20261203-report-es-translation1"></script>
