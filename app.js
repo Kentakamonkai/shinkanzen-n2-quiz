@@ -910,35 +910,32 @@ let mistakeNotebookFilter="all",mistakeNotebookSearch="",mistakeNotebookItemsCac
 function renderMistakeNotebook(refresh=false){
  const copy=MISTAKE_NOTEBOOK_COPY[state.lang]||MISTAKE_NOTEBOOK_COPY.fr;
  if(refresh||!mistakeNotebookItemsCache)mistakeNotebookItemsCache=collectMistakeNotebook(false);
- const items=mistakeNotebookItemsCache;
- const host=$("mistake-notebook-list"),search=$("mistake-notebook-search");
+ const items=mistakeNotebookItemsCache,host=$("mistake-notebook-list"),search=$("mistake-notebook-search");
  if(!host)return;
  const setText=(id,value)=>{const node=$(id);if(node)node.textContent=value;};
  setText("mistake-notebook-eyebrow",copy.eyebrow);setText("mistake-notebook-title",copy.title);setText("mistake-notebook-intro",copy.intro);setText("mistakes-back",copy.back);
  document.querySelectorAll("[data-mistake-nav]").forEach(node=>node.textContent=copy.nav);
  const topicHead=document.querySelector("[data-mistake-topic-head]"),errorHead=document.querySelector("[data-mistake-error-head]"),topicLabel=document.querySelector("[data-mistake-topic-label]"),errorLabel=document.querySelector("[data-mistake-error-label]");
  if(topicHead)topicHead.textContent=copy.reviewLabel;if(errorHead)errorHead.textContent=copy.totalLabel;if(topicLabel)topicLabel.textContent=copy.topics;if(errorLabel)errorLabel.textContent=copy.errors;
- const themeLabel="テーマ別";
-  const filterLabels={all:copy.all,grammar:copy.grammar,kanji:copy.kanji,vocabulary:copy.vocabulary,"theme-betsu":themeLabel};
+ const themeLabel="テーマ別",filterLabels={all:copy.all,grammar:copy.grammar,kanji:copy.kanji,vocabulary:copy.vocabulary,"theme-betsu":themeLabel};
  document.querySelectorAll("[data-mistake-filter]").forEach(button=>{const filter=button.dataset.mistakeFilter;button.textContent=filterLabels[filter]||filter;button.classList.toggle("active",filter===mistakeNotebookFilter);button.setAttribute("aria-pressed",String(filter===mistakeNotebookFilter));});
  if(search){search.placeholder=copy.search;search.setAttribute("aria-label",copy.search);}
- const totalErrors=items.reduce((sum,item)=>sum+item.count,0);
- const topicCount=$("mistake-notebook-topic-count"),errorCount=$("mistake-notebook-error-count");
- if(topicCount)topicCount.textContent=items.length;
- if(errorCount)errorCount.textContent=totalErrors;
+ const totalErrors=items.reduce((sum,item)=>sum+item.count,0),topicCount=$("mistake-notebook-topic-count"),errorCount=$("mistake-notebook-error-count");
+ if(topicCount)topicCount.textContent=items.length;if(errorCount)errorCount.textContent=totalErrors;
  const query=mistakeNotebookSearch.trim().toLocaleLowerCase();
  const filtered=items.filter(item=>(mistakeNotebookFilter==="all"||(mistakeNotebookFilter==="theme-betsu"?String(item.sourceLabel||"").startsWith("テーマ別"):item.type===mistakeNotebookFilter&&item.sourceLabel!=="テーマ別"))&&(!query||[item.title,item.detail,item.form,item.lastSentence,item.lastWrong,item.lastCorrect].join(" ").toLocaleLowerCase().includes(query)));
- if(!filtered.length){
-  host.innerHTML=items.length?'<div class="mistake-notebook-empty"><strong>'+escapeHtml(copy.noResults)+'</strong></div>':'<div class="mistake-notebook-empty"><span class="mistake-empty-mark">✓</span><strong>'+escapeHtml(copy.emptyTitle)+'</strong><p>'+escapeHtml(copy.emptyText)+'</p></div>';
-  return;
- }
+ if(!filtered.length){host.innerHTML=items.length?'<div class="mistake-notebook-empty"><strong>'+escapeHtml(copy.noResults)+'</strong></div>':'<div class="mistake-notebook-empty"><span class="mistake-empty-mark">✓</span><strong>'+escapeHtml(copy.emptyTitle)+'</strong><p>'+escapeHtml(copy.emptyText)+'</p></div>';return;}
  host.innerHTML=filtered.map((item,index)=>{
-  const typeLabel=filterLabels[item.type]||item.type,wrong=item.lastWrong==null?copy.skipped:item.lastWrong;
-  const date=item.lastDate?new Date(item.lastDate).toLocaleDateString(state.lang==="zh-CN"||state.lang==="zh-TW"?"zh-CN":state.lang):"";
-  const detail=item.detail||copy.unknown;
+  const typeLabel=filterLabels[item.type]||item.type,category=String(item.sourceLabel||"N2"),detail=item.detail||copy.unknown;
   const form=item.form?'<div class="mistake-notebook-form"><small>'+escapeHtml(copy.form)+'</small><code>'+escapeHtml(item.form)+'</code></div>':"";
-  const example=item.lastSentence||item.example;
-  return '<article class="mistake-notebook-card" style="--card-index:'+Math.min(index,12)+'"><div class="mistake-notebook-card-top"><span class="mistake-type-tag '+item.type+'">'+escapeHtml(typeLabel)+'</span><span class="mistake-source-tag">'+escapeHtml(item.sourceLabel||"N2")+'</span><span class="mistake-count-tag">'+item.count+'× '+escapeHtml(copy.attempts)+'</span></div><h2>'+escapeHtml(item.title)+'</h2><p class="mistake-notebook-detail">'+escapeHtml(detail)+'</p>'+form+(example?'<div class="mistake-notebook-example"><small>'+escapeHtml(copy.example)+'</small><p>'+escapeHtml(example)+'</p></div>':"")+'<div class="mistake-notebook-answers">'+(item.lastWrong==null?'<p><small>'+escapeHtml(copy.wrong)+'</small><strong>'+escapeHtml(copy.skipped)+'</strong></p>':'<p><small>'+escapeHtml(copy.wrong)+'</small><strong>'+escapeHtml(item.lastWrong)+'</strong></p>')+'<p><small>'+escapeHtml(copy.correct)+'</small><strong>'+escapeHtml(item.lastCorrect||"—")+'</strong></p></div><footer><span>'+item.sessions+' '+escapeHtml(copy.sessions)+'</span><span>'+escapeHtml(copy.date)+' '+escapeHtml(date)+'</span></footer></article>';
+  const example=item.example?'<div class="mistake-notebook-example"><small>'+escapeHtml(copy.example)+'</small><p>'+escapeHtml(item.example)+'</p></div>':"";
+  const occurrences=Array.isArray(item.occurrences)?item.occurrences:[];
+  const history=occurrences.length?'<ol class="mistake-notebook-history">'+occurrences.map((occurrence,occurrenceIndex)=>{
+   const date=occurrence.date?new Date(occurrence.date).toLocaleString(state.lang==="zh-CN"||state.lang==="zh-TW"?"zh-CN":state.lang):"";
+   const sentence=occurrence.sentence||item.lastSentence||item.title,wrong=occurrence.wrong==null?copy.skipped:occurrence.wrong;
+   return '<li class="mistake-notebook-error"><div class="mistake-notebook-error-heading"><strong>#'+(occurrenceIndex+1)+'</strong><time>'+escapeHtml(date)+'</time></div><p class="mistake-notebook-error-question">'+escapeHtml(sentence)+'</p><div class="mistake-notebook-answers"><p><small>'+escapeHtml(copy.wrong)+'</small><strong>'+escapeHtml(wrong)+'</strong></p><p><small>'+escapeHtml(copy.correct)+'</small><strong>'+escapeHtml(occurrence.correct||"—")+'</strong></p></div></li>';
+  }).join("")+'</ol>':'<p class="mistake-notebook-history-empty">'+escapeHtml(copy.unknown)+'</p>';
+  return '<details class="mistake-notebook-accordion" style="--card-index:'+Math.min(index,12)+'"><summary class="mistake-notebook-summary"><span class="mistake-notebook-summary-title">'+escapeHtml(item.title)+'</span><span class="mistake-notebook-summary-meta"><span class="mistake-notebook-category">'+escapeHtml(category)+'</span><span class="mistake-notebook-subcategory '+item.type+'">'+escapeHtml(typeLabel)+'</span><span class="mistake-count-tag">'+item.count+'× '+escapeHtml(copy.attempts)+'</span></span><span class="mistake-notebook-chevron" aria-hidden="true">⌄</span></summary><div class="mistake-notebook-expanded"><p class="mistake-notebook-detail">'+escapeHtml(detail)+'</p>'+form+example+'<section class="mistake-notebook-history-section"><h3>'+escapeHtml(copy.last)+'</h3>'+history+'</section></div></details>';
  }).join("");
 }
 const PROGRESS_COPY={
