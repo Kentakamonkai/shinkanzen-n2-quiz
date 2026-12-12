@@ -3251,12 +3251,15 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
   min-width:0;
 }
 #screen-dashboard .player-shortcut-label{
-  display:block;
-  color:#f2f6ff;
-  font-size:12px;
-  line-height:1.25;
-  font-weight:800;
-  overflow-wrap:anywhere;
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
 }
 #screen-dashboard .player-shortcut-copy small{
   display:block;
