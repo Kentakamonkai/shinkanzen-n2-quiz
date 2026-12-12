@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Fichier de session avec lecture">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Fichier de session avec bouton lecture">
   <defs>
-    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".58" stop-color="#e7edf5"/><stop offset="1" stop-color="#c5cfdd"/></linearGradient>
-    <linearGradient id="play" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f06a67"/><stop offset="1" stop-color="#c9343d"/></linearGradient>
-    <filter id="shadow" x="-25%" y="-20%" width="150%" height="155%"><feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#18243a" flood-opacity=".25"/></filter>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".65" stop-color="#f1f4f8"/><stop offset="1" stop-color="#dce4ee"/></linearGradient>
+    <linearGradient id="play" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f18a83"/><stop offset="1" stop-color="#d84d55"/></linearGradient>
+    <filter id="shadow" x="-25%" y="-20%" width="150%" height="155%"><feDropShadow dx="1" dy="3" stdDeviation="2.2" flood-color="#18243a" flood-opacity=".22"/></filter>
   </defs>
   <g filter="url(#shadow)" stroke="#465268" stroke-width="3.5" stroke-linejoin="round">
-    <path d="M28 12h48l27 27v75H28Z" fill="url(#paper)"/>
-    <path d="M76 12v27h27" fill="#d5deea"/>
-    <path d="M42 53h42M42 64h25" fill="none" stroke="#9aa8bb" stroke-width="4" stroke-linecap="round"/>
-    <rect x="39" y="76" width="52" height="34" rx="8" fill="url(#play)" stroke="#8e3941" stroke-width="2.8"/>
-    <path d="m60 84 15 9-15 9Z" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-width="1.5"/>
+    <path d="M25 12h53l25 25v79H25Z" fill="url(#paper)"/>
+    <path d="M78 12v25h25" fill="#d5deea"/>
+    <circle cx="62" cy="57" r="25" fill="url(#play)" stroke="#8e3941" stroke-width="2.8"/>
+    <path d="m55 44 19 13-19 13Z" fill="#fff" stroke="#fff" stroke-width="1.5"/>
+    <path d="M39 91h43M39 101h29" fill="none" stroke="#9aa8bb" stroke-width="4" stroke-linecap="round"/>
+    <path d="m99 83 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#f2c45e" stroke="#9b7130" stroke-width="2.5"/>
   </g>
-  <path d="M35 21h36" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+  <path d="M33 21h37" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
 </svg>
