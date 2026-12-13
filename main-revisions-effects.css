@@ -1,22 +1,26 @@
-/* Main revisions: metallic panel with visible, independent animated effect layers. */
-#screen-dashboard .main-revisions-section{position:relative;overflow:hidden;padding:clamp(18px,2.4vw,28px);border:1px solid #59616d;border-radius:19px;color:#f2f5fa;background:linear-gradient(118deg,transparent 0 22%,#ffffff08 31%,transparent 43% 67%,#ffffff0a 76%,transparent 88%),linear-gradient(145deg,#080a0e 0%,#20242b 18%,#090b10 43%,#292d34 62%,#090b0f 100%);box-shadow:0 15px 34px #0009,inset 0 1px 0 #ffffff30,inset 0 2px 12px #ffffff0a,inset 0 -3px 10px #000b}
-#screen-dashboard .main-revisions-section:before{content:"";position:absolute;inset:1px;border:1px solid #ffffff12;border-radius:17px;pointer-events:none}
-#screen-dashboard .main-revisions-section .dashboard-section-heading h2{color:#f3f5f8;text-shadow:0 1px 0 #000,0 0 16px #ffffff20;letter-spacing:.025em}
-#screen-dashboard .main-revisions-actions{position:relative;z-index:1;gap:clamp(8px,1.4vw,17px)}
-#screen-dashboard .main-revision-button{position:relative;isolation:isolate;flex:0 0 auto;overflow:visible;transform-origin:center}
-#screen-dashboard .main-revision-button:hover{transform:translateY(-2px) scale(1.012)}
-#screen-dashboard .main-revision-art{position:relative;z-index:1;filter:drop-shadow(0 8px 10px #000b)}
-#screen-dashboard .main-revision-courses .main-revision-art{width:91%;max-width:none}
-#screen-dashboard .main-revision-tests .main-revision-art{width:112%;max-width:none}
-#screen-dashboard .main-revision-effect{position:absolute;display:block;pointer-events:none;border-radius:18px}
-#screen-dashboard .main-revision-effect-sparkles{z-index:2;inset:5% 3%;opacity:0;background:radial-gradient(circle at 13% 26%,#fff4c9 0 1.5px,transparent 2.8px),radial-gradient(circle at 24% 73%,#e9bd64 0 1.2px,transparent 2.8px),radial-gradient(circle at 73% 19%,#fff0b0 0 1.5px,transparent 3px),radial-gradient(circle at 87% 64%,#f2cb78 0 1.3px,transparent 3px),radial-gradient(circle at 55% 86%,#fff4d0 0 1px,transparent 2.5px);filter:drop-shadow(0 0 5px #ffd778);animation:courseGoldSparkles 3.4s ease-in-out infinite}
-#screen-dashboard .main-revision-effect-reflection{z-index:3;inset:7% 4%;opacity:0;background:linear-gradient(108deg,transparent 34%,#fff4c2 46%,#e6b85c88 49%,transparent 57%);transform:translateX(-115%) skewX(-16deg);animation:courseGoldReflection 5.2s ease-in-out infinite}
-@keyframes courseGoldSparkles{0%,18%,72%,100%{opacity:0}28%,48%{opacity:.95}58%{opacity:.25}}
-@keyframes courseGoldReflection{0%,35%{opacity:0;transform:translateX(-115%) skewX(-16deg)}44%{opacity:.7}61%{opacity:0;transform:translateX(115%) skewX(-16deg)}100%{opacity:0;transform:translateX(115%) skewX(-16deg)}}
-#screen-dashboard .main-revision-effect-arcs{z-index:2;inset:8% 2%;opacity:0;background:linear-gradient(112deg,transparent 0 14%,#ff5260 14.5% 15%,#ffb0b6 15.3% 15.7%,transparent 16.2% 100%),linear-gradient(72deg,transparent 0 69%,#ff3348 69.5% 70%,#ff9ba5 70.3% 70.7%,transparent 71.2% 100%),linear-gradient(166deg,transparent 0 37%,#e92742 37.5% 38%,#ff9da8 38.3% 38.7%,transparent 39.2% 100%);filter:drop-shadow(0 0 4px #ff243d) drop-shadow(0 0 9px #ed1838);clip-path:polygon(0 18%,13% 25%,17% 8%,23% 32%,31% 21%,39% 37%,47% 13%,54% 30%,62% 9%,69% 28%,78% 12%,85% 34%,100% 18%,100% 84%,88% 72%,81% 93%,72% 69%,64% 89%,55% 67%,47% 94%,39% 70%,29% 91%,22% 68%,13% 89%,7% 65%,0 78%);animation:testRedArcs 1.9s steps(2,end) infinite}
-#screen-dashboard .main-revision-effect-glow{z-index:0;inset:12% 8%;opacity:.25;background:radial-gradient(ellipse at 50% 50%,#ff193a55,transparent 68%);filter:blur(10px);animation:testRedPulse 1.9s ease-in-out infinite}
-@keyframes testRedArcs{0%,12%,30%,55%,100%{opacity:0}13%,20%,56%,68%{opacity:.95}22%,58%{opacity:.18}}
-@keyframes testRedPulse{0%,100%{opacity:.12;transform:scale(.94)}50%{opacity:.48;transform:scale(1.05)}}
+/* Cinematic, silhouette-aware effects for the original transparent artwork. */
+#screen-dashboard .main-revisions-section{isolation:isolate}
+#screen-dashboard .main-revision-button{position:relative;isolation:isolate;overflow:visible;transform:translateZ(0);will-change:transform}
+#screen-dashboard .main-revision-button:hover{transform:translateY(-2px) scale(1.006)}
+#screen-dashboard .main-revision-art{position:relative;z-index:3;display:block;filter:drop-shadow(0 10px 15px #000b);pointer-events:none}
+#screen-dashboard .main-revision-effect{position:absolute;display:block;pointer-events:none}
+#screen-dashboard .main-revision-effect-aura{z-index:0;inset:10% 8%;border-radius:50%;filter:blur(25px);opacity:.18;transform:scale(.9)}
+#screen-dashboard .main-revision-courses .main-revision-effect-aura{background:radial-gradient(ellipse,#f3c76d 0%,#a8752d55 36%,transparent 72%);animation:courseAuraBreath 6.5s ease-in-out infinite}
+#screen-dashboard .main-revision-tests .main-revision-effect-aura{background:radial-gradient(ellipse,#ff173b 0%,#c10c2d66 35%,transparent 72%);animation:testAuraBreath 2.7s ease-in-out infinite}
+#screen-dashboard .main-revision-effect-reflection{z-index:4;left:4.5%;top:7%;width:91%;height:86%;opacity:0;background:linear-gradient(112deg,transparent 0 39%,#fff8d8 45%,#f4cf83 47%,#fff 48%,#c18a39 49%,transparent 56%);mix-blend-mode:screen;mask-image:url("assets/Boutoon%20COURS%20(transparent).png");mask-repeat:no-repeat;mask-position:center;mask-size:100% 100%;-webkit-mask-image:url("assets/Boutoon%20COURS%20(transparent).png");-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;-webkit-mask-size:100% 100%;animation:courseMetalSweep 7.8s cubic-bezier(.45,0,.2,1) infinite}
+#screen-dashboard .main-revision-effect-particles{z-index:5;inset:5% 4%;width:92%;height:90%;overflow:visible;fill:#fff0bd;filter:drop-shadow(0 0 4px #f7c66a)}
+#screen-dashboard .main-revision-effect-particles circle{opacity:0;transform-box:fill-box;transform-origin:center;animation:courseParticle 4.8s ease-in-out infinite}
+#screen-dashboard .main-revision-effect-particles circle:nth-child(2n){animation-delay:-2.1s}
+#screen-dashboard .main-revision-effect-particles circle:nth-child(3n){animation-delay:-3.3s}
+@keyframes courseMetalSweep{0%,42%{opacity:0;transform:translateX(-58%)}49%{opacity:.92}59%{opacity:.28;transform:translateX(58%)}65%,100%{opacity:0;transform:translateX(58%)}}
+@keyframes courseParticle{0%,14%,100%{opacity:0;transform:scale(.25)}24%,38%{opacity:.95;transform:scale(1.35)}52%{opacity:.15;transform:scale(.55)}}
+@keyframes courseAuraBreath{0%,100%{opacity:.12;transform:scale(.88)}50%{opacity:.34;transform:scale(1.08)}}
+#screen-dashboard .main-revision-effect-arcs{z-index:4;inset:3% 1%;width:98%;height:94%;overflow:visible;fill:none;mask-image:url("assets/bouton%20TEST%20(transparent).png");mask-repeat:no-repeat;mask-position:center;mask-size:100% 100%;-webkit-mask-image:url("assets/bouton%20TEST%20(transparent).png");-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;-webkit-mask-size:100% 100%;filter:url(#test-lightning-distortion) drop-shadow(0 0 2px #ffb0ba) drop-shadow(0 0 7px #ff173b) drop-shadow(0 0 16px #c9002b)}
+#screen-dashboard .lightning-bolt{stroke-linecap:round;stroke-linejoin:round}
+#screen-dashboard .lightning-bolt path{stroke:#ff304d;stroke-width:2.3;stroke-dasharray:18 34;stroke-dashoffset:0;opacity:0;animation:lightningDischarge 2.35s steps(1,end) infinite}
+#screen-dashboard .lightning-bolt-two path{stroke:#ffd1d6;stroke-width:1.15;stroke-dasharray:8 42;animation-delay:-1.13s}
+@keyframes lightningDischarge{0%,9%,22%,47%,100%{opacity:0;stroke-dashoffset:0}10%,15%{opacity:1;stroke-dashoffset:-34}16%,21%{opacity:.22;stroke-dashoffset:-72}48%,54%{opacity:.9;stroke-dashoffset:-116}55%,61%{opacity:0;stroke-dashoffset:-160}}
+@keyframes testAuraBreath{0%,100%{opacity:.1;transform:scale(.88)}45%{opacity:.34;transform:scale(1.08)}}
 #screen-dashboard .main-revision-button:focus-visible{outline:3px solid #f1d28b;outline-offset:5px}
-@media(max-width:580px){#screen-dashboard .main-revisions-section{padding:15px 10px}#screen-dashboard .main-revisions-actions{gap:5px}#screen-dashboard .main-revision-courses .main-revision-art{width:96%}#screen-dashboard .main-revision-tests .main-revision-art{width:116%}}
-@media(prefers-reduced-motion:reduce){#screen-dashboard .main-revision-effect{animation:none!important}}
+@media(max-width:580px){#screen-dashboard .main-revision-courses .main-revision-effect-reflection{left:2%;width:96%}#screen-dashboard .main-revision-effect-arcs{inset:2% 0;width:100%}}
+@media(prefers-reduced-motion:reduce){#screen-dashboard .main-revision-effect,#screen-dashboard .main-revision-effect *{animation:none!important;transition:none!important}#screen-dashboard .main-revision-effect-reflection{opacity:.12;transform:none}}
