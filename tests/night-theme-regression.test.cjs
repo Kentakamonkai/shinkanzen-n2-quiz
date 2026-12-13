@@ -30,3 +30,13 @@ test("index has no literal escaped newline between script tags", () => {
   const courseStructure = html.indexOf('<script src="course-structure.js');
   assert.ok(questionLists !== -1 && courseStructure !== -1 && questionLists < courseStructure, "question lists and course structure scripts should be present in order");
 });
+
+test("main revision buttons keep the black metallic panel and static original artwork", () => {
+  const css = fs.readFileSync(path.join(root, "main-revisions-effects.css"), "utf8");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(css, /linear-gradient\(145deg,#080a0e/);
+  assert.match(css, /main-revision-courses \.main-revision-art\{width:91%/);
+  assert.match(css, /main-revision-tests \.main-revision-art\{width:112%/);
+  assert.doesNotMatch(css, /@keyframes|animation\s*:/);
+  assert.doesNotMatch(html, /main-revision-effect|<svg[^>]*lightning/i);
+});
