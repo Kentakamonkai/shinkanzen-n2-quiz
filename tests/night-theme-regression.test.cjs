@@ -5,26 +5,26 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 test("night palette overrides shared surfaces and controls", () => {
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
-  assert.match(css, /body\[data-theme="night"\]\s*\{[^}]*color-scheme:\s*dark/s);
+  assert.match(css, /body\\[data-theme="night"\\]\\s*\\{[^}]*color-scheme:\\s*dark/s);
   for (const selector of [".question-card", ".option-btn", ".settings-card", ".kanji-panel", "textarea", "input::placeholder", ".topbar .brand strong", ".topbar .brand small", ".question-actions .assist-btn", ".question-list-entry", ".question-list-active-header", ".progress-kpis article", ".progress-panel", ".save-error-item", ".sessions-category-card", ".sessions-flat-item", ".progress-stat-line", ".mistake-notebook-overview", ".mistake-notebook-toolbar", ".mistake-notebook-filters", ".mistake-notebook-card", ".mistake-notebook-form", ".mistake-notebook-example", ".mistake-notebook-answers", ".progress-chart-panel", "#sessions-list > *"]) {
     assert.ok(css.includes(selector), "night theme should style " + selector);
   }
-  assert.match(css, /body\[data-theme="night"\] \.option-btn\.correct/);
-  assert.match(css, /body\[data-theme="night"\] \.option-btn\.incorrect/);
-  assert.match(css, /body\[data-theme="night"\] \.topbar \.brand strong[^}]*color:[^}]*!important/s);
-  assert.match(css, /body\[data-theme="night"\] \.question-actions \.assist-btn/);
-  assert.match(css, /body\[data-theme="night"\] \.question-list-entry/);
+  assert.match(css, /body\\[data-theme="night"\\] \\.option-btn\\.correct/);
+  assert.match(css, /body\\[data-theme="night"\\] \\.option-btn\\.incorrect/);
+  assert.match(css, /body\\[data-theme="night"\\] \\.topbar \\.brand strong[^}]*color:[^}]*!important/s);
+  assert.match(css, /body\\[data-theme="night"\\] \\.question-actions \\.assist-btn/);
+  assert.match(css, /body\\[data-theme="night"\\] \\.question-list-entry/);
   const courseCss = fs.readFileSync(path.join(root, "course-structure.css"), "utf8");
-  assert.match(courseCss, /body\[data-theme="night"\] \.course-switcher/);
-  assert.match(courseCss, /body\[data-theme="night"\] \.course-code-dialog/);
+  assert.match(courseCss, /body\\[data-theme="night"\\] \\.course-switcher/);
+  assert.match(courseCss, /body\\[data-theme="night"\\] \\.course-code-dialog/);
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const appVersion = html.match(/<meta name="app-version" content="([^"]+)"/)?.[1];
   assert.ok(appVersion, "app version metadata should be present");
   assert.ok(html.includes("styles.css?v=" + appVersion), "main stylesheet should match the current app version");
-  assert.match(html, /course-structure\.css\?v=20261212-dashboard-icons1/);
+  assert.match(html, /course-structure\\.css\\?v=[^"]+/);
 });
 test("index has no literal escaped newline between script tags", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  assert.doesNotMatch(html, /\\n/);
-  assert.match(html, /question-lists\.js[^\n]*<\/script>\s*\n\s*<script src="course-structure\.js/);
+  assert.doesNotMatch(html, /\\\\n/);
+  assert.match(html, /question-lists\\.js[^\\n]*<\\/script>\\s*\\n\\s*<script src="course-structure\\.js/);
 });
