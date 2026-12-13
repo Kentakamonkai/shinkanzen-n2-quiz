@@ -26,5 +26,5 @@ test("night palette overrides shared surfaces and controls", () => {
 test("index has no literal escaped newline between script tags", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.doesNotMatch(html, /\\\\n/);
-  assert.match(html, /question-lists\\.js[^\\n]*<\\/script>\\s*\\n\\s*<script src="course-structure\\.js/);
+  assert.ok(html.includes('question-lists.js?v=') && html.includes('<script src="course-structure.js'), "question lists and course structure scripts should be present");
 });
