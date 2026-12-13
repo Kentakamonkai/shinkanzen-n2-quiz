@@ -68,13 +68,13 @@
   text-wrap:balance;
   text-shadow:0 1px 3px #000;
 }
-/* Lift only the courses caption so it sits against the bottom edge of its logo. */
+/* Bring the courses caption right up beneath the visible lower edge of its logo. */
 #screen-dashboard .main-revision-courses + #main-revision-courses-caption{
   position:relative;
   z-index:2;
-  transform:translateY(-13px);
+  transform:translateY(-92px);
 }
 @media(max-width:580px){
   #screen-dashboard .main-revision-caption{font-size:9px;line-height:1.2}
-  #screen-dashboard .main-revision-courses + #main-revision-courses-caption{transform:translateY(-11px)}
+  #screen-dashboard .main-revision-courses + #main-revision-courses-caption{transform:translateY(-88px)}
 }
