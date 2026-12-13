@@ -52,7 +52,6 @@
   #screen-dashboard .main-revision-tests .main-revision-art{width:116%}
 }
 
-
 /* Small localized captions sit below the artwork without changing button dimensions. */
 #screen-dashboard .main-revisions-actions{align-items:start}
 #screen-dashboard .main-revision-choice{display:flex;flex-direction:column;align-items:center;min-width:0;gap:5px}
@@ -69,6 +68,13 @@
   text-wrap:balance;
   text-shadow:0 1px 3px #000;
 }
+/* Lift only the courses caption so it sits against the bottom edge of its logo. */
+#screen-dashboard .main-revision-courses + #main-revision-courses-caption{
+  position:relative;
+  z-index:2;
+  transform:translateY(-13px);
+}
 @media(max-width:580px){
   #screen-dashboard .main-revision-caption{font-size:9px;line-height:1.2}
+  #screen-dashboard .main-revision-courses + #main-revision-courses-caption{transform:translateY(-11px)}
 }
