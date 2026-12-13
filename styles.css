@@ -5135,12 +5135,12 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 @media(max-width:580px){.main-revisions-actions{gap:8px}.main-revision-button{border-radius:9px;min-height:0;padding:0;aspect-ratio:16/9}}
 
 
-/* Main revision JPEGs: visually remove the black matte and stack the original artwork. */
+/* Original transparent PNG artwork for the main Courses and Tests buttons. */
 .main-revisions-actions{display:flex;flex-direction:column;align-items:center;gap:clamp(5px,1vw,12px)}
 .main-revision-button{display:flex;justify-content:center;align-items:center;width:100%;min-height:0;height:auto;padding:0;overflow:visible;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;color:inherit}
 .main-revision-button:before,.main-revision-button:after{display:none!important}
-.main-revision-button:hover,.main-revision-button:active{transform:translateY(-1px);filter:brightness(1.08);box-shadow:none!important}
-.main-revision-art{display:block;width:100%;height:auto;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 5px 9px #07142655)}
+.main-revision-button:hover,.main-revision-button:active{transform:translateY(-1px);filter:brightness(1.06);box-shadow:none!important}
+.main-revision-art{display:block;width:100%;height:auto;object-fit:contain;pointer-events:none;user-select:none}
 .main-revision-courses .main-revision-art{width:76%;max-width:760px}
 .main-revision-tests .main-revision-art{width:100%;max-width:1040px}
 @media(max-width:580px){.main-revisions-actions{gap:4px}.main-revision-courses .main-revision-art{width:82%}.main-revision-tests .main-revision-art{width:100%}}
