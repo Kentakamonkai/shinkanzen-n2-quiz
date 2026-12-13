@@ -72,9 +72,9 @@
 #screen-dashboard .main-revision-courses + #main-revision-courses-caption{
   position:relative;
   z-index:2;
-  transform:translateY(-92px);
+  transform:translateY(-62px);
 }
 @media(max-width:580px){
   #screen-dashboard .main-revision-caption{font-size:9px;line-height:1.2}
-  #screen-dashboard .main-revision-courses + #main-revision-courses-caption{transform:translateY(-88px)}
+  #screen-dashboard .main-revision-courses + #main-revision-courses-caption{transform:translateY(-58px)}
 }
