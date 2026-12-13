@@ -49,7 +49,7 @@ test("cinematic revision effects use masked gold light and SVG lightning", () =>
   assert.match(html, /main-revision-effect-particles/);
   assert.match(html, /lightning-bolt-one/);
   assert.match(effects, /mask-image:url\("assets\/Boutoon%20COURS/);\n  assert.match(effects, /mask-image:url\("assets\/bouton%20TEST/);
-  assert.match(effects, /feTurbulence/);
+  assert.match(html, /feTurbulence/);
   assert.match(effects, /lightningDischarge/);
   assert.match(effects, /prefers-reduced-motion:reduce/);
   assert.match(html, /20261213-cinematic-revision-effects1/);
