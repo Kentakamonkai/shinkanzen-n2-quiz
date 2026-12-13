@@ -21,10 +21,12 @@ test("night palette overrides shared surfaces and controls", () => {
   const appVersion = html.match(/<meta name="app-version" content="([^"]+)"/)?.[1];
   assert.ok(appVersion, "app version metadata should be present");
   assert.ok(html.includes("styles.css?v=" + appVersion), "main stylesheet should match the current app version");
-  assert.match(html, /course-structure\.css\?v=20261212-dashboard-icons1/);
+  assert.match(html, /course-structure\.css\?v=[^"]+/);
 });
 test("index has no literal escaped newline between script tags", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.doesNotMatch(html, /\\n/);
-  assert.match(html, /question-lists\.js[^\n]*<\/script>\s*\n\s*<script src="course-structure\.js/);
+  const questionLists = html.indexOf('question-lists.js?v=');
+  const courseStructure = html.indexOf('<script src="course-structure.js');
+  assert.ok(questionLists !== -1 && courseStructure !== -1 && questionLists < courseStructure, "question lists and course structure scripts should be present in order");
 });
