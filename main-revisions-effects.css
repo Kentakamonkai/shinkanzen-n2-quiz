@@ -15,7 +15,7 @@
 @keyframes courseMetalSweep{0%,42%{opacity:0;transform:translateX(-58%)}49%{opacity:.92}59%{opacity:.28;transform:translateX(58%)}65%,100%{opacity:0;transform:translateX(58%)}}
 @keyframes courseParticle{0%,14%,100%{opacity:0;transform:scale(.25)}24%,38%{opacity:.95;transform:scale(1.35)}52%{opacity:.15;transform:scale(.55)}}
 @keyframes courseAuraBreath{0%,100%{opacity:.12;transform:scale(.88)}50%{opacity:.34;transform:scale(1.08)}}
-#screen-dashboard .main-revision-effect-arcs{z-index:4;inset:3% 1%;width:98%;height:94%;overflow:visible;fill:none;filter:url(#test-lightning-distortion) drop-shadow(0 0 2px #ffb0ba) drop-shadow(0 0 7px #ff173b) drop-shadow(0 0 16px #c9002b)}
+#screen-dashboard .main-revision-effect-arcs{z-index:4;inset:3% 1%;width:98%;height:94%;overflow:visible;fill:none;mask-image:url("assets/bouton%20TEST%20(transparent).png");mask-repeat:no-repeat;mask-position:center;mask-size:100% 100%;-webkit-mask-image:url("assets/bouton%20TEST%20(transparent).png");-webkit-mask-repeat:no-repeat;-webkit-mask-position:center;-webkit-mask-size:100% 100%;filter:url(#test-lightning-distortion) drop-shadow(0 0 2px #ffb0ba) drop-shadow(0 0 7px #ff173b) drop-shadow(0 0 16px #c9002b)}
 #screen-dashboard .lightning-bolt{stroke-linecap:round;stroke-linejoin:round}
 #screen-dashboard .lightning-bolt path{stroke:#ff304d;stroke-width:2.3;stroke-dasharray:18 34;stroke-dashoffset:0;opacity:0;animation:lightningDischarge 2.35s steps(1,end) infinite}
 #screen-dashboard .lightning-bolt-two path{stroke:#ffd1d6;stroke-width:1.15;stroke-dasharray:8 42;animation-delay:-1.13s}
