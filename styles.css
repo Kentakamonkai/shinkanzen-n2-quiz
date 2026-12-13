@@ -5105,10 +5105,11 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   width:25px;
   height:25px;
   flex:0 0 auto;
-  background-image:url("assets/icons/important-icons-sprite.webp");
+  background-image:url("assets/icones%20principales%20(transparent).png");
   background-repeat:no-repeat;
-  background-size:500% 100%;
-  background-position-y:50%;
+  /* Five equal horizontal icon cells; preserve the PNG aspect ratio so the artwork stays crisp. */
+  background-size:500% auto;
+  background-position:50% 50%;
 }
 .important-icon--agenda{background-position-x:0%}
 .important-icon--profile{background-position-x:25%}
