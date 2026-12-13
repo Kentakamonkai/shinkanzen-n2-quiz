@@ -5122,3 +5122,14 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 .mobile-nav-icon--legacy{opacity:0!important}
 .mobile-nav-sprite{position:absolute;top:4px;left:50%;transform:translateX(-50%);pointer-events:none}
 .mobile-nav button.active .mobile-nav-sprite{transform:translate(-50%,-1px)}
+
+
+/* Main revision launch buttons use the supplied full artwork; the original button IDs and click handlers remain unchanged. */
+.main-revisions-actions{align-items:stretch}
+.main-revision-button{display:block;position:relative;min-width:0;min-height:0;padding:0;aspect-ratio:16/9;overflow:hidden;border:0;border-radius:14px;background:#101a2a;box-shadow:0 7px 0 #080f1b,0 13px 24px #080f1b66;transition:transform .18s,filter .18s,box-shadow .18s}
+.main-revision-button:before,.main-revision-button:after{display:none}
+.main-revision-button:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 10px 0 #080f1b,0 18px 30px #080f1b88}
+.main-revision-button:active{transform:translateY(2px);box-shadow:0 3px 0 #080f1b,0 7px 14px #080f1b55}
+.main-revision-art{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.main-revision-button:focus-visible{outline:3px solid #a9caff;outline-offset:4px}
+@media(max-width:580px){.main-revisions-actions{gap:8px}.main-revision-button{border-radius:9px;min-height:0;padding:0;aspect-ratio:16/9}}
