@@ -31,27 +31,12 @@ test("index has no literal escaped newline between script tags", () => {
   assert.ok(questionLists !== -1 && courseStructure !== -1 && questionLists < courseStructure, "question lists and course structure scripts should be present in order");
 });
 
-test("main revision button effects use real SVG and masked overlay elements", () => {
+test("main revision buttons keep the black metallic panel and static original artwork", () => {
+  const css = fs.readFileSync(path.join(root, "main-revisions-effects.css"), "utf8");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const effects = fs.readFileSync(path.join(root, "main-revisions-effects.css"), "utf8");
-  for (const layer of ["main-revision-effect-aura", "main-revision-effect-reflection", "main-revision-effect-particles", "main-revision-effect-arcs"]) {
-    assert.ok(html.includes(layer), "index should include visible effect layer " + layer);
-    assert.ok(effects.includes("." + layer), "effect stylesheet should style " + layer);
-  }
-  for (const animation of ["courseMetalSweep", "courseParticle", "courseAuraBreath", "lightningDischarge", "testAuraBreath"]) {
-    assert.ok(effects.includes("@keyframes " + animation), "missing animation " + animation);
-  }
-});
-
-test("cinematic revision effects use masked gold light and SVG lightning", () => {
-  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const effects = fs.readFileSync(path.join(root, "main-revisions-effects.css"), "utf8");
-  assert.match(html, /main-revision-effect-particles/);
-  assert.match(html, /lightning-bolt-one/);
-  assert.match(effects, /mask-image:url\("assets\/Boutoon%20COURS/);
-  assert.match(effects, /mask-image:url\("assets\/bouton%20TEST/);
-  assert.match(html, /feTurbulence/);
-  assert.match(effects, /lightningDischarge/);
-  assert.match(effects, /prefers-reduced-motion:reduce/);
-  assert.match(html, /20261213-cinematic-revision-effects1/);
+  assert.match(css, /linear-gradient\(145deg,#080a0e/);
+  assert.match(css, /main-revision-courses \.main-revision-art\{width:91%/);
+  assert.match(css, /main-revision-tests \.main-revision-art\{width:112%/);
+  assert.doesNotMatch(css, /@keyframes|animation\s*:/);
+  assert.doesNotMatch(html, /main-revision-effect|<svg[^>]*lightning/i);
 });
