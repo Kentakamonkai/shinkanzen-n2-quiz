@@ -22,6 +22,27 @@
     }
   });
 
+  const revisionCaptions = {
+    fr: ['Révise les cours', 'Entraînement aux examens'],
+    en: ['Review lessons', 'Exam practice'],
+    vi: ['Ôn tập bài học', 'Luyện thi'],
+    'zh-CN': ['复习课程', '考试练习'],
+    'zh-TW': ['複習課程', '考試練習'],
+    ko: ['수업 복습', '시험 연습'],
+    es: ['Repasa las lecciones', 'Práctica de exámenes'],
+    it: ['Ripassa le lezioni', 'Esercitati per gli esami'],
+    ne: ['पाठहरू दोहोर्‍याउनुहोस्', 'परीक्षा अभ्यास'],
+    my: ['သင်ခန်းစာများ ပြန်လည်လေ့လာပါ', 'စာမေးပွဲ လေ့ကျင့်ခန်း'],
+    be: ['Паўтарыць урокі', 'Падрыхтоўка да экзаменаў']
+  };
+  const updateRevisionCaptions = () => {
+    const captions = revisionCaptions[currentLanguage] || revisionCaptions.fr;
+    const courses = document.getElementById('main-revision-courses-caption');
+    const tests = document.getElementById('main-revision-tests-caption');
+    if (courses) courses.textContent = captions[0];
+    if (tests) tests.textContent = captions[1];
+  };
+
   const profileLabels = {
     fr: 'Ouvrir la fiche personnage',
     en: 'Open character profile',
@@ -35,8 +56,9 @@
     my: 'ဇာတ်ကောင်ပရိုဖိုင်ကို ဖွင့်ပါ',
     be: 'Адкрыць профіль персанажа'
   };
-  let currentLanguage = document.getElementById('language-select')?.value || document.getElementById('settings-language-select')?.value || 'fr';
+  let currentLanguage = window.getAppLanguage?.() || document.getElementById('language-select')?.value || document.getElementById('settings-language-select')?.value || 'fr';
   const profileLabel = () => profileLabels[currentLanguage] || profileLabels.fr;
+  updateRevisionCaptions();
   const updateProfileLabels = () => {
     const label = profileLabel();
     [document.getElementById('dashboard-avatar'), document.getElementById('dashboard-honorary-title')].forEach(element => {
@@ -81,6 +103,23 @@
     document.getElementById(id)?.addEventListener('change', event => {
       currentLanguage = event.target.value || currentLanguage;
       updateProfileLabels();
+      updateRevisionCaptions();
     });
   });
+  // Keep these captions synchronized when the app language is changed from settings.
+  if (typeof window.setAppLanguage === 'function' && !window.setAppLanguage.__revisionCaptionWrapped) {
+    const setAppLanguage = window.setAppLanguage;
+    const localizedSetAppLanguage = function (code) {
+      const result = setAppLanguage(code);
+      if (result) {
+        currentLanguage = code;
+        updateProfileLabels();
+        updateRevisionCaptions();
+      }
+      return result;
+    };
+    localizedSetAppLanguage.__revisionCaptionWrapped = true;
+    window.setAppLanguage = localizedSetAppLanguage;
+  }
+
 })();
