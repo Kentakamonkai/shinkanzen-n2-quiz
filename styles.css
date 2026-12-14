@@ -5244,3 +5244,7 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 @media(max-width:560px){
   #screen-dashboard .arcade-heading-art{max-height:150px;margin-bottom:10px}
 }
+
+
+/* Step 6: supplied transparent Settings artwork */
+.settings-icon-btn .settings-button-art{display:block;width:32px;height:32px;object-fit:contain;flex:0 0 auto}
