@@ -676,8 +676,8 @@ test("homepage sections follow the requested order and keep main actions side by
 
 test("secondary pages render and settings can change locale", async ({ page }) => {
   await prepare(page);
+  await expect(page.locator("#dashboard-profile-btn")).toHaveCount(0);
   const routes = [
-    ["#dashboard-profile-btn", "#screen-profile", "profile"],
     ["#dashboard-progress-btn", "#screen-progress", "progress"],
     ["#dashboard-sessions-btn", "#screen-sessions", "sessions"],
     ["#dashboard-countdown-btn", "#screen-agenda", "agenda"],
@@ -978,7 +978,7 @@ test("player nickname and avatar survive settings changes and a full reload", as
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
   await expect(page.locator("#dashboard-greeting")).toContainText("PWA Player Persist");
-  await page.locator("#dashboard-profile-btn").click();
+  await page.locator("#dashboard-avatar").click();
   await expect(page.locator("#profile-name")).toHaveText("PWA Player Persist");
   const avatar = await page.locator("#profile-avatar .avatar-emoji").textContent();
   expect(avatar).toBeTruthy();
@@ -1555,7 +1555,7 @@ test("dashboard avatar opens the character profile and remains keyboard accessib
 
   await page.locator("#global-home-btn").click();
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
-  await page.locator("#dashboard-profile-btn").click();
+  await dashboardAvatar.click();
   const profileAvatar = page.locator("#profile-avatar");
   await expect(profileAvatar).toHaveAttribute("role", "button");
   await profileAvatar.focus();
@@ -3429,8 +3429,8 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   }
   await expect(page.locator('button[data-screen="sessions"] img.mobile-nav-icon')).toHaveAttribute("src", /sessions-folder-play-reference\.svg$/);
 
+  await expect(page.locator("#dashboard-profile-btn")).toHaveCount(0);
   const secondaryLinks = [
-    ["dashboard-profile-btn", "Ma fiche"],
     ["dashboard-question-lists-btn", "Mes listes de questions"],
     ["dashboard-countdown-btn", "Agenda"]
   ];
