@@ -1387,7 +1387,7 @@ test("admin design lab favorites persist and its back button restores the dashbo
   await expect(page.locator("#admin-main-view")).toHaveClass(/hidden/);
   await expect(page.locator("#admin-lab-view")).not.toHaveClass(/hidden/);
   await expect(page.locator("#admin-player-card-experiments [data-favorite]")).toHaveCount(16);
-  await expect(page.locator(".admin-lab-categories button")).toHaveCount(2);
+  await expect(page.locator(".admin-lab-categories button")).toHaveCount(3);
   await expect(page.locator("[data-lab-category=\"player-card\"]")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("[data-lab-category=\"homepage\"]")).toHaveAttribute("aria-pressed", "false");
   const favorite = page.locator("#admin-player-card-experiments [data-favorite]").first();
@@ -1399,6 +1399,10 @@ test("admin design lab favorites persist and its back button restores the dashbo
   await page.locator("[data-lab-category=\"homepage\"]").click();
   await expect(page.locator("#admin-homepage-experiments .home-lab-experiment")).toHaveCount(15);
   await expect(page.locator("#admin-homepage-experiments .home-lab-primary-card")).toHaveCount(30);
+  await page.locator("[data-lab-category=\"onboarding\"]").click();
+  await expect(page.locator("#admin-onboarding-lab-panel")).not.toHaveClass(/hidden/);
+  await expect(page.locator("#admin-onboarding-previews .admin-onboarding-preview")).toHaveCount(4);
+  await expect(page.locator("#admin-onboarding-previews iframe")).toHaveAttribute("sandbox", "allow-same-origin");
   await page.locator("#admin-lab-back").click();
   await expect(page.locator("#admin-main-view")).not.toHaveClass(/hidden/);
   await page.locator("#admin-lab-open").click();
