@@ -56,6 +56,70 @@
     const list=shuffle([...candidates,String(correct)]);
     return {choices:list,answer:list.indexOf(String(correct))};
   }
+  const SMALL_KANA=new Set(Array.from("ゃゅょぁぃぅぇぉゎ"));
+  const LOOKALIKE_KANJI_GROUPS=["未末","土士","待持","口日目","右石","休体","友反","千干","牛午","大太犬","貝見","己已巳","晴清精","問間"];
+  function okuriganaSuffix(word){
+    const normalized=String(word||"").replace(/〜/g,"").replace(/（お）|\(お\)/g,"");
+    return (normalized.match(/[ぁ-ゖー]+$/u)||[""])[0];
+  }
+  function moraUnits(value){
+    const chars=Array.from(String(value||""));
+    const units=[];
+    for(let i=0;i<chars.length;i++){
+      if(SMALL_KANA.has(chars[i])&&units.length)units[units.length-1]+=chars[i];
+      else units.push(chars[i]);
+    }
+    return units;
+  }
+  function editDistance(left,right){
+    const a=moraUnits(left),b=moraUnits(right);
+    let previous=Array.from({length:b.length+1},(_,i)=>i);
+    for(let i=1;i<=a.length;i++){
+      const current=[i];
+      for(let j=1;j<=b.length;j++)current[j]=Math.min(current[j-1]+1,previous[j]+1,previous[j-1]+(a[i-1]===b[j-1]?0:1));
+      previous=current;
+    }
+    return previous[b.length];
+  }
+  function sharesLookalikeKanji(targetWord,candidateWord){
+    const target=Array.from(String(targetWord||"")).filter(char=>/[一-龯々]/u.test(char));
+    const candidate=new Set(Array.from(String(candidateWord||"")).filter(char=>/[一-龯々]/u.test(char)));
+    return LOOKALIKE_KANJI_GROUPS.some(group=>Array.from(group).some(char=>target.includes(char))&&Array.from(group).some(char=>candidate.has(char)));
+  }
+  function kanjiReadingChoices(word,correct,pool,kanji){
+    const answer=String(correct||"").normalize("NFKC");
+    const suffix=okuriganaSuffix(word);
+    const suffixUnits=moraUnits(suffix).length;
+    const candidates=new Map();
+    (Array.isArray(pool)?pool:[]).forEach(item=>{
+      const candidateWord=String(item&&item.word||"");
+      const reading=String(item&&item.reading||"").normalize("NFKC");
+      if(!candidateWord||!reading||reading===answer||candidateWord===word)return;
+      if(suffix){
+        const candidateSuffix=okuriganaSuffix(candidateWord);
+        if(candidateSuffix!==suffix||!reading.endsWith(suffix))return;
+        if(moraUnits(reading).length<=suffixUnits)return;
+      }
+      if(!suffix&&reading===answer)return;
+      const key=reading;
+      if(!candidates.has(key))candidates.set(key,{word:candidateWord,reading,kanji:String(item.kanji||"")});
+    });
+    const answerBase=suffix&&answer.endsWith(suffix)?answer.slice(0,-suffix.length):answer;
+    const ranked=Array.from(candidates.values()).map(item=>{
+      const candidateBase=suffix?item.reading.slice(0,-suffix.length):item.reading;
+      const distance=editDistance(answerBase,candidateBase);
+      const lengthGap=Math.abs(moraUnits(answerBase).length-moraUnits(candidateBase).length);
+      const sameKanji=!!(kanji&&item.kanji&&String(kanji)===item.kanji);
+      const lookalike=sharesLookalikeKanji(word,item.word);
+      const sameStart=!!(moraUnits(answerBase)[0]&&moraUnits(answerBase)[0]===moraUnits(candidateBase)[0]);
+      return {...item,score:(sameKanji?-5:0)+(lookalike?-3:0)+distance*3+lengthGap*2+(sameStart?0:1)};
+    }).sort((a,b)=>a.score-b.score||a.reading.localeCompare(b.reading,"ja"));
+    if(ranked.length<3)return null;
+    const shortlist=ranked.slice(0,Math.min(12,ranked.length));
+    const distractors=shuffle(shortlist).slice(0,3).map(item=>item.reading);
+    const choices=shuffle([...distractors,answer]);
+    return {choices,answer:choices.indexOf(answer)};
+  }
   function collectQuestions(){
     const out=[],seen=new Set();
     function add(q){
@@ -79,10 +143,11 @@
       if(options)add({id:"mix-theme-vocab-"+i,prompt:"「"+row.word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-vocab",_randomSubject:"テーマ別",_randomSubcategory:"語彙",_randomChapter:row.chapter||null,_canonicalSourceId:row._canonicalSourceId,term:row.word,meaning:row.meaning,translation:row.meaning,hint:"テーマ別 · 語彙"});
     });
     const themeKanji=theme?.kanji||[];
+    const themeKanjiPool=themeKanji.map(row=>({word:String(row[1]||""),reading:String(row[2]||""),kanji:""}));
     themeKanji.forEach((row,i)=>{
       const word=String(row[1]||""),reading=String(row[2]||"");
       if(!word||!reading)return;
-      const options=choicesWithAnswer(reading,themeKanji.map(x=>x[2]),"theme-kanji");
+      const options=kanjiReadingChoices(word,reading,themeKanjiPool);
       if(options)add({id:"mix-theme-kanji-"+i,prompt:"「"+word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-kanji",_randomSubject:"テーマ別",_randomSubcategory:"漢字",_randomChapter:row[0]||null,_canonicalSourceId:"kanji-"+row[0]+"-"+(themeKanji.indexOf(row)+1),word:word,hint:"テーマ別 · 漢字"});
     });
     const grammar=theme?.grammar||[];
@@ -97,8 +162,12 @@
     const kanji=window.KANJI_STUDY_DATA||[];
     const hash64=value=>{let hash=14695981039346656037n;const mask=(1n<<64n)-1n;for(let index=0;index<value.length;index++){hash^=BigInt(value.charCodeAt(index));hash=(hash*1099511628211n)&mask;}return hash.toString(16).padStart(16,"0");};
     const uniqueKanji=[...new Map(kanji.filter(row=>row.word&&row.reading).map(row=>[row.word+"|"+row.reading,row])).values()];
+    const kanjiReadingPool=[
+      ...uniqueKanji.map(row=>({word:String(row.word),reading:String(row.reading),kanji:String(row.kanji||"")})),
+      ...themeKanjiPool
+    ];
     uniqueKanji.forEach((row,i)=>{
-      const options=choicesWithAnswer(String(row.reading),uniqueKanji.map(x=>x.reading),"kanji-study");
+      const options=kanjiReadingChoices(String(row.word),String(row.reading),kanjiReadingPool,String(row.kanji||""));
       if(options)add({id:"mix-kanji-study-"+i,prompt:"「"+String(row.word)+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"kanji",_randomSubject:"漢字",_randomChapter:row.step||null,_randomNumber:row.number||null,example:row.example||"",term:row.word,word:row.word,kanji:row.kanji||row.word,reading:row.reading,_canonicalSourceId:"legacy-"+hash64(JSON.stringify([row.step,row.number,row.kanji,row.word,row.reading,row.example])),hint:"漢字"});
     });
     return out;
@@ -136,7 +205,7 @@
   function subjectCounts(questions){
     return Object.fromEntries(SUBJECT_ORDER.map(subject=>[subject,questions.filter(question=>question._randomSubject===subject).length]));
   }
-  window.randomAllQuiz={collectQuestions,selectBalancedQuestions,subjectCounts,subjectOrder:SUBJECT_ORDER.slice()};
+  window.randomAllQuiz={collectQuestions,selectBalancedQuestions,subjectCounts,subjectOrder:SUBJECT_ORDER.slice(),kanjiReadingChoices,okuriganaSuffix,editDistance,sharesLookalikeKanji};
   function start(){
     const all=collectQuestions();
     if(all.length<count){alert(tr().notEnough.replace("{n}",String(all.length)));return;}
