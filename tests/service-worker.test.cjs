@@ -47,3 +47,12 @@ test("service worker precaches every local JavaScript dependency referenced by t
   const missing = localScripts.filter(source => !precache.has(source));
   assert.deepEqual(missing, [], "all local scripts must be available in the offline app shell");
 });
+
+
+test("dashboard question-list shortcut uses the supplied transparent favorites artwork", () => {
+  const root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const artwork = "assets/Bouton Mes Favoris (transparent).png";
+  assert.match(html, /id="dashboard-question-lists-btn"[\s\S]*?dashboard-quick-link-icon[\s\S]*?<img[^>]+src="assets\/Bouton Mes Favoris \(transparent\)\.png"/);
+  assert.ok(fs.existsSync(path.join(root, artwork)), "the supplied favorites artwork must exist");
+});
