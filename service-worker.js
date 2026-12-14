@@ -29,6 +29,7 @@ const APP_SHELL = [
   "./contextual-dictionary.js",
   "./admin-design-lab.js",
   "./admin-homepage-lab.js",
+  "./admin-onboarding-lab.js",
   "./live-localization.js",
   "./n2-extra-question-corrections.js",
   "./styles.css",
