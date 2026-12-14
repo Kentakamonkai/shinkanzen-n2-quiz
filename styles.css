@@ -5230,3 +5230,17 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
     height:34px;
   }
 }
+
+
+/* Step 5: supplied transparent Mini-games artwork sits above the arcade heading. */
+#screen-dashboard .arcade-heading-art{
+  display:block;
+  width:min(100%,760px);
+  max-height:200px;
+  height:auto;
+  object-fit:contain;
+  margin:0 auto 14px;
+}
+@media(max-width:560px){
+  #screen-dashboard .arcade-heading-art{max-height:150px;margin-bottom:10px}
+}
