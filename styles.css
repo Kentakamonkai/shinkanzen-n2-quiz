@@ -1489,12 +1489,7 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
   background-size:30px 30px;
   mask-image:linear-gradient(110deg,transparent 12%,#000 100%);
 }
-#screen-dashboard .player-summary-card:after{
-  content:"";position:absolute;z-index:-1;width:240px;height:240px;right:20%;top:-190px;
-  border:1px solid rgba(125,186,255,.2);border-radius:50%;
-  box-shadow:0 0 0 18px rgba(125,186,255,.035),0 0 0 38px rgba(125,186,255,.025);
-  pointer-events:none;
-}
+#screen-dashboard .player-summary-card:after{content:none!important;display:none!important;}
 #screen-dashboard .dashboard-avatar{
   position:relative;flex:0 0 84px;width:84px;height:84px;
   border:1px solid rgba(126,184,255,.55);border-radius:19px;
@@ -2753,7 +2748,7 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
  .home-nav-btn{min-height:40px}
  .home-center-btn{width:40px;height:40px;min-height:40px!important}
  .topbar-actions .home-nav-btn{min-height:40px!important}
- .topbar-actions .settings-icon-btn{width:40px!important;height:40px;padding:0!important}
+ .topbar-actions .settings-icon-btn{width:48px!important;min-width:48px!important;height:44px;padding:0!important}
  .topbar-actions .pwa-install-btn{width:40px;padding:0!important}
  .pwa-install-label{display:none}
  .settings-icon-btn svg,.pwa-install-btn svg{width:20px;height:20px}
@@ -5249,4 +5244,4 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 /* Settings shortcut: keep only the supplied logo, without the white button tile. */
 #settings-open,
 #settings-open:hover{background:transparent;border:0;box-shadow:none}
-.settings-icon-btn .settings-button-art{display:block;width:38px;height:38px;object-fit:contain;flex:0 0 auto}
+.settings-icon-btn .settings-button-art{display:block;width:44px;height:44px;object-fit:contain;flex:0 0 auto}
