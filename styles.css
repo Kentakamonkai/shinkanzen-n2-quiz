@@ -5145,3 +5145,28 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 .main-revision-courses .main-revision-art{width:76%;max-width:760px}
 .main-revision-tests .main-revision-art{width:100%;max-width:1040px}
 @media(max-width:580px){.main-revisions-actions{gap:4px}.main-revision-courses .main-revision-art{width:82%}.main-revision-tests .main-revision-art{width:100%}}
+
+
+/* Step 2: use the supplied transparent Favorites artwork without the legacy icon tile. */
+#screen-dashboard .dashboard-quick-links .dashboard-quick-link:first-child .dashboard-quick-link-icon{
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+#screen-dashboard .dashboard-quick-links .dashboard-quick-link:first-child .dashboard-quick-link-icon img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+@media(max-width:560px){
+  #screen-dashboard .dashboard-quick-links .dashboard-quick-link:first-child .dashboard-quick-link-icon{
+    flex-basis:34px;
+    width:34px;
+    height:34px;
+  }
+}
