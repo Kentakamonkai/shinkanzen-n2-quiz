@@ -21,7 +21,7 @@ test("Dashboard Settings shortcut uses the supplied transparent artwork", () => 
 
 test("Settings artwork has compact, aspect-ratio-safe sizing", () => {
   assert.ok(css.includes(".settings-icon-btn .settings-button-art"));
-  assert.ok(css.includes("width:44px;height:44px;object-fit:contain"));
+  assert.ok(css.includes("width:54px;height:54px;object-fit:contain"));
   assert.match(css, /#settings-open,\s*#settings-open:hover\{background:transparent;border:0;box-shadow:none\}/);
 });
 
