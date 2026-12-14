@@ -65,7 +65,7 @@ test("dashboard Admin shortcut uses the supplied transparent artwork", () => {
   assert.match(html, /id="admin-open"[^>]*aria-label="Admin"[\s\S]*?<img[^>]+src="assets\/Bouton ADMIN \(transparent\)\.png"/);
   assert.ok(fs.existsSync(path.join(root, artwork)), "the supplied Admin artwork must exist");
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
-  assert.match(css, /\.admin-open-btn[^{}]*background:transparent/);
+  assert.match(css, /\.admin-open-btn\{[^}]*background:transparent/);
 });
 
 
