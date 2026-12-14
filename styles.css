@@ -5228,16 +5228,23 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 
 
 /* Step 5: supplied transparent Mini-games artwork sits above the arcade heading. */
+#screen-dashboard .arcade-zone{
+  overflow:visible;
+  margin-top:58px;
+}
 #screen-dashboard .arcade-heading-art{
+  position:relative;
+  z-index:2;
   display:block;
   width:min(100%,760px);
   max-height:200px;
   height:auto;
   object-fit:contain;
-  margin:0 auto 14px;
+  margin:-76px auto 14px;
 }
 @media(max-width:560px){
-  #screen-dashboard .arcade-heading-art{max-height:150px;margin-bottom:10px}
+  #screen-dashboard .arcade-zone{margin-top:48px}
+  #screen-dashboard .arcade-heading-art{max-height:150px;margin-top:-62px;margin-bottom:10px}
 }
 
 
