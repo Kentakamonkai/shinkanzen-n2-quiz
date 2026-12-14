@@ -81,3 +81,17 @@ test("dashboard Agenda shortcut is icon-only with no visible duplicate label or 
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(css, /dashboard-agenda-icon-link[\s\S]*?background:transparent/);
 });
+
+
+test("dashboard Mini-games section displays the supplied transparent header artwork", () => {
+  const root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const artwork = "assets/Bouton MINIGAME (transparent).png";
+  const section = html.match(/<section class="game-zone arcade-zone"[\s\S]*?<div class="game-zone-heading arcade-heading">/);
+  assert.ok(section, "the Mini-games dashboard section must remain available");
+  assert.match(section[0], /<img[^>]+class="arcade-heading-art"[^>]+src="assets\/Bouton MINIGAME \(transparent\)\.png"/);
+  assert.ok(fs.existsSync(path.join(root, artwork)), "the supplied Mini-games artwork must exist");
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /\.arcade-heading-art\{[\s\S]*?object-fit:contain/);
+});
+
