@@ -2748,7 +2748,7 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
  .home-nav-btn{min-height:40px}
  .home-center-btn{width:40px;height:40px;min-height:40px!important}
  .topbar-actions .home-nav-btn{min-height:40px!important}
- .topbar-actions .settings-icon-btn{width:48px!important;min-width:48px!important;height:44px;padding:0!important}
+ .topbar-actions .settings-icon-btn{width:58px!important;min-width:58px!important;height:48px;padding:0!important}
  .topbar-actions .pwa-install-btn{width:40px;padding:0!important}
  .pwa-install-label{display:none}
  .settings-icon-btn svg,.pwa-install-btn svg{width:20px;height:20px}
@@ -5251,7 +5251,7 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 /* Settings shortcut: keep only the supplied logo, without the white button tile. */
 #settings-open,
 #settings-open:hover{background:transparent;border:0;box-shadow:none}
-.settings-icon-btn .settings-button-art{display:block;width:44px;height:44px;object-fit:contain;flex:0 0 auto}
+.settings-icon-btn .settings-button-art{display:block;width:54px;height:54px;object-fit:contain;flex:0 0 auto}
 
 /* Study companion: clear secondary action for cycling through suggestions. */
 .study-companion-actions{grid-template-columns:1fr 1fr}
