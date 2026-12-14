@@ -2,9 +2,10 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const screens=[
- {id:"screen-onboarding-intro",title:"01 · Présentation initiale",detail:"Première page affichée à l’ouverture de l’application."},
- {id:"screen-onboarding-avatar",title:"02 · Création du personnage",detail:"Choix du pseudo, du compagnon et aperçu de l’espace d’étude."},
- {id:"screen-home",title:"03 · Choix de la langue",detail:"Écran de sélection de la langue des explications avant l’accès au site."}
+ {id:"screen-onboarding-language",title:"01 · Écran de bienvenue",detail:"Tout premier écran affiché lors de la première ouverture."},
+ {id:"screen-onboarding-intro",title:"02 · Présentation initiale",detail:"Présentation des matières et de l’application."},
+ {id:"screen-onboarding-avatar",title:"03 · Création du personnage",detail:"Choix du pseudo, du compagnon et aperçu de l’espace d’étude."},
+ {id:"screen-home",title:"04 · Choix de la langue",detail:"Sélection de la langue des explications avant l’accès au tableau de bord."}
 ];
 let rendered=false;
 function escapeAttr(value){return String(value).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");}
