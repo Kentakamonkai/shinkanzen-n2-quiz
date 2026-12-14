@@ -671,7 +671,8 @@ test("homepage sections follow the requested order and keep main actions side by
   expect(order).toEqual(["player-summary-card", "revision-section main-revisions-section", "random-all-portal", "collective-launch-panel", "game-zone arcade-zone"]);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".main-revisions-actions")).toHaveCSS("grid-template-columns", /\S+\s+\S+/);
-  await expect(page.locator("#dashboard-countdown-btn .dashboard-quick-link-label")).toHaveText("Agenda");
+  await expect(page.locator("#dashboard-countdown-btn")).toHaveAttribute("aria-label", "Agenda");
+  await expect(page.locator("#dashboard-countdown-btn .dashboard-quick-link-label")).toHaveCount(0);
 });
 
 test("secondary pages render and settings can change locale", async ({ page }) => {
@@ -3437,7 +3438,12 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   for (const [id, label] of secondaryLinks) {
     const button = page.locator("#" + id);
     await expect(button).toBeVisible();
-    await expect(button.locator(".dashboard-quick-link-label")).toHaveText(label);
+    if (id === "dashboard-countdown-btn") {
+      await expect(button).toHaveAttribute("aria-label", label);
+      await expect(button.locator(".dashboard-quick-link-label")).toHaveCount(0);
+    } else {
+      await expect(button.locator(".dashboard-quick-link-label")).toHaveText(label);
+    }
   }
   const order = await page.locator("#screen-dashboard > .game-zone, #screen-dashboard > .dashboard-quick-links")
     .evaluateAll(nodes => nodes.map(node => node.classList.contains("dashboard-quick-links") ? "quick-links" : "games"));
