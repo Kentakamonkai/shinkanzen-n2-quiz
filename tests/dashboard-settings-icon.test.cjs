@@ -26,6 +26,6 @@ test("Settings artwork has compact, aspect-ratio-safe sizing", () => {
 });
 
 test("PWA precaches the Settings artwork and refreshes its cache version", () => {
-  assert.ok(worker.includes("akamonkai-study-pwa-v68"));
+  assert.ok(worker.includes("akamonkai-study-pwa-v69"));
   assert.ok(worker.includes('"./assets/Bouton Paramètres (transparent).png"'));
 });
