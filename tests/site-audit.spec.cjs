@@ -1402,7 +1402,7 @@ test("admin design lab favorites persist and its back button restores the dashbo
   await page.locator("[data-lab-category=\"onboarding\"]").click();
   await expect(page.locator("#admin-onboarding-lab-panel")).not.toHaveClass(/hidden/);
   await expect(page.locator("#admin-onboarding-previews .admin-onboarding-preview")).toHaveCount(4);
-  await expect(page.locator("#admin-onboarding-previews iframe")).toHaveAttribute("sandbox", "allow-same-origin");
+  expect(await page.locator("#admin-onboarding-previews iframe").evaluateAll(frames => frames.length === 4 && frames.every(frame => frame.getAttribute("sandbox") === "allow-same-origin"))).toBe(true);
   await page.locator("#admin-lab-back").click();
   await expect(page.locator("#admin-main-view")).not.toHaveClass(/hidden/);
   await page.locator("#admin-lab-open").click();
