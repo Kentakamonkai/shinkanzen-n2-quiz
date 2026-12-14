@@ -5246,5 +5246,7 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 }
 
 
-/* Step 6: supplied transparent Settings artwork */
+/* Settings shortcut: keep only the supplied logo, without the white button tile. */
+#settings-open,
+#settings-open:hover{background:transparent;border:0;box-shadow:none}
 .settings-icon-btn .settings-button-art{display:block;width:32px;height:32px;object-fit:contain;flex:0 0 auto}
