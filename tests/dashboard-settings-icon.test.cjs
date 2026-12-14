@@ -22,6 +22,7 @@ test("Dashboard Settings shortcut uses the supplied transparent artwork", () => 
 test("Settings artwork has compact, aspect-ratio-safe sizing", () => {
   assert.ok(css.includes(".settings-icon-btn .settings-button-art"));
   assert.ok(css.includes("width:32px;height:32px;object-fit:contain"));
+  assert.match(css, /#settings-open,\s*#settings-open:hover\{background:transparent;border:0;box-shadow:none\}/);
 });
 
 test("PWA precaches the Settings artwork and refreshes its cache version", () => {
