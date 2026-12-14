@@ -5252,3 +5252,9 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 #settings-open,
 #settings-open:hover{background:transparent;border:0;box-shadow:none}
 .settings-icon-btn .settings-button-art{display:block;width:44px;height:44px;object-fit:contain;flex:0 0 auto}
+
+/* Study companion: clear secondary action for cycling through suggestions. */
+.study-companion-actions{grid-template-columns:1fr 1fr}
+.study-companion-other{display:block;width:100%;min-height:40px;margin-top:9px;padding:9px 12px;border:1px solid rgba(48,77,112,.3);border-radius:11px;background:#edf2f8;color:#304d70;font-size:12px;font-weight:800;cursor:pointer}
+.study-companion-other:hover{background:#e1eaf5}
+.study-companion-other:focus-visible{outline:2px solid #527eb4;outline-offset:2px}
