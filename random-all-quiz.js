@@ -59,7 +59,7 @@
   const SMALL_KANA=new Set(Array.from("ゃゅょぁぃぅぇぉゎ"));
   const LOOKALIKE_KANJI_GROUPS=["未末","土士","待持","口日目","右石","休体","友反","千干","牛午","大太犬","貝見","己已巳","晴清精","問間"];
   function okuriganaSuffix(word){
-    const normalized=String(word||"").replace(/〜/g,"").replace(/（お）|\\(お\\)/g,"");
+    const normalized=String(word||"").replace(/〜/g,"").replace(/（お）|\(お\)/g,"");
     return (normalized.match(/[ぁ-ゖー]+$/u)||[""])[0];
   }
   function moraUnits(value){
