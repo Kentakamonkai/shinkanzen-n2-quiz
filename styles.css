@@ -5145,3 +5145,77 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 .main-revision-courses .main-revision-art{width:76%;max-width:760px}
 .main-revision-tests .main-revision-art{width:100%;max-width:1040px}
 @media(max-width:580px){.main-revisions-actions{gap:4px}.main-revision-courses .main-revision-art{width:82%}.main-revision-tests .main-revision-art{width:100%}}
+
+
+/* Dashboard icon refresh — December 2026 */
+#screen-dashboard .dashboard-quick-links{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#screen-dashboard .dashboard-favorites-icon{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  flex-basis:42px;
+  width:42px;
+  height:42px;
+}
+#screen-dashboard .dashboard-favorites-icon img{
+  display:block;
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+#screen-dashboard .dashboard-countdown-btn .dashboard-agenda-icon{
+  flex:0 0 32px;
+  width:32px;
+  height:32px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  color:inherit;
+}
+#screen-dashboard .dashboard-countdown-btn .dashboard-agenda-icon .important-icon{
+  width:28px;
+  height:28px;
+  filter:none;
+}
+.settings-icon-btn .settings-button-art{
+  display:block;
+  width:34px;
+  height:34px;
+  object-fit:contain;
+}
+.dashboard-admin-entry{padding:20px 16px 10px}
+.dashboard-admin-entry .admin-open-btn{
+  display:block;
+  width:min(100%,340px);
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  cursor:pointer;
+}
+.dashboard-admin-entry .admin-open-btn img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+}
+.arcade-heading-art{
+  display:block;
+  width:min(100%,760px);
+  max-height:200px;
+  height:auto;
+  object-fit:contain;
+  margin:0 auto 14px;
+}
+@media(max-width:560px){
+  #screen-dashboard .dashboard-quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #screen-dashboard .dashboard-favorites-icon,
+  #screen-dashboard .dashboard-favorites-icon img{width:36px;height:36px;flex-basis:36px}
+  .settings-icon-btn .settings-button-art{width:30px;height:30px}
+  .dashboard-admin-entry .admin-open-btn{width:min(100%,280px)}
+  .arcade-heading-art{max-height:150px;margin-bottom:10px}
+}
