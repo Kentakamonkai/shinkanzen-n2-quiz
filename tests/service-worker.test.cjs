@@ -56,3 +56,17 @@ test("dashboard question-list shortcut uses the supplied transparent favorites a
   assert.match(html, /id="dashboard-question-lists-btn"[\s\S]*?dashboard-quick-link-icon[\s\S]*?<img[^>]+src="assets\/Bouton Mes Favoris \(transparent\)\.png"/);
   assert.ok(fs.existsSync(path.join(root, artwork)), "the supplied favorites artwork must exist");
 });
+
+
+test("dashboard Agenda shortcut is icon-only with no visible duplicate label or tile background", () => {
+  const root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const match = html.match(/<button id="dashboard-countdown-btn"[\s\S]*?<\/button>/);
+  assert.ok(match, "the Agenda shortcut must remain available");
+  assert.match(match[0], /aria-label="Agenda"/);
+  assert.match(match[0], /important-icon--agenda/);
+  assert.doesNotMatch(match[0], /dashboard-quick-link-label|>Agenda</);
+  assert.doesNotMatch(match[0], /<b[^>]*>↗<\/b>/);
+  const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(css, /dashboard-agenda-icon-link[\s\S]*?background:transparent/);
+});
