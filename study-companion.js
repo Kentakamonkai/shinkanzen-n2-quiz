@@ -27,8 +27,16 @@
     return copy[selected] ? selected : "fr";
   };
   const strings = () => copy[lang()] || copy.fr;
+  function hasEnoughFrequentMistakes(){
+    try {
+      return typeof collectMistakeNotebook === "function" &&
+        collectMistakeNotebook(false).filter(item=>item.count>=2).length>=3;
+    } catch (_) {
+      return false;
+    }
+  }
   const choices = () => [
-    { key:"mistakes", button:"dashboard-mistakes-btn", icon:"✎" },
+    ...(hasEnoughFrequentMistakes() ? [{ key:"mistakes", button:"dashboard-mistakes-btn", icon:"✎" }] : []),
     { key:"mix", button:"random-all-start", icon:"✦" },
     { key:"kanji", button:"dashboard-kanji", icon:"漢" }
   ];
@@ -79,6 +87,7 @@
   }
 
   function openOffer(){
+    if(current && !choices().some(item=>item.key===current.key))current=null;
     if(!current)current=nextOffer();
     if(!current)return;
     const index=choices().findIndex(x=>x.key===current.key),t=strings();
