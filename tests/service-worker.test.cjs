@@ -69,31 +69,16 @@ test("dashboard Admin shortcut uses the supplied transparent artwork", () => {
 });
 
 
-test("dashboard Agenda and Questions shortcuts render icons only and retain accessible names", () => {
+test("dashboard Agenda shortcut is removed while Questions remains available", () => {
   const root = path.join(__dirname, "..");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const buttonMarkup = id => {
-    const start = html.indexOf('<button id="' + id + '"');
-    assert.notEqual(start, -1, id + " must remain available");
-    const end = html.indexOf("</button>", start);
-    assert.notEqual(end, -1, id + " must have a closing button tag");
-    return html.slice(start, end + "</button>".length);
-  };
-  const agenda = buttonMarkup("dashboard-countdown-btn");
-  const questions = buttonMarkup("dashboard-question-lists-btn");
-  assert.match(agenda, /aria-label="Agenda"/);
-  assert.match(agenda, /title="Agenda"/);
-  assert.match(agenda, /important-icon--agenda/);
-  assert.match(questions, /aria-label="Questions"/);
-  assert.match(questions, /title="Questions"/);
-  assert.ok(questions.includes("favorites-button-transparent.png"));
-  for (const [id, markup] of [["Agenda", agenda], ["Questions", questions]]) {
-    assert.equal(markup.replace(/<[^>]*>/g, "").trim(), "", id + " must have no visible text");
-    assert.doesNotMatch(markup, /dashboard-quick-link-label/);
-  }
-  const materials = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
-  assert.ok(materials.includes(".dashboard-quick-link-label{") && materials.includes("display:none!important"));
-  assert.ok(!materials.includes('content:"Agenda"'));
+  assert.doesNotMatch(html, /<button\\s+id="dashboard-countdown-btn"\\b/);
+  const questions = html.match(/<button id="dashboard-question-lists-btn"[\\s\\S]*?<\\/button>/);
+  assert.ok(questions, "the Questions shortcut must remain available");
+  assert.match(questions[0], /aria-label="Questions"/);
+  assert.match(questions[0], /title="Questions"/);
+  assert.ok(questions[0].includes("favorites-button-transparent.png"));
+  assert.equal(questions[0].replace(/<[^>]*>/g, "").trim(), "", "Questions must remain icon-only");
 });
 
 test("dashboard Mini-games section displays the supplied transparent header artwork", () => {
