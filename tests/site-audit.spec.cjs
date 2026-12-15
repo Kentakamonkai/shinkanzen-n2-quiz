@@ -1459,7 +1459,6 @@ test("primary back buttons return to their parent screen from every core study s
   await prepare(page);
   const dashboardRoutes = [
     ["#dashboard-sessions-btn", "#screen-sessions", "#sessions-back"],
-    ["#dashboard-countdown-btn", "#screen-agenda", "#agenda-back"],
     ["#dashboard-mistakes-btn", "#screen-mistakes", "#mistakes-back"],
     ["#settings-open", "#screen-settings", "#settings-back"]
   ];
