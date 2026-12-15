@@ -63,6 +63,12 @@ jobs:
             echo "GitHub did not return failed-job logs." > "$RUNNER_TEMP/failed-audit.log"
           fi
           cp "$RUNNER_TEMP/failed-audit.log" .ci-self-heal-failure.log
+      - name: Set up Node.js
+        if: steps.pr.outputs.eligible == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          package-manager-cache: false
       - name: Install dependencies and Chromium
         if: steps.pr.outputs.eligible == 'true'
         run: |
@@ -104,8 +110,8 @@ jobs:
         run: |
           set -euo pipefail
           rm -f .ci-self-heal-failure.log
-          git diff --check
           git add -A
+          git diff --cached --check
           if git diff --cached --name-only | grep -E '^(\.github/workflows/|\.github/codex/|package\.json$|package-lock\.json$)'; then
             echo "::error::Agent changed protected automation or dependency files; refusing to push."
             exit 1
