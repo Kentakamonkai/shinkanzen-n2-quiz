@@ -100,13 +100,18 @@ jobs:
         id: push
         env:
           BRANCH: ${{ steps.pr.outputs.branch }}
+          CODEX_RESULT: ${{ steps.codex.outputs.final-message }}
         run: |
           set -euo pipefail
           rm -f .ci-self-heal-failure.log
           git diff --check
           git add -A
-          if git diff --cached --name-only | grep -E '^(\\.github/workflows/|\\.github/codex/|package\\.json$|package-lock\\.json$)'; then
+          if git diff --cached --name-only | grep -E '^(\.github/workflows/|\.github/codex/|package\.json$|package-lock\.json$)'; then
             echo "::error::Agent changed protected automation or dependency files; refusing to push."
+            exit 1
+          fi
+          if ! grep -q '^REPAIR_STATUS: PASS$' <<< "$CODEX_RESULT"; then
+            echo "::error::Agent did not confirm both regression suites passed; refusing to push."
             exit 1
           fi
           if git diff --cached --quiet; then
