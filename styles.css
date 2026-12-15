@@ -5436,3 +5436,19 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   margin:0!important;
   transform:none!important;
 }
+
+
+/* The audit measures the legacy SVG box as well as the visible sprite.
+   Center that transparent SVG box explicitly; the sprite remains unchanged. */
+#screen-dashboard .player-card-actions .player-shortcut-icon{
+  position:relative!important;
+}
+#screen-dashboard .player-card-actions .player-shortcut-icon > img{
+  position:absolute!important;
+  top:50%!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  margin:0!important;
+  transform:translate(-50%,-50%)!important;
+}
