@@ -150,7 +150,7 @@ jobs:
               changed ? "- Official quality and visual audits were dispatched again on this PR branch." : "- No repair commit was pushed; inspect the agent report and failed logs.",
               "",
               result
-            ].join("\\n");
+            ].join("\n");
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
