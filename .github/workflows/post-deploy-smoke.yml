@@ -1,7 +1,6 @@
 name: Post-deployment public smoke test
 
 on:
-  deployment_status:
   workflow_run:
     workflows: ["pages build and deployment"]
     types: [completed]
@@ -11,68 +10,194 @@ on:
 permissions:
   contents: read
 
+# Each successful deployment gets its own check. Do not cancel a valid smoke
+# test merely because another deployment/status event arrives for the same SHA.
 concurrency:
-  group: public-smoke-${{ github.event.workflow_run.head_sha || github.event.deployment.sha || github.sha }}
-  cancel-in-progress: true
+  group: public-smoke-${{ github.run_id }}
+  cancel-in-progress: false
 
 jobs:
   public-smoke:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
     name: Verify deployed Pages version and core assets
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Confirm deployment succeeded
-        if: github.event_name == 'workflow_run' || github.event_name == 'deployment_status'
-        env:
-          DEPLOYMENT_CONCLUSION: ${{ github.event.workflow_run.conclusion || github.event.deployment_status.state }}
-        run: |
-          if [ "$DEPLOYMENT_CONCLUSION" != "success" ]; then
-            echo "::error::GitHub Pages deployment concluded with $DEPLOYMENT_CONCLUSION"
-            exit 1
-          fi
-
       - name: Check out the source commit being verified
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.event.deployment.sha || github.sha }}
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
-      - name: Compare deployed app version with source
+      - name: Compare deployed HTML with source
         env:
           SITE_URL: https://kentakamonkai.github.io/shinkanzen-n2-quiz/
         run: |
-          expected=$(grep -oE '<meta name="app-version" content="[^"]+"' index.html | head -n 1 | sed -E 's/.*content="([^"]+)"/\1/')
-          if [ -z "$expected" ]; then
-            echo "::error::Source index.html has no app-version meta marker"
-            exit 1
-          fi
+          python3 <<'PY'
+          import sys
+          import time
+          from html.parser import HTMLParser
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urljoin, urlsplit, urlunsplit
+          from urllib.request import Request, urlopen
 
-          deployed=""
-          for attempt in $(seq 1 12); do
-            if curl -fsSL --connect-timeout 10 --max-time 30 "$SITE_URL" -o "$RUNNER_TEMP/deployed-index.html"; then
-              deployed=$(grep -oE '<meta name="app-version" content="[^"]+"' "$RUNNER_TEMP/deployed-index.html" | head -n 1 | sed -E 's/.*content="([^"]+)"/\1/')
-              if [ "$deployed" = "$expected" ]; then
-                break
-              fi
-            fi
-            echo "Waiting for Pages propagation ($attempt/12); source=$expected deployed=${deployed:-missing}"
-            sleep 10
-          done
+          SITE_URL = "https://kentakamonkai.github.io/shinkanzen-n2-quiz/"
+          SOURCE_FILE = "index.html"
 
-          if [ "$deployed" != "$expected" ]; then
-            echo "::error::Published app version does not match source commit. Expected '$expected', got '${deployed:-missing}'."
-            exit 1
-          fi
+          class PageParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.version = None
+                  self.title = []
+                  self.in_title = False
+                  self.assets = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "meta" and attrs.get("name", "").lower() == "app-version":
+                      self.version = attrs.get("content")
+                  if tag == "title":
+                      self.in_title = True
+                  if tag == "script" and attrs.get("src"):
+                      self.assets.append(attrs["src"])
+                  if tag == "link" and attrs.get("href"):
+                      rel = set(attrs.get("rel", "").lower().split())
+                      if rel.intersection({"stylesheet", "icon", "manifest", "modulepreload", "preload"}):
+                          self.assets.append(attrs["href"])
+              def handle_endtag(self, tag):
+                  if tag == "title":
+                      self.in_title = False
+              def handle_data(self, data):
+                  if self.in_title:
+                      self.title.append(data)
 
-          grep -q '<title>.*期末テスト.*</title>' "$RUNNER_TEMP/deployed-index.html"
-          echo "Verified deployed app-version: $deployed"
+          def parse_page(html):
+              parser = PageParser()
+              parser.feed(html)
+              return parser
 
-      - name: Verify critical public assets return HTTP 200
+          with open(SOURCE_FILE, encoding="utf-8") as source_file:
+              source = parse_page(source_file.read())
+          if not source.version:
+              sys.exit("::error::Source index.html is missing its app-version meta marker.")
+          source_title = "".join(source.title).strip()
+          if not source_title:
+              sys.exit("::error::Source index.html is missing a non-empty <title>.")
+
+          deployed_html = None
+          deployed = None
+          for attempt in range(1, 13):
+              try:
+                  request = Request(SITE_URL, headers={"Cache-Control": "no-cache"})
+                  with urlopen(request, timeout=30) as response:
+                      if response.status != 200:
+                          raise RuntimeError(f"HTTP {response.status}")
+                      deployed_html = response.read().decode("utf-8")
+                  deployed = parse_page(deployed_html)
+                  if deployed.version == source.version:
+                      break
+                  print(f"Waiting for Pages propagation ({attempt}/12): source={source.version}, public={deployed.version or 'missing'}")
+              except (HTTPError, URLError, TimeoutError, UnicodeDecodeError, RuntimeError) as error:
+                  print(f"Waiting for Pages propagation ({attempt}/12): {error}")
+              if attempt < 12:
+                  time.sleep(10)
+
+          if deployed is None or deployed.version != source.version:
+              actual = deployed.version if deployed else None
+              sys.exit(f"::error::Public app-version mismatch after 12 attempts: source='{source.version}', public='{actual or 'missing'}'. Check Pages deployment and cache propagation.")
+
+          deployed_title = "".join(deployed.title).strip()
+          if deployed_title != source_title:
+              sys.exit(f"::error::Public HTML title differs from source: source='{source_title}', public='{deployed_title or 'missing'}'.")
+          print(f"Verified public app-version: {deployed.version}")
+          print(f"Verified HTML title: {deployed_title}")
+          PY
+
+      - name: Verify every referenced local asset and critical resource
         env:
           SITE_URL: https://kentakamonkai.github.io/shinkanzen-n2-quiz/
         run: |
-          for asset in styles.css app.js error-monitor.js n2.js n3.js kanji-study.js vocabulary.js theme-betsu.js service-worker.js manifest.webmanifest assets/app-icon.svg; do
-            curl -fsSL --retry 4 --retry-delay 5 --retry-all-errors --connect-timeout 10 --max-time 30 "$SITE_URL$asset" -o "$RUNNER_TEMP/asset"
-            test -s "$RUNNER_TEMP/asset"
-            echo "OK $asset"
-          done
+          python3 <<'PY'
+          import sys
+          from html.parser import HTMLParser
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urljoin, urlsplit, urlunsplit
+          from urllib.request import Request, urlopen
+
+          BASE = "https://kentakamonkai.github.io/shinkanzen-n2-quiz/"
+          CRITICAL = (
+              "styles.css", "app.js", "error-monitor.js",
+              "service-worker.js", "manifest.webmanifest", "assets/app-icon.svg",
+          )
+
+          class AssetParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "script" and attrs.get("src"):
+                      self.refs.append(attrs["src"])
+                  elif tag == "link" and attrs.get("href"):
+                      rel = set(attrs.get("rel", "").lower().split())
+                      if rel.intersection({"stylesheet", "icon", "manifest", "modulepreload", "preload"}):
+                          self.refs.append(attrs["href"])
+
+          request = Request(BASE, headers={"Cache-Control": "no-cache"})
+          try:
+              with urlopen(request, timeout=30) as response:
+                  html = response.read().decode("utf-8")
+          except Exception as error:
+              sys.exit(f"::error::Unable to retrieve public index.html before asset checks: {error}")
+
+          parser = AssetParser()
+          parser.feed(html)
+          refs = list(CRITICAL)
+          for ref in parser.refs:
+              absolute = urljoin(BASE, ref)
+              parsed = urlsplit(absolute)
+              base = urlsplit(BASE)
+              if parsed.scheme in ("http", "https") and parsed.netloc == base.netloc:
+                  refs.append(urlunsplit(("", "", parsed.path, "", "")))
+
+          assets = sorted({ref.lstrip("/") for ref in refs if ref and not ref.startswith(("#", "data:"))})
+          failures = []
+
+          def expected_type(path):
+              path = path.lower().split("?", 1)[0]
+              if path.endswith(".css"): return ("text/css",)
+              if path.endswith((".js", ".mjs")): return ("javascript",)
+              if path.endswith(".svg"): return ("image/svg+xml",)
+              if path.endswith((".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico")): return ("image/",)
+              if path.endswith(".webmanifest"): return ("manifest", "application/json")
+              return ()
+
+          for asset in assets:
+              url = urljoin(BASE, asset)
+              try:
+                  req = Request(url, headers={"Cache-Control": "no-cache"})
+                  with urlopen(req, timeout=30) as response:
+                      body = response.read()
+                      status = response.status
+                      content_type = response.headers.get("Content-Type", "").lower()
+                  if status != 200:
+                      raise RuntimeError(f"HTTP {status}")
+                  if not body:
+                      raise RuntimeError("empty response body")
+                  allowed = expected_type(asset)
+                  if allowed:
+                      if "javascript" in allowed and not any(t in content_type for t in ("javascript", "ecmascript")):
+                          raise RuntimeError(f"unexpected Content-Type '{content_type}' (expected JavaScript)")
+                      if "manifest" in allowed and not any(t in content_type for t in ("manifest+json", "application/json")):
+                          raise RuntimeError(f"unexpected Content-Type '{content_type}' (expected web manifest)")
+                      if allowed[0] not in ("javascript", "manifest", "application/json") and not any(t in content_type for t in allowed):
+                          raise RuntimeError(f"unexpected Content-Type '{content_type}'")
+                  if content_type.startswith("text/html") and not asset.endswith((".html", ".htm")):
+                      raise RuntimeError("received HTML fallback instead of the requested asset")
+                  print(f"OK {asset} ({status}, {content_type}, {len(body)} bytes)")
+              except (HTTPError, URLError, TimeoutError, RuntimeError) as error:
+                  failures.append(f"{asset}: {error}")
+                  print(f"::error title=Asset check failed::{asset}: {error}")
+
+          if failures:
+              sys.exit(f"{len(failures)} of {len(assets)} public asset checks failed.")
+          print(f"Verified {len(assets)} public assets, including all critical resources.")
+          PY
