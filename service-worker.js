@@ -94,7 +94,21 @@ const APP_SHELL = [
   "./assets/icons/important-icons-sprite.webp",
   "./assets/revisions-courses.webp",
   "./assets/revisions-tests.webp",
-  "./assets/Bouton Paramètres (transparent).png"
+  "./assets/settings-button-transparent.png",
+  "./assets/admin-button-transparent.png",
+  "./assets/favorites-button-transparent.png",
+  "./assets/courses-button-transparent.png",
+  "./assets/tests-button-transparent.png",
+  "./assets/mini-game-button-transparent.png",
+  "./assets/content-block.jpeg",
+  "./assets/courses-title-block.jpeg",
+  "./assets/tests-title-block.jpeg",
+  "./assets/mini-games-title.jpeg",
+  "./assets/icons-sheet.jpeg",
+  "./assets/important-icons.jpeg",
+  "./assets/main-icons-transparent.png",
+  "./assets/admin-icon.jpeg",
+  "./assets/settings-icon.jpeg"
 ];
 function reportWorkerError(error, resource) {
   const payload = { type: "akamonkai-sw-error", errorName: error && error.name ? String(error.name) : "ServiceWorkerError", resource: String(resource || "service-worker.js").split("?")[0].slice(0, 120) };
