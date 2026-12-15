@@ -92,7 +92,7 @@ test("dashboard Agenda and Questions shortcuts render icons only and retain acce
     assert.doesNotMatch(markup, /dashboard-quick-link-label/);
   }
   const materials = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
-  assert.ok(materials.includes(".dashboard-quick-link-label{") && materials.includes("display:none!important"));"));
+  assert.ok(materials.includes(".dashboard-quick-link-label{") && materials.includes("display:none!important"));
   assert.ok(!materials.includes('content:"Agenda"'));
 });
 
