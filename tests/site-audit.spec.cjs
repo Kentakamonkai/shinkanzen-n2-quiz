@@ -671,8 +671,11 @@ test("homepage sections follow the requested order and keep main actions side by
   expect(order).toEqual(["player-summary-card", "revision-section main-revisions-section", "random-all-portal", "collective-launch-panel", "game-zone arcade-zone"]);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".main-revisions-actions")).toHaveCSS("grid-template-columns", /\S+\s+\S+/);
-  await expect(page.locator("#dashboard-countdown-btn")).toHaveAttribute("aria-label", "Agenda");
-  await expect(page.locator("#dashboard-countdown-btn .dashboard-quick-link-label")).toHaveText("Agenda");
+  const agendaButton = page.locator("#dashboard-countdown-btn");
+  await expect(agendaButton).toHaveAttribute("aria-label", "Agenda");
+  await expect(agendaButton.locator(".dashboard-quick-link-label")).toHaveText("Agenda");
+  const agendaPseudoLabel = await agendaButton.evaluate(element => getComputedStyle(element, "::after").content);
+  expect(agendaPseudoLabel).toBe("none");
 });
 
 test("secondary pages render and settings can change locale", async ({ page }) => {
