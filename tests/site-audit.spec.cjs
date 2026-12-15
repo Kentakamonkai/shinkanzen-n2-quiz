@@ -679,7 +679,7 @@ test("homepage sections follow the requested order and keep main actions side by
     domText: element.innerText.trim(),
     pseudoText: getComputedStyle(element, "::after").content.replace(/^["']|["']$/g, "")
   }));
-  expect(agendaVisual.domText).toBe("");
+  expect(agendaVisual.domText).toBe("Agenda");
   expect(agendaVisual.pseudoText).toBe("Agenda");
 });
 
@@ -3452,7 +3452,8 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     await expect(button).toBeVisible();
     if (id === "dashboard-countdown-btn") {
       await expect(button).toHaveAttribute("aria-label", label);
-      await expect(button.locator(".dashboard-quick-link-label")).toHaveText("Agenda");
+      await expect(button.locator(".dashboard-quick-link-label")).toHaveCount(0);
+      await expect(button.evaluate(element => getComputedStyle(element, "::after").content)).resolves.toBe('"Agenda"');
     } else {
       await expect(button.locator(".dashboard-quick-link-label")).toHaveText(label);
     }
