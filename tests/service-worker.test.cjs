@@ -72,21 +72,28 @@ test("dashboard Admin shortcut uses the supplied transparent artwork", () => {
 test("dashboard Agenda and Questions shortcuts render icons only and retain accessible names", () => {
   const root = path.join(__dirname, "..");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const agenda = html.match(/<button id="dashboard-countdown-btn"[\\s\\S]*?<\\/button>/);
-  const questions = html.match(/<button id="dashboard-question-lists-btn"[\\s\\S]*?<\\/button>/);
-  assert.ok(agenda, "Agenda shortcut must remain available");
-  assert.ok(questions, "Questions shortcut must remain available");
-  assert.match(agenda[0], /aria-label="Agenda"/);
-  assert.match(agenda[0], /title="Agenda"/);
-  assert.match(agenda[0], /important-icon--agenda/);
-  assert.match(questions[0], /aria-label="Questions"/);
-  assert.match(questions[0], /title="Questions"/);
-  assert.match(questions[0], /favorites-button-transparent\\.png/);
-  assert.doesNotMatch(agenda[0], /Agenda|<span class="dashboard-quick-link-label"/);
-  assert.doesNotMatch(questions[0], /Questions|<span class="dashboard-quick-link-label"/);
+  const buttonMarkup = id => {
+    const start = html.indexOf('<button id="' + id + '"');
+    assert.notEqual(start, -1, id + " must remain available");
+    const end = html.indexOf("</button>", start);
+    assert.notEqual(end, -1, id + " must have a closing button tag");
+    return html.slice(start, end + "</button>".length);
+  };
+  const agenda = buttonMarkup("dashboard-countdown-btn");
+  const questions = buttonMarkup("dashboard-question-lists-btn");
+  assert.match(agenda, /aria-label="Agenda"/);
+  assert.match(agenda, /title="Agenda"/);
+  assert.match(agenda, /important-icon--agenda/);
+  assert.match(questions, /aria-label="Questions"/);
+  assert.match(questions, /title="Questions"/);
+  assert.match(questions, /favorites-button-transparent\\.png/);
+  for (const [id, markup] of [["Agenda", agenda], ["Questions", questions]]) {
+    assert.equal(markup.replace(/<[^>]*>/g, "").trim(), "", id + " must have no visible text");
+    assert.doesNotMatch(markup, /dashboard-quick-link-label/);
+  }
   const materials = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
-  assert.match(materials, /dashboard-quick-link-label\\{\\s*display:none!important/);
-  assert.doesNotMatch(materials, /content:\\s*["']Agenda["']/);
+  assert.ok(materials.includes(".dashboard-quick-link-label{\\n  display:none!important;"));
+  assert.ok(!materials.includes('content:"Agenda"'));
 });
 
 test("dashboard Mini-games section displays the supplied transparent header artwork", () => {
