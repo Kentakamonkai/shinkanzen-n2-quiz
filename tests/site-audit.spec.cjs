@@ -673,9 +673,14 @@ test("homepage sections follow the requested order and keep main actions side by
   await expect(page.locator(".main-revisions-actions")).toHaveCSS("grid-template-columns", /\S+\s+\S+/);
   const agendaButton = page.locator("#dashboard-countdown-btn");
   await expect(agendaButton).toHaveAttribute("aria-label", "Agenda");
-  await expect(agendaButton.locator(".dashboard-quick-link-label")).toHaveText("Agenda");
-  const agendaPseudoLabel = await agendaButton.evaluate(element => getComputedStyle(element, "::after").content);
-  expect(agendaPseudoLabel).toBe("none");
+  await expect(agendaButton).toHaveAttribute("title", "Agenda");
+  await expect(agendaButton.locator(".dashboard-quick-link-label")).toHaveCount(0);
+  const agendaVisual = await agendaButton.evaluate(element => ({
+    domText: element.innerText.trim(),
+    pseudoText: getComputedStyle(element, "::after").content.replace(/^["']|["']$/g, "")
+  }));
+  expect(agendaVisual.domText).toBe("Agenda");
+  expect(agendaVisual.pseudoText).toBe("Agenda");
 });
 
 test("secondary pages render and settings can change locale", async ({ page }) => {
@@ -3447,7 +3452,8 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     await expect(button).toBeVisible();
     if (id === "dashboard-countdown-btn") {
       await expect(button).toHaveAttribute("aria-label", label);
-      await expect(button.locator(".dashboard-quick-link-label")).toHaveText("Agenda");
+      await expect(button.locator(".dashboard-quick-link-label")).toHaveCount(0);
+      await expect(button.evaluate(element => getComputedStyle(element, "::after").content)).resolves.toBe('"Agenda"');
     } else {
       await expect(button.locator(".dashboard-quick-link-label")).toHaveText(label);
     }
