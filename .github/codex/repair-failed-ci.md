@@ -19,4 +19,4 @@ You are repairing one failed GitHub Actions audit for the exact pull request and
 - Never commit, push, merge, create another PR, or alter GitHub settings. The workflow performs the narrowly scoped push and audit dispatch.
 
 ## Final report
-State the root cause, every file changed, each command's observed exit result, the number of repair attempts, and any unresolved issue or uncertainty. Never claim a test passed unless you observed its successful exit status. If the problem cannot be fixed safely within three attempts, stop and explain the blocker rather than weakening a check.
+State the root cause, every file changed, each command's observed exit result, the number of repair attempts, and any unresolved issue or uncertainty. Never claim a test passed unless you observed its successful exit status. If and only if both npm test and npm run test:visual exited successfully after the final repair, put this exact standalone line at the very end: REPAIR_STATUS: PASS. Otherwise put REPAIR_STATUS: BLOCKED as the final line and explain the blocker. If the problem cannot be fixed safely within three attempts, stop rather than weakening a check.
