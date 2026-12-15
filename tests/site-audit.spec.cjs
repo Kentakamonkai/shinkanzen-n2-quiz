@@ -676,11 +676,13 @@ test("homepage sections follow the requested order and keep main actions side by
   await expect(agendaButton).toHaveAttribute("title", "Agenda");
   await expect(agendaButton.locator(".dashboard-quick-link-label")).toHaveCount(0);
   const agendaVisual = await agendaButton.evaluate(element => ({
-    domText: element.innerText.trim(),
-    pseudoText: getComputedStyle(element, "::after").content
+    domText: element.textContent.trim(),
+    beforeText: getComputedStyle(element, "::before").content,
+    afterText: getComputedStyle(element, "::after").content
   }));
   expect(agendaVisual.domText).toBe("");
-  expect(agendaVisual.pseudoText).not.toContain("Agenda");
+  expect(agendaVisual.beforeText).not.toContain("Agenda");
+  expect(agendaVisual.afterText).not.toContain("Agenda");
   const questionsButton = page.locator("#dashboard-question-lists-btn");
   await expect(questionsButton).toHaveAttribute("aria-label", "Questions");
   await expect(questionsButton).toHaveAttribute("title", "Questions");
@@ -3458,7 +3460,14 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     await expect(button).toHaveAttribute("aria-label", label);
     await expect(button).toHaveAttribute("title", label);
     await expect(button.locator(".dashboard-quick-link-label")).toHaveCount(0);
-    await expect(button).toHaveJSProperty("innerText", "");
+    const renderedLabel = await button.evaluate(element => ({
+      text: element.textContent.trim(),
+      before: getComputedStyle(element, "::before").content,
+      after: getComputedStyle(element, "::after").content
+    }));
+    expect(renderedLabel.text).toBe("");
+    expect(renderedLabel.before).not.toContain(label);
+    expect(renderedLabel.after).not.toContain(label);
   }
   const order = await page.locator("#screen-dashboard > .game-zone, #screen-dashboard > .dashboard-quick-links")
     .evaluateAll(nodes => nodes.map(node => node.classList.contains("dashboard-quick-links") ? "quick-links" : "games"));
