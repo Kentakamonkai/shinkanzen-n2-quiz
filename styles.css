@@ -5365,11 +5365,6 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   background:linear-gradient(145deg,rgba(49,82,128,.56),rgba(20,39,67,.92));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 12px rgba(0,0,0,.16);
 }
-#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link::after{
-  content:"Agenda";
-  color:#e8f1ff;
-  font:700 12px/1.25 var(--body-font,Arial,sans-serif);
-}
 #screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link:hover{
   transform:translateY(-2px);
   border-color:rgba(145,194,255,.78);
@@ -5415,7 +5410,6 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
     flex-basis:31px;width:31px;height:31px;border-radius:9px;
   }
   #screen-dashboard .dashboard-quick-links .dashboard-quick-link-icon img{width:25px;height:25px}
-  #screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link::after{font-size:11px}
   .app-page > .secondary-btn{margin:16px 0 24px}
 }
 @media(prefers-reduced-motion:reduce){
