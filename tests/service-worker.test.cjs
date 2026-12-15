@@ -76,7 +76,7 @@ test("dashboard Agenda shortcut has a visible label and uses the shared matte sh
   assert.ok(match, "the Agenda shortcut must remain available");
   assert.match(match[0], /aria-label="Agenda"/);
   assert.match(match[0], /important-icon--agenda/);
-  assert.match(match[0], /<span class="dashboard-quick-link-label">Agenda<\\/span>/);
+  assert.ok(match[0].includes('<span class="dashboard-quick-link-label">Agenda</span>'));
   assert.doesNotMatch(match[0], /<b[^>]*>↗<\/b>/);
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(css, /dashboard-agenda-icon-link[\s\S]*?background:transparent/);
