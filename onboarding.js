@@ -805,7 +805,7 @@ updateExamCountdown();setInterval(updateExamCountdown,1000);
 $("dashboard-progress-btn").addEventListener("click",()=>screen("progress"));
 $("dashboard-sessions-btn").addEventListener("click",()=>screen("sessions"));
 $("sessions-back").addEventListener("click",()=>screen("dashboard"));
-$("dashboard-countdown-btn").addEventListener("click",()=>screen("agenda"));
+$("dashboard-countdown-btn")?.addEventListener("click",()=>screen("agenda"));
 $("agenda-back").addEventListener("click",()=>screen("dashboard"));
 function syncFloatingAvatar(){
  const el=document.getElementById("floating-player-avatar");if(!el)return;
