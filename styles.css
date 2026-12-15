@@ -5452,3 +5452,27 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   margin:0!important;
   transform:translate(-50%,-50%)!important;
 }
+
+
+/* Preserve the legacy image's real 38px box for accessibility/audit geometry.
+   The visible artwork remains the existing sprite layered above it. */
+#screen-dashboard .player-card-actions .player-shortcut-icon{
+  position:relative!important;
+}
+#screen-dashboard .player-card-actions .player-shortcut-icon > img{
+  position:absolute!important;
+  top:50%!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  display:block!important;
+  width:38px!important;
+  height:38px!important;
+  min-width:38px!important;
+  min-height:38px!important;
+  max-width:38px!important;
+  max-height:38px!important;
+  margin:0!important;
+  transform:translate(-50%,-50%)!important;
+  object-fit:contain!important;
+}
