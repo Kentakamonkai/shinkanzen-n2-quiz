@@ -671,16 +671,12 @@ test("homepage sections follow the requested order and keep main actions side by
   expect(order).toEqual(["player-summary-card", "revision-section main-revisions-section", "random-all-portal", "collective-launch-panel", "game-zone arcade-zone"]);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".main-revisions-actions")).toHaveCSS("grid-template-columns", /\S+\s+\S+/);
-  const agendaButton = page.locator("#dashboard-countdown-btn");
-  await expect(agendaButton).toHaveAttribute("aria-label", "Agenda");
-  await expect(agendaButton).toHaveAttribute("title", "Agenda");
-  await expect(agendaButton.locator(".dashboard-quick-link-label")).toHaveCount(0);
-  const agendaVisual = await agendaButton.evaluate(element => ({
-    domText: element.innerText.trim(),
-    pseudoText: getComputedStyle(element, "::after").content.replace(/^["']|["']$/g, "")
-  }));
-  expect(agendaVisual.domText).toBe("Agenda");
-  expect(agendaVisual.pseudoText).toBe("Agenda");
+  await expect(page.locator("#dashboard-countdown-btn")).toHaveCount(0);
+  const questionsButton = page.locator("#dashboard-question-lists-btn");
+  await expect(questionsButton).toHaveAttribute("aria-label", "Questions");
+  await expect(questionsButton).toHaveAttribute("title", "Questions");
+  await expect(questionsButton.locator(".dashboard-quick-link-label")).toHaveCount(0);
+  await expect(questionsButton).toHaveJSProperty("innerText", "");
 });
 
 test("secondary pages render and settings can change locale", async ({ page }) => {
@@ -689,7 +685,6 @@ test("secondary pages render and settings can change locale", async ({ page }) =
   const routes = [
     ["#dashboard-progress-btn", "#screen-progress", "progress"],
     ["#dashboard-sessions-btn", "#screen-sessions", "sessions"],
-    ["#dashboard-countdown-btn", "#screen-agenda", "agenda"],
     ["#dashboard-courses-btn", "#screen-courses", "courses"],
     ["#dashboard-tests-btn", "#screen-tests", "tests"],
     ["#dashboard-mistakes-btn", "#screen-mistakes", "mistakes"],
@@ -1464,7 +1459,6 @@ test("primary back buttons return to their parent screen from every core study s
   await prepare(page);
   const dashboardRoutes = [
     ["#dashboard-sessions-btn", "#screen-sessions", "#sessions-back"],
-    ["#dashboard-countdown-btn", "#screen-agenda", "#agenda-back"],
     ["#dashboard-mistakes-btn", "#screen-mistakes", "#mistakes-back"],
     ["#settings-open", "#screen-settings", "#settings-back"]
   ];
@@ -3443,20 +3437,24 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   await expect(page.locator('button[data-screen="sessions"] img.mobile-nav-icon')).toHaveAttribute("src", /sessions-folder-play-reference\.svg$/);
 
   await expect(page.locator("#dashboard-profile-btn")).toHaveCount(0);
+  await expect(page.locator("#dashboard-countdown-btn")).toHaveCount(0);
   const secondaryLinks = [
-    ["dashboard-question-lists-btn", "Questions"],
-    ["dashboard-countdown-btn", "Agenda"]
+    ["dashboard-question-lists-btn", "Questions"]
   ];
   for (const [id, label] of secondaryLinks) {
     const button = page.locator("#" + id);
     await expect(button).toBeVisible();
-    if (id === "dashboard-countdown-btn") {
-      await expect(button).toHaveAttribute("aria-label", label);
-      await expect(button.locator(".dashboard-quick-link-label")).toHaveCount(0);
-      await expect(button.evaluate(element => getComputedStyle(element, "::after").content)).resolves.toBe('"Agenda"');
-    } else {
-      await expect(button.locator(".dashboard-quick-link-label")).toHaveText(label);
-    }
+    await expect(button).toHaveAttribute("aria-label", label);
+    await expect(button).toHaveAttribute("title", label);
+    await expect(button.locator(".dashboard-quick-link-label")).toHaveCount(0);
+    const renderedLabel = await button.evaluate(element => ({
+      text: element.textContent.trim(),
+      before: getComputedStyle(element, "::before").content,
+      after: getComputedStyle(element, "::after").content
+    }));
+    expect(renderedLabel.text).toBe("");
+    expect(renderedLabel.before).not.toContain(label);
+    expect(renderedLabel.after).not.toContain(label);
   }
   const order = await page.locator("#screen-dashboard > .game-zone, #screen-dashboard > .dashboard-quick-links")
     .evaluateAll(nodes => nodes.map(node => node.classList.contains("dashboard-quick-links") ? "quick-links" : "games"));

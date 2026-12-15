@@ -69,23 +69,20 @@ test("dashboard Admin shortcut uses the supplied transparent artwork", () => {
 });
 
 
-test("dashboard Agenda shortcut has exactly one visible label and uses the shared matte shortcut surface", () => {
+test("dashboard Agenda shortcut is removed while Questions remains available", () => {
   const root = path.join(__dirname, "..");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const match = html.match(/<button id="dashboard-countdown-btn"[\s\S]*?<\/button>/);
-  assert.ok(match, "the Agenda shortcut must remain available");
-  assert.match(match[0], /aria-label="Agenda"/);
-  assert.match(match[0], /title="Agenda"/);
-  assert.match(match[0], /important-icon--agenda/);
-  assert.doesNotMatch(match[0], /<span class="dashboard-quick-link-label">Agenda<\/span>/);
-  assert.doesNotMatch(match[0], /<b[^>]*>↗<\/b>/);
-  const materials = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
-  assert.match(materials, /dashboard-agenda-icon-link::after[\s\S]*?content:"Agenda"!important[\s\S]*?display:block!important/);
-  assert.match(materials, /dashboard-agenda-icon-link[\s\S]*?background:/);
-  assert.match(materials, /linear-gradient\(155deg/);
+  assert.equal(html.includes('id="dashboard-countdown-btn"'), false, "the Agenda dashboard button must be absent");
+  const questionsStart = html.indexOf('<button id="dashboard-question-lists-btn"');
+  assert.notEqual(questionsStart, -1, "the Questions shortcut must remain available");
+  const questionsEnd = html.indexOf("</button>", questionsStart);
+  assert.notEqual(questionsEnd, -1, "the Questions shortcut must have a closing button tag");
+  const questions = html.slice(questionsStart, questionsEnd + "</button>".length);
+  assert.match(questions, /aria-label="Questions"/);
+  assert.match(questions, /title="Questions"/);
+  assert.ok(questions.includes("favorites-button-transparent.png"));
+  assert.equal(questions.replace(/<[^>]*>/g, "").trim(), "", "Questions must remain icon-only");
 });
-
-
 test("dashboard Mini-games section displays the supplied transparent header artwork", () => {
   const root = path.join(__dirname, "..");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");

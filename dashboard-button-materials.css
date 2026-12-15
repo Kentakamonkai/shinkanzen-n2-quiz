@@ -161,9 +161,7 @@
   height:29px!important;
 }
 #screen-dashboard .dashboard-quick-links .dashboard-quick-link-label{
-  position:relative;
-  z-index:1;
-  display:block!important;
+  display:none!important;
   flex:0 1 auto;
   min-width:0;
   margin:0!important;
@@ -175,21 +173,6 @@
   font:700 12px/1.2 var(--ui-font,"DM Sans",Arial,sans-serif)!important;
 }
 #screen-dashboard .dashboard-quick-links .dashboard-quick-link>b{display:none!important}
-#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link::after{
-  content:"Agenda"!important;
-  position:relative!important;
-  z-index:1!important;
-  display:block!important;
-  width:auto!important;
-  height:auto!important;
-  flex:0 0 auto!important;
-  margin:0!important;
-  background:none!important;
-  color:#edf4fc!important;
-  font:700 12px/1.2 var(--ui-font,"DM Sans",Arial,sans-serif)!important;
-  white-space:nowrap!important;
-  pointer-events:none!important;
-}
 @media(max-width:560px){
   #screen-dashboard .dashboard-quick-links{gap:7px!important;padding:8px!important}
   #screen-dashboard .dashboard-quick-links .dashboard-quick-link,
@@ -216,4 +199,13 @@
 @media(prefers-reduced-motion:reduce){
   #screen-dashboard .player-card-actions .profile-detail-btn,
   #screen-dashboard .dashboard-quick-links .dashboard-quick-link{transition:none!important}
+}
+
+
+/* Hard-disable any legacy generated label on the Agenda shortcut.
+   The icon remains the only rendered content; accessible naming stays on the button. */
+#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link::before,
+#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link::after{
+  content:none!important;
+  display:none!important;
 }
