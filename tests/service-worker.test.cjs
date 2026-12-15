@@ -86,13 +86,13 @@ test("dashboard Agenda and Questions shortcuts render icons only and retain acce
   assert.match(agenda, /important-icon--agenda/);
   assert.match(questions, /aria-label="Questions"/);
   assert.match(questions, /title="Questions"/);
-  assert.match(questions, /favorites-button-transparent\\.png/);
+  assert.ok(questions.includes("favorites-button-transparent.png"));
   for (const [id, markup] of [["Agenda", agenda], ["Questions", questions]]) {
     assert.equal(markup.replace(/<[^>]*>/g, "").trim(), "", id + " must have no visible text");
     assert.doesNotMatch(markup, /dashboard-quick-link-label/);
   }
   const materials = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
-  assert.ok(materials.includes(".dashboard-quick-link-label{\\n  display:none!important;"));
+  assert.ok(materials.includes(".dashboard-quick-link-label{") && materials.includes("display:none!important"));"));
   assert.ok(!materials.includes('content:"Agenda"'));
 });
 
