@@ -104,17 +104,17 @@ jobs:
           set -euo pipefail
           rm -f .ci-self-heal-failure.log
           git diff --check
-          if git diff --name-only | grep -E '^(\.github/workflows/|\.github/codex/|package\.json$|package-lock\.json$)'; then
+          git add -A
+          if git diff --cached --name-only | grep -E '^(\\.github/workflows/|\\.github/codex/|package\\.json$|package-lock\\.json$)'; then
             echo "::error::Agent changed protected automation or dependency files; refusing to push."
             exit 1
           fi
-          if git diff --quiet; then
+          if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
           git commit -m "Fix failed PR audit automatically"
           git push origin "HEAD:refs/heads/$BRANCH"
           echo "changed=true" >> "$GITHUB_OUTPUT"
