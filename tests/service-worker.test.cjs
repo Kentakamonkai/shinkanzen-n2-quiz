@@ -72,37 +72,22 @@ test("dashboard Admin shortcut uses the supplied transparent artwork", () => {
 test("dashboard Agenda and Questions shortcuts render icons only and retain accessible names", () => {
   const root = path.join(__dirname, "..");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  for (const [id, label, icon] of [
-    ["dashboard-countdown-btn", "Agenda", "important-icon--agenda"],
-    ["dashboard-question-lists-btn", "Questions", "favorites-button-transparent.png"]
-  ]) {
-    const match = html.match(new RegExp('<button id="' + id + '"[\\\\s\\\\S]*?<\\\\/button>'));
-    assert.ok(match, id + " must remain available");
-    assert.match(match[0], new RegExp('aria-label="' + label + '"'));
-    assert.match(match[0], new RegExp('title="' + label + '"'));
-    assert.match(match[0], new RegExp(icon.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\test("dashboard Agenda shortcut has exactly one visible label and uses the shared matte shortcut surface", () => {
-  const root = path.join(__dirname, "..");
-  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const match = html.match(/<button id="dashboard-countdown-btn"[\s\S]*?<\/button>/);
-  assert.ok(match, "the Agenda shortcut must remain available");
-  assert.match(match[0], /aria-label="Agenda"/);
-  assert.match(match[0], /title="Agenda"/);
-  assert.match(match[0], /important-icon--agenda/);
-  assert.doesNotMatch(match[0], /<span class="dashboard-quick-link-label">Agenda<\/span>/);
-  assert.doesNotMatch(match[0], /<b[^>]*>↗<\/b>/);
-  const materials = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
-  assert.match(materials, /dashboard-agenda-icon-link::after[\s\S]*?content:"Agenda"!important[\s\S]*?display:block!important/);
-  assert.match(materials, /dashboard-agenda-icon-link[\s\S]*?background:/);
-  assert.match(materials, /linear-gradient\(155deg/);
-});
-")));
-    assert.doesNotMatch(match[0], />\\s*[^<\\s][^<]*<\\/span>/, id + " must not contain visible text");
-  }
+  const agenda = html.match(/<button id="dashboard-countdown-btn"[\\s\\S]*?<\\/button>/);
+  const questions = html.match(/<button id="dashboard-question-lists-btn"[\\s\\S]*?<\\/button>/);
+  assert.ok(agenda, "Agenda shortcut must remain available");
+  assert.ok(questions, "Questions shortcut must remain available");
+  assert.match(agenda[0], /aria-label="Agenda"/);
+  assert.match(agenda[0], /title="Agenda"/);
+  assert.match(agenda[0], /important-icon--agenda/);
+  assert.match(questions[0], /aria-label="Questions"/);
+  assert.match(questions[0], /title="Questions"/);
+  assert.match(questions[0], /favorites-button-transparent\\.png/);
+  assert.doesNotMatch(agenda[0], /Agenda|<span class="dashboard-quick-link-label"/);
+  assert.doesNotMatch(questions[0], /Questions|<span class="dashboard-quick-link-label"/);
   const materials = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
   assert.match(materials, /dashboard-quick-link-label\\{\\s*display:none!important/);
   assert.doesNotMatch(materials, /content:\\s*["']Agenda["']/);
 });
-
 
 test("dashboard Mini-games section displays the supplied transparent header artwork", () => {
   const root = path.join(__dirname, "..");
