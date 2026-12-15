@@ -5100,7 +5100,7 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   width:25px;
   height:25px;
   flex:0 0 auto;
-  background-image:url("assets/icones%20principales%20(transparent).png");
+  background-image:url("assets/main-icons-transparent.png");
   background-repeat:no-repeat;
   /* Five equal horizontal icon cells; preserve the PNG aspect ratio so the artwork stays crisp. */
   background-size:500% auto;

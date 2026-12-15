@@ -15,7 +15,7 @@ test("Dashboard Settings shortcut uses the supplied transparent artwork", () => 
   const button = html.slice(start, end + "</button>".length);
   assert.ok(button.includes('aria-label="Paramètres"'));
   assert.ok(button.includes('title="Paramètres"'));
-  assert.ok(button.includes('src="assets/Bouton Paramètres (transparent).png"'));
+  assert.ok(button.includes('src="assets/settings-button-transparent.png"'));
   assert.ok(!button.includes("<svg"), "old inline SVG must be removed");
 });
 
@@ -27,5 +27,5 @@ test("Settings artwork has compact, aspect-ratio-safe sizing", () => {
 
 test("PWA precaches the Settings artwork and refreshes its cache version", () => {
   assert.ok(Number(worker.match(/akamonkai-study-pwa-v([0-9]+)/)?.[1] || 0) >= 70);
-  assert.ok(worker.includes('"./assets/Bouton Paramètres (transparent).png"'));
+  assert.ok(worker.includes('"./assets/settings-button-transparent.png"'));
 });
