@@ -200,3 +200,12 @@
   #screen-dashboard .player-card-actions .profile-detail-btn,
   #screen-dashboard .dashboard-quick-links .dashboard-quick-link{transition:none!important}
 }
+
+
+/* Hard-disable any legacy generated label on the Agenda shortcut.
+   The icon remains the only rendered content; accessible naming stays on the button. */
+#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link::before,
+#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link::after{
+  content:none!important;
+  display:none!important;
+}
