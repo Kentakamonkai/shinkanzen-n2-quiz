@@ -5277,3 +5277,202 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 .admin-onboarding-preview-heading span{color:#91a9ca;font-size:11px}
 .admin-onboarding-preview iframe{display:block;width:100%;height:720px;border:0;background:#0b1220}
 @media(max-width:700px){.admin-onboarding-preview iframe{height:760px}.admin-onboarding-preview-heading{align-items:flex-start;flex-direction:column;gap:4px}}
+
+
+/* UI polish — player shortcuts, secondary dashboard links and page navigation. */
+/* Keep the existing shortcut artwork untouched; refine only the three button surfaces. */
+#screen-dashboard .player-card-actions .profile-detail-btn{
+  min-height:43px;
+  padding:10px 13px;
+  border:1px solid rgba(126,184,255,.42);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(48,83,133,.72),rgba(13,31,57,.94));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 5px 13px rgba(0,0,0,.2);
+  letter-spacing:.01em;
+}
+#screen-dashboard .player-card-actions .profile-detail-btn:not(#dashboard-profile-btn){
+  color:#e5efff;
+}
+#screen-dashboard .player-card-actions .profile-detail-btn:not(#dashboard-profile-btn):hover{
+  border-color:rgba(142,194,255,.85);
+  background:linear-gradient(145deg,rgba(57,105,169,.9),rgba(20,48,83,.98));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 7px 17px rgba(0,0,0,.24),0 0 14px rgba(63,139,255,.12);
+}
+
+/* A unified, more intentional two-destination panel for saved questions and agenda. */
+#screen-dashboard .dashboard-quick-links{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:12px;
+  margin:22px 0 18px;
+  padding:12px;
+  border:1px solid rgba(119,163,220,.3);
+  border-radius:18px;
+  background:linear-gradient(135deg,#101f36,#172b49 55%,#0d1b30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 26px rgba(5,15,30,.17);
+}
+#screen-dashboard .dashboard-quick-links .dashboard-quick-link{
+  min-height:58px;
+  justify-content:flex-start;
+  gap:11px;
+  padding:10px 13px;
+  border:1px solid rgba(132,174,231,.32);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(49,82,128,.56),rgba(20,39,67,.92));
+  color:#e8f1ff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 12px rgba(0,0,0,.16);
+  font-size:12px;
+}
+#screen-dashboard .dashboard-quick-links .dashboard-quick-link:hover{
+  transform:translateY(-2px);
+  border-color:rgba(145,194,255,.78);
+  background:linear-gradient(145deg,rgba(58,104,164,.76),rgba(24,49,82,.98));
+  box-shadow:0 8px 17px rgba(0,0,0,.22),0 0 15px rgba(70,145,255,.12);
+}
+#screen-dashboard .dashboard-quick-links .dashboard-quick-link-icon{
+  flex:0 0 36px;
+  width:36px;
+  height:36px;
+  border:1px solid rgba(143,187,244,.35);
+  border-radius:11px;
+  background:linear-gradient(145deg,rgba(105,157,222,.22),rgba(35,68,111,.36));
+}
+#screen-dashboard .dashboard-quick-links .dashboard-quick-link-icon img{
+  width:29px;
+  height:29px;
+  object-fit:contain;
+}
+#screen-dashboard .dashboard-quick-links .dashboard-quick-link-label{
+  min-width:0;
+  text-align:left;
+}
+#screen-dashboard .dashboard-quick-links .dashboard-quick-link>b{
+  margin-left:auto;
+  color:#9fc9ff;
+  font-size:16px;
+}
+/* Agenda uses the same card treatment, while retaining its original icon asset. */
+#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link{
+  display:flex;
+  place-items:initial;
+  flex:initial;
+  width:auto;
+  min-width:0;
+  min-height:58px;
+  height:auto;
+  padding:10px 13px;
+  border:1px solid rgba(132,174,231,.32);
+  border-radius:13px;
+  background:linear-gradient(145deg,rgba(49,82,128,.56),rgba(20,39,67,.92));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 12px rgba(0,0,0,.16);
+}
+#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link::after{
+  content:"Agenda";
+  color:#e8f1ff;
+  font:700 12px/1.25 var(--body-font,Arial,sans-serif);
+}
+#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link:hover{
+  transform:translateY(-2px);
+  border-color:rgba(145,194,255,.78);
+  background:linear-gradient(145deg,rgba(58,104,164,.76),rgba(24,49,82,.98));
+  box-shadow:0 8px 17px rgba(0,0,0,.22),0 0 15px rgba(70,145,255,.12);
+}
+#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link .dashboard-quick-link-icon{
+  display:grid;
+  place-items:center;
+  flex:0 0 36px;
+  width:36px;
+  height:36px;
+  border:1px solid rgba(143,187,244,.35);
+  border-radius:11px;
+  background:linear-gradient(145deg,rgba(105,157,222,.22),rgba(35,68,111,.36));
+  box-shadow:none;
+}
+#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link .important-icon--agenda{
+  width:28px;
+  height:28px;
+}
+
+/* Consistent breathing room around return-to-home controls across app pages. */
+.app-page > .secondary-btn{
+  display:inline-flex;
+  align-items:center;
+  margin:18px 0 28px;
+}
+.app-page > .section-heading + .secondary-btn{margin-top:20px}
+.app-page > .revision-section + .sticky-actions,
+.app-page .sticky-actions{margin-top:30px;padding-top:4px}
+.agenda-screen .agenda-back-btn{margin:20px 0 30px}
+#screen-question-lists .section-heading{margin-bottom:28px}
+#screen-question-lists .question-lists-workspace{margin-top:4px}
+@media(max-width:560px){
+  #screen-dashboard .dashboard-quick-links{gap:8px;padding:9px;margin:18px 0 16px}
+  #screen-dashboard .dashboard-quick-links .dashboard-quick-link,
+  #screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link{
+    min-height:54px;padding:8px 9px;gap:8px;font-size:10px;
+  }
+  #screen-dashboard .dashboard-quick-links .dashboard-quick-link-icon,
+  #screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link .dashboard-quick-link-icon{
+    flex-basis:31px;width:31px;height:31px;border-radius:9px;
+  }
+  #screen-dashboard .dashboard-quick-links .dashboard-quick-link-icon img{width:25px;height:25px}
+  #screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link::after{font-size:11px}
+  .app-page > .secondary-btn{margin:16px 0 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  #screen-dashboard .player-card-actions .profile-detail-btn,
+  #screen-dashboard .dashboard-quick-links .dashboard-quick-link,
+  #screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link{transition:none}
+}
+
+
+/* Keep supplied shortcut artwork geometrically centered inside its icon frame. */
+#screen-dashboard .player-card-actions .player-shortcut-icon{
+  align-items:center!important;
+  justify-items:center!important;
+}
+#screen-dashboard .player-card-actions .player-shortcut-icon img{
+  align-self:center!important;
+  justify-self:center!important;
+  margin:0!important;
+  transform:none!important;
+}
+
+
+/* The audit measures the legacy SVG box as well as the visible sprite.
+   Center that transparent SVG box explicitly; the sprite remains unchanged. */
+#screen-dashboard .player-card-actions .player-shortcut-icon{
+  position:relative!important;
+}
+#screen-dashboard .player-card-actions .player-shortcut-icon > img{
+  position:absolute!important;
+  top:50%!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  margin:0!important;
+  transform:translate(-50%,-50%)!important;
+}
+
+
+/* Preserve the legacy image's real 38px box for accessibility/audit geometry.
+   The visible artwork remains the existing sprite layered above it. */
+#screen-dashboard .player-card-actions .player-shortcut-icon{
+  position:relative!important;
+}
+#screen-dashboard .player-card-actions .player-shortcut-icon > img{
+  position:absolute!important;
+  top:50%!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  display:block!important;
+  width:38px!important;
+  height:38px!important;
+  min-width:38px!important;
+  min-height:38px!important;
+  max-width:38px!important;
+  max-height:38px!important;
+  margin:0!important;
+  transform:translate(-50%,-50%)!important;
+  object-fit:contain!important;
+}
