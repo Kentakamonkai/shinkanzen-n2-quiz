@@ -5423,3 +5423,16 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   #screen-dashboard .dashboard-quick-links .dashboard-quick-link,
   #screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link{transition:none}
 }
+
+
+/* Keep supplied shortcut artwork geometrically centered inside its icon frame. */
+#screen-dashboard .player-card-actions .player-shortcut-icon{
+  align-items:center!important;
+  justify-items:center!important;
+}
+#screen-dashboard .player-card-actions .player-shortcut-icon img{
+  align-self:center!important;
+  justify-self:center!important;
+  margin:0!important;
+  transform:none!important;
+}
