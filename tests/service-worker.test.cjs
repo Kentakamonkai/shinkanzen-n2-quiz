@@ -69,7 +69,18 @@ test("dashboard Admin shortcut uses the supplied transparent artwork", () => {
 });
 
 
-test("dashboard Agenda shortcut has exactly one visible label and uses the shared matte shortcut surface", () => {
+test("dashboard Agenda and Questions shortcuts render icons only and retain accessible names", () => {
+  const root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  for (const [id, label, icon] of [
+    ["dashboard-countdown-btn", "Agenda", "important-icon--agenda"],
+    ["dashboard-question-lists-btn", "Questions", "favorites-button-transparent.png"]
+  ]) {
+    const match = html.match(new RegExp('<button id="' + id + '"[\\\\s\\\\S]*?<\\\\/button>'));
+    assert.ok(match, id + " must remain available");
+    assert.match(match[0], new RegExp('aria-label="' + label + '"'));
+    assert.match(match[0], new RegExp('title="' + label + '"'));
+    assert.match(match[0], new RegExp(icon.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\test("dashboard Agenda shortcut has exactly one visible label and uses the shared matte shortcut surface", () => {
   const root = path.join(__dirname, "..");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const match = html.match(/<button id="dashboard-countdown-btn"[\s\S]*?<\/button>/);
@@ -83,6 +94,13 @@ test("dashboard Agenda shortcut has exactly one visible label and uses the share
   assert.match(materials, /dashboard-agenda-icon-link::after[\s\S]*?content:"Agenda"!important[\s\S]*?display:block!important/);
   assert.match(materials, /dashboard-agenda-icon-link[\s\S]*?background:/);
   assert.match(materials, /linear-gradient\(155deg/);
+});
+")));
+    assert.doesNotMatch(match[0], />\\s*[^<\\s][^<]*<\\/span>/, id + " must not contain visible text");
+  }
+  const materials = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
+  assert.match(materials, /dashboard-quick-link-label\\{\\s*display:none!important/);
+  assert.doesNotMatch(materials, /content:\\s*["']Agenda["']/);
 });
 
 
