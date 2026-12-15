@@ -69,22 +69,20 @@ test("dashboard Admin shortcut uses the supplied transparent artwork", () => {
 });
 
 
-test("dashboard Agenda shortcut has a visible label and uses the shared matte shortcut surface", () => {
+test("dashboard Agenda shortcut has exactly one visible label and uses the shared matte shortcut surface", () => {
   const root = path.join(__dirname, "..");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const match = html.match(/<button id="dashboard-countdown-btn"[\s\S]*?<\/button>/);
+  const match = html.match(/<button id="dashboard-countdown-btn"[\\s\\S]*?<\\/button>/);
   assert.ok(match, "the Agenda shortcut must remain available");
   assert.match(match[0], /aria-label="Agenda"/);
-  assert.match(match[0], /important-icon--agenda/);
-  assert.doesNotMatch(match[0], /Agenda/);
   assert.match(match[0], /title="Agenda"/);
+  assert.match(match[0], /important-icon--agenda/);
+  assert.doesNotMatch(match[0], /<span class="dashboard-quick-link-label">Agenda<\\/span>/);
+  assert.doesNotMatch(match[0], /<b[^>]*>↗<\\/b>/);
   const materials = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
-  assert.match(materials, /dashboard-agenda-icon-link::after\\s*\\{[\\s\\S]*?content:"Agenda"!important/);
-  assert.match(materials, /dashboard-agenda-icon-link::after[\\s\\S]*?display:block!important/);
-  assert.doesNotMatch(match[0], /<b[^>]*>↗<\/b>/);
-  const materials = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
-  assert.match(materials, /dashboard-agenda-icon-link[\s\S]*?background:/);
-  assert.match(materials, /linear-gradient\(155deg/);
+  assert.match(materials, /dashboard-agenda-icon-link::after[\\s\\S]*?content:"Agenda"!important[\\s\\S]*?display:block!important/);
+  assert.match(materials, /dashboard-agenda-icon-link[\\s\\S]*?background:/);
+  assert.match(materials, /linear-gradient\\(155deg/);
 });
 
 
