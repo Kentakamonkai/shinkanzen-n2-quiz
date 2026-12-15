@@ -53,7 +53,7 @@ test("dashboard question-list shortcut uses the supplied transparent favorites a
   const root = path.join(__dirname, "..");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const artwork = "assets/favorites-button-transparent.png";
-  assert.match(html, /id="dashboard-question-lists-btn"[\s\S]*?dashboard-quick-link-icon[\s\S]*?<img[^>]+src="assets\/Bouton Mes Favoris \(transparent\)\.png"/);
+  assert.match(html, /id="dashboard-question-lists-btn"[\s\S]*?dashboard-quick-link-icon[\s\S]*?<img[^>]+src="assets\/favorites-button-transparent\.png"/);
   assert.ok(fs.existsSync(path.join(root, artwork)), "the supplied favorites artwork must exist");
 });
 
@@ -62,7 +62,7 @@ test("dashboard Admin shortcut uses the supplied transparent artwork", () => {
   const root = path.join(__dirname, "..");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const artwork = "assets/admin-button-transparent.png";
-  assert.match(html, /id="admin-open"[^>]*aria-label="Admin"[\s\S]*?<img[^>]+src="assets\/Bouton ADMIN \(transparent\)\.png"/);
+  assert.match(html, /id="admin-open"[^>]*aria-label="Admin"[\s\S]*?<img[^>]+src="assets\/admin-button-transparent\.png"/);
   assert.ok(fs.existsSync(path.join(root, artwork)), "the supplied Admin artwork must exist");
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(css, /\.admin-open-btn\{[^}]*background:transparent/);
@@ -89,7 +89,7 @@ test("dashboard Mini-games section displays the supplied transparent header artw
   const artwork = "assets/mini-game-button-transparent.png";
   const section = html.match(/<section class="game-zone arcade-zone"[\s\S]*?<div class="game-zone-heading arcade-heading">/);
   assert.ok(section, "the Mini-games dashboard section must remain available");
-  assert.match(section[0], /<img[^>]+class="arcade-heading-art"[^>]+src="assets\/Bouton MINIGAME \(transparent\)\.png"/);
+  assert.match(section[0], /<img[^>]+class="arcade-heading-art"[^>]+src="assets\/mini-game-button-transparent\.png"/);
   assert.ok(fs.existsSync(path.join(root, artwork)), "the supplied Mini-games artwork must exist");
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(css, /\.arcade-heading-art\{[\s\S]*?object-fit:contain/);
