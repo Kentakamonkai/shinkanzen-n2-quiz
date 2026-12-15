@@ -671,18 +671,7 @@ test("homepage sections follow the requested order and keep main actions side by
   expect(order).toEqual(["player-summary-card", "revision-section main-revisions-section", "random-all-portal", "collective-launch-panel", "game-zone arcade-zone"]);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".main-revisions-actions")).toHaveCSS("grid-template-columns", /\S+\s+\S+/);
-  const agendaButton = page.locator("#dashboard-countdown-btn");
-  await expect(agendaButton).toHaveAttribute("aria-label", "Agenda");
-  await expect(agendaButton).toHaveAttribute("title", "Agenda");
-  await expect(agendaButton.locator(".dashboard-quick-link-label")).toHaveCount(0);
-  const agendaVisual = await agendaButton.evaluate(element => ({
-    domText: element.textContent.trim(),
-    beforeText: getComputedStyle(element, "::before").content,
-    afterText: getComputedStyle(element, "::after").content
-  }));
-  expect(agendaVisual.domText).toBe("");
-  expect(agendaVisual.beforeText).not.toContain("Agenda");
-  expect(agendaVisual.afterText).not.toContain("Agenda");
+  await expect(page.locator("#dashboard-countdown-btn")).toHaveCount(0);
   const questionsButton = page.locator("#dashboard-question-lists-btn");
   await expect(questionsButton).toHaveAttribute("aria-label", "Questions");
   await expect(questionsButton).toHaveAttribute("title", "Questions");
@@ -696,7 +685,6 @@ test("secondary pages render and settings can change locale", async ({ page }) =
   const routes = [
     ["#dashboard-progress-btn", "#screen-progress", "progress"],
     ["#dashboard-sessions-btn", "#screen-sessions", "sessions"],
-    ["#dashboard-countdown-btn", "#screen-agenda", "agenda"],
     ["#dashboard-courses-btn", "#screen-courses", "courses"],
     ["#dashboard-tests-btn", "#screen-tests", "tests"],
     ["#dashboard-mistakes-btn", "#screen-mistakes", "mistakes"],
@@ -3450,9 +3438,9 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   await expect(page.locator('button[data-screen="sessions"] img.mobile-nav-icon')).toHaveAttribute("src", /sessions-folder-play-reference\.svg$/);
 
   await expect(page.locator("#dashboard-profile-btn")).toHaveCount(0);
+  await expect(page.locator("#dashboard-countdown-btn")).toHaveCount(0);
   const secondaryLinks = [
-    ["dashboard-question-lists-btn", "Questions"],
-    ["dashboard-countdown-btn", "Agenda"]
+    ["dashboard-question-lists-btn", "Questions"]
   ];
   for (const [id, label] of secondaryLinks) {
     const button = page.locator("#" + id);
