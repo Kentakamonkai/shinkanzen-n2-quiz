@@ -32,5 +32,5 @@ test("Feedback and Settings shortcuts are swapped in the top bar", () => {
 });
 
 test("PWA cache is bumped for the UI update", () => {
-  assert.equal(Number(worker.match(/akamonkai-study-pwa-v([0-9]+)/)?.[1]), 87);
+  assert.equal(Number(worker.match(/akamonkai-study-pwa-v([0-9]+)/)?.[1]), 88);
 });
