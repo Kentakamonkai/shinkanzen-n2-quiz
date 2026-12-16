@@ -5542,3 +5542,93 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   background:rgba(168,77,66,.16);
 }
 .dark-mode .question-repeat-link{color:#efaaa2}
+
+
+/* Premium typographic subject cards — Tests page */
+#screen-tests .tests-card{
+  --card-accent:#65b8ff;
+  position:relative;
+  isolation:isolate;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden;
+  padding:24px;
+  border:1px solid rgba(105,177,255,.27);
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 85% 12%,rgba(66,145,224,.19),transparent 42%),
+    linear-gradient(138deg,#1b2b40 0%,#111d2d 52%,#0b1320 100%);
+  color:#f3f8ff;
+  box-shadow:0 12px 28px rgba(3,10,20,.22),inset 0 1px 0 rgba(210,232,255,.13),inset 0 -1px 0 rgba(0,0,0,.35);
+  text-align:center!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;
+}
+#screen-tests .tests-card--n3{--card-accent:#70d5c0}
+#screen-tests .tests-card--n2{--card-accent:#8bb8ff}
+#screen-tests .tests-card--vocab{--card-accent:#e8bd78}
+#screen-tests .tests-card--kanji{--card-accent:#80c9f3}
+#screen-tests .tests-card--theme{--card-accent:#c2a4ff}
+#screen-tests .tests-card:before{
+  z-index:-1;
+  top:-76px;
+  right:-54px;
+  width:190px;
+  height:190px;
+  border-color:color-mix(in srgb,var(--card-accent) 38%,transparent);
+  box-shadow:0 0 0 18px color-mix(in srgb,var(--card-accent) 7%,transparent),0 0 0 42px color-mix(in srgb,var(--card-accent) 4%,transparent);
+}
+#screen-tests .tests-card:after{
+  z-index:-1;
+  right:18px;
+  bottom:-72px;
+  width:150px;
+  height:150px;
+  background:radial-gradient(circle,color-mix(in srgb,var(--card-accent) 19%,transparent),transparent 70%);
+}
+#screen-tests .tests-card .tests-card-title{
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  width:auto;
+  max-width:100%;
+  flex-direction:column;
+  align-items:center;
+  gap:13px;
+  color:#f4f8ff;
+  font-family:"Noto Serif JP","DM Sans",sans-serif;
+  font-size:clamp(23px,2.7vw,31px);
+  font-weight:700;
+  line-height:1.35;
+  letter-spacing:.045em;
+  text-align:center;
+  text-shadow:0 2px 14px rgba(0,0,0,.42);
+}
+#screen-tests .tests-card .tests-card-title:after{
+  display:block;
+  width:42px;
+  height:3px;
+  border-radius:3px;
+  background:linear-gradient(90deg,transparent,var(--card-accent),transparent);
+  box-shadow:0 0 13px color-mix(in srgb,var(--card-accent) 45%,transparent);
+  content:"";
+}
+#screen-tests .tests-card:hover{
+  transform:translateY(-4px);
+  border-color:color-mix(in srgb,var(--card-accent) 68%,#dceeff);
+  background:
+    radial-gradient(ellipse at 85% 12%,color-mix(in srgb,var(--card-accent) 20%,transparent),transparent 45%),
+    linear-gradient(138deg,#203650 0%,#14243a 52%,#0c1727 100%);
+  box-shadow:0 18px 36px rgba(3,10,20,.32),0 0 0 1px color-mix(in srgb,var(--card-accent) 15%,transparent),inset 0 1px 0 rgba(220,239,255,.18);
+}
+#screen-tests .tests-card:active{transform:translateY(-1px) scale(.99)}
+#screen-tests .tests-card:focus-visible{outline:2px solid var(--card-accent);outline-offset:4px}
+@media(max-width:700px){
+  #screen-tests .tests-card .tests-card-title{font-size:clamp(20px,5vw,25px);gap:10px}
+  #screen-tests .tests-card{border-radius:18px;padding:16px}
+}
+@media(max-width:370px){
+  #screen-tests .tests-card .tests-card-title{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  #screen-tests .tests-card{transition:none}
+}
