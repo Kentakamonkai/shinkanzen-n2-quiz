@@ -37,8 +37,10 @@ jobs:
       - name: Run full browser and responsive audit
         run: npm run test:visual
 
+      # Failure diagnostics are valuable for debugging; successful runs need no
+      # retained archive. This prevents routine PR traffic from accumulating artifacts.
       - name: Upload Playwright diagnostics
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: required-quality-gate-${{ github.run_number }}
@@ -47,4 +49,4 @@ jobs:
             test-results/
             playwright-report/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7
