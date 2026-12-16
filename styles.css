@@ -5485,3 +5485,11 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 @media(max-width:370px){#screen-tests .tests-card{min-height:145px;padding:14px}#screen-tests .tests-card-art{width:64px;height:64px}#screen-tests .tests-card strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){#screen-tests .tests-back-btn,#screen-tests .tests-card,#screen-tests .tests-card-art{transition:none}}
 @media(prefers-color-scheme:dark){body.dark-mode #screen-tests, .dark-mode #screen-tests{background:radial-gradient(ellipse at 8% 0%,rgba(106,93,65,.2),transparent 38%),radial-gradient(ellipse at 100% 20%,rgba(64,89,112,.22),transparent 36%),linear-gradient(145deg,#202a2a,#20282c);border-color:rgba(181,199,190,.16);color:#e7eee9}.dark-mode #screen-tests .tests-heading h1,.dark-mode #screen-tests .tests-card strong{color:#edf3ef}.dark-mode #screen-tests .tests-choose-subject{color:#b1c2ba}.dark-mode #screen-tests .tests-back-btn{background:#293635;color:#dce8e1;border-color:rgba(188,211,198,.18)}.dark-mode #screen-tests .tests-card{background:linear-gradient(145deg,rgba(49,62,59,.98),color-mix(in srgb,var(--card-accent) 13%,#293432));border-color:color-mix(in srgb,var(--card-accent) 28%,#46534e);box-shadow:0 8px 18px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.05)}}
+
+
+/* Final alignment and mini-game banner overlap refinement — 2026-12-16 */
+#screen-dashboard .arcade-zone{overflow:visible}
+#screen-dashboard .arcade-heading-art{margin-top:-80px;margin-bottom:14px}
+@media(max-width:560px){#screen-dashboard .arcade-heading-art{margin-top:-60px;margin-bottom:10px}}
+.question-meta-actions .question-list-add-btn::before,
+.question-meta-actions .question-report-btn::before{display:grid;width:100%;height:100%;place-items:center;line-height:1;text-align:center}
