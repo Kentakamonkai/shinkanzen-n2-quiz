@@ -72,3 +72,11 @@
 #screen-progress .subject-stat-track i{background:linear-gradient(90deg,#438cff,#a98bff)}
 @media(max-width:640px){#screen-progress .neo-stats-dashboard{border-radius:19px;padding:13px}#screen-progress .neo-grid{grid-template-columns:1fr}#screen-progress .neo-kpis{gap:6px}#screen-progress .neo-kpi{padding:11px 9px}#screen-progress .neo-kpi span{font-size:9px}#screen-progress .neo-kpi small{font-size:8px}#screen-progress .neo-period{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#screen-progress .neo-period button{padding:8px 3px;font-size:9px}#screen-progress .neo-card{padding:13px}#screen-progress .neo-radar-chart{max-width:340px}#screen-progress .neo-heatmap{gap:4px}#screen-progress .neo-strength-row{grid-template-columns:72px minmax(0,1fr) 35px}}
 @media(prefers-reduced-motion:no-preference){#screen-progress .neo-card,#screen-progress .neo-kpi{animation:neoStatsRise .38s ease both}#screen-progress .neo-card:nth-child(2){animation-delay:.04s}#screen-progress .neo-card:nth-child(3){animation-delay:.08s}#screen-progress .neo-card:nth-child(4){animation-delay:.12s}@keyframes neoStatsRise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Distinct visual signals for strengths and improvement areas. */
+#screen-progress .neo-strength-grid .neo-strength-best{background:linear-gradient(145deg,rgba(111,83,29,.42),rgba(43,34,20,.88));border-color:rgba(239,190,91,.42);box-shadow:inset 0 1px 0 rgba(255,226,157,.12),0 8px 22px rgba(175,128,40,.08)}
+#screen-progress .neo-strength-grid .neo-strength-best small{color:#e7c77f}
+#screen-progress .neo-strength-grid .neo-strength-best b{color:#f2ce78}
+#screen-progress .neo-strength-grid .neo-strength-focus{background:linear-gradient(145deg,rgba(116,42,48,.42),rgba(47,22,29,.9));border-color:rgba(255,112,119,.42);box-shadow:inset 0 1px 0 rgba(255,174,174,.1),0 8px 22px rgba(170,48,58,.08)}
+#screen-progress .neo-strength-grid .neo-strength-focus small{color:#ff9a9e}
+#screen-progress .neo-strength-grid .neo-strength-focus b{color:#ff858c}
