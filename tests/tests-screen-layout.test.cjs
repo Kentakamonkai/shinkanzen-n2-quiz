@@ -26,8 +26,8 @@ test("Tests page contains translated navigation, heading, prompt and five subjec
 test("Each subject card has a typographic title and no former leaf artwork",()=>{
  const ids=["dashboard-n3-open","dashboard-start","dashboard-vocabulary","dashboard-kanji","dashboard-theme-betsu"];
  ids.map(buttonMarkup).forEach(button=>{
-  assert.ok(button.includes("<strong>")&&button.includes("</strong>"));
-  assert.match(button,/<svg|tests-card-art--kanji/);
+  assert.match(button,/<strong class="tests-card-title">[\s\S]*?<\/strong>/);
+  assert.doesNotMatch(button,/tests-card-art|tests-card-decoration|<svg/);
   assert.doesNotMatch(button,/<small|<p>|aria-label="[^"]+"/);
  });
 });
