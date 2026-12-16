@@ -529,8 +529,24 @@ function recordQuestionAttempt(question,subjectId,wasCorrect){
  const key=questionReviewKey(question,subjectId),legacyKey=legacyQuestionReviewKey(question,subjectId);
  const previous=normalizeQuestionReviewEntry(player.questionHistory[key]||player.questionHistory[legacyKey]||{seen:0,correct:0,incorrect:0,wrongStreak:0});
  updateQuestionReviewEntry(previous,!!wasCorrect,Date.now());
- player.questionHistory[key]=previous;savePlayer();
+ player.questionHistory[key]=previous;
+ const source=String(question._sourceSubject||"");
+ const subject=String(subjectId||"");
+ let progressBucket="";
+ if(subject==="n3-grammar"||source==="n3-grammar")progressBucket="n3";
+ else if(subject==="vocabulary"||source==="vocabulary")progressBucket="vocab";
+ else if(subject==="kanji"||source==="kanji")progressBucket="kanji";
+ else if(subject.startsWith("theme-betsu-")||source.startsWith("theme-betsu-"))progressBucket="theme";
+ else if(subject==="grammar-n2"||subject==="grammar"||source==="grammar"||source==="grammar-n2")progressBucket="n2";
+ if(progressBucket){
+  if(!player.testsSeenQuestions||typeof player.testsSeenQuestions!=="object")player.testsSeenQuestions={};
+  if(!player.testsSeenQuestions[progressBucket]||typeof player.testsSeenQuestions[progressBucket]!=="object")player.testsSeenQuestions[progressBucket]={};
+  const progressIdentity=String(question._canonicalQuestionId||question.id||questionRunKey(question)||"");
+  if(progressIdentity)player.testsSeenQuestions[progressBucket][progressIdentity]=true;
+ }
+ savePlayer();
 }
+window.getTestsPageSeenQuestions=()=>player.testsSeenQuestions||{};
 function questionReviewRank(history,now=Date.now()){
  if(!history)return -500000000;
  const entry=normalizeQuestionReviewEntry(history);

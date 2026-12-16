@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#23302d">
 <meta name="description" content="赤門会の学習者向け日本語総合試験対策サイト。中級1・中級2の学習をサポートします。">
-<meta name="app-version" content="20261216-tests-dark-subject-colors1">
+<meta name="app-version" content="20261217-tests-art-progress1">
 <script src="./error-monitor.js?v=20261204-phase4-telemetry1"></script>
 <title>赤門会 総合試験対策</title>
 <!-- Google Analytics 4 -->
@@ -22,11 +22,12 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261216-tests-dark-subject-colors1">
+<link rel="stylesheet" href="styles.css?v=20261217-tests-art-progress1">
 <link rel="stylesheet" href="progress-dashboard.css?v=20261216-stats-language-icons1">
 <link rel="stylesheet" href="course-structure.css?v=20261214-school-wide-exams1">
 <link rel="stylesheet" href="exam-calendar.css?v=20261212-agenda-fixed1">
 <link rel="stylesheet" href="dashboard-button-materials.css?v=20261216-agenda-bind-guard1">
+  <link rel="stylesheet" href="tests-page-enhancements.css?v=20261217-tests-art-progress1">
 </head>
 <body>
 <div class="grain"></div>
@@ -240,18 +241,43 @@
     <div class="revision-grid tests-subject-grid">
       <button id="dashboard-n3-open" class="revision-tile available revision-n3 tests-subject-tile tests-card tests-card--n3" type="button">
         <strong class="tests-card-title">文法N3</strong>
+        <span class="tests-card-art tests-card-art--n3" aria-hidden="true">学</span>
+        <span class="tests-card-progress" aria-hidden="true">
+          <span class="tests-card-progress-count" data-tests-progress-value="n3">0 / —</span>
+          <span class="tests-card-progress-track"><i data-tests-progress-fill="n3"></i></span>
+        </span>
       </button>
       <button id="dashboard-start" class="revision-tile available revision-grammar tests-subject-tile tests-card tests-card--n2" type="button">
         <strong class="tests-card-title">文法N2</strong>
+        <span class="tests-card-art tests-card-art--n2" aria-hidden="true">文</span>
+        <span class="tests-card-progress" aria-hidden="true">
+          <span class="tests-card-progress-count" data-tests-progress-value="n2">0 / —</span>
+          <span class="tests-card-progress-track"><i data-tests-progress-fill="n2"></i></span>
+        </span>
       </button>
       <button id="dashboard-vocabulary" class="revision-tile available revision-vocabulary tests-subject-tile tests-card tests-card--vocab" type="button">
         <strong class="tests-card-title">語彙</strong>
+        <span class="tests-card-art tests-card-art--vocab" aria-hidden="true">語</span>
+        <span class="tests-card-progress" aria-hidden="true">
+          <span class="tests-card-progress-count" data-tests-progress-value="vocab">0 / —</span>
+          <span class="tests-card-progress-track"><i data-tests-progress-fill="vocab"></i></span>
+        </span>
       </button>
       <button id="dashboard-kanji" class="revision-tile available tests-subject-tile tests-card tests-card--kanji" type="button">
         <strong class="tests-card-title">漢字</strong>
+        <span class="tests-card-art tests-card-art--kanji" aria-hidden="true">漢</span>
+        <span class="tests-card-progress" aria-hidden="true">
+          <span class="tests-card-progress-count" data-tests-progress-value="kanji">0 / —</span>
+          <span class="tests-card-progress-track"><i data-tests-progress-fill="kanji"></i></span>
+        </span>
       </button>
       <button id="dashboard-theme-betsu" class="revision-tile available revision-theme tests-subject-tile tests-card tests-card--theme" type="button">
         <strong class="tests-card-title">テーマ別</strong>
+        <span class="tests-card-art tests-card-art--theme" aria-hidden="true">複</span>
+        <span class="tests-card-progress" aria-hidden="true">
+          <span class="tests-card-progress-count" data-tests-progress-value="theme">0 / —</span>
+          <span class="tests-card-progress-track"><i data-tests-progress-fill="theme"></i></span>
+        </span>
       </button>
     </div>
   </section>
@@ -767,7 +793,7 @@
 
 <script src="random-all-results.js?v=20261206-random-02-report1"></script>
 <script src="scripts/progress-chart-utils.js?v=20261212-random-restart-reading1"></script>
-<script src="app.js?v=20261216-tests-dark-subject-colors1"></script>
+<script src="app.js?v=20261217-tests-art-progress1"></script>
 <script src="scripts/progress-dashboard-utils.js?v=20261216-streaks-redtests1"></script>
 <script src="progress-dashboard.js?v=20261216-stats-language-icons1"></script>
 <script src="n3.js?v=20261207-personal-question-lists1"></script>
@@ -812,5 +838,6 @@
 <script src="scripts/kotoba-kanji-study-adapter.js?v=20261209-kotoba-kanji-consumer1"></script>
 <script src="scripts/kotoba-theme-betsu-adapter.js?v=20261209-kotoba-theme-consumer1"></script>
 <script src="scripts/kotoba-random-all-adapter.js?v=20261209-kotoba-random-all1"></script>
+<script src="tests-page-enhancements.js?v=20261217-tests-art-progress1"></script>
 </body>
 </html>

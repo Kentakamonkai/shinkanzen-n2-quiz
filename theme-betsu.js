@@ -240,6 +240,24 @@ return shuffle(out);
 }
 return shuffle(D.kanji.filter(x=>selectedChapters.has(x[0])).map(k=>({type:"text",prompt:k[1],answer:k[2],label:"",group:k[3],chapter:k[0],_canonicalSourceId:"kanji-"+k[0]+"-"+(D.kanji.indexOf(k)+1)})));
 }
+window.getThemeBetsuQuestionCount=()=>{
+ const previousCategory=category;
+ const previousChapters=[...selectedChapters];
+ let total=0;
+ try{
+  for(const value of ["vocab","grammar","kanji"]){
+   category=value;
+   selectedChapters.clear();
+   chapters.forEach(number=>selectedChapters.add(number));
+   total+=makeQuestions().length;
+  }
+  return total;
+ }finally{
+  category=previousCategory;
+  selectedChapters.clear();
+  previousChapters.forEach(number=>selectedChapters.add(number));
+ }
+};
 async function begin(){
 if(!themeCanonicalAdapter)await ensureThemeCanonicalAdapter();
 const sourcePool=makeQuestions();

@@ -6,23 +6,24 @@ const path = require("node:path");
 const css = fs.readFileSync(path.join(__dirname, "..", "styles.css"), "utf8");
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 const worker = fs.readFileSync(path.join(__dirname, "..", "service-worker.js"), "utf8");
+const enhancementCss = fs.readFileSync(path.join(__dirname, "..", "tests-page-enhancements.css"), "utf8");
 
 test("Tests subject cards use distinct dark palettes with readable white labels", () => {
-  for (const [subject, deep, mid] of [
-    ["n3", "#193d37", "#102b28"],
-    ["n2", "#292d50", "#191d38"],
-    ["vocab", "#49351f", "#2d2116"],
-    ["kanji", "#203e53", "#142b3c"],
-    ["theme", "#452b49", "#2b1b30"],
+  for (const [subject, accent] of [
+    ["n3", "#70d5c0"],
+    ["n2", "#8bb8ff"],
+    ["vocab", "#e8bd78"],
+    ["kanji", "#80c9f3"],
+    ["theme", "#c2a4ff"],
   ]) {
-    assert.match(css, new RegExp("\\.tests-card--" + subject + "\\{[^}]*--card-deep:" + deep + ";--card-mid:" + mid));
+    assert.match(css, new RegExp("\\.tests-card--" + subject + "\\{--card-accent:" + accent));
   }
   assert.match(css, /#screen-tests \.tests-card strong\{[^}]*color:#f7f7f2/);
-  assert.match(css, /\.tests-card-art--kanji\{[^}]*text-shadow:0 3px 12px rgba\(0,0,0,\.45\)/);
   assert.match(css, /\.dark-mode #screen-tests \.tests-card\{background:linear-gradient\(145deg,var\(--card-deep\),var\(--card-mid\) 78%\)/);
+  assert.match(enhancementCss, /\.tests-card-art--kanji/);
 });
 
 test("Tests palette stylesheet and PWA cache are refreshed", () => {
-  assert.match(html, /styles\.css\?v=20261216-tests-dark-subject-colors1/);
-  assert.match(worker, /akamonkai-study-pwa-v91/);
+  assert.match(html, /styles\.css\?v=20261217-tests-art-progress1/);
+  assert.match(worker, /akamonkai-study-pwa-v92/);
 });
