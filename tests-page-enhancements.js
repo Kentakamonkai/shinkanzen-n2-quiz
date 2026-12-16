@@ -19,7 +19,6 @@
     Array.isArray(question?.choices)?question.choices.slice().sort().join("|"):""
   ].join("::"));
   const getTotals=()=>{
-    const theme=window.THEME_BETSU_DATA||{};
     const totalTheme=typeof window.getThemeBetsuQuestionCount==="function"?window.getThemeBetsuQuestionCount():0;
     return {
       n2:window.GRAMMAR_QUIZ_DATA?.questions?.length||window.GRAMMAR_QUIZ_DATA?.length||0,
@@ -55,7 +54,6 @@
     const saved=typeof window.getTestsPageSeenQuestions==="function"?window.getTestsPageSeenQuestions():{};
     const seen={n2:{...(saved.n2||{})},n3:{...(saved.n3||{})},vocab:{...(saved.vocab||{})},kanji:{...(saved.kanji||{})},theme:{...(saved.theme||{})}};
     mergeSavedSessions(seen);
-    if(typeof window.saveTestsPageSeenQuestions==="function")window.saveTestsPageSeenQuestions(seen);
     Object.entries(CARD_IDS).forEach(([bucket,id])=>{
       const card=document.getElementById(id);
       if(!card)return;
