@@ -38,3 +38,22 @@ test("filters the exact rolling 24-hour window and excludes future sessions",()=
  assert.equal(filtered.length,1);
  assert.equal(filtered[0].session.subjectId,"grammar-n2");
 });
+
+test("calculates the all-time best and current consecutive-correct streaks",()=>{
+ const {calculateStreaks}=require("../scripts/progress-dashboard-utils.js");
+ assert.deepEqual(calculateStreaks([
+  {timestamp:1,correct:true},{timestamp:2,correct:true},{timestamp:3,correct:false},
+  {timestamp:4,correct:true},{timestamp:5,correct:true},{timestamp:6,correct:true}
+ ]),{current:3,best:3});
+});
+test("resets the current streak after the latest wrong answer without losing the record",()=>{
+ const {calculateStreaks}=require("../scripts/progress-dashboard-utils.js");
+ assert.deepEqual(calculateStreaks([
+  {timestamp:1,correct:true},{timestamp:2,correct:true},{timestamp:3,correct:true},
+  {timestamp:4,correct:false}
+ ]),{current:0,best:3});
+});
+test("returns zero streaks when no answer events exist",()=>{
+ const {calculateStreaks}=require("../scripts/progress-dashboard-utils.js");
+ assert.deepEqual(calculateStreaks([]),{current:0,best:0});
+});

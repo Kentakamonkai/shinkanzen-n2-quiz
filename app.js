@@ -1687,6 +1687,8 @@ function answer(choice){
     updateBossHud();
   }
   state.answers[state.index]=selected;
+  state.answerTimestamps=state.answerTimestamps||{};
+  state.answerTimestamps[String(state.index)]=new Date().toISOString();
   if(selected!==-1)recordQuestionAttempt(current(),state.subjectId,selected>=0&&selected===Number(current().answer));
   if(state.mode==="classic"&&selected>=0){addExperience(1);savePlayer();}
   if(window.collectiveSync&&typeof window.collectiveSync.recordAnswer==="function"){

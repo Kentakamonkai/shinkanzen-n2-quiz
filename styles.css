@@ -5412,3 +5412,35 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   transform:translate(-50%,-50%)!important;
   object-fit:contain!important;
 }
+
+
+/* Minimal red-and-black exam subject selector. */
+#screen-tests{
+  max-width:780px;
+  margin:0 auto 28px;
+  padding:clamp(18px,3vw,30px);
+  color:#f7f3f4;
+  background:radial-gradient(ellipse at 8% 0%,rgba(190,28,48,.2),transparent 42%),linear-gradient(155deg,#151013 0%,#09090c 68%,#130b0e 100%);
+  border:1px solid rgba(225,55,75,.2);
+  border-radius:24px;
+  box-shadow:0 22px 60px rgba(0,0,0,.2);
+}
+#screen-tests .tests-heading{margin:0 0 12px}
+#screen-tests .tests-heading h1{margin:0;color:#fff;font-size:clamp(27px,5vw,36px);letter-spacing:-.04em}
+#screen-tests .tests-back-btn{margin:0 0 22px;background:#171316;color:#f4e9eb;border:1px solid rgba(230,76,94,.38);box-shadow:none}
+#screen-tests .tests-back-btn:hover{border-color:#ed5268;background:#211317}
+#screen-tests .tests-choose-subject{margin:0 0 14px;color:#d0bfc3;font-size:13px;font-weight:700;letter-spacing:.02em}
+#screen-tests .tests-subject-section{margin:0;padding:0;background:transparent;border:0;box-shadow:none}
+#screen-tests .tests-subject-grid{display:flex;flex-direction:column;gap:10px}
+#screen-tests .tests-subject-tile{
+  width:100%;min-height:70px;padding:16px 19px;justify-content:center;align-items:flex-start;
+  color:#fff;background:linear-gradient(105deg,rgba(93,17,30,.72),rgba(22,13,17,.98) 52%,#0d0c0f);
+  border:1px solid rgba(225,55,75,.38);border-radius:15px;
+  box-shadow:inset 3px 0 0 rgba(225,55,75,.68),0 8px 22px rgba(0,0,0,.2);
+  transition:border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+#screen-tests .tests-subject-tile strong{color:#fff;font-size:17px;letter-spacing:.025em}
+#screen-tests .tests-subject-tile:after{background:#e34a61;opacity:.07}
+#screen-tests .tests-subject-tile:hover{transform:translateY(-2px);border-color:#ed5268;background:linear-gradient(105deg,rgba(130,23,41,.82),rgba(31,14,20,.98) 58%,#100c0f);box-shadow:inset 3px 0 0 #f05a70,0 10px 26px rgba(151,25,47,.2)}
+#screen-tests .tests-subject-tile:focus-visible{outline:2px solid #ff7184;outline-offset:3px}
+@media(max-width:640px){#screen-tests{padding:17px 13px;border-radius:19px}#screen-tests .tests-subject-tile{min-height:64px;padding:14px 16px}}

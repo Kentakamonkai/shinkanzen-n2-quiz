@@ -80,3 +80,15 @@
 #screen-progress .neo-strength-grid .neo-strength-focus{background:linear-gradient(145deg,rgba(116,42,48,.42),rgba(47,22,29,.9));border-color:rgba(255,112,119,.42);box-shadow:inset 0 1px 0 rgba(255,174,174,.1),0 8px 22px rgba(170,48,58,.08)}
 #screen-progress .neo-strength-grid .neo-strength-focus small{color:#ff9a9e}
 #screen-progress .neo-strength-grid .neo-strength-focus b{color:#ff858c}
+
+
+/* Consecutive-answer records: independent of the selected chart period. */
+#screen-progress .neo-streaks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 13px}
+#screen-progress .neo-streaks article{display:grid;gap:4px;min-width:0;padding:12px 14px;border:1px solid rgba(142,169,211,.18);border-radius:14px;background:linear-gradient(145deg,rgba(18,29,46,.96),rgba(10,17,29,.98))}
+#screen-progress .neo-streaks .neo-streak-best{border-color:rgba(239,190,91,.38);background:linear-gradient(145deg,rgba(94,68,27,.32),rgba(14,18,26,.98))}
+#screen-progress .neo-streaks .neo-streak-current{border-color:rgba(67,140,255,.34)}
+#screen-progress .neo-streaks small{font-size:10px;color:#aabbd3}
+#screen-progress .neo-streaks .neo-streak-best small{color:#e7c77f}
+#screen-progress .neo-streaks strong{font-size:clamp(24px,4vw,31px);line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+#screen-progress .neo-streaks span{font-size:9px;line-height:1.4;color:#879ab6}
+@media(max-width:640px){#screen-progress .neo-streaks{gap:7px}#screen-progress .neo-streaks article{padding:10px}}
