@@ -23,6 +23,6 @@ test("vocabulary week and day headings use Japanese labels in every interface la
 });
 
 test("vocabulary day buttons do not display per-day question totals", () => {
-  assert.match(bridge, /<strong>\+"\+dayLabel\+"<\/strong><\/button>/);
-  assert.doesNotMatch(bridge, /<small>\+"\+count\+" \+"\+u\.questions/);
+  assert.ok(bridge.includes('<strong>"+dayLabel+"</strong></button>'));
+  assert.doesNotMatch(bridge, /<small>.*u\.questions/);
 });
