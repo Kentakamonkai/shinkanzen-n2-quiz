@@ -1,0 +1,119 @@
+/* Tests page — engraved Japanese subject marks, progress and tactile selection. */
+#screen-tests .tests-card{
+  --tests-art-opacity:.105;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:25px 24px 57px;
+  -webkit-tap-highlight-color:transparent;
+}
+#screen-tests .tests-card-art{
+  position:absolute;
+  z-index:0;
+  top:-20px;
+  right:10px;
+  display:grid;
+  width:clamp(118px,17vw,174px);
+  height:clamp(118px,17vw,174px);
+  place-items:center;
+  pointer-events:none;
+  user-select:none;
+  color:var(--card-accent);
+  opacity:var(--tests-art-opacity);
+  font-family:"Noto Serif JP",serif;
+  font-size:clamp(112px,16vw,164px);
+  font-weight:700;
+  line-height:1;
+  transform:rotate(-8deg);
+  text-shadow:0 3px 0 rgba(255,255,255,.09),0 16px 28px rgba(0,0,0,.45);
+  -webkit-text-stroke:1px color-mix(in srgb,var(--card-accent) 65%,transparent);
+}
+#screen-tests .tests-card-art--n3{font-size:clamp(105px,15vw,150px);transform:rotate(-10deg)}
+#screen-tests .tests-card-art--n2{font-size:clamp(120px,17vw,170px);transform:rotate(5deg)}
+#screen-tests .tests-card-art--vocab{font-size:clamp(110px,16vw,158px);transform:rotate(-5deg)}
+#screen-tests .tests-card-art--kanji{font-size:clamp(120px,17vw,168px);transform:rotate(7deg)}
+#screen-tests .tests-card-art--theme{font-size:clamp(110px,16vw,158px);transform:rotate(-7deg)}
+#screen-tests .tests-card .tests-card-title{
+  z-index:2;
+  margin-top:-8px;
+  text-shadow:0 2px 18px rgba(0,0,0,.56);
+}
+#screen-tests .tests-card-progress{
+  position:absolute;
+  z-index:3;
+  right:clamp(16px,2vw,24px);
+  bottom:16px;
+  left:clamp(16px,2vw,24px);
+  display:grid;
+  gap:8px;
+  pointer-events:none;
+}
+#screen-tests .tests-card-progress-count{
+  justify-self:end;
+  color:rgba(232,242,255,.76);
+  font:600 10px/1 "DM Sans",sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.09em;
+}
+#screen-tests .tests-card-progress-track{
+  display:block;
+  width:100%;
+  height:3px;
+  overflow:hidden;
+  border-radius:99px;
+  background:rgba(223,237,255,.16);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.28);
+}
+#screen-tests .tests-card-progress-track i{
+  display:block;
+  width:0;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--card-accent) 72%,#d8eaff),var(--card-accent));
+  box-shadow:0 0 11px color-mix(in srgb,var(--card-accent) 70%,transparent);
+  transition:width .65s cubic-bezier(.2,.8,.2,1);
+}
+#screen-tests .tests-card:hover .tests-card-art,
+#screen-tests .tests-card:focus-visible .tests-card-art{
+  opacity:.16;
+  transform:rotate(0deg) scale(1.035);
+}
+#screen-tests .tests-card:hover .tests-card-progress-track i,
+#screen-tests .tests-card:focus-visible .tests-card-progress-track i{
+  box-shadow:0 0 15px color-mix(in srgb,var(--card-accent) 85%,transparent);
+}
+#screen-tests .tests-card:active{
+  transform:translateY(-1px) scale(.985);
+  box-shadow:0 5px 18px rgba(0,0,0,.3),0 0 0 2px color-mix(in srgb,var(--card-accent) 30%,transparent),inset 0 1px 0 rgba(220,239,255,.2);
+}
+#screen-tests .tests-card:active .tests-card-art{
+  opacity:.2;
+  transform:scale(1.07) rotate(0);
+}
+@media(hover:none){
+  #screen-tests .tests-card-art{opacity:.115}
+  #screen-tests .tests-card:active .tests-card-art{opacity:.22}
+}
+@media(max-width:700px){
+  #screen-tests .tests-card{padding:20px 15px 54px;min-height:158px}
+  #screen-tests .tests-card:first-child{min-height:170px}
+  #screen-tests .tests-card-art{top:-5px;right:3px;width:104px;height:104px;font-size:104px}
+  #screen-tests .tests-card-art--n3{font-size:96px}
+  #screen-tests .tests-card-art--n2{font-size:110px}
+  #screen-tests .tests-card-art--vocab{font-size:100px}
+  #screen-tests .tests-card-art--kanji{font-size:110px}
+  #screen-tests .tests-card-art--theme{font-size:100px}
+  #screen-tests .tests-card-progress{right:13px;bottom:13px;left:13px;gap:7px}
+  #screen-tests .tests-card-progress-count{font-size:9px}
+  #screen-tests .tests-card .tests-card-title{margin-top:-6px}
+}
+@media(max-width:370px){
+  #screen-tests .tests-card{padding:17px 11px 51px;min-height:145px}
+  #screen-tests .tests-card:first-child{min-height:158px}
+  #screen-tests .tests-card-art{top:-3px;right:0;width:86px;height:86px;font-size:86px}
+  #screen-tests .tests-card-progress{right:10px;bottom:11px;left:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  #screen-tests .tests-card,#screen-tests .tests-card-art,#screen-tests .tests-card-progress-track i{transition:none!important}
+  #screen-tests .tests-card:active{transform:none}
+}
