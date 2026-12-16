@@ -20,7 +20,7 @@
   ].join("::"));
   const getTotals=()=>{
     const theme=window.THEME_BETSU_DATA||{};
-    const totalTheme=["vocabulary","grammar","kanji"].reduce((sum,key)=>sum+(Array.isArray(theme[key])?theme[key].length:0),0);
+    const totalTheme=typeof window.getThemeBetsuQuestionCount==="function"?window.getThemeBetsuQuestionCount():0;
     return {
       n2:window.GRAMMAR_QUIZ_DATA?.questions?.length||window.GRAMMAR_QUIZ_DATA?.length||0,
       n3:window.N3_QUIZ_DATA?.questions?.length||0,
