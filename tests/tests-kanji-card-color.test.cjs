@@ -19,12 +19,12 @@ test("Tests subject cards share the same premium surface, including Kanji", () =
   for (const id of ids) {
     const match = html.match(new RegExp('<button\\b(?=[^>]*\\bid="' + id + '")[^>]*>'));
     assert.ok(match, id + " subject card must exist");
-    assert.match(match[0], /\\btests-card\\b/, id + " must use the shared Tests card styles");
+    assert.match(match[0], /\btests-card\b/, id + " must use the shared Tests card styles");
   }
 
-  const kanji = html.match(/<button\\b(?=[^>]*\\bid="dashboard-kanji")[^>]*>/)?.[0] || "";
-  assert.doesNotMatch(kanji, /\\brevision-kanji\\b/, "legacy revision-kanji class must not override the Tests card surface");
+  const kanji = html.match(/<button\b(?=[^>]*\bid="dashboard-kanji")[^>]*>/)?.[0] || "";
+  assert.doesNotMatch(kanji, /\brevision-kanji\b/, "legacy revision-kanji class must not override the Tests card surface");
 
-  assert.match(css, /#screen-tests \\.tests-card\\s*\\{[\\s\\S]*?background:[\\s\\S]*?linear-gradient\\(138deg,#1b2b40 0%,#111d2d 52%,#0b1320 100%\\)/,
+  assert.match(css, /#screen-tests \.tests-card\s*\{[\s\S]*?background:[\s\S]*?linear-gradient\(138deg,#1b2b40 0%,#111d2d 52%,#0b1320 100%\)/,
     "all Tests cards must inherit the shared premium navy background");
 });
