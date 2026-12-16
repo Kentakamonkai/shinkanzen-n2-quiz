@@ -23,7 +23,7 @@ test("Tests page contains translated navigation, heading, prompt and five subjec
  const positions=ids.map(id=>screen.indexOf('id="'+id+'"'));
  assert.ok(positions.every((position,index)=>position>=0&&(index===0||position>positions[index-1])));
 });
-test("Each subject card has one visible title and decorative artwork only",()=>{
+test("Each subject card has a typographic title and no former leaf artwork",()=>{
  const ids=["dashboard-n3-open","dashboard-start","dashboard-vocabulary","dashboard-kanji","dashboard-theme-betsu"];
  ids.map(buttonMarkup).forEach(button=>{
   assert.ok(button.includes("<strong>")&&button.includes("</strong>"));
