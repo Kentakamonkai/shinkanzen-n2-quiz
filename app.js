@@ -530,9 +530,6 @@ function recordQuestionAttempt(question,subjectId,wasCorrect){
  const previous=normalizeQuestionReviewEntry(player.questionHistory[key]||player.questionHistory[legacyKey]||{seen:0,correct:0,incorrect:0,wrongStreak:0});
  updateQuestionReviewEntry(previous,!!wasCorrect,Date.now());
  player.questionHistory[key]=previous;
-window.getTestsPageSeenQuestions=()=>player.testsSeenQuestions||{};
-window.saveTestsPageSeenQuestions=seen=>{if(seen&&typeof seen==="object"){player.testsSeenQuestions=seen;savePlayer();}};
-
  const source=String(question._sourceSubject||"");
  const subject=String(subjectId||"");
  let progressBucket="";
@@ -549,6 +546,8 @@ window.saveTestsPageSeenQuestions=seen=>{if(seen&&typeof seen==="object"){player
  }
  savePlayer();
 }
+window.getTestsPageSeenQuestions=()=>player.testsSeenQuestions||{};
+window.saveTestsPageSeenQuestions=seen=>{if(seen&&typeof seen==="object"){player.testsSeenQuestions=seen;savePlayer();}};
 function questionReviewRank(history,now=Date.now()){
  if(!history)return -500000000;
  const entry=normalizeQuestionReviewEntry(history);
