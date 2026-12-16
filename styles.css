@@ -5497,9 +5497,9 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 
 /* Center subject labels inside the Tests page buttons */
 #screen-tests .tests-card{
-  align-items:center;
-  justify-content:center;
-  text-align:center;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
 }
 #screen-tests .tests-card strong{
   width:100%;
