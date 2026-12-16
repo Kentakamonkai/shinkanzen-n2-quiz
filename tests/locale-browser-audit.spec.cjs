@@ -141,3 +141,24 @@ test("saved game mode labels are derived from the active locale, not the stored 
   expect(source).toContain("localizedSessionModeLabel(session)");
   expect(source).not.toContain('modes[session.mode]||session.modeLabel||"Mini-jeu"');
 });
+
+
+
+test("the quiz subject or mode appears only in the page eyebrow, not again above each question", async () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const html = fs.readFileSync(path.resolve(__dirname, "../index.html"), "utf8");
+  const quizTopStart = html.indexOf('<div class="quiz-top">');
+  const quizTopEnd = html.indexOf("</div>", quizTopStart);
+  const quizTop = html.slice(quizTopStart, quizTopEnd);
+  expect(quizTop, "shared quiz page eyebrow").toContain('class="eyebrow" data-i18n="subjectName"');
+
+  const questionCardStart = html.indexOf('<article class="question-card">');
+  const questionCardEnd = html.indexOf("</article>", questionCardStart);
+  const questionCard = html.slice(questionCardStart, questionCardEnd);
+  expect(questionCard, "shared question card").not.toContain('data-i18n="subjectName"');
+
+  // Other quiz screens keep their own distinct source/section metadata.
+  expect(html).toContain('id="n3-quiz-source"');
+  expect(html).toContain('id="n3-question-block"');
+});
