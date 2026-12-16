@@ -5493,3 +5493,15 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 @media(max-width:560px){#screen-dashboard .arcade-heading-art{margin-top:-60px;margin-bottom:10px}}
 .question-meta-actions .question-list-add-btn::before,
 .question-meta-actions .question-report-btn::before{display:grid;width:100%;height:100%;place-items:center;line-height:1;text-align:center}
+
+
+/* Center subject labels inside the Tests page buttons */
+#screen-tests .tests-card{
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+}
+#screen-tests .tests-card strong{
+  width:100%;
+  text-align:center;
+}
