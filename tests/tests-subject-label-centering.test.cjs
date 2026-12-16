@@ -7,7 +7,8 @@ const path = require("node:path");
 const css = fs.readFileSync(path.join(__dirname, "..", "styles.css"), "utf8");
 
 test("Tests subject buttons center their labels horizontally and vertically", () => {
-  const cardRule = css.match(/#screen-tests \.tests-card\s*\{([^}]*)\}/);
+  const cardRules = [...css.matchAll(/#screen-tests \.tests-card\s*\{([^}]*)\}/g)];
+  const cardRule = cardRules.at(-1);
   const labelRule = css.match(/#screen-tests \.tests-card strong\s*\{([^}]*)\}/);
   assert.ok(cardRule, "Tests subject button rule exists");
   assert.ok(labelRule, "Tests subject label rule exists");
