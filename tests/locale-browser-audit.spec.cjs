@@ -162,3 +162,14 @@ test("the quiz subject or mode appears only in the page eyebrow, not again above
   expect(html).toContain('id="n3-quiz-source"');
   expect(html).toContain('id="n3-question-block"');
 });
+
+
+test("shared quiz screens do not display generic instructions above each question", async () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const html = fs.readFileSync(path.resolve(__dirname, "../index.html"), "utf8");
+  const app = fs.readFileSync(path.resolve(__dirname, "../app.js"), "utf8");
+  expect(html).not.toContain('id="question-kind"');
+  expect(app).not.toContain("const QUESTION_KIND_COPY=");
+  expect(app).not.toContain('$("#question-kind")');
+});
