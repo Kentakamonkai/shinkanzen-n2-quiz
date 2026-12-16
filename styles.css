@@ -5632,3 +5632,31 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 @media(prefers-reduced-motion:reduce){
   #screen-tests .tests-card{transition:none}
 }
+
+
+/* Pin question-action glyphs to the exact center of their button hit areas. */
+.question-meta-actions .question-list-add-btn,
+.question-meta-actions .question-report-btn{
+  position:relative!important;
+  display:inline-block!important;
+  vertical-align:middle;
+  padding:0!important;
+  line-height:0!important;
+  text-align:center!important;
+}
+.question-meta-actions .question-list-add-btn::before,
+.question-meta-actions .question-report-btn::before{
+  position:absolute!important;
+  top:50%!important;
+  left:50%!important;
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  transform:translate(-50%,-50%)!important;
+  font-size:16px!important;
+  line-height:1!important;
+  text-align:center!important;
+  pointer-events:none;
+}
