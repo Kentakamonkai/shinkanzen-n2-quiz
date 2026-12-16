@@ -205,7 +205,7 @@
   function subjectCounts(questions){
     return Object.fromEntries(SUBJECT_ORDER.map(subject=>[subject,questions.filter(question=>question._randomSubject===subject).length]));
   }
-  window.randomAllQuiz={collectQuestions,selectBalancedQuestions,subjectCounts,subjectOrder:SUBJECT_ORDER.slice(),kanjiReadingChoices,okuriganaSuffix,editDistance,sharesLookalikeKanji};
+  window.randomAllQuiz={collectQuestions,selectBalancedQuestions,subjectCounts,subjectOrder:SUBJECT_ORDER.slice(),kanjiReadingChoices,okuriganaSuffix,editDistance,sharesLookalikeKanji,translate:updateLabels};
   function start(){
     const all=collectQuestions();
     if(all.length<count){alert(tr().notEnough.replace("{n}",String(all.length)));return;}
