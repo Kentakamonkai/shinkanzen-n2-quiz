@@ -26,3 +26,15 @@ test("filters sessions by the requested rolling calendar window",()=>{
  assert.equal(filterByPeriod(rows,"7",new Date("2026-12-16T12:00:00.000Z")).length,1);
  assert.equal(filterByPeriod(rows,"all",new Date("2026-12-16T12:00:00.000Z")).length,2);
 });
+
+test("filters the exact rolling 24-hour window and excludes future sessions",()=>{
+ const now=new Date("2026-12-16T12:00:00.000Z");
+ const rows=[
+  row("grammar-n2",1,1,"2026-12-15T13:00:00.000Z"),
+  row("kanji",1,1,"2026-12-15T11:00:00.000Z"),
+  row("vocabulary",1,1,"2026-12-16T13:00:00.000Z")
+ ];
+ const filtered=filterByPeriod(rows,"24h",now);
+ assert.equal(filtered.length,1);
+ assert.equal(filtered[0].session.subjectId,"grammar-n2");
+});
