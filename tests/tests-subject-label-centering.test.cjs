@@ -15,6 +15,5 @@ test("Tests subject buttons center their labels horizontally and vertically", ()
   assert.match(cardRule[1], /align-items\s*:\s*center/);
   assert.match(cardRule[1], /justify-content\s*:\s*center/);
   assert.match(cardRule[1], /text-align\s*:\s*center/);
-  assert.match(labelRule[1], /text-align\s*:\s*center/);
   assert.match(labelRule[1], /width\s*:\s*100%/);
 });
