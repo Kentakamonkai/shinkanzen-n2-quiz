@@ -143,16 +143,22 @@ test("saved game mode labels are derived from the active locale, not the stored 
 });
 
 
+
 test("the quiz subject or mode appears only in the page eyebrow, not again above each question", async () => {
   const fs = require("node:fs");
   const path = require("node:path");
   const html = fs.readFileSync(path.resolve(__dirname, "../index.html"), "utf8");
-  const quizTop = html.match(/<div class="quiz-top">([\\s\\S]*?)<\\/div>/);
-  expect(quizTop, "shared quiz page eyebrow").not.toBeNull();
-  expect(quizTop[1]).toContain('class="eyebrow" data-i18n="subjectName"');
-  const questionMeta = html.match(/<article class="question-card">([\\s\\S]*?)<\\/article>/);
-  expect(questionMeta, "shared question card").not.toBeNull();
-  expect(questionMeta[1]).not.toContain('data-i18n="subjectName"');
+  const quizTopStart = html.indexOf('<div class="quiz-top">');
+  const quizTopEnd = html.indexOf("</div>", quizTopStart);
+  const quizTop = html.slice(quizTopStart, quizTopEnd);
+  expect(quizTop, "shared quiz page eyebrow").toContain('class="eyebrow" data-i18n="subjectName"');
+
+  const questionCardStart = html.indexOf('<article class="question-card">');
+  const questionCardEnd = html.indexOf("</article>", questionCardStart);
+  const questionCard = html.slice(questionCardStart, questionCardEnd);
+  expect(questionCard, "shared question card").not.toContain('data-i18n="subjectName"');
+
+  // Other quiz screens keep their own distinct source/section metadata.
   expect(html).toContain('id="n3-quiz-source"');
   expect(html).toContain('id="n3-question-block"');
 });
