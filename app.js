@@ -547,7 +547,6 @@ function recordQuestionAttempt(question,subjectId,wasCorrect){
  savePlayer();
 }
 window.getTestsPageSeenQuestions=()=>player.testsSeenQuestions||{};
-window.saveTestsPageSeenQuestions=seen=>{if(seen&&typeof seen==="object"){player.testsSeenQuestions=seen;savePlayer();}};
 function questionReviewRank(history,now=Date.now()){
  if(!history)return -500000000;
  const entry=normalizeQuestionReviewEntry(history);
