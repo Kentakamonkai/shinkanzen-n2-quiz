@@ -92,3 +92,67 @@
 #screen-progress .neo-streaks strong{font-size:clamp(24px,4vw,31px);line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
 #screen-progress .neo-streaks span{font-size:9px;line-height:1.4;color:#879ab6}
 @media(max-width:640px){#screen-progress .neo-streaks{gap:7px}#screen-progress .neo-streaks article{padding:10px}}
+
+
+/* Stats: keep every expanded game-mode level clearly separated and readable. */
+#screen-progress .mode-stat-category,
+#screen-progress .mode-stat-accordion {
+  background: #111f34 !important;
+  border-color: #3a5273 !important;
+  color: #edf4ff !important;
+}
+#screen-progress .mode-stat-category > summary,
+#screen-progress .mode-stat-accordion > summary {
+  background: #1a2d49 !important;
+  color: #f2f6ff !important;
+}
+#screen-progress .mode-stat-category[open] > summary,
+#screen-progress .mode-stat-accordion[open] > summary {
+  background: #223b5e !important;
+  border-bottom-color: #49678f !important;
+}
+#screen-progress .mode-stat-category > summary > span,
+#screen-progress .mode-stat-accordion > summary > span,
+#screen-progress .mode-stat-category > summary > strong,
+#screen-progress .mode-stat-accordion > summary > strong {
+  color: #f2f6ff !important;
+}
+#screen-progress .mode-stat-category > summary > strong,
+#screen-progress .mode-stat-accordion > summary > strong {
+  color: #8fc2ff !important;
+}
+#screen-progress .mode-stat-category > summary > small,
+#screen-progress .mode-stat-accordion > summary > small {
+  color: #bdcce2 !important;
+}
+#screen-progress .mode-stat-category-content,
+#screen-progress .mode-stat-children,
+#screen-progress .progress-stat-nested-group {
+  background: #0b1729 !important;
+}
+#screen-progress .mode-stat-accordion {
+  background: #14243a !important;
+}
+#screen-progress .mode-stat-accordion > summary {
+  background: #1c304c !important;
+}
+#screen-progress .mode-stat-accordion[open] > summary {
+  background: #294568 !important;
+}
+#screen-progress .progress-stat-line,
+#screen-progress .progress-stat-line.nested {
+  background: #1a2b43 !important;
+  border-color: #3b5272 !important;
+}
+#screen-progress .progress-stat-line > span {
+  color: #edf4ff !important;
+}
+#screen-progress .progress-stat-line > strong {
+  color: #91c5ff !important;
+}
+#screen-progress .progress-stat-line > small {
+  color: #b5c5dc !important;
+}
+#screen-progress .progress-stat-subnested {
+  border-left-color: #52739d !important;
+}
