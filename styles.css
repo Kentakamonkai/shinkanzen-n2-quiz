@@ -2101,7 +2101,7 @@ body[data-theme="night"] .revision-theme{background:linear-gradient(145deg,#3b30
 .avatar-3d.avatar-click-replay .avatar-emoji{animation-duration:.85s!important;animation-iteration-count:1!important;animation-fill-mode:both!important}
 @media(prefers-reduced-motion:reduce){.avatar-3d.avatar-click-replay .avatar-emoji{animation:none!important}}
 
-/* N3 — Le jardin des connaissances */
+/* N3 — Grammar review */
 .revision-n3.n3-launch-tile{border:1px solid rgba(128,111,176,.36);background:linear-gradient(135deg,#f5f0ff,#e9f1f2 58%,#f7f2e9);color:#33314b}
 .n3-world-screen{--n3-ink:#282b48;--n3-muted:#74738c;--n3-violet:#7868a8;padding-bottom:36px}
 .n3-world-hero{position:relative;overflow:hidden;min-height:290px;padding:42px clamp(22px,5vw,58px) 28px;border-radius:26px;color:#f8f5ff;background:radial-gradient(ellipse at 78% 25%,rgba(188,183,237,.28),transparent 32%),radial-gradient(ellipse at 12% 100%,rgba(125,178,167,.24),transparent 38%),linear-gradient(125deg,#20243f,#39375d 58%,#4c5270);box-shadow:0 22px 55px rgba(37,39,72,.18)}
@@ -5659,4 +5659,31 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   line-height:1!important;
   text-align:center!important;
   pointer-events:none;
+}
+
+
+/* N2/N3 subject title heroes — centered, prominent, and intentionally minimal */
+.n2-world-hero--minimal,
+.n3-world-hero--minimal{
+  min-height:clamp(190px,24vw,260px);
+  padding:28px clamp(20px,4vw,48px);
+  display:grid;
+  place-items:center;
+  text-align:center;
+}
+.n2-world-hero--minimal h1,
+.n3-world-hero--minimal h1{
+  width:100%;
+  max-width:none;
+  margin:0;
+  text-align:center;
+  font-size:clamp(48px,8vw,76px);
+  line-height:1.15;
+  letter-spacing:.015em;
+}
+@media(max-width:520px){
+  .n2-world-hero--minimal,
+  .n3-world-hero--minimal{min-height:170px;padding:24px 16px}
+  .n2-world-hero--minimal h1,
+  .n3-world-hero--minimal h1{font-size:clamp(40px,11vw,58px)}
 }
