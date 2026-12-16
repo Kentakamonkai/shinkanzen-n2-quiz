@@ -127,6 +127,16 @@ test("random mix and mini-game labels refresh immediately after every language s
 
   await page.locator('.game-card[data-mode="boss"]').click();
   await expect(page.locator("#mini-game-dialog")).toBeVisible();
+  const backLabels = {
+    vi: "Quay lại", "zh-CN": "返回", "zh-TW": "返回", ko: "뒤로",
+    es: "Volver", it: "Indietro", ne: "फर्कनुहोस्", my: "နောက်သို့",
+    fr: "Retour", en: "Back", be: "Назад"
+  };
+  for (const locale of locales) {
+    await page.evaluate(code => window.setAppLanguage(code), locale);
+    await page.locator('.game-card[data-mode="boss"]').click();
+    await expect(page.locator("#mini-game-dialog-cancel")).toHaveText(backLabels[locale]);
+  }
   await page.evaluate(() => window.setAppLanguage("fr"));
   await expect(page.locator("#mini-game-dialog-description")).toContainText("Un mélange de toutes les matières");
   await page.evaluate(() => window.setAppLanguage("en"));
