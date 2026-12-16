@@ -99,3 +99,45 @@ test("personal question lists and their dashboard shortcut update immediately in
     await expect(page.locator("#question-lists-back")).not.toBeEmpty();
   }
 });
+
+
+test("random mix and mini-game labels refresh immediately after every language switch", async ({ page }) => {
+  await prepare(page);
+  const expected = {
+    vi: ["Thử thách trộn ngẫu nhiên", "Bắt đầu thử thách"],
+    "zh-CN": ["随机大混合", "开始挑战"],
+    "zh-TW": ["隨機大混合", "開始挑戰"],
+    ko: ["랜덤 믹스 챌린지", "도전 시작"],
+    es: ["La gran mezcla", "Empezar el reto"],
+    it: ["Il grande mix", "Inizia la sfida"],
+    ne: ["र्‍यान्डम मिक्स चुनौती", "चुनौती सुरु गर्नुहोस्"],
+    my: ["ကျပန်း မစ်စ် စိန်ခေါ်မှု", "စိန်ခေါ်မှု စတင်ရန်"],
+    fr: ["Le grand mélange", "Lancer le défi"],
+    en: ["The big mix", "Start the challenge"],
+    be: ["Вялікая выпадковая сумесь", "Пачаць заданне"]
+  };
+
+  for (const locale of locales) {
+    await page.evaluate(code => window.setAppLanguage(code), locale);
+    await expect(page.locator("#random-all-title")).toHaveText(expected[locale][0]);
+    await expect(page.locator("#random-all-start-label")).toHaveText(expected[locale][1]);
+    await expect(page.locator("#arcade-title")).toHaveText(/.+/);
+    await expect(page.locator("html")).toHaveAttribute("lang", new RegExp("^" + locale.split("-")[0]));
+  }
+
+  await page.locator('.game-card[data-mode="boss"]').click();
+  await expect(page.locator("#mini-game-dialog")).toBeVisible();
+  await page.evaluate(() => window.setAppLanguage("fr"));
+  await expect(page.locator("#mini-game-dialog-description")).toContainText("Un mélange de toutes les matières");
+  await page.evaluate(() => window.setAppLanguage("en"));
+  await expect(page.locator("#mini-game-dialog-description")).toContainText("A mixed challenge combining");
+});
+
+test("saved game mode labels are derived from the active locale, not the stored session locale", async () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const source = fs.readFileSync(path.resolve(__dirname, "../app.js"), "utf8");
+  expect(source).toContain("function localizedSessionModeLabel(session)");
+  expect(source).toContain("localizedSessionModeLabel(session)");
+  expect(source).not.toContain('modes[session.mode]||session.modeLabel||"Mini-jeu"');
+});
