@@ -133,6 +133,7 @@ test("random mix and mini-game labels refresh immediately after every language s
     fr: "Retour", en: "Back", be: "Назад"
   };
   for (const locale of locales) {
+    await page.locator("#mini-game-dialog-cancel").click();
     await page.evaluate(code => window.setAppLanguage(code), locale);
     await page.locator('.game-card[data-mode="boss"]').click();
     await expect(page.locator("#mini-game-dialog-cancel")).toHaveText(backLabels[locale]);
