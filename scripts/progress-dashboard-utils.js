@@ -40,7 +40,9 @@
   }
   function filterByPeriod(rows,period,now){
     if(period==="all")return rows.slice();
-    const days=Number(period)||30,cutoff=new Date(now||Date.now());
+    const reference=new Date(now||Date.now());
+    if(period==="24h"){const cutoff=new Date(reference.getTime()-24*60*60*1000);return rows.filter(row=>{const d=new Date(row.session&&row.session.createdAt||0);return !Number.isNaN(d.getTime())&&d>=cutoff&&d<=reference;});}
+    const days=Number(period)||7,cutoff=new Date(reference);
     cutoff.setHours(0,0,0,0);cutoff.setDate(cutoff.getDate()-(days-1));
     return rows.filter(row=>{const d=new Date(row.session&&row.session.createdAt||0);return !Number.isNaN(d.getTime())&&d>=cutoff;});
   }
