@@ -1,9 +1,12 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v80";
+const CACHE_NAME = "akamonkai-study-pwa-v81";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./scripts/progress-chart-utils.js",
+  "./scripts/progress-dashboard-utils.js",
+  "./progress-dashboard.js",
+  "./progress-dashboard.css",
   "./scripts/kotoba-canonical-runtime.js",
   "./scripts/kotoba-canonical-legacy-adapter.js",
   "./scripts/kotoba-canonical-browser-bootstrap.js",

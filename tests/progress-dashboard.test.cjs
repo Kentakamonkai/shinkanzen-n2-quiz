@@ -1,0 +1,28 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const {subjectId,summarize,filterByPeriod}=require("../scripts/progress-dashboard-utils.js");
+const row=(subjectId,answered,score,createdAt="2026-12-16T00:00:00.000Z")=>({session:{subjectId,createdAt},result:{answered,score}});
+test("maps the five subjects without misclassifying mixed sessions",()=>{
+ assert.equal(subjectId({subjectId:"grammar-n2"}),"grammar-n2");
+ assert.equal(subjectId({subjectId:"n2-grammar"}),"grammar-n2");
+ assert.equal(subjectId({subjectId:"n3-grammar"}),"n3-grammar");
+ assert.equal(subjectId({subjectId:"theme-betsu-vocab"}),"theme-betsu");
+ assert.equal(subjectId({subjectId:"vocabulary"}),"vocabulary");
+ assert.equal(subjectId({subjectId:"kanji"}),"kanji");
+ assert.equal(subjectId({subjectId:"boss-mix"}),null);
+});
+test("aggregates answered questions and accuracy from recorded results",()=>{
+ const s=summarize([row("grammar-n2",10,8),row("kanji",5,3)]);
+ assert.equal(s.answered,15);assert.equal(s.correct,11);assert.equal(s.wrong,4);assert.equal(s.accuracy,73);
+ assert.equal(s.bySubject["grammar-n2"].accuracy,80);assert.equal(s.bySubject.kanji.accuracy,60);
+});
+test("does not invent an accuracy value for subjects without data",()=>{
+ const s=summarize([row("grammar-n2",4,2)]);
+ assert.equal(s.bySubject.vocabulary.accuracy,null);
+});
+test("filters sessions by the requested rolling calendar window",()=>{
+ const rows=[row("grammar-n2",10,8,"2026-12-16T12:00:00.000Z"),row("kanji",10,8,"2026-11-01T12:00:00.000Z")];
+ assert.equal(filterByPeriod(rows,"7",new Date("2026-12-16T12:00:00.000Z")).length,1);
+ assert.equal(filterByPeriod(rows,"all",new Date("2026-12-16T12:00:00.000Z")).length,2);
+});
