@@ -46,7 +46,16 @@
     cutoff.setHours(0,0,0,0);cutoff.setDate(cutoff.getDate()-(days-1));
     return rows.filter(row=>{const d=new Date(row.session&&row.session.createdAt||0);return !Number.isNaN(d.getTime())&&d>=cutoff;});
   }
-  const api={SUBJECTS,subjectId,summarize,filterByPeriod};
+  function calculateStreaks(events){
+    const ordered=(Array.isArray(events)?events:[]).slice().sort((a,b)=>Number(a.timestamp||0)-Number(b.timestamp||0));
+    let current=0,best=0;
+    ordered.forEach(event=>{
+      if(event&&event.correct===true){current++;best=Math.max(best,current);}
+      else current=0;
+    });
+    return {current,best};
+  }
+  const api={SUBJECTS,subjectId,summarize,filterByPeriod,calculateStreaks};
   if(typeof module==="object"&&module.exports)module.exports=api;
   if(root)root.ProgressDashboardUtils=api;
 })(typeof window!=="undefined"?window:globalThis);
