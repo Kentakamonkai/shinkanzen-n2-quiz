@@ -20,7 +20,7 @@ test("player shortcut hints are attached to the three intended dashboard actions
 test("shortcut captions are localized for every supported app language", () => {
   const expected = {
     fr: ["Stats", "Sessions", "Erreurs"],
-    en: ["Stats", "Sessions", "Mistakes"],
+    en: ["Stats", "Sessions", "Errors"],
     vi: ["Thống kê", "Phiên học", "Lỗi"],
     "zh-CN": ["统计", "学习记录", "错题"],
     "zh-TW": ["統計", "學習紀錄", "錯題"],
