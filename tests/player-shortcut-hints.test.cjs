@@ -32,7 +32,8 @@ test("shortcut captions are localized for every supported app language", () => {
     be: ["Статыстыка", "Сесіі", "Памылкі"]
   };
   for (const [language, labels] of Object.entries(expected)) {
-    assert.match(js, new RegExp("'" + language + "': \\["), language + " locale exists");
+    const localeKey = language === "zh-CN" || language === "zh-TW" ? "'" + language + "'" : language;
+    assert.ok(js.includes(localeKey + ": ["), language + " locale exists");
     for (const label of labels) assert.ok(js.includes(label), language + " includes " + label);
   }
 });
