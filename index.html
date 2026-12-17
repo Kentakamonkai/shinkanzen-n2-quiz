@@ -22,13 +22,13 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261217-settings-update-i18n1&rev=20261217-n2-n3-title1">
+<link rel="stylesheet" href="styles.css?v=20261217-settings-update-i18n1&rev=20261217-favorites-night-contrast1">
 <link rel="stylesheet" href="progress-dashboard.css?v=20261216-stats-language-icons1">
 <link rel="stylesheet" href="course-structure.css?v=20261214-school-wide-exams1">
 <link rel="stylesheet" href="exam-calendar.css?v=20261212-agenda-fixed1">
 <link rel="stylesheet" href="dashboard-button-materials.css?v=20261217-player-hints1">
   <link rel="stylesheet" href="tests-page-enhancements.css?v=20261217-tests-art-progress1">
-<link rel="stylesheet" href="favorites.css?v=20261217-favorites-v1">
+<link rel="stylesheet" href="favorites.css?v=20261217-favorites-simple1">
 <link rel="stylesheet" href="never-shown-questions.css?v=20261217-never-shown1">
 </head>
 <body>
@@ -443,38 +443,14 @@
   <div class="sticky-actions"><button id="mistakes-back" class="secondary-btn" type="button">Retour à l’accueil</button></div>
 </section>
 <section id="screen-question-lists" class="screen app-page question-lists-screen">
-  <div class="favorites-hero">
-    <div class="favorites-hero-copy">
-      <p class="eyebrow" id="question-lists-eyebrow">PERSONAL STUDY LIBRARY</p>
-      <h1 id="question-lists-title">Mes favoris</h1>
-      <p class="muted" id="question-lists-intro">Retrouve tes questions enregistrées et organise-les dans tes collections.</p>
-    </div>
-    <div class="favorites-total-card"><span class="favorites-total-icon" aria-hidden="true">✦</span><strong id="favorites-total">0</strong><small id="favorites-total-label">FAVORIS</small></div>
-  </div>
-  <div id="question-lists-workspace" class="question-lists-workspace">
-    <aside class="question-lists-sidebar" aria-label="Organisation des favoris">
-      <div class="favorites-sidebar-topline"><span class="favorites-sidebar-kicker" id="favorites-sidebar-kicker">BIBLIOTHÈQUE</span><span class="favorites-sidebar-spark" aria-hidden="true">✧</span></div>
-      <button id="question-list-all-favorites" class="favorites-all-button is-active" type="button"><span class="favorites-all-icon" aria-hidden="true">✦</span><span data-favorites-all-label>Tous mes favoris</span><b data-count>0</b></button>
-      <div class="favorites-collections-heading"><h2 id="favorites-collections-heading">Mes collections</h2><span>01</span></div>
-      <div id="question-lists-manager" class="question-lists-manager"></div>
-      <form id="question-list-create-form" class="question-list-create-form">
-        <label class="sr-only" for="question-list-create-name">Nom de la collection</label>
-        <input id="question-list-create-name" type="text" maxlength="60" placeholder="Nom de la collection…" autocomplete="off">
-        <button class="favorites-create-button" type="submit" id="question-list-create-submit"><span aria-hidden="true">＋</span><span>Créer une collection</span></button>
-      </form>
-    </aside>
-    <div class="question-lists-main">
-      <div class="favorites-toolbar">
-        <label class="favorites-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="favorites-search" type="search" placeholder="Rechercher dans mes favoris…" autocomplete="off"></label>
-        <label class="favorites-filter"><span class="sr-only">Matière</span><select id="favorites-subject-filter"><option value="">Toutes les matières</option><option value="grammar-n2">文法N2</option><option value="grammar-n3">文法N3</option><option value="vocabulary">語彙</option><option value="kanji">漢字</option><option value="theme-betsu">テーマ別</option></select></label>
-        <label class="favorites-sort"><span class="sr-only">Tri</span><select id="favorites-sort"><option value="recent">Plus récents</option><option value="old">Plus anciens</option></select></label>
-      </div>
-      <div id="question-list-active-header" class="question-list-active-header"></div>
-      <div id="question-list-entries" class="question-list-entries" aria-live="polite"></div>
-    </div>
-  </div>
-  <div class="sticky-actions"><button id="question-lists-back" class="secondary-btn" type="button">← Retour à l’accueil</button></div>
-</section>
+<header class="favorites-header"><div class="favorites-heading-copy"><h1 id="question-lists-title">Mes favoris</h1><p id="question-lists-intro">Retrouve rapidement les questions que tu as enregistrées.</p></div><div class="favorites-total" aria-live="polite"><strong id="favorites-total">0</strong><span id="favorites-total-label">favoris</span></div></header>
+<div class="favorites-main-actions"><label class="favorites-search" for="favorites-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="favorites-search" type="search" placeholder="Rechercher…" autocomplete="off"></label>
+<label class="favorites-filter" for="favorites-subject-filter"><span class="sr-only">Matière</span><select id="favorites-subject-filter"><option value="">Toutes les matières</option><option value="grammar-n2">文法N2</option><option value="grammar-n3">文法N3</option><option value="vocabulary">語彙</option><option value="kanji">漢字</option><option value="theme-betsu">テーマ別</option></select></label><button id="favorites-review-btn" class="favorites-review-btn" type="button" disabled>Réviser mes favoris</button></div>
+<details id="favorites-collections-panel" class="favorites-collections-panel"><summary><span id="favorites-collections-heading">Collections</span><span class="favorites-collections-count" id="favorites-collections-count">0</span></summary><div class="favorites-collections-content">
+<button id="question-list-all-favorites" class="favorites-all-button is-active" type="button"><span data-favorites-all-label>Tous mes favoris</span><b data-count>0</b></button><div id="question-lists-manager" class="question-lists-manager"></div>
+<form id="question-list-create-form" class="question-list-create-form"><label class="sr-only" for="question-list-create-name">Nom de la collection</label><input id="question-list-create-name" type="text" maxlength="60" placeholder="Nom de la collection…" autocomplete="off"><button type="submit" id="question-list-create-submit"><span aria-hidden="true">＋</span><span>Créer</span></button></form></div></details>
+<div id="question-list-active-header" class="question-list-active-header"></div><div id="question-list-entries" class="question-list-entries" aria-live="polite"></div>
+<div class="sticky-actions"><button id="question-lists-back" class="secondary-btn" type="button">← Retour à l’accueil</button></div></section>
 
 <section id="screen-profile" class="screen app-page">
   <div class="section-heading"><p class="eyebrow" data-onboarding="profileKicker">TON ESPACE</p><h1 id="profile-heading">Profil</h1><p class="muted" id="profile-intro">Personnalise ton personnage et consulte tes récompenses.</p></div>

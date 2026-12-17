@@ -3379,9 +3379,9 @@ test("favorites can be created, organized into collections and reviewed outside 
 
   await page.locator("#dashboard-question-lists-btn").click();
   await expect(page.locator("#screen-question-lists")).toHaveClass(/active/);
-  await expect(page.locator("#question-lists-workspace")).toBeVisible();
-  await expect(page.locator(".question-lists-sidebar")).toBeVisible();
-  await expect(page.locator(".question-lists-main")).toBeVisible();
+  await expect(page.locator("#favorites-collections-panel")).toBeVisible();
+  await expect(page.locator("#favorites-review-btn")).toBeEnabled();
+  await page.locator("#favorites-collections-panel summary").click();
   await page.locator('[data-question-list-select]') .filter({ hasText: "Grammaire difficile" }).click();
   await expect(page.locator("#question-list-active-header h2")).toHaveText("Grammaire difficile");
   await expect(page.locator(".favorites-question-card")).toContainText("雨が降っているので");
@@ -3389,9 +3389,11 @@ test("favorites can be created, organized into collections and reviewed outside 
   await expect(page.locator(".favorites-answer")).toContainText("持っていく");
   await expect(page.locator(".favorites-answer")).toContainText("Comme il pleut");
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator("#question-lists-workspace")).toBeVisible();
-  const listLayout = await page.locator("#question-lists-workspace").evaluate(node => getComputedStyle(node).gridTemplateColumns.split(" ").length);
-  expect(listLayout).toBe(1);
+  const fitsMobile = await page.locator("#screen-question-lists").evaluate(node => node.scrollWidth <= window.innerWidth);
+  expect(fitsMobile).toBe(true);
+  await page.locator("#favorites-review-btn").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+
 
 });
 
@@ -4200,9 +4202,9 @@ test("N3 chapter selection and personal question-list headings keep readable nig
     document.querySelector("#screen-question-lists").classList.add("active");
   });
   const listHeading = await page.locator("#question-lists-title").evaluate(el => getComputedStyle(el).color);
-  expect(listHeading).toBe("rgb(237, 243, 255)");
-  const listPanel = await page.locator("#question-lists-workspace").evaluate(el => getComputedStyle(el).color);
-  expect(listPanel).toBe("rgb(237, 243, 255)");
+  expect(listHeading).toBe("rgb(237, 241, 235)");
+  const listPanel = await page.locator("#favorites-collections-panel").evaluate(el => getComputedStyle(el).color);
+  expect(listPanel).toBe("rgb(237, 241, 235)");
 });
 
 

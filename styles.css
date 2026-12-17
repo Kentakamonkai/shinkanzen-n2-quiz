@@ -4356,8 +4356,9 @@ body[data-theme="night"] #screen-n3-world .n3-chapter-card.selected {
   background: linear-gradient(145deg,#263954,#1b2d46) !important;
   border-color: #d2ad65 !important;
 }
+/* Keep the legacy question-list night override off the redesigned favorites heading and copy. */
 body[data-theme="night"] #screen-question-lists :is(
-  .section-heading,h1,h2,h3,h4,p,.question-lists-sidebar,
+  .section-heading,.question-lists-sidebar,
   .question-lists-main,.question-lists-manager,.question-list-active-header,
   .question-list-entries,.question-list-create-form label
 ) { color: #edf3ff !important; }
