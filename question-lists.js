@@ -441,7 +441,7 @@
       const editCollections = event.target.closest("[data-question-list-edit-collections]");
       if (editCollections) {
         const question=store.getState().favorites.find(item=>item.key===editCollections.dataset.questionListEditCollections);
-        if(question){currentQuestions.favorite=question;activeSource="favorite";const modal=document.getElementById("question-list-modal");modal.hidden=false;modal.dataset.selectionInitialized="false";modal.querySelector("#question-list-modal-status").textContent="";modal.querySelector("#question-list-modal-new-name").value="";renderModal();}
+        if(question){currentQuestions.favorite=question;activeSource="favorite";const modal=document.getElementById("question-list-modal");modal.hidden=false;modal.style.display="grid";modal.dataset.selectionInitialized="false";modal.querySelector("#question-list-modal-status").textContent="";modal.querySelector("#question-list-modal-new-name").value="";renderModal();}
         return;
       }
       const select = event.target.closest("[data-question-list-select]");
