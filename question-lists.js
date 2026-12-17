@@ -165,7 +165,7 @@
   }
 
   function updateActionButtons(language) {
-    const text = copy[language] || copy.fr;
+    const text = labels();
     document.querySelectorAll(".question-list-add-btn").forEach(button => {
       button.textContent = "＋ " + text.add;
       button.title = text.addTitle;
@@ -226,7 +226,7 @@
 
   function renderPage() {
     const text=labels(),page=document.getElementById("screen-question-lists"); if(!page)return;
-    document.getElementById("question-lists-eyebrow").textContent="PERSONAL STUDY LIBRARY";
+    document.getElementById("question-lists-eyebrow").textContent=text.title.toLocaleUpperCase();
     document.getElementById("question-lists-title").textContent=text.title;
     document.getElementById("question-lists-intro").textContent=text.intro;
     document.getElementById("question-list-create-name").placeholder=text.createPlaceholder;
