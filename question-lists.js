@@ -57,13 +57,13 @@
     try { if (!store.getItem(storageKey) || JSON.parse(store.getItem(storageKey)).version !== 2) persist(); } catch (error) { try { persist(); } catch (_) {} }
     function findCollection(id) { return state.collections.find(item => item.id === id); }
     function createList(name) {
-      const label = String(name || "").trim().replace(/\\s+/g," ").slice(0,60);
+      const label = String(name || "").trim().replace(/\s+/g," ").slice(0,60);
       if (!label || state.collections.some(item => item.name.toLocaleLowerCase() === label.toLocaleLowerCase())) return null;
       const id = "collection-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8);
       state.collections.push({ id, name:label, questionKeys:[] }); persist(); return id;
     }
     function renameList(id,name) {
-      const item=findCollection(id), label=String(name||"").trim().replace(/\\s+/g," ").slice(0,60);
+      const item=findCollection(id), label=String(name||"").trim().replace(/\s+/g," ").slice(0,60);
       if (!item || !label || state.collections.some(x=>x.id!==id && x.name.toLocaleLowerCase()===label.toLocaleLowerCase())) return false;
       item.name=label; persist(); return true;
     }
