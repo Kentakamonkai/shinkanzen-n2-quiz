@@ -1,0 +1,45 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.join(__dirname, "..");
+const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const js = fs.readFileSync(path.join(root, "dashboard-home-layout.js"), "utf8");
+const css = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
+
+test("player shortcut hints are attached to the three intended dashboard actions", () => {
+  for (const id of ["dashboard-progress-btn", "dashboard-sessions-btn", "dashboard-mistakes-btn"]) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+    assert.match(js, new RegExp("'" + id + "'"));
+  }
+  assert.match(js, /player-shortcut-hint/);
+  assert.match(js, /setTimeout\(\(\) => \{[\s\S]*?1000\)/);
+});
+
+test("shortcut captions are localized for every supported app language", () => {
+  const expected = {
+    fr: ["Stats", "Sessions", "Erreurs"],
+    en: ["Stats", "Sessions", "Mistakes"],
+    vi: ["Thống kê", "Phiên học", "Lỗi"],
+    "zh-CN": ["统计", "学习记录", "错题"],
+    "zh-TW": ["統計", "學習紀錄", "錯題"],
+    ko: ["통계", "학습 기록", "오답"],
+    es: ["Estadísticas", "Sesiones", "Errores"],
+    it: ["Statistiche", "Sessioni", "Errori"],
+    ne: ["तथ्याङ्क", "सत्रहरू", "गल्तीहरू"],
+    my: ["စာရင်းအင်း", "လေ့လာမှုများ", "အမှားများ"],
+    be: ["Статыстыка", "Сесіі", "Памылкі"]
+  };
+  for (const [language, labels] of Object.entries(expected)) {
+    assert.match(js, new RegExp("'" + language + "': \\["), language + " locale exists");
+    for (const label of labels) assert.ok(js.includes(label), language + " includes " + label);
+  }
+});
+
+test("caption space is reserved to prevent layout shift and only shown on dashboard entry", () => {
+  assert.match(css, /player-shortcut-hint[\s\S]*?min-height:11px/);
+  assert.match(css, /show-player-shortcut-hints \.player-shortcut-hint/);
+  assert.match(js, /dashboard\.classList\.contains\('active'\)/);
+  assert.match(js, /attributeFilter: \['class'\]/);
+});
