@@ -2688,6 +2688,7 @@ $("dashboard-start").addEventListener("click",()=>{
   if(window.N2Study)window.N2Study.open();else screen("subject");
 });
 $("dashboard-training").addEventListener("click",()=>screen("training"));
+$("dashboard-question-lists-btn")?.addEventListener("click",()=>screen("question-lists"));
 $("daily-mission-start").addEventListener("click",()=>screen("training"));
 document.querySelectorAll("#mobile-nav button").forEach(button=>button.addEventListener("click",()=>screen(button.dataset.screen)));
 $("mistakes-back").addEventListener("click",()=>screen("dashboard"));
