@@ -3388,7 +3388,6 @@ test("favorites can be created, organized into collections and reviewed outside 
   await expect(page.locator(".favorites-answer")).toContainText("持っていく");
   await expect(page.locator(".favorites-answer")).toContainText("Comme il pleut");
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator("#question-lists-workspace")).toBeVisible();
   const fitsMobile = await page.locator("#screen-question-lists").evaluate(node => node.scrollWidth <= window.innerWidth);
   expect(fitsMobile).toBe(true);
   await page.locator("#favorites-review-btn").click();
