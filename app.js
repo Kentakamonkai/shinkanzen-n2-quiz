@@ -3053,7 +3053,7 @@ function appCopy(key,values={}){
  return String(template).replace(/\{(\w+)\}/g,(_,name)=>String(values[name]??""));
 }
 $("report-question-btn")?.addEventListener("click",reportCurrentQuestion);
-$("question-repeat-link")?.addEventListener("click",()=>$("question-repeat-actions")?.classList.toggle("hidden"));
+$("question-repeat-link")?.addEventListener("click",()=>{const actions=$("question-repeat-actions"),link=$("question-repeat-link");if(!actions||!link)return;const expanded=actions.classList.toggle("hidden")===false;link.setAttribute("aria-expanded",String(expanded));});
 $("question-repeat-never")?.addEventListener("click",()=>{renderRepeatQuestionCopy();$("repeat-question-reason")?.classList.remove("hidden");$("repeat-question-reason")?.setAttribute("aria-hidden","false");});
 $("repeat-question-cancel")?.addEventListener("click",closeRepeatQuestionReason);
 document.querySelectorAll("[data-repeat-reason]").forEach(button=>button.addEventListener("click",()=>handleNeverShowQuestion(button.dataset.repeatReason)));
