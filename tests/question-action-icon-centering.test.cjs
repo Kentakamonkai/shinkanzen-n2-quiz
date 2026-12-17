@@ -17,7 +17,7 @@ test("question action icons are absolutely centered in their button hit areas", 
 test("question action icon CSS is cache-busted for the centering fix", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const worker = fs.readFileSync(path.join(__dirname, "..", "service-worker.js"), "utf8");
-  assert.match(html, /styles\.css\?v=20261217-tests-art-progress1/);
-  assert.match(html, /app-version" content="20261217-tests-art-progress1"/);
-  assert.match(worker, /akamonkai-study-pwa-v93/);
+  assert.match(html, /styles\.css\?v=20261217-never-shown1/);
+  assert.match(html, /app-version" content="20261217-never-shown1"/);
+  assert.match(worker, /akamonkai-study-pwa-v94/);
 });
