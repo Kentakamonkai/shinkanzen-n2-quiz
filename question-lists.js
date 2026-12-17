@@ -3,112 +3,100 @@
 
   const STORAGE_KEY = "shinkanzen-personal-question-lists-v1";
 
-  function clone(value) {
-    return JSON.parse(JSON.stringify(value));
-  }
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
 
   function createQuestionListStore(storage, key) {
     const store = storage;
     const storageKey = key || STORAGE_KEY;
-    let state;
-
-    function persist() {
-      store.setItem(storageKey, JSON.stringify(state));
-    }
-
+    const normalizeQuestion = question => ({
+      key: String(question.key || "").slice(0, 300),
+      subject: String(question.subject || "grammar-n2").slice(0, 80),
+      prompt: String(question.prompt || ""),
+      choices: Array.isArray(question.choices) ? question.choices.map(String) : [],
+      correctAnswer: String(question.correctAnswer || ""),
+      translation: String(question.translation || ""),
+      explanation: String(question.explanation || ""),
+      savedAt: question.savedAt || new Date().toISOString()
+    });
+    function persist() { store.setItem(storageKey, JSON.stringify(state)); }
     function read() {
       try {
         const raw = store.getItem(storageKey);
-        if (!raw) {
+        if (!raw) return { version: 2, favorites: [], collections: [] };
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.favorites) && Array.isArray(parsed.collections)) {
+          const favorites = parsed.favorites.filter(q => q && typeof q.key === "string").map(normalizeQuestion);
+          const keys = new Set(favorites.map(q => q.key));
           return {
-            version: 1,
-            lists: [{ id: "list-default", name: "À revoir", questions: [] }]
+            version: 2,
+            favorites,
+            collections: parsed.collections.filter(x => x && typeof x.id === "string" && typeof x.name === "string")
+              .map(x => ({ id:x.id, name:x.name.slice(0,60), questionKeys:Array.isArray(x.questionKeys) ? [...new Set(x.questionKeys.filter(k => keys.has(k)))] : [] }))
           };
         }
-        const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.lists)) throw new Error("Invalid question-list data");
-        return {
-          version: 1,
-          lists: parsed.lists.filter(list => list && typeof list.id === "string" && typeof list.name === "string")
-            .map(list => ({ id: list.id, name: list.name.slice(0, 60), questions: Array.isArray(list.questions) ? list.questions : [] }))
-        };
+        if (!parsed || !Array.isArray(parsed.lists)) throw new Error("Invalid legacy favorites data");
+        const byKey = new Map();
+        parsed.lists.forEach(list => (Array.isArray(list.questions) ? list.questions : []).forEach(question => {
+          if (question && question.key && !byKey.has(question.key)) byKey.set(question.key, normalizeQuestion(question));
+        }));
+        const favorites = [...byKey.values()];
+        const keys = new Set(favorites.map(q => q.key));
+        const collections = parsed.lists
+          .filter(list => list && typeof list.id === "string" && typeof list.name === "string" && !(list.id === "list-default" && list.name === "À revoir"))
+          .map(list => ({
+            id:list.id,
+            name:list.name.slice(0,60),
+            questionKeys:[...new Set((Array.isArray(list.questions) ? list.questions : []).map(q => q && q.key).filter(k => keys.has(k)))]
+          }));
+        return { version:2, favorites, collections };
       } catch (error) {
-        return { version: 1, lists: [{ id: "list-default", name: "À revoir", questions: [] }] };
+        return { version:2, favorites:[], collections:[] };
       }
     }
-
-    state = read();
-    try {
-      if (!store.getItem(storageKey)) persist();
-    } catch (error) {}
-
-    function findList(id) {
-      return state.lists.find(list => list.id === id);
-    }
-
+    let state = read();
+    try { if (!store.getItem(storageKey) || JSON.parse(store.getItem(storageKey)).version !== 2) persist(); } catch (error) { try { persist(); } catch (_) {} }
+    function findCollection(id) { return state.collections.find(item => item.id === id); }
     function createList(name) {
-      const label = String(name || "").trim().replace(/\s+/g, " ").slice(0, 60);
-      if (!label || state.lists.some(list => list.name.toLocaleLowerCase() === label.toLocaleLowerCase())) return null;
-      const id = "list-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
-      state.lists.push({ id, name: label, questions: [] });
-      persist();
-      return id;
+      const label = String(name || "").trim().replace(/\\s+/g," ").slice(0,60);
+      if (!label || state.collections.some(item => item.name.toLocaleLowerCase() === label.toLocaleLowerCase())) return null;
+      const id = "collection-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8);
+      state.collections.push({ id, name:label, questionKeys:[] }); persist(); return id;
     }
-
-    function renameList(id, name) {
-      const list = findList(id);
-      const label = String(name || "").trim().replace(/\s+/g, " ").slice(0, 60);
-      if (!list || !label || state.lists.some(item => item.id !== id && item.name.toLocaleLowerCase() === label.toLocaleLowerCase())) return false;
-      list.name = label;
-      persist();
-      return true;
+    function renameList(id,name) {
+      const item=findCollection(id), label=String(name||"").trim().replace(/\\s+/g," ").slice(0,60);
+      if (!item || !label || state.collections.some(x=>x.id!==id && x.name.toLocaleLowerCase()===label.toLocaleLowerCase())) return false;
+      item.name=label; persist(); return true;
     }
-
     function deleteList(id) {
-      const before = state.lists.length;
-      state.lists = state.lists.filter(list => list.id !== id);
-      if (state.lists.length === before) return false;
-      persist();
-      return true;
+      const before=state.collections.length; state.collections=state.collections.filter(x=>x.id!==id);
+      if(state.collections.length===before)return false; persist(); return true;
     }
-
-    function addQuestion(listId, question) {
-      const list = findList(listId);
-      if (!list || !question || !String(question.key || "").trim()) return false;
-      if (list.questions.some(item => item.key === question.key)) return false;
-      const safeQuestion = {
-        key: String(question.key).slice(0, 300),
-        subject: String(question.subject || "grammar-n2").slice(0, 80),
-        prompt: String(question.prompt || ""),
-        choices: Array.isArray(question.choices) ? question.choices.map(choice => String(choice)) : [],
-        correctAnswer: String(question.correctAnswer || ""),
-        translation: String(question.translation || ""),
-        explanation: String(question.explanation || ""),
-        savedAt: new Date().toISOString()
-      };
-      list.questions.push(safeQuestion);
-      persist();
-      return true;
+    function addFavorite(question) {
+      if(!question || !String(question.key||"").trim() || state.favorites.some(q=>q.key===question.key))return false;
+      state.favorites.push(normalizeQuestion(question)); persist(); return true;
     }
-
-    function removeQuestion(listId, questionKey) {
-      const list = findList(listId);
-      if (!list) return false;
-      const before = list.questions.length;
-      list.questions = list.questions.filter(item => item.key !== questionKey);
-      if (before === list.questions.length) return false;
-      persist();
-      return true;
+    function removeFavorite(key) {
+      const before=state.favorites.length; state.favorites=state.favorites.filter(q=>q.key!==key);
+      if(before===state.favorites.length)return false;
+      state.collections.forEach(collection=>{collection.questionKeys=collection.questionKeys.filter(k=>k!==key);});
+      persist(); return true;
     }
-
-    return {
-      getState: () => clone(state),
-      createList,
-      renameList,
-      deleteList,
-      addQuestion,
-      removeQuestion
-    };
+    function addToCollection(id,key) {
+      const collection=findCollection(id);
+      if(!collection || !state.favorites.some(q=>q.key===key) || collection.questionKeys.includes(key))return false;
+      collection.questionKeys.push(key); persist(); return true;
+    }
+    function removeFromCollection(id,key) {
+      const collection=findCollection(id); if(!collection)return false;
+      const before=collection.questionKeys.length; collection.questionKeys=collection.questionKeys.filter(k=>k!==key);
+      if(before===collection.questionKeys.length)return false; persist(); return true;
+    }
+    function addQuestion(id,question) {
+      const added=addFavorite(question);
+      return addToCollection(id,question && question.key) || added;
+    }
+    function removeQuestion(id,key) { return removeFromCollection(id,key); }
+    return { getState:()=>clone(state), createList, renameList, deleteList, addQuestion, removeQuestion, addFavorite, removeFavorite, addToCollection, removeFromCollection, isFavorite:key=>state.favorites.some(q=>q.key===key) };
   }
 
   if (typeof module === "object" && module.exports) {
