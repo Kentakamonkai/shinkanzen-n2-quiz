@@ -104,6 +104,7 @@
       currentLanguage = event.target.value || currentLanguage;
       updateProfileLabels();
       updateRevisionCaptions();
+      updatePlayerShortcutCaptions();
     });
   });
   // Keep these captions synchronized when the app language is changed from settings.
@@ -115,6 +116,7 @@
         currentLanguage = code;
         updateProfileLabels();
         updateRevisionCaptions();
+        updatePlayerShortcutCaptions();
       }
       return result;
     };
