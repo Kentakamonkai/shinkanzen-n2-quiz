@@ -16,6 +16,7 @@
       correctAnswer: String(question.correctAnswer || ""),
       translation: String(question.translation || ""),
       explanation: String(question.explanation || ""),
+      sourceData: question.sourceData && typeof question.sourceData === "object" ? clone(question.sourceData) : null,
       savedAt: question.savedAt || new Date().toISOString()
     });
     function persist() { store.setItem(storageKey, JSON.stringify(state)); }
@@ -145,8 +146,9 @@
     my:{nav:"Kegemaran saya",title:"Soalan kegemaran saya",intro:"Cari semula soalan yang disimpan dan susunkannya dalam koleksi.",createPlaceholder:"Nama koleksi…",create:"Cipta koleksi",add:"Tambah ke kegemaran",modalTitle:"Simpan ke kegemaran",modalIntro:"Soalan ini akan disimpan dalam kegemaran. Anda juga boleh menyusunnya dalam satu atau beberapa koleksi.",save:"Simpan kegemaran",all:"Semua kegemaran",collections:"Koleksi saya",search:"Cari dalam kegemaran…",subject:"Semua subjek",sortRecent:"Terbaharu",sortOld:"Terlama",empty:"Belum ada kegemaran. Simpan soalan daripada kuiz.",emptyCollection:"Koleksi ini belum mempunyai soalan.",manage:"Urus koleksi",collection:"Koleksi",recent:"Ditambah",editCollections:"Susun",remove:"Buang daripada kegemaran",deleteConfirm:"Padam koleksi ini? Soalan akan kekal dalam kegemaran.",emptySearch:"Tiada hasil. Cuba carian lain atau tetapkan semula penapis.",reset:"Tetapkan semula",noCollections:"Belum ada koleksi. Cipta satu untuk menyusun kegemaran."},
     be:{nav:"Абранае",title:"Маё абранае",intro:"Знаходзь захаваныя пытанні і ўпарадкоўвай іх у калекцыі.",createPlaceholder:"Назва калекцыі…",create:"Стварыць калекцыю",add:"Дадаць у абранае",modalTitle:"Захаваць у абранае",modalIntro:"Пытанне будзе захавана ў абраным. Таксама можна дадаць яго ў адну або некалькі калекцый.",save:"Захаваць",all:"Усё абранае",collections:"Мае калекцыі",search:"Пошук у абраным…",subject:"Усе прадметы",sortRecent:"Спачатку новыя",sortOld:"Спачатку старыя",empty:"Пакуль няма абранага. Захавай пытанне з тэсту.",emptyCollection:"У гэтай калекцыі пакуль няма пытанняў.",manage:"Кіраванне калекцыямі",collection:"Калекцыя",recent:"Дададзена",editCollections:"Упарадкаваць",remove:"Выдаліць з абранага",deleteConfirm:"Выдаліць калекцыю? Пытанні застануцца ў абраным.",emptySearch:"Нічога не знойдзена. Змяні пошук або скінь фільтры.",reset:"Скінуць",noCollections:"Пакуль няма калекцый. Ствары калекцыю для арганізацыі абранага."}
   };
+  const subjectLabelCopy = {fr:"Matière",en:"Subject",vi:"Môn học","zh-CN":"科目","zh-TW":"科目",ko:"과목",es:"Materia",it:"Materia",ne:"विषय",my:"Subjek",be:"Прадмет"};
   const removeCollectionCopy = {fr:"Retirer de la collection",en:"Remove from collection",vi:"Xóa khỏi bộ sưu tập","zh-CN":"从收藏夹移除","zh-TW":"從收藏夾移除",ko:"컬렉션에서 제거",es:"Quitar de la colección",it:"Rimuovi dalla raccolta",ne:"सङ्ग्रहबाट हटाउनुहोस्",my:"Buang daripada koleksi",be:"Выдаліць з калекцыі"};
-  const labels = () => ({ ...(copy[currentLanguage()] || copy.fr), ...(uiCopy[currentLanguage()] || uiCopy.en), removeFromCollection:removeCollectionCopy[currentLanguage()] || removeCollectionCopy.en });
+  const labels = () => ({ ...(copy[currentLanguage()] || copy.fr), ...(uiCopy[currentLanguage()] || uiCopy.en), subjectLabel:subjectLabelCopy[currentLanguage()] || subjectLabelCopy.en, removeFromCollection:removeCollectionCopy[currentLanguage()] || removeCollectionCopy.en });
   const pageLabels = () => pageCopy[currentLanguage()] || pageCopy.fr;
   const escapeHtml = value => String(value == null ? "" : value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
   const store = createQuestionListStore(window.localStorage, STORAGE_KEY);
@@ -190,6 +192,16 @@
 
   function setCurrent(source, question) {
     if (!source || !question) return;
+    const sourceData = {};
+    [
+      "schemaVersion", "translations", "kind", "translation", "promptTranslations",
+      "sentenceTranslations", "explanations", "grammar", "id", "explanation",
+      "hint", "rule", "meaning", "category", "word", "kanji", "term", "step",
+      "translationIndex"
+    ].forEach(key => {
+      if (question[key] !== undefined) sourceData[key] = question[key];
+    });
+    sourceData._sourceSubject = String(question._sourceSubject || question.subject || "");
     currentQuestions[source] = {
       key: String(question.key || ""),
       subject: String(question.subject || ""),
@@ -197,7 +209,8 @@
       choices: Array.isArray(question.choices) ? question.choices.map(value => String(value)) : [],
       correctAnswer: String(question.correctAnswer || ""),
       translation: String(question.translation || ""),
-      explanation: String(question.explanation || "")
+      explanation: String(question.explanation || ""),
+      sourceData
     };
   }
 
@@ -225,6 +238,7 @@
     activeSource = source;
     const modal = document.getElementById("question-list-modal");
     modal.hidden = false;
+    modal.style.display = "grid";
     modal.dataset.selectionInitialized = "false";
     modal.querySelector("#question-list-modal-status").textContent = "";
     modal.querySelector("#question-list-modal-new-name").value = "";
@@ -234,7 +248,10 @@
 
   function closeModal() {
     const modal = document.getElementById("question-list-modal");
-    if (modal) modal.hidden = true;
+    if (modal) {
+      modal.hidden = true;
+      modal.style.display = "none";
+    }
   }
 
   const reviewCopy = {"fr":{"reviewAll":"Réviser mes favoris","reviewCollection":"Réviser cette collection","reviewSession":"Révision des favoris","count":"favoris","intro":"Retrouve rapidement les questions que tu as enregistrées."},"en":{"reviewAll":"Review my favorites","reviewCollection":"Review this collection","reviewSession":"Favorites review","count":"favorites","intro":"Quickly find the questions you have saved."},"vi":{"reviewAll":"Ôn tập yêu thích","reviewCollection":"Ôn tập bộ sưu tập","reviewSession":"Ôn tập câu hỏi yêu thích","count":"mục yêu thích","intro":"Nhanh chóng tìm lại những câu hỏi bạn đã lưu."},"zh-CN":{"reviewAll":"复习我的收藏","reviewCollection":"复习此收藏夹","reviewSession":"收藏题目复习","count":"个收藏","intro":"快速找回你保存的题目。"},"zh-TW":{"reviewAll":"複習我的收藏","reviewCollection":"複習此收藏夾","reviewSession":"收藏題目複習","count":"個收藏","intro":"快速找回你儲存的題目。"},"ko":{"reviewAll":"즐겨찾기 복습","reviewCollection":"이 컬렉션 복습","reviewSession":"즐겨찾기 복습","count":"개 즐겨찾기","intro":"저장한 문제를 빠르게 다시 찾아보세요."},"es":{"reviewAll":"Repasar mis favoritos","reviewCollection":"Repasar esta colección","reviewSession":"Repaso de favoritos","count":"favoritos","intro":"Encuentra rápidamente las preguntas que has guardado."},"it":{"reviewAll":"Ripassa i preferiti","reviewCollection":"Ripassa questa raccolta","reviewSession":"Ripasso dei preferiti","count":"preferiti","intro":"Ritrova rapidamente le domande che hai salvato."},"ne":{"reviewAll":"मनपर्ने दोहोर्‍याउनुहोस्","reviewCollection":"यो सङ्ग्रह दोहोर्‍याउनुहोस्","reviewSession":"मनपर्ने प्रश्नको अभ्यास","count":"मनपर्ने","intro":"तपाईंले सुरक्षित गरेका प्रश्नहरू छिट्टै फेला पार्नुहोस्।"},"my":{"reviewAll":"Kaji semula kegemaran","reviewCollection":"Kaji semula koleksi ini","reviewSession":"Ulang kaji kegemaran","count":"kegemaran","intro":"Cari semula soalan yang telah anda simpan dengan cepat."},"be":{"reviewAll":"Паўтарыць абранае","reviewCollection":"Паўтарыць гэтую калекцыю","reviewSession":"Паўтор абраных пытанняў","count":"абранае","intro":"Хутка знаходзь захаваныя пытанні."}};
@@ -265,6 +282,8 @@
     document.getElementById("favorites-collections-count").textContent = String(collections.length);
     document.getElementById("favorites-search").placeholder = text.search;
     document.querySelector("#favorites-subject-filter option[value='']").textContent = text.subject;
+    const subjectLabel = document.getElementById("favorites-subject-filter-label");
+    if (subjectLabel) subjectLabel.textContent = text.subjectLabel;
     const allButton = document.getElementById("question-list-all-favorites");
     allButton.classList.toggle("is-active", !activeListId);
     allButton.querySelector("[data-count]").textContent = String(favorites.length);
@@ -297,7 +316,14 @@
     else entries.innerHTML = visible.map(question => {
       const open = revealed.has("favorites|" + question.key);
       const choices = question.choices?.length ? '<ol class="favorites-question-choices">' + question.choices.map(choice => '<li>' + escapeHtml(choice) + '</li>').join("") + '</ol>' : "";
-      const answer = open ? '<div class="favorites-answer"><strong>' + escapeHtml(text.answer) + ' : ' + escapeHtml(question.correctAnswer || "—") + '</strong>' + (question.translation ? '<p><b>' + escapeHtml(text.translation) + ' :</b> ' + escapeHtml(question.translation) + '</p>' : "") + (question.explanation ? '<p><b>' + escapeHtml(text.explanation) + ' :</b> ' + escapeHtml(question.explanation) + '</p>' : "") + '</div>' : "";
+      const sourceData = question.sourceData && typeof question.sourceData === "object" ? question.sourceData : null;
+      const translationText = sourceData && typeof localizedTranslation === "function"
+        ? localizedTranslation(sourceData, sourceData.translationIndex)
+        : question.translation;
+      const explanationText = sourceData && typeof questionExplanation === "function"
+        ? questionExplanation(sourceData)
+        : question.explanation;
+      const answer = open ? '<div class="favorites-answer"><strong>' + escapeHtml(text.answer) + ' : ' + escapeHtml(question.correctAnswer || "—") + '</strong>' + (translationText ? '<p><b>' + escapeHtml(text.translation) + ' :</b> ' + escapeHtml(translationText) + '</p>' : "") + (explanationText ? '<p><b>' + escapeHtml(text.explanation) + ' :</b> ' + escapeHtml(explanationText) + '</p>' : "") + '</div>' : "";
       const tags = collections.filter(collection => collection.questionKeys.includes(question.key)).map(collection => '<span class="favorites-collection-tag">' + escapeHtml(collection.name) + '</span>').join("");
       return '<article class="favorites-question-card"><div class="favorites-question-top"><span class="favorites-subject-tag">' + escapeHtml(subjectName(question.subject)) + '</span></div><h3>' + escapeHtml(question.prompt || "—") + '</h3>' + choices + answer + '<div class="favorites-question-bottom"><div class="favorites-question-tags">' + tags + '</div><div class="favorites-question-actions"><button type="button" data-question-list-reveal="' + escapeHtml(question.key) + '">' + escapeHtml(open ? text.hide : text.reveal) + '</button><button type="button" data-question-list-edit-collections="' + escapeHtml(question.key) + '">' + escapeHtml(text.editCollections) + '</button><button type="button" class="is-danger" data-question-list-remove="' + escapeHtml(question.key) + '">' + escapeHtml(activeListId ? text.removeFromCollection : text.remove) + '</button></div></div></article>';
     }).join("");
@@ -381,9 +407,9 @@
         } else {
           selected.forEach(id => store.addToCollection(id, question.key));
         }
+        closeModal();
         modal.querySelector("#question-list-modal-status").textContent = text.saved;
         renderPage();
-        window.setTimeout(closeModal, 650);
       }
     });
 
@@ -415,7 +441,7 @@
       const editCollections = event.target.closest("[data-question-list-edit-collections]");
       if (editCollections) {
         const question=store.getState().favorites.find(item=>item.key===editCollections.dataset.questionListEditCollections);
-        if(question){currentQuestions.favorite=question;activeSource="favorite";const modal=document.getElementById("question-list-modal");modal.hidden=false;modal.dataset.selectionInitialized="false";modal.querySelector("#question-list-modal-status").textContent="";modal.querySelector("#question-list-modal-new-name").value="";renderModal();}
+        if(question){currentQuestions.favorite=question;activeSource="favorite";const modal=document.getElementById("question-list-modal");modal.hidden=false;modal.style.display="grid";modal.dataset.selectionInitialized="false";modal.querySelector("#question-list-modal-status").textContent="";modal.querySelector("#question-list-modal-new-name").value="";renderModal();}
         return;
       }
       const select = event.target.closest("[data-question-list-select]");
