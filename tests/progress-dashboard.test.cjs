@@ -57,3 +57,11 @@ test("returns zero streaks when no answer events exist",()=>{
  const {calculateStreaks}=require("../scripts/progress-dashboard-utils.js");
  assert.deepEqual(calculateStreaks([]),{current:0,best:0});
 });
+
+
+test("keeps the five-axis radar area visible when some subjects have no activity",()=>{
+ const {radarValues}=require("../scripts/progress-dashboard-utils.js");
+ const s=summarize([row("grammar-n2",10,8),row("kanji",5,3)]);
+ assert.deepEqual(radarValues(s),[0.8,0,0,0,0.6]);
+ assert.equal(s.bySubject.vocabulary.accuracy,null);
+});
