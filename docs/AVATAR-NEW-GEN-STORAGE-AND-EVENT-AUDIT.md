@@ -232,3 +232,35 @@ Les erreurs récurrentes doivent continuer à utiliser la source de données off
 - [ ] Tests navigateur du sélecteur, du profil, du dashboard et du compagnon actuel.
 
 La migration fonctionnelle et la suppression des anciens avatars restent bloquées tant que les vérifications ci-dessus ne sont pas closes.
+
+
+## 7. Contrat Supabase : limite de preuve
+
+Le code client appelle la RPC `set_player_profile` avec un identifiant d'avatar et une version de catalogue. Cependant, la recherche dans les migrations SQL versionnées du dépôt ne trouve aucune définition de cette RPC ni de colonnes `avatar_id` / `avatar_catalog_version`.
+
+La migration `20261129000300_admin_player_nicknames.sql` crée `public.player_profiles` avec uniquement les champs `user_id`, `nickname` et `updated_at`, et définit une RPC `set_player_nickname(text)`. Cela ne prouve pas que le schéma déployé actuel soit identique : une RPC `set_player_profile` peut avoir été créée hors des migrations présentes dans le dépôt.
+
+**Conclusion : le contrat distant réel n'est pas confirmable à partir du dépôt versionné.** Avant de modifier la synchronisation, il faudra inspecter le schéma Supabase réellement déployé (RPC, paramètres, tables, types, RLS et fonctions de lecture). Ne pas envoyer un identifiant texte au champ actuellement numérique sans preuve de compatibilité.
+
+## 8. Couverture de tests existante
+
+Le dépôt contient deux tests spécifiques au compagnon :
+
+- `tests/study-companion-visibility.test.cjs` : couvre le comportement de visibilité du compagnon actuel ;
+- `tests/study-companion-language.test.cjs` : couvre la disponibilité / sélection des textes dans les langues actuelles.
+
+Aucun test `avatar-assets.test.cjs` n'est présent sur `main`. Les tests existants ne valident donc pas un catalogue New Gen, l'intégrité des chemins PNG, les expressions par personnage, la migration du profil, la préservation des champs du joueur ou les réactions aux événements métier.
+
+La nouvelle couverture devra au minimum ajouter :
+- validation du manifeste (identifiants uniques, chemins présents, fallback existant) ;
+- test du rendu d'un portrait et de chaque expression déclarée ;
+- test migration idempotente et snapshot complet du profil ;
+- test de changement de personnage sans perte de progression ;
+- test de langue active au moment de chaque dialogue ;
+- test des événements `answer:correct`, `answer:incorrect` et `session:completed` sans doublon ;
+- test du cooldown et des priorités ;
+- test de visibilité globale et de non-recouvrement mobile.
+
+## 9. État de clôture de l'audit
+
+La phase 0 est maintenant beaucoup mieux documentée sur le stockage local et les événements métier, mais elle n'est pas clôturée : l'inspection visuelle des assets et l'inspection du schéma Supabase réellement déployé restent deux prérequis bloquants. La phase de développement du catalogue ne doit pas prétendre connaître les émotions tant que l'inventaire visuel n'est pas validé.
