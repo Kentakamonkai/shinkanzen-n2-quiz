@@ -6,7 +6,7 @@ Complément à : `docs/AVATAR-NEW-GEN-AUDIT-AND-ARCHITECTURE.md`
 
 ## 1. Inventaire des ressources présentes sur `main`
 
-L'énumération du dossier `assets/Avatars New Gen/` via l'API Contents de GitHub retourne 46 entrées au total : 45 PNG et le fichier `AVATAR-ASSET-INVENTORY.md`.
+L'énumération du dossier `assets/Avatars New Gen/` via l'API Contents de GitHub retourne 47 entrées au total : 46 PNG et le fichier `AVATAR-ASSET-INVENTORY.md`.
 
 ### 1.1 Fichiers explicitement nommés comme planches d'expressions
 
@@ -72,13 +72,15 @@ Le nom des fichiers suggère des portraits ou personnages unitaires, mais cela n
 
 ### 1.3 Limite de vérification visuelle
 
-L'API de contenu consultée permet de confirmer les noms, chemins et tailles de fichiers, mais ne fournit pas les pixels des PNG dans ce contexte d'audit. L'inspection visuelle de l'ensemble des 45 images, leurs dimensions, leur canal alpha, les cellules des planches et les correspondances entre expressions reste donc **non effectuée**.
+Les 46 PNG ont maintenant été inspectés visuellement. Le détail des 45 planches individuelles, de leurs 5 ou 6 poses, de la planche composite et des variantes est consigné dans `docs/AVATAR-NEW-GEN-VISUAL-INVENTORY.md`.
+
+La vérification visuelle confirme les personnages représentés et le nombre de poses, mais ne prouve pas que le fond gris texturé est transparent. Plusieurs fichiers ont un en-tête PNG RGBA ; les valeurs alpha des pixels du fond doivent encore être mesurées. Les dimensions et zones de découpe de chaque cellule doivent également être relevées avant la génération de dérivés.
 
 En conséquence :
-- aucun nombre final de personnages sélectionnables n'est déclaré ;
-- aucune émotion n'est associée à un personnage à ce stade ;
-- aucune planche n'est découpée automatiquement ;
-- aucune image ne doit être supprimée ou modifiée avant cette vérification.
+- le nombre final de personnages sélectionnables n'est pas encore déclaré, car plusieurs planches montrent des variantes d'une même famille ;
+- la taxonomie de base observable est de cinq expressions, avec une sixième pose de célébration sur les planches concernées ;
+- `ganbatte-expressions.png` est une planche composite de cinq personnages en pose positive, pas un personnage ni une série d'expressions ;
+- aucune planche n'est découpée automatiquement et aucun asset source n'est supprimé.
 
 ## 2. Stockage utilisateur : clé et structure confirmées
 
@@ -326,3 +328,17 @@ Restent bloquants avant la PR du manifeste :
 - attribution des identifiants stables aux seuls personnages validés ;
 - recherche complète des usages de l'avatar dans les autres scripts et feuilles de style ;
 - vérification du code d'administration existant avant toute extension de sa surface.
+
+
+## 12. Référence visuelle actualisée
+
+Le document `docs/AVATAR-NEW-GEN-VISUAL-INVENTORY.md` devient la référence visuelle principale. Il remplace les estimations antérieures fondées uniquement sur les noms de fichiers ou sur l'inventaire initial de 14 planches.
+
+Constats consolidés :
+- 46 PNG (79,06 Mio au total) ;
+- 45 planches individuelles de 5 ou 6 poses ;
+- 1 planche composite de cinq personnages en pose positive ;
+- 25 planches individuelles à six poses et 20 planches individuelles à cinq poses ;
+- cinq états communs : neutre, heureux, surpris, triste/inquiet, en colère/frustré ; une sixième pose de célébration sur 25 planches.
+
+Le nombre de personnages distincts reste à dédupliquer, notamment dans les familles dragon, renard, robot et astronaute. La vérification des valeurs alpha et des découpes reste requise.
