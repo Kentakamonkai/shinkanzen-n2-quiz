@@ -9,7 +9,7 @@ const updateManager = fs.readFileSync(path.join(__dirname, "..", "update-manager
 test("settings update card labels are localized in every supported language", () => {
   for (const language of ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"]) {
     const escaped = language.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    assert.match(updateManager, new RegExp("(?:^|\\n)\\s*" + escaped + ": \\{title:"));
+    assert.match(updateManager, new RegExp("(?:^|\\n)\\s*[\"\\\']?" + escaped + "[\"\\\']?: \\{title:"));
   }
   assert.match(html, /id="settings-update-title"/);
   assert.match(html, /id="settings-update-description"/);
