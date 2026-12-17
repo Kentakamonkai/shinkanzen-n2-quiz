@@ -126,7 +126,7 @@
   // Brief, localized captions teach the three icon-only player shortcuts on entry.
   const playerShortcutCaptions = {
     fr: ['Stats', 'Sessions', 'Erreurs'],
-    en: ['Stats', 'Sessions', 'Mistakes'],
+    en: ['Stats', 'Sessions', 'Errors'],
     vi: ['Thống kê', 'Phiên học', 'Lỗi'],
     'zh-CN': ['统计', '学习记录', '错题'],
     'zh-TW': ['統計', '學習紀錄', '錯題'],
