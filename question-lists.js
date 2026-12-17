@@ -196,8 +196,10 @@
     const text=labels(),state=store.getState(),question=currentQuestions[activeSource];
     const selected=new Set(Array.from(modal.querySelectorAll("[data-question-list-choice]:checked")).map(input=>input.value));
     const existing=question ? new Set(state.collections.filter(x=>x.questionKeys.includes(question.key)).map(x=>x.id)) : new Set();
+    const useExisting=modal.dataset.selectionInitialized!=="true";
+    modal.dataset.selectionInitialized="true";
     modal.querySelector("#question-list-modal-options").innerHTML=state.collections.length ? state.collections.map(collection=>{
-      const checked=selected.has(collection.id)||existing.has(collection.id);
+      const checked=selected.has(collection.id)||(useExisting&&existing.has(collection.id));
       return '<label class="question-list-modal-option"><input type="checkbox" data-question-list-choice value="'+escapeHtml(collection.id)+'"'+(checked?" checked":"")+'><span>'+escapeHtml(collection.name)+'</span><small>'+collection.questionKeys.length+'</small></label>';
     }).join("") : '<p class="favorites-modal-no-collections">'+escapeHtml(text.noCollections)+'</p>';
     modal.querySelector("#question-list-modal-title").textContent=text.modalTitle;
@@ -213,6 +215,7 @@
     activeSource = source;
     const modal = document.getElementById("question-list-modal");
     modal.hidden = false;
+    modal.dataset.selectionInitialized = "false";
     modal.querySelector("#question-list-modal-status").textContent = "";
     modal.querySelector("#question-list-modal-new-name").value = "";
     renderModal();
@@ -369,7 +372,7 @@
       const editCollections = event.target.closest("[data-question-list-edit-collections]");
       if (editCollections) {
         const question=store.getState().favorites.find(item=>item.key===editCollections.dataset.questionListEditCollections);
-        if(question){currentQuestions.favorite=question;activeSource="favorite";const modal=document.getElementById("question-list-modal");modal.hidden=false;modal.querySelector("#question-list-modal-status").textContent="";modal.querySelector("#question-list-modal-new-name").value="";renderModal();}
+        if(question){currentQuestions.favorite=question;activeSource="favorite";const modal=document.getElementById("question-list-modal");modal.hidden=false;modal.dataset.selectionInitialized="false";modal.querySelector("#question-list-modal-status").textContent="";modal.querySelector("#question-list-modal-new-name").value="";renderModal();}
         return;
       }
       const select = event.target.closest("[data-question-list-select]");
