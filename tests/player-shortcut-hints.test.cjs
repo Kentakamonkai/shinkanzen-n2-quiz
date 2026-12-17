@@ -14,7 +14,7 @@ test("player shortcut hints are attached to the three intended dashboard actions
     assert.match(js, new RegExp("'" + id + "'"));
   }
   assert.match(js, /player-shortcut-hint/);
-  assert.match(js, /setTimeout\(\(\) => \{[\s\S]*?1000\)/);
+  assert.doesNotMatch(js, /playerShortcutHintTimer|setTimeout/);
 });
 
 test("shortcut captions are localized for every supported app language", () => {
@@ -38,9 +38,10 @@ test("shortcut captions are localized for every supported app language", () => {
   }
 });
 
-test("caption space is reserved to prevent layout shift and only shown on dashboard entry", () => {
+test("localized shortcut captions remain visible permanently without layout shift", () => {
   assert.match(css, /player-shortcut-hint[\s\S]*?min-height:11px/);
-  assert.match(css, /show-player-shortcut-hints \.player-shortcut-hint/);
-  assert.match(js, /dashboard\.classList\.contains\('active'\)/);
-  assert.match(js, /attributeFilter: \['class'\]/);
+  assert.match(css, /opacity:1;[\s\S]*?visibility:visible/);
+  assert.doesNotMatch(css, /show-player-shortcut-hints/);
+  assert.doesNotMatch(js, /showPlayerShortcutCaptions|playerShortcutHintTimer|setTimeout/);
+  assert.match(js, /updatePlayerShortcutCaptions\(\)/);
 });
