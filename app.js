@@ -2673,6 +2673,7 @@ $("courses-back")?.addEventListener("click",()=>screen("dashboard"));
 $("tests-back")?.addEventListener("click",()=>screen("dashboard"));
 $("settings-open").addEventListener("click",openSettings);
 $("settings-back").addEventListener("click",returnFromSettings);
+ $("settings-back-language").addEventListener("click",returnFromSettings);
 $("dashboard-start").addEventListener("click",()=>{
   state.lang=localStorage.getItem(LANGUAGE_PREF_KEY)||state.lang||"fr";
   $("language-select").value=state.lang;
