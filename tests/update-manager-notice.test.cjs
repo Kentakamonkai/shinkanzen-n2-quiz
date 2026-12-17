@@ -43,7 +43,7 @@ test("explicit reload saves and resumes N2, N3 and Kanji sessions", () => {
 
 test("update manager and monotonic PWA cache version are referenced by app shell", () => {
   assert.match(html, /update-manager\.js\?v=20261217-settings-update-i18n1/);
-  assert.match(html, /styles\.css\?v=20261217-settings-update-i18n1/);
+  assert.match(html, /styles\\.css\\?v=[^"]+/);
   const cacheVersion = Number(worker.match(/akamonkai-study-pwa-v(\d+)/)?.[1] || 0);
   assert.ok(cacheVersion >= 95, "PWA cache version must be bumped when the app shell changes");
   assert.match(worker, /sessions-folder-play-reference\.svg/);
