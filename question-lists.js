@@ -16,6 +16,7 @@
       correctAnswer: String(question.correctAnswer || ""),
       translation: String(question.translation || ""),
       explanation: String(question.explanation || ""),
+      sourceData: question.sourceData && typeof question.sourceData === "object" ? clone(question.sourceData) : null,
       savedAt: question.savedAt || new Date().toISOString()
     });
     function persist() { store.setItem(storageKey, JSON.stringify(state)); }
