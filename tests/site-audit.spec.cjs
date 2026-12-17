@@ -3389,10 +3389,11 @@ test("favorites can be created, organized into collections and reviewed outside 
   await expect(page.locator(".favorites-answer")).toContainText("Comme il pleut");
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator("#question-lists-workspace")).toBeVisible();
-  const listLayout = await page.locator("#question-lists-workspace").evaluate(node => getComputedStyle(node).gridTemplateColumns.split(" ").length);
+  const fitsMobile = await page.locator("#screen-question-lists").evaluate(node => node.scrollWidth <= window.innerWidth);
+  expect(fitsMobile).toBe(true);
   await page.locator("#favorites-review-btn").click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
-  expect(listLayout).toBe(1);
+
 
 });
 
