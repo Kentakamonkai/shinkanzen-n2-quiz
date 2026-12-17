@@ -4202,9 +4202,9 @@ test("N3 chapter selection and personal question-list headings keep readable nig
     document.querySelector("#screen-question-lists").classList.add("active");
   });
   const listHeading = await page.locator("#question-lists-title").evaluate(el => getComputedStyle(el).color);
-  expect(listHeading).toBe("rgb(237, 243, 255)");
-  const listPanel = await page.locator("#question-lists-workspace").evaluate(el => getComputedStyle(el).color);
-  expect(listPanel).toBe("rgb(237, 243, 255)");
+  expect(listHeading).toBe("rgb(237, 241, 235)");
+  const listPanel = await page.locator("#favorites-collections-panel").evaluate(el => getComputedStyle(el).color);
+  expect(listPanel).toBe("rgb(237, 241, 235)");
 });
 
 
