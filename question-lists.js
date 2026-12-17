@@ -238,6 +238,7 @@
     activeSource = source;
     const modal = document.getElementById("question-list-modal");
     modal.hidden = false;
+    modal.style.display = "grid";
     modal.dataset.selectionInitialized = "false";
     modal.querySelector("#question-list-modal-status").textContent = "";
     modal.querySelector("#question-list-modal-new-name").value = "";
@@ -247,7 +248,10 @@
 
   function closeModal() {
     const modal = document.getElementById("question-list-modal");
-    if (modal) modal.hidden = true;
+    if (modal) {
+      modal.hidden = true;
+      modal.style.display = "none";
+    }
   }
 
   const reviewCopy = {"fr":{"reviewAll":"Réviser mes favoris","reviewCollection":"Réviser cette collection","reviewSession":"Révision des favoris","count":"favoris","intro":"Retrouve rapidement les questions que tu as enregistrées."},"en":{"reviewAll":"Review my favorites","reviewCollection":"Review this collection","reviewSession":"Favorites review","count":"favorites","intro":"Quickly find the questions you have saved."},"vi":{"reviewAll":"Ôn tập yêu thích","reviewCollection":"Ôn tập bộ sưu tập","reviewSession":"Ôn tập câu hỏi yêu thích","count":"mục yêu thích","intro":"Nhanh chóng tìm lại những câu hỏi bạn đã lưu."},"zh-CN":{"reviewAll":"复习我的收藏","reviewCollection":"复习此收藏夹","reviewSession":"收藏题目复习","count":"个收藏","intro":"快速找回你保存的题目。"},"zh-TW":{"reviewAll":"複習我的收藏","reviewCollection":"複習此收藏夾","reviewSession":"收藏題目複習","count":"個收藏","intro":"快速找回你儲存的題目。"},"ko":{"reviewAll":"즐겨찾기 복습","reviewCollection":"이 컬렉션 복습","reviewSession":"즐겨찾기 복습","count":"개 즐겨찾기","intro":"저장한 문제를 빠르게 다시 찾아보세요."},"es":{"reviewAll":"Repasar mis favoritos","reviewCollection":"Repasar esta colección","reviewSession":"Repaso de favoritos","count":"favoritos","intro":"Encuentra rápidamente las preguntas que has guardado."},"it":{"reviewAll":"Ripassa i preferiti","reviewCollection":"Ripassa questa raccolta","reviewSession":"Ripasso dei preferiti","count":"preferiti","intro":"Ritrova rapidamente le domande che hai salvato."},"ne":{"reviewAll":"मनपर्ने दोहोर्‍याउनुहोस्","reviewCollection":"यो सङ्ग्रह दोहोर्‍याउनुहोस्","reviewSession":"मनपर्ने प्रश्नको अभ्यास","count":"मनपर्ने","intro":"तपाईंले सुरक्षित गरेका प्रश्नहरू छिट्टै फेला पार्नुहोस्।"},"my":{"reviewAll":"Kaji semula kegemaran","reviewCollection":"Kaji semula koleksi ini","reviewSession":"Ulang kaji kegemaran","count":"kegemaran","intro":"Cari semula soalan yang telah anda simpan dengan cepat."},"be":{"reviewAll":"Паўтарыць абранае","reviewCollection":"Паўтарыць гэтую калекцыю","reviewSession":"Паўтор абраных пытанняў","count":"абранае","intro":"Хутка знаходзь захаваныя пытанні."}};
@@ -403,9 +407,9 @@
         } else {
           selected.forEach(id => store.addToCollection(id, question.key));
         }
+        closeModal();
         modal.querySelector("#question-list-modal-status").textContent = text.saved;
         renderPage();
-        closeModal();
       }
     });
 
