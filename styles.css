@@ -5687,3 +5687,22 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   .n2-world-hero--minimal h1,
   .n3-world-hero--minimal h1{font-size:clamp(40px,11vw,58px)}
 }
+
+
+/* Settings layout refinement — separate controls and highlight site update. */
+.settings-screen .settings-language-card,
+.settings-screen .settings-name-card,
+.settings-screen .settings-theme-card,
+.settings-screen .settings-update-card{display:grid;gap:16px}
+.settings-screen .settings-language-back{justify-self:start;min-height:40px;padding:0 18px;border-radius:12px}
+.settings-screen .settings-update-card{
+  border:1px solid rgba(75,126,220,.42);
+  background:linear-gradient(145deg,#edf4ff 0%,#fff 78%);
+  box-shadow:0 14px 34px rgba(35,83,160,.14),inset 0 1px rgba(255,255,255,.9);
+}
+.settings-screen .settings-update-card .settings-card-heading{border-bottom-color:rgba(75,126,220,.2)}
+.settings-screen .settings-update-card .settings-card-icon{background:linear-gradient(145deg,#2869ca,#17458f);color:#fff}
+.settings-screen .settings-update-btn{justify-self:start;min-height:49px;padding:0 24px;font-weight:800;background:linear-gradient(115deg,#2869ca,#17458f);color:#fff;border-color:#2458a8;box-shadow:0 8px 20px rgba(35,89,174,.24)}
+body[data-theme="night"] .settings-screen .settings-update-card{background:linear-gradient(145deg,#1b3154,#14243e);border-color:#4269a7;box-shadow:0 14px 34px rgba(0,0,0,.24)}
+body[data-theme="night"] .settings-screen .settings-update-card .settings-card-heading{border-color:#36517a}
+body[data-theme="night"] .settings-screen .settings-update-btn{background:linear-gradient(115deg,#3479df,#2054a4);color:#fff;border-color:#4c7dc4}
