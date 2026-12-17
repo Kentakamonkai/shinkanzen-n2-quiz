@@ -55,17 +55,17 @@
     location.reload();
   }
   const manualMessages = {
-    fr: {button: "Mettre à jour le site", checking: "Vérification des mises à jour…", current: "Le site est à jour.", update: "Mise à jour disponible. Rechargement…", failed: "Vérification impossible. Réessaie lorsque tu es connecté."},
-    en: {button: "Update site", checking: "Checking for updates…", current: "The site is up to date.", update: "Update found. Reloading…", failed: "Could not check. Try again when online."},
-    vi: {button: "Cập nhật trang web", checking: "Đang kiểm tra cập nhật…", current: "Trang web đã được cập nhật.", update: "Có bản cập nhật. Đang tải lại…", failed: "Không thể kiểm tra. Hãy thử lại khi có mạng."},
-    "zh-CN": {button: "更新网站", checking: "正在检查更新…", current: "网站已是最新版本。", update: "发现更新，正在重新加载…", failed: "无法检查更新，请联网后重试。"},
-    "zh-TW": {button: "更新網站", checking: "正在檢查更新…", current: "網站已是最新版本。", update: "發現更新，正在重新載入…", failed: "無法檢查更新，請連線後重試。"},
-    ko: {button: "사이트 업데이트", checking: "업데이트 확인 중…", current: "사이트가 최신 버전입니다.", update: "업데이트가 있습니다. 다시 불러옵니다…", failed: "확인할 수 없습니다. 인터넷 연결 후 다시 시도하세요."},
-    es: {button: "Actualizar el sitio", checking: "Buscando actualizaciones…", current: "El sitio está actualizado.", update: "Actualización disponible. Recargando…", failed: "No se pudo comprobar. Inténtalo cuando tengas conexión."},
-    it: {button: "Aggiorna il sito", checking: "Controllo aggiornamenti…", current: "Il sito è aggiornato.", update: "Aggiornamento disponibile. Ricaricamento…", failed: "Impossibile verificare. Riprova quando sei online."},
-    ne: {button: "वेबसाइट अपडेट गर्नुहोस्", checking: "अपडेट जाँच्दै…", current: "साइट अद्यावधिक छ।", update: "अपडेट उपलब्ध छ। पुनः लोड हुँदैछ…", failed: "जाँच गर्न सकिएन। इन्टरनेट भएपछि फेरि प्रयास गर्नुहोस्।"},
-    my: {button: "ဝဘ်ဆိုက်ကို အပ်ဒိတ်လုပ်ရန်", checking: "အပ်ဒိတ်စစ်ဆေးနေသည်…", current: "ဆိုက်သည် နောက်ဆုံးဗားရှင်းဖြစ်သည်။", update: "အပ်ဒိတ်ရှိသည်။ ပြန်လည်ဖွင့်နေသည်…", failed: "စစ်ဆေးမရပါ။ အင်တာနက်ရရှိချိန်တွင် ထပ်ကြိုးစားပါ။"},
-    be: {button: "Абнавіць сайт", checking: "Праверка абнаўленняў…", current: "Сайт абноўлены.", update: "Даступнае абнаўленне. Перазагрузка…", failed: "Не ўдалося праверыць. Паспрабуйце зноў пры падключэнні."}
+    fr: {title: "Mettre à jour le site", button: "Mettre à jour le site", description: "Recharge la dernière version disponible.", checking: "Vérification des mises à jour…", current: "Le site est à jour.", update: "Mise à jour disponible. Rechargement…", failed: "Vérification impossible. Réessaie lorsque tu es connecté."},
+    en: {title: "Update site", button: "Update site", description: "Reload to get the latest available version.", checking: "Checking for updates…", current: "The site is up to date.", update: "Update found. Reloading…", failed: "Could not check. Try again when online."},
+    vi: {title: "Cập nhật trang web", button: "Cập nhật trang web", description: "Tải lại để sử dụng phiên bản mới nhất.", checking: "Đang kiểm tra cập nhật…", current: "Trang web đã được cập nhật.", update: "Có bản cập nhật. Đang tải lại…", failed: "Không thể kiểm tra. Hãy thử lại khi có mạng."},
+    "zh-CN": {title: "更新网站", button: "更新网站", description: "重新加载以获取最新版本。", checking: "正在检查更新…", current: "网站已是最新版本。", update: "发现更新，正在重新加载…", failed: "无法检查更新，请联网后重试。"},
+    "zh-TW": {title: "更新網站", button: "更新網站", description: "重新載入以取得最新版本。", checking: "正在檢查更新…", current: "網站已是最新版本。", update: "發現更新，正在重新載入…", failed: "無法檢查更新，請連線後重試。"},
+    ko: {title: "사이트 업데이트", button: "사이트 업데이트", description: "최신 버전을 사용하려면 페이지를 새로고침하세요.", checking: "업데이트 확인 중…", current: "사이트가 최신 버전입니다.", update: "업데이트가 있습니다. 다시 불러옵니다…", failed: "확인할 수 없습니다. 인터넷 연결 후 다시 시도하세요."},
+    es: {title: "Actualizar el sitio", button: "Actualizar el sitio", description: "Recarga para obtener la última versión disponible.", checking: "Buscando actualizaciones…", current: "El sitio está actualizado.", update: "Actualización disponible. Recargando…", failed: "No se pudo comprobar. Inténtalo cuando tengas conexión."},
+    it: {title: "Aggiorna il sito", button: "Aggiorna il sito", description: "Ricarica per ottenere l'ultima versione disponibile.", checking: "Controllo aggiornamenti…", current: "Il sito è aggiornato.", update: "Aggiornamento disponibile. Ricaricamento…", failed: "Impossibile verificare. Riprova quando sei online."},
+    ne: {title: "वेबसाइट अपडेट गर्नुहोस्", button: "वेबसाइट अपडेट गर्नुहोस्", description: "नयाँ संस्करण प्रयोग गर्न पृष्ठ पुनः लोड गर्नुहोस्।", checking: "अपडेट जाँच्दै…", current: "साइट अद्यावधिक छ।", update: "अपडेट उपलब्ध छ। पुनः लोड हुँदैछ…", failed: "जाँच गर्न सकिएन। इन्टरनेट भएपछि फेरि प्रयास गर्नुहोस्।"},
+    my: {title: "ဝဘ်ဆိုက်ကို အပ်ဒိတ်လုပ်ရန်", button: "ဝဘ်ဆိုက်ကို အပ်ဒိတ်လုပ်ရန်", description: "နောက်ဆုံးဗားရှင်းရရှိရန် စာမျက်နှာကို ပြန်ဖွင့်ပါ။", checking: "အပ်ဒိတ်စစ်ဆေးနေသည်…", current: "ဆိုက်သည် နောက်ဆုံးဗားရှင်းဖြစ်သည်။", update: "အပ်ဒိတ်ရှိသည်။ ပြန်လည်ဖွင့်နေသည်…", failed: "စစ်ဆေးမရပါ။ အင်တာနက်ရရှိချိန်တွင် ထပ်ကြိုးစားပါ။"},
+    be: {title: "Абнавіць сайт", button: "Абнавіць сайт", description: "Перазагрузі старонку, каб атрымаць апошнюю версію.", checking: "Праверка абнаўленняў…", current: "Сайт абноўлены.", update: "Даступнае абнаўленне. Перазагрузка…", failed: "Не ўдалося праверыць. Паспрабуйце зноў пры падключэнні."}
   };
 
 
@@ -84,6 +84,10 @@
   function updateButtonLabel(){
     const button=document.getElementById("settings-update-btn");
     const copy=manualMessages[language()]||manualMessages.fr;
+    const title=document.getElementById("settings-update-title");
+    const description=document.getElementById("settings-update-description");
+    if(title)title.textContent=copy.title;
+    if(description)description.textContent=copy.description;
     if(button&&!button.disabled)button.textContent=copy.button;
   }
   async function manualUpdate(){

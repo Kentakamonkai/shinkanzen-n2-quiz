@@ -24,6 +24,6 @@ test("Tests subject cards use distinct dark palettes with readable white labels"
 });
 
 test("Tests palette stylesheet and PWA cache are refreshed", () => {
-  assert.match(html, /styles\.css\?v=20261217-never-shown1/);
-  assert.match(worker, /akamonkai-study-pwa-v94/);
+  assert.match(html, /styles\.css\?v=20261217-settings-update-i18n1/);
+  assert.match(worker, /akamonkai-study-pwa-v95/);
 });
