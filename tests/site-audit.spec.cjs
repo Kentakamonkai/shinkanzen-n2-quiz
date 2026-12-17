@@ -673,8 +673,8 @@ test("homepage sections follow the requested order and keep main actions side by
   await expect(page.locator(".main-revisions-actions")).toHaveCSS("grid-template-columns", /\S+\s+\S+/);
   await expect(page.locator("#dashboard-countdown-btn")).toHaveCount(0);
   const questionsButton = page.locator("#dashboard-question-lists-btn");
-  await expect(questionsButton).toHaveAttribute("aria-label", "Questions");
-  await expect(questionsButton).toHaveAttribute("title", "Questions");
+  await expect(questionsButton).toHaveAttribute("aria-label", "Mes favoris");
+  await expect(questionsButton).toHaveAttribute("title", "Mes favoris");
   await expect(questionsButton.locator(".dashboard-quick-link-label")).toHaveCount(0);
   await expect(questionsButton).toHaveJSProperty("innerText", "");
 });
@@ -3348,7 +3348,7 @@ test("Random All final results and review points are grouped under all five subj
   expect(result.reviewText).toMatch(/語彙 · Semaine [0-9]+ · jour [0-9]+/);
 });
 
-test("personal question lists can be created, receive saved questions and be reviewed outside quizzes", async ({ page }) => {
+test("favorites can be created, organized into collections and reviewed outside quizzes", async ({ page }) => {
   await page.addInitScript(() => localStorage.removeItem("shinkanzen-personal-question-lists-v1"));
   await prepare(page);
 
@@ -3383,11 +3383,11 @@ test("personal question lists can be created, receive saved questions and be rev
   await expect(page.locator(".question-lists-sidebar")).toBeVisible();
   await expect(page.locator(".question-lists-main")).toBeVisible();
   await page.locator('[data-question-list-select]') .filter({ hasText: "Grammaire difficile" }).click();
-  await expect(page.locator(".question-list-active-header h2")).toHaveText("Grammaire difficile");
-  await expect(page.locator(".question-list-entry")).toContainText("雨が降っているので");
+  await expect(page.locator("#question-list-active-header h2")).toHaveText("Grammaire difficile");
+  await expect(page.locator(".favorites-question-card")).toContainText("雨が降っているので");
   await page.locator("[data-question-list-reveal]").click();
-  await expect(page.locator(".question-list-entry-answer")).toContainText("持っていく");
-  await expect(page.locator(".question-list-entry-answer")).toContainText("Comme il pleut");
+  await expect(page.locator(".favorites-answer")).toContainText("持っていく");
+  await expect(page.locator(".favorites-answer")).toContainText("Comme il pleut");
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator("#question-lists-workspace")).toBeVisible();
   const listLayout = await page.locator("#question-lists-workspace").evaluate(node => getComputedStyle(node).gridTemplateColumns.split(" ").length);
@@ -3400,7 +3400,7 @@ test("question action controls clearly distinguish saving from reporting", async
   const labels = await page.locator(".question-meta-actions").allTextContents();
   expect(labels).toHaveLength(4);
   for (const label of labels) {
-    expect(label).toContain("Ajouter à une liste");
+    expect(label).toContain("Ajouter aux favoris");
     expect(label).toContain("Signaler un problème");
   }
 });
@@ -3439,7 +3439,7 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   await expect(page.locator("#dashboard-profile-btn")).toHaveCount(0);
   await expect(page.locator("#dashboard-countdown-btn")).toHaveCount(0);
   const secondaryLinks = [
-    ["dashboard-question-lists-btn", "Questions"]
+    ["dashboard-question-lists-btn", "Mes favoris"]
   ];
   for (const [id, label] of secondaryLinks) {
     const button = page.locator("#" + id);
