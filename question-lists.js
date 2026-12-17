@@ -239,6 +239,8 @@
     const state=store.getState(),favorites=state.favorites,collections=state.collections;
     if(activeListId&&!collections.some(x=>x.id===activeListId))activeListId=null;
     const total=document.getElementById("favorites-total"); if(total)total.textContent=String(favorites.length);
+    document.getElementById("favorites-total-label").textContent=text.nav.toLocaleUpperCase();
+    document.getElementById("favorites-sidebar-kicker").textContent=text.collections.toLocaleUpperCase();
     const allBtn=document.getElementById("question-list-all-favorites");
     if(allBtn){allBtn.classList.toggle("is-active",!activeListId);allBtn.querySelector("[data-count]").textContent=String(favorites.length);allBtn.querySelector("[data-favorites-all-label]").textContent=text.all;}
     document.getElementById("favorites-collections-heading").textContent=text.collections;
