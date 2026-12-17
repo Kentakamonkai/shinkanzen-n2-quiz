@@ -107,9 +107,9 @@ def main():
     for r in records:
         if "pose_count" in r:
             report.append(f"| {r['source']} | {r['pose_count']} | {', '.join(map(str,r['cell_width_boundaries']))} | {r['common_output_cell_width']}×756 |")
-    (OUT/"report.md").write_text("\\n".join(report)+"\\n",encoding="utf-8")
+    (OUT/"report.md").write_text("\n".join(report)+"\n",encoding="utf-8")
     (OUT/"manifest.json").write_text(json.dumps(records,indent=2),encoding="utf-8")
-    print("\\n".join(report[:10]))
+    print("\n".join(report[:10]))
     print(f"Generated {sum(EXPECTED.values())} pose PNGs from {len(EXPECTED)} sheets; originals unchanged.")
 
 if __name__=="__main__": main()
