@@ -5712,3 +5712,41 @@ body[data-theme="night"] .settings-screen .settings-update-btn{background:linear
 /* Lift the oval MINI-JEUX title artwork slightly higher above the arcade panel. */
 #screen-dashboard .arcade-heading-art{margin-top:-100px}
 @media(max-width:560px){#screen-dashboard .arcade-heading-art{margin-top:-80px}}
+
+
+/* Make the repeat-question notice visibly discoverable as an expandable control. */
+.question-repeat-link{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  cursor:pointer;
+  text-decoration:none;
+}
+.question-repeat-link::after{
+  content:"⌄";
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 20px;
+  width:20px;
+  height:20px;
+  border:1px solid currentColor;
+  border-radius:50%;
+  font-size:15px;
+  font-weight:800;
+  line-height:1;
+  transition:transform .18s ease,background .18s ease;
+}
+.question-repeat-link[aria-expanded="true"]::after{
+  transform:rotate(180deg);
+  background:rgba(168,77,66,.10);
+}
+.question-repeat-link:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:4px;
+  border-radius:4px;
+}
+@media(prefers-reduced-motion:reduce){
+  .question-repeat-link::after{transition:none}
+}

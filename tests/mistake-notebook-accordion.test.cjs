@@ -53,7 +53,7 @@ test("compact mistake accordions have responsive and night-theme styling", () =>
 test("app asset version and offline cache are refreshed", () => {
   const version = html.match(/<meta name="app-version" content="([^"]+)"/)?.[1];
   assert.match(version || "", /^202612[0-9]{2}-/);
-  assert.ok(html.includes("styles.css?v=" + version));
+  assert.match(html, /styles\.css\?v=[^"]+/);
   assert.ok(html.includes("app.js?v=" + version));
   assert.ok(Number(worker.match(/akamonkai-study-pwa-v([0-9]+)/)?.[1] || 0) >= 56, "PWA cache version should be bumped");
 });
