@@ -317,13 +317,13 @@
       const open = revealed.has("favorites|" + question.key);
       const choices = question.choices?.length ? '<ol class="favorites-question-choices">' + question.choices.map(choice => '<li>' + escapeHtml(choice) + '</li>').join("") + '</ol>' : "";
       const sourceData = question.sourceData && typeof question.sourceData === "object" ? question.sourceData : null;
-      const localizedTranslation = sourceData && typeof localizedTranslation === "function"
+      const translationText = sourceData && typeof localizedTranslation === "function"
         ? localizedTranslation(sourceData, sourceData.translationIndex)
         : question.translation;
-      const localizedExplanation = sourceData && typeof questionExplanation === "function"
+      const explanationText = sourceData && typeof questionExplanation === "function"
         ? questionExplanation(sourceData)
         : question.explanation;
-      const answer = open ? '<div class="favorites-answer"><strong>' + escapeHtml(text.answer) + ' : ' + escapeHtml(question.correctAnswer || "—") + '</strong>' + (localizedTranslation ? '<p><b>' + escapeHtml(text.translation) + ' :</b> ' + escapeHtml(localizedTranslation) + '</p>' : "") + (localizedExplanation ? '<p><b>' + escapeHtml(text.explanation) + ' :</b> ' + escapeHtml(localizedExplanation) + '</p>' : "") + '</div>' : "";
+      const answer = open ? '<div class="favorites-answer"><strong>' + escapeHtml(text.answer) + ' : ' + escapeHtml(question.correctAnswer || "—") + '</strong>' + (translationText ? '<p><b>' + escapeHtml(text.translation) + ' :</b> ' + escapeHtml(translationText) + '</p>' : "") + (explanationText ? '<p><b>' + escapeHtml(text.explanation) + ' :</b> ' + escapeHtml(explanationText) + '</p>' : "") + '</div>' : "";
       const tags = collections.filter(collection => collection.questionKeys.includes(question.key)).map(collection => '<span class="favorites-collection-tag">' + escapeHtml(collection.name) + '</span>').join("");
       return '<article class="favorites-question-card"><div class="favorites-question-top"><span class="favorites-subject-tag">' + escapeHtml(subjectName(question.subject)) + '</span></div><h3>' + escapeHtml(question.prompt || "—") + '</h3>' + choices + answer + '<div class="favorites-question-bottom"><div class="favorites-question-tags">' + tags + '</div><div class="favorites-question-actions"><button type="button" data-question-list-reveal="' + escapeHtml(question.key) + '">' + escapeHtml(open ? text.hide : text.reveal) + '</button><button type="button" data-question-list-edit-collections="' + escapeHtml(question.key) + '">' + escapeHtml(text.editCollections) + '</button><button type="button" class="is-danger" data-question-list-remove="' + escapeHtml(question.key) + '">' + escapeHtml(activeListId ? text.removeFromCollection : text.remove) + '</button></div></div></article>';
     }).join("");
