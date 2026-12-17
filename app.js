@@ -1229,6 +1229,7 @@ function screen(name){
   if(name==="sessions")renderSaves();
   if(name==="mistakes")renderMistakeNotebook(true);
   if(name==="profile")renderProfile();
+  if(name==="never-shown")window.renderNeverShownQuestions?.();
   if(typeof applyOnboardingTranslations==="function")applyOnboardingTranslations();
   updateMobileNavLabels();
   document.querySelectorAll("#mobile-nav button").forEach(button=>button.classList.toggle("active",button.dataset.screen===name));
@@ -1583,10 +1584,13 @@ function saveNeverShowQuestion(reason){
  if(!player.questionHistory||typeof player.questionHistory!=="object")player.questionHistory={};
  const key=questionReviewKey(question,state.subjectId),legacyKey=legacyQuestionReviewKey(question,state.subjectId);
  const entry=normalizeQuestionReviewEntry(player.questionHistory[key]||player.questionHistory[legacyKey]||{seen:0,correct:0,incorrect:0,wrongStreak:0});
- entry.neverShowAgain=true;entry.neverShowReason=reason;entry.neverShowAt=Date.now();player.questionHistory[key]=entry;savePlayer();
+ entry.neverShowAgain=true;entry.neverShowReason=reason;entry.neverShowAt=Date.now();entry.neverShowSubjectId=state.subjectId||"";entry.neverShowQuestion={prompt:String(question.prompt||question.term||question.word||question.kanji||""),choices:Array.isArray(question.choices)?question.choices.map(String):[],correctAnswer:Number.isInteger(question.answer)&&Array.isArray(question.choices)?String(question.choices[question.answer]||""):"",translation:String(localizedTranslation(question,question.translationIndex)||question.translation||question.meaning||""),subject:String(question._randomSubject||""),subcategory:String(question._randomSubcategory||""),chapter:question._randomChapter||question.ch||question.chapter||null};player.questionHistory[key]=entry;savePlayer();
  if(reason==="question_error")return Promise.resolve(window.collectiveSync?.reportQuestion?.(currentQuestionReportPayload(question,"question_error","L’utilisateur indique que cette question comporte une erreur."))).then(Boolean);
  return Promise.resolve(true);
 }
+
+window.getNeverShownQuestionEntries=()=>{const history=player.questionHistory&&typeof player.questionHistory==="object"?player.questionHistory:{},excluded=Object.entries(history).filter(([,entry])=>entry&&entry.neverShowAgain===true);if(!excluded.length)return [];const candidates=excluded.some(([,entry])=>!entry.neverShowQuestion)?(window.randomAllQuiz?.collectQuestions?.()||[]):[];return excluded.map(([key,entry])=>{let question=entry.neverShowQuestion||null;if(!question){const subjectId=entry.neverShowSubjectId||"",match=candidates.find(candidate=>questionReviewKey(candidate,subjectId)===key||legacyQuestionReviewKey(candidate,subjectId)===key);if(match)question={prompt:String(match.prompt||match.term||match.word||match.kanji||""),choices:Array.isArray(match.choices)?match.choices.map(String):[],correctAnswer:Number.isInteger(match.answer)&&Array.isArray(match.choices)?String(match.choices[match.answer]||""):"",translation:String(localizedTranslation(match,match.translationIndex)||match.translation||match.meaning||""),subject:String(match._randomSubject||""),subcategory:String(match._randomSubcategory||""),chapter:match._randomChapter||match.ch||match.chapter||null};}return {key,question,reason:entry.neverShowReason||"other",savedAt:Number(entry.neverShowAt)||0,subjectId:entry.neverShowSubjectId||""};}).sort((x,y)=>y.savedAt-x.savedAt);};
+window.restoreNeverShownQuestion=key=>{const entry=player.questionHistory&&player.questionHistory[String(key)];if(!entry||entry.neverShowAgain!==true)return false;delete entry.neverShowAgain;delete entry.neverShowReason;delete entry.neverShowAt;delete entry.neverShowQuestion;delete entry.neverShowSubjectId;savePlayer();return true;};
 function closeRepeatQuestionReason(){const panel=$("repeat-question-reason");if(panel){panel.classList.add("hidden");panel.setAttribute("aria-hidden","true");}}
 function handleNeverShowQuestion(reason){
  const buttons=document.querySelectorAll("[data-repeat-reason]");buttons.forEach(button=>button.disabled=true);
@@ -2672,6 +2676,8 @@ $("agenda-back")?.addEventListener("click",()=>screen("dashboard"));
 $("courses-back")?.addEventListener("click",()=>screen("dashboard"));
 $("tests-back")?.addEventListener("click",()=>screen("dashboard"));
 $("settings-open").addEventListener("click",openSettings);
+$("settings-never-shown-open")?.addEventListener("click",()=>screen("never-shown"));
+$("never-shown-back")?.addEventListener("click",()=>screen("settings"));
 $("settings-back").addEventListener("click",returnFromSettings);
  $("settings-back-language").addEventListener("click",returnFromSettings);
 $("dashboard-start").addEventListener("click",()=>{
