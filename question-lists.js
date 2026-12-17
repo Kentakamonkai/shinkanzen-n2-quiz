@@ -237,8 +237,12 @@
     if(activeListId&&!collections.some(x=>x.id===activeListId))activeListId=null;
     const total=document.getElementById("favorites-total"); if(total)total.textContent=String(favorites.length);
     const allBtn=document.getElementById("question-list-all-favorites");
-    if(allBtn){allBtn.classList.toggle("is-active",!activeListId);allBtn.querySelector("[data-count]").textContent=String(favorites.length);}
+    if(allBtn){allBtn.classList.toggle("is-active",!activeListId);allBtn.querySelector("[data-count]").textContent=String(favorites.length);allBtn.querySelector("[data-favorites-all-label]").textContent=text.all;}
     document.getElementById("favorites-collections-heading").textContent=text.collections;
+    document.getElementById("favorites-search").placeholder=text.search;
+    document.querySelector("#favorites-subject-filter option[value='']").textContent=text.subject;
+    document.querySelector("#favorites-sort option[value='recent']").textContent=text.sortRecent;
+    document.querySelector("#favorites-sort option[value='old']").textContent=text.sortOld;
     const manager=document.getElementById("question-lists-manager");
     manager.innerHTML=collections.length?collections.map(collection=>
       '<div class="favorites-collection-card'+(collection.id===activeListId?" is-active":"")+'"><button type="button" class="favorites-collection-select" data-question-list-select="'+escapeHtml(collection.id)+'"><span class="favorites-collection-icon" aria-hidden="true">▤</span><span class="favorites-collection-copy"><strong>'+escapeHtml(collection.name)+'</strong><small>'+collection.questionKeys.length+' · '+escapeHtml(text.collection)+'</small></span><span class="favorites-collection-arrow" aria-hidden="true">›</span></button><span class="favorites-collection-actions"><button type="button" data-question-list-rename="'+escapeHtml(collection.id)+'" aria-label="'+escapeHtml(text.rename)+'">···</button></span></div>'
