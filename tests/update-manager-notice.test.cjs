@@ -1,15 +1,14 @@
-
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.join(__dirname, "..");
-  assert.match(html, /update-manager\.js\?v=20261217-settings-update-i18n1/);
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
 const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const n3 = fs.readFileSync(path.join(root, "n3.js"), "utf8");
 const kanji = fs.readFileSync(path.join(root, "kanji-study.js"), "utf8");
+const manager = fs.readFileSync(path.join(root, "update-manager.js"), "utf8");
 
 test("update notice is localized and offers an explicit reload choice", () => {
   for (const language of ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"]) {
@@ -43,8 +42,9 @@ test("explicit reload saves and resumes N2, N3 and Kanji sessions", () => {
 });
 
 test("update manager and monotonic PWA cache version are referenced by app shell", () => {
-  assert.match(html, /update-manager\\.js\\?v=20261217-settings-update-i18n1/);
+  assert.match(html, /update-manager\.js\?v=20261217-settings-update-i18n1/);
+  assert.match(html, /styles\.css\?v=20261217-settings-update-i18n1/);
   const cacheVersion = Number(worker.match(/akamonkai-study-pwa-v(\d+)/)?.[1] || 0);
-  assert.ok(cacheVersion >= 56, "PWA cache version must be bumped when the app shell changes");
+  assert.ok(cacheVersion >= 95, "PWA cache version must be bumped when the app shell changes");
   assert.match(worker, /sessions-folder-play-reference\.svg/);
 });
