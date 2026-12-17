@@ -92,7 +92,8 @@ test("legacy question-list data migrates into favorites and collections without 
 test("collection names are required, unique and limited to 60 characters", () => {
   const store=createQuestionListStore(memoryStorage(),"test-favorites");
   assert.equal(store.createList("   "),null);
+  store.createList("X");
+  assert.equal(store.createList(" x "),null);
   const id=store.createList("x".repeat(80));
   assert.equal(store.getState().collections.find(x=>x.id===id).name.length,60);
-  assert.equal(store.createList(" X ".trim()),null);
 });
