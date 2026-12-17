@@ -4,8 +4,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { createQuestionListStore } = require("../question-lists.js");
 
-function memoryStorage() {
+function memoryStorage(initial = null) {
   const values = new Map();
+  if (initial !== null) values.set("test-favorites", JSON.stringify(initial));
   return {
     getItem(key) { return values.has(key) ? values.get(key) : null; },
     setItem(key, value) { values.set(key, String(value)); },
@@ -13,59 +14,85 @@ function memoryStorage() {
   };
 }
 
-test("a first visit creates a default review list and persists it", () => {
-  const storage = memoryStorage();
-  const store = createQuestionListStore(storage, "test-lists");
-  const state = store.getState();
-  assert.equal(state.lists.length, 1);
-  assert.equal(state.lists[0].name, "À revoir");
-  assert.ok(storage.getItem("test-lists"));
+const question = { key:"n2:q1", subject:"grammar-n2", prompt:"Question", choices:["A","B"], correctAnswer:"A" };
+
+test("a first visit creates an empty favorites library", () => {
+  const storage=memoryStorage();
+  const store=createQuestionListStore(storage,"test-favorites");
+  assert.deepEqual(store.getState(),{version:2,favorites:[],collections:[]});
+  assert.ok(storage.getItem("test-favorites"));
 });
 
-test("users can create distinct lists and duplicate names are rejected", () => {
-  const store = createQuestionListStore(memoryStorage(), "test-lists");
-  const first = store.createList("Grammaire");
-  const second = store.createList("Kanji");
-  assert.ok(first);
-  assert.ok(second);
-  assert.notEqual(first, second);
-  assert.equal(store.createList(" grammaire "), null);
+test("favorites are unique and can exist without a collection", () => {
+  const store=createQuestionListStore(memoryStorage(),"test-favorites");
+  assert.equal(store.addFavorite(question),true);
+  assert.equal(store.addFavorite(question),false);
+  assert.equal(store.getState().favorites.length,1);
+  assert.equal(store.getState().collections.length,0);
 });
 
-test("questions can be added to multiple lists without duplicates and removed independently", () => {
-  const store = createQuestionListStore(memoryStorage(), "test-lists");
-  const state = store.getState();
-  const defaultId = state.lists[0].id;
-  const secondId = store.createList("Vocabulaire");
-  const question = { key: "n2:q1", subject: "grammar-n2", prompt: "Question", choices: ["A", "B"], correctAnswer: "A" };
-  assert.equal(store.addQuestion(defaultId, question), true);
-  assert.equal(store.addQuestion(defaultId, question), false);
-  assert.equal(store.addQuestion(secondId, question), true);
-  assert.equal(store.getState().lists.find(list => list.id === defaultId).questions.length, 1);
-  assert.equal(store.getState().lists.find(list => list.id === secondId).questions.length, 1);
-  assert.equal(store.removeQuestion(defaultId, question.key), true);
-  assert.equal(store.getState().lists.find(list => list.id === defaultId).questions.length, 0);
-  assert.equal(store.getState().lists.find(list => list.id === secondId).questions.length, 1);
+test("a favorite can belong to multiple collections and be removed independently", () => {
+  const store=createQuestionListStore(memoryStorage(),"test-favorites");
+  const grammar=store.createList("Grammaire");
+  const exam=store.createList("Examen");
+  store.addFavorite(question);
+  assert.equal(store.addToCollection(grammar,question.key),true);
+  assert.equal(store.addToCollection(exam,question.key),true);
+  assert.equal(store.addToCollection(grammar,question.key),false);
+  assert.equal(store.removeFromCollection(grammar,question.key),true);
+  assert.equal(store.isFavorite(question.key),true);
+  assert.deepEqual(store.getState().collections.find(x=>x.id===exam).questionKeys,[question.key]);
 });
 
-test("renaming, deleting and reloading lists preserve the remaining saved data", () => {
-  const storage = memoryStorage();
-  let store = createQuestionListStore(storage, "test-lists");
-  const firstId = store.getState().lists[0].id;
-  const secondId = store.createList("À apprendre");
-  store.addQuestion(secondId, { key: "kanji:1", prompt: "漢字", correctAnswer: "かんじ" });
-  assert.equal(store.renameList(secondId, "Kanji"), true);
-  assert.equal(store.deleteList(firstId), true);
-  store = createQuestionListStore(storage, "test-lists");
-  const state = store.getState();
-  assert.equal(state.lists.length, 1);
-  assert.equal(state.lists[0].name, "Kanji");
-  assert.equal(state.lists[0].questions[0].key, "kanji:1");
+test("deleting a collection never deletes its favorite questions", () => {
+  const store=createQuestionListStore(memoryStorage(),"test-favorites");
+  const collection=store.createList("Kanji");
+  store.addFavorite({...question,key:"kanji:1",subject:"kanji"});
+  store.addToCollection(collection,"kanji:1");
+  assert.equal(store.deleteList(collection),true);
+  assert.equal(store.getState().favorites.length,1);
+  assert.equal(store.getState().favorites[0].key,"kanji:1");
+  assert.equal(store.getState().collections.length,0);
 });
 
-test("list names are required and limited to 60 characters", () => {
-  const store = createQuestionListStore(memoryStorage(), "test-lists");
-  assert.equal(store.createList("   "), null);
-  const id = store.createList("x".repeat(80));
-  assert.equal(store.getState().lists.find(list => list.id === id).name.length, 60);
+test("renaming, reloading and deleting preserve favorite data", () => {
+  const storage=memoryStorage();
+  let store=createQuestionListStore(storage,"test-favorites");
+  const id=store.createList("À apprendre");
+  store.addFavorite(question);
+  store.addToCollection(id,question.key);
+  assert.equal(store.renameList(id,"Grammaire"),true);
+  store=createQuestionListStore(storage,"test-favorites");
+  assert.equal(store.getState().collections[0].name,"Grammaire");
+  assert.equal(store.getState().favorites[0].key,question.key);
+  assert.equal(store.removeFavorite(question.key),true);
+  assert.equal(store.getState().collections[0].questionKeys.length,0);
+});
+
+test("legacy question-list data migrates into favorites and collections without loss", () => {
+  const legacy={
+    version:1,
+    lists:[
+      {id:"list-default",name:"À revoir",questions:[question]},
+      {id:"list-grammar",name:"Grammaire",questions:[question,{...question,key:"n2:q2",prompt:"Second"}]},
+      {id:"list-kanji",name:"Kanji",questions:[{...question,key:"kanji:1",subject:"kanji"}]}
+    ]
+  };
+  const storage=memoryStorage(legacy);
+  const store=createQuestionListStore(storage,"test-favorites");
+  const state=store.getState();
+  assert.equal(state.version,2);
+  assert.equal(state.favorites.length,3);
+  assert.equal(state.collections.length,2);
+  assert.deepEqual(state.collections.find(x=>x.id==="list-grammar").questionKeys,["n2:q1","n2:q2"]);
+  assert.ok(state.collections.find(x=>x.id==="list-kanji").questionKeys.includes("kanji:1"));
+  assert.equal(JSON.parse(storage.getItem("test-favorites")).version,2);
+});
+
+test("collection names are required, unique and limited to 60 characters", () => {
+  const store=createQuestionListStore(memoryStorage(),"test-favorites");
+  assert.equal(store.createList("   "),null);
+  const id=store.createList("x".repeat(80));
+  assert.equal(store.getState().collections.find(x=>x.id===id).name.length,60);
+  assert.equal(store.createList(" X ".trim()),null);
 });
