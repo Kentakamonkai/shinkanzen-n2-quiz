@@ -1,0 +1,165 @@
+name: AI self-healing for failed PR audits
+on:
+  workflow_run:
+    workflows:
+      - Required quality gate
+      - Full site visual and functional audit
+    types: [completed]
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+concurrency:
+  group: ci-self-heal-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+jobs:
+  repair:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Find exact still-current owner PR
+        id: pr
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const sha = context.payload.workflow_run.head_sha;
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const response = await github.rest.repos.listPullRequestsAssociatedWithCommit({ owner, repo, commit_sha: sha });
+            const matches = response.data.filter(pr =>
+              pr.state === "open" &&
+              pr.head.sha === sha &&
+              pr.head.repo && pr.head.repo.full_name === owner + "/" + repo &&
+              pr.user && pr.user.login === owner
+            );
+            if (matches.length !== 1) {
+              core.notice("Repair skipped: expected exactly one open owner PR for " + sha + "; found " + matches.length + ".");
+              core.setOutput("eligible", "false");
+              return;
+            }
+            const pr = matches[0];
+            core.setOutput("eligible", "true");
+            core.setOutput("number", String(pr.number));
+            core.setOutput("branch", pr.head.ref);
+            core.setOutput("sha", sha);
+      - name: Checkout exact failed PR commit
+        if: steps.pr.outputs.eligible == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.pr.outputs.sha }}
+          fetch-depth: 0
+      - name: Collect failure logs
+        if: steps.pr.outputs.eligible == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          gh run view "$RUN_ID" --repo "$GITHUB_REPOSITORY" --log-failed > "$RUNNER_TEMP/failed-audit.log" || true
+          if [[ ! -s "$RUNNER_TEMP/failed-audit.log" ]]; then
+            echo "GitHub did not return failed-job logs." > "$RUNNER_TEMP/failed-audit.log"
+          fi
+          cp "$RUNNER_TEMP/failed-audit.log" .ci-self-heal-failure.log
+      - name: Set up Node.js
+        if: steps.pr.outputs.eligible == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install dependencies and Chromium
+        if: steps.pr.outputs.eligible == 'true'
+        run: |
+          npm install
+          npx playwright install --with-deps chromium
+      - name: Check OpenAI secret
+        if: steps.pr.outputs.eligible == 'true'
+        id: secret
+        env:
+          KEY_PRESENT: ${{ secrets.OPENAI_API_KEY != '' }}
+        run: echo "available=$KEY_PRESENT" >> "$GITHUB_OUTPUT"
+      - name: Explain missing API key
+        if: steps.pr.outputs.eligible == 'true' && steps.secret.outputs.available != 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: Number("${{ steps.pr.outputs.number }}"),
+              body: "The automatic repair agent needs the repository secret OPENAI_API_KEY. Add it under Settings > Secrets and variables > Actions, then rerun the failed audit. No files were changed."
+            });
+            core.setFailed("Missing repository secret OPENAI_API_KEY.");
+      - name: Run Codex repair agent
+        if: steps.pr.outputs.eligible == 'true' && steps.secret.outputs.available == 'true'
+        id: codex
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          permission-profile: ":workspace"
+          effort: high
+          prompt-file: .github/codex/repair-failed-ci.md
+      - name: Validate and push repair to same PR branch
+        if: steps.pr.outputs.eligible == 'true' && steps.secret.outputs.available == 'true'
+        id: push
+        env:
+          BRANCH: ${{ steps.pr.outputs.branch }}
+          CODEX_RESULT: ${{ steps.codex.outputs.final-message }}
+        run: |
+          set -euo pipefail
+          rm -f .ci-self-heal-failure.log
+          git add -A
+          git diff --cached --check
+          if git diff --cached --name-only | grep -E '^(\.github/workflows/|\.github/codex/|package\.json$|package-lock\.json$)'; then
+            echo "::error::Agent changed protected automation or dependency files; refusing to push."
+            exit 1
+          fi
+          if ! grep -q '^REPAIR_STATUS: PASS$' <<< "$CODEX_RESULT"; then
+            echo "::error::Agent did not confirm both regression suites passed; refusing to push."
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Fix failed PR audit automatically"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Rerun official audits
+        if: steps.pr.outputs.eligible == 'true' && steps.secret.outputs.available == 'true' && steps.push.outputs.changed == 'true'
+        env:
+          BRANCH: ${{ steps.pr.outputs.branch }}
+        run: |
+          set -euo pipefail
+          gh workflow run required-quality-gate.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+          gh workflow run site-visual-audit.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+      - name: Report result on PR
+        if: always() && steps.pr.outputs.eligible == 'true' && steps.secret.outputs.available == 'true'
+        uses: actions/github-script@v7
+        env:
+          CHANGED: ${{ steps.push.outputs.changed }}
+          CODEX_RESULT: ${{ steps.codex.outputs.final-message }}
+          JOB_STATUS: ${{ job.status }}
+        with:
+          script: |
+            const changed = process.env.CHANGED === "true";
+            const result = (process.env.CODEX_RESULT || "No final agent report was produced.").slice(0, 5000);
+            const body = [
+              "### Automatic CI repair report",
+              "- Failed run: ${{ github.event.workflow_run.html_url }}",
+              "- Agent job: " + process.env.JOB_STATUS,
+              "- Repair commit pushed: " + (changed ? "yes" : "no changes pushed"),
+              changed ? "- Official quality and visual audits were dispatched again on this PR branch." : "- No repair commit was pushed; inspect the agent report and failed logs.",
+              "",
+              result
+            ].join("\n");
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: Number("${{ steps.pr.outputs.number }}"),
+              body
+            });
