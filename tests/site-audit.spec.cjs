@@ -3378,7 +3378,19 @@ test("favorites can be created, organized into collections and reviewed outside 
       choices: ["持っていく", "持ってくる", "持っておく", "持ってしまう"],
       correctAnswer: "持っていく",
       schemaVersion: 1,
-      translations: { fr: { status: "verified", prompt: "Comme il pleut, j'emporte un parapluie." } },
+      translations: {
+        fr: { status: "verified", prompt: "Comme il pleut, j'emporte un parapluie." },
+        en: { status: "verified", prompt: "Because it is raining, I am taking an umbrella." },
+        vi: { status: "verified", prompt: "Vì trời đang mưa nên tôi mang theo ô." },
+        "zh-CN": { status: "verified", prompt: "因为正在下雨，所以我带上了雨伞。" },
+        "zh-TW": { status: "verified", prompt: "因為正在下雨，所以我帶上了雨傘。" },
+        ko: { status: "verified", prompt: "비가 오고 있어서 우산을 가져갑니다." },
+        es: { status: "verified", prompt: "Como está lloviendo, llevo un paraguas." },
+        it: { status: "verified", prompt: "Dato che piove, porto un ombrello." },
+        ne: { status: "verified", prompt: "पानी परिरहेको हुनाले म छाता लिएर जान्छु।" },
+        my: { status: "verified", prompt: "Oleh sebab hujan, saya membawa payung." },
+        be: { status: "verified", prompt: "Паколькі ідзе дождж, я бяру парасон." }
+      },
       translation: "Comme il pleut, j'emporte un parapluie.",
       explanation: "Le mouvement s'éloigne du locuteur."
     });
@@ -3406,7 +3418,25 @@ test("favorites can be created, organized into collections and reviewed outside 
   await expect(page.locator(".favorites-question-card")).toContainText("雨が降っているので");
   await page.locator("[data-question-list-reveal]").click();
   await expect(page.locator(".favorites-answer")).toContainText("持っていく");
-  await expect(page.locator(".favorites-answer")).toContainText("Comme il pleut");
+  const localeCases = [
+    ["fr", "Matière", "Comme il pleut"],
+    ["en", "Subject", "Because it is raining"],
+    ["vi", "Môn học", "Vì trời đang mưa"],
+    ["zh-CN", "科目", "因为正在下雨"],
+    ["zh-TW", "科目", "因為正在下雨"],
+    ["ko", "과목", "비가 오고 있어서"],
+    ["es", "Materia", "Como está lloviendo"],
+    ["it", "Materia", "Dato che piove"],
+    ["ne", "विषय", "पानी परिरहेको"],
+    ["my", "Subjek", "Oleh sebab hujan"],
+    ["be", "Прадмет", "Паколькі ідзе дождж"]
+  ];
+  for (const [locale, subjectLabel, translation] of localeCases) {
+    await page.evaluate(code => window.setAppLanguage(code), locale);
+    await expect(page.locator("#favorites-subject-filter-label")).toHaveText(subjectLabel);
+    await expect(page.locator(".favorites-answer")).toContainText(translation);
+  }
+  await page.evaluate(() => window.setAppLanguage("fr"));
   await page.setViewportSize({ width: 390, height: 844 });
   const fitsMobile = await page.locator("#screen-question-lists").evaluate(node => node.scrollWidth <= window.innerWidth);
   expect(fitsMobile).toBe(true);
