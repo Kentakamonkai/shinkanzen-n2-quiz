@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v93";
+const CACHE_NAME = "akamonkai-study-pwa-v94";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -38,7 +38,9 @@ const APP_SHELL = [
   "./styles.css",
   "./tests-page-enhancements.css",
   "./favorites.css",
+  "./never-shown-questions.css",
   "./tests-page-enhancements.js",
+  "./never-shown-questions.js",
   "./dashboard-button-materials.css",
   "./data.js",
   "./vocabulary.js",
