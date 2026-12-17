@@ -19,5 +19,5 @@ test("question action icon CSS is cache-busted for the centering fix", () => {
   const worker = fs.readFileSync(path.join(__dirname, "..", "service-worker.js"), "utf8");
   assert.match(html, /styles\.css\?v=[^"]+/);
   assert.match(html, /app-version" content="20261217-settings-update-i18n1"/);
-  assert.match(worker, /akamonkai-study-pwa-v95/);
+  assert.match(worker, /akamonkai-study-pwa-v96/);
 });
