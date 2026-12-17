@@ -145,8 +145,9 @@
     my:{nav:"Kegemaran saya",title:"Soalan kegemaran saya",intro:"Cari semula soalan yang disimpan dan susunkannya dalam koleksi.",createPlaceholder:"Nama koleksi…",create:"Cipta koleksi",add:"Tambah ke kegemaran",modalTitle:"Simpan ke kegemaran",modalIntro:"Soalan ini akan disimpan dalam kegemaran. Anda juga boleh menyusunnya dalam satu atau beberapa koleksi.",save:"Simpan kegemaran",all:"Semua kegemaran",collections:"Koleksi saya",search:"Cari dalam kegemaran…",subject:"Semua subjek",sortRecent:"Terbaharu",sortOld:"Terlama",empty:"Belum ada kegemaran. Simpan soalan daripada kuiz.",emptyCollection:"Koleksi ini belum mempunyai soalan.",manage:"Urus koleksi",collection:"Koleksi",recent:"Ditambah",editCollections:"Susun",remove:"Buang daripada kegemaran",deleteConfirm:"Padam koleksi ini? Soalan akan kekal dalam kegemaran.",emptySearch:"Tiada hasil. Cuba carian lain atau tetapkan semula penapis.",reset:"Tetapkan semula",noCollections:"Belum ada koleksi. Cipta satu untuk menyusun kegemaran."},
     be:{nav:"Абранае",title:"Маё абранае",intro:"Знаходзь захаваныя пытанні і ўпарадкоўвай іх у калекцыі.",createPlaceholder:"Назва калекцыі…",create:"Стварыць калекцыю",add:"Дадаць у абранае",modalTitle:"Захаваць у абранае",modalIntro:"Пытанне будзе захавана ў абраным. Таксама можна дадаць яго ў адну або некалькі калекцый.",save:"Захаваць",all:"Усё абранае",collections:"Мае калекцыі",search:"Пошук у абраным…",subject:"Усе прадметы",sortRecent:"Спачатку новыя",sortOld:"Спачатку старыя",empty:"Пакуль няма абранага. Захавай пытанне з тэсту.",emptyCollection:"У гэтай калекцыі пакуль няма пытанняў.",manage:"Кіраванне калекцыямі",collection:"Калекцыя",recent:"Дададзена",editCollections:"Упарадкаваць",remove:"Выдаліць з абранага",deleteConfirm:"Выдаліць калекцыю? Пытанні застануцца ў абраным.",emptySearch:"Нічога не знойдзена. Змяні пошук або скінь фільтры.",reset:"Скінуць",noCollections:"Пакуль няма калекцый. Ствары калекцыю для арганізацыі абранага."}
   };
+  const subjectLabelCopy = {fr:"Matière",en:"Subject",vi:"Môn học","zh-CN":"科目","zh-TW":"科目",ko:"과목",es:"Materia",it:"Materia",ne:"विषय",my:"Subjek",be:"Прадмет"};
   const removeCollectionCopy = {fr:"Retirer de la collection",en:"Remove from collection",vi:"Xóa khỏi bộ sưu tập","zh-CN":"从收藏夹移除","zh-TW":"從收藏夾移除",ko:"컬렉션에서 제거",es:"Quitar de la colección",it:"Rimuovi dalla raccolta",ne:"सङ्ग्रहबाट हटाउनुहोस्",my:"Buang daripada koleksi",be:"Выдаліць з калекцыі"};
-  const labels = () => ({ ...(copy[currentLanguage()] || copy.fr), ...(uiCopy[currentLanguage()] || uiCopy.en), removeFromCollection:removeCollectionCopy[currentLanguage()] || removeCollectionCopy.en });
+  const labels = () => ({ ...(copy[currentLanguage()] || copy.fr), ...(uiCopy[currentLanguage()] || uiCopy.en), subjectLabel:subjectLabelCopy[currentLanguage()] || subjectLabelCopy.en, removeFromCollection:removeCollectionCopy[currentLanguage()] || removeCollectionCopy.en });
   const pageLabels = () => pageCopy[currentLanguage()] || pageCopy.fr;
   const escapeHtml = value => String(value == null ? "" : value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
   const store = createQuestionListStore(window.localStorage, STORAGE_KEY);
@@ -190,6 +191,16 @@
 
   function setCurrent(source, question) {
     if (!source || !question) return;
+    const sourceData = {};
+    [
+      "schemaVersion", "translations", "kind", "translation", "promptTranslations",
+      "sentenceTranslations", "explanations", "grammar", "id", "explanation",
+      "hint", "rule", "meaning", "category", "word", "kanji", "term", "step",
+      "translationIndex"
+    ].forEach(key => {
+      if (question[key] !== undefined) sourceData[key] = question[key];
+    });
+    sourceData._sourceSubject = String(question._sourceSubject || question.subject || "");
     currentQuestions[source] = {
       key: String(question.key || ""),
       subject: String(question.subject || ""),
@@ -197,7 +208,8 @@
       choices: Array.isArray(question.choices) ? question.choices.map(value => String(value)) : [],
       correctAnswer: String(question.correctAnswer || ""),
       translation: String(question.translation || ""),
-      explanation: String(question.explanation || "")
+      explanation: String(question.explanation || ""),
+      sourceData
     };
   }
 
@@ -265,6 +277,8 @@
     document.getElementById("favorites-collections-count").textContent = String(collections.length);
     document.getElementById("favorites-search").placeholder = text.search;
     document.querySelector("#favorites-subject-filter option[value='']").textContent = text.subject;
+    const subjectLabel = document.getElementById("favorites-subject-filter-label");
+    if (subjectLabel) subjectLabel.textContent = text.subjectLabel;
     const allButton = document.getElementById("question-list-all-favorites");
     allButton.classList.toggle("is-active", !activeListId);
     allButton.querySelector("[data-count]").textContent = String(favorites.length);
@@ -297,7 +311,14 @@
     else entries.innerHTML = visible.map(question => {
       const open = revealed.has("favorites|" + question.key);
       const choices = question.choices?.length ? '<ol class="favorites-question-choices">' + question.choices.map(choice => '<li>' + escapeHtml(choice) + '</li>').join("") + '</ol>' : "";
-      const answer = open ? '<div class="favorites-answer"><strong>' + escapeHtml(text.answer) + ' : ' + escapeHtml(question.correctAnswer || "—") + '</strong>' + (question.translation ? '<p><b>' + escapeHtml(text.translation) + ' :</b> ' + escapeHtml(question.translation) + '</p>' : "") + (question.explanation ? '<p><b>' + escapeHtml(text.explanation) + ' :</b> ' + escapeHtml(question.explanation) + '</p>' : "") + '</div>' : "";
+      const sourceData = question.sourceData && typeof question.sourceData === "object" ? question.sourceData : null;
+      const localizedTranslation = sourceData && typeof window.localizedTranslation === "function"
+        ? window.localizedTranslation(sourceData, sourceData.translationIndex)
+        : question.translation;
+      const localizedExplanation = sourceData && typeof window.questionExplanation === "function"
+        ? window.questionExplanation(sourceData)
+        : question.explanation;
+      const answer = open ? '<div class="favorites-answer"><strong>' + escapeHtml(text.answer) + ' : ' + escapeHtml(question.correctAnswer || "—") + '</strong>' + (localizedTranslation ? '<p><b>' + escapeHtml(text.translation) + ' :</b> ' + escapeHtml(localizedTranslation) + '</p>' : "") + (localizedExplanation ? '<p><b>' + escapeHtml(text.explanation) + ' :</b> ' + escapeHtml(localizedExplanation) + '</p>' : "") + '</div>' : "";
       const tags = collections.filter(collection => collection.questionKeys.includes(question.key)).map(collection => '<span class="favorites-collection-tag">' + escapeHtml(collection.name) + '</span>').join("");
       return '<article class="favorites-question-card"><div class="favorites-question-top"><span class="favorites-subject-tag">' + escapeHtml(subjectName(question.subject)) + '</span></div><h3>' + escapeHtml(question.prompt || "—") + '</h3>' + choices + answer + '<div class="favorites-question-bottom"><div class="favorites-question-tags">' + tags + '</div><div class="favorites-question-actions"><button type="button" data-question-list-reveal="' + escapeHtml(question.key) + '">' + escapeHtml(open ? text.hide : text.reveal) + '</button><button type="button" data-question-list-edit-collections="' + escapeHtml(question.key) + '">' + escapeHtml(text.editCollections) + '</button><button type="button" class="is-danger" data-question-list-remove="' + escapeHtml(question.key) + '">' + escapeHtml(activeListId ? text.removeFromCollection : text.remove) + '</button></div></div></article>';
     }).join("");
