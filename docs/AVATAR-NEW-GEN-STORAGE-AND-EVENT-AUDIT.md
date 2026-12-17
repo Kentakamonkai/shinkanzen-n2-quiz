@@ -264,3 +264,65 @@ La nouvelle couverture devra au minimum ajouter :
 ## 9. État de clôture de l'audit
 
 La phase 0 est maintenant beaucoup mieux documentée sur le stockage local et les événements métier, mais elle n'est pas clôturée : l'inspection visuelle des assets et l'inspection du schéma Supabase réellement déployé restent deux prérequis bloquants. La phase de développement du catalogue ne doit pas prétendre connaître les émotions tant que l'inventaire visuel n'est pas validé.
+
+
+## 10. Vérification du schéma Supabase réellement déployé
+
+Le projet Supabase connecté correspondant à l'URL utilisée par `collective-sync.js` a été inspecté en lecture seule le 2026-12-18.
+
+### 10.1 Table `public.player_profiles`
+
+Le schéma déployé confirme les colonnes suivantes :
+- `user_id uuid` (clé primaire, référence `auth.users(id)`) ;
+- `nickname text` ;
+- `updated_at timestamptz` ;
+- `avatar_id integer`, nullable ;
+- `avatar_catalog_version text`, nullable.
+
+La table a RLS activé. Aucun policy `pg_policies` n'est actuellement défini pour cette table et les rôles `anon` / `authenticated` ne disposent pas de privilèges directs de table dans `information_schema.role_table_grants`. Les accès applicatifs passent donc par les RPC autorisées plutôt que par une lecture/écriture directe de la table.
+
+### 10.2 RPC `set_player_profile`
+
+La fonction existe bien dans la base déployée avec la signature exacte :
+
+`set_player_profile(p_nickname text, p_avatar_id integer, p_avatar_catalog_version text) returns boolean`
+
+La fonction :
+- exige un utilisateur authentifié (`auth.uid()`) ;
+- normalise le pseudo à 18 caractères ;
+- accepte un identifiant d'avatar entier nullable dans la plage 0–999 ;
+- exige une version de catalogue non vide ;
+- effectue un upsert dans `public.player_profiles` ;
+- met à jour le pseudo, l'identifiant, la version et la date.
+
+La fonction est `SECURITY DEFINER` avec `search_path` vide et les privilèges observés ne donnent pas `EXECUTE` à `anon` ou `PUBLIC`. La vérification de l'identité authentifiée dans le corps est présente.
+
+### 10.3 RPC de lecture administrative
+
+La fonction `get_admin_player_avatars(p_admin_code text)` existe également et renvoie le pseudo, `avatar_id`, `avatar_catalog_version` et `updated_at`. Elle est `SECURITY DEFINER`. Son mécanisme de contrôle administratif repose sur un code statique dans le corps de la fonction ; ce mécanisme devra faire l'objet d'un audit de sécurité séparé avant de l'utiliser pour de nouvelles fonctions ou de nouvelles données. La valeur du code n'est pas reproduite dans ce document.
+
+### 10.4 Conséquence pour le catalogue New Gen
+
+Il n'est pas nécessaire de convertir l'identifiant distant en chaîne : le contrat Supabase est déjà conçu pour recevoir un entier et une version de catalogue.
+
+Architecture recommandée :
+- le manifeste local associe chaque personnage à un identifiant stable (clé lisible) et à un identifiant entier unique ;
+- `player.avatarId` reste un entier afin de conserver la compatibilité du client et de la RPC ;
+- `player.avatarCatalogVersion` distingue l'ancien catalogue de la nouvelle génération ;
+- la version distante permet aux outils administratifs de distinguer les anciens choix des nouveaux ;
+- les anciens identifiants numériques 0–19 ne doivent pas être interprétés comme des choix New Gen sans vérifier leur version.
+
+Les nouveaux identifiants pourront être choisis dans la plage autorisée et réservés explicitement au catalogue New Gen (par exemple une plage distincte des anciens identifiants), mais leur attribution définitive attend le catalogue visuel validé.
+
+**Important :** aucune donnée de profil n'a été lue ou modifiée pendant cet audit ; seules les métadonnées de schéma, les définitions de fonctions, les privilèges et les policies ont été interrogés.
+
+## 11. Mise à jour de l'état de la phase 0
+
+Le contrat Supabase distant, auparavant incertain, est maintenant confirmé en lecture seule. Cela lève le blocage sur le type de stockage : l'identifiant New Gen peut rester numérique avec une nouvelle version de catalogue.
+
+Restent bloquants avant la PR du manifeste :
+- inspection visuelle des PNG et des planches ;
+- validation du nombre de personnages réellement sélectionnables ;
+- attribution des identifiants stables aux seuls personnages validés ;
+- recherche complète des usages de l'avatar dans les autres scripts et feuilles de style ;
+- vérification du code d'administration existant avant toute extension de sa surface.
