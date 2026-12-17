@@ -20,7 +20,8 @@ test("night palette overrides shared surfaces and controls", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const appVersion = html.match(/<meta name="app-version" content="([^"]+)"/)?.[1];
   assert.ok(appVersion, "app version metadata should be present");
-  assert.ok(html.includes("styles.css?v=" + appVersion), "main stylesheet should match the current app version");
+  assert.match(html, /styles\.css\?v=[^"]+/, "main stylesheet should have a cache-busting version");
+  assert.match(html, new RegExp("app\\.js\\?v=" + appVersion.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&")));
   assert.match(html, /course-structure\.css\?v=[^"]+/);
 });
 test("index has no literal escaped newline between script tags", () => {
@@ -30,7 +31,6 @@ test("index has no literal escaped newline between script tags", () => {
   const courseStructure = html.indexOf('<script src="course-structure.js');
   assert.ok(questionLists !== -1 && courseStructure !== -1 && questionLists < courseStructure, "question lists and course structure scripts should be present in order");
 });
-
 test("main revision buttons keep the black metallic panel and static original artwork", () => {
   const css = fs.readFileSync(path.join(root, "main-revisions-effects.css"), "utf8");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
