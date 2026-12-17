@@ -122,4 +122,68 @@
     window.setAppLanguage = localizedSetAppLanguage;
   }
 
+
+  // Brief, localized captions teach the three icon-only player shortcuts on entry.
+  const playerShortcutCaptions = {
+    fr: ['Stats', 'Sessions', 'Erreurs'],
+    en: ['Stats', 'Sessions', 'Mistakes'],
+    vi: ['Thống kê', 'Phiên học', 'Lỗi'],
+    'zh-CN': ['统计', '学习记录', '错题'],
+    'zh-TW': ['統計', '學習紀錄', '錯題'],
+    ko: ['통계', '학습 기록', '오답'],
+    es: ['Estadísticas', 'Sesiones', 'Errores'],
+    it: ['Statistiche', 'Sessioni', 'Errori'],
+    ne: ['तथ्याङ्क', 'सत्रहरू', 'गल्तीहरू'],
+    my: ['စာရင်းအင်း', 'လေ့လာမှုများ', 'အမှားများ'],
+    be: ['Статыстыка', 'Сесіі', 'Памылкі']
+  };
+  const playerShortcutIds = [
+    'dashboard-progress-btn',
+    'dashboard-sessions-btn',
+    'dashboard-mistakes-btn'
+  ];
+  const playerActions = dashboard.querySelector('.player-card-actions');
+  let playerShortcutHintTimer = 0;
+
+  const updatePlayerShortcutCaptions = () => {
+    const captions = playerShortcutCaptions[currentLanguage] || playerShortcutCaptions.fr;
+    playerShortcutIds.forEach((id, index) => {
+      const button = document.getElementById(id);
+      if (!button) return;
+      let wrapper = button.closest('.player-shortcut-item');
+      if (!wrapper) {
+        wrapper = document.createElement('div');
+        wrapper.className = 'player-shortcut-item';
+        button.parentNode.insertBefore(wrapper, button);
+        wrapper.appendChild(button);
+      }
+      let caption = wrapper.querySelector('.player-shortcut-hint');
+      if (!caption) {
+        caption = document.createElement('span');
+        caption.className = 'player-shortcut-hint';
+        caption.setAttribute('aria-hidden', 'true');
+        wrapper.appendChild(caption);
+      }
+      caption.textContent = captions[index];
+    });
+  };
+
+  const showPlayerShortcutCaptions = () => {
+    if (!playerActions) return;
+    updatePlayerShortcutCaptions();
+    window.clearTimeout(playerShortcutHintTimer);
+    playerActions.classList.add('show-player-shortcut-hints');
+    playerShortcutHintTimer = window.setTimeout(() => {
+      playerActions.classList.remove('show-player-shortcut-hints');
+    }, 1000);
+  };
+
+  updatePlayerShortcutCaptions();
+  if (dashboard.classList.contains('active')) showPlayerShortcutCaptions();
+  if (window.MutationObserver && playerActions) {
+    new MutationObserver(() => {
+      if (dashboard.classList.contains('active')) showPlayerShortcutCaptions();
+    }).observe(dashboard, { attributes: true, attributeFilter: ['class'] });
+  }
+
 })();
