@@ -209,3 +209,47 @@
   content:none!important;
   display:none!important;
 }
+
+
+/* Localized one-second hints below the three player-card icon shortcuts.
+   The caption row is reserved permanently to prevent layout movement. */
+#screen-dashboard .player-card-actions .player-shortcut-item{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  min-width:0;
+  gap:3px;
+}
+#screen-dashboard .player-card-actions .player-shortcut-item>.profile-detail-btn{
+  width:100%;
+  min-width:0;
+}
+#screen-dashboard .player-card-actions .player-shortcut-hint{
+  display:block;
+  min-height:11px;
+  height:11px;
+  overflow:hidden;
+  color:#9aabc0;
+  font:600 9px/11px var(--ui-font,"DM Sans",Arial,sans-serif);
+  letter-spacing:.025em;
+  text-align:center;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .16s ease,visibility .16s ease;
+  pointer-events:none;
+}
+#screen-dashboard .player-card-actions.show-player-shortcut-hints .player-shortcut-hint{
+  opacity:1;
+  visibility:visible;
+}
+@media(max-width:560px){
+  #screen-dashboard .player-card-actions .player-shortcut-hint{
+    font-size:9px;
+    min-height:11px;
+    height:11px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #screen-dashboard .player-card-actions .player-shortcut-hint{transition:none!important}
+}
