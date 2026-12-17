@@ -3381,6 +3381,7 @@ test("favorites can be created, organized into collections and reviewed outside 
   await expect(page.locator("#screen-question-lists")).toHaveClass(/active/);
   await expect(page.locator("#favorites-collections-panel")).toBeVisible();
   await expect(page.locator("#favorites-review-btn")).toBeEnabled();
+  await page.locator("#favorites-collections-panel summary").click();
   await page.locator('[data-question-list-select]') .filter({ hasText: "Grammaire difficile" }).click();
   await expect(page.locator("#question-list-active-header h2")).toHaveText("Grammaire difficile");
   await expect(page.locator(".favorites-question-card")).toContainText("雨が降っているので");
