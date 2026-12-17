@@ -313,11 +313,11 @@
       const open = revealed.has("favorites|" + question.key);
       const choices = question.choices?.length ? '<ol class="favorites-question-choices">' + question.choices.map(choice => '<li>' + escapeHtml(choice) + '</li>').join("") + '</ol>' : "";
       const sourceData = question.sourceData && typeof question.sourceData === "object" ? question.sourceData : null;
-      const localizedTranslation = sourceData && typeof window.localizedTranslation === "function"
-        ? window.localizedTranslation(sourceData, sourceData.translationIndex)
+      const localizedTranslation = sourceData && typeof localizedTranslation === "function"
+        ? localizedTranslation(sourceData, sourceData.translationIndex)
         : question.translation;
-      const localizedExplanation = sourceData && typeof window.questionExplanation === "function"
-        ? window.questionExplanation(sourceData)
+      const localizedExplanation = sourceData && typeof questionExplanation === "function"
+        ? questionExplanation(sourceData)
         : question.explanation;
       const answer = open ? '<div class="favorites-answer"><strong>' + escapeHtml(text.answer) + ' : ' + escapeHtml(question.correctAnswer || "—") + '</strong>' + (localizedTranslation ? '<p><b>' + escapeHtml(text.translation) + ' :</b> ' + escapeHtml(localizedTranslation) + '</p>' : "") + (localizedExplanation ? '<p><b>' + escapeHtml(text.explanation) + ' :</b> ' + escapeHtml(localizedExplanation) + '</p>' : "") + '</div>' : "";
       const tags = collections.filter(collection => collection.questionKeys.includes(question.key)).map(collection => '<span class="favorites-collection-tag">' + escapeHtml(collection.name) + '</span>').join("");
