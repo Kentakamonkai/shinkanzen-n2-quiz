@@ -6,7 +6,7 @@ for transparency and overlays a provisional 3x2 grid solely as a visual aid.
 The grid is explicitly not treated as a crop recommendation.
 """
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 import json
 import math
 
