@@ -46,6 +46,12 @@
     cutoff.setHours(0,0,0,0);cutoff.setDate(cutoff.getDate()-(days-1));
     return rows.filter(row=>{const d=new Date(row.session&&row.session.createdAt||0);return !Number.isNaN(d.getTime())&&d>=cutoff;});
   }
+  function radarValues(summary){
+    return SUBJECTS.map(subject=>{
+      const accuracy=summary&&summary.bySubject&&summary.bySubject[subject.id]&&summary.bySubject[subject.id].accuracy;
+      return accuracy===null||accuracy===undefined?0:Math.max(0,Math.min(100,Number(accuracy)||0))/100;
+    });
+  }
   function calculateStreaks(events){
     const ordered=(Array.isArray(events)?events:[]).slice().sort((a,b)=>Number(a.timestamp||0)-Number(b.timestamp||0));
     let current=0,best=0;
@@ -55,7 +61,7 @@
     });
     return {current,best};
   }
-  const api={SUBJECTS,subjectId,summarize,filterByPeriod,calculateStreaks};
+  const api={SUBJECTS,subjectId,summarize,filterByPeriod,radarValues,calculateStreaks};
   if(typeof module==="object"&&module.exports)module.exports=api;
   if(root)root.ProgressDashboardUtils=api;
 })(typeof window!=="undefined"?window:globalThis);
