@@ -24,9 +24,9 @@
     const cx=180,cy=145,r=94,n=5,angle=i=>-Math.PI/2+i*2*Math.PI/n,point=(i,scale)=>[cx+Math.cos(angle(i))*r*scale,cy+Math.sin(angle(i))*r*scale];
     const grid=[.25,.5,.75,1].map(scale=>'<polygon points="'+Array.from({length:n},(_,i)=>point(i,scale).join(",")).join(" ")+'" class="neo-radar-grid"/>').join("");
     const axes=U.SUBJECTS.map((s,i)=>{const p=point(i,1);return '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" class="neo-radar-axis"/>';}).join("");
-    const values=U.SUBJECTS.map(s=>summary.bySubject[s.id].accuracy===null?null:summary.bySubject[s.id].accuracy/100);
-    const complete=values.every(v=>v!==null);
-    const poly=complete?'<polygon points="'+U.SUBJECTS.map((s,i)=>point(i,values[i]).join(",")).join(" ")+'" class="neo-radar-area"/>':"";
+    const values=U.radarValues(summary);
+    const hasSubjectData=U.SUBJECTS.some(s=>summary.bySubject[s.id].accuracy!==null);
+    const poly=hasSubjectData?'<polygon points="'+U.SUBJECTS.map((s,i)=>point(i,values[i]).join(",")).join(" ")+'" class="neo-radar-area"/>':"";
     const dots=U.SUBJECTS.map((s,i)=>{if(values[i]===null)return "";const p=point(i,values[i]);return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="'+s.color+'"><title>'+s.label+' · '+summary.bySubject[s.id].accuracy+'%</title></circle>';}).join("");
     return '<svg viewBox="0 0 360 290" role="img" aria-label="'+esc(copy().radar)+'">'+grid+axes+poly+dots+U.SUBJECTS.map((s,i)=>{const p=point(i,1.23);return '<text x="'+p[0]+'" y="'+(p[1]+4)+'" text-anchor="middle" class="neo-radar-label">'+esc(s.label)+'</text>';}).join("")+'</svg>';
   }
