@@ -1,6 +1,7 @@
 /* Mes favoris — graphite et vert sauge */
 #screen-question-lists.question-lists-screen{--fa:#829b78;--fs:#607b58;--fi:var(--ink,#202522);--fm:var(--muted,#788078);--fp:var(--card,#fff);--fl:var(--line,rgba(73,91,74,.16));width:min(100%,900px);max-width:900px;color:var(--fi)}
 #screen-question-lists .favorites-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px}
+#screen-question-lists.question-lists-screen .favorites-heading-copy h1{color:var(--fi)}
 #screen-question-lists .favorites-heading-copy h1{margin:0;font-size:clamp(27px,4vw,36px);line-height:1.15;letter-spacing:-.04em;color:var(--fi)}
 #screen-question-lists .favorites-heading-copy p{margin:6px 0 0;color:var(--fm);font-size:12px;line-height:1.5}
 #screen-question-lists .favorites-total{display:flex;align-items:baseline;gap:6px;flex-shrink:0;color:var(--fm);font-size:11px}
