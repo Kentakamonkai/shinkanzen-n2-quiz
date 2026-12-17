@@ -23,7 +23,7 @@ test("favorites subject filter accessible label follows all 11 interface languag
   const lists = fs.readFileSync(path.join(root, "question-lists.js"), "utf8");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const locales = ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"];
-  for (const locale of locales) assert.match(lists, new RegExp(locale.replace("-", "\\-") + ":"));
+  for (const locale of locales) assert.ok(lists.includes(locale + ":"), "missing locale: " + locale);
   assert.match(lists, /subjectLabelCopy/);
   assert.match(lists, /favorites-subject-filter-label/);
   assert.match(html, /id="favorites-subject-filter-label"/);
