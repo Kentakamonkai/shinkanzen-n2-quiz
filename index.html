@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="dashboard-button-materials.css?v=20261217-player-hints1">
   <link rel="stylesheet" href="tests-page-enhancements.css?v=20261217-tests-art-progress1">
 <link rel="stylesheet" href="favorites.css?v=20261217-favorites-v1">
+<link rel="stylesheet" href="never-shown-questions.css?v=20261217-never-shown1">
 </head>
 <body>
 <div class="grain"></div>
@@ -519,6 +520,10 @@
     <button id="settings-update-btn" class="primary-btn settings-update-btn" type="button">Mettre à jour le site</button>
     <p id="settings-update-status" class="muted settings-update-status" role="status" aria-live="polite"></p>
   </div>
+  <section class="settings-card settings-never-shown-card" aria-labelledby="settings-never-shown-title">
+    <div class="settings-card-heading"><span class="settings-card-icon" aria-hidden="true">⊘</span><div><h2 id="settings-never-shown-title">Questions exclues</h2><p id="settings-never-shown-description">Consulte les questions que tu as choisi de ne plus revoir et réintègre-les si tu le souhaites.</p></div></div>
+    <button id="settings-never-shown-open" class="secondary-btn settings-never-shown-open" type="button"><span id="settings-never-shown-label">Gérer les questions exclues</span><span aria-hidden="true">→</span></button>
+  </section>
   <section class="settings-card settings-share-card" aria-labelledby="settings-share-title">
     <div class="settings-card-heading"><span class="settings-card-icon settings-share-icon" aria-hidden="true">↗</span><div><h2 id="settings-share-title" data-settings-share="shareTitle">Partager l’application</h2><p data-settings-share="shareLead">Fais découvrir ton espace de révision à tes amis.</p></div></div>
     <div class="settings-share-actions">
@@ -528,6 +533,13 @@
     <p id="settings-share-status" class="settings-share-status" role="status" aria-live="polite"></p>
   </section>
   <div class="sticky-actions"><button id="settings-back" class="secondary-btn" data-onboarding="back">Retour</button></div>
+</section>
+
+<section id="screen-never-shown" class="screen never-shown-screen">
+  <div class="section-heading"><p class="eyebrow" id="never-shown-kicker">GESTION DES QUESTIONS</p><h1 id="never-shown-title">Questions exclues</h1><p class="muted" id="never-shown-intro">Les questions que tu as choisi de ne plus revoir. Tu peux les réintégrer à tout moment.</p></div>
+  <div class="never-shown-summary"><strong id="never-shown-count">0</strong><span id="never-shown-count-label">questions exclues</span></div>
+  <div id="never-shown-list" class="never-shown-list" aria-live="polite"></div>
+  <div class="sticky-actions"><button id="never-shown-back" class="secondary-btn" type="button">← Retour aux paramètres</button></div>
 </section>
 
 <section id="screen-feedback" class="screen feedback-screen">
@@ -813,7 +825,7 @@
 
 <script src="random-all-results.js?v=20261206-random-02-report1"></script>
 <script src="scripts/progress-chart-utils.js?v=20261212-random-restart-reading1"></script>
-<script src="app.js?v=20261217-tests-art-progress1"></script>
+<script src="app.js?v=20261217-never-shown1"></script>
 <script src="scripts/progress-dashboard-utils.js?v=20261216-streaks-redtests1"></script>
 <script src="progress-dashboard.js?v=20261216-stats-language-icons1"></script>
 <script src="n3.js?v=20261207-personal-question-lists1"></script>
@@ -859,5 +871,6 @@
 <script src="scripts/kotoba-theme-betsu-adapter.js?v=20261209-kotoba-theme-consumer1"></script>
 <script src="scripts/kotoba-random-all-adapter.js?v=20261209-kotoba-random-all1"></script>
 <script src="tests-page-enhancements.js?v=20261217-tests-art-progress1"></script>
+<script src="never-shown-questions.js?v=20261217-never-shown1"></script>
 </body>
 </html>
