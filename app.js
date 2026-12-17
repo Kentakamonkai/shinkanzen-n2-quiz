@@ -1616,6 +1616,7 @@ function renderQuestion(){
     const choices=Array.isArray(question.choices)?question.choices:[];
     const answerIndex=Number(question.answer);
     window.questionLists.setCurrent("main",{
+      ...question,
       key:source+":"+(question.id||question.grammar||question.translationIndex||question.prompt||state.index),
       subject:source,
       prompt:question.prompt||"",
