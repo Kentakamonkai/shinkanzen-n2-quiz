@@ -3,112 +3,100 @@
 
   const STORAGE_KEY = "shinkanzen-personal-question-lists-v1";
 
-  function clone(value) {
-    return JSON.parse(JSON.stringify(value));
-  }
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
 
   function createQuestionListStore(storage, key) {
     const store = storage;
     const storageKey = key || STORAGE_KEY;
-    let state;
-
-    function persist() {
-      store.setItem(storageKey, JSON.stringify(state));
-    }
-
+    const normalizeQuestion = question => ({
+      key: String(question.key || "").slice(0, 300),
+      subject: String(question.subject || "grammar-n2").slice(0, 80),
+      prompt: String(question.prompt || ""),
+      choices: Array.isArray(question.choices) ? question.choices.map(String) : [],
+      correctAnswer: String(question.correctAnswer || ""),
+      translation: String(question.translation || ""),
+      explanation: String(question.explanation || ""),
+      savedAt: question.savedAt || new Date().toISOString()
+    });
+    function persist() { store.setItem(storageKey, JSON.stringify(state)); }
     function read() {
       try {
         const raw = store.getItem(storageKey);
-        if (!raw) {
+        if (!raw) return { version: 2, favorites: [], collections: [] };
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.favorites) && Array.isArray(parsed.collections)) {
+          const favorites = parsed.favorites.filter(q => q && typeof q.key === "string").map(normalizeQuestion);
+          const keys = new Set(favorites.map(q => q.key));
           return {
-            version: 1,
-            lists: [{ id: "list-default", name: "À revoir", questions: [] }]
+            version: 2,
+            favorites,
+            collections: parsed.collections.filter(x => x && typeof x.id === "string" && typeof x.name === "string")
+              .map(x => ({ id:x.id, name:x.name.slice(0,60), questionKeys:Array.isArray(x.questionKeys) ? [...new Set(x.questionKeys.filter(k => keys.has(k)))] : [] }))
           };
         }
-        const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.lists)) throw new Error("Invalid question-list data");
-        return {
-          version: 1,
-          lists: parsed.lists.filter(list => list && typeof list.id === "string" && typeof list.name === "string")
-            .map(list => ({ id: list.id, name: list.name.slice(0, 60), questions: Array.isArray(list.questions) ? list.questions : [] }))
-        };
+        if (!parsed || !Array.isArray(parsed.lists)) throw new Error("Invalid legacy favorites data");
+        const byKey = new Map();
+        parsed.lists.forEach(list => (Array.isArray(list.questions) ? list.questions : []).forEach(question => {
+          if (question && question.key && !byKey.has(question.key)) byKey.set(question.key, normalizeQuestion(question));
+        }));
+        const favorites = [...byKey.values()];
+        const keys = new Set(favorites.map(q => q.key));
+        const collections = parsed.lists
+          .filter(list => list && typeof list.id === "string" && typeof list.name === "string" && !(list.id === "list-default" && list.name === "À revoir"))
+          .map(list => ({
+            id:list.id,
+            name:list.name.slice(0,60),
+            questionKeys:[...new Set((Array.isArray(list.questions) ? list.questions : []).map(q => q && q.key).filter(k => keys.has(k)))]
+          }));
+        return { version:2, favorites, collections };
       } catch (error) {
-        return { version: 1, lists: [{ id: "list-default", name: "À revoir", questions: [] }] };
+        return { version:2, favorites:[], collections:[] };
       }
     }
-
-    state = read();
-    try {
-      if (!store.getItem(storageKey)) persist();
-    } catch (error) {}
-
-    function findList(id) {
-      return state.lists.find(list => list.id === id);
-    }
-
+    let state = read();
+    try { if (!store.getItem(storageKey) || JSON.parse(store.getItem(storageKey)).version !== 2) persist(); } catch (error) { try { persist(); } catch (_) {} }
+    function findCollection(id) { return state.collections.find(item => item.id === id); }
     function createList(name) {
-      const label = String(name || "").trim().replace(/\s+/g, " ").slice(0, 60);
-      if (!label || state.lists.some(list => list.name.toLocaleLowerCase() === label.toLocaleLowerCase())) return null;
-      const id = "list-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
-      state.lists.push({ id, name: label, questions: [] });
-      persist();
-      return id;
+      const label = String(name || "").trim().replace(/\s+/g," ").slice(0,60);
+      if (!label || state.collections.some(item => item.name.toLocaleLowerCase() === label.toLocaleLowerCase())) return null;
+      const id = "collection-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8);
+      state.collections.push({ id, name:label, questionKeys:[] }); persist(); return id;
     }
-
-    function renameList(id, name) {
-      const list = findList(id);
-      const label = String(name || "").trim().replace(/\s+/g, " ").slice(0, 60);
-      if (!list || !label || state.lists.some(item => item.id !== id && item.name.toLocaleLowerCase() === label.toLocaleLowerCase())) return false;
-      list.name = label;
-      persist();
-      return true;
+    function renameList(id,name) {
+      const item=findCollection(id), label=String(name||"").trim().replace(/\s+/g," ").slice(0,60);
+      if (!item || !label || state.collections.some(x=>x.id!==id && x.name.toLocaleLowerCase()===label.toLocaleLowerCase())) return false;
+      item.name=label; persist(); return true;
     }
-
     function deleteList(id) {
-      const before = state.lists.length;
-      state.lists = state.lists.filter(list => list.id !== id);
-      if (state.lists.length === before) return false;
-      persist();
-      return true;
+      const before=state.collections.length; state.collections=state.collections.filter(x=>x.id!==id);
+      if(state.collections.length===before)return false; persist(); return true;
     }
-
-    function addQuestion(listId, question) {
-      const list = findList(listId);
-      if (!list || !question || !String(question.key || "").trim()) return false;
-      if (list.questions.some(item => item.key === question.key)) return false;
-      const safeQuestion = {
-        key: String(question.key).slice(0, 300),
-        subject: String(question.subject || "grammar-n2").slice(0, 80),
-        prompt: String(question.prompt || ""),
-        choices: Array.isArray(question.choices) ? question.choices.map(choice => String(choice)) : [],
-        correctAnswer: String(question.correctAnswer || ""),
-        translation: String(question.translation || ""),
-        explanation: String(question.explanation || ""),
-        savedAt: new Date().toISOString()
-      };
-      list.questions.push(safeQuestion);
-      persist();
-      return true;
+    function addFavorite(question) {
+      if(!question || !String(question.key||"").trim() || state.favorites.some(q=>q.key===question.key))return false;
+      state.favorites.push(normalizeQuestion(question)); persist(); return true;
     }
-
-    function removeQuestion(listId, questionKey) {
-      const list = findList(listId);
-      if (!list) return false;
-      const before = list.questions.length;
-      list.questions = list.questions.filter(item => item.key !== questionKey);
-      if (before === list.questions.length) return false;
-      persist();
-      return true;
+    function removeFavorite(key) {
+      const before=state.favorites.length; state.favorites=state.favorites.filter(q=>q.key!==key);
+      if(before===state.favorites.length)return false;
+      state.collections.forEach(collection=>{collection.questionKeys=collection.questionKeys.filter(k=>k!==key);});
+      persist(); return true;
     }
-
-    return {
-      getState: () => clone(state),
-      createList,
-      renameList,
-      deleteList,
-      addQuestion,
-      removeQuestion
-    };
+    function addToCollection(id,key) {
+      const collection=findCollection(id);
+      if(!collection || !state.favorites.some(q=>q.key===key) || collection.questionKeys.includes(key))return false;
+      collection.questionKeys.push(key); persist(); return true;
+    }
+    function removeFromCollection(id,key) {
+      const collection=findCollection(id); if(!collection)return false;
+      const before=collection.questionKeys.length; collection.questionKeys=collection.questionKeys.filter(k=>k!==key);
+      if(before===collection.questionKeys.length)return false; persist(); return true;
+    }
+    function addQuestion(id,question) {
+      const added=addFavorite(question);
+      return addToCollection(id,question && question.key) || added;
+    }
+    function removeQuestion(id,key) { return removeFromCollection(id,key); }
+    return { getState:()=>clone(state), createList, renameList, deleteList, addQuestion, removeQuestion, addFavorite, removeFavorite, addToCollection, removeFromCollection, isFavorite:key=>state.favorites.some(q=>q.key===key) };
   }
 
   if (typeof module === "object" && module.exports) {
@@ -144,7 +132,21 @@
     be: { eyebrow:"ТВОЙ АСАБІСТЫ НАТАТНІК", listNameLabel:"Назва новага спісу", defaultList:"Паўтарыць" }
   };
   const currentLanguage = () => window.getAppLanguage?.() || localStorage.getItem("shinkanzenN2Language") || document.documentElement.lang || "fr";
-  const labels = () => copy[currentLanguage()] || copy.fr;
+  const uiCopy = {
+    fr:{nav:"Mes favoris",title:"Mes favoris",intro:"Retrouve tes questions enregistrées et organise-les dans tes collections.",createPlaceholder:"Nom de la collection…",create:"Créer une collection",add:"Ajouter aux favoris",modalTitle:"Enregistrer dans mes favoris",modalIntro:"Cette question sera ajoutée à tes favoris. Tu peux aussi la classer dans une ou plusieurs collections.",save:"Enregistrer le favori",all:"Tous mes favoris",collections:"Mes collections",search:"Rechercher dans mes favoris…",subject:"Toutes les matières",sortRecent:"Plus récents",sortOld:"Plus anciens",empty:"Aucun favori pour le moment. Enregistre une question depuis un quiz pour la retrouver ici.",emptyCollection:"Cette collection ne contient aucune question.",manage:"Organiser les collections",collection:"Collection",recent:"Ajouté le",editCollections:"Organiser",remove:"Retirer des favoris",deleteConfirm:"Supprimer cette collection ? Les questions resteront dans tes favoris.",emptySearch:"Aucun résultat. Essaie une autre recherche ou réinitialise les filtres.",reset:"Réinitialiser",noCollections:"Aucune collection. Tu peux en créer une pour organiser tes favoris."},
+    en:{nav:"My favorites",title:"My favorites",intro:"Find your saved questions and organize them into collections.",createPlaceholder:"Collection name…",create:"Create collection",add:"Add to favorites",modalTitle:"Save to my favorites",modalIntro:"This question will be saved to your favorites. You can also add it to one or more collections.",save:"Save favorite",all:"All favorites",collections:"My collections",search:"Search my favorites…",subject:"All subjects",sortRecent:"Newest first",sortOld:"Oldest first",empty:"No favorites yet. Save a question from a quiz and it will appear here.",emptyCollection:"This collection has no questions yet.",manage:"Manage collections",collection:"Collection",recent:"Added",editCollections:"Organize",remove:"Remove from favorites",deleteConfirm:"Delete this collection? Its questions will remain in your favorites.",emptySearch:"No results. Try another search or reset the filters.",reset:"Reset",noCollections:"No collections yet. Create one to organize your favorites."},
+    vi:{nav:"Yêu thích",title:"Câu hỏi yêu thích",intro:"Tìm lại câu hỏi đã lưu và sắp xếp chúng vào các bộ sưu tập.",createPlaceholder:"Tên bộ sưu tập…",create:"Tạo bộ sưu tập",add:"Thêm vào yêu thích",modalTitle:"Lưu vào mục yêu thích",modalIntro:"Câu hỏi sẽ được lưu vào mục yêu thích. Bạn cũng có thể thêm vào một hoặc nhiều bộ sưu tập.",save:"Lưu yêu thích",all:"Tất cả yêu thích",collections:"Bộ sưu tập",search:"Tìm trong mục yêu thích…",subject:"Tất cả môn học",sortRecent:"Mới nhất",sortOld:"Cũ nhất",empty:"Chưa có câu hỏi yêu thích. Hãy lưu câu hỏi từ bài kiểm tra.",emptyCollection:"Bộ sưu tập này chưa có câu hỏi.",manage:"Quản lý bộ sưu tập",collection:"Bộ sưu tập",recent:"Đã thêm",editCollections:"Sắp xếp",remove:"Bỏ yêu thích",deleteConfirm:"Xóa bộ sưu tập? Câu hỏi vẫn được giữ trong mục yêu thích.",emptySearch:"Không tìm thấy kết quả. Hãy thử tìm kiếm khác hoặc đặt lại bộ lọc.",reset:"Đặt lại",noCollections:"Chưa có bộ sưu tập. Hãy tạo một bộ sưu tập để sắp xếp yêu thích."},
+    "zh-CN":{nav:"我的收藏",title:"我的收藏",intro:"找回已收藏的题目，并将它们整理到不同的收藏夹中。",createPlaceholder:"收藏夹名称…",create:"创建收藏夹",add:"加入收藏",modalTitle:"保存到我的收藏",modalIntro:"此题将保存到收藏中。你也可以将它归入一个或多个收藏夹。",save:"保存收藏",all:"全部收藏",collections:"我的收藏夹",search:"搜索收藏…",subject:"全部科目",sortRecent:"最新优先",sortOld:"最早优先",empty:"还没有收藏题目。请在测验中收藏题目。",emptyCollection:"此收藏夹暂无题目。",manage:"管理收藏夹",collection:"收藏夹",recent:"添加于",editCollections:"整理",remove:"取消收藏",deleteConfirm:"删除此收藏夹？其中的题目仍会保留在收藏中。",emptySearch:"没有找到结果。请尝试其他搜索或重置筛选。",reset:"重置",noCollections:"还没有收藏夹。创建一个来整理收藏吧。"},
+    "zh-TW":{nav:"我的收藏",title:"我的收藏",intro:"找回已收藏的題目，並將它們整理到不同的收藏夾。",createPlaceholder:"收藏夾名稱…",create:"建立收藏夾",add:"加入收藏",modalTitle:"儲存到我的收藏",modalIntro:"此題會儲存到收藏中。你也可以將它歸入一個或多個收藏夾。",save:"儲存收藏",all:"全部收藏",collections:"我的收藏夾",search:"搜尋收藏…",subject:"全部科目",sortRecent:"最新優先",sortOld:"最早優先",empty:"目前沒有收藏題目。請在測驗中收藏題目。",emptyCollection:"此收藏夾目前沒有題目。",manage:"管理收藏夾",collection:"收藏夾",recent:"加入於",editCollections:"整理",remove:"取消收藏",deleteConfirm:"刪除此收藏夾？其中的題目仍會保留在收藏中。",emptySearch:"找不到結果。請嘗試其他搜尋或重設篩選。",reset:"重設",noCollections:"目前沒有收藏夾。建立一個來整理收藏吧。"},
+    ko:{nav:"즐겨찾기",title:"내 즐겨찾기",intro:"저장한 문제를 다시 찾고 컬렉션으로 정리하세요.",createPlaceholder:"컬렉션 이름…",create:"컬렉션 만들기",add:"즐겨찾기에 추가",modalTitle:"즐겨찾기에 저장",modalIntro:"이 문제는 즐겨찾기에 저장됩니다. 하나 이상의 컬렉션에 분류할 수도 있습니다.",save:"즐겨찾기 저장",all:"전체 즐겨찾기",collections:"내 컬렉션",search:"즐겨찾기 검색…",subject:"모든 과목",sortRecent:"최신순",sortOld:"오래된 순",empty:"아직 즐겨찾기가 없습니다. 퀴즈에서 문제를 저장해 보세요.",emptyCollection:"이 컬렉션에는 아직 문제가 없습니다.",manage:"컬렉션 관리",collection:"컬렉션",recent:"추가 날짜",editCollections:"정리",remove:"즐겨찾기에서 제거",deleteConfirm:"컬렉션을 삭제할까요? 문제는 즐겨찾기에 남아 있습니다.",emptySearch:"결과가 없습니다. 검색어나 필터를 바꿔 보세요.",reset:"초기화",noCollections:"컬렉션이 없습니다. 즐겨찾기를 정리할 컬렉션을 만들어 보세요."},
+    es:{nav:"Mis favoritos",title:"Mis favoritos",intro:"Encuentra tus preguntas guardadas y organízalas en colecciones.",createPlaceholder:"Nombre de la colección…",create:"Crear colección",add:"Añadir a favoritos",modalTitle:"Guardar en mis favoritos",modalIntro:"La pregunta se guardará en favoritos. También puedes clasificarla en una o varias colecciones.",save:"Guardar favorito",all:"Todos mis favoritos",collections:"Mis colecciones",search:"Buscar en favoritos…",subject:"Todas las materias",sortRecent:"Más recientes",sortOld:"Más antiguos",empty:"Todavía no tienes favoritos. Guarda una pregunta desde un cuestionario.",emptyCollection:"Esta colección aún no contiene preguntas.",manage:"Organizar colecciones",collection:"Colección",recent:"Añadido",editCollections:"Organizar",remove:"Quitar de favoritos",deleteConfirm:"¿Eliminar esta colección? Las preguntas seguirán en tus favoritos.",emptySearch:"No hay resultados. Prueba otra búsqueda o restablece los filtros.",reset:"Restablecer",noCollections:"Aún no hay colecciones. Crea una para organizar tus favoritos."},
+    it:{nav:"I miei preferiti",title:"I miei preferiti",intro:"Ritrova le domande salvate e organizzale in raccolte.",createPlaceholder:"Nome della raccolta…",create:"Crea raccolta",add:"Aggiungi ai preferiti",modalTitle:"Salva nei preferiti",modalIntro:"La domanda verrà salvata nei preferiti. Puoi anche inserirla in una o più raccolte.",save:"Salva preferito",all:"Tutti i preferiti",collections:"Le mie raccolte",search:"Cerca nei preferiti…",subject:"Tutte le materie",sortRecent:"Più recenti",sortOld:"Più vecchi",empty:"Non hai ancora preferiti. Salva una domanda da un quiz.",emptyCollection:"Questa raccolta non contiene ancora domande.",manage:"Organizza raccolte",collection:"Raccolta",recent:"Aggiunto",editCollections:"Organizza",remove:"Rimuovi dai preferiti",deleteConfirm:"Eliminare questa raccolta? Le domande resteranno nei preferiti.",emptySearch:"Nessun risultato. Prova un'altra ricerca o azzera i filtri.",reset:"Reimposta",noCollections:"Non ci sono raccolte. Creane una per organizzare i preferiti."},
+    ne:{nav:"मनपर्ने",title:"मेरा मनपर्ने प्रश्नहरू",intro:"सुरक्षित प्रश्नहरू फेला पार्नुहोस् र सङ्ग्रहहरूमा व्यवस्थित गर्नुहोस्।",createPlaceholder:"सङ्ग्रहको नाम…",create:"सङ्ग्रह बनाउनुहोस्",add:"मनपर्नेमा थप्नुहोस्",modalTitle:"मनपर्नेमा सुरक्षित गर्नुहोस्",modalIntro:"यो प्रश्न मनपर्नेमा सुरक्षित हुनेछ। यसलाई एक वा धेरै सङ्ग्रहमा पनि राख्न सक्नुहुन्छ।",save:"सुरक्षित गर्नुहोस्",all:"सबै मनपर्ने",collections:"मेरा सङ्ग्रहहरू",search:"मनपर्नेमा खोज्नुहोस्…",subject:"सबै विषय",sortRecent:"नयाँ पहिले",sortOld:"पुराना पहिले",empty:"अहिलेसम्म मनपर्ने छैनन्। क्विजबाट प्रश्न सुरक्षित गर्नुहोस्।",emptyCollection:"यो सङ्ग्रहमा प्रश्न छैन।",manage:"सङ्ग्रह व्यवस्थापन",collection:"सङ्ग्रह",recent:"थपिएको",editCollections:"व्यवस्थित",remove:"मनपर्नेबाट हटाउनुहोस्",deleteConfirm:"यो सङ्ग्रह मेटाउने? प्रश्नहरू मनपर्नेमा रहनेछन्।",emptySearch:"नतिजा भेटिएन। अर्को खोज वा फिल्टर रिसेट गर्नुहोस्।",reset:"रिसेट",noCollections:"सङ्ग्रह छैन। मनपर्ने व्यवस्थित गर्न एउटा बनाउनुहोस्।"},
+    my:{nav:"Kegemaran saya",title:"Soalan kegemaran saya",intro:"Cari semula soalan yang disimpan dan susunkannya dalam koleksi.",createPlaceholder:"Nama koleksi…",create:"Cipta koleksi",add:"Tambah ke kegemaran",modalTitle:"Simpan ke kegemaran",modalIntro:"Soalan ini akan disimpan dalam kegemaran. Anda juga boleh menyusunnya dalam satu atau beberapa koleksi.",save:"Simpan kegemaran",all:"Semua kegemaran",collections:"Koleksi saya",search:"Cari dalam kegemaran…",subject:"Semua subjek",sortRecent:"Terbaharu",sortOld:"Terlama",empty:"Belum ada kegemaran. Simpan soalan daripada kuiz.",emptyCollection:"Koleksi ini belum mempunyai soalan.",manage:"Urus koleksi",collection:"Koleksi",recent:"Ditambah",editCollections:"Susun",remove:"Buang daripada kegemaran",deleteConfirm:"Padam koleksi ini? Soalan akan kekal dalam kegemaran.",emptySearch:"Tiada hasil. Cuba carian lain atau tetapkan semula penapis.",reset:"Tetapkan semula",noCollections:"Belum ada koleksi. Cipta satu untuk menyusun kegemaran."},
+    be:{nav:"Абранае",title:"Маё абранае",intro:"Знаходзь захаваныя пытанні і ўпарадкоўвай іх у калекцыі.",createPlaceholder:"Назва калекцыі…",create:"Стварыць калекцыю",add:"Дадаць у абранае",modalTitle:"Захаваць у абранае",modalIntro:"Пытанне будзе захавана ў абраным. Таксама можна дадаць яго ў адну або некалькі калекцый.",save:"Захаваць",all:"Усё абранае",collections:"Мае калекцыі",search:"Пошук у абраным…",subject:"Усе прадметы",sortRecent:"Спачатку новыя",sortOld:"Спачатку старыя",empty:"Пакуль няма абранага. Захавай пытанне з тэсту.",emptyCollection:"У гэтай калекцыі пакуль няма пытанняў.",manage:"Кіраванне калекцыямі",collection:"Калекцыя",recent:"Дададзена",editCollections:"Упарадкаваць",remove:"Выдаліць з абранага",deleteConfirm:"Выдаліць калекцыю? Пытанні застануцца ў абраным.",emptySearch:"Нічога не знойдзена. Змяні пошук або скінь фільтры.",reset:"Скінуць",noCollections:"Пакуль няма калекцый. Ствары калекцыю для арганізацыі абранага."}
+  };
+  const removeCollectionCopy = {fr:"Retirer de la collection",en:"Remove from collection",vi:"Xóa khỏi bộ sưu tập","zh-CN":"从收藏夹移除","zh-TW":"從收藏夾移除",ko:"컬렉션에서 제거",es:"Quitar de la colección",it:"Rimuovi dalla raccolta",ne:"सङ्ग्रहबाट हटाउनुहोस्",my:"Buang daripada koleksi",be:"Выдаліць з калекцыі"};
+  const labels = () => ({ ...(copy[currentLanguage()] || copy.fr), ...(uiCopy[currentLanguage()] || uiCopy.en), removeFromCollection:removeCollectionCopy[currentLanguage()] || removeCollectionCopy.en });
   const pageLabels = () => pageCopy[currentLanguage()] || pageCopy.fr;
   const escapeHtml = value => String(value == null ? "" : value).replace(/[&<>"']/g, char => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
   const store = createQuestionListStore(window.localStorage, STORAGE_KEY);
@@ -164,7 +166,7 @@
   }
 
   function updateActionButtons(language) {
-    const text = copy[language] || copy.fr;
+    const text = labels();
     document.querySelectorAll(".question-list-add-btn").forEach(button => {
       button.textContent = "＋ " + text.add;
       button.title = text.addTitle;
@@ -191,22 +193,22 @@
   }
 
   function renderModal() {
-    const modal = document.getElementById("question-list-modal");
-    if (!modal) return;
-    const text = labels();
-    const options = modal.querySelector("#question-list-modal-options");
-    const state = store.getState();
-    const selected = new Set(Array.from(modal.querySelectorAll("[data-question-list-choice]:checked")).map(input => input.value));
-    options.innerHTML = state.lists.map(list => {
-      const checked = selected.has(list.id) || (selected.size === 0 && state.lists.length === 1);
-      return '<label class="question-list-modal-option"><input type="checkbox" data-question-list-choice value="' + escapeHtml(list.id) + '"' + (checked ? " checked" : "") + '><span>' + escapeHtml(list.name) + '</span><small>' + list.questions.length + '</small></label>';
-    }).join("");
-    modal.querySelector("#question-list-modal-title").textContent = text.modalTitle;
-    modal.querySelector("#question-list-modal-intro").textContent = text.modalIntro;
-    modal.querySelector("#question-list-modal-new-name").placeholder = text.createPlaceholder;
-    modal.querySelector("#question-list-modal-create").textContent = text.modalCreate;
-    modal.querySelector("#question-list-modal-save").textContent = text.save;
-    modal.querySelector("#question-list-modal-cancel").textContent = text.cancel;
+    const modal=document.getElementById("question-list-modal"); if(!modal)return;
+    const text=labels(),state=store.getState(),question=currentQuestions[activeSource];
+    const selected=new Set(Array.from(modal.querySelectorAll("[data-question-list-choice]:checked")).map(input=>input.value));
+    const existing=question ? new Set(state.collections.filter(x=>x.questionKeys.includes(question.key)).map(x=>x.id)) : new Set();
+    const useExisting=modal.dataset.selectionInitialized!=="true";
+    modal.dataset.selectionInitialized="true";
+    modal.querySelector("#question-list-modal-options").innerHTML=state.collections.length ? state.collections.map(collection=>{
+      const checked=selected.has(collection.id)||(useExisting&&existing.has(collection.id));
+      return '<label class="question-list-modal-option"><input type="checkbox" data-question-list-choice value="'+escapeHtml(collection.id)+'"'+(checked?" checked":"")+'><span>'+escapeHtml(collection.name)+'</span><small>'+collection.questionKeys.length+'</small></label>';
+    }).join("") : '<p class="favorites-modal-no-collections">'+escapeHtml(text.noCollections)+'</p>';
+    modal.querySelector("#question-list-modal-title").textContent=text.modalTitle;
+    modal.querySelector("#question-list-modal-intro").textContent=text.modalIntro;
+    modal.querySelector("#question-list-modal-new-name").placeholder=text.createPlaceholder;
+    modal.querySelector("#question-list-modal-create").textContent=text.create;
+    modal.querySelector("#question-list-modal-save").textContent=text.save;
+    modal.querySelector("#question-list-modal-cancel").textContent=text.cancel;
   }
 
   function openAddModal(source) {
@@ -214,6 +216,7 @@
     activeSource = source;
     const modal = document.getElementById("question-list-modal");
     modal.hidden = false;
+    modal.dataset.selectionInitialized = "false";
     modal.querySelector("#question-list-modal-status").textContent = "";
     modal.querySelector("#question-list-modal-new-name").value = "";
     renderModal();
@@ -226,55 +229,53 @@
   }
 
   function renderPage() {
-    const text = labels();
-    const extra = pageLabels();
-    const page = document.getElementById("screen-question-lists");
-    if (!page) return;
-    document.getElementById("question-lists-eyebrow").textContent = extra.eyebrow;
-    document.getElementById("question-lists-title").textContent = text.title;
-    document.getElementById("question-lists-intro").textContent = text.intro;
-    document.getElementById("question-list-create-name").placeholder = text.createPlaceholder;
-    const createLabel = page.querySelector('label[for="question-list-create-name"]');
-    if (createLabel) createLabel.textContent = extra.listNameLabel;
-    document.getElementById("question-list-create-submit").querySelector("span:last-child").textContent = text.create;
-    document.getElementById("question-lists-back").textContent = text.back;
-    const state = store.getState();
-    if (!state.lists.some(list => list.id === activeListId)) activeListId = state.lists[0] ? state.lists[0].id : null;
-    const active = state.lists.find(list => list.id === activeListId);
-    const manager = document.getElementById("question-lists-manager");
-    const displayListName = list => list.id === "list-default" && list.name === "À revoir" ? extra.defaultList : list.name;
-    manager.innerHTML = state.lists.length ? state.lists.map(list =>
-      '<button type="button" role="listitem" class="question-list-tab' + (list.id === activeListId ? " is-active" : "") + '" data-question-list-select="' + escapeHtml(list.id) + '">' +
-        '<span class="question-list-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v9.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 8.5h17"/></svg></span>' +
-        '<span class="question-list-tab-copy"><strong>' + escapeHtml(displayListName(list)) + '</strong><small class="question-list-tab-count">' + list.questions.length + ' ' + escapeHtml(text.count) + '</small></span>' +
-        '<span class="question-list-tab-chevron" aria-hidden="true">›</span></button>'
-    ).join("") : '<div class="question-list-empty">' + escapeHtml(text.emptyLists) + '</div>';
-    const activeHeader = document.getElementById("question-list-active-header");
-    const entries = document.getElementById("question-list-entries");
-    if (!active) {
-      activeHeader.innerHTML = "";
-      entries.innerHTML = '<div class="question-list-empty question-list-empty-main">' + escapeHtml(text.emptyLists) + '</div>';
-    } else {
-      activeHeader.innerHTML =
-        '<div class="question-list-active-title"><span class="question-list-active-mark" aria-hidden="true">✦</span><h2>' + escapeHtml(displayListName(active)) + '</h2></div>' +
-        '<div class="question-list-management"><button type="button" data-question-list-rename="' + escapeHtml(active.id) + '">' + escapeHtml(text.rename) + '</button><button type="button" data-question-list-delete="' + escapeHtml(active.id) + '">' + escapeHtml(text.delete) + '</button></div>';
-      entries.innerHTML = active.questions.length ? active.questions.map((question, index) => {
-        const open = revealed.has(active.id + "|" + question.key);
-        const choices = question.choices.length ? '<ol class="question-list-entry-choices">' + question.choices.map(choice => '<li>' + escapeHtml(choice) + '</li>').join("") + '</ol>' : "";
-        const answer = open ? '<div class="question-list-entry-answer"><strong>' + escapeHtml(text.answer) + ' : ' + escapeHtml(question.correctAnswer || "—") + '</strong>' +
-          (question.translation ? '<p><b>' + escapeHtml(text.translation) + ' :</b> ' + escapeHtml(question.translation) + '</p>' : "") +
-          (question.explanation ? '<p><b>' + escapeHtml(text.explanation) + ' :</b> ' + escapeHtml(question.explanation) + '</p>' : "") + '</div>' : "";
-        return '<article class="question-list-entry"><div class="question-list-entry-head"><span class="question-list-entry-subject">' + escapeHtml(subjectName(question.subject)) + '</span><span class="question-list-entry-index">' + String(index + 1).padStart(2, "0") + '</span><button type="button" class="question-list-remove-btn" data-question-list-remove="' + escapeHtml(question.key) + '" aria-label="' + escapeHtml(text.remove) + '">× <span>' + escapeHtml(text.remove) + '</span></button></div><h3>' + escapeHtml(question.prompt || "—") + '</h3>' + choices + answer + '<div class="question-list-entry-footer question-list-entry-actions"><button type="button" class="question-list-reveal-btn" data-question-list-reveal="' + escapeHtml(question.key) + '"><span aria-hidden="true">' + (open ? "⌃" : "⌄") + '</span>' + escapeHtml(open ? text.hide : text.reveal) + '</button></div></article>';
-      }).join("") : '<div class="question-list-empty question-list-empty-main">' + escapeHtml(text.emptyList) + '</div>';
-    }
-    const nav = document.getElementById("dashboard-question-lists-btn");
-    if (nav) {
-      const span = nav.querySelector(".player-shortcut-label");
-      if (span) span.textContent = text.nav;
-    }
+    const text=labels(),page=document.getElementById("screen-question-lists"); if(!page)return;
+    document.getElementById("question-lists-eyebrow").textContent=text.title.toLocaleUpperCase();
+    document.getElementById("question-lists-title").textContent=text.title;
+    document.getElementById("question-lists-intro").textContent=text.intro;
+    document.getElementById("question-list-create-name").placeholder=text.createPlaceholder;
+    const createLabel=page.querySelector('label[for="question-list-create-name"]'); if(createLabel)createLabel.textContent=text.createPlaceholder;
+    document.getElementById("question-list-create-submit").querySelector("span:last-child").textContent=text.create;
+    document.getElementById("question-lists-back").textContent=text.back;
+    const state=store.getState(),favorites=state.favorites,collections=state.collections;
+    if(activeListId&&!collections.some(x=>x.id===activeListId))activeListId=null;
+    const total=document.getElementById("favorites-total"); if(total)total.textContent=String(favorites.length);
+    document.getElementById("favorites-total-label").textContent=text.nav.toLocaleUpperCase();
+    document.getElementById("favorites-sidebar-kicker").textContent=text.collections.toLocaleUpperCase();
+    const allBtn=document.getElementById("question-list-all-favorites");
+    if(allBtn){allBtn.classList.toggle("is-active",!activeListId);allBtn.querySelector("[data-count]").textContent=String(favorites.length);allBtn.querySelector("[data-favorites-all-label]").textContent=text.all;}
+    document.getElementById("favorites-collections-heading").textContent=text.collections;
+    document.getElementById("favorites-search").placeholder=text.search;
+    document.querySelector("#favorites-subject-filter option[value='']").textContent=text.subject;
+    document.querySelector("#favorites-sort option[value='recent']").textContent=text.sortRecent;
+    document.querySelector("#favorites-sort option[value='old']").textContent=text.sortOld;
+    const manager=document.getElementById("question-lists-manager");
+    manager.innerHTML=collections.length?collections.map(collection=>
+      '<div class="favorites-collection-card'+(collection.id===activeListId?" is-active":"")+'"><button type="button" class="favorites-collection-select" data-question-list-select="'+escapeHtml(collection.id)+'"><span class="favorites-collection-icon" aria-hidden="true">▤</span><span class="favorites-collection-copy"><strong>'+escapeHtml(collection.name)+'</strong><small>'+collection.questionKeys.length+' · '+escapeHtml(text.collection)+'</small></span><span class="favorites-collection-arrow" aria-hidden="true">›</span></button><span class="favorites-collection-actions"><button type="button" data-question-list-rename="'+escapeHtml(collection.id)+'" aria-label="'+escapeHtml(text.rename)+'">···</button></span></div>'
+    ).join(""):'<p class="favorites-no-collections">'+escapeHtml(text.noCollections)+'</p>';
+    const search=document.getElementById("favorites-search"),subject=document.getElementById("favorites-subject-filter"),sort=document.getElementById("favorites-sort");
+    const query=(search?.value||"").trim().toLocaleLowerCase(),subjectValue=subject?.value||"";
+    let visible=favorites.filter(question=>{
+      const collection=collections.find(x=>x.id===activeListId);
+      const inCollection=!activeListId||!!collection?.questionKeys.includes(question.key);
+      const haystack=[question.prompt,question.translation,question.explanation,question.correctAnswer,...(question.choices||[])].join(" ").toLocaleLowerCase();
+      return inCollection&&(!subjectValue||question.subject===subjectValue)&&(!query||haystack.includes(query));
+    });
+    visible.sort((a,b)=>{const diff=new Date(b.savedAt||0)-new Date(a.savedAt||0);return sort?.value==="old"?-diff:diff;});
+    const active=collections.find(x=>x.id===activeListId),activeHeader=document.getElementById("question-list-active-header"),entries=document.getElementById("question-list-entries");
+    activeHeader.innerHTML='<div class="favorites-results-heading"><div><p class="favorites-section-kicker">'+escapeHtml(active?text.collection:text.all)+'</p><h2>'+escapeHtml(active?active.name:text.all)+'</h2></div><span class="favorites-results-count">'+visible.length+' / '+(active?active.questionKeys.length:favorites.length)+'</span></div>'+(active?'<div class="favorites-active-actions"><button type="button" data-question-list-rename="'+escapeHtml(active.id)+'">'+escapeHtml(text.rename)+'</button><button type="button" class="is-danger" data-question-list-delete="'+escapeHtml(active.id)+'">'+escapeHtml(text.delete)+'</button></div>':"");
+    if(!favorites.length)entries.innerHTML='<div class="favorites-empty-state"><span class="favorites-empty-icon" aria-hidden="true">✦</span><h3>'+escapeHtml(text.empty)+'</h3></div>';
+    else if(!visible.length)entries.innerHTML='<div class="favorites-empty-state favorites-empty-filtered"><h3>'+escapeHtml(active?text.emptyCollection:text.emptySearch)+'</h3><button type="button" data-favorites-reset>'+escapeHtml(text.reset)+'</button></div>';
+    else entries.innerHTML=visible.map(question=>{
+      const open=revealed.has("favorites|"+question.key),choices=question.choices?.length?'<ol class="favorites-question-choices">'+question.choices.map(choice=>'<li>'+escapeHtml(choice)+'</li>').join("")+'</ol>':"";
+      const answer=open?'<div class="favorites-answer"><strong>'+escapeHtml(text.answer)+' : '+escapeHtml(question.correctAnswer||"—")+'</strong>'+(question.translation?'<p><b>'+escapeHtml(text.translation)+' :</b> '+escapeHtml(question.translation)+'</p>':"")+(question.explanation?'<p><b>'+escapeHtml(text.explanation)+' :</b> '+escapeHtml(question.explanation)+'</p>':"")+'</div>':"";
+      const tags=collections.filter(x=>x.questionKeys.includes(question.key)).map(x=>'<span class="favorites-collection-tag">'+escapeHtml(x.name)+'</span>').join("");
+      const date=question.savedAt?new Date(question.savedAt).toLocaleDateString(currentLanguage()==="fr"?"fr-FR":undefined):"";
+      return '<article class="favorites-question-card"><div class="favorites-question-top"><span class="favorites-subject-tag">'+escapeHtml(subjectName(question.subject))+'</span><time>'+escapeHtml(date)+'</time></div><h3>'+escapeHtml(question.prompt||"—")+'</h3>'+choices+answer+'<div class="favorites-question-bottom"><div class="favorites-question-tags">'+tags+'</div><div class="favorites-question-actions"><button type="button" data-question-list-reveal="'+escapeHtml(question.key)+'">'+escapeHtml(open?text.hide:text.reveal)+'</button><button type="button" data-question-list-edit-collections="'+escapeHtml(question.key)+'">'+escapeHtml(text.editCollections)+'</button><button type="button" class="is-danger" data-question-list-remove="'+escapeHtml(question.key)+'">'+escapeHtml(activeListId?text.removeFromCollection:text.remove)+'</button></div></div></article>';
+    }).join("");
+    const nav=document.getElementById("dashboard-question-lists-btn"); if(nav){const span=nav.querySelector(".player-shortcut-label");if(span)span.textContent=text.nav;nav.setAttribute("aria-label",text.nav);nav.title=text.nav;}
     updateActionButtons(currentLanguage());
-    const modal = document.getElementById("question-list-modal");
-    if (modal && !modal.hidden) renderModal();
+    const modal=document.getElementById("question-list-modal");if(modal&&!modal.hidden)renderModal();
   }
 
   function createListFromInput(input, selectNew) {
@@ -313,6 +314,8 @@
     });
 
     document.getElementById("question-lists-back").addEventListener("click", () => screen("dashboard"));
+    document.getElementById("question-list-all-favorites").addEventListener("click", () => { activeListId = null; renderPage(); });
+    ["favorites-search","favorites-subject-filter","favorites-sort"].forEach(id => document.getElementById(id).addEventListener(id === "favorites-search" ? "input" : "change", renderPage));
     document.getElementById("dashboard-question-lists-btn").addEventListener("click", () => {
       renderPage();
       screen("question-lists");
@@ -324,14 +327,21 @@
       if (reveal) {
         const text = labels();
         const selected = Array.from(modal.querySelectorAll("[data-question-list-choice]:checked")).map(input => input.value);
-        if (!selected.length) {
-          modal.querySelector("#question-list-modal-status").textContent = text.choose;
-          return;
-        }
         const question = currentQuestions[activeSource];
-        let added = 0;
-        selected.forEach(id => { if (store.addQuestion(id, question)) added++; });
-        modal.querySelector("#question-list-modal-status").textContent = added ? text.saved : text.duplicate;
+        if (!question || !question.key) return;
+        store.addFavorite(question);
+        const state = store.getState();
+        if (activeSource === "favorite") {
+          state.collections.forEach(collection => {
+            const shouldContain = selected.includes(collection.id);
+            const hasIt = collection.questionKeys.includes(question.key);
+            if (shouldContain && !hasIt) store.addToCollection(collection.id, question.key);
+            if (!shouldContain && hasIt) store.removeFromCollection(collection.id, question.key);
+          });
+        } else {
+          selected.forEach(id => store.addToCollection(id, question.key));
+        }
+        modal.querySelector("#question-list-modal-status").textContent = text.saved;
         renderPage();
         window.setTimeout(closeModal, 650);
       }
@@ -356,30 +366,38 @@
         openAddModal(add.dataset.questionListAdd);
         return;
       }
-      const select = event.target.closest("[data-question-list-select]");
-      if (select) {
-        activeListId = select.dataset.questionListSelect;
-        revealed.clear();
-        renderPage();
+      const reset = event.target.closest("[data-favorites-reset]");
+      if (reset) {
+        const search=document.getElementById("favorites-search"), subject=document.getElementById("favorites-subject-filter");
+        if(search) search.value=""; if(subject) subject.value="";
+        renderPage(); return;
+      }
+      const editCollections = event.target.closest("[data-question-list-edit-collections]");
+      if (editCollections) {
+        const question=store.getState().favorites.find(item=>item.key===editCollections.dataset.questionListEditCollections);
+        if(question){currentQuestions.favorite=question;activeSource="favorite";const modal=document.getElementById("question-list-modal");modal.hidden=false;modal.dataset.selectionInitialized="false";modal.querySelector("#question-list-modal-status").textContent="";modal.querySelector("#question-list-modal-new-name").value="";renderModal();}
         return;
       }
+      const select = event.target.closest("[data-question-list-select]");
+      if (select) { activeListId=select.dataset.questionListSelect; revealed.clear(); renderPage(); return; }
       const reveal = event.target.closest("[data-question-list-reveal]");
       if (reveal) {
-        const key = activeListId + "|" + reveal.dataset.questionListReveal;
+        const key = "favorites|" + reveal.dataset.questionListReveal;
         if (revealed.has(key)) revealed.delete(key); else revealed.add(key);
         renderPage();
         return;
       }
       const remove = event.target.closest("[data-question-list-remove]");
       if (remove) {
-        store.removeQuestion(activeListId, remove.dataset.questionListRemove);
-        revealed.delete(activeListId + "|" + remove.dataset.questionListRemove);
+        if(activeListId) store.removeFromCollection(activeListId,remove.dataset.questionListRemove);
+        else store.removeFavorite(remove.dataset.questionListRemove);
+        revealed.delete("favorites|" + remove.dataset.questionListRemove);
         renderPage();
         return;
       }
       const rename = event.target.closest("[data-question-list-rename]");
       if (rename) {
-        const list = store.getState().lists.find(item => item.id === rename.dataset.questionListRename);
+        const list = store.getState().collections.find(item => item.id === rename.dataset.questionListRename);
         const name = window.prompt(labels().rename + " :", list ? list.name : "");
         if (name !== null) store.renameList(rename.dataset.questionListRename, name);
         renderPage();

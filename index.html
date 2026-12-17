@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="exam-calendar.css?v=20261212-agenda-fixed1">
 <link rel="stylesheet" href="dashboard-button-materials.css?v=20261216-agenda-bind-guard1">
   <link rel="stylesheet" href="tests-page-enhancements.css?v=20261217-tests-art-progress1">
+<link rel="stylesheet" href="favorites.css?v=20261217-favorites-v1">
 </head>
 <body>
 <div class="grain"></div>
@@ -441,18 +442,32 @@
   <div class="sticky-actions"><button id="mistakes-back" class="secondary-btn" type="button">Retour à l’accueil</button></div>
 </section>
 <section id="screen-question-lists" class="screen app-page question-lists-screen">
-  <div class="section-heading"><p class="eyebrow" id="question-lists-eyebrow">TON CARNET PERSONNEL</p><h1 id="question-lists-title">Mes listes de questions</h1><p class="muted" id="question-lists-intro">Garde les questions importantes ici et revois-les à ton rythme, en dehors des quiz.</p></div>
+  <div class="favorites-hero">
+    <div class="favorites-hero-copy">
+      <p class="eyebrow" id="question-lists-eyebrow">PERSONAL STUDY LIBRARY</p>
+      <h1 id="question-lists-title">Mes favoris</h1>
+      <p class="muted" id="question-lists-intro">Retrouve tes questions enregistrées et organise-les dans tes collections.</p>
+    </div>
+    <div class="favorites-total-card"><span class="favorites-total-icon" aria-hidden="true">✦</span><strong id="favorites-total">0</strong><small id="favorites-total-label">FAVORIS</small></div>
+  </div>
   <div id="question-lists-workspace" class="question-lists-workspace">
-    <aside class="question-lists-sidebar">
-      <div class="question-lists-sidebar-kicker" aria-hidden="true"><span>✦</span></div>
+    <aside class="question-lists-sidebar" aria-label="Organisation des favoris">
+      <div class="favorites-sidebar-topline"><span class="favorites-sidebar-kicker" id="favorites-sidebar-kicker">BIBLIOTHÈQUE</span><span class="favorites-sidebar-spark" aria-hidden="true">✧</span></div>
+      <button id="question-list-all-favorites" class="favorites-all-button is-active" type="button"><span class="favorites-all-icon" aria-hidden="true">✦</span><span data-favorites-all-label>Tous mes favoris</span><b data-count>0</b></button>
+      <div class="favorites-collections-heading"><h2 id="favorites-collections-heading">Mes collections</h2><span>01</span></div>
+      <div id="question-lists-manager" class="question-lists-manager"></div>
       <form id="question-list-create-form" class="question-list-create-form">
-        <label class="sr-only" for="question-list-create-name">Nom de la nouvelle liste</label>
-        <input id="question-list-create-name" type="text" maxlength="60" placeholder="Nom de la nouvelle liste…" autocomplete="off">
-        <button class="primary-btn" type="submit" id="question-list-create-submit"><span aria-hidden="true">＋</span><span>Créer une liste</span></button>
+        <label class="sr-only" for="question-list-create-name">Nom de la collection</label>
+        <input id="question-list-create-name" type="text" maxlength="60" placeholder="Nom de la collection…" autocomplete="off">
+        <button class="favorites-create-button" type="submit" id="question-list-create-submit"><span aria-hidden="true">＋</span><span>Créer une collection</span></button>
       </form>
-      <div id="question-lists-manager" class="question-lists-manager" ></div>
     </aside>
     <div class="question-lists-main">
+      <div class="favorites-toolbar">
+        <label class="favorites-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="favorites-search" type="search" placeholder="Rechercher dans mes favoris…" autocomplete="off"></label>
+        <label class="favorites-filter"><span class="sr-only">Matière</span><select id="favorites-subject-filter"><option value="">Toutes les matières</option><option value="grammar-n2">文法N2</option><option value="grammar-n3">文法N3</option><option value="vocabulary">語彙</option><option value="kanji">漢字</option><option value="theme-betsu">テーマ別</option></select></label>
+        <label class="favorites-sort"><span class="sr-only">Tri</span><select id="favorites-sort"><option value="recent">Plus récents</option><option value="old">Plus anciens</option></select></label>
+      </div>
       <div id="question-list-active-header" class="question-list-active-header"></div>
       <div id="question-list-entries" class="question-list-entries" aria-live="polite"></div>
     </div>
@@ -831,7 +846,7 @@
 <script src="study-companion.js?v=20261214-settings-logo-companion1"></script>
 <script src="live-localization.js?v=20261202-live-localization2"></script>
 <script src="update-manager.js?v=20261209-update-01"></script>
-<script src="question-lists.js?v=20261208-question-lists-live-language1"></script>
+<script src="question-lists.js?v=20261217-favorites-v1"></script>
 <script src="course-structure.js?v=20261212-home-player-compact1"></script>
 <script src="dashboard-home-layout.js?v=20261214-school-wide-exams1"></script>
 <script src="exam-calendar.js?v=20261216-agenda-bind-guard1"></script>
