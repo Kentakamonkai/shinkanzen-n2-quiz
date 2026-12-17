@@ -405,7 +405,7 @@
         }
         modal.querySelector("#question-list-modal-status").textContent = text.saved;
         renderPage();
-        window.setTimeout(closeModal, 650);
+        closeModal();
       }
     });
 
