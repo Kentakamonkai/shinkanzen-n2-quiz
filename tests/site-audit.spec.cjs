@@ -3349,15 +3349,8 @@ test("Random All final results and review points are grouped under all five subj
 });
 
 test("favorites can be created, organized into collections and reviewed outside quizzes", async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.removeItem("shinkanzen-personal-question-lists-v1");
-    try {
-      const profile = JSON.parse(localStorage.getItem("n2-player-profile-v1") || "{}");
-      profile.setupComplete = true;
-      localStorage.setItem("n2-player-profile-v1", JSON.stringify(profile));
-    } catch (error) {}
-  });
   await prepare(page);
+  await page.evaluate(() => localStorage.removeItem("shinkanzen-personal-question-lists-v1"));
 
   await expect(page.locator(".question-list-add-btn")).toHaveCount(4);
   await page.evaluate(() => {
