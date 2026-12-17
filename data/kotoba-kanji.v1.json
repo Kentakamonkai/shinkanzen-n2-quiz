@@ -14133,7 +14133,7 @@
   },
   {
     "schemaVersion": 1,
-    "id": "kanji-step2-n148-9c0635458d6370e7",
+    "id": "kanji-step2-n148-2ea1bca1ab12d014",
     "module": "漢字",
     "category": "漢字",
     "chapter": "step-2-101-150",
@@ -14150,13 +14150,13 @@
     "status": "draft",
     "provenance": {
       "sourceFile": "kanji-study-data-91-190.js",
-      "sourceId": "legacy-9c0635458d6370e7",
+      "sourceId": "legacy-2ea1bca1ab12d014",
       "notes": "Imported from the legacy kanji study row; the row identity is content-derived, not array-position-derived."
     },
     "translations": {},
     "kanji": "他",
     "word": "その他",
-    "reading": "そのほか",
+    "reading": "そのた",
     "step": 2,
     "number": 148
   },

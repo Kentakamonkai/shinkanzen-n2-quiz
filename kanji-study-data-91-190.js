@@ -1478,7 +1478,7 @@ window.KANJI_STUDY_DATA = (window.KANJI_STUDY_DATA || []).concat(
     "number": 148,
     "kanji": "他",
     "word": "その他",
-    "reading": "そのほか",
+    "reading": "そのた",
     "example": "夏の旅行は交通費その他で約1万円かかります。"
   },
   {
