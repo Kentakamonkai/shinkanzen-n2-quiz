@@ -3379,9 +3379,8 @@ test("favorites can be created, organized into collections and reviewed outside 
 
   await page.locator("#dashboard-question-lists-btn").click();
   await expect(page.locator("#screen-question-lists")).toHaveClass(/active/);
-  await expect(page.locator("#question-lists-workspace")).toBeVisible();
-  await expect(page.locator(".question-lists-sidebar")).toBeVisible();
-  await expect(page.locator(".question-lists-main")).toBeVisible();
+  await expect(page.locator("#favorites-collections-panel")).toBeVisible();
+  await expect(page.locator("#favorites-review-btn")).toBeEnabled();
   await page.locator('[data-question-list-select]') .filter({ hasText: "Grammaire difficile" }).click();
   await expect(page.locator("#question-list-active-header h2")).toHaveText("Grammaire difficile");
   await expect(page.locator(".favorites-question-card")).toContainText("雨が降っているので");
@@ -3391,6 +3390,8 @@ test("favorites can be created, organized into collections and reviewed outside 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator("#question-lists-workspace")).toBeVisible();
   const listLayout = await page.locator("#question-lists-workspace").evaluate(node => getComputedStyle(node).gridTemplateColumns.split(" ").length);
+  await page.locator("#favorites-review-btn").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   expect(listLayout).toBe(1);
 
 });

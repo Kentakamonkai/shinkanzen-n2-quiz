@@ -37,7 +37,7 @@ const APP_SHELL = [
   "./n2-extra-question-corrections.js",
   "./styles.css",
   "./tests-page-enhancements.css",
-  "./favorites.css",
+  "./favorites.css?v=20261217-favorites-simple1",
   "./never-shown-questions.css",
   "./tests-page-enhancements.js",
   "./never-shown-questions.js",
