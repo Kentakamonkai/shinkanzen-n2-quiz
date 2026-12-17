@@ -3349,8 +3349,25 @@ test("Random All final results and review points are grouped under all five subj
 });
 
 test("favorites can be created, organized into collections and reviewed outside quizzes", async ({ page }) => {
-  await prepare(page);
-  await page.evaluate(() => localStorage.removeItem("shinkanzen-personal-question-lists-v1"));
+  // Seed the complete profile in one init script before app.js reads localStorage.
+  // Two independent addInitScript calls have no guaranteed execution order.
+  await page.addInitScript(() => {
+    localStorage.setItem("shinkanzenN2Language", "fr");
+    localStorage.setItem("n2-experience-mode-v1", "personalized");
+    localStorage.setItem("n2-player-profile-v1", JSON.stringify({
+      name: "Audit Playwright",
+      avatarId: 4,
+      xp: 0,
+      xpByDay: {},
+      completed: [],
+      earned: [],
+      title: "Débutant",
+      setupComplete: true
+    }));
+    localStorage.removeItem("shinkanzen-personal-question-lists-v1");
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
 
   await expect(page.locator(".question-list-add-btn")).toHaveCount(4);
   await page.evaluate(() => {
