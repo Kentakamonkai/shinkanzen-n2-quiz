@@ -1,7 +1,7 @@
 /* Mes favoris — premium personal library */
 #screen-question-lists.question-lists-screen{
-  --fav-accent:#4d91ee;--fav-accent-strong:#2869c5;--fav-ink:#17263c;--fav-muted:#75849a;
-  --fav-panel:rgba(255,255,255,.88);--fav-panel-solid:#fff;--fav-line:rgba(82,112,151,.18);
+  --fav-accent:#4d91ee;--fav-accent-strong:#2869c5;--fav-ink:var(--ink,#17263c);--fav-muted:var(--muted,#75849a);
+  --fav-panel:var(--card,#fff);--fav-panel-solid:var(--card,#fff);--fav-line:var(--line,rgba(82,112,151,.18));
   width:min(100%,1120px);max-width:1120px;color:var(--fav-ink);
 }
 #screen-question-lists .favorites-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 25px;padding:25px 28px;border:1px solid rgba(102,151,211,.2);border-radius:24px;background:radial-gradient(ellipse at 90% 0%,rgba(82,150,238,.17),transparent 42%),linear-gradient(135deg,rgba(255,255,255,.96),rgba(241,247,255,.88));box-shadow:0 16px 38px rgba(30,68,119,.08),inset 0 1px 0 rgba(255,255,255,.9)}
@@ -94,3 +94,11 @@ body[data-theme="night"] #screen-question-lists .favorites-empty-state,body.dark
 @media(max-width:540px){#screen-question-lists .favorites-hero{align-items:flex-start;padding:19px 17px;border-radius:19px}#screen-question-lists .favorites-total-card{flex-basis:76px;padding:10px 7px;border-radius:14px}#screen-question-lists .favorites-total-card strong{font-size:25px}#screen-question-lists .favorites-hero h1{font-size:32px}#screen-question-lists .favorites-hero .muted{font-size:12px}#screen-question-lists .question-list-create-form{grid-template-columns:1fr}#screen-question-lists .favorites-toolbar{grid-template-columns:1fr 1fr;gap:7px}#screen-question-lists .favorites-search{grid-column:1/-1}#screen-question-lists .favorites-search,#screen-question-lists .favorites-filter,#screen-question-lists .favorites-sort{min-height:43px}#screen-question-lists .favorites-question-card{padding:14px 13px}#screen-question-lists .favorites-question-bottom{align-items:flex-start;flex-direction:column}#screen-question-lists .favorites-question-actions{justify-content:flex-start;width:100%}#screen-question-lists .favorites-question-actions button{min-height:35px}}
 @media(max-width:360px){#screen-question-lists .favorites-toolbar{grid-template-columns:1fr}#screen-question-lists .favorites-search{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){#screen-question-lists .favorites-collection-card,#screen-question-lists .favorites-question-card,#screen-question-lists .favorites-create-button{transition:none}}
+
+body[data-theme="sakura"] #screen-question-lists{--fav-accent:#d77d9c;--fav-accent-strong:#a84e73}
+body[data-theme="matcha"] #screen-question-lists{--fav-accent:#6b9b70;--fav-accent-strong:#477653}
+body[data-theme="retro"] #screen-question-lists{--fav-accent:#9b78e6;--fav-accent-strong:#5945a3}
+body[data-theme="classic"] #screen-question-lists{--fav-accent:#6e9884;--fav-accent-strong:#426d59}
+body[data-theme="retro"] #screen-question-lists .favorites-question-card,
+body[data-theme="retro"] #screen-question-lists .favorites-hero,
+body[data-theme="retro"] #screen-question-lists .favorites-total-card{border-radius:8px;box-shadow:4px 4px 0 rgba(39,32,88,.12)}
