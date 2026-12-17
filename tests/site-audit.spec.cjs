@@ -3487,7 +3487,7 @@ test("player card shows three compact, accessible shortcut icons and moves secon
 
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileLayout = await buttons.first().evaluate(node => {
-    const parent = node.parentElement;
+    const parent = node.closest(".player-card-actions");
     const rect = parent.getBoundingClientRect();
     const childRects = [...parent.children].map(child => child.getBoundingClientRect());
     return {
