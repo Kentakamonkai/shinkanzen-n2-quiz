@@ -3377,6 +3377,8 @@ test("favorites can be created, organized into collections and reviewed outside 
       prompt: "雨が降っているので、傘を（　　　）。",
       choices: ["持っていく", "持ってくる", "持っておく", "持ってしまう"],
       correctAnswer: "持っていく",
+      schemaVersion: 1,
+      translations: { fr: { status: "verified", prompt: "Comme il pleut, j'emporte un parapluie." } },
       translation: "Comme il pleut, j'emporte un parapluie.",
       explanation: "Le mouvement s'éloigne du locuteur."
     });
