@@ -304,6 +304,8 @@
     });
 
     document.getElementById("question-lists-back").addEventListener("click", () => screen("dashboard"));
+    document.getElementById("question-list-all-favorites").addEventListener("click", () => { activeListId = null; renderPage(); });
+    ["favorites-search","favorites-subject-filter","favorites-sort"].forEach(id => document.getElementById(id).addEventListener(id === "favorites-search" ? "input" : "change", renderPage));
     document.getElementById("dashboard-question-lists-btn").addEventListener("click", () => {
       renderPage();
       screen("question-lists");
@@ -315,14 +317,21 @@
       if (reveal) {
         const text = labels();
         const selected = Array.from(modal.querySelectorAll("[data-question-list-choice]:checked")).map(input => input.value);
-        if (!selected.length) {
-          modal.querySelector("#question-list-modal-status").textContent = text.choose;
-          return;
-        }
         const question = currentQuestions[activeSource];
-        let added = 0;
-        selected.forEach(id => { if (store.addQuestion(id, question)) added++; });
-        modal.querySelector("#question-list-modal-status").textContent = added ? text.saved : text.duplicate;
+        if (!question || !question.key) return;
+        store.addFavorite(question);
+        const state = store.getState();
+        if (activeSource === "favorite") {
+          state.collections.forEach(collection => {
+            const shouldContain = selected.includes(collection.id);
+            const hasIt = collection.questionKeys.includes(question.key);
+            if (shouldContain && !hasIt) store.addToCollection(collection.id, question.key);
+            if (!shouldContain && hasIt) store.removeFromCollection(collection.id, question.key);
+          });
+        } else {
+          selected.forEach(id => store.addToCollection(id, question.key));
+        }
+        modal.querySelector("#question-list-modal-status").textContent = text.saved;
         renderPage();
         window.setTimeout(closeModal, 650);
       }
@@ -347,30 +356,37 @@
         openAddModal(add.dataset.questionListAdd);
         return;
       }
-      const select = event.target.closest("[data-question-list-select]");
-      if (select) {
-        activeListId = select.dataset.questionListSelect;
-        revealed.clear();
-        renderPage();
+      const reset = event.target.closest("[data-favorites-reset]");
+      if (reset) {
+        const search=document.getElementById("favorites-search"), subject=document.getElementById("favorites-subject-filter");
+        if(search) search.value=""; if(subject) subject.value="";
+        renderPage(); return;
+      }
+      const editCollections = event.target.closest("[data-question-list-edit-collections]");
+      if (editCollections) {
+        const question=store.getState().favorites.find(item=>item.key===editCollections.dataset.questionListEditCollections);
+        if(question){currentQuestions.favorite=question;activeSource="favorite";const modal=document.getElementById("question-list-modal");modal.hidden=false;modal.querySelector("#question-list-modal-status").textContent="";modal.querySelector("#question-list-modal-new-name").value="";renderModal();}
         return;
       }
+      const select = event.target.closest("[data-question-list-select]");
+      if (select) { activeListId=select.dataset.questionListSelect; revealed.clear(); renderPage(); return; }
       const reveal = event.target.closest("[data-question-list-reveal]");
       if (reveal) {
-        const key = activeListId + "|" + reveal.dataset.questionListReveal;
+        const key = "favorites|" + reveal.dataset.questionListReveal;
         if (revealed.has(key)) revealed.delete(key); else revealed.add(key);
         renderPage();
         return;
       }
       const remove = event.target.closest("[data-question-list-remove]");
       if (remove) {
-        store.removeQuestion(activeListId, remove.dataset.questionListRemove);
-        revealed.delete(activeListId + "|" + remove.dataset.questionListRemove);
+        store.removeFavorite(remove.dataset.questionListRemove);
+        revealed.delete("favorites|" + remove.dataset.questionListRemove);
         renderPage();
         return;
       }
       const rename = event.target.closest("[data-question-list-rename]");
       if (rename) {
-        const list = store.getState().lists.find(item => item.id === rename.dataset.questionListRename);
+        const list = store.getState().collections.find(item => item.id === rename.dataset.questionListRename);
         const name = window.prompt(labels().rename + " :", list ? list.name : "");
         if (name !== null) store.renameList(rename.dataset.questionListRename, name);
         renderPage();
