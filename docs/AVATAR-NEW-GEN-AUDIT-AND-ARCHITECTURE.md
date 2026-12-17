@@ -242,3 +242,21 @@ Le projet dispose déjà d'une base utile : un catalogue de 20 avatars emoji, un
 Cependant, le système actuel n'est pas encore un compagnon New Gen : le composant existant est limité au tableau de bord et utilise le panda, tandis que la sélection initiale repose encore sur des emojis.
 
 La priorité technique est donc de terminer l'inventaire visuel et l'audit des données avant de créer le manifeste canonique. La migration ne doit commencer qu'une fois ces deux éléments prouvés.
+
+
+## 10. Correction après inspection visuelle exhaustive
+
+Le premier relevé des assets de cette note reposait sur l'historique des PR et l'ancien inventaire de 14 planches. Il est désormais remplacé par l'inspection visuelle exhaustive documentée dans `docs/AVATAR-NEW-GEN-VISUAL-INVENTORY.md`.
+
+Résultat confirmé :
+- 46 PNG dans `assets/Avatars New Gen/`, pour 79,06 Mio ;
+- 45 planches individuelles, chacune avec 5 ou 6 poses ;
+- 25 planches à six poses et 20 planches à cinq poses ;
+- 1 planche composite `ganbatte-expressions.png` montrant cinq personnages différents dans une pose positive, et non cinq séries d'expressions ;
+- le suffixe `-expressions` n'est pas un critère fiable : plusieurs planches complètes n'ont pas ce suffixe.
+
+La taxonomie visuelle commune se limite à cinq états principaux (neutre, heureux, surpris, triste/inquiet, en colère/frustré), avec une sixième pose de célébration sur les planches concernées. Aucune émotion supplémentaire ne doit être inventée.
+
+Le nombre de personnages distincts reste à dédupliquer : plusieurs familles ont des variantes visuelles (dragons, astronautes, renards, robots). Le manifeste canonique devra donner un identifiant distinct à chaque design réellement distinct retenu.
+
+Le fond gris texturé est visible sur les aperçus. Plusieurs fichiers ont un en-tête PNG RGBA, mais cela ne suffit pas à confirmer que les pixels du fond sont transparents. Le contrôle des valeurs alpha et la mesure des zones de découpe restent des prérequis avant de générer les fichiers d'expression individuels.
