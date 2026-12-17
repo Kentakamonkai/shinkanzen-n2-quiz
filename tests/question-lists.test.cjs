@@ -31,6 +31,15 @@ test("favorites are unique and can exist without a collection", () => {
   assert.equal(store.getState().collections.length,0);
 });
 
+test("saved favorites preserve source translation metadata across reloads", () => {
+  const storage=memoryStorage();
+  const sourceData={_sourceSubject:"grammar-n2",grammar:"ni_taishite",translationIndex:12,translations:{en:{prompt:"English prompt"}}};
+  let store=createQuestionListStore(storage,"test-favorites");
+  store.addFavorite({...question,sourceData});
+  store=createQuestionListStore(storage,"test-favorites");
+  assert.deepEqual(store.getState().favorites[0].sourceData,sourceData);
+});
+
 test("a favorite can belong to multiple collections and be removed independently", () => {
   const store=createQuestionListStore(memoryStorage(),"test-favorites");
   const grammar=store.createList("Grammaire");
