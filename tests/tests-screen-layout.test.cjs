@@ -21,7 +21,7 @@ test("Tests page contains translated navigation, heading, prompt and five subjec
  assert.ok(screen.includes('id="tests-back"'));
  assert.ok(screen.includes('data-home-revision="back"'));
  assert.ok(screen.includes('data-home-revision="chooseSubject"'));
- const ids=["dashboard-n3-open","dashboard-start","dashboard-vocabulary","dashboard-kanji","dashboard-theme-betsu"];
+ const ids=["dashboard-start","dashboard-n3-open","dashboard-vocabulary","dashboard-kanji","dashboard-theme-betsu"];
  const positions=ids.map(id=>screen.indexOf('id="'+id+'"'));
  assert.ok(positions.every((position,index)=>position>=0&&(index===0||position>positions[index-1])));
 });
