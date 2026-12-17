@@ -273,7 +273,7 @@
       const date=question.savedAt?new Date(question.savedAt).toLocaleDateString(currentLanguage()==="fr"?"fr-FR":undefined):"";
       return '<article class="favorites-question-card"><div class="favorites-question-top"><span class="favorites-subject-tag">'+escapeHtml(subjectName(question.subject))+'</span><time>'+escapeHtml(date)+'</time></div><h3>'+escapeHtml(question.prompt||"—")+'</h3>'+choices+answer+'<div class="favorites-question-bottom"><div class="favorites-question-tags">'+tags+'</div><div class="favorites-question-actions"><button type="button" data-question-list-reveal="'+escapeHtml(question.key)+'">'+escapeHtml(open?text.hide:text.reveal)+'</button><button type="button" data-question-list-edit-collections="'+escapeHtml(question.key)+'">'+escapeHtml(text.editCollections)+'</button><button type="button" class="is-danger" data-question-list-remove="'+escapeHtml(question.key)+'">'+escapeHtml(activeListId?text.removeFromCollection:text.remove)+'</button></div></div></article>';
     }).join("");
-    const nav=document.getElementById("dashboard-question-lists-btn"); if(nav){const span=nav.querySelector(".player-shortcut-label");if(span)span.textContent=text.nav;}
+    const nav=document.getElementById("dashboard-question-lists-btn"); if(nav){const span=nav.querySelector(".player-shortcut-label");if(span)span.textContent=text.nav;nav.setAttribute("aria-label",text.nav);nav.title=text.nav;}
     updateActionButtons(currentLanguage());
     const modal=document.getElementById("question-list-modal");if(modal&&!modal.hidden)renderModal();
   }
