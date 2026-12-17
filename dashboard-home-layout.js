@@ -145,8 +145,6 @@
     'dashboard-mistakes-btn'
   ];
   const playerActions = dashboard.querySelector('.player-card-actions');
-  let playerShortcutHintTimer = 0;
-
   const updatePlayerShortcutCaptions = () => {
     const captions = playerShortcutCaptions[currentLanguage] || playerShortcutCaptions.fr;
     playerShortcutIds.forEach((id, index) => {
@@ -170,21 +168,10 @@
     });
   };
 
-  const showPlayerShortcutCaptions = () => {
-    if (!playerActions) return;
-    updatePlayerShortcutCaptions();
-    window.clearTimeout(playerShortcutHintTimer);
-    playerActions.classList.add('show-player-shortcut-hints');
-    playerShortcutHintTimer = window.setTimeout(() => {
-      playerActions.classList.remove('show-player-shortcut-hints');
-    }, 1000);
-  };
-
   updatePlayerShortcutCaptions();
-  if (dashboard.classList.contains('active')) showPlayerShortcutCaptions();
   if (window.MutationObserver && playerActions) {
     new MutationObserver(() => {
-      if (dashboard.classList.contains('active')) showPlayerShortcutCaptions();
+      if (dashboard.classList.contains('active')) updatePlayerShortcutCaptions();
     }).observe(dashboard, { attributes: true, attributeFilter: ['class'] });
   }
 
