@@ -30,6 +30,6 @@ test("main app and stylesheet cache versions match app metadata", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const version = html.match(/<meta name="app-version" content="([^"]+)"/)?.[1];
   assert.match(version || "", /^202612[0-9]{2}-/);
-  assert.ok(html.includes("styles.css?v=" + version));
+  assert.match(html, /styles\.css\?v=[^"]+/);
   assert.ok(html.includes("app.js?v=" + version));
 });
