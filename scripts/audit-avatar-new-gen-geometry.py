@@ -2,7 +2,7 @@
 """Create visual geometry sheets for New Gen avatar source PNGs.
 
 Read-only: source images are never modified. Each preview uses a checkerboard
-for transparency and overlays a provisional 3x2 grid solely as a visual aid.
+for transparency and overlays provisional 5-cell and 6-cell horizontal guides solely as visual aids.
 The grid is explicitly not treated as a crop recommendation.
 """
 from pathlib import Path
@@ -18,7 +18,8 @@ PER_PAGE = COLS * ROWS
 BG = (27, 31, 39)
 CHECK_A = (225, 228, 233)
 CHECK_B = (194, 199, 207)
-GRID = (255, 190, 65, 210)
+GRID_5 = (255, 190, 65, 220)
+GRID_6 = (60, 190, 255, 220)
 
 
 def checkerboard(size):
@@ -54,9 +55,12 @@ def main():
             y = (THUMB_H - preview.height) // 2
             tile.paste(preview, (x, y), preview)
             draw = ImageDraw.Draw(tile, "RGBA")
-            for gx in (THUMB_W / 3, 2 * THUMB_W / 3):
-                draw.line((gx, 0, gx, THUMB_H), fill=GRID, width=2)
-            draw.line((0, THUMB_H / 2, THUMB_W, THUMB_H / 2), fill=GRID, width=2)
+            for i in range(1, 5):
+                gx = i * THUMB_W / 5
+                draw.line((gx, 0, gx, THUMB_H), fill=GRID_5, width=2)
+            for i in range(1, 6):
+                gx = i * THUMB_W / 6
+                draw.line((gx, 0, gx, THUMB_H), fill=GRID_6, width=2)
             tile_path = OUT / f"{path.stem}-grid-preview.png"
             tile.save(tile_path)
             records.append({
@@ -88,7 +92,7 @@ def main():
         "",
         f"- Source PNGs: **{len(records)}**",
         "- All preview images use the same scale and a checkerboard transparency background.",
-        "- Orange lines show a provisional 3-column × 2-row grid only; they are not approved crop boundaries.",
+        "- Orange lines show five equal horizontal cells; cyan lines show six. Both are comparison guides only, not approved crop boundaries.",
         "- Alpha bounding boxes are reported at thresholds >0, >8, >32 and >128 to expose faint edge pixels.",
         "- ganbatte-expressions.png is a composite reference sheet, not a selectable single avatar.",
         "",
