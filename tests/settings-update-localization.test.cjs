@@ -15,5 +15,5 @@ test("settings update card labels are localized in every supported language", ()
   assert.match(html, /id="settings-update-description"/);
   assert.match(updateManager, /settings-update-title/);
   assert.match(updateManager, /settings-update-description/);
-  assert.match(updateManager, /documentElement,\\{attributes:true,attributeFilter:\\[["']lang["']\\]\\}/);
+  assert.match(updateManager, /languageObserver\.observe\(document\.documentElement/);
 });
