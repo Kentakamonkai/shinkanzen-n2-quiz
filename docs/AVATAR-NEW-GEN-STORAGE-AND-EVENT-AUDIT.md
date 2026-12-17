@@ -1,0 +1,234 @@
+# Avatar New Gen — audit du stockage, des points d'affichage et des événements
+
+Date : 2026-12-18  
+Branche audit : `docs/avatar-new-gen-audit-and-architecture-20261218`  
+Complément à : `docs/AVATAR-NEW-GEN-AUDIT-AND-ARCHITECTURE.md`
+
+## 1. Inventaire des ressources présentes sur `main`
+
+L'énumération du dossier `assets/Avatars New Gen/` via l'API Contents de GitHub retourne 46 entrées au total : 45 PNG et le fichier `AVATAR-ASSET-INVENTORY.md`.
+
+### 1.1 Fichiers explicitement nommés comme planches d'expressions
+
+Les 16 PNG dont le nom contient `expressions` sont :
+
+- `baby-dragon-expressions.png`
+- `candle-creature-expressions.png`
+- `ganbatte-expressions.png`
+- `horned-calf-expressions.png`
+- `horse-mascot-expressions.png`
+- `nurse-expressions.png`
+- `orangutan-expressions.png`
+- `red-dragon-expressions.png`
+- `robot-expressions-alt.png`
+- `robot-ganbatte-expressions.png`
+- `samurai-fox-expressions.png`
+- `star-fox-expressions.png`
+- `terrarium-cloud-creature-expressions.png`
+- `tiger-flower-garland-expressions.png`
+- `tiger-hat-expressions.png`
+- `yak-expressions.png`
+
+Le document `assets/Avatars New Gen/AVATAR-ASSET-INVENTORY.md` décrit 14 planches comme présentant chacune six expressions/poses. Il identifie notamment l'infirmière, la créature-bougie, le bébé dragon, la créature-nuage/terrarium, le robot rétro, le renard étoilé, le cheval, l'orang-outan, deux tigres, le veau à cornes, le dragon rouge, le yak et le renard samouraï.
+
+Les deux fichiers `ganbatte-expressions.png` et `robot-ganbatte-expressions.png` ne figurent pas dans ce tableau de 14 entrées : leur contenu et leur relation aux personnages doivent être vérifiés visuellement avant de les intégrer au manifeste.
+
+### 1.2 Autres PNG présents
+
+Les 30 autres PNG présents sont :
+
+- `artist.png`
+- `astronaut.png`
+- `baby-dinosaur.png`
+- `baby-dragon.png`
+- `blue-astronaut.png`
+- `chef.png`
+- `construction-worker.png`
+- `firefighter.png`
+- `fox.png`
+- `frog.png`
+- `golden-astronaut.png`
+- `lamb.png`
+- `lion.png`
+- `mushroom.png`
+- `neon-dragon.png`
+- `onigiri.png`
+- `otter.png`
+- `panda.png`
+- `penguin.png`
+- `phoenix-chick.png`
+- `pink-axolotl.png`
+- `plant-creature.png`
+- `purple-horned-creature.png`
+- `raccoon.png`
+- `robot.png`
+- `sprout.png`
+- `water-slime.png`
+- `white-kitsune.png`
+- `wool-ball-cat.png`
+- `yeti.png`
+
+Le nom des fichiers suggère des portraits ou personnages unitaires, mais cela ne suffit pas à prouver qu'ils sont tous sélectionnables, qu'ils ont un seul état graphique, ni que certains ne sont pas des variantes d'un même personnage. Le manifeste final ne doit pas être généré sur la seule base des noms.
+
+### 1.3 Limite de vérification visuelle
+
+L'API de contenu consultée permet de confirmer les noms, chemins et tailles de fichiers, mais ne fournit pas les pixels des PNG dans ce contexte d'audit. L'inspection visuelle de l'ensemble des 45 images, leurs dimensions, leur canal alpha, les cellules des planches et les correspondances entre expressions reste donc **non effectuée**.
+
+En conséquence :
+- aucun nombre final de personnages sélectionnables n'est déclaré ;
+- aucune émotion n'est associée à un personnage à ce stade ;
+- aucune planche n'est découpée automatiquement ;
+- aucune image ne doit être supprimée ou modifiée avant cette vérification.
+
+## 2. Stockage utilisateur : clé et structure confirmées
+
+Le profil joueur est stocké dans `localStorage` sous la clé exacte :
+
+`n2-player-profile-v1`
+
+Le code de `app.js` charge et fusionne la valeur JSON avec les valeurs par défaut suivantes :
+
+- `name`
+- `avatarId` (par défaut `4`)
+- `avatarCatalogVersion` (par défaut `null`)
+- `xp`
+- `xpByDay`
+- `completed`
+- `earned`
+- `title`
+- `setupComplete`
+
+Le même objet joueur contient aussi des propriétés additionnelles utilisées ailleurs dans l'application (par exemple `pinnedBadge`, et potentiellement d'autres champs ajoutés par les fonctionnalités de profil). Il faut donc préserver l'objet entier et modifier uniquement les champs avatar nécessaires à la migration.
+
+### 2.1 Écriture du profil
+
+`savePlayer()` sérialise l'objet joueur entier dans `n2-player-profile-v1`.
+
+Lorsqu'un profil est configuré et que le module de synchronisation collective est disponible, il transmet également :
+- le pseudo ;
+- `avatarId` ;
+- `avatarCatalogVersion` ou la valeur de repli `legacy-unknown`.
+
+### 2.2 Synchronisation distante
+
+`collective-sync.js` transmet ces valeurs à la RPC Supabase `set_player_profile`, avec les paramètres :
+- `p_nickname`
+- `p_avatar_id`
+- `p_avatar_catalog_version`
+
+C'est une dépendance de migration importante : la future PR doit vérifier le contrat SQL de cette RPC, le type de `p_avatar_id`, la façon dont les profils sont lus par le tableau de bord collectif et les éventuelles contraintes de validation. Il ne faut pas remplacer un identifiant numérique par une chaîne New Gen avant d'avoir audité et adapté ce contrat. Une solution possible sera de conserver un champ legacy numérique pendant la transition et d'ajouter un identifiant New Gen distinct, mais la décision dépend du schéma réellement déployé.
+
+### 2.3 Idempotence et préservation
+
+La migration devra lire le JSON existant, le valider, conserver toutes les propriétés inconnues et remplacer uniquement les champs avatar/migration. Elle devra être idempotente et ne jamais réinitialiser `xp`, `completed`, `earned`, `xpByDay`, `title`, les badges ou les autres données.
+
+Cas à couvrir :
+- clé absente / nouvel utilisateur ;
+- JSON invalide ;
+- profil existant avec `setupComplete=false` ;
+- profil ancien avec `avatarCatalogVersion=null` ;
+- profil ancien avec `avatarCatalogVersion` égal à `2026-12-pack-v1` ;
+- profil déjà migré vers la version New Gen ;
+- identifiant numérique inconnu ;
+- synchronisation distante indisponible.
+
+## 3. Points d'affichage et dépendances actuelles
+
+### 3.1 Onboarding
+
+`onboarding.js` :
+- construit le sélecteur à partir du tableau `AVATARS` de 20 emojis ;
+- stocke le choix temporaire dans `window.selectedAvatarId` ;
+- au clic de confirmation, écrit `player.avatarId`, `player.avatarCatalogVersion` et `player.setupComplete` ;
+- contient dans les 11 langues une phrase indiquant que le personnage ne pourra pas être changé ;
+- remplit le champ de prévisualisation avec un emoji.
+
+Le sélecteur New Gen devra remplacer cette logique sans modifier le parcours de choix de langue ni le pseudo.
+
+### 3.2 Rendu du profil et du tableau de bord
+
+`app.js` :
+- définit `avatarMarkup()`, qui consulte `window.AVATAR_CATALOG` et génère un avatar emoji ;
+- ajoute le badge épinglé à l'avatar ;
+- définit `updateAvatar()`, qui met à jour `#profile-avatar` et `#dashboard-avatar` ;
+- ajoute des animations CSS aléatoires parmi dix classes de mouvement ;
+- rend les deux conteneurs interactifs et leur attribue des libellés accessibles localisés.
+
+`index.html` contient les conteneurs `#dashboard-avatar` et `#profile-avatar`. Ils sont donc des points d'intégration certains pour le nouveau rendu.
+
+### 3.3 Références à un avatar flottant legacy
+
+`onboarding.js` contient `syncFloatingAvatar()`, qui cherche `#floating-player-avatar`, puis met à jour un bouton `#mascot-prank-button`. La fonction est également appelée périodiquement.
+
+La recherche dans `index.html` ne trouve aucun élément portant ces identifiants. La fonction retourne donc immédiatement si le nœud flottant est absent. Ce code paraît être un reste legacy ou un élément injecté ailleurs ; il faut vérifier les autres scripts et styles avant de le supprimer.
+
+### 3.4 Compagnon panda existant
+
+`study-companion.js` :
+- crée dynamiquement `#study-companion` ;
+- injecte un bouton avatar et une modale de suggestions ;
+- utilise `assets/panda-chibi-happy.svg` ;
+- clone le contenu de `#dashboard-avatar` lorsqu'il existe ;
+- observe les changements du tableau de bord ;
+- n'affiche le compagnon que lorsque `#screen-dashboard` est actif ;
+- programme les suggestions de révision après un délai.
+
+Il faut préserver ou réintégrer la logique de suggestions (erreurs fréquentes, défi mixte, kanji et matières), mais séparer clairement cette fonctionnalité de la future bulle de dialogue événementielle.
+
+## 4. Événements métier confirmés
+
+### 4.1 Réponse à une question
+
+La fonction centrale `answer(choice)` de `app.js` est le point fiable où une réponse est enregistrée. Elle :
+- ignore une question déjà répondue ;
+- calcule le résultat correct/incorrect, y compris les cas skip/timeout ;
+- met à jour les données du mode Boss si nécessaire ;
+- écrit `state.answers[state.index]` ;
+- enregistre l'horodatage ;
+- appelle `recordQuestionAttempt()` ;
+- synchronise la réponse collective ;
+- sauvegarde la session ;
+- appelle `showAnswer()`.
+
+C'est le point d'émission recommandé pour les événements `answer:correct` et `answer:incorrect`, en distinguant les réponses sautées et expirées si nécessaire. Il faudra veiller à ne pas émettre deux fois un événement au retour sur une question déjà répondue.
+
+### 4.2 Fin de session
+
+La fonction `finish()` de `app.js` :
+- arrête les chronomètres ;
+- vérifie que la session n'est pas déjà terminée ;
+- marque `state.completed=true` ;
+- calcule les résultats ;
+- synchronise et sauvegarde la session ;
+- attribue les récompenses ;
+- affiche les résultats.
+
+C'est le point d'émission recommandé pour `session:completed`, une seule fois par session.
+
+### 4.3 Séries, records et erreurs récurrentes
+
+Les données d'une session permettent de recalculer le score et les réponses, mais les seuils de série et les records doivent être définis à partir des structures de résultats réellement sauvegardées. Ne pas supposer qu'un record est disponible ou qu'il existe une série persistante sans vérifier les agrégats existants.
+
+Les erreurs récurrentes doivent continuer à utiliser la source de données officielle du carnet d'erreurs, et non être recalculées à partir d'un compteur temporaire du compagnon.
+
+## 5. Décisions techniques provisoires
+
+1. Ne pas remplacer directement `avatarId` numérique par un identifiant texte tant que la RPC Supabase et les lecteurs collectifs n'ont pas été audités.
+2. Ajouter un identifiant New Gen dédié dans le profil, avec version de catalogue, si le contrat distant ne peut pas être migré en une seule opération sûre.
+3. Centraliser les événements dans un service unique ; `answer()` et `finish()` seront les premiers producteurs métier confirmés.
+4. Conserver l'affichage du profil et du tableau de bord comme vues du même personnage, mais monter le compagnon flottant dans une couche globale indépendante des écrans.
+5. Séparer la suggestion de révision (action ouvrant une proposition) de la réaction courte (bulle de dialogue).
+6. Ne pas supprimer le panda ni ses fonctions tant que la nouvelle interface n'a pas démontré la parité nécessaire et que les tests de non-régression ne sont pas verts.
+
+## 6. Travail restant pour clôturer la phase 0
+
+- [ ] Inspection visuelle de chaque PNG ; dimensions et transparence vérifiées.
+- [ ] Association exacte des 16 planches d'expressions à un ou plusieurs personnages.
+- [ ] Vérification du découpage réel des planches et de l'ordre des expressions.
+- [ ] Audit du schéma Supabase de `set_player_profile` et de ses lecteurs.
+- [ ] Localisation de tous les lecteurs/écrivains de `n2-player-profile-v1`.
+- [ ] Recherche de toutes les références à `#floating-player-avatar` et `#mascot-prank-button`.
+- [ ] Vérification de la logique de séries, records et carnet d'erreurs.
+- [ ] Tests navigateur du sélecteur, du profil, du dashboard et du compagnon actuel.
+
+La migration fonctionnelle et la suppression des anciens avatars restent bloquées tant que les vérifications ci-dessus ne sont pas closes.
