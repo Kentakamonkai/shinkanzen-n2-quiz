@@ -35,8 +35,10 @@ jobs:
       - name: Run browser, responsive and visual audit
         run: npm run test:visual
 
+      # Keep screenshots/traces only when the audit fails; successful runs
+      # should not create retained archives.
       - name: Upload screenshots, traces and HTML report
-        if: always()
+        if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: site-visual-audit-${{ github.run_number }}
@@ -45,4 +47,4 @@ jobs:
             test-results/
             playwright-report/
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 7
