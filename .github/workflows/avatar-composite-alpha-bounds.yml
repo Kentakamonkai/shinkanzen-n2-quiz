@@ -1,0 +1,30 @@
+name: Avatar composite alpha bounds audit
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit-avatar-composite-alpha-bounds.py'
+      - '.github/workflows/avatar-composite-alpha-bounds.yml'
+      - 'mascot-collection-*.png'
+      - 'assets/Avatars New Gen/ganbatte-expressions.png'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  alpha-bounds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install analysis dependencies
+        run: python -m pip install --disable-pip-version-check pillow numpy scipy
+      - name: Analyze composite alpha components
+        run: python scripts/audit-avatar-composite-alpha-bounds.py
+      - name: Upload audit report and overlays
+        uses: actions/upload-artifact@v4
+        with:
+          name: avatar-composite-alpha-bounds
+          path: artifacts/avatar-composite-alpha-bounds/
+          if-no-files-found: error
