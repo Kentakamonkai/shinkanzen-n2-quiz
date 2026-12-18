@@ -1,0 +1,35 @@
+name: Avatar Composite Component Assignment Audit
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit-avatar-composite-component-assignment.py'
+      - '.github/workflows/avatar-composite-component-assignment.yml'
+      - 'mascot-collection-*.png'
+      - 'assets/Avatars New Gen/ganbatte-expressions.png'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  component-assignment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image-analysis dependencies
+        run: python -m pip install --disable-pip-version-check pillow numpy scipy
+      - name: Assign secondary components to candidate avatar regions
+        run: python scripts/audit-avatar-composite-component-assignment.py
+      - name: Upload review artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: avatar-composite-component-assignment
+          path: artifacts/avatar-composite-component-assignment/
+          if-no-files-found: error
+          retention-days: 14
