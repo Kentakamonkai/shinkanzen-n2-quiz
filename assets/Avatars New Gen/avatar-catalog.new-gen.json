@@ -1,0 +1,2103 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "new-gen",
+  "catalogVersion": "2026-12-new-gen-v1",
+  "status": "assets-registered-runtime-not-enabled",
+  "description": "Canonical registry for the 45 visually reviewed New Gen character designs. This file does not replace the legacy emoji catalogue or migrate player profiles.",
+  "legacyCompatibility": {
+    "catalogVersion": "2026-12-pack-v1",
+    "reservedNumericIds": [
+      0,
+      19
+    ],
+    "newGenNumericIdRange": [
+      100,
+      144
+    ],
+    "playerStorageKey": "n2-player-profile-v1",
+    "migrationApplied": false
+  },
+  "expressionOrder": {
+    "sequence": [
+      "neutral",
+      "happy",
+      "surprised",
+      "sad",
+      "angry",
+      "cheering"
+    ],
+    "orderEvidence": "Visual inventory reviewed 2026-12-18; sprite-sheet frame geometry is intentionally not declared here."
+  },
+  "entries": [
+    {
+      "id": 100,
+      "key": "artist",
+      "displayNameKey": "avatar.artist",
+      "asset": "assets/Avatars New Gen/artist.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 101,
+      "key": "astronaut",
+      "displayNameKey": "avatar.astronaut",
+      "asset": "assets/Avatars New Gen/astronaut.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 102,
+      "key": "baby-dinosaur",
+      "displayNameKey": "avatar.baby-dinosaur",
+      "asset": "assets/Avatars New Gen/baby-dinosaur.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/baby-dinosaur-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 103,
+      "key": "baby-dragon",
+      "displayNameKey": "avatar.baby-dragon",
+      "asset": "assets/Avatars New Gen/baby-dragon.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/baby-dragon-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 104,
+      "key": "baby-dragon-expressions",
+      "displayNameKey": "avatar.baby-dragon-expressions",
+      "asset": "assets/Avatars New Gen/baby-dragon-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 105,
+      "key": "blue-astronaut",
+      "displayNameKey": "avatar.blue-astronaut",
+      "asset": "assets/Avatars New Gen/blue-astronaut.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 106,
+      "key": "candle-creature-expressions",
+      "displayNameKey": "avatar.candle-creature-expressions",
+      "asset": "assets/Avatars New Gen/candle-creature-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 107,
+      "key": "chef",
+      "displayNameKey": "avatar.chef",
+      "asset": "assets/Avatars New Gen/chef.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 108,
+      "key": "construction-worker",
+      "displayNameKey": "avatar.construction-worker",
+      "asset": "assets/Avatars New Gen/construction-worker.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 109,
+      "key": "firefighter",
+      "displayNameKey": "avatar.firefighter",
+      "asset": "assets/Avatars New Gen/firefighter.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 110,
+      "key": "fox",
+      "displayNameKey": "avatar.fox",
+      "asset": "assets/Avatars New Gen/fox.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/fox-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 111,
+      "key": "frog",
+      "displayNameKey": "avatar.frog",
+      "asset": "assets/Avatars New Gen/frog.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/frog-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 112,
+      "key": "golden-astronaut",
+      "displayNameKey": "avatar.golden-astronaut",
+      "asset": "assets/Avatars New Gen/golden-astronaut.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 113,
+      "key": "horned-calf-expressions",
+      "displayNameKey": "avatar.horned-calf-expressions",
+      "asset": "assets/Avatars New Gen/horned-calf-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 114,
+      "key": "horse-mascot-expressions",
+      "displayNameKey": "avatar.horse-mascot-expressions",
+      "asset": "assets/Avatars New Gen/horse-mascot-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 115,
+      "key": "lamb",
+      "displayNameKey": "avatar.lamb",
+      "asset": "assets/Avatars New Gen/lamb.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/lamb-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 116,
+      "key": "lion",
+      "displayNameKey": "avatar.lion",
+      "asset": "assets/Avatars New Gen/lion.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/lion-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 117,
+      "key": "mushroom",
+      "displayNameKey": "avatar.mushroom",
+      "asset": "assets/Avatars New Gen/mushroom.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/mushroom-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 118,
+      "key": "neon-dragon",
+      "displayNameKey": "avatar.neon-dragon",
+      "asset": "assets/Avatars New Gen/neon-dragon.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 119,
+      "key": "nurse-expressions",
+      "displayNameKey": "avatar.nurse-expressions",
+      "asset": "assets/Avatars New Gen/nurse-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 120,
+      "key": "onigiri",
+      "displayNameKey": "avatar.onigiri",
+      "asset": "assets/Avatars New Gen/onigiri.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/onigiri-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 121,
+      "key": "orangutan-expressions",
+      "displayNameKey": "avatar.orangutan-expressions",
+      "asset": "assets/Avatars New Gen/orangutan-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 122,
+      "key": "otter",
+      "displayNameKey": "avatar.otter",
+      "asset": "assets/Avatars New Gen/otter.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/otter-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 123,
+      "key": "panda",
+      "displayNameKey": "avatar.panda",
+      "asset": "assets/Avatars New Gen/panda.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/panda-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 124,
+      "key": "penguin",
+      "displayNameKey": "avatar.penguin",
+      "asset": "assets/Avatars New Gen/penguin.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/penguin-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 125,
+      "key": "phoenix-chick",
+      "displayNameKey": "avatar.phoenix-chick",
+      "asset": "assets/Avatars New Gen/phoenix-chick.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/phoenix-chick-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 126,
+      "key": "pink-axolotl",
+      "displayNameKey": "avatar.pink-axolotl",
+      "asset": "assets/Avatars New Gen/pink-axolotl.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/pink-axolotl-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 127,
+      "key": "plant-creature",
+      "displayNameKey": "avatar.plant-creature",
+      "asset": "assets/Avatars New Gen/plant-creature.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 128,
+      "key": "purple-horned-creature",
+      "displayNameKey": "avatar.purple-horned-creature",
+      "asset": "assets/Avatars New Gen/purple-horned-creature.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/purple-horned-creature-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 129,
+      "key": "raccoon",
+      "displayNameKey": "avatar.raccoon",
+      "asset": "assets/Avatars New Gen/raccoon.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/raccoon-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 130,
+      "key": "red-dragon-expressions",
+      "displayNameKey": "avatar.red-dragon-expressions",
+      "asset": "assets/Avatars New Gen/red-dragon-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 131,
+      "key": "robot",
+      "displayNameKey": "avatar.robot",
+      "asset": "assets/Avatars New Gen/robot.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/robot-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 132,
+      "key": "robot-expressions-alt",
+      "displayNameKey": "avatar.robot-expressions-alt",
+      "asset": "assets/Avatars New Gen/robot-expressions-alt.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 133,
+      "key": "robot-ganbatte-expressions",
+      "displayNameKey": "avatar.robot-ganbatte-expressions",
+      "asset": "assets/Avatars New Gen/robot-ganbatte-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 134,
+      "key": "samurai-fox-expressions",
+      "displayNameKey": "avatar.samurai-fox-expressions",
+      "asset": "assets/Avatars New Gen/samurai-fox-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 135,
+      "key": "sprout",
+      "displayNameKey": "avatar.sprout",
+      "asset": "assets/Avatars New Gen/sprout.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/sprout-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 136,
+      "key": "star-fox-expressions",
+      "displayNameKey": "avatar.star-fox-expressions",
+      "asset": "assets/Avatars New Gen/star-fox-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 137,
+      "key": "terrarium-cloud-creature-expressions",
+      "displayNameKey": "avatar.terrarium-cloud-creature-expressions",
+      "asset": "assets/Avatars New Gen/terrarium-cloud-creature-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 138,
+      "key": "tiger-flower-garland-expressions",
+      "displayNameKey": "avatar.tiger-flower-garland-expressions",
+      "asset": "assets/Avatars New Gen/tiger-flower-garland-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 139,
+      "key": "tiger-hat-expressions",
+      "displayNameKey": "avatar.tiger-hat-expressions",
+      "asset": "assets/Avatars New Gen/tiger-hat-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 140,
+      "key": "water-slime",
+      "displayNameKey": "avatar.water-slime",
+      "asset": "assets/Avatars New Gen/water-slime.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/water-slime-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 141,
+      "key": "white-kitsune",
+      "displayNameKey": "avatar.white-kitsune",
+      "asset": "assets/Avatars New Gen/white-kitsune.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/white-kitsune-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    },
+    {
+      "id": 142,
+      "key": "wool-ball-cat",
+      "displayNameKey": "avatar.wool-ball-cat",
+      "asset": "assets/Avatars New Gen/wool-ball-cat.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 143,
+      "key": "yak-expressions",
+      "displayNameKey": "avatar.yak-expressions",
+      "asset": "assets/Avatars New Gen/yak-expressions.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six poses are present in the individual source sheet."
+    },
+    {
+      "id": 144,
+      "key": "yeti",
+      "displayNameKey": "avatar.yeti",
+      "asset": "assets/Avatars New Gen/yeti.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "standalone-pose",
+          "asset": "assets/Avatars New Gen/Sixth Poses/yeti-sixth-pose.png"
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+    }
+  ]
+}
