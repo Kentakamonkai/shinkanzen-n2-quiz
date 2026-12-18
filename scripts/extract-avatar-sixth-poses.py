@@ -44,8 +44,8 @@ ITEMS = [
     ("sprout", "ganbatte-expressions.png", (42, 214, 284, 564), ""),
     ("robot", "ganbatte-expressions.png", (292, 180, 542, 563), ""),
     ("pink-axolotl", "ganbatte-expressions.png", (550, 270, 794, 509), ""),
-    ("purple-horned-creature", "ganbatte-expressions.png", (802, 230, 1057, 554), ""),
-    ("fox", "ganbatte-expressions.png", (1050, 237, 1310, 559), ""),
+    ("purple-horned-creature", "ganbatte-expressions.png", (818, 230, 1045, 554), ""),
+    ("fox", "ganbatte-expressions.png", (1070, 237, 1310, 559), ""),
 ]
 
 
