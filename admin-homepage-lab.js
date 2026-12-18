@@ -37,16 +37,38 @@ function render(){const el=$("admin-homepage-experiments");if(!el)return;const s
 
 function renderAvatarHomepages(){
  const host=$("admin-homepage-experiments");if(!host||host.querySelector(".avatar-homepage-lab"))return;
- fetch("./assets/Avatars%20New%20Gen/avatar-catalog.new-gen.json").then(r=>{if(!r.ok)throw new Error("Catalogue indisponible");return r.json()}).then(catalog=>{
+ fetch("./assets/Avatars%20New%20Gen/avatar-catalog.new-gen.json").then(r=>{if(!r.ok)throw new Error("Catalogue indisponible ("+r.status+")");return r.json()}).then(catalog=>{
   if(!host.isConnected||host.querySelector(".avatar-homepage-lab"))return;
   const entries=Array.isArray(catalog.entries)?catalog.entries:[];
   const label=key=>String(key||"").replace(/-expressions$/,"").replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+  const sheetColumns=entry=>entry.expressions.filter(p=>p.source==="sprite-sheet").length;
   const src=entry=>"./"+String(entry.asset||"").split("/").map(encodeURIComponent).join("/");
-  const tiles=entries.map(entry=>"<article class='avatar-homepage-tile'><div class='avatar-homepage-art'><img loading='lazy' src='"+src(entry)+"' alt='"+label(entry.key)+" — planche originale'></div><strong>"+label(entry.key)+"</strong><small>"+entry.poseCount+" expressions · planche entière</small></article>").join("");
-  const featured=entries.slice(0,3).map(entry=>"<img loading='lazy' src='"+src(entry)+"' alt=''>").join("");
+  const portraitMarkup=(entry,extraClass="",eager=false)=>{
+   const columns=sheetColumns(entry);
+   return "<div class='avatar-homepage-art "+extraClass+"' data-avatar-key='"+entry.key+"' data-columns='"+columns+"'><canvas aria-label='"+label(entry.key)+" — expression neutre'></canvas><img "+(eager?"":"loading='lazy'")+" decoding='async' src='"+src(entry)+"' alt='' data-avatar-source></div>";
+  };
+  const tiles=entries.map(entry=>"<article class='avatar-homepage-tile' data-avatar-key='"+entry.key+"'>"+portraitMarkup(entry)+"<strong>"+label(entry.key)+"</strong><small>Portrait individuel · 1 expression</small></article>").join("");
+  const featured=entries[0];
   const section=document.createElement("section");section.className="avatar-homepage-lab";
-  section.innerHTML="<div class='avatar-homepage-heading'><div><span>AVATAR NEW GEN / 45 DESIGNS</span><h3>Les avatars dans la page principale</h3><p>Trois mises en situation fictives. Les planches originales sont affichées en entier : aucun découpage ni recadrage.</p></div><b>45 personnages</b></div><div class='avatar-homepage-mockups'><article class='avatar-homepage-mockup'><header>KIMATSU <span>ホーム</span></header><div class='avatar-homepage-profile'><div class='avatar-homepage-feature'>"+featured+"</div><div><small>PLAYER / 赤門会</small><h4>Kenta <i>LV. 28</i></h4><p>今日も一歩ずつ。</p><div class='avatar-homepage-progress'></div></div></div><div class='avatar-homepage-actions'><b>COURS</b><b>TESTS</b></div><small class='avatar-homepage-caption'>A · Avatar dans la carte joueur</small></article><article class='avatar-homepage-mockup avatar-homepage-welcome'><header>KIMATSU <span>ホーム</span></header><div class='avatar-homepage-welcome-body'><div><small>赤門会 · 中級1</small><h4>今日の学習を<br>始めよう！</h4><p>Ton compagnon t’accompagne dans tes révisions.</p></div><div class='avatar-homepage-feature'>"+featured+"</div></div><div class='avatar-homepage-actions'><b>COURS</b><b>TESTS</b></div><small class='avatar-homepage-caption'>B · Avatar dans l’accueil</small></article><article class='avatar-homepage-mockup avatar-homepage-gallery-mockup'><header>KIMATSU <span>AVATAR SELECT</span></header><h4>Choisis ton compagnon</h4><p>45 personnages · 6 expressions</p><small class='avatar-homepage-caption'>C · Galerie intégrée à la page principale</small><div class='avatar-homepage-gallery-grid'>"+tiles+"</div></article></div>";
+  section.innerHTML="<div class='avatar-homepage-heading'><div><span>AVATAR NEW GEN / 45 DESIGNS</span><h3>Les avatars dans la page principale</h3><p>Chaque carte affiche une seule expression du personnage. Les planches originales restent intactes ; le portrait est isolé à l’affichage.</p></div><b>45 personnages</b></div><div class='avatar-homepage-mockups'><article class='avatar-homepage-mockup'><header>KIMATSU <span>ホーム</span></header><div class='avatar-homepage-profile'>"+portraitMarkup(featured,"avatar-homepage-feature",true)+"<div class='avatar-homepage-player-copy'><small>PLAYER / 赤門会</small><h4>Kenta <i>LV. 28</i></h4><p>今日も一歩ずつ。</p><div class='avatar-homepage-progress'></div></div></div><div class='avatar-homepage-actions'><b>COURS</b><b>TESTS</b></div><small class='avatar-homepage-caption'>A · Un avatar dans la carte joueur</small></article><article class='avatar-homepage-mockup avatar-homepage-welcome'><header>KIMATSU <span>ホーム</span></header><div class='avatar-homepage-welcome-body'><div><small>赤門会 · 中級1</small><h4>今日の学習を<br>始めよう！</h4><p>Ton compagnon t’accompagne dans tes révisions.</p></div>"+portraitMarkup(featured,"avatar-homepage-feature",true)+"</div><div class='avatar-homepage-actions'><b>COURS</b><b>TESTS</b></div><small class='avatar-homepage-caption'>B · Un avatar dans l’accueil</small></article><article class='avatar-homepage-mockup avatar-homepage-gallery-mockup'><header>KIMATSU <span>AVATAR SELECT</span></header><h4>Choisis ton compagnon</h4><p>45 personnages · un portrait par carte</p><small class='avatar-homepage-caption'>C · Galerie individuelle</small><div class='avatar-homepage-gallery-grid'>"+tiles+"</div></article></div>";
   host.append(section);
+  const drawPortrait=container=>{
+   const img=container.querySelector("img[data-avatar-source]"),canvas=container.querySelector("canvas");
+   if(!img||!canvas||canvas.dataset.ready==="true")return;
+   const fail=()=>{container.classList.add("avatar-homepage-art--error");canvas.setAttribute("aria-label","Portrait indisponible : "+container.dataset.avatarKey)};
+   const draw=()=>{
+    const columns=Number(container.dataset.columns),width=img.naturalWidth/columns,height=img.naturalHeight;
+    if(!img.naturalWidth||!img.naturalHeight||!Number.isInteger(columns)||columns<5||columns>6||!Number.isInteger(width)){fail();return}
+    const top=Math.round(height*.16),bottom=Math.round(height*.86),cropHeight=bottom-top;
+    canvas.width=Math.round(width*2);canvas.height=Math.round(cropHeight*2);
+    const ctx=canvas.getContext("2d");if(!ctx){fail();return}
+    ctx.drawImage(img,0,top,width,cropHeight,0,0,canvas.width,canvas.height);
+    canvas.dataset.ready="true";container.classList.add("avatar-homepage-art--ready");
+   };
+   img.addEventListener("load",draw,{once:true});img.addEventListener("error",fail,{once:true});
+   if(img.complete){if(img.naturalWidth)draw();else fail()}
+  };
+  section.querySelectorAll(".avatar-homepage-art").forEach(drawPortrait);
  }).catch(error=>{const p=document.createElement("p");p.className="avatar-homepage-error";p.textContent="Catalogue d’avatars indisponible : "+error.message;host.append(p)});
 }
 
