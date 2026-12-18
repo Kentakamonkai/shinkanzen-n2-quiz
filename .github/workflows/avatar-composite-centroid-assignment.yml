@@ -1,0 +1,38 @@
+name: Avatar Composite Centroid Assignment Audit
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit-avatar-composite-centroid-assignment.py'
+      - 'tests/test_avatar_composite_centroid_assignment.py'
+      - '.github/workflows/avatar-composite-centroid-assignment.yml'
+      - 'mascot-collection-*.png'
+      - 'assets/Avatars New Gen/ganbatte-expressions.png'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  centroid-assignment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image-analysis dependencies
+        run: python -m pip install --disable-pip-version-check pillow numpy scipy
+      - name: Test centroid assignment logic
+        run: python -m unittest discover -s tests -p 'test_avatar_composite_centroid_assignment.py'
+      - name: Generate centroid-based review artifacts
+        run: python scripts/audit-avatar-composite-centroid-assignment.py
+      - name: Upload review artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: avatar-composite-centroid-assignment
+          path: artifacts/avatar-composite-centroid-assignment/
+          if-no-files-found: error
+          retention-days: 14
