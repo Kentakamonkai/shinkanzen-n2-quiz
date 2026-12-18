@@ -1,7 +1,7 @@
 {
   "title": "Extracted sixth-pose avatar assets",
   "count": 20,
-  "method": "Human-reviewed source bounds; largest connected alpha component; 8px transparent padding.",
+  "method": "Human-reviewed bounds with targeted edge clamp for the purple creature beside the fox; largest connected alpha component; 8px transparent padding.",
   "caveat": "Detached decorative particles and neighboring fragments are intentionally excluded. Review all 20 PNGs before catalogue integration.",
   "items": [
     {
@@ -368,9 +368,9 @@
       "avatar": "purple-horned-creature",
       "source": "assets/Avatars New Gen/ganbatte-expressions.png",
       "source_bounds_xyxy_exclusive": [
-        802,
+        818,
         230,
-        1057,
+        1020,
         554
       ],
       "candidate_margin_px": 18,
@@ -378,7 +378,7 @@
       "output_padding_px": 8,
       "output": "assets/Avatars New Gen/Sixth Poses/purple-horned-creature-sixth-pose.png",
       "dimensions": [
-        273,
+        238,
         344
       ],
       "mode": "RGBA",
@@ -388,7 +388,7 @@
       "avatar": "fox",
       "source": "assets/Avatars New Gen/ganbatte-expressions.png",
       "source_bounds_xyxy_exclusive": [
-        1050,
+        1090,
         237,
         1310,
         559
@@ -398,11 +398,20 @@
       "output_padding_px": 8,
       "output": "assets/Avatars New Gen/Sixth Poses/fox-sixth-pose.png",
       "dimensions": [
-        277,
+        247,
         340
       ],
       "mode": "RGBA",
       "source_modified": false
     }
-  ]
+  ],
+  "review": {
+    "visual_review": "2026-12-18",
+    "reviewed_assets": [
+      "purple-horned-creature-sixth-pose.png",
+      "fox-sixth-pose.png"
+    ],
+    "result": "Purple creature's adjacent fox-paw fragment removed; fox's full left hand preserved after reverting an overly tight left-edge clamp.",
+    "original_composite_modified": false
+  }
 }

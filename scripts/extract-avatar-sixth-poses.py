@@ -44,8 +44,8 @@ ITEMS = [
     ("sprout", "ganbatte-expressions.png", (42, 214, 284, 564), ""),
     ("robot", "ganbatte-expressions.png", (292, 180, 542, 563), ""),
     ("pink-axolotl", "ganbatte-expressions.png", (550, 270, 794, 509), ""),
-    ("purple-horned-creature", "ganbatte-expressions.png", (802, 230, 1057, 554), ""),
-    ("fox", "ganbatte-expressions.png", (1050, 237, 1310, 559), ""),
+    ("purple-horned-creature", "ganbatte-expressions.png", (818, 230, 1020, 554), ""),
+    ("fox", "ganbatte-expressions.png", (1090, 237, 1310, 559), ""),
 ]
 
 
@@ -56,6 +56,12 @@ def extract(name: str, source_name: str, bounds: tuple[int, int, int, int]) -> d
         raise ValueError(f"{source_path}: expected 1344x756, got {source.size}")
 
     left, top, right, bottom = bounds
+    # The purple creature's candidate window overlaps the fox's left paw.
+    # Clamp that single edge; keep the fox's original bounds because its left
+    # hand reaches the edge of its reviewed window.
+    if name == "purple-horned-creature":
+        right = min(right, 1040)
+
     left, top = max(0, left - MARGIN), max(0, top - MARGIN)
     right, bottom = min(source.width, right + MARGIN), min(source.height, bottom + MARGIN)
     candidate = source.crop((left, top, right, bottom))
@@ -98,7 +104,7 @@ def main() -> None:
     manifest = {
         "title": "Extracted sixth-pose avatar assets",
         "count": len(ITEMS),
-        "method": "Human-reviewed source bounds; largest connected alpha component; 8px transparent padding.",
+        "method": "Human-reviewed bounds with targeted edge clamp for the purple creature beside the fox; largest connected alpha component; 8px transparent padding.",
         "caveat": "Detached decorative particles and neighboring fragments are intentionally excluded. Review all 20 PNGs before catalogue integration.",
         "items": [extract(name, source, bounds) for name, source, bounds, _ in ITEMS],
     }

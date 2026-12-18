@@ -3,7 +3,7 @@ name: Extract Avatar Sixth Poses
 on:
   push:
     branches:
-      - audit/extract-avatar-sixth-poses-20261218
+      - fix/avatar-sixth-pose-edge-cleanup-20261218
     paths:
       - "scripts/extract-avatar-sixth-poses.py"
       - ".github/workflows/extract-avatar-sixth-poses.yml"
@@ -19,7 +19,7 @@ jobs:
       - name: Checkout extraction branch
         uses: actions/checkout@v4
         with:
-          ref: audit/extract-avatar-sixth-poses-20261218
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -39,4 +39,4 @@ jobs:
             exit 0
           fi
           git commit -m "Add 20 extracted sixth-pose avatar assets"
-          git push origin HEAD:audit/extract-avatar-sixth-poses-20261218
+          git push origin HEAD:${GITHUB_REF_NAME}
