@@ -404,5 +404,14 @@
       "mode": "RGBA",
       "source_modified": false
     }
-  ]
+  ],
+  "review": {
+    "visual_review": "2026-12-18",
+    "reviewed_assets": [
+      "purple-horned-creature-sixth-pose.png",
+      "fox-sixth-pose.png"
+    ],
+    "result": "Purple creature's adjacent fox-paw fragment removed; fox's full left hand preserved after reverting an overly tight left-edge clamp.",
+    "original_composite_modified": false
+  }
 }
