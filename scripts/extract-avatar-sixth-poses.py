@@ -56,6 +56,14 @@ def extract(name: str, source_name: str, bounds: tuple[int, int, int, int]) -> d
         raise ValueError(f"{source_path}: expected 1344x756, got {source.size}")
 
     left, top, right, bottom = bounds
+    # The two rightmost Ganbatte characters sit close together. Clamp only
+    # their facing edges to exclude neighboring decoration/limbs while keeping
+    # the fox's own left hand and the creature's right hand intact.
+    if name == "purple-horned-creature":
+        right = min(right, 1040)
+    elif name == "fox":
+        left = max(left, 1045)
+
     left, top = max(0, left - MARGIN), max(0, top - MARGIN)
     right, bottom = min(source.width, right + MARGIN), min(source.height, bottom + MARGIN)
     candidate = source.crop((left, top, right, bottom))
@@ -98,7 +106,7 @@ def main() -> None:
     manifest = {
         "title": "Extracted sixth-pose avatar assets",
         "count": len(ITEMS),
-        "method": "Human-reviewed source bounds; largest connected alpha component; 8px transparent padding.",
+        "method": "Human-reviewed bounds with targeted edge clamps for adjacent Ganbatte characters; largest connected alpha component; 8px transparent padding.",
         "caveat": "Detached decorative particles and neighboring fragments are intentionally excluded. Review all 20 PNGs before catalogue integration.",
         "items": [extract(name, source, bounds) for name, source, bounds, _ in ITEMS],
     }
