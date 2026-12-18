@@ -368,9 +368,9 @@
       "avatar": "purple-horned-creature",
       "source": "assets/Avatars New Gen/ganbatte-expressions.png",
       "source_bounds_xyxy_exclusive": [
-        802,
+        818,
         230,
-        1057,
+        1045,
         554
       ],
       "candidate_margin_px": 18,
@@ -378,7 +378,7 @@
       "output_padding_px": 8,
       "output": "assets/Avatars New Gen/Sixth Poses/purple-horned-creature-sixth-pose.png",
       "dimensions": [
-        273,
+        263,
         344
       ],
       "mode": "RGBA",
@@ -388,7 +388,7 @@
       "avatar": "fox",
       "source": "assets/Avatars New Gen/ganbatte-expressions.png",
       "source_bounds_xyxy_exclusive": [
-        1050,
+        1070,
         237,
         1310,
         559
@@ -398,7 +398,7 @@
       "output_padding_px": 8,
       "output": "assets/Avatars New Gen/Sixth Poses/fox-sixth-pose.png",
       "dimensions": [
-        277,
+        267,
         340
       ],
       "mode": "RGBA",
