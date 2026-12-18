@@ -1,0 +1,408 @@
+{
+  "title": "Extracted sixth-pose avatar assets",
+  "count": 20,
+  "method": "Human-reviewed source bounds; largest connected alpha component; 8px transparent padding.",
+  "caveat": "Detached decorative particles and neighboring fragments are intentionally excluded. Review all 20 PNGs before catalogue integration.",
+  "items": [
+    {
+      "avatar": "baby-dinosaur",
+      "source": "mascot-collection-dragon-raccoon-kitsune-onigiri-yeti.png",
+      "source_bounds_xyxy_exclusive": [
+        42,
+        210,
+        281,
+        557
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/baby-dinosaur-sixth-pose.png",
+      "dimensions": [
+        255,
+        363
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "raccoon",
+      "source": "mascot-collection-dragon-raccoon-kitsune-onigiri-yeti.png",
+      "source_bounds_xyxy_exclusive": [
+        285,
+        219,
+        550,
+        557
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/raccoon-sixth-pose.png",
+      "dimensions": [
+        262,
+        354
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "white-kitsune",
+      "source": "mascot-collection-dragon-raccoon-kitsune-onigiri-yeti.png",
+      "source_bounds_xyxy_exclusive": [
+        563,
+        212,
+        807,
+        548
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/white-kitsune-sixth-pose.png",
+      "dimensions": [
+        261,
+        357
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "onigiri",
+      "source": "mascot-collection-dragon-raccoon-kitsune-onigiri-yeti.png",
+      "source_bounds_xyxy_exclusive": [
+        807,
+        271,
+        1063,
+        531
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/onigiri-sixth-pose.png",
+      "dimensions": [
+        272,
+        276
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "yeti",
+      "source": "mascot-collection-dragon-raccoon-kitsune-onigiri-yeti.png",
+      "source_bounds_xyxy_exclusive": [
+        1069,
+        238,
+        1322,
+        558
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/yeti-sixth-pose.png",
+      "dimensions": [
+        269,
+        337
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "lion",
+      "source": "mascot-collection-lion-penguin-panda-frog-otter.png",
+      "source_bounds_xyxy_exclusive": [
+        34,
+        235,
+        272,
+        546
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/lion-sixth-pose.png",
+      "dimensions": [
+        256,
+        327
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "penguin",
+      "source": "mascot-collection-lion-penguin-panda-frog-otter.png",
+      "source_bounds_xyxy_exclusive": [
+        289,
+        229,
+        533,
+        548
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/penguin-sixth-pose.png",
+      "dimensions": [
+        260,
+        337
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "panda",
+      "source": "mascot-collection-lion-penguin-panda-frog-otter.png",
+      "source_bounds_xyxy_exclusive": [
+        548,
+        219,
+        792,
+        547
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/panda-sixth-pose.png",
+      "dimensions": [
+        260,
+        348
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "frog",
+      "source": "mascot-collection-lion-penguin-panda-frog-otter.png",
+      "source_bounds_xyxy_exclusive": [
+        802,
+        279,
+        1044,
+        546
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/frog-sixth-pose.png",
+      "dimensions": [
+        258,
+        283
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "otter",
+      "source": "mascot-collection-lion-penguin-panda-frog-otter.png",
+      "source_bounds_xyxy_exclusive": [
+        1058,
+        231,
+        1310,
+        547
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/otter-sixth-pose.png",
+      "dimensions": [
+        269,
+        334
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "water-slime",
+      "source": "mascot-collection-slime-lamb-dragon-mushroom-chick.png",
+      "source_bounds_xyxy_exclusive": [
+        39,
+        223,
+        284,
+        546
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/water-slime-sixth-pose.png",
+      "dimensions": [
+        261,
+        324
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "lamb",
+      "source": "mascot-collection-slime-lamb-dragon-mushroom-chick.png",
+      "source_bounds_xyxy_exclusive": [
+        292,
+        199,
+        541,
+        557
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/lamb-sixth-pose.png",
+      "dimensions": [
+        265,
+        374
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "baby-dragon",
+      "source": "mascot-collection-slime-lamb-dragon-mushroom-chick.png",
+      "source_bounds_xyxy_exclusive": [
+        549,
+        224,
+        795,
+        549
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/baby-dragon-sixth-pose.png",
+      "dimensions": [
+        262,
+        344
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "mushroom",
+      "source": "mascot-collection-slime-lamb-dragon-mushroom-chick.png",
+      "source_bounds_xyxy_exclusive": [
+        818,
+        238,
+        1050,
+        549
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/mushroom-sixth-pose.png",
+      "dimensions": [
+        249,
+        327
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "phoenix-chick",
+      "source": "mascot-collection-slime-lamb-dragon-mushroom-chick.png",
+      "source_bounds_xyxy_exclusive": [
+        1070,
+        213,
+        1282,
+        551
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/phoenix-chick-sixth-pose.png",
+      "dimensions": [
+        230,
+        363
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "sprout",
+      "source": "assets/Avatars New Gen/ganbatte-expressions.png",
+      "source_bounds_xyxy_exclusive": [
+        42,
+        214,
+        284,
+        564
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/sprout-sixth-pose.png",
+      "dimensions": [
+        258,
+        367
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "robot",
+      "source": "assets/Avatars New Gen/ganbatte-expressions.png",
+      "source_bounds_xyxy_exclusive": [
+        292,
+        180,
+        542,
+        563
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/robot-sixth-pose.png",
+      "dimensions": [
+        259,
+        412
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "pink-axolotl",
+      "source": "assets/Avatars New Gen/ganbatte-expressions.png",
+      "source_bounds_xyxy_exclusive": [
+        550,
+        270,
+        794,
+        509
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/pink-axolotl-sixth-pose.png",
+      "dimensions": [
+        260,
+        255
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "purple-horned-creature",
+      "source": "assets/Avatars New Gen/ganbatte-expressions.png",
+      "source_bounds_xyxy_exclusive": [
+        802,
+        230,
+        1057,
+        554
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/purple-horned-creature-sixth-pose.png",
+      "dimensions": [
+        273,
+        344
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    },
+    {
+      "avatar": "fox",
+      "source": "assets/Avatars New Gen/ganbatte-expressions.png",
+      "source_bounds_xyxy_exclusive": [
+        1050,
+        237,
+        1310,
+        559
+      ],
+      "candidate_margin_px": 18,
+      "isolation": "largest connected alpha component (alpha > 0)",
+      "output_padding_px": 8,
+      "output": "assets/Avatars New Gen/Sixth Poses/fox-sixth-pose.png",
+      "dimensions": [
+        277,
+        340
+      ],
+      "mode": "RGBA",
+      "source_modified": false
+    }
+  ]
+}
