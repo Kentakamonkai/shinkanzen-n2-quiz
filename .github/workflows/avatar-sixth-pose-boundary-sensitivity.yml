@@ -1,0 +1,33 @@
+name: Avatar Sixth Pose Boundary Sensitivity Review
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audit-avatar-sixth-pose-boundary-sensitivity.py"
+      - ".github/workflows/avatar-sixth-pose-boundary-sensitivity.yml"
+      - "mascot-collection-*.png"
+      - "assets/Avatars New Gen/ganbatte-expressions.png"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-boundary-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Generate boundary sensitivity sheets
+        run: python scripts/audit-avatar-sixth-pose-boundary-sensitivity.py
+      - name: Upload review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: avatar-sixth-pose-boundary-sensitivity
+          path: avatar-sixth-pose-boundary-review/
+          if-no-files-found: error
+          retention-days: 14
