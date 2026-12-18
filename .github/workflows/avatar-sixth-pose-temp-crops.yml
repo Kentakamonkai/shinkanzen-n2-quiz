@@ -1,0 +1,33 @@
+name: Avatar Sixth Pose Temporary Crop Review
+
+on:
+  pull_request:
+    paths:
+      - "scripts/generate-avatar-sixth-pose-temp-crops.py"
+      - ".github/workflows/avatar-sixth-pose-temp-crops.yml"
+      - "mascot-collection-*.png"
+      - "assets/Avatars New Gen/ganbatte-expressions.png"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-review-crops:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Generate temporary candidate crops
+        run: python scripts/generate-avatar-sixth-pose-temp-crops.py
+      - name: Upload review-only crops
+        uses: actions/upload-artifact@v4
+        with:
+          name: avatar-sixth-pose-temp-review
+          path: avatar-sixth-pose-temp-review/
+          if-no-files-found: error
+          retention-days: 14
