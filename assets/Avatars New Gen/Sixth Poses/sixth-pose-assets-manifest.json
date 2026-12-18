@@ -1,7 +1,7 @@
 {
   "title": "Extracted sixth-pose avatar assets",
   "count": 20,
-  "method": "Human-reviewed source bounds; largest connected alpha component; 8px transparent padding.",
+  "method": "Human-reviewed bounds with targeted edge clamps for adjacent Ganbatte characters; largest connected alpha component; 8px transparent padding.",
   "caveat": "Detached decorative particles and neighboring fragments are intentionally excluded. Review all 20 PNGs before catalogue integration.",
   "items": [
     {
