@@ -1,0 +1,49 @@
+name: Avatar global visual contact sheets
+
+on:
+  pull_request:
+    paths:
+      - "assets/Avatars New Gen/**"
+      - "axolotl-mascot-expressions.png"
+      - "mascot-collection-*.png"
+      - "ninja-cat-mascot-expressions.png"
+      - "police-officer-mascot-expressions.png"
+      - "royal-elephant-mascot-expressions.png"
+      - "royal-octopus-mascot-expressions.png"
+      - "schoolgirl-yellow-cardigan-expressions.png"
+      - "student-boy-glasses-expressions.png"
+      - "young-scientist-goggles-expressions.png"
+      - "scripts/audit-avatar-global-contact-sheets.py"
+      - ".github/workflows/avatar-global-contact-sheets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contact-sheets:
+    name: avatar-global-contact-sheets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Generate read-only contact sheets
+        run: python scripts/audit-avatar-global-contact-sheets.py
+
+      - name: Upload visual inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: avatar-global-visual-contact-sheets
+          path: artifacts/avatar-global-contact-sheets/
+          if-no-files-found: error
+          retention-days: 14
