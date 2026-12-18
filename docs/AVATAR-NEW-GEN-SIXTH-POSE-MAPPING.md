@@ -1,21 +1,19 @@
 # Avatar New Gen — mapping des 20 sixièmes poses complémentaires
 
 Date: 2026-12-18  
-Statut: inventaire visuel préliminaire, à valider avant intégration dans l'application.
+Statut: correspondances visuelles révisées ; coordonnées de découpe encore à valider.
 
 ## Conclusion
 
-L'ensemble des sources visuelles complémentaires correspond à **20 poses supplémentaires** : 15 personnages apparaissent chacun sur les trois planches de collection à cinq personnages, et 5 personnages apparaissent sur `ganbatte-expressions.png`. Ces poses sont à rapprocher des 20 avatars dont la planche individuelle comporte cinq poses.
+Les sources complémentaires regroupent **20 poses supplémentaires** : 15 personnages sur les trois planches de collection (5 poses par planche) et 5 personnages sur `ganbatte-expressions.png`. Elles correspondent aux 20 avatars dont la planche individuelle contient cinq poses.
 
-Les planches complémentaires ne sont pas des spritesheets autonomes à six cellules : elles fournissent chacune une pose isolée par personnage. Il faut associer chaque pose à la bonne planche individuelle avant tout découpage ou intégration.
+Les planches composites fournissent une pose isolée par personnage ; elles ne sont pas des spritesheets à six cellules. L'association ci-dessous a été réexaminée en comparant les planches composites aux aperçus individuels générés depuis les PNG sources.
 
-## Correspondances visuelles proposées
-
-Les noms ci-dessous sont les correspondances les plus probables à partir des aperçus. Les cas « à confirmer » ne doivent pas être utilisés pour automatiser un recadrage ni modifier le catalogue sans contrôle supplémentaire.
+## Correspondances visuelles
 
 ### `mascot-collection-dragon-raccoon-kitsune-onigiri-yeti.png`
 
-| Personnage visible | Planche individuelle candidate | Confiance |
+| Personnage visible | Planche individuelle correspondante | Confiance |
 | --- | --- | --- |
 | Dinosaure vert à cornes | `baby-dinosaur.png` | Élevée |
 | Raton laveur | `raccoon.png` | Élevée |
@@ -25,7 +23,7 @@ Les noms ci-dessous sont les correspondances les plus probables à partir des ap
 
 ### `mascot-collection-lion-penguin-panda-frog-otter.png`
 
-| Personnage visible | Planche individuelle candidate | Confiance |
+| Personnage visible | Planche individuelle correspondante | Confiance |
 | --- | --- | --- |
 | Lion | `lion.png` | Élevée |
 | Pingouin | `penguin.png` | Élevée |
@@ -35,32 +33,39 @@ Les noms ci-dessous sont les correspondances les plus probables à partir des ap
 
 ### `mascot-collection-slime-lamb-dragon-mushroom-chick.png`
 
-| Personnage visible | Planche individuelle candidate | Confiance |
+| Personnage visible | Planche individuelle correspondante | Confiance |
 | --- | --- | --- |
 | Slime bleu | `water-slime.png` | Élevée |
 | Agneau | `lamb.png` | Élevée |
-| Dragon vert | `baby-dragon.png` ou `baby-dinosaur.png` | À confirmer : comparer visage, cornes et silhouette |
+| Dragon turquoise à ventre clair | `baby-dragon.png` | Élevée — correspondance confirmée visuellement ; ce n'est pas le dinosaure vert de `baby-dinosaur.png` |
 | Champignon | `mushroom.png` | Élevée |
 | Poussin doré | `phoenix-chick.png` | Élevée |
 
 ### `ganbatte-expressions.png`
 
-| Personnage visible | Planche individuelle candidate | Confiance |
+| Personnage visible | Planche individuelle correspondante | Confiance |
 | --- | --- | --- |
-| Créature végétale verte | `plant-creature.png` ou `sprout.png` | À confirmer visuellement |
+| Petite créature végétale ronde avec deux feuilles | `sprout.png` | Élevée — correspondance confirmée visuellement ; ce n'est pas la créature coiffée d'un gland de `plant-creature.png` |
 | Robot bleu et blanc | `robot.png` | Élevée |
 | Axolotl rose | `pink-axolotl.png` | Élevée |
 | Créature violette à cornes | `purple-horned-creature.png` | Élevée |
 | Renard brun | `fox.png` | Élevée |
 
-## Contrôles avant intégration
+## Vérifications réalisées
 
-1. Comparer à pleine résolution les deux cas ambigus : dragon vert de la troisième planche et créature végétale de la planche Ganbatte.
-2. Identifier précisément les limites de chaque pose dans les quatre planches composites. Les guides du contact sheet sont indicatifs et ne constituent pas des limites de découpe validées.
-3. Vérifier que chaque avatar cible possède bien cinq poses individuelles et qu'une seule pose complémentaire lui est associée.
-4. Préserver les PNG originaux : aucun recadrage, recompression, renommage ou remplacement de source dans cette phase.
-5. Ne modifier ni le catalogue de l'application, ni les profils locaux, ni le schéma Supabase pendant cet audit.
+- Les deux correspondances auparavant ambiguës ont été départagées par comparaison visuelle : le dragon de la troisième planche est `baby-dragon.png`, et la créature végétale de Ganbatte est `sprout.png`.
+- Les aperçus individuels montrent bien cinq poses sur ces deux planches cibles (`baby-dragon.png` et `sprout.png`), auxquelles la planche composite apporte la sixième.
+- Les planches sources originales n'ont pas été modifiées.
+- Aucun code applicatif, catalogue d'avatars, profil local ou schéma Supabase n'a été modifié.
 
-## Limites
+## Étape suivante : coordonnées de découpe
 
-Cette correspondance est une analyse visuelle des aperçus de l'audit global. Elle ne valide pas encore les coordonnées exactes de découpe, l'ordre sémantique des six expressions, ni le mapping des identifiants d'avatars dans le code. La prochaine étape doit valider à pleine résolution les cas ambigus et spécifier les zones de découpe, sans toucher aux sources.
+Les correspondances de personnages sont établies, mais **les coordonnées exactes de découpe ne sont pas encore validées**. Avant toute extraction, il faut analyser les pixels alpha des quatre planches composites à leur résolution native, identifier les boîtes englobantes de chaque pose, vérifier qu'aucune silhouette n'est coupée et produire un manifeste de coordonnées reproductible.
+
+Les guides orange/cyan des contact sheets ne sont que des repères visuels et ne doivent pas être utilisés comme limites de découpe.
+
+## Garde-fous
+
+1. Ne pas recadrer, recomprimer, renommer ou remplacer les PNG originaux pendant l'audit.
+2. Ne pas intégrer les poses au catalogue ni changer l'ordre des expressions sans validation des coordonnées et de leur sémantique.
+3. Ne modifier ni les profils utilisateurs ni le schéma Supabase.
