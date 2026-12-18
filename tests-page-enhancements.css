@@ -132,7 +132,7 @@
 .avatar-homepage-mockup>header span{color:#7fa8d3;font-size:9px}
 .avatar-homepage-profile{display:flex;align-items:center;gap:15px;padding:18px 4px}
 .avatar-homepage-feature{width:104px;height:104px;flex:0 0 104px;display:flex;align-items:center;justify-content:center;gap:0;background:#0a111c;border:1px solid #344a65;border-radius:14px;overflow:hidden}
-.avatar-homepage-feature img{width:33.333%;height:100%;object-fit:contain;min-width:0}
+.avatar-homepage-art img[data-avatar-source]{display:none}\n.avatar-homepage-art canvas{display:block;width:100%;height:100%;object-fit:contain}\n.avatar-homepage-art--error{border:1px solid #b9475d;background:#2b1720}\n.avatar-homepage-art--error:after{content:'Portrait indisponible';color:#ffb7bd;font-size:9px;text-align:center;padding:5px}
 .avatar-homepage-profile small,.avatar-homepage-welcome-body small{color:#79bfff;font-size:9px;letter-spacing:.12em}
 .avatar-homepage-profile h4{font-size:19px;margin:5px 0;color:#fff}
 .avatar-homepage-profile h4 i{font-size:10px;color:#8fcaff;font-style:normal;margin-left:5px}
@@ -151,7 +151,7 @@
 .avatar-homepage-gallery-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:14px}
 .avatar-homepage-tile{min-width:0;padding:9px 7px;background:#111d2b;border:1px solid #293d55;border-radius:9px;text-align:center}
 .avatar-homepage-art{height:82px;display:flex;align-items:center;justify-content:center;background:#0a111b;border-radius:7px;overflow:hidden}
-.avatar-homepage-art img{width:100%;height:100%;object-fit:contain}
+.avatar-homepage-art canvas{width:100%;height:100%;object-fit:contain}
 .avatar-homepage-tile strong{display:block;margin-top:7px;color:#e4efff;font-size:10px;line-height:1.3;text-transform:capitalize}
 .avatar-homepage-tile small{display:block;margin-top:4px;color:#8297b1;font-size:8px;line-height:1.3}
 .avatar-homepage-error{padding:12px;color:#ffb7bd;background:#351923;border-radius:8px}
