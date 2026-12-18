@@ -3,7 +3,7 @@ name: Extract Avatar Sixth Poses
 on:
   push:
     branches:
-      - audit/extract-avatar-sixth-poses-20261218
+      - fix/avatar-sixth-pose-edge-cleanup-20261218
     paths:
       - "scripts/extract-avatar-sixth-poses.py"
       - ".github/workflows/extract-avatar-sixth-poses.yml"
