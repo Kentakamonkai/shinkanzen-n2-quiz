@@ -161,48 +161,55 @@ def audit_source(rel):
     }, rows
 
 
-reports = []
-all_rows = []
-for source in SOURCES:
-    report, rows = audit_source(source)
-    reports.append(report)
-    all_rows.extend(rows)
 
-(OUT / "centroid-assignment.json").write_text(
-    json.dumps(reports, ensure_ascii=False, indent=2), encoding="utf-8"
-)
-with (OUT / "centroid-assignment.csv").open("w", newline="", encoding="utf-8") as handle:
-    fields = [
-        "source", "avatar_slot", "component_label", "x", "y", "width", "height",
-        "area", "is_seed", "distance_squared_to_seed_center",
+def main():
+    reports = []
+    all_rows = []
+    for source in SOURCES:
+        report, rows = audit_source(source)
+        reports.append(report)
+        all_rows.extend(rows)
+
+    (OUT / "centroid-assignment.json").write_text(
+        json.dumps(reports, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    with (OUT / "centroid-assignment.csv").open("w", newline="", encoding="utf-8") as handle:
+        fields = [
+            "source", "avatar_slot", "component_label", "x", "y", "width", "height",
+            "area", "is_seed", "distance_squared_to_seed_center",
+        ]
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(all_rows)
+
+    lines = [
+        "# Composite avatar — centroid-based component assignment", "",
+        "Exploratory review of the four composite boards. Original PNGs are read-only.", "",
+        "## Method and limitations",
+        "- Alpha threshold: 8; connected components smaller than 12 pixels are ignored.",
+        "- Five largest components are selected as seed regions and ordered left-to-right.",
+        "- Every component is assigned to the seed with the nearest bounding-box centre in 2D.",
+        "- This avoids the zero-distance ambiguity of touching/overlapping rectangles, but remains heuristic.",
+        "- Decorative fragments may still be assigned to the wrong avatar; visual review is mandatory.",
+        "- White rectangles show seed components; coloured rectangles show candidate union bounds.",
+        "- **No crop coordinates are approved for production use.**", "",
     ]
-    writer = csv.DictWriter(handle, fieldnames=fields)
-    writer.writeheader()
-    writer.writerows(all_rows)
+    for report in reports:
+        lines.extend([
+            f'## {report["source"]}',
+            f'- Dimensions: {report["dimensions"][0]} × {report["dimensions"][1]}',
+            f'- Candidate avatars: {len(report["avatars"])}',
+        ])
+        for avatar in report["avatars"]:
+            lines.append(
+                f'- Slot {avatar["slot"]}: {avatar["assigned_component_count"]} components; '
+                f'candidate bbox {avatar["candidate_union_bbox_xyxy"]}'
+            )
+        lines.append("")
+    (OUT / "report.md").write_text("\n".join(lines), encoding="utf-8")
+    print(f"Assigned {len(all_rows)} components across {len(reports) * SEED_COUNT} candidate regions.")
 
-lines = [
-    "# Composite avatar — centroid-based component assignment", "",
-    "Exploratory review of the four composite boards. Original PNGs are read-only.", "",
-    "## Method and limitations",
-    "- Alpha threshold: 8; connected components smaller than 12 pixels are ignored.",
-    "- Five largest components are selected as seed regions and ordered left-to-right.",
-    "- Every component is assigned to the seed with the nearest bounding-box centre in 2D.",
-    "- This avoids the zero-distance ambiguity of touching/overlapping rectangles, but remains heuristic.",
-    "- Decorative fragments may still be assigned to the wrong avatar; visual review is mandatory.",
-    "- White rectangles show seed components; coloured rectangles show candidate union bounds.",
-    "- **No crop coordinates are approved for production use.**", "",
-]
-for report in reports:
-    lines.extend([
-        f'## {report["source"]}',
-        f'- Dimensions: {report["dimensions"][0]} × {report["dimensions"][1]}',
-        f'- Candidate avatars: {len(report["avatars"])}',
-    ])
-    for avatar in report["avatars"]:
-        lines.append(
-            f'- Slot {avatar["slot"]}: {avatar["assigned_component_count"]} components; '
-            f'candidate bbox {avatar["candidate_union_bbox_xyxy"]}'
-        )
-    lines.append("")
-(OUT / "report.md").write_text("\n".join(lines), encoding="utf-8")
-print(f"Assigned {len(all_rows)} components across {len(reports) * SEED_COUNT} candidate regions.")
+
+
+if __name__ == "__main__":
+    main()
