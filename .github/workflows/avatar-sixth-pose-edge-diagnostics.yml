@@ -1,0 +1,33 @@
+name: Avatar Sixth Pose Edge Diagnostics
+
+on:
+  pull_request:
+    paths:
+      - "scripts/audit-avatar-sixth-pose-edge-diagnostics.py"
+      - ".github/workflows/avatar-sixth-pose-edge-diagnostics.yml"
+      - "mascot-collection-*.png"
+      - "assets/Avatars New Gen/ganbatte-expressions.png"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-edge-diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image dependencies
+        run: python -m pip install --disable-pip-version-check Pillow numpy
+      - name: Generate edge diagnostics
+        run: python scripts/audit-avatar-sixth-pose-edge-diagnostics.py
+      - name: Upload review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: avatar-sixth-pose-edge-diagnostics
+          path: avatar-sixth-pose-edge-diagnostics/
+          if-no-files-found: error
+          retention-days: 14
