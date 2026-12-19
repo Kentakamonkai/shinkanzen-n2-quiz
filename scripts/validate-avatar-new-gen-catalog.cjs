@@ -40,12 +40,22 @@ for (const entry of manifest.entries || []) {
   }
   const expressionIds = (entry.expressions || []).map(item => item.id);
   if (JSON.stringify(expressionIds) !== JSON.stringify(expectedExpressions)) fail(`Expression sequence mismatch for ${entry.key}`);
+  const sheetExpressions = (entry.expressions || []).filter(item => item.source === "sprite-sheet");
+  const standaloneExpressions = (entry.expressions || []).filter(item => item.source === "standalone-pose");
+  if (![5, 6].includes(sheetExpressions.length) || sheetExpressions.length + standaloneExpressions.length !== 6) {
+    fail(`Expected five or six sheet cells plus any isolated pose for ${entry.key}`);
+  }
+  if (standaloneExpressions.length !== (sheetExpressions.length === 5 ? 1 : 0)) {
+    fail(`Unexpected standalone-pose count for ${entry.key}`);
+  }
+  const orders = sheetExpressions.map(item => item.visualOrder).sort((a,b) => a-b);
+  if (orders.some((order,index) => order !== index)) fail(`Sprite-sheet visual order must be contiguous for ${entry.key}`);
   for (const expression of entry.expressions || []) {
     if (expression.source === "standalone-pose" && !fs.existsSync(path.join(root, expression.asset || ""))) {
       fail(`Missing standalone pose for ${entry.key}: ${expression.asset}`);
     }
-    if (expression.source === "sprite-sheet" && !Number.isInteger(expression.visualOrder)) {
-      fail(`Missing visual order for ${entry.key}/${expression.id}`);
+    if (expression.source !== "standalone-pose" && expression.source !== "sprite-sheet") {
+      fail(`Unknown expression source for ${entry.key}/${expression.id}`);
     }
   }
 }
