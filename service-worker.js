@@ -1,9 +1,11 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v96";
+const CACHE_NAME = "akamonkai-study-pwa-v97";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./scripts/progress-chart-utils.js",
+  "./avatar-new-gen-runtime.js",
+  "./assets/Avatars New Gen/avatar-catalog.new-gen.json",
   "./scripts/progress-dashboard-utils.js",
   "./progress-dashboard.js",
   "./progress-dashboard.css",
