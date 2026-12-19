@@ -1502,29 +1502,34 @@ test("primary back buttons return to their parent screen from every core study s
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
 });
 
-test("first-time player creation selects an avatar and persists the profile", async ({ page }) => {
+test("first-time player creation offers all 45 New Gen avatars and persists the selected ID", async ({ page }) => {
   await prepareFirstTime(page);
   await page.locator("#onboarding-intro-next").click();
   await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
-  await expect(page.locator("[data-avatar-id]")).toHaveCount(20);
+  await expect(page.locator("[data-avatar-id]")).toHaveCount(45);
+  await expect(page.locator("[data-avatar-id=\"144\"] .new-gen-avatar-art canvas[data-new-gen-avatar-ready]")).toBeVisible();
 
   const create = page.locator("#avatar-create-confirm");
   await expect(create).toBeDisabled();
-  await page.locator("[data-avatar-id=\"5\"]").click();
-  await expect(page.locator("[data-avatar-id=\"5\"]")).toHaveAttribute("aria-pressed", "true");
+  await page.locator("[data-avatar-id=\"144\"]").click();
+  await expect(page.locator("[data-avatar-id=\"144\"]")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#avatar-preview canvas[data-new-gen-avatar-ready]")).toBeVisible();
   await page.locator("#onboarding-name").fill("Phase 3 QA");
   await expect(create).toBeEnabled();
   await create.click();
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+  await expect(page.locator("#dashboard-avatar .new-gen-avatar-art canvas[data-new-gen-avatar-ready]")).toBeVisible();
 
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("n2-player-profile-v1")));
   expect(saved.name).toBe("Phase 3 QA");
-  expect(saved.avatarId).toBe(5);
+  expect(saved.avatarId).toBe(144);
+  expect(saved.avatarCatalogVersion).toBe("2026-12-new-gen-v1");
   expect(saved.setupComplete).toBe(true);
 
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
   await expect(page.locator("#dashboard-avatar")).toBeVisible();
+  await expect(page.locator("#dashboard-avatar .new-gen-avatar-art canvas[data-new-gen-avatar-ready]")).toBeVisible();
   await expect(page.locator("#dashboard-avatar")).toHaveAttribute("aria-label", "Ouvrir la fiche personnage");
 });
 
