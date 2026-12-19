@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "catalogId": "new-gen",
   "catalogVersion": "2026-12-new-gen-v1",
-  "status": "assets-registered-runtime-not-enabled",
-  "description": "Canonical registry for the 45 visually reviewed New Gen character designs. This file does not replace the legacy emoji catalogue or migrate player profiles.",
+  "status": "runtime-enabled",
+  "description": "Canonical registry for 45 visually reviewed New Gen character designs, including per-character neutral portrait crop bounds. This does not replace the legacy emoji catalogue or migrate player profiles.",
   "legacyCompatibility": {
     "catalogVersion": "2026-12-pack-v1",
     "reservedNumericIds": [
@@ -73,7 +73,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 30,
+        "y": 212,
+        "width": 197,
+        "height": 355,
+        "expression": "neutral"
+      }
     },
     {
       "id": 101,
@@ -119,7 +126,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 37,
+        "y": 201,
+        "width": 181,
+        "height": 377,
+        "expression": "neutral"
+      }
     },
     {
       "id": 102,
@@ -165,7 +179,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 40,
+        "y": 200,
+        "width": 245,
+        "height": 364,
+        "expression": "neutral"
+      }
     },
     {
       "id": 103,
@@ -211,7 +232,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 33,
+        "y": 219,
+        "width": 239,
+        "height": 338,
+        "expression": "neutral"
+      }
     },
     {
       "id": 104,
@@ -257,7 +285,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 28,
+        "y": 227,
+        "width": 205,
+        "height": 315,
+        "expression": "neutral"
+      }
     },
     {
       "id": 105,
@@ -303,7 +338,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 31,
+        "y": 212,
+        "width": 186,
+        "height": 395,
+        "expression": "neutral"
+      }
     },
     {
       "id": 106,
@@ -349,7 +391,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 32,
+        "y": 183,
+        "width": 197,
+        "height": 434,
+        "expression": "neutral"
+      }
     },
     {
       "id": 107,
@@ -395,7 +444,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 32,
+        "y": 174,
+        "width": 190,
+        "height": 440,
+        "expression": "neutral"
+      }
     },
     {
       "id": 108,
@@ -441,7 +497,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 30,
+        "y": 176,
+        "width": 193,
+        "height": 441,
+        "expression": "neutral"
+      }
     },
     {
       "id": 109,
@@ -487,7 +550,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 25,
+        "y": 184,
+        "width": 206,
+        "height": 428,
+        "expression": "neutral"
+      }
     },
     {
       "id": 110,
@@ -533,7 +603,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 47,
+        "y": 223,
+        "width": 237,
+        "height": 344,
+        "expression": "neutral"
+      }
     },
     {
       "id": 111,
@@ -579,7 +656,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 49,
+        "y": 276,
+        "width": 224,
+        "height": 268,
+        "expression": "neutral"
+      }
     },
     {
       "id": 112,
@@ -625,7 +709,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 40,
+        "y": 193,
+        "width": 168,
+        "height": 400,
+        "expression": "neutral"
+      }
     },
     {
       "id": 113,
@@ -671,7 +762,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 27,
+        "y": 237,
+        "width": 205,
+        "height": 314,
+        "expression": "neutral"
+      }
     },
     {
       "id": 114,
@@ -717,7 +815,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 36,
+        "y": 212,
+        "width": 224,
+        "height": 353,
+        "expression": "neutral"
+      }
     },
     {
       "id": 115,
@@ -763,7 +868,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 23,
+        "y": 245,
+        "width": 257,
+        "height": 320,
+        "expression": "neutral"
+      }
     },
     {
       "id": 116,
@@ -809,7 +921,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 47,
+        "y": 228,
+        "width": 224,
+        "height": 324,
+        "expression": "neutral"
+      }
     },
     {
       "id": 117,
@@ -855,7 +974,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 34,
+        "y": 223,
+        "width": 238,
+        "height": 334,
+        "expression": "neutral"
+      }
     },
     {
       "id": 118,
@@ -901,7 +1027,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 24,
+        "y": 217,
+        "width": 207,
+        "height": 344,
+        "expression": "neutral"
+      }
     },
     {
       "id": 119,
@@ -947,7 +1080,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 39,
+        "y": 174,
+        "width": 191,
+        "height": 442,
+        "expression": "neutral"
+      }
     },
     {
       "id": 120,
@@ -993,7 +1133,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 36,
+        "y": 257,
+        "width": 251,
+        "height": 276,
+        "expression": "neutral"
+      }
     },
     {
       "id": 121,
@@ -1039,7 +1186,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 38,
+        "y": 248,
+        "width": 170,
+        "height": 284,
+        "expression": "neutral"
+      }
     },
     {
       "id": 122,
@@ -1085,7 +1239,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 40,
+        "y": 202,
+        "width": 242,
+        "height": 366,
+        "expression": "neutral"
+      }
     },
     {
       "id": 123,
@@ -1131,7 +1292,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 47,
+        "y": 230,
+        "width": 207,
+        "height": 334,
+        "expression": "neutral"
+      }
     },
     {
       "id": 124,
@@ -1177,7 +1345,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 40,
+        "y": 223,
+        "width": 232,
+        "height": 329,
+        "expression": "neutral"
+      }
     },
     {
       "id": 125,
@@ -1223,7 +1398,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 56,
+        "y": 205,
+        "width": 178,
+        "height": 355,
+        "expression": "neutral"
+      }
     },
     {
       "id": 126,
@@ -1269,7 +1451,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 26,
+        "y": 268,
+        "width": 248,
+        "height": 239,
+        "expression": "neutral"
+      }
     },
     {
       "id": 127,
@@ -1315,7 +1504,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 33,
+        "y": 214,
+        "width": 200,
+        "height": 340,
+        "expression": "neutral"
+      }
     },
     {
       "id": 128,
@@ -1361,7 +1557,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 44,
+        "y": 238,
+        "width": 215,
+        "height": 323,
+        "expression": "neutral"
+      }
     },
     {
       "id": 129,
@@ -1407,7 +1610,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 40,
+        "y": 215,
+        "width": 247,
+        "height": 349,
+        "expression": "neutral"
+      }
     },
     {
       "id": 130,
@@ -1453,7 +1663,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 32,
+        "y": 229,
+        "width": 202,
+        "height": 318,
+        "expression": "neutral"
+      }
     },
     {
       "id": 131,
@@ -1499,7 +1716,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 35,
+        "y": 203,
+        "width": 222,
+        "height": 373,
+        "expression": "neutral"
+      }
     },
     {
       "id": 132,
@@ -1545,7 +1769,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 33,
+        "y": 253,
+        "width": 187,
+        "height": 274,
+        "expression": "neutral"
+      }
     },
     {
       "id": 133,
@@ -1591,7 +1822,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 37,
+        "y": 219,
+        "width": 190,
+        "height": 347,
+        "expression": "neutral"
+      }
     },
     {
       "id": 134,
@@ -1637,7 +1875,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 28,
+        "y": 227,
+        "width": 199,
+        "height": 329,
+        "expression": "neutral"
+      }
     },
     {
       "id": 135,
@@ -1683,7 +1928,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 54,
+        "y": 210,
+        "width": 217,
+        "height": 366,
+        "expression": "neutral"
+      }
     },
     {
       "id": 136,
@@ -1729,7 +1981,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 26,
+        "y": 232,
+        "width": 191,
+        "height": 299,
+        "expression": "neutral"
+      }
     },
     {
       "id": 137,
@@ -1775,7 +2034,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 25,
+        "y": 231,
+        "width": 200,
+        "height": 302,
+        "expression": "neutral"
+      }
     },
     {
       "id": 138,
@@ -1821,7 +2087,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 39,
+        "y": 251,
+        "width": 182,
+        "height": 282,
+        "expression": "neutral"
+      }
     },
     {
       "id": 139,
@@ -1867,7 +2140,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 35,
+        "y": 222,
+        "width": 191,
+        "height": 332,
+        "expression": "neutral"
+      }
     },
     {
       "id": 140,
@@ -1913,7 +2193,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 41,
+        "y": 228,
+        "width": 227,
+        "height": 326,
+        "expression": "neutral"
+      }
     },
     {
       "id": 141,
@@ -1959,7 +2246,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 42,
+        "y": 222,
+        "width": 238,
+        "height": 335,
+        "expression": "neutral"
+      }
     },
     {
       "id": 142,
@@ -2005,7 +2299,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 29,
+        "y": 236,
+        "width": 212,
+        "height": 298,
+        "expression": "neutral"
+      }
     },
     {
       "id": 143,
@@ -2051,7 +2352,14 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet."
+      "notes": "All six poses are present in the individual source sheet.",
+      "portraitCrop": {
+        "x": 23,
+        "y": 251,
+        "width": 212,
+        "height": 307,
+        "expression": "neutral"
+      }
     },
     {
       "id": 144,
@@ -2097,7 +2405,24 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset."
+      "notes": "The sixth celebration pose is the separately extracted, reviewed composite asset.",
+      "portraitCrop": {
+        "x": 34,
+        "y": 229,
+        "width": 237,
+        "height": 338,
+        "expression": "neutral"
+      }
     }
-  ]
+  ],
+  "portraitCropMetadata": {
+    "coordinateSystem": "source-pixels",
+    "sourceExpression": "neutral",
+    "method": "largest alpha-connected character component at alpha > 32",
+    "padding": {
+      "horizontal": 2,
+      "vertical": 8
+    },
+    "review": "All 45 resulting portrait crops were visually checked together; crop bounds are per character and do not assume equal sprite-cell widths."
+  }
 }
