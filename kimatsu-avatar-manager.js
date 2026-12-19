@@ -39,6 +39,7 @@
     const visible = dashboardIsActive() && nextId !== null && runtimeReady;
     if (!visible) {
       if (host) host.hidden = true;
+      if (avatarId !== nextId) expression = "neutral";
       avatarId = nextId;
       return;
     }
