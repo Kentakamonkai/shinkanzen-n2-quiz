@@ -32,7 +32,7 @@ test("the manager consumes the approved reaction events and all six expressions"
     assert.ok(manager.includes('"' + expression + '"'), expression + " should be supported");
   }
   assert.match(manager, /NewGenAvatarRuntime\.renderInto/);
-  assert.match(manager, /NewGenAvatarRuntime\.getEntries/);
+  assert.match(manager, /NewGenAvatarRuntime\\?\.getEntries/);
 });
 
 test("the manager script and companion stylesheet are loaded and precached", () => {
