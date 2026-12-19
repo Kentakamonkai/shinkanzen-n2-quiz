@@ -84,6 +84,7 @@
   }
   const $=id=>document.getElementById(id);
   let n3QuestionCount=25;
+  const avatarTracker=window.KIMATSUAvatarReactions?.createTracker?.()||null;
   const questionCountText=value=>String(value).replaceAll("25",String(n3QuestionCount));
   const STORE="shinkanzen-n3-study-v1";
   let canonicalN3AdapterPromise=null;
@@ -237,7 +238,7 @@
       const selectedPool=typeof window.studyQuestionSelection?.selectQuestions==="function"
         ?window.studyQuestionSelection.selectQuestions(balancedPool,"n3-grammar",n3QuestionCount)
         :shuffle(uniqueSessionQuestions(balancedPool)).slice(0,n3QuestionCount);
-      sessionQuestions=uniqueSessionQuestions(selectedPool);index=0;answers=[];selected=false;
+      sessionQuestions=uniqueSessionQuestions(selectedPool);index=0;answers=[];selected=false;avatarTracker?.reset();
       sessionId="n3-session-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);sessionStartedAt=new Date().toISOString();
       saveSession(false);renderQuestion();screen("n3-quiz");
     }finally{n3Starting=false;}
@@ -246,7 +247,7 @@
     let history=[];try{history=JSON.parse(localStorage.getItem(STORE)||"{}").sessions||[];}catch(error){}
     const record=history.find(item=>item.id===id);if(!record||!Array.isArray(record.questions))return false;
     try{await ensureCanonicalN3Consumer();}catch(error){console.warn("[KOToba-01 N3 resume fallback]",error);}
-    sessionId=record.id;sessionStartedAt=record.startedAt;lastBlocks=record.blocks||[];
+    sessionId=record.id;sessionStartedAt=record.startedAt;lastBlocks=record.blocks||[];avatarTracker?.reset();
     const resumedQuestions=record.questions.map(q=>{try{return {...projectCanonicalN3Question(q),_sourceSubject:"n3-grammar"};}catch(error){console.warn("[KOToba-01 N3 saved question fallback]",q.id,error);return {...q,_sourceSubject:"n3-grammar"};}});
     const resumedAnswers=resumedQuestions.map((question,position)=>Object.prototype.hasOwnProperty.call(record.answers||{},position)?{choice:Number(record.answers[position]),correct:Number(record.answers[position])===Number(question.answer)}:null);
     const uniqueResumed=uniqueSessionEntries(resumedQuestions,resumedAnswers);
@@ -363,6 +364,7 @@
     const q=sessionQuestions[index],correct=choiceIndex===q.answer,t=tr();
     answers[index]={choice:choiceIndex,correct};
     saveSession(false);
+    avatarTracker?.answer(correct,correct?"correct":"incorrect");
     if(window.studyQuestionSelection?.recordAttempt)window.studyQuestionSelection.recordAttempt(q,"n3-grammar",correct);
     const options=$("n3-question-choices").querySelectorAll("button");
     options.forEach((button,i)=>{button.disabled=true;if(i===q.answer)button.classList.add("is-correct");else if(i===choiceIndex)button.classList.add("is-wrong");});
@@ -375,6 +377,7 @@
   }
   function nextQuestion(){if(!selected)return;if(index<sessionQuestions.length-1){index++;selected=false;renderQuestion();}else finishSession();}
   function finishSession(){
+    avatarTracker?.complete();
     const t=tr(),score=answers.filter(a=>a&&a.correct).length;
     const mistakes=sessionQuestions.map((q,i)=>({q,a:answers[i]})).filter(item=>!item.a.correct);
     $("n3-quiz-progress-fill").style.width="100%";

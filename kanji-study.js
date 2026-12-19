@@ -15,7 +15,7 @@
  be:{selected:"Выбрана",select:"Выбраць",ranges:["ステップ 1","ステップ 2 · 1–50","ステップ 2 · 51–100","ステップ 2 · 101–150","ステップ 2 · 151–200","ステップ 2 · 201–250"],blocks:"выбраныя блокі",start:"Пачаць паўтарэнне",ready:n=>"Вы паўторыце "+n+" слоў. Пачаць?",errors:"間違えた漢字を復習",zero:"Пакуль няма слоў для паўтарэння",again:"Паўтарыць",hard:"Складана",easy:"Лёгка!",check:"Праверыць",show:"Паказаць адказ",next:"Далей",correct:"Правільна!",wrong:"Не зусім. Правільны адказ:",write:"Напішыце гэтае слова кандзі на паперы, затым праверце адказ.",read:"Прачытайце слова і ўвядзіце яго чытанне хіраганай.",done:"Сесію завершана",doneText:"Вы паўтарылі ўсе словы гэтай сесіі.",quit:"Выйсці з паўтарэння?",mastered:"Вывучаныя словы",reset:"Скінуць",empty:"Пакуль няма вывучаных слоў.",words:"слоў",noData:"Матэрыял загружаецца."}
  };
  const REVIEW_LOCATION_LABEL={fr:"À réviser dans",en:"Review in",vi:"Ôn tập tại","zh-CN":"复习位置","zh-TW":"複習位置",ko:"복습 위치",es:"Repasar en",it:"Ripassa in",ne:"पुनरावृत्ति गर्ने स्थान",my:"ပြန်လည်လေ့လာရန်",be:"Паўтарыць у"};
- let selected=new Set(),deck=[],delayed=[],againQueue=[],current=null,seen=0,total=0,answered=false,currentIsReview=false,seenKeys=new Set(),sessionReviewedKeys=new Set(),sessionStartedAt=null,sessionTotal=0,sessionType="selected",sessionId=null,sessionItems=[],sessionAnswers={},sessionMistakes=[],sessionFirstAnswers=new Set(),kanjiCanonicalAdapter=null,kanjiCanonicalInitialization=null;
+ let selected=new Set(),deck=[],delayed=[],againQueue=[],current=null,seen=0,total=0,answered=false,currentIsReview=false,seenKeys=new Set(),sessionReviewedKeys=new Set(),sessionStartedAt=null,sessionTotal=0,sessionType="selected",sessionId=null,sessionItems=[],sessionAnswers={},sessionMistakes=[],sessionFirstAnswers=new Set(),kanjiCanonicalAdapter=null,kanjiCanonicalInitialization=null,avatarTracker=window.KIMATSUAvatarReactions?.createTracker?.()||null;
  const lang=()=>({...((L[localStorage.getItem("shinkanzenN2Language")||document.documentElement.lang]||L.fr)),ranges:["ステップ 1","ステップ 2 · 1–50","ステップ 2 · 51–100","ステップ 2 · 101–150","ステップ 2 · 151–200","ステップ 2 · 201–250"]}), tr=()=>lang();
  function reviewLabel(){const code=localStorage.getItem("shinkanzenN2Language")||document.documentElement.lang||"fr";return ({fr:"Révision",en:"Review",vi:"Ôn tập","zh-CN":"复习","zh-TW":"複習",ko:"복습",es:"Repaso",it:"Ripasso",ne:"पुनरावृत्ति",my:"ပြန်လည်လေ့ကျင့်",be:"Паўтарэнне"})[code]||"Review"}
  function rows(){const data=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA:[];data.forEach((x,i)=>{if(!x.__studyId)x.__studyId="kanji-row-"+i});return kanjiCanonicalAdapter?data.map(x=>kanjiCanonicalAdapter.toDisplayRow(x)||x):data}
@@ -58,7 +58,7 @@
   if(!active.length){alert(tr().noData);return}
   deck=active.filter(x=>!["hard","easy1"].includes(record(x).stage)).sort(()=>Math.random()-.5);
   delayed=active.filter(x=>["hard","easy1"].includes(record(x).stage)).sort(()=>Math.random()-.5);
-  againQueue=[];seen=0;seenKeys=new Set();total=active.length;current=null;sessionReviewedKeys=new Set();sessionStartedAt=new Date().toISOString();sessionTotal=active.length;sessionType=type||"selected";sessionId="kanji-study-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);sessionItems=active.slice();sessionAnswers={};sessionMistakes=[];sessionFirstAnswers=new Set();
+  againQueue=[];seen=0;seenKeys=new Set();total=active.length;current=null;sessionReviewedKeys=new Set();sessionStartedAt=new Date().toISOString();sessionTotal=active.length;sessionType=type||"selected";sessionId="kanji-study-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);sessionItems=active.slice();sessionAnswers={};sessionMistakes=[];sessionFirstAnswers=new Set();avatarTracker?.reset();
   const quiz=$("kanji-quiz-view");quiz.querySelectorAll(".kanji-quiz-top,.kanji-progress-track,.kanji-flashcard,.kanji-quiz-foot").forEach(el=>el.hidden=false);const done=quiz.querySelector(".kanji-session-done");if(done)done.remove();view("quiz");saveStudySession(false);next()
  }
  function next(){
@@ -85,9 +85,11 @@
   sessionReviewedKeys.add(key(item));sessionAnswers[index]=isCorrect?0:1;
   if(!isCorrect)sessionMistakes.push({questionIndex:index,position:index+1,grammar:item.kanji||item.word,wrong:wrongAnswer||tr().again,correct:item.word,sentence:item.example||"",prompt:item.word,why:item.reading||"",skipped:false});
   if(window.studyQuestionSelection?.recordAttempt)window.studyQuestionSelection.recordAttempt({id:key(item),_sourceSubject:"kanji",kanji:item.kanji,term:item.word}, "kanji", !!isCorrect);
+   avatarTracker?.answer(!!isCorrect, isCorrect ? "correct" : "incorrect");
   saveStudySession(false);
  }
  function finish(){
+  avatarTracker?.complete();
   saveStudySession(true);
   const finalCorrect=Object.values(sessionAnswers).filter(value=>Number(value)===0).length;
   if(sessionTotal>0&&finalCorrect===sessionTotal)window.showPerfectPetals?.();
@@ -158,7 +160,7 @@
  }
  function resumeSession(id){
   let history=[];try{history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");}catch(error){}
-  const record=history.find(item=>item.id===id);if(!record||!Array.isArray(record.questions))return false;
+  const record=history.find(item=>item.id===id);if(!record||!Array.isArray(record.questions))return false;avatarTracker?.reset();
   const byId=new Map(rows().map(item=>[key(item),item]));
   const items=record.questions.map(q=>byId.get(q.id)).filter(Boolean);
   if(!items.length)return false;

@@ -58,7 +58,26 @@
     if (portrait) heading.appendChild(portrait);
     lastReaction = detail;
   }
+
+  function selectedAvatarId() {
+    try { const profile=JSON.parse(localStorage.getItem("n2-player-profile-v1")||"{}");const id=Number(profile.avatarId);return Number.isInteger(id)&&id>=100&&id<=144?id:null; }
+    catch(error){return null;}
+  }
+  function createTracker() {
+    let wrongStreak=0;
+    return {
+      reset(){wrongStreak=0;},
+      answer(correct,kind){
+        wrongStreak=correct?0:wrongStreak+1;
+        const expression=!correct&&wrongStreak>=3?"angry":(correct?"happy":"sad");
+        const detail={avatarId:selectedAvatarId(),expression,wrongStreak,kind:kind||(correct?"correct":"incorrect")};
+        window.dispatchEvent(new CustomEvent("kimatsu:avatar-reaction",{detail}));return detail;
+      },
+      complete(){const detail={avatarId:selectedAvatarId(),expression:"cheering",message:"頑張って"};window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-completed",{detail}));return detail;},
+      getWrongStreak(){return wrongStreak;}
+    };
+  }
   window.addEventListener("kimatsu:avatar-reaction", showAnswerReaction);
   window.addEventListener("kimatsu:avatar-session-completed", showSessionReaction);
-  window.KIMATSUAvatarReactions = { getLastReaction: () => lastReaction };
+  window.KIMATSUAvatarReactions = { getLastReaction: () => lastReaction, createTracker };
 })();
