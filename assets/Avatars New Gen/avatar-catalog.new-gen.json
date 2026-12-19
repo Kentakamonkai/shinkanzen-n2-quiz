@@ -554,7 +554,7 @@
       "portraitCrop": {
         "x": 25,
         "y": 184,
-        "width": 206,
+        "width": 199,
         "height": 428,
         "expression": "neutral"
       }
@@ -819,7 +819,7 @@
       "portraitCrop": {
         "x": 36,
         "y": 212,
-        "width": 224,
+        "width": 214,
         "height": 353,
         "expression": "neutral"
       }
@@ -1614,7 +1614,7 @@
       "portraitCrop": {
         "x": 40,
         "y": 215,
-        "width": 247,
+        "width": 245,
         "height": 349,
         "expression": "neutral"
       }
@@ -2423,6 +2423,6 @@
       "horizontal": 2,
       "vertical": 8
     },
-    "review": "All 45 resulting portrait crops were visually checked together; crop bounds are per character and do not assume equal sprite-cell widths."
+    "review": "All 45 resulting portrait crops were visually checked together; three overlapping frame-edge crops were manually tightened to exclude neighboring character fragments."
   }
 }
