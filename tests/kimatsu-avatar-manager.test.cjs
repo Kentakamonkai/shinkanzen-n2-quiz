@@ -22,6 +22,7 @@ test("the companion is restricted to the real dashboard and preserves its curren
   assert.match(manager, /expression = "neutral"/);
   assert.match(manager, /target\.dataset\.expression = expression/);
   assert.match(manager, /MutationObserver/);
+  assert.match(manager, /if \(avatarId !== nextId\) expression = "neutral"/);
 });
 
 test("the manager consumes the approved reaction events and all six expressions", () => {
