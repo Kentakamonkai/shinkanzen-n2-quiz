@@ -1710,6 +1710,19 @@ function answer(choice){
     const source=current()._sourceSubject||"grammar";state.boss.subjects=state.boss.subjects||{};state.boss.subjects[source]=state.boss.subjects[source]||{correct:0,total:0};state.boss.subjects[source].total++;if(correct)state.boss.subjects[source].correct++;
     updateBossHud();
   }
+  const answeredQuestion=current();
+  let wrongStreak=0;
+  if(selected===-2||(selected>=0&&selected!==Number(answeredQuestion.answer))){
+    for(let i=state.index-1;i>=0;i--){
+      if(!Object.prototype.hasOwnProperty.call(state.answers,i))break;
+      const previousChoice=Number(state.answers[i]);
+      if(previousChoice===-1)break;
+      const previousQuestion=window.ACTIVE_QUIZ_DATA?.questions?.[state.order[i]];
+      if(previousChoice===-2||(previousQuestion&&previousChoice>=0&&previousChoice!==Number(previousQuestion.answer)))wrongStreak++;
+      else break;
+    }
+    wrongStreak++;
+  }
   state.answers[state.index]=selected;
   state.answerTimestamps=state.answerTimestamps||{};
   state.answerTimestamps[String(state.index)]=new Date().toISOString();
@@ -1719,6 +1732,10 @@ function answer(choice){
     void window.collectiveSync.recordAnswer(canonicalMainQuestionForDisplay(current()),selected===-2?-1:selected,state);
   }
   saveSession();showAnswer(selected,false);
+  window.dispatchEvent(new CustomEvent("kimatsu:avatar-reaction",{detail:{
+    avatarId:Number(player.avatarId),expression:selected===-1?"neutral":(wrongStreak>=3?"angry":(selected>=0&&selected===Number(answeredQuestion.answer)?"happy":"sad")),
+    wrongStreak,kind:selected===-1?"skipped":(selected===-2?"timeout":(selected===Number(answeredQuestion.answer)?"correct":"incorrect"))
+  }}));
 }
 
 const PANDA_EXTRA={
@@ -2587,7 +2604,9 @@ function finish(){
   if(window.collectiveSync&&typeof window.collectiveSync.recordSession==="function"){
     void window.collectiveSync.recordSession(state,result);
   }
-  saveSession();grantSessionRewards();renderResult(result);screen("result");if(result.answered>0&&result.unanswered===0&&result.score===result.answered)showPerfectPetals();
+  saveSession();grantSessionRewards();renderResult(result);screen("result");
+  window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-completed",{detail:{avatarId:Number(player.avatarId),expression:"cheering",message:"頑張って"}}));
+  if(result.answered>0&&result.unanswered===0&&result.score===result.answered)showPerfectPetals();
 }
 function showProgressResults(){
   if(Object.keys(state.answers||{}).length<10)return;

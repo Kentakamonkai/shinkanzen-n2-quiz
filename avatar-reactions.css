@@ -1,0 +1,42 @@
+.kimatsu-avatar-reaction{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  width:100%;
+  margin:0 0 14px;
+  min-width:0;
+}
+.kimatsu-avatar-reaction-art{
+  display:block;
+  flex:0 0 68px;
+  width:68px;
+  height:68px;
+  overflow:hidden;
+}
+.kimatsu-avatar-reaction-art .new-gen-avatar-canvas{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.kimatsu-avatar-reaction-bubble{
+  display:block;
+  max-width:min(440px,calc(100% - 82px));
+  padding:10px 14px;
+  border:1px solid rgba(120,145,180,.35);
+  border-radius:14px 14px 14px 4px;
+  background:rgba(17,27,43,.92);
+  color:#f4f6fb;
+  font-weight:700;
+  line-height:1.4;
+  text-align:left;
+}
+#screen-result .result-heading .kimatsu-avatar-reaction{margin:12px auto 0;}
+#screen-result .result-heading .kimatsu-avatar-reaction-art{flex-basis:82px;width:82px;height:82px;}
+#screen-result .result-heading .kimatsu-avatar-reaction-bubble{font-size:1rem;}
+@media(max-width:560px){
+  .kimatsu-avatar-reaction{gap:8px;}
+  .kimatsu-avatar-reaction-art{flex-basis:56px;width:56px;height:56px;}
+  .kimatsu-avatar-reaction-bubble{padding:8px 10px;font-size:.9rem;}
+}
