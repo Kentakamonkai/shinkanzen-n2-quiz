@@ -4358,3 +4358,45 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
   expect(arcade.smartBackground).not.toBe("rgb(255, 255, 255)");
   expect(arcade.smartText).not.toBe("rgb(255, 255, 255)");
 });
+
+test("all 270 New Gen expressions render individually without neighboring sprite fragments", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const report = await page.evaluate(async () => {
+    const runtime = window.NewGenAvatarRuntime;
+    await runtime.load();
+    const results = [];
+    for (const entry of runtime.getEntries()) {
+      const host = document.createElement("div");
+      host.style.cssText = "position:fixed;left:-10000px;top:0;width:140px;height:180px";
+      document.body.appendChild(host);
+      runtime.renderInto(host, entry.id, { eager: true });
+      const canvas = host.querySelector("canvas");
+      for (const expression of entry.expressions) {
+        runtime.setExpression(host, expression.id);
+        if (canvas.dataset.newGenAvatarReadyExpression !== expression.id) {
+          await new Promise((resolve, reject) => {
+            const observer = new MutationObserver(() => {
+              if (canvas.dataset.newGenAvatarReadyExpression === expression.id) {
+                observer.disconnect();clearTimeout(timer);resolve();
+              }
+            });
+            observer.observe(canvas, { attributes: true, attributeFilter: ["data-new-gen-avatar-ready-expression"] });
+            const timer = setTimeout(() => { observer.disconnect();reject(new Error("Timed out: " + entry.key + "/" + expression.id)); }, 10000);
+          });
+        }
+        const pixels = canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data;
+        let visiblePixels = 0;
+        for (let i=3;i<pixels.length;i+=4) if (pixels[i] > 0) visiblePixels++;
+        results.push({ id: entry.id, key: entry.key, expression: expression.id, ready: canvas.dataset.newGenAvatarReadyExpression === expression.id, visiblePixels });
+      }
+      host.remove();
+    }
+    return results;
+  });
+  expect(report).toHaveLength(270);
+  for (const result of report) {
+    expect(result.ready, result.key + "/" + result.expression).toBe(true);
+    expect(result.visiblePixels, result.key + "/" + result.expression).toBeGreaterThan(100);
+  }
+});
+
