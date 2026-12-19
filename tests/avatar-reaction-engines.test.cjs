@@ -10,10 +10,10 @@ const engines=["n3.js","theme-betsu.js","kanji-study.js"].map(read);
 
 test("N3, テーマ別 and 漢字 each use the shared avatar reaction tracker",()=>{
  for(const source of engines){
-  assert.match(source,//KIMATSUAvatarReactions\\?\\.createTracker//);
-  assert.match(source,//avatarTracker\\?\\.answer//);
-  assert.match(source,//avatarTracker\\?\\.complete//);
-  assert.match(source,//avatarTracker\\?\\.reset//);
+  assert.ok(source.includes("KIMATSUAvatarReactions?.createTracker"));
+  assert.ok(source.includes("avatarTracker?.answer"));
+  assert.ok(source.includes("avatarTracker?.complete"));
+  assert.ok(source.includes("avatarTracker?.reset"));
  }
 });
 
