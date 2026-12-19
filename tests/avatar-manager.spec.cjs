@@ -19,7 +19,7 @@ test("New Gen companion appears on the real dashboard and follows avatar reactio
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
   const companion = page.locator("#kimatsu-avatar-companion");
   await expect(companion).toBeVisible({ timeout: 15000 });
-  await expect.poll(() => companion.getAttribute("data-new-gen-avatar-ready")).not.toBeNull();
+  await expect.poll(() => companion.locator("canvas").getAttribute("data-new-gen-avatar-ready")).toBe("true");
 
   await page.evaluate(() => {
     window.dispatchEvent(new CustomEvent("kimatsu:avatar-reaction", {
