@@ -1410,8 +1410,10 @@ test("admin design lab favorites persist and its back button restores the dashbo
     return card.querySelectorAll("canvas").length === 1 && art && ["5", "6"].includes(art.dataset.columns);
   }))).toBe(true);
   await page.locator("#admin-homepage-experiments .avatar-homepage-tile img").evaluateAll(images => images.forEach(image => { image.loading = "eager"; }));
-  await expect.poll(() => page.locator("#admin-homepage-experiments .avatar-homepage-tile canvas[data-ready='true']").count(), { timeout: 90000 }).toBe(45);
-  await expect(page.locator("#admin-homepage-experiments .avatar-homepage-tile .avatar-homepage-art--error")).toHaveCount(0);
+  await expect.poll(() => page.locator("#admin-homepage-experiments .avatar-homepage-tile canvas[data-ready='true'], #admin-homepage-experiments .avatar-homepage-tile .avatar-homepage-art--error").count(), { timeout: 90000 }).toBe(45);
+  const portraitReport = await page.locator("#admin-homepage-experiments .avatar-homepage-tile").evaluateAll(cards => cards.filter(card => card.querySelector(".avatar-homepage-art--error")).map(card => ({ key: card.dataset.avatarKey, src: card.querySelector("img")?.currentSrc, width: card.querySelector("img")?.naturalWidth, height: card.querySelector("img")?.naturalHeight, columns: card.querySelector(".avatar-homepage-art")?.dataset.columns })));
+  expect(portraitReport, JSON.stringify(portraitReport)).toEqual([]);
+  await expect(page.locator("#admin-homepage-experiments .avatar-homepage-tile canvas[data-ready='true']")).toHaveCount(45);
   await page.locator("[data-lab-category=\"onboarding\"]").click();
   await expect(page.locator("#admin-onboarding-lab-panel")).not.toHaveClass(/hidden/);
   await expect(page.locator("#admin-onboarding-previews .admin-onboarding-preview")).toHaveCount(4);
