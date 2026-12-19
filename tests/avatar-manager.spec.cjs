@@ -21,21 +21,15 @@ test("New Gen companion appears on the real dashboard and follows avatar reactio
   await expect(companion).toBeVisible({ timeout: 15000 });
   await expect.poll(() => companion.locator("canvas").getAttribute("data-new-gen-avatar-ready")).toBe("true");
 
-  await page.evaluate(() => {
-    window.dispatchEvent(new CustomEvent("kimatsu:avatar-reaction", {
-      detail: { avatarId: 100, expression: "angry", wrongStreak: 3, kind: "incorrect" }
-    }));
-  });
-  await expect(companion).toHaveAttribute("data-expression", "angry");
-  await expect.poll(() => companion.locator("canvas").getAttribute("data-new-gen-avatar-ready-expression")).toBe("angry");
-
-  await page.evaluate(() => {
-    window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-completed", {
-      detail: { avatarId: 100, expression: "cheering", message: "頑張って" }
-    }));
-  });
-  await expect(companion).toHaveAttribute("data-expression", "cheering");
-  await expect.poll(() => companion.locator("canvas").getAttribute("data-new-gen-avatar-ready-expression")).toBe("cheering");
+  for (const expression of ["neutral", "happy", "surprised", "sad", "angry", "cheering"]) {
+    await page.evaluate(expression => {
+      window.dispatchEvent(new CustomEvent("kimatsu:avatar-reaction", {
+        detail: { avatarId: 100, expression, wrongStreak: expression === "angry" ? 3 : 0, kind: "audit" }
+      }));
+    }, expression);
+    await expect(companion).toHaveAttribute("data-expression", expression);
+    await expect.poll(() => companion.locator("canvas").getAttribute("data-new-gen-avatar-ready-expression")).toBe(expression);
+  }
 });
 
 test("New Gen companion stays hidden for legacy avatars and outside the dashboard", async ({ page }) => {
