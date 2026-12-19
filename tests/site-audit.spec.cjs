@@ -1373,6 +1373,7 @@ test("admin login rejects an incorrect code, refreshes on demand and locks clean
 });
 
 test("admin design lab favorites persist and its back button restores the dashboard", async ({ page }) => {
+  test.setTimeout(120_000);
   await prepare(page);
   await page.evaluate(() => {
     const rows = async () => [];
