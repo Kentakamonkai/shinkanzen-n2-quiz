@@ -1,0 +1,45 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const vm=require("node:vm");
+const read=name=>fs.readFileSync(path.join(__dirname,"..",name),"utf8");
+const reactions=read("avatar-reactions.js");
+const engines=["n3.js","theme-betsu.js","kanji-study.js"].map(read);
+
+test("N3, テーマ別 and 漢字 each use the shared avatar reaction tracker",()=>{
+ for(const source of engines){
+  assert.match(source,/KIMATSUAvatarReactions?.createTracker/);
+  assert.match(source,/avatarTracker?.answer/);
+  assert.match(source,/avatarTracker?.complete/);
+  assert.match(source,/avatarTracker?.reset/);
+ }
+});
+
+test("the shared tracker maps consecutive answers and completion to approved reactions",()=>{
+ const events=[];
+ const window={addEventListener(){},dispatchEvent(event){events.push(event);}};
+ const document={getElementById(){return null;},querySelector(){return null;}};
+ const localStorage={getItem(key){return key==="n2-player-profile-v1"?JSON.stringify({avatarId:123}):null;}};
+ class CustomEvent{constructor(type,options){this.type=type;this.detail=options?.detail||{};}}
+ vm.runInNewContext(reactions,{window,document,localStorage,CustomEvent,console,Math});
+ const tracker=window.KIMATSUAvatarReactions.createTracker();
+ assert.equal(tracker.answer(false).expression,"sad");
+ assert.equal(tracker.answer(false).expression,"sad");
+ const third=tracker.answer(false);
+ assert.equal(third.expression,"angry");
+ assert.equal(third.wrongStreak,3);
+ assert.equal(third.avatarId,123);
+ assert.equal(tracker.answer(true).expression,"happy");
+ assert.equal(tracker.getWrongStreak(),0);
+ tracker.reset();
+ assert.equal(tracker.getWrongStreak(),0);
+ const completed=tracker.complete();
+ assert.equal(completed.expression,"cheering");
+ assert.equal(completed.message,"頑張って");
+ assert.deepEqual(events.map(event=>event.type),[
+  "kimatsu:avatar-reaction","kimatsu:avatar-reaction","kimatsu:avatar-reaction",
+  "kimatsu:avatar-reaction","kimatsu:avatar-session-completed"
+ ]);
+});
