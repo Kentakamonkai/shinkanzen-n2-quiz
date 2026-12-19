@@ -50,16 +50,6 @@ for (const entry of manifest.entries || []) {
   }
   const orders = sheetExpressions.map(item => item.visualOrder).sort((a,b) => a-b);
   if (orders.some((order,index) => order !== index)) fail(`Sprite-sheet visual order must be contiguous for ${entry.key}`);
-  const sheetExpressions = (entry.expressions || []).filter(item => item.source === "sprite-sheet");
-  const standaloneExpressions = (entry.expressions || []).filter(item => item.source === "standalone-pose");
-  if (![5, 6].includes(sheetExpressions.length) || sheetExpressions.length + standaloneExpressions.length !== 6) {
-    fail(`Expected five or six sheet cells plus isolated poses for ${entry.key}`);
-  }
-  if (standaloneExpressions.length !== (sheetExpressions.length === 5 ? 1 : 0)) {
-    fail(`Unexpected standalone-pose count for ${entry.key}`);
-  }
-  const orders = sheetExpressions.map(item => item.visualOrder).sort((a,b) => a-b);
-  if (orders.some((order,index) => order !== index)) fail(`Sprite-sheet visual order must be contiguous for ${entry.key}`);
   for (const expression of entry.expressions || []) {
     if (expression.source === "standalone-pose" && !fs.existsSync(path.join(root, expression.asset || ""))) {
       fail(`Missing standalone pose for ${entry.key}: ${expression.asset}`);
