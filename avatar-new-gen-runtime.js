@@ -39,13 +39,14 @@ function renderInto(host,id,options={}){
  }else beginLoad();
  const fail=()=>{host.classList.add("new-gen-avatar-error");canvas.setAttribute("aria-label","Avatar indisponible");};
  const draw=()=>{
-  const columns=(entry.expressions||[]).filter(expression=>expression.source==="sprite-sheet").length;
-  const width=Math.floor(source.naturalWidth/columns),height=source.naturalHeight;
-  const top=Math.round(height*.12),bottom=Math.round(height*.88);
-  if(!source.naturalWidth||!height||![5,6].includes(columns)||width<1||bottom<=top){fail();return;}
-  canvas.width=width*2;canvas.height=(bottom-top)*2;
+  const crop=entry.portraitCrop;
+  if(!source.naturalWidth||!source.naturalHeight||!crop||
+     ![crop.x,crop.y,crop.width,crop.height].every(Number.isInteger)||
+     crop.x<0||crop.y<0||crop.width<1||crop.height<1||
+     crop.x+crop.width>source.naturalWidth||crop.y+crop.height>source.naturalHeight){fail();return;}
+  canvas.width=crop.width*2;canvas.height=crop.height*2;
   const context=canvas.getContext("2d");if(!context){fail();return;}
-  try{context.drawImage(source,0,top,width,bottom-top,0,0,canvas.width,canvas.height);}catch(error){fail();return;}
+  try{context.drawImage(source,crop.x,crop.y,crop.width,crop.height,0,0,canvas.width,canvas.height);}catch(error){fail();return;}
   canvas.dataset.newGenAvatarReady="true";host.classList.remove("new-gen-avatar-error");
  };
  source.addEventListener("load",draw,{once:true});source.addEventListener("error",fail,{once:true});
