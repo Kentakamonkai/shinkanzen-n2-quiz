@@ -37,11 +37,11 @@ test("Tests subject cards use the premium metallic typographic treatment", () =>
 });
 
 test("PWA cache is bumped for the Tests card redesign", () => {
-  assert.equal(Number(worker.match(/akamonkai-study-pwa-v([0-9]+)/)?.[1]), 97);
+  assert.equal(Number(worker.match(/akamonkai-study-pwa-v([0-9]+)/)?.[1]), 98);
 });
 
 test("HTML asset versions match the new Tests card release", () => {
-  assert.match(html, /app-version" content="20261219-new-gen-avatar-runtime1"/);
+  assert.match(html, /app-version" content="20261219-new-gen-avatar-portrait-crops1"/);
   assert.match(html, /styles\.css\?v=[^"]+/);
-  assert.match(html, /app\.js\?v=20261219-new-gen-avatar-runtime1/);
+  assert.match(html, /app\.js\?v=20261219-new-gen-avatar-portrait-crops1/);
 });
