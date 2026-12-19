@@ -1540,7 +1540,7 @@ test("all 45 New Gen neutral portraits render from their individual crop bounds"
 
   await page.evaluate(() => {
     for (const host of document.querySelectorAll("#avatar-catalog [data-new-gen-avatar-id]")) {
-      window.NewGenAvatarRuntime.renderInto(host, host.dataset.newGenAvatarId, { eager: true });
+      window.NewGenAvatarRuntime.setExpression(host, "neutral");
     }
   });
   await expect.poll(() => page.locator("#avatar-catalog canvas[data-new-gen-avatar-ready]").count()).toBe(45);
