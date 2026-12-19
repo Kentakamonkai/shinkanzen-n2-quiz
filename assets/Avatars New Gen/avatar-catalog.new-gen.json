@@ -26,7 +26,7 @@
       "angry",
       "cheering"
     ],
-    "orderEvidence": "Visual inventory reviewed 2026-12-18; sprite-sheet frame geometry is intentionally not declared here."
+    "orderEvidence": "Visual inventory reviewed 2026-12-18; neutral portrait bounds are declared per entry, while other expression-frame geometry remains undeclared."
   },
   "entries": [
     {
