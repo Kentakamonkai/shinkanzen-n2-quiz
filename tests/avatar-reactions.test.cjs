@@ -28,7 +28,7 @@ test("the anger reaction is triggered by repeated errors, never by blaming the l
 
 test("the anger dialogue has a translation for every supported interface language", () => {
   for (const locale of ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"]) {
-    assert.match(reactions, new RegExp('"' + locale + '"\\s*:'));
+    assert.match(reactions, new RegExp('(?:^|[\\s{,])(?:"' + locale + '"|' + locale + ')\\s*:'));
   }
 });
 
