@@ -1,0 +1,33 @@
+name: Avatar New Gen crop proof
+on:
+  pull_request:
+    paths:
+      - "assets/Avatars New Gen/**"
+      - "scripts/audit-avatar-new-gen-crops.py"
+      - ".github/workflows/avatar-new-gen-crop-proof.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crop-proof:
+    name: avatar-crop-proof
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check Pillow
+      - name: Generate read-only crop proof
+        run: python scripts/audit-avatar-new-gen-crops.py
+      - name: Upload crop proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: avatar-new-gen-crop-proof
+          path: artifacts/avatar-new-gen-crop-proof/
+          if-no-files-found: error
+          retention-days: 14
