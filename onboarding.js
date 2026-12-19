@@ -345,9 +345,8 @@ function renderAvatarCatalog(){
  const host=$("avatar-catalog");if(!host)return;
  const entries=window.NewGenAvatarRuntime?.getEntries?.()||[];
  if(entries.length){
-  const label=entry=>String(entry.key||"").replace(/-expressions$/,"").replace(/-/g," ").replace(/\\b\\w/g,char=>char.toUpperCase());
+  const label=entry=>String(entry.key||"").replace(/-expressions$/,"").replace(/-/g," ").replace(/\b\w/g,char=>char.toUpperCase());
   host.innerHTML=entries.map(entry=>'<button type="button" class="avatar-choice" data-avatar-id="'+entry.id+'" aria-pressed="false" aria-label="'+label(entry.key)+'"><span class="avatar-choice-art new-gen-avatar-art" data-new-gen-avatar-id="'+entry.id+'"></span><small>'+label(entry.key)+'</small></button>').join("");
-  const count=document.querySelector(".avatar-catalog-heading span");if(count)count.textContent="45 avatars";
   window.NewGenAvatarRuntime.hydrate(host);return;
  }
  host.innerHTML=AVATARS.map(item=>'<button type="button" class="avatar-choice" data-avatar-id="'+item.id+'" aria-pressed="false"><span class="avatar-choice-art tone-'+item.tone+'">'+item.emoji+'</span><small>'+item.name+'</small></button>').join("");
