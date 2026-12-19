@@ -5,6 +5,7 @@ const APP_SHELL = [
   "./index.html",
   "./scripts/progress-chart-utils.js",
   "./avatar-new-gen-runtime.js",
+  "./avatar-reactions.js",
   "./assets/Avatars New Gen/avatar-catalog.new-gen.json",
   "./scripts/progress-dashboard-utils.js",
   "./progress-dashboard.js",
