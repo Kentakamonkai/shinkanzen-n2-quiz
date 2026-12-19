@@ -160,7 +160,7 @@
  }
  function resumeSession(id){
   let history=[];try{history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");}catch(error){}
-  const record=history.find(item=>item.id===id);if(!record||!Array.isArray(record.questions))return false;
+  const record=history.find(item=>item.id===id);if(!record||!Array.isArray(record.questions))return false;avatarTracker?.reset();
   const byId=new Map(rows().map(item=>[key(item),item]));
   const items=record.questions.map(q=>byId.get(q.id)).filter(Boolean);
   if(!items.length)return false;
