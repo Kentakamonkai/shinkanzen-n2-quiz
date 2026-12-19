@@ -77,8 +77,7 @@
       getWrongStreak(){return wrongStreak;}
     };
   }
-  window.KIMATSUAvatarReactions.createTracker=createTracker;
   window.addEventListener("kimatsu:avatar-reaction", showAnswerReaction);
   window.addEventListener("kimatsu:avatar-session-completed", showSessionReaction);
-  window.KIMATSUAvatarReactions = { getLastReaction: () => lastReaction };
+  window.KIMATSUAvatarReactions = { getLastReaction: () => lastReaction, createTracker };
 })();
