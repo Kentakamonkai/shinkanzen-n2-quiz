@@ -1548,6 +1548,8 @@ test("dashboard avatar opens the character profile and remains keyboard accessib
     my: "ဇာတ်ကောင်ပရိုဖိုင်ကို ဖွင့်ပါ",
     be: "Адкрыць профіль персанажа"
   };
+  await expect(dashboardAvatar.locator(".avatar-emoji")).toBeVisible();
+  await expect(dashboardAvatar.locator(".new-gen-avatar-art")).toHaveCount(0);
   await expect(dashboardAvatar).toHaveAttribute("role", "button");
   await expect(dashboardAvatar).toHaveAttribute("tabindex", "0");
   await expect(dashboardAvatar).toHaveAttribute("aria-label", profileLabels.fr);
