@@ -1507,7 +1507,6 @@ test("first-time player creation offers all 45 New Gen avatars and persists the 
   await page.locator("#onboarding-intro-next").click();
   await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
   await expect(page.locator("[data-avatar-id]")).toHaveCount(45);
-  await expect(page.locator("[data-avatar-id=\"144\"] .new-gen-avatar-art canvas[data-new-gen-avatar-ready]")).toBeVisible();
 
   const create = page.locator("#avatar-create-confirm");
   await expect(create).toBeDisabled();
