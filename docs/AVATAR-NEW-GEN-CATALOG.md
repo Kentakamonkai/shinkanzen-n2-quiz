@@ -20,3 +20,14 @@ Les limites des personnages ne coïncident pas toujours avec des cellules de lar
 Le catalogue emoji historique reste inchangé. Les identifiants `0–19`, le profil `n2-player-profile-v1`, les XP, historiques, erreurs, favoris, sessions et préférences ne sont ni migrés ni modifiés.
 
 Le statut `runtime-enabled` indique que les nouveaux avatars sont utilisés dans l'onboarding et la fiche personnage. `migrationApplied` reste `false` : aucun profil existant n'est converti automatiquement.
+
+## Expressions dynamiques
+
+Chaque expression est rendue isolément par le runtime :
+- les planches de six poses utilisent six cellules ;
+- les planches de cinq poses utilisent cinq cellules et le PNG indépendant pour la célébration ;
+- le nombre de cellules est déterminé à partir des expressions réellement déclarées, et non supposé égal à six ;
+- dans chaque cellule, le runtime isole le composant alpha principal pour exclure les fragments de la cellule voisine ;
+- les expressions sont ajustées dans le même cadre que le portrait neutre, sans déformation.
+
+API du runtime : `NewGenAvatarRuntime.setExpression(element, "happy")`. Les six états disponibles sont `neutral`, `happy`, `surprised`, `sad`, `angry` et `cheering`. Le site conserve l'expression neutre par défaut tant que les déclencheurs d'émotion dans l'interface ne sont pas définis.
