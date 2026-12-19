@@ -247,7 +247,7 @@
     let history=[];try{history=JSON.parse(localStorage.getItem(STORE)||"{}").sessions||[];}catch(error){}
     const record=history.find(item=>item.id===id);if(!record||!Array.isArray(record.questions))return false;
     try{await ensureCanonicalN3Consumer();}catch(error){console.warn("[KOToba-01 N3 resume fallback]",error);}
-    sessionId=record.id;sessionStartedAt=record.startedAt;lastBlocks=record.blocks||[];
+    sessionId=record.id;sessionStartedAt=record.startedAt;lastBlocks=record.blocks||[];avatarTracker?.reset();
     const resumedQuestions=record.questions.map(q=>{try{return {...projectCanonicalN3Question(q),_sourceSubject:"n3-grammar"};}catch(error){console.warn("[KOToba-01 N3 saved question fallback]",q.id,error);return {...q,_sourceSubject:"n3-grammar"};}});
     const resumedAnswers=resumedQuestions.map((question,position)=>Object.prototype.hasOwnProperty.call(record.answers||{},position)?{choice:Number(record.answers[position]),correct:Number(record.answers[position])===Number(question.answer)}:null);
     const uniqueResumed=uniqueSessionEntries(resumedQuestions,resumedAnswers);
