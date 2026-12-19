@@ -57,12 +57,14 @@ function renderAvatarHomepages(){
    if(!img||!canvas||canvas.dataset.ready==="true")return;
    const fail=()=>{container.classList.add("avatar-homepage-art--error");canvas.setAttribute("aria-label","Portrait indisponible : "+container.dataset.avatarKey)};
    const draw=()=>{
-    const columns=Number(container.dataset.columns),width=img.naturalWidth/columns,height=img.naturalHeight;
-    if(!img.naturalWidth||!img.naturalHeight||!Number.isInteger(columns)||columns<5||columns>6||!Number.isInteger(width)){fail();return}
-    const top=Math.round(height*.16),bottom=Math.round(height*.86),cropHeight=bottom-top;
+    const columns=Number(container.dataset.columns),height=img.naturalHeight;
+    if(!img.naturalWidth||!height||!Number.isInteger(columns)||columns<5||columns>6){fail();return}
+    const left=0,right=Math.floor(img.naturalWidth/columns),width=right-left;
+    const top=Math.round(height*.12),bottom=Math.round(height*.88),cropHeight=bottom-top;
+    if(width<1||cropHeight<1){fail();return}
     canvas.width=Math.round(width*2);canvas.height=Math.round(cropHeight*2);
     const ctx=canvas.getContext("2d");if(!ctx){fail();return}
-    ctx.drawImage(img,0,top,width,cropHeight,0,0,canvas.width,canvas.height);
+    try{ctx.drawImage(img,left,top,width,cropHeight,0,0,canvas.width,canvas.height)}catch(error){fail();return}
     canvas.dataset.ready="true";container.classList.add("avatar-homepage-art--ready");
    };
    img.addEventListener("load",draw,{once:true});img.addEventListener("error",fail,{once:true});
