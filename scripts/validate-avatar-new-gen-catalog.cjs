@@ -11,7 +11,7 @@ const fail = (message) => failures.push(message);
 if (manifest.schemaVersion !== 1) fail("Unsupported schemaVersion.");
 if (manifest.catalogId !== "new-gen") fail("Unexpected catalogId.");
 if (manifest.catalogVersion !== "2026-12-new-gen-v1") fail("Unexpected catalogVersion.");
-if (manifest.status !== "assets-registered-runtime-not-enabled") fail("Catalog must remain registered but not runtime-enabled.");
+if (manifest.status !== "runtime-enabled") fail("Catalog must be runtime-enabled after the avatar runtime integration.");
 if (!Array.isArray(manifest.entries) || manifest.entries.length !== 45) fail("Expected exactly 45 New Gen character entries.");
 
 const ids = new Set();
@@ -26,6 +26,18 @@ for (const entry of manifest.entries || []) {
   if (entry.assetType !== "expression-sprite-sheet" || entry.poseCount !== 6) fail(`Unexpected source metadata for ${entry.key}`);
   const assetPath = path.join(root, entry.asset);
   if (!fs.existsSync(assetPath)) fail(`Missing sprite sheet for ${entry.key}: ${entry.asset}`);
+  else {
+    const png = fs.readFileSync(assetPath);
+    const sourceWidth = png.readUInt32BE(16);
+    const sourceHeight = png.readUInt32BE(20);
+    const crop = entry.portraitCrop;
+    if (!crop || crop.expression !== "neutral" || ![crop.x,crop.y,crop.width,crop.height].every(Number.isInteger)) {
+      fail(`Missing or invalid neutral portrait crop for ${entry.key}`);
+    } else if (crop.x < 0 || crop.y < 0 || crop.width < 1 || crop.height < 1 ||
+      crop.x + crop.width > sourceWidth || crop.y + crop.height > sourceHeight) {
+      fail(`Neutral portrait crop exceeds source bounds for ${entry.key}`);
+    }
+  }
   const expressionIds = (entry.expressions || []).map(item => item.id);
   if (JSON.stringify(expressionIds) !== JSON.stringify(expectedExpressions)) fail(`Expression sequence mismatch for ${entry.key}`);
   for (const expression of entry.expressions || []) {
@@ -45,5 +57,5 @@ if (failures.length) {
   console.error(failures.map(item => `- ${item}`).join("\n"));
   process.exitCode = 1;
 } else {
-  console.log("Avatar New Gen catalog valid: 45 unique designs, all assets present, six declared poses each, legacy IDs preserved.");
+  console.log("Avatar New Gen catalog valid: 45 unique designs, six declared poses each, reviewed neutral portrait crops in bounds, legacy IDs preserved.");
 }
