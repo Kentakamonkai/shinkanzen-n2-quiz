@@ -1372,7 +1372,7 @@ test("admin login rejects an incorrect code, refreshes on demand and locks clean
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
 });
 
-test("admin design lab favorites persist and its back button restores the dashboard", async ({ page }) => {
+test("admin design lab keeps only homepage and onboarding previews", async ({ page }) => {
   test.setTimeout(120_000);
   await prepare(page);
   await page.evaluate(() => {
@@ -1390,43 +1390,32 @@ test("admin design lab favorites persist and its back button restores the dashbo
   await page.locator("#admin-lab-open").click();
   await expect(page.locator("#admin-main-view")).toHaveClass(/hidden/);
   await expect(page.locator("#admin-lab-view")).not.toHaveClass(/hidden/);
-  await expect(page.locator("#admin-player-card-experiments [data-favorite]")).toHaveCount(16);
-  await expect(page.locator(".admin-lab-categories button")).toHaveCount(3);
-  await expect(page.locator("[data-lab-category=\"player-card\"]")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("[data-lab-category=\"homepage\"]")).toHaveAttribute("aria-pressed", "false");
-  const favorite = page.locator("#admin-player-card-experiments [data-favorite]").first();
-  const favoriteId = await favorite.getAttribute("data-favorite");
-  await favorite.click();
-  await expect(favorite).toHaveAttribute("aria-pressed", "true");
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("kimatsu-design-lab-favorites-v1") || "[]"))).toContain(favoriteId);
+  await expect(page.locator(".admin-lab-categories button")).toHaveCount(2);
+  await expect(page.locator("[data-lab-category=\"homepage\"]")).toBeVisible();
+  await expect(page.locator("[data-lab-category=\"onboarding\"]")).toBeVisible();
+  await expect(page.locator("[data-lab-category=\"player-card\"]")).toHaveCount(0);
+  await expect(page.locator("#admin-player-card-experiments")).toHaveCount(0);
 
   await page.locator("[data-lab-category=\"homepage\"]").click();
-  await expect(page.locator("#admin-homepage-experiments .home-lab-experiment")).toHaveCount(15);
-  await expect(page.locator("#admin-homepage-experiments .home-lab-primary-card")).toHaveCount(30);
-  await expect(page.locator("#admin-homepage-experiments .avatar-homepage-tile")).toHaveCount(45);
-  await expect(page.locator("#admin-homepage-experiments .avatar-homepage-tile canvas")).toHaveCount(45);
-  expect(await page.locator("#admin-homepage-experiments .avatar-homepage-tile").evaluateAll(cards => cards.every(card => {
-    const art = card.querySelector(".avatar-homepage-art");
-    return card.querySelectorAll("canvas").length === 1 && art && ["5", "6"].includes(art.dataset.columns);
-  }))).toBe(true);
-  await page.locator("#admin-homepage-experiments .avatar-homepage-tile img").evaluateAll(images => images.forEach(image => { image.loading = "eager"; }));
-  await expect.poll(() => page.locator("#admin-homepage-experiments .avatar-homepage-tile canvas[data-ready='true'], #admin-homepage-experiments .avatar-homepage-tile .avatar-homepage-art--error").count(), { timeout: 90000 }).toBe(45);
-  const portraitReport = await page.locator("#admin-homepage-experiments .avatar-homepage-tile").evaluateAll(cards => cards.filter(card => card.querySelector(".avatar-homepage-art--error")).map(card => ({ key: card.dataset.avatarKey, src: card.querySelector("img")?.currentSrc, width: card.querySelector("img")?.naturalWidth, height: card.querySelector("img")?.naturalHeight, columns: card.querySelector(".avatar-homepage-art")?.dataset.columns })));
-  expect(portraitReport, JSON.stringify(portraitReport)).toEqual([]);
-  await expect(page.locator("#admin-homepage-experiments .avatar-homepage-tile canvas[data-ready='true']")).toHaveCount(45);
+  const frame = page.frameLocator("#admin-homepage-experiments iframe");
+  await expect(page.locator("#admin-homepage-experiments iframe")).toHaveAttribute("sandbox", "allow-same-origin");
+  await expect(frame.locator("#screen-dashboard")).toBeVisible();
+  await expect(frame.locator(".admin-home-floating-avatar")).toBeVisible();
+  await expect(frame.locator(".admin-home-floating-avatar")).toHaveCSS("position", "fixed");
+  await expect(frame.locator(".admin-home-floating-avatar")).toHaveCSS("right", "22px");
+  await expect(frame.locator(".admin-home-floating-avatar")).toHaveCSS("bottom", "20px");
+  await expect(frame.locator("#dashboard-avatar")).toHaveCount(1);
+
   await page.locator("[data-lab-category=\"onboarding\"]").click();
   await expect(page.locator("#admin-onboarding-lab-panel")).not.toHaveClass(/hidden/);
   await expect(page.locator("#admin-onboarding-previews .admin-onboarding-preview")).toHaveCount(4);
   expect(await page.locator("#admin-onboarding-previews iframe").evaluateAll(frames => frames.length === 4 && frames.every(frame => frame.getAttribute("sandbox") === "allow-same-origin"))).toBe(true);
+
   await page.locator("#admin-lab-back").click();
   await expect(page.locator("#admin-main-view")).not.toHaveClass(/hidden/);
-  await page.locator("#admin-lab-open").click();
-  await expect(page.locator(`#admin-player-card-experiments [data-favorite="${favoriteId}"]`)).toHaveAttribute("aria-pressed", "true");
-  await page.locator("#admin-lab-back").click();
   await page.locator("#admin-back").click();
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
 });
-
 test("PWA install button invokes the browser install prompt once", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
