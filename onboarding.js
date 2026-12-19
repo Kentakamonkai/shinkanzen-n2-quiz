@@ -825,12 +825,7 @@ $("dashboard-sessions-btn").addEventListener("click",()=>screen("sessions"));
 $("sessions-back").addEventListener("click",()=>screen("dashboard"));
 $("dashboard-countdown-btn")?.addEventListener("click",()=>screen("agenda"));
 $("agenda-back").addEventListener("click",()=>screen("dashboard"));
-function syncFloatingAvatar(){
- const el=document.getElementById("floating-player-avatar");if(!el)return;
- const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];el.textContent=avatar.emoji;
- const button=document.getElementById("mascot-prank-button");if(button)button.setAttribute("aria-label","Faire réagir "+avatar.name);
-}
-syncFloatingAvatar();setInterval(syncFloatingAvatar,1200);
+/* The obsolete emoji floating-avatar polling loop was removed. The New Gen manager owns player-avatar rendering. */
 
 
 function syncV2GameCopy(){
@@ -852,7 +847,7 @@ function syncV2GameCopy(){
  if(lead)lead.textContent=values[0];if(boss)boss.textContent=values[1];if(timed)timed.textContent=values[2];
 }
 const originalApplyV2=window.applyOnboardingTranslations;
-window.applyOnboardingTranslations=function(){if(typeof originalApplyV2==="function")originalApplyV2();syncV2GameCopy();};
+window.applyOnboardingTranslations=function(){if(typeof originalApplyV2==="function")originalApplyV2();syncV2GameCopy();const changeButton=document.getElementById("kimatsu-change-avatar");if(changeButton)changeButton.textContent=avatarMigrationText().change;};
 syncV2GameCopy();
 
 
@@ -900,6 +895,7 @@ function openNewGenAvatarPicker(isMigration){
   const confirm=document.createElement("button");confirm.type="button";confirm.className="primary";confirm.textContent=copy.choose;
   actions.append(cancel,confirm);dialog.append(actions);document.body.append(dialog);
   window.NewGenAvatarRuntime.hydrate(dialog);
+  if(isMigration){cancel.hidden=true;dialog.addEventListener("cancel",event=>event.preventDefault());}
   cancel.addEventListener("click",()=>dialog.close());
   confirm.addEventListener("click",()=>{
    if(!Number.isInteger(selected)||selected<100||selected>144)return;
