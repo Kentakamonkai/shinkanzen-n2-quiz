@@ -1373,6 +1373,7 @@ test("admin login rejects an incorrect code, refreshes on demand and locks clean
 });
 
 test("admin design lab favorites persist and its back button restores the dashboard", async ({ page }) => {
+  test.setTimeout(120_000);
   await prepare(page);
   await page.evaluate(() => {
     const rows = async () => [];
@@ -1403,6 +1404,16 @@ test("admin design lab favorites persist and its back button restores the dashbo
   await expect(page.locator("#admin-homepage-experiments .home-lab-experiment")).toHaveCount(15);
   await expect(page.locator("#admin-homepage-experiments .home-lab-primary-card")).toHaveCount(30);
   await expect(page.locator("#admin-homepage-experiments .avatar-homepage-tile")).toHaveCount(45);
+  await expect(page.locator("#admin-homepage-experiments .avatar-homepage-tile canvas")).toHaveCount(45);
+  expect(await page.locator("#admin-homepage-experiments .avatar-homepage-tile").evaluateAll(cards => cards.every(card => {
+    const art = card.querySelector(".avatar-homepage-art");
+    return card.querySelectorAll("canvas").length === 1 && art && ["5", "6"].includes(art.dataset.columns);
+  }))).toBe(true);
+  await page.locator("#admin-homepage-experiments .avatar-homepage-tile img").evaluateAll(images => images.forEach(image => { image.loading = "eager"; }));
+  await expect.poll(() => page.locator("#admin-homepage-experiments .avatar-homepage-tile canvas[data-ready='true'], #admin-homepage-experiments .avatar-homepage-tile .avatar-homepage-art--error").count(), { timeout: 90000 }).toBe(45);
+  const portraitReport = await page.locator("#admin-homepage-experiments .avatar-homepage-tile").evaluateAll(cards => cards.filter(card => card.querySelector(".avatar-homepage-art--error")).map(card => ({ key: card.dataset.avatarKey, src: card.querySelector("img")?.currentSrc, width: card.querySelector("img")?.naturalWidth, height: card.querySelector("img")?.naturalHeight, columns: card.querySelector(".avatar-homepage-art")?.dataset.columns })));
+  expect(portraitReport, JSON.stringify(portraitReport)).toEqual([]);
+  await expect(page.locator("#admin-homepage-experiments .avatar-homepage-tile canvas[data-ready='true']")).toHaveCount(45);
   await page.locator("[data-lab-category=\"onboarding\"]").click();
   await expect(page.locator("#admin-onboarding-lab-panel")).not.toHaveClass(/hidden/);
   await expect(page.locator("#admin-onboarding-previews .admin-onboarding-preview")).toHaveCount(4);
