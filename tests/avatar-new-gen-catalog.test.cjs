@@ -32,7 +32,8 @@ test("Every registered character has six real, ordered expression assets", () =>
   }
 });
 
-\ntest("Every New Gen neutral portrait has a reviewed crop inside its source PNG", () => {
+
+test("Every New Gen neutral portrait has a reviewed crop inside its source PNG", () => {
   assert.equal(manifest.portraitCropMetadata.sourceExpression, "neutral");
   assert.equal(manifest.portraitCropMetadata.coordinateSystem, "source-pixels");
   for (const entry of manifest.entries) {
