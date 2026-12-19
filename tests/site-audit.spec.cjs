@@ -1405,6 +1405,9 @@ test("admin design lab keeps only homepage and onboarding previews", async ({ pa
   await expect(frame.locator(".admin-home-floating-avatar")).toHaveCSS("right", "22px");
   await expect(frame.locator(".admin-home-floating-avatar")).toHaveCSS("bottom", "20px");
   await expect(frame.locator("#dashboard-avatar")).toHaveCount(1);
+  await expect(frame.locator("#dashboard-avatar img[data-new-gen-avatar=\"yeti\"]")).toHaveAttribute("src", /yeti-sixth-pose\\.png$/);
+  await expect(frame.locator(".admin-home-floating-avatar img[data-new-gen-avatar=\"yeti\"]")).toHaveAttribute("src", /yeti-sixth-pose\\.png$/);
+  await expect(frame.locator(".admin-home-floating-avatar img")).toHaveAttribute("alt", "Avatar New Gen : Yeti");
 
   await page.locator("[data-lab-category=\"onboarding\"]").click();
   await expect(page.locator("#admin-onboarding-lab-panel")).not.toHaveClass(/hidden/);
