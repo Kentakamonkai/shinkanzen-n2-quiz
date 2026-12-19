@@ -31,8 +31,12 @@ function renderInto(host,id,options={}){
  canvas.setAttribute("aria-label",String(entry.key||"New Gen avatar").replace(/-/g," "));
  canvas.className="new-gen-avatar-canvas";host.appendChild(canvas);
  const source=document.createElement("img");
- source.className="new-gen-avatar-source";source.alt="";source.decoding="async";
- source.loading=options.eager===false?"lazy":"eager";source.src=assetUrl(entry.asset);host.appendChild(source);
+ source.className="new-gen-avatar-source";source.alt="";source.decoding="async";source.loading="eager";host.appendChild(source);
+ const beginLoad=()=>{if(!source.src)source.src=assetUrl(entry.asset);};
+ if(options.eager===false&&"IntersectionObserver" in window){
+  const observer=new IntersectionObserver(records=>{if(records.some(record=>record.isIntersecting)){observer.disconnect();beginLoad();}},{rootMargin:"180px"});
+  observer.observe(host);
+ }else beginLoad();
  const fail=()=>{host.classList.add("new-gen-avatar-error");canvas.setAttribute("aria-label","Avatar indisponible");};
  const draw=()=>{
   const columns=(entry.expressions||[]).filter(expression=>expression.source==="sprite-sheet").length;
