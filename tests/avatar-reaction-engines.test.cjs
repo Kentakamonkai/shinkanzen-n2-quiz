@@ -6,10 +6,13 @@ const path=require("node:path");
 const vm=require("node:vm");
 const read=name=>fs.readFileSync(path.join(__dirname,"..",name),"utf8");
 const reactions=read("avatar-reactions.js");
-const engines=["n3.js","theme-betsu.js","kanji-study.js"].map(read);
+const engines=["app.js","n3.js","theme-betsu.js","kanji-study.js"].map(read);
 
-test("N3, テーマ別 and 漢字 each use the shared avatar reaction tracker",()=>{
- for(const source of engines){
+test("all four study engines emit the approved avatar answer and completion events",()=>{
+ const [n2,n3,theme,kanji]=engines;
+ assert.ok(n2.includes("kimatsu:avatar-reaction"));
+ assert.ok(n2.includes("kimatsu:avatar-session-completed"));
+ for(const source of [n3,theme,kanji]){
   assert.ok(source.includes("KIMATSUAvatarReactions?.createTracker"));
   assert.ok(source.includes("avatarTracker?.answer"));
   assert.ok(source.includes("avatarTracker?.complete"));
