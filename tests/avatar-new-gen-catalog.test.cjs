@@ -66,21 +66,3 @@ test("Robot uses five source-sheet poses and its isolated sixth pose", () => {
   assert.equal(robot.expressions.filter(expression => expression.source === "sprite-sheet").length, 5);
   assert.equal(robot.expressions.find(expression => expression.id === "cheering").source, "standalone-pose");
 });
-
-test("Every avatar has five or six sheet expressions and a separate sixth pose when needed", () => {
-  for (const entry of manifest.entries) {
-    const sheet = entry.expressions.filter(expression => expression.source === "sprite-sheet");
-    const standalone = entry.expressions.filter(expression => expression.source === "standalone-pose");
-    assert.ok([5, 6].includes(sheet.length), entry.key + " sprite-sheet expression count");
-    assert.equal(sheet.length + standalone.length, 6, entry.key);
-    assert.equal(standalone.length, sheet.length === 5 ? 1 : 0, entry.key);
-    assert.deepEqual(sheet.map(expression => expression.visualOrder), sheet.map((_, index) => index), entry.key);
-  }
-});
-
-test("Robot uses five source-sheet poses and its isolated sixth pose", () => {
-  const robot = manifest.entries.find(entry => entry.key === "robot");
-  assert.ok(robot);
-  assert.equal(robot.expressions.filter(expression => expression.source === "sprite-sheet").length, 5);
-  assert.equal(robot.expressions.find(expression => expression.id === "cheering").source, "standalone-pose");
-});
