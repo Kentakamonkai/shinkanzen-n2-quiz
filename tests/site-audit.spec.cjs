@@ -1532,6 +1532,40 @@ test("first-time player creation offers all 45 New Gen avatars and persists the 
   await expect(page.locator("#dashboard-avatar")).toHaveAttribute("aria-label", "Ouvrir la fiche personnage");
 });
 
+test("all 45 New Gen neutral portraits render from their individual crop bounds", async ({ page }) => {
+  await prepareFirstTime(page);
+  await page.locator("#onboarding-intro-next").click();
+  await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
+  await expect(page.locator("#avatar-catalog [data-new-gen-avatar-id]")).toHaveCount(45);
+
+  await page.evaluate(() => {
+    for (const host of document.querySelectorAll("#avatar-catalog [data-new-gen-avatar-id]")) {
+      window.NewGenAvatarRuntime.renderInto(host, host.dataset.newGenAvatarId, { eager: true });
+    }
+  });
+  await expect.poll(() => page.locator("#avatar-catalog canvas[data-new-gen-avatar-ready]").count()).toBe(45);
+
+  const audit = await page.evaluate(() => window.NewGenAvatarRuntime.getEntries().map(entry => {
+    const host = document.querySelector('#avatar-catalog [data-new-gen-avatar-id="' + entry.id + '"]');
+    const canvas = host?.querySelector("canvas");
+    return {
+      id: entry.id,
+      ready: Boolean(canvas?.dataset.newGenAvatarReady),
+      width: canvas?.width,
+      height: canvas?.height,
+      expectedWidth: entry.portraitCrop.width * 2,
+      expectedHeight: entry.portraitCrop.height * 2
+    };
+  }));
+  expect(audit).toHaveLength(45);
+  for (const row of audit) {
+    expect(row.ready, "portrait " + row.id + " should load").toBe(true);
+    expect(row.width, "portrait " + row.id + " width").toBe(row.expectedWidth);
+    expect(row.height, "portrait " + row.id + " height").toBe(row.expectedHeight);
+  }
+  await screenshot(page, "new-gen-avatar-portraits-all-45");
+});
+
 test("dashboard avatar opens the character profile and remains keyboard accessible", async ({ page }) => {
   await prepare(page);
   const dashboardAvatar = page.locator("#dashboard-avatar");
