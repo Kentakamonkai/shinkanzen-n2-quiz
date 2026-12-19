@@ -382,20 +382,22 @@ function playerLevel(){let level=1,xp=Math.max(0,Number(player.xp)||0),needed=15
 function avatarMarkup(size="large"){
  const id=Number.isInteger(Number(player.avatarId))?Number(player.avatarId):4;
  const item=(window.AVATAR_CATALOG||[]).find(entry=>entry.id===id);
- // Keep the selected robot visible even during the brief period before the avatar catalog loads.
+ const newGen=id>=100&&id<=144;
  const fallback=id===9?{emoji:"🤖",name:"Robot"}:{emoji:"🐼",name:"Panda"};
  const emoji=item?item.emoji:fallback.emoji;
- const label=item?item.name:fallback.name;
+ const label=newGen?(window.NewGenAvatarRuntime?.getEntry?.(id)?.key||"New Gen avatar"):(item?item.name:fallback.name);
  const badgeSource=typeof window.getAchievementListV2==="function"?window.getAchievementListV2():(typeof achievementList==="function"?achievementList():[]);
  const pinned=badgeSource.find(b=>b.id===player.pinnedBadge&&b.ok);
  const pin=pinned?'<span class="avatar-badge-pin" aria-hidden="true">'+pinned.icon+'</span>':"";
- return '<div class="avatar-3d avatar-3d-'+id+' '+size+'" role="img" aria-label="'+label+(pinned?' · badge '+pinned.name:"")+'"><span class="avatar-emoji">'+emoji+'</span>'+pin+'</div>';
+ const art=newGen?'<span class="new-gen-avatar-art" data-new-gen-avatar-id="'+id+'"></span>':'<span class="avatar-emoji">'+emoji+'</span>';
+ return '<div class="avatar-3d avatar-3d-'+id+' '+size+'" role="img" aria-label="'+label+(pinned?' · badge '+pinned.name:"")+'">'+art+pin+'</div>';
 }
 const AVATAR_MOTIONS=["float","hop","spin","wiggle","pulse","tilt","bounce","wave","sway","spark"];
 function updateAvatar(){
  const motion=AVATAR_MOTIONS[avatarMotionIndex%AVATAR_MOTIONS.length];avatarMotionIndex++;
- ["profile-avatar","dashboard-avatar"].forEach(id=>{const el=$(id);if(el){el.innerHTML=avatarMarkup();const avatar=el.querySelector(".avatar-3d");if(avatar)avatar.classList.add("avatar-motion-"+motion);}});
+ ["profile-avatar","dashboard-avatar"].forEach(id=>{const el=$(id);if(el){el.innerHTML=avatarMarkup();window.NewGenAvatarRuntime?.hydrate?.(el);const avatar=el.querySelector(".avatar-3d");if(avatar)avatar.classList.add("avatar-motion-"+motion);}});
 }
+window.addEventListener("new-gen-avatar-catalog-ready",()=>{if(Number(player.avatarId)>=100)updateAvatar();});
 function playAvatarClickMotion(container){
  if(!container)return;
  const avatar=container.querySelector(".avatar-3d");
