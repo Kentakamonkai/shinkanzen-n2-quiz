@@ -38,8 +38,14 @@ test("the shared tracker maps consecutive answers and completion to approved rea
  assert.equal(third.expression,"angry");
  assert.equal(third.wrongStreak,3);
  assert.equal(third.avatarId,123);
- assert.equal(tracker.answer(true).expression,"happy");
+ assert.equal(third.context,"anger");
+ assert.equal(third.subject,"文法N3");
+ const comeback=tracker.answer(true);
+ assert.equal(comeback.expression,"happy");
+ assert.equal(comeback.context,"comeback");
+ assert.equal(comeback.correctStreak,1);
  assert.equal(tracker.getWrongStreak(),0);
+ assert.equal(tracker.getProgress().answerCount,4);
  tracker.reset();
  assert.equal(tracker.getWrongStreak(),0);
  tracker.reset(2);
