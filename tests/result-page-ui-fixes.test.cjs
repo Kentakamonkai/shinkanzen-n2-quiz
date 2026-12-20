@@ -10,12 +10,14 @@ test("vocabulary results only show weeks represented in the current session", ()
   assert.match(app, /resultChapters\.map\(row=>/);
 });
 
-test("the result page does not place the decorative panda over the player avatar", () => {
+test("the New Gen avatar is the only floating pedagogical companion", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
-  assert.doesNotMatch(css, /#screen-result\.active:after/);
-  assert.match(css, /#screen-subject\.active:after/);
-  assert.match(css, /#screen-review\.active:after/);
-});
+  const avatarCss = fs.readFileSync(path.join(root, "kimatsu-avatar-manager.css"), "utf8");
+  assert.doesNotMatch(css, /#screen-(result|subject|review)\\.active:after/);
+  assert.match(html, /kimatsu-avatar-manager\\.js/);
+  assert.match(avatarCss, /\\.kimatsu-avatar-companion/);
+});;
 
 test("the amateur-site disclaimer is removed from markup, runtime translations and styles", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
