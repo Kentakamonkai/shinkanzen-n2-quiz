@@ -67,7 +67,7 @@ test("New Gen companion remains visible during a quiz and after returning home",
   // The N2 clean interface deliberately hides manual pause/save controls.
   // Verify the companion remains mounted when leaving the quiz instead.
   await page.locator("#global-home-btn").click();
-  await expect(page.locator("#screen-home")).toHaveClass(/active/);
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
   await expect(companion).toBeVisible();
 });
 
