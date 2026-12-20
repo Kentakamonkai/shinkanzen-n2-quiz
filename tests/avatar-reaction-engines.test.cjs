@@ -38,16 +38,28 @@ test("the shared tracker maps consecutive answers and completion to approved rea
  assert.equal(tracker.getWrongStreak(),0);
  tracker.reset();
  assert.equal(tracker.getWrongStreak(),0);
+ tracker.reset(2);
+ assert.equal(tracker.answer(false).expression,"angry");
+ assert.equal(tracker.getWrongStreak(),3);
+ tracker.reset();
  const completed=tracker.complete();
  assert.equal(completed.expression,"cheering");
  assert.equal(completed.message,"頑張って");
  assert.deepEqual(events.map(event=>event.type),[
   "kimatsu:avatar-reaction","kimatsu:avatar-reaction","kimatsu:avatar-reaction",
-  "kimatsu:avatar-reaction","kimatsu:avatar-session-completed"
+  "kimatsu:avatar-reaction","kimatsu:avatar-reaction","kimatsu:avatar-session-completed"
  ]);
 });
 
-test("Kanji self-ratings emit avatar reactions for writing-mode questions",()=>{
+test("Kanji writing-mode self-ratings emit exactly one avatar reaction",()=>{
  const kanji=engines[3];
- assert.match(kanji,/if\(writingMode\)\{const wasCorrect=v!=="again";recordSessionAnswer\(current,wasCorrect,v==="again"\?tr\(\)\.again:""\);avatarTracker\?\.answer\(wasCorrect,wasCorrect\?"correct":"incorrect"\);\}/);
+ assert.match(kanji,/if\(writingMode\)\{const wasCorrect=v!=="again";recordSessionAnswer\(current,wasCorrect,v==="again"\?tr\(\)\.again:""\);\}/);
+ assert.match(kanji,/avatarWrongStreak:avatarTracker\?\.getWrongStreak\?\.\(\)\|\|0/);
+ assert.match(kanji,/avatarTracker\?\.reset\(Number\(record\.avatarWrongStreak\)\|\|0\)/);
+});
+
+test("N3 resume reconstructs the trailing incorrect-answer streak",()=>{
+ const n3=engines[1];
+ assert.match(n3,/let resumedWrongStreak=0;/);
+ assert.match(n3,/avatarTracker\?\.reset\(resumedWrongStreak\)/);
 });

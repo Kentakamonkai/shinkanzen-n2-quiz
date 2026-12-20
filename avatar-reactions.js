@@ -66,7 +66,7 @@
   function createTracker() {
     let wrongStreak=0;
     return {
-      reset(){wrongStreak=0;},
+      reset(value=0){wrongStreak=Number.isInteger(value)&&value>0?Math.min(value,100):0;},
       answer(correct,kind){
         wrongStreak=correct?0:wrongStreak+1;
         const expression=!correct&&wrongStreak>=3?"angry":(correct?"happy":"sad");
