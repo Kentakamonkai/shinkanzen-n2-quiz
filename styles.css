@@ -233,7 +233,6 @@
 }
 
 
-/* Chibi panda mascot */
 .option-btn.revealed-answer{background:#fff1b8;border:2px solid #e6b94f;box-shadow:0 0 0 2px rgba(230,185,79,.13)}
 .option-btn.revealed-answer .letter{background:#e7bb51;color:#342918}
 .answer-compare-single{grid-template-columns:minmax(0,1fr);max-width:540px}
@@ -249,7 +248,7 @@
 .stat-card{align-items:flex-start}
 .stat-card strong{font-size:35px}
 .pause-screen{max-width:820px;margin:40px auto 60px}
-.pause-card{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr);align-items:center;gap:26px;padding:26px 34px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#fffdf8,#f4f0e5);box-shadow:0 14px 36px rgba(35,43,37,.09)}
+.pause-card{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:26px;padding:26px 34px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#fffdf8,#f4f0e5);box-shadow:0 14px 36px rgba(35,43,37,.09)}
 .pause-copy h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,45px);font-weight:500;margin:6px 0 10px}
 .pause-copy .muted{max-width:420px}
 .pause-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
@@ -261,8 +260,6 @@
 .save-actions button[data-action="view-details"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:800}
 .save-actions button[data-action="resume"]{background:#f7f4eb}
 .save-progress>small{display:block;color:var(--muted);font-size:10px;margin-top:7px}
-@media(max-width:850px){
-}
 @media(max-width:580px){
   .question-card{padding:20px 16px 22px}
   .pause-screen{margin:14px auto 32px}
@@ -282,7 +279,7 @@
   margin:clamp(26px,6vh,68px) auto 64px;
 }
 .pause-card{
-  grid-template-columns:minmax(170px,.78fr) minmax(0,1.22fr);
+  grid-template-columns:minmax(0,1fr);
   gap:clamp(20px,4vw,38px);
   padding:clamp(22px,4.5vw,42px);
   border:1px solid #e4dfd2;
