@@ -60,3 +60,21 @@ test("the global companion displays localized dialogue for reactions and celebra
   assert.ok(manager.includes('showDialogue("cheering", detail.message)'));
   assert.ok(manager.includes('aria-live", "polite"'));
 });
+
+test("dialogue variants are selected according to the learning moment", () => {
+  for (const [context, expectedIndex] of [["first-correct", 0], ["comeback", 1], ["streak", 2]]) {
+    const library = loadLibrary();
+    assert.equal(library.getRandom("happy", "fr", context), library.getLines("happy", "fr")[expectedIndex], context);
+  }
+  for (const [context, expectedIndex] of [["first-error", 0], ["skipped", 1], ["timeout", 2]]) {
+    const library = loadLibrary();
+    assert.equal(library.getRandom("sad", "fr", context), library.getLines("sad", "fr")[expectedIndex], context);
+  }
+});
+
+test("contextual dialogue still avoids immediate repetition", () => {
+  const library = loadLibrary();
+  const first = library.getRandom("happy", "fr", "first-correct");
+  const second = library.getRandom("happy", "fr", "first-correct");
+  assert.notEqual(first, second);
+});
