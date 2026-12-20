@@ -15,6 +15,11 @@ test("the New Gen avatar fully replaces the pedagogical panda UI", () => {
   assert.match(app, /const PANDA_VOCAB=/, "keep the vocabulary import dictionary used by canonical migration");
   assert.doesNotMatch(app, /PANDA_LINES|PANDA_EXTRA|function pandaVocabulary|setMascot\(|pickLocalizedPanda\(|updateHomePandaLine\(/);
   assert.doesNotMatch(app, /pandaBags|panda-tick/);
+  const startSession = app.slice(app.indexOf("function startSession("), app.indexOf("function current()", app.indexOf("function startSession(")));
+  assert.match(startSession, /saveSession\(\)/, "new quiz sessions must still be persisted");
+  assert.match(startSession, /renderQuestion\(\)/, "the first question must still render");
+  assert.match(startSession, /screen\("quiz"\)/, "starting a session must open the quiz screen");
+  assert.doesNotMatch(startSession, /setMascot\(/, "the retired panda reaction system must stay removed");
 });
 
 test("quiz reactions are handled by the New Gen avatar event channel", () => {
