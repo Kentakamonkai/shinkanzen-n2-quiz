@@ -46,9 +46,11 @@ test("the shared tracker maps consecutive answers and completion to approved rea
  assert.equal(completed.expression,"cheering");
  assert.equal(completed.message,"頑張って");
  assert.deepEqual(events.map(event=>event.type),[
-  "kimatsu:avatar-reaction","kimatsu:avatar-reaction","kimatsu:avatar-reaction",
-  "kimatsu:avatar-reaction","kimatsu:avatar-reaction","kimatsu:avatar-session-completed"
+  "kimatsu:avatar-reaction","kimatsu:avatar-reaction","kimatsu:avatar-reaction","kimatsu:avatar-reaction",
+  "kimatsu:avatar-session-started","kimatsu:avatar-session-started","kimatsu:avatar-reaction",
+  "kimatsu:avatar-session-started","kimatsu:avatar-session-completed"
  ]);
+ assert.deepEqual(events.filter(event=>event.type==="kimatsu:avatar-session-started").map(event=>event.detail.wrongStreak),[0,2,0]);
 });
 
 test("Kanji writing-mode self-ratings emit exactly one avatar reaction",()=>{
