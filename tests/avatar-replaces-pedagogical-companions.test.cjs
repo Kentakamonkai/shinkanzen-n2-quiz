@@ -19,6 +19,7 @@ test("the New Gen avatar fully replaces the pedagogical panda UI", () => {
   assert.match(startSession, /saveSession\(\)/, "new quiz sessions must still be persisted");
   assert.match(startSession, /renderQuestion\(\)/, "the first question must still render");
   assert.match(startSession, /screen\("quiz"\)/, "starting a session must open the quiz screen");
+  assert.match(startSession, /kimatsu:avatar-session-started/, "starting a session must reset the global avatar expression");
   assert.doesNotMatch(startSession, /setMascot\(/, "the retired panda reaction system must stay removed");
 });
 
