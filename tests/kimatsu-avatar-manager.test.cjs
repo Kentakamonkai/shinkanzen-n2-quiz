@@ -44,8 +44,8 @@ test("the global companion remains non-interactive and respects mobile safe area
 
 test("the manager script and companion stylesheet are loaded and precached with a refreshed PWA cache", () => {
   assert.match(html, /kimatsu-avatar-manager\.js\?v=20261220-manager3/);
-  assert.match(html, /kimatsu-avatar-manager\.css\?v=20261220-manager2/);
+  assert.match(html, /kimatsu-avatar-manager\.css\?v=20261221-manager3/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.js/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.css/);
-  assert.match(worker, /akamonkai-study-pwa-v105/);
+  assert.match(worker, /akamonkai-study-pwa-v106/);
 });
