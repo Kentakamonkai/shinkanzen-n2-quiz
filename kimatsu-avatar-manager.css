@@ -18,9 +18,9 @@
 }
 @media (max-width: 600px) {
   .kimatsu-avatar-companion {
-    right: max(10px, env(safe-area-inset-right));
-    bottom: max(12px, env(safe-area-inset-bottom));
-    width: 96px;
+    right: max(8px, env(safe-area-inset-right));
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    width: 78px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
