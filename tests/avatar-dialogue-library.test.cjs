@@ -56,7 +56,7 @@ test("dialogue selection avoids repeating the same line twice in a row when alte
 test("the global companion displays localized dialogue for reactions and celebration", () => {
   const manager = fs.readFileSync(path.join(__dirname, "..", "kimatsu-avatar-manager.js"), "utf8");
   assert.match(manager, /KIMATSUAvatarDialogueLibrary/);
-  assert.match(manager, /showDialogue\\(nextExpression\\)/);
-  assert.match(manager, /showDialogue\\("cheering", detail\\.message\\)/);
-  assert.match(manager, /aria-live", "polite"/);
+  assert.ok(manager.includes("showDialogue(nextExpression)"));
+  assert.ok(manager.includes('showDialogue("cheering", detail.message)'));
+  assert.ok(manager.includes('aria-live", "polite"'));
 });
