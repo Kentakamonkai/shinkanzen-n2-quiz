@@ -12,7 +12,8 @@ test("the New Gen avatar fully replaces the pedagogical panda UI", () => {
   const html = read("index.html");
   const app = read("app.js");
   assert.doesNotMatch(html, /study-companion\.js|mascot-stage|home-panda|pause-panda|panda-chibi-happy\.svg/);
-  assert.doesNotMatch(app, /PANDA_LINES|PANDA_EXTRA|PANDA_VOCAB|setMascot\(|pickLocalizedPanda\(|updateHomePandaLine\(/);
+  assert.match(app, /const PANDA_VOCAB=/, "keep the vocabulary import dictionary used by canonical migration");
+  assert.doesNotMatch(app, /PANDA_LINES|PANDA_EXTRA|function pandaVocabulary|setMascot\(|pickLocalizedPanda\(|updateHomePandaLine\(/);
   assert.doesNotMatch(app, /pandaBags|panda-tick/);
 });
 
