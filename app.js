@@ -2510,7 +2510,6 @@ renderTraining();
 console.info("赤門会 N2 grammar practice ready",DATA.questions.length,"questions");
 
 
-})();
 
 
 
