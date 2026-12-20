@@ -53,8 +53,16 @@ test("New Gen companion remains visible during a quiz and on the pause screen", 
   await page.locator("#dashboard-tests-btn").click();
   await expect(page.locator("#screen-tests")).toHaveClass(/active/);
   await page.locator("#dashboard-start").click();
+  await expect(page.locator("#screen-n2-world")).toHaveClass(/active/);
+
+  // Exercise the real N2 test flow: select every chapter, then start a 25-question session.
+  await page.evaluate(() => window.KIMATSUAvatarManager.setExpression("angry", 100));
+  for (const chapter of await page.locator("#n2-chapter-grid [data-n2-block]").all()) await chapter.click();
+  await expect(page.locator("#n2-start-test")).toBeEnabled();
+  await page.locator("#n2-start-test").click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect(companion).toBeVisible();
+  await expect(companion).toHaveAttribute("data-expression", "neutral");
 
   await page.locator("#pause-btn").click();
   await expect(page.locator("#screen-pause")).toHaveClass(/active/);
