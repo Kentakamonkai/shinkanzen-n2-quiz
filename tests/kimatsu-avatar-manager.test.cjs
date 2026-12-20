@@ -16,12 +16,10 @@ test("the central avatar manager reads the existing player profile without chang
   assert.doesNotMatch(manager, /localStorage\.setItem|savePlayer|xp\s*=|completed\s*=/);
 });
 
-test("the companion is restricted to the real dashboard and preserves its current expression", () => {
-  assert.match(manager, /screen-dashboard/);
-  assert.match(manager, /dashboardIsActive/);
-  assert.match(manager, /expression = "neutral"/);
-  assert.match(manager, /target\.dataset\.expression = expression/);
-  assert.match(manager, /MutationObserver/);
+test("the New Gen companion is global and independent of the active screen", () => {
+  assert.match(manager, /kimatsu-avatar-companion/);
+  assert.doesNotMatch(manager, /dashboardIsActive|screen-dashboard/);
+  assert.match(manager, /target\.hidden = false/);
   assert.match(manager, /if \(avatarId !== nextId\) expression = "neutral"/);
 });
 
@@ -36,9 +34,18 @@ test("the manager consumes the approved reaction events and all six expressions"
   assert.match(manager, /NewGenAvatarRuntime\?\.getEntries/);
 });
 
-test("the manager script and companion stylesheet are loaded and precached", () => {
-  assert.match(html, /kimatsu-avatar-manager\.js/);
-  assert.match(html, /kimatsu-avatar-manager\.css/);
+test("the global companion remains non-interactive and respects mobile safe areas and reduced motion", () => {
+  const css = read("kimatsu-avatar-manager.css");
+  assert.match(css, /pointer-events:\s*none/);
+  assert.match(css, /env\(--?safe-area-inset-bottom\)/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /bottom:\s*calc\(76px \+ env\(safe-area-inset-bottom\)\)/);
+});
+
+test("the manager script and companion stylesheet are loaded and precached with a refreshed PWA cache", () => {
+  assert.match(html, /kimatsu-avatar-manager\.js\?v=20261220-manager2/);
+  assert.match(html, /kimatsu-avatar-manager\.css\?v=20261220-manager2/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.js/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.css/);
+  assert.match(worker, /akamonkai-study-pwa-v103/);
 });
