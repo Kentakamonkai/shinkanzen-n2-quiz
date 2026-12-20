@@ -63,18 +63,42 @@
     try { const profile=JSON.parse(localStorage.getItem("n2-player-profile-v1")||"{}");const id=Number(profile.avatarId);return Number.isInteger(id)&&id>=100&&id<=144?id:null; }
     catch(error){return null;}
   }
-  function createTracker() {
-    let wrongStreak=0;
+  function createTracker(options={}) {
+    let wrongStreak=0,correctStreak=0,answerCount=0;
+    let subject=typeof options.subject==="string"?options.subject:"";
+    function setContext(context={}) {
+      if(typeof context.subject==="string")subject=context.subject;
+      return {subject};
+    }
     return {
-      reset(value=0){wrongStreak=Number.isInteger(value)&&value>0?Math.min(value,100):0;window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-started",{detail:{avatarId:selectedAvatarId(),wrongStreak}}));},
+      setContext,
+      reset(value=0,context){
+        wrongStreak=Number.isInteger(value)&&value>0?Math.min(value,100):0;
+        correctStreak=0;answerCount=0;
+        if(context&&typeof context==="object")setContext(context);
+        window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-started",{detail:{avatarId:selectedAvatarId(),wrongStreak,subject}}));
+      },
       answer(correct,kind){
+        const previousWrongStreak=wrongStreak;
         wrongStreak=correct?0:wrongStreak+1;
+        correctStreak=correct?correctStreak+1:0;
+        answerCount++;
+        const answerKind=kind||(correct?"correct":"incorrect");
         const expression=!correct&&wrongStreak>=3?"angry":(correct?"happy":"sad");
-        const detail={avatarId:selectedAvatarId(),expression,wrongStreak,kind:kind||(correct?"correct":"incorrect")};
+        let context=null;
+        if(correct){
+          if(answerCount===1)context="first-correct";
+          else if(previousWrongStreak>0)context="comeback";
+          else if(correctStreak>=5&&correctStreak%5===0)context="streak";
+        }else if(answerKind==="skipped"||answerKind==="timeout")context=answerKind;
+        else if(wrongStreak===1)context="first-error";
+        else if(expression==="angry")context="anger";
+        const detail={avatarId:selectedAvatarId(),expression,wrongStreak,correctStreak,answerCount,kind:answerKind,context,subject};
         window.dispatchEvent(new CustomEvent("kimatsu:avatar-reaction",{detail}));return detail;
       },
-      complete(){const detail={avatarId:selectedAvatarId(),expression:"cheering",message:"頑張って"};window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-completed",{detail}));return detail;},
-      getWrongStreak(){return wrongStreak;}
+      complete(){const detail={avatarId:selectedAvatarId(),expression:"cheering",message:"頑張って",subject};window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-completed",{detail}));return detail;},
+      getWrongStreak(){return wrongStreak;},
+      getProgress(){return {answerCount,correctStreak,wrongStreak,subject};}
     };
   }
   window.addEventListener("kimatsu:avatar-reaction", showAnswerReaction);
