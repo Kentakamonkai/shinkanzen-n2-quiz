@@ -49,3 +49,14 @@ test("the manager script and companion stylesheet are loaded and precached with 
   assert.match(worker, /\.\/kimatsu-avatar-manager\.css/);
   assert.match(worker, /akamonkai-study-pwa-v107/);
 });
+
+test("the companion tracks study context and only opens dialogue for meaningful moments", () => {
+  assert.match(manager, /sessionStats = \{ answerCount: 0, correctStreak: 0, wrongStreak: 0 \}/);
+  assert.match(manager, /first-correct/);
+  assert.match(manager, /comeback/);
+  assert.match(manager, /correctStreak % 5 === 0/);
+  assert.match(manager, /first-error/);
+  assert.match(manager, /kind === "skipped" \|\| kind === "timeout"/);
+  assert.match(manager, /if \(context\) showDialogue/);
+  assert.match(manager, /subject: currentSubject/);
+});
