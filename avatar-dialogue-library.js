@@ -89,8 +89,11 @@
   }
   window.KIMATSUAvatarDialogueLibrary = Object.freeze({
     getRandom,
-    supportedLocales: supported.slice(),
+     supportedLocales: Object.freeze(supported.slice()),
+    supportedExpressions: Object.freeze(Object.keys(source)),
     sourceLocale: "ja",
+    // Exposed read-only so automated QA can compare every translation against its Japanese source.
+    sourceLines: Object.freeze(Object.fromEntries(Object.entries(source).map(([key, lines]) => [key, Object.freeze(lines.slice())]))),
     counts: Object.freeze(Object.fromEntries(Object.entries(source).map(([key, lines]) => [key, lines.length])))
   });
 })();
