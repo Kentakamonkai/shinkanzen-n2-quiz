@@ -1620,7 +1620,7 @@ test("dashboard avatar opens the character profile and remains keyboard accessib
     .toContain("avatar-click-replay");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const animationName = await profileAvatar.locator(".avatar-3d .avatar-emoji")
+  const animationName = await profileAvatar.locator(".new-gen-avatar-art canvas")
     .evaluate(element => getComputedStyle(element).animationName);
   expect(animationName).toBe("none");
 });
