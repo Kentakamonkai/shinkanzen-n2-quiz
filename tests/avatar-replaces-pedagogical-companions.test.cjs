@@ -1,0 +1,33 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { test } = require("node:test");
+
+const root = path.resolve(__dirname, "..");
+const read = (file) => fs.readFileSync(path.join(root, file), "utf8");
+
+test("the New Gen avatar fully replaces the pedagogical panda UI", () => {
+  const html = read("index.html");
+  const app = read("app.js");
+  assert.doesNotMatch(html, /study-companion\.js|mascot-stage|home-panda|pause-panda|panda-chibi-happy\.svg/);
+  assert.doesNotMatch(app, /PANDA_LINES|PANDA_EXTRA|PANDA_VOCAB|setMascot\(|pickLocalizedPanda\(|updateHomePandaLine\(/);
+  assert.doesNotMatch(app, /pandaBags|panda-tick/);
+});
+
+test("quiz reactions are handled by the New Gen avatar event channel", () => {
+  const app = read("app.js");
+  const manager = read("kimatsu-avatar-manager.js");
+  assert.match(app, /kimatsu:avatar-reaction/);
+  assert.match(manager, /kimatsu:avatar-reaction/);
+  for (const expression of ["neutral", "happy", "surprised", "sad", "angry", "cheering"]) {
+    assert.ok(manager.includes(expression), "missing New Gen expression: " + expression);
+  }
+});
+
+test("the retired suggestion system and its assets are absent from the PWA shell", () => {
+  const worker = read("service-worker.js");
+  assert.doesNotMatch(worker, /study-companion\.js|panda-chibi-happy\.svg|panda-chibi-worried\.svg/);
+  assert.match(worker, /akamonkai-study-pwa-v104/);
+});
