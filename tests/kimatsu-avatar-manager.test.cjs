@@ -37,7 +37,7 @@ test("the manager consumes the approved reaction events and all six expressions"
 test("the global companion remains non-interactive and respects mobile safe areas and reduced motion", () => {
   const css = read("kimatsu-avatar-manager.css");
   assert.match(css, /pointer-events:\s*none/);
-  assert.match(css, /env\(--?safe-area-inset-bottom\)/);
+  assert.match(css, /env\(safe-area-inset-bottom\)/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /bottom:\s*calc\(76px \+ env\(safe-area-inset-bottom\)\)/);
 });
