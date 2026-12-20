@@ -50,6 +50,8 @@ test("New Gen companion remains visible on Tests and Settings screens", async ({
 
 test("New Gen companion remains visible during a quiz and on the pause screen", async ({ page }) => {
   const companion = await openProfile(page);
+  await page.locator("#dashboard-tests-btn").click();
+  await expect(page.locator("#screen-tests")).toHaveClass(/active/);
   await page.locator("#dashboard-start").click();
   await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
   await expect(companion).toBeVisible();
