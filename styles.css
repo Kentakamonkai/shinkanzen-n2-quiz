@@ -5563,3 +5563,7 @@ body[data-theme="night"] .settings-screen .settings-update-btn{background:linear
 .avatar-choice-art.new-gen-avatar-art{padding:0;position:relative}
 .avatar-preview .new-gen-avatar-art{width:100%;height:100%}
 .avatar-3d .new-gen-avatar-art{width:100%;height:100%;border-radius:inherit}
+
+
+/* The landing hero no longer reserves a column for the retired panda. */
+.home-hero{grid-template-columns:minmax(0,1fr)}
