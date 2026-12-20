@@ -9,7 +9,7 @@ async function prepare(page) {
     if (!localStorage.getItem("n2-player-profile-v1")) {
       localStorage.setItem("n2-player-profile-v1", JSON.stringify({
         name: "KOToba Phase 6 QA",
-        avatarId: 4,
+        avatarId: 100, avatarCatalogVersion: "2026-12-new-gen-v1",
         xp: 0,
         xpByDay: {},
         completed: [],
