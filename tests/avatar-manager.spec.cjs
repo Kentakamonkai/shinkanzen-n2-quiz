@@ -48,6 +48,17 @@ test("New Gen companion remains visible on Tests and Settings screens", async ({
   await expect(companion).toBeVisible();
 });
 
+test("New Gen companion remains visible during a quiz and on the pause screen", async ({ page }) => {
+  const companion = await openProfile(page);
+  await page.locator("#dashboard-start").click();
+  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(companion).toBeVisible();
+
+  await page.locator("#pause-btn").click();
+  await expect(page.locator("#screen-pause")).toHaveClass(/active/);
+  await expect(companion).toBeVisible();
+});
+
 test("New Gen companion stays hidden when there is no valid player avatar", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("shinkanzenN2Language", "fr");
