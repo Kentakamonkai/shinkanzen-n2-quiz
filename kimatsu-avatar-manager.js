@@ -73,6 +73,10 @@
     render();
   });
   window.addEventListener("kimatsu:player-avatar-updated", render);
+  window.addEventListener("kimatsu:avatar-session-started", event => {
+    const detail = event.detail || {};
+    setExpression("neutral", detail.avatarId);
+  });
   window.addEventListener("kimatsu:avatar-reaction", event => {
     const detail = event.detail || {};
     setExpression(detail.expression || "neutral", detail.avatarId);
