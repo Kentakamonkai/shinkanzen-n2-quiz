@@ -14,10 +14,10 @@ test("the New Gen avatar is the only floating pedagogical companion", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   const avatarCss = fs.readFileSync(path.join(root, "kimatsu-avatar-manager.css"), "utf8");
-  assert.doesNotMatch(css, /#screen-(result|subject|review)\\.active:after/);
-  assert.match(html, /kimatsu-avatar-manager\\.js/);
-  assert.match(avatarCss, /\\.kimatsu-avatar-companion/);
-});;
+  assert.doesNotMatch(css, /#screen-(result|subject|review)\.active:after/);
+  assert.match(html, /kimatsu-avatar-manager\.js/);
+  assert.match(avatarCss, /\.kimatsu-avatar-companion/);
+});
 
 test("the amateur-site disclaimer is removed from markup, runtime translations and styles", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
