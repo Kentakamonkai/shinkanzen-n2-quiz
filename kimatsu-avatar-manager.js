@@ -9,6 +9,7 @@
   let avatarId = null;
   let expression = "neutral";
   let runtimeReady = false;
+  let sessionCompleted = false;
 
   function readAvatarId() {
     try {
@@ -75,14 +76,20 @@
   window.addEventListener("kimatsu:player-avatar-updated", render);
   window.addEventListener("kimatsu:avatar-session-started", event => {
     const detail = event.detail || {};
+    sessionCompleted = false;
     setExpression("neutral", detail.avatarId);
   });
   window.addEventListener("kimatsu:avatar-reaction", event => {
     const detail = event.detail || {};
-    setExpression(detail.expression || "neutral", detail.avatarId);
+    if (sessionCompleted) return;
+    const nextExpression = detail.expression || "neutral";
+    // Anger is reserved for the approved threshold: three consecutive errors.
+    if (nextExpression === "angry" && Number(detail.wrongStreak) < 3) return;
+    setExpression(nextExpression, detail.avatarId);
   });
   window.addEventListener("kimatsu:avatar-session-completed", event => {
     const detail = event.detail || {};
+    sessionCompleted = true;
     setExpression("cheering", detail.avatarId);
   });
 
