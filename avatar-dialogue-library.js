@@ -77,6 +77,11 @@
   };
   const supported = ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"];
   let previous = Object.create(null);
+  function getLines(expression, locale) {
+    const lang = supported.includes(locale) ? locale : "fr";
+    const lines = getLines(expression, lang);
+    return Array.isArray(lines) ? lines.slice() : [];
+  }
   function getRandom(expression, locale) {
     const lang = supported.includes(locale) ? locale : "fr";
     const lines = (translations[lang] && translations[lang][expression]) || translations.fr[expression];
