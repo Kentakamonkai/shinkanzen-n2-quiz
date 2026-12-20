@@ -24,7 +24,7 @@ test("the New Gen companion is global and independent of the active screen", () 
 });
 
 test("the manager consumes the approved reaction events and all six expressions", () => {
-  for (const event of ["kimatsu:avatar-reaction", "kimatsu:avatar-session-completed"]) {
+  for (const event of ["kimatsu:avatar-reaction", "kimatsu:avatar-session-completed", "kimatsu:avatar-session-started"]) {
     assert.ok(manager.includes(event), event + " listener should exist");
   }
   for (const expression of ["neutral", "happy", "surprised", "sad", "angry", "cheering"]) {
