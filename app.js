@@ -1459,7 +1459,9 @@ function startSession(mode="classic",customOrder=null,customSize=null){
   state={lang:lang,experienceMode:getExperienceMode(),subjectId:isRandomAll?"random-all":(isSmartReview?"smart-review":(isBossMixed?"boss-mix":(isVocabulary?"vocabulary":"grammar-n2"))),subjectLabel:isRandomAll?(bank._timeAttackLabel||mixedModeCopy("randomAll",lang)):(isSmartReview?mixedModeCopy("smartReview",lang):(isBossMixed?mixedModeCopy("bossMix",lang):(isVocabulary?(window.ACTIVE_VOCABULARY_LABEL||((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙")):"文法N2"))),smartQuestionBank:isSmartReview?bank.questions:null,randomAllQuestionBank:isRandomAll?bank.questions.slice():null,bossQuestionBank:isBossMixed?bank.questions.slice():null,boss:isBossMixed?{hp:70,maxHp:70,hearts:3,maxHearts:3,won:false,lost:false,skipped:[],expired:[],subjects:{grammar:{correct:0,total:0},vocabulary:{correct:0,total:0},kanji:{correct:0,total:0}}}:null,order:order,vocabularyCategory:isVocabulary?(window.ACTIVE_VOCABULARY_CATEGORY||"all"):null,mode:mode,modeLabel:mixedModeLabel(mode,lang),index:0,answers:{},fifties:0,usedFifty:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
 
   if(mode==="timed"){state.timeRemainingMs=300000;state.timeDeadline=Date.now()+state.timeRemainingMs;}
-
+  saveSession();
+  renderQuestion();
+  screen("quiz");
 }
 function current(){return (window.ACTIVE_QUIZ_DATA||DATA).questions[state.order[state.index]];}
 function isVocabularyQuestion(question){return !!question&&(question._sourceSubject==="vocabulary"||question._sourceSubject==="theme-betsu-vocab"||(/^w[1-3]d[1-6]_/.test(question.id||"")&&Number.isInteger(question.week)));}
