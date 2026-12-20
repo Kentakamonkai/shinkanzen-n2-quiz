@@ -48,7 +48,7 @@ test("New Gen companion remains visible on Tests and Settings screens", async ({
   await expect(companion).toBeVisible();
 });
 
-test("New Gen companion remains visible during a quiz and on the pause screen", async ({ page }) => {
+test("New Gen companion remains visible during a quiz and after returning home", async ({ page }) => {
   const companion = await openProfile(page);
   await page.locator("#dashboard-tests-btn").click();
   await expect(page.locator("#screen-tests")).toHaveClass(/active/);
@@ -64,8 +64,10 @@ test("New Gen companion remains visible during a quiz and on the pause screen", 
   await expect(companion).toBeVisible();
   await expect(companion).toHaveAttribute("data-expression", "neutral");
 
-  await page.locator("#pause-btn").click();
-  await expect(page.locator("#screen-pause")).toHaveClass(/active/);
+  // The N2 clean interface deliberately hides manual pause/save controls.
+  // Verify the companion remains mounted when leaving the quiz instead.
+  await page.locator("#global-home-btn").click();
+  await expect(page.locator("#screen-home")).toHaveClass(/active/);
   await expect(companion).toBeVisible();
 });
 
