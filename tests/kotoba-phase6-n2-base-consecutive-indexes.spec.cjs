@@ -5,7 +5,7 @@ async function prepare(page) {
     localStorage.setItem("shinkanzenN2Language", "fr");
     localStorage.setItem("n2-experience-mode-v1", "personalized");
     if (!localStorage.getItem("n2-player-profile-v1")) localStorage.setItem("n2-player-profile-v1", JSON.stringify({
-      name: "KOToba Phase 6 QA", avatarId: 4, xp: 0, xpByDay: {}, completed: [], earned: [], title: "Débutant", setupComplete: true
+      name: "KOToba Phase 6 QA", avatarId: 100, avatarCatalogVersion: "2026-12-new-gen-v1", xp: 0, xpByDay: {}, completed: [], earned: [], title: "Débutant", setupComplete: true
     }));
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });

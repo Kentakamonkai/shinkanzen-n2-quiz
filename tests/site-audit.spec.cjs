@@ -14,7 +14,8 @@ async function prepare(page) {
     if (!localStorage.getItem("n2-player-profile-v1")) {
       localStorage.setItem("n2-player-profile-v1", JSON.stringify({
         name: "Audit Playwright",
-        avatarId: 4,
+        avatarId: 100,
+        avatarCatalogVersion: "2026-12-new-gen-v1",
         xp: 0,
         xpByDay: {},
         completed: [],
@@ -984,8 +985,10 @@ test("player nickname and avatar survive settings changes and a full reload", as
   await expect(page.locator("#dashboard-greeting")).toContainText("PWA Player Persist");
   await page.locator("#dashboard-avatar").click();
   await expect(page.locator("#profile-name")).toHaveText("PWA Player Persist");
-  const avatar = await page.locator("#profile-avatar .avatar-emoji").textContent();
-  expect(avatar).toBeTruthy();
+  const profileAvatar = page.locator("#profile-avatar .new-gen-avatar-art");
+  await expect(profileAvatar).toBeVisible();
+  await expect(profileAvatar).toHaveAttribute("data-new-gen-avatar-id", String(before.avatarId));
+  await expect(profileAvatar.locator("canvas")).toHaveAttribute("data-new-gen-avatar-ready", "true");
 });
 
 test("automatic update manager is loaded and checks the published page without cache", async ({ page }) => {
@@ -1582,8 +1585,10 @@ test("dashboard avatar opens the character profile and remains keyboard accessib
     my: "ဇာတ်ကောင်ပရိုဖိုင်ကို ဖွင့်ပါ",
     be: "Адкрыць профіль персанажа"
   };
-  await expect(dashboardAvatar.locator(".avatar-emoji")).toBeVisible();
-  await expect(dashboardAvatar.locator(".new-gen-avatar-art")).toHaveCount(0);
+  const newGenAvatar = dashboardAvatar.locator(".new-gen-avatar-art");
+  await expect(newGenAvatar).toBeVisible();
+  await expect(newGenAvatar).toHaveAttribute("data-new-gen-avatar-id", "100");
+  await expect(newGenAvatar.locator("canvas")).toHaveAttribute("data-new-gen-avatar-ready", "true");
   await expect(dashboardAvatar).toHaveAttribute("role", "button");
   await expect(dashboardAvatar).toHaveAttribute("tabindex", "0");
   await expect(dashboardAvatar).toHaveAttribute("aria-label", profileLabels.fr);
@@ -1615,7 +1620,7 @@ test("dashboard avatar opens the character profile and remains keyboard accessib
     .toContain("avatar-click-replay");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const animationName = await profileAvatar.locator(".avatar-3d .avatar-emoji")
+  const animationName = await profileAvatar.locator(".new-gen-avatar-art canvas")
     .evaluate(element => getComputedStyle(element).animationName);
   expect(animationName).toBe("none");
 });
@@ -3400,7 +3405,8 @@ test("favorites can be created, organized into collections and reviewed outside 
     localStorage.setItem("n2-experience-mode-v1", "personalized");
     localStorage.setItem("n2-player-profile-v1", JSON.stringify({
       name: "Audit Playwright",
-      avatarId: 4,
+      avatarId: 100,
+        avatarCatalogVersion: "2026-12-new-gen-v1",
       xp: 0,
       xpByDay: {},
       completed: [],

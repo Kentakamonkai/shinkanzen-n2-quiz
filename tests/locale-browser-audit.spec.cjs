@@ -10,7 +10,7 @@ async function prepare(page) {
     localStorage.setItem("n2-experience-mode-v1", "personalized");
     localStorage.setItem("n2-player-profile-v1", JSON.stringify({
       name: "Locale Audit",
-      avatarId: 4,
+      avatarId: 100, avatarCatalogVersion: "2026-12-new-gen-v1",
       xp: 0,
       xpByDay: {},
       completed: [],

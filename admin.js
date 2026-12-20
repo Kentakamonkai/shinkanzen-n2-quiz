@@ -1559,21 +1559,24 @@ function renderUsers(rows){
 function renderActivity(rows){const el=$("admin-recent-activity");if(!rows?.length){el.textContent=adminText("noRecent");return;}el.innerHTML=rows.map(x=>{const d=new Date(x.created_at),result=x.is_correct?'<strong class="admin-correct">'+adminText("correct")+'</strong>':'<strong class="admin-wrong">'+adminText("incorrect")+'</strong>';return '<div class="admin-activity-row"><span>'+esc(d.toLocaleString(adminLocale()))+'</span><span>'+esc(subject(x.subject_id))+' · '+esc(x.question_key||"")+'</span>'+result+'</div>';}).join("");}
 function renderAvatarReport(rows){
  const el=$("admin-avatar-report");if(!el)return;
- const currentVersion="2026-12-pack-v1",catalogSize=20;
+ const newGenVersion="2026-12-new-gen-v1",legacyVersion="2026-12-pack-v1";
  if(!rows?.length){el.textContent=adminText("noProfiles");return;}
- const current=rows.filter(x=>x.avatar_catalog_version===currentVersion&&Number.isInteger(Number(x.avatar_id))&&Number(x.avatar_id)>=0&&Number(x.avatar_id)<catalogSize);
- const different=rows.filter(x=>x.avatar_catalog_version&&x.avatar_catalog_version!=="legacy-unknown"&&x.avatar_catalog_version!==currentVersion);
+ const validId=(x,min,max)=>Number.isInteger(Number(x.avatar_id))&&Number(x.avatar_id)>=min&&Number(x.avatar_id)<=max;
+ const current=rows.filter(x=>x.avatar_catalog_version===newGenVersion&&validId(x,100,144));
+ const legacy=rows.filter(x=>x.avatar_catalog_version===legacyVersion&&validId(x,0,19));
  const unverified=rows.filter(x=>x.avatar_id!==null&&x.avatar_id!==undefined&&(!x.avatar_catalog_version||x.avatar_catalog_version==="legacy-unknown"));
  const waiting=rows.filter(x=>x.avatar_id===null||x.avatar_id===undefined);
- const invalid=rows.filter(x=>x.avatar_id!==null&&x.avatar_id!==undefined&&(!Number.isInteger(Number(x.avatar_id))||Number(x.avatar_id)<0||Number(x.avatar_id)>=catalogSize));
+ const different=rows.filter(x=>x.avatar_catalog_version&&![newGenVersion,legacyVersion,"legacy-unknown"].includes(x.avatar_catalog_version));
+ const invalid=rows.filter(x=>x.avatar_id!==null&&x.avatar_id!==undefined&&(!Number.isInteger(Number(x.avatar_id))||!((x.avatar_catalog_version===newGenVersion&&validId(x,100,144))||(x.avatar_catalog_version===legacyVersion&&validId(x,0,19))||(unverified.includes(x)&&Number(x.avatar_id)>=0&&Number(x.avatar_id)<=144))));
  const status=x=>{
   if(x.avatar_id===null||x.avatar_id===undefined)return adminText("avatarWaiting");
-  if(!Number.isInteger(Number(x.avatar_id))||Number(x.avatar_id)<0||Number(x.avatar_id)>=catalogSize)return adminText("avatarInvalid")+" · #"+x.avatar_id;
-  if(x.avatar_catalog_version===currentVersion)return adminText("avatarCurrent")+" · #"+x.avatar_id;
+  if(x.avatar_catalog_version===newGenVersion&&validId(x,100,144))return adminText("avatarCurrent")+" · New Gen #"+x.avatar_id;
+  if(x.avatar_catalog_version===legacyVersion&&validId(x,0,19))return adminText("avatarOther")+" · Legacy #"+x.avatar_id;
+  if(invalid.includes(x))return adminText("avatarInvalid")+" · #"+x.avatar_id;
   if(x.avatar_catalog_version&&x.avatar_catalog_version!=="legacy-unknown")return adminText("avatarOther")+" · "+x.avatar_catalog_version+" · #"+x.avatar_id;
   return adminText("avatarUnverified")+" · #"+x.avatar_id;
  };
- el.innerHTML='<div class="admin-avatar-summary"><span><b>'+fmt(current.length)+'</b><small>'+adminText("avatarCurrent")+'</small></span><span><b>'+fmt(unverified.length)+'</b><small>'+adminText("avatarUnverified")+'</small></span><span><b>'+fmt(different.length+invalid.length)+'</b><small>'+adminText("avatarOther")+' / '+adminText("avatarInvalid")+'</small></span><span><b>'+fmt(waiting.length)+'</b><small>'+adminText("avatarWaiting")+'</small></span></div><div class="admin-usernames-list">'+rows.map(x=>'<article class="admin-player-card"><div class="admin-player-heading"><strong>'+esc(x.nickname||adminText("players"))+'</strong><span>'+esc(status(x))+'</span></div><div class="admin-player-footer"><span>'+adminText("lastSync")+'</span><time>'+esc(x.updated_at?new Date(x.updated_at).toLocaleString(adminLocale()):adminText("unknown"))+'</time></div></article>').join("")+'</div>';
+ el.innerHTML='<div class="admin-avatar-summary"><span><b>'+fmt(current.length)+'</b><small>'+adminText("avatarCurrent")+' · New Gen</small></span><span><b>'+fmt(legacy.length)+'</b><small>'+adminText("avatarOther")+' · Legacy</small></span><span><b>'+fmt(unverified.length)+'</b><small>'+adminText("avatarUnverified")+'</small></span><span><b>'+fmt(waiting.length)+'</b><small>'+adminText("avatarWaiting")+'</small></span></div><div class="admin-usernames-list">'+rows.map(x=>'<article class="admin-player-card"><div class="admin-player-heading"><strong>'+esc(x.nickname||adminText("players"))+'</strong><span>'+esc(status(x))+'</span></div><div class="admin-player-footer"><span>'+adminText("lastSync")+'</span><time>'+esc(x.updated_at?new Date(x.updated_at).toLocaleString(adminLocale()):adminText("unknown"))+'</time></div></article>').join("")+'</div>';
 }
 function renderClientErrors(rows){
  const el=$("admin-client-errors");if(!el)return;

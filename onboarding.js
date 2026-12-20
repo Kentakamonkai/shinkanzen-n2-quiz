@@ -349,7 +349,7 @@ function renderAvatarCatalog(){
   host.innerHTML=entries.map(entry=>'<button type="button" class="avatar-choice" data-avatar-id="'+entry.id+'" aria-pressed="false" aria-label="'+label(entry.key)+'"><span class="avatar-choice-art new-gen-avatar-art" data-new-gen-avatar-id="'+entry.id+'"></span><small>'+label(entry.key)+'</small></button>').join("");
   window.NewGenAvatarRuntime.hydrate(host);return;
  }
- host.innerHTML=AVATARS.map(item=>'<button type="button" class="avatar-choice" data-avatar-id="'+item.id+'" aria-pressed="false"><span class="avatar-choice-art tone-'+item.tone+'">'+item.emoji+'</span><small>'+item.name+'</small></button>').join("");
+ host.innerHTML='<p class="avatar-catalog-unavailable" role="status">Le catalogue des personnages est indisponible. Réessaie après avoir rechargé la page.</p>';
 }
 function updatePlayerCreateButton(){
  const confirm=$("avatar-create-confirm"),name=$("onboarding-name");
@@ -395,7 +395,8 @@ $("onboarding-intro-next").addEventListener("click",async()=>{
  try{await window.NewGenAvatarRuntime?.load?.();}catch(error){console.warn("New Gen avatar catalog unavailable; using legacy choices.",error);}
  renderAvatarCatalog();
  const available=window.NewGenAvatarRuntime?.getEntries?.()||[];
- const defaultId=available.length?100:4;
+ if(!available.length){alert(({fr:"Le catalogue New Gen est indisponible. Aucun ancien avatar ne sera proposé. Recharge la page et réessaie.",en:"The New Gen catalog is unavailable. Legacy avatars are disabled. Reload the page and try again.",vi:"Không thể tải danh mục New Gen. Ảnh đại diện cũ đã bị tắt. Hãy tải lại trang và thử lại.", "zh-CN":"New Gen 目录暂时不可用。旧头像已停用。请刷新页面后重试。","zh-TW":"New Gen 目錄暫時無法使用。舊頭像已停用。請重新載入頁面後再試。",ko:"New Gen 카탈로그를 사용할 수 없습니다. 기존 아바타는 비활성화되었습니다. 페이지를 새로고침한 뒤 다시 시도하세요.",es:"El catálogo New Gen no está disponible. Los avatares antiguos están desactivados. Recarga la página e inténtalo de nuevo.",it:"Il catalogo New Gen non è disponibile. Gli avatar legacy sono disattivati. Ricarica la pagina e riprova.",ne:"New Gen सूची उपलब्ध छैन। पुराना अवतार बन्द छन्। पृष्ठ पुनःलोड गरेर प्रयास गर्नुहोस्।",my:"New Gen စာရင်းကို မရနိုင်ပါ။ အဟောင်း avatar များကို ပိတ်ထားသည်။ စာမျက်နှာကို ပြန်ဖွင့်ပြီး ထပ်ကြိုးစားပါ။",be:"Каталог New Gen недаступны. Старыя аватары адключаныя. Абнавіце старонку і паспрабуйце зноў."})[state.lang]||"The New Gen catalog is unavailable. Reload and try again.");return;}
+ const defaultId=100;
  const selected=available.some(entry=>entry.id===Number(window.selectedAvatarId))?window.selectedAvatarId:defaultId;
  selectAvatar(selected);screen("onboarding-avatar");
 });
@@ -403,9 +404,9 @@ $("onboarding-name").addEventListener("input",()=>{const input=$("onboarding-nam
 $("avatar-create-confirm").addEventListener("click",()=>{
  const input=$("onboarding-name"),name=input.value.trim().slice(0,18);
  if(!name){input.setCustomValidity((PLAYER_FEATURE_COPY[state.lang]||PLAYER_FEATURE_COPY.en).required);input.reportValidity();input.focus();updatePlayerCreateButton();return;}
- if(!Number.isInteger(window.selectedAvatarId))return;
+ if(!Number.isInteger(window.selectedAvatarId)||window.selectedAvatarId<100||window.selectedAvatarId>144)return;
  input.setCustomValidity("");
- player.name=name;player.avatarId=window.selectedAvatarId;player.avatarCatalogVersion=Number(window.selectedAvatarId)>=100?(window.NewGenAvatarRuntime?.getVersion?.()||"new-gen-v1"):window.AVATAR_CATALOG_VERSION;player.setupComplete=true;savePlayer();renderDashboard();screen("dashboard");
+ player.name=name;player.avatarId=window.selectedAvatarId;player.avatarCatalogVersion=window.NewGenAvatarRuntime?.getVersion?.()||"2026-12-new-gen-v1";player.setupComplete=true;savePlayer();renderDashboard();screen("dashboard");
 });
 $("dashboard-mistakes-btn").addEventListener("click",()=>screen("mistakes"));
 $("settings-language-select").addEventListener("change",event=>{
@@ -824,12 +825,7 @@ $("dashboard-sessions-btn").addEventListener("click",()=>screen("sessions"));
 $("sessions-back").addEventListener("click",()=>screen("dashboard"));
 $("dashboard-countdown-btn")?.addEventListener("click",()=>screen("agenda"));
 $("agenda-back").addEventListener("click",()=>screen("dashboard"));
-function syncFloatingAvatar(){
- const el=document.getElementById("floating-player-avatar");if(!el)return;
- const avatar=AVATARS.find(x=>x.id===Number(player.avatarId))||AVATARS[4];el.textContent=avatar.emoji;
- const button=document.getElementById("mascot-prank-button");if(button)button.setAttribute("aria-label","Faire réagir "+avatar.name);
-}
-syncFloatingAvatar();setInterval(syncFloatingAvatar,1200);
+/* The obsolete emoji floating-avatar polling loop was removed. The New Gen manager owns player-avatar rendering. */
 
 
 function syncV2GameCopy(){
@@ -851,8 +847,82 @@ function syncV2GameCopy(){
  if(lead)lead.textContent=values[0];if(boss)boss.textContent=values[1];if(timed)timed.textContent=values[2];
 }
 const originalApplyV2=window.applyOnboardingTranslations;
-window.applyOnboardingTranslations=function(){if(typeof originalApplyV2==="function")originalApplyV2();syncV2GameCopy();};
+window.applyOnboardingTranslations=function(){if(typeof originalApplyV2==="function")originalApplyV2();syncV2GameCopy();const changeButton=document.getElementById("kimatsu-change-avatar");if(changeButton)changeButton.textContent=avatarMigrationText().change;};
 syncV2GameCopy();
 
+
+
+/* Avatar New Gen phase 1: safe legacy migration and later avatar changes. */
+const AVATAR_NEW_GEN_VERSION="2026-12-new-gen-v1";
+const avatarMigrationCopy={
+ fr:{title:"Ton nouveau compagnon",lead:"Les personnages ont été renouvelés. Choisis ton nouveau compagnon New Gen. Ta progression et toutes tes données resteront intactes.",choose:"Choisir ce personnage",change:"Changer de personnage",close:"Annuler",unavailable:"Le catalogue des personnages est indisponible. Tes données n'ont pas été modifiées."},
+ en:{title:"Meet your new companion",lead:"The character collection has been renewed. Choose your New Gen companion. Your progress and all personal data will remain untouched.",choose:"Choose this character",change:"Change character",close:"Cancel",unavailable:"The character catalog is unavailable. Your data has not been changed."},
+ vi:{title:"Người bạn đồng hành mới",lead:"Bộ sưu tập nhân vật đã được làm mới. Hãy chọn nhân vật New Gen. Tiến độ và dữ liệu cá nhân của bạn sẽ được giữ nguyên.",choose:"Chọn nhân vật này",change:"Đổi nhân vật",close:"Hủy",unavailable:"Không thể tải danh mục nhân vật. Dữ liệu của bạn chưa bị thay đổi."},
+ "zh-CN":{title:"认识你的新伙伴",lead:"角色系列已更新。请选择一位 New Gen 伙伴。你的学习进度和所有个人数据都会完整保留。",choose:"选择此角色",change:"更换角色",close:"取消",unavailable:"角色目录暂时不可用。你的数据没有被修改。"},
+ "zh-TW":{title:"認識你的新夥伴",lead:"角色系列已更新。請選擇一位 New Gen 夥伴。你的學習進度和所有個人資料都會完整保留。",choose:"選擇此角色",change:"更換角色",close:"取消",unavailable:"角色目錄暫時無法使用。你的資料沒有被修改。"},
+ ko:{title:"새로운 학습 파트너",lead:"캐릭터 컬렉션이 새롭게 바뀌었습니다. New Gen 캐릭터를 선택하세요. 학습 진행 상황과 모든 개인 데이터는 그대로 보존됩니다.",choose:"이 캐릭터 선택",change:"캐릭터 변경",close:"취소",unavailable:"캐릭터 카탈로그를 사용할 수 없습니다. 데이터는 변경되지 않았습니다."},
+ es:{title:"Tu nuevo compañero",lead:"La colección de personajes se ha renovado. Elige tu compañero New Gen. Tu progreso y todos tus datos personales se conservarán.",choose:"Elegir este personaje",change:"Cambiar personaje",close:"Cancelar",unavailable:"El catálogo no está disponible. Tus datos no se han modificado."},
+ it:{title:"Il tuo nuovo compagno",lead:"La collezione di personaggi è stata rinnovata. Scegli il tuo compagno New Gen. I tuoi progressi e tutti i dati personali resteranno intatti.",choose:"Scegli questo personaggio",change:"Cambia personaggio",close:"Annulla",unavailable:"Il catalogo non è disponibile. I tuoi dati non sono stati modificati."},
+ ne:{title:"तपाईंको नयाँ साथी",lead:"पात्रहरूको संग्रह नयाँ बनाइएको छ। आफ्नो New Gen साथी छान्नुहोस्। तपाईंको प्रगति र सबै व्यक्तिगत डाटा सुरक्षित रहनेछ।",choose:"यो पात्र छान्नुहोस्",change:"पात्र बदल्नुहोस्",close:"रद्द गर्नुहोस्",unavailable:"पात्र सूची उपलब्ध छैन। तपाईंको डाटा परिवर्तन गरिएको छैन।"},
+ my:{title:"မိတ်ဖက်အသစ်",lead:"ဇာတ်ကောင်စုစည်းမှုကို အသစ်ပြင်ဆင်ထားသည်။ New Gen မိတ်ဖက်ကို ရွေးချယ်ပါ။ သင်၏တိုးတက်မှုနှင့် ကိုယ်ရေးဒေတာအားလုံး မပျောက်မပျက် ထိန်းသိမ်းထားမည်။",choose:"ဤဇာတ်ကောင်ကို ရွေးပါ",change:"ဇာတ်ကောင်ပြောင်းရန်",close:"မလုပ်တော့ပါ",unavailable:"ဇာတ်ကောင်စာရင်းကို မရနိုင်ပါ။ သင့်ဒေတာကို မပြောင်းလဲထားပါ။"},
+ be:{title:"Твой новы спадарожнік",lead:"Калекцыя персанажаў абноўлена. Выберы свайго спадарожніка New Gen. Твой прагрэс і ўсе асабістыя даныя застануцца некранутымі.",choose:"Выбраць гэтага персанажа",change:"Змяніць персанажа",close:"Адмена",unavailable:"Каталог персанажаў недаступны. Даныя не зменены."}
+};
+function avatarMigrationText(){return avatarMigrationCopy[state.lang]||avatarMigrationCopy.fr;}
+function openNewGenAvatarPicker(isMigration){
+ const copy=avatarMigrationText();
+ return (async()=>{
+  try{await window.NewGenAvatarRuntime.load();}catch(error){console.warn("[KIMATSU] New Gen avatar selection unavailable.",error);alert(copy.unavailable);return false;}
+  const entries=window.NewGenAvatarRuntime.getEntries()||[];
+  if(entries.length!==45){alert(copy.unavailable);return false;}
+  document.getElementById("kimatsu-avatar-picker")?.remove();
+  const dialog=document.createElement("dialog");dialog.id="kimatsu-avatar-picker";dialog.className="kimatsu-avatar-picker";
+  const style=document.createElement("style");style.textContent="#kimatsu-avatar-picker{width:min(920px,calc(100vw - 28px));max-height:min(88vh,900px);padding:clamp(18px,3vw,30px);border:1px solid rgba(130,170,220,.28);border-radius:22px;background:#101827;color:#eef4ff;box-shadow:0 24px 90px #0009}#kimatsu-avatar-picker::backdrop{background:#030712c9;backdrop-filter:blur(5px)}#kimatsu-avatar-picker h2{margin:0 0 8px;font-size:clamp(22px,3vw,30px)}#kimatsu-avatar-picker p{color:#aebbd0;line-height:1.55}#kimatsu-avatar-picker .kimatsu-avatar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;max-height:48vh;overflow:auto;padding:4px;margin:18px 0}#kimatsu-avatar-picker .kimatsu-avatar-option{min-width:0;border:1px solid #34445c;border-radius:14px;background:#172338;color:#edf4ff;padding:8px;cursor:pointer}#kimatsu-avatar-picker .kimatsu-avatar-option[aria-pressed=true]{border-color:#68b8ff;box-shadow:0 0 0 2px #68b8ff55;background:#203b58}#kimatsu-avatar-picker .new-gen-avatar-art{display:block;width:100%;height:112px}#kimatsu-avatar-picker .new-gen-avatar-canvas{width:100%;height:100%;object-fit:contain}#kimatsu-avatar-picker small{display:block;margin-top:5px;overflow-wrap:anywhere}#kimatsu-avatar-picker .kimatsu-avatar-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}#kimatsu-avatar-picker .kimatsu-avatar-actions button{border:1px solid #51627c;border-radius:10px;padding:10px 16px;background:#1a2a40;color:#fff;cursor:pointer}#kimatsu-avatar-picker .kimatsu-avatar-actions .primary{background:#1767a8;border-color:#3998df}@media(max-width:520px){#kimatsu-avatar-picker .kimatsu-avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#kimatsu-avatar-picker .new-gen-avatar-art{height:92px}}";
+  dialog.append(style);
+  const heading=document.createElement("h2");heading.textContent=copy.title;dialog.append(heading);
+  const lead=document.createElement("p");lead.textContent=copy.lead;dialog.append(lead);
+  const grid=document.createElement("div");grid.className="kimatsu-avatar-grid";grid.setAttribute("role","group");grid.setAttribute("aria-label",copy.title);dialog.append(grid);
+  let selected=Number(player.avatarId)>=100&&Number(player.avatarId)<=144?Number(player.avatarId):100;
+  entries.forEach(entry=>{
+   const label=String(entry.key||"").replace(/-expressions$/,"").replace(/-/g," ");
+   const button=document.createElement("button");button.type="button";button.className="kimatsu-avatar-option";button.setAttribute("aria-pressed",String(entry.id===selected));
+   const art=document.createElement("span");art.dataset.newGenAvatarId=String(entry.id);art.className="new-gen-avatar-art";
+   const name=document.createElement("small");name.textContent=label;
+   button.append(art,name);button.addEventListener("click",()=>{selected=entry.id;grid.querySelectorAll("button").forEach(item=>item.setAttribute("aria-pressed",String(Number(item.dataset.avatarId)===selected)));});
+   button.dataset.avatarId=String(entry.id);grid.append(button);
+  });
+  const actions=document.createElement("div");actions.className="kimatsu-avatar-actions";
+  const cancel=document.createElement("button");cancel.type="button";cancel.textContent=copy.close;
+  const confirm=document.createElement("button");confirm.type="button";confirm.className="primary";confirm.textContent=copy.choose;
+  actions.append(cancel,confirm);dialog.append(actions);document.body.append(dialog);
+  window.NewGenAvatarRuntime.hydrate(dialog);
+  if(isMigration){cancel.hidden=true;dialog.addEventListener("cancel",event=>event.preventDefault());}
+  cancel.addEventListener("click",()=>dialog.close());
+  confirm.addEventListener("click",()=>{
+   if(!Number.isInteger(selected)||selected<100||selected>144)return;
+   const previousId=player.avatarId,previousVersion=player.avatarCatalogVersion;
+   player.avatarId=selected;player.avatarCatalogVersion=window.NewGenAvatarRuntime.getVersion()||AVATAR_NEW_GEN_VERSION;
+   try{savePlayer();}catch(error){player.avatarId=previousId;player.avatarCatalogVersion=previousVersion;console.error("[KIMATSU] Avatar selection could not be saved.",error);alert(copy.unavailable);return;}
+   updateAvatar();renderDashboard();window.dispatchEvent(new CustomEvent("kimatsu:player-avatar-updated",{detail:{avatarId:selected,avatarCatalogVersion:player.avatarCatalogVersion}}));
+   Promise.resolve(window.collectiveSync?.setPlayerNickname?.(player.name,selected,player.avatarCatalogVersion)).catch(error=>console.warn("[KIMATSU] Avatar sync deferred.",error));
+   dialog.close();
+  });
+  dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+  dialog.showModal();return true;
+ })();
+}
+function mountAvatarChangeControl(){
+ const host=document.getElementById("profile-avatar");if(!host||document.getElementById("kimatsu-change-avatar"))return;
+ const button=document.createElement("button");button.id="kimatsu-change-avatar";button.type="button";button.className="secondary-btn";button.textContent=avatarMigrationText().change;
+ button.addEventListener("click",()=>openNewGenAvatarPicker(false));
+ host.insertAdjacentElement("afterend",button);
+}
+mountAvatarChangeControl();
+const avatarProfileObserver=new MutationObserver(mountAvatarChangeControl);
+avatarProfileObserver.observe(document.body,{childList:true,subtree:true});
+if(player.setupComplete&&(!Number.isInteger(Number(player.avatarId))||Number(player.avatarId)<100||Number(player.avatarId)>144)){
+ setTimeout(()=>openNewGenAvatarPicker(true),350);
+}else if(player.setupComplete&&player.avatarCatalogVersion!==AVATAR_NEW_GEN_VERSION){
+ player.avatarCatalogVersion=AVATAR_NEW_GEN_VERSION;savePlayer();
+}
 
 })();

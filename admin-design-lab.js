@@ -28,8 +28,7 @@ function profile(){
  let xp=Math.max(0,Number(p.xp)||0),level=1,needed=15;
  while(xp>=needed){xp-=needed;level++;needed=15+(level-1)*2;}
  const avatarId=Number.isInteger(Number(p.avatarId))?Number(p.avatarId):4;
- const avatar=(window.AVATAR_CATALOG||[]).find(x=>Number(x.id)===avatarId);
- return {name:p.name||"KENTA",title:p.title||"Débutant",level,within:xp,needed,avatar:avatar?.emoji||"🐼"};
+ return {name:p.name||"KENTA",title:p.title||"Débutant",level,within:xp,needed,avatarId};
 }
 function favorites(){try{return JSON.parse(localStorage.getItem(STORE)||"[]");}catch(e){return [];}}
 function saveFavorites(v){try{localStorage.setItem(STORE,JSON.stringify(v));}catch(e){}}
@@ -40,7 +39,7 @@ function actionsMarkup(layout){
 function cardMarkup(v,p){
  const percent=Math.round(p.within/p.needed*100);
  const identity='<div class="lab-identity"><small class="lab-kicker">PLAYER / 赤門会</small><strong class="lab-name">'+escapeHtml(p.name)+'</strong><span class="lab-title">'+escapeHtml(p.title)+'</span></div>';
- const avatar='<div class="lab-avatar" aria-hidden="true">'+escapeHtml(p.avatar)+'</div>';
+ const avatar='<div class="lab-avatar" aria-hidden="true">'+(p.avatarId>=100&&p.avatarId<=144?'<span class="new-gen-avatar-art" data-new-gen-avatar-id="'+p.avatarId+'"></span>':'<span>New Gen</span>')+'</div>';
  const level='<div class="lab-level"><b>'+p.level+'</b><small>'+tr("level","LEVEL")+'</small></div>';
  const xp='<div class="lab-xp"><div><span>'+tr("exp","EXP")+'</span><b>'+p.within+' / '+p.needed+' XP</b></div><i><em style="width:'+percent+'%"></em></i></div>';
  let body="";
@@ -62,6 +61,7 @@ function render(){
  const el=$("admin-player-card-experiments");if(!el)return;
  const p=profile(),saved=favorites();
  el.innerHTML=variants.map(v=>cardMarkup(v,p)).join("");
+ window.NewGenAvatarRuntime?.hydrate?.(el);
  el.querySelectorAll("[data-favorite]").forEach(btn=>{
   const id=btn.dataset.favorite,active=saved.includes(id);
   btn.classList.toggle("is-saved",active);btn.setAttribute("aria-pressed",String(active));btn.textContent=active?"★ "+tr("kept","Saved"):"☆ "+tr("keep","Save");
