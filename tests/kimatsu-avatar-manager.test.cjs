@@ -47,5 +47,5 @@ test("the manager script and companion stylesheet are loaded and precached with 
   assert.match(html, /kimatsu-avatar-manager\.css\?v=20261220-manager2/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.js/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.css/);
-  assert.match(worker, /akamonkai-study-pwa-v104/);
+  assert.match(worker, /akamonkai-study-pwa-v105/);
 });
