@@ -1462,6 +1462,7 @@ function startSession(mode="classic",customOrder=null,customSize=null){
   saveSession();
   renderQuestion();
   screen("quiz");
+  window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-started",{detail:{avatarId:Number(player.avatarId)}}));
 }
 function current(){return (window.ACTIVE_QUIZ_DATA||DATA).questions[state.order[state.index]];}
 function isVocabularyQuestion(question){return !!question&&(question._sourceSubject==="vocabulary"||question._sourceSubject==="theme-betsu-vocab"||(/^w[1-3]d[1-6]_/.test(question.id||"")&&Number.isInteger(question.week)));}
