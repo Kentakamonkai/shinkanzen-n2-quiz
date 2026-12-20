@@ -77,10 +77,15 @@
   };
   const supported = ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"];
   let previous = Object.create(null);
-  function getRandom(expression, locale) {
+  function getLines(expression, locale) {
     const lang = supported.includes(locale) ? locale : "fr";
     const lines = (translations[lang] && translations[lang][expression]) || translations.fr[expression];
-    if (!Array.isArray(lines) || !lines.length) return "";
+    return Array.isArray(lines) ? lines.slice() : [];
+  }
+  function getRandom(expression, locale) {
+    const lang = supported.includes(locale) ? locale : "fr";
+    const lines = getLines(expression, lang);
+    if (!lines.length) return "";
     const key = lang + ":" + expression;
     let index = Math.floor(Math.random() * lines.length);
     if (lines.length > 1 && index === previous[key]) index = (index + 1) % lines.length;
@@ -89,8 +94,12 @@
   }
   window.KIMATSUAvatarDialogueLibrary = Object.freeze({
     getRandom,
-    supportedLocales: supported.slice(),
+    getLines,
+    supportedLocales: Object.freeze(supported.slice()),
+    supportedExpressions: Object.freeze(Object.keys(source)),
     sourceLocale: "ja",
+    // Exposed read-only so automated QA can compare every translation against its Japanese source.
+    sourceLines: Object.freeze(Object.fromEntries(Object.entries(source).map(([key, lines]) => [key, Object.freeze(lines.slice())]))),
     counts: Object.freeze(Object.fromEntries(Object.entries(source).map(([key, lines]) => [key, lines.length])))
   });
 })();
