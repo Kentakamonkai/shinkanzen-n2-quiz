@@ -46,3 +46,8 @@ test("the shared tracker maps consecutive answers and completion to approved rea
   "kimatsu:avatar-reaction","kimatsu:avatar-session-completed"
  ]);
 });
+
+test("Kanji self-ratings emit avatar reactions for writing-mode questions",()=>{
+ const kanji=engines[3];
+ assert.match(kanji,/if\(writingMode\)\{const wasCorrect=v!=="again";recordSessionAnswer\(current,wasCorrect,v==="again"\?tr\(\)\.again:""\);avatarTracker\?\.answer\(wasCorrect,wasCorrect\?"correct":"incorrect"\);\}/);
+});
