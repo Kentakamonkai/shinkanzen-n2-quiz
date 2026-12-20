@@ -27,5 +27,5 @@ Faire de l’avatar New Gen le seul compagnon pédagogique global de l’applica
 
 ## Validation
 - Tests unitaires : gestionnaire global, absence des anciens systèmes panda/suggestions, six expressions, non-interaction, zones sûres et cache PWA.
-- Test navigateur : présence sur le tableau de bord, les Tests et les paramètres ; contrôle des six expressions.
+- Test navigateur : présence sur le tableau de bord, les Tests, les paramètres, le quiz et l’écran de pause ; contrôle des six expressions.
 - Le Quality Gate et l'audit navigateur complet doivent être verts avant fusion.
