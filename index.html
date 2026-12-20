@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#23302d">
 <meta name="description" content="赤門会の学習者向け日本語総合試験対策サイト。中級1・中級2の学習をサポートします。">
-<meta name="app-version" content="20261220-new-gen-avatar-reactions1">
+<meta name="app-version" content="20261220-avatar-phase2-replacement2">
 <script src="./error-monitor.js?v=20261204-phase4-telemetry1"></script>
 <title>赤門会 総合試験対策</title>
 <!-- Google Analytics 4 -->
@@ -22,9 +22,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261220-new-gen-avatar-reactions1">
+<link rel="stylesheet" href="styles.css?v=20261220-avatar-phase2-replacement2">
 <link rel="stylesheet" href="avatar-reactions.css?v=20261220-reactions1">
-<link rel="stylesheet" href="kimatsu-avatar-manager.css?v=20261220-manager1">
+<link rel="stylesheet" href="kimatsu-avatar-manager.css?v=20261220-manager2">
 <link rel="stylesheet" href="progress-dashboard.css?v=20261216-stats-language-icons1">
 <link rel="stylesheet" href="course-structure.css?v=20261214-school-wide-exams1">
 <link rel="stylesheet" href="exam-calendar.css?v=20261212-agenda-fixed1">
@@ -53,7 +53,6 @@
 
 <section id="screen-onboarding-language" class="screen onboarding-screen">
   <div class="welcome-stage">
-    <div class="welcome-panda-wrap"><img src="assets/panda-chibi.svg" class="welcome-panda" alt="パンダ"></div>
     <div class="welcome-message"><p>こんにちは！</p><h1>ようこそ！</h1><span>まず、使う言語を選んでください。</span></div>
     <button id="language-open" class="language-launch-btn" type="button">言語 <span>＋</span></button>
     <div id="onboarding-language-grid" class="language-grid hidden" aria-label="言語を選ぶ"></div>
@@ -120,7 +119,6 @@
       <p class="hero-lede" data-i18n="homeLede">学んで、試して、少しずつ前へ。</p>
       <div class="hero-meta"><span data-i18n="metaGrammar">文法の復習</span><span>·</span><span data-i18n="metaLanguages">11言語の解説</span><span>·</span><span data-i18n="metaHistory">学習の記録</span></div>
     </div>
-    <div class="home-panda-wrap"><img id="home-panda-image" class="home-panda" src="assets/panda-chibi.svg" alt="学習者を迎えるピクセルアートのパンダ"><div id="home-panda-message" class="home-panda-bubble">一緒に頑張ろう！</div><small class="home-panda-caption" data-i18n="homePandaCaption">いっしょに頑張ろう！</small></div>
   </div>
 
   <section class="language-panel">
@@ -175,7 +173,7 @@
 <section class="random-all-portal" aria-labelledby="random-all-title">
     <div class="random-all-spark random-all-spark-one" aria-hidden="true">✦</div>
     <div class="random-all-spark random-all-spark-two" aria-hidden="true">✧</div>
-    <div class="random-all-art" aria-hidden="true"><span class="random-all-orbit"></span><img src="assets/panda-chibi-happy.svg" alt=""><span class="random-all-sticker">?</span></div>
+    <div class="random-all-art" aria-hidden="true"><span class="random-all-orbit"></span><span class="random-all-sticker">?</span></div>
     <div class="random-all-copy">
       <p id="random-all-kicker" class="random-all-kicker">LUCKY MIX · ぜんぶランダム</p>
       <h2 id="random-all-title" class="random-all-title">Le grand mélange</h2>
@@ -649,10 +647,6 @@
   <section id="boss-player-hud" class="boss-player-hud hidden" aria-live="polite"><span id="boss-player-label" class="boss-player-label">TES CŒURS</span><span id="boss-hearts" aria-label="Tes cœurs restants">♥♥♥</span><span id="boss-player-caption" class="boss-player-caption">Protège tes 3 vies pour gagner le combat</span></section>
 <section id="boss-hud" class="boss-hud hidden" aria-live="polite"><div class="boss-hud-top"><strong id="boss-name">♛ PROFESSEUR MALEFIQUE</strong><span id="boss-phase">PHASE 1 · Sans limite</span></div><div class="boss-hp-track" role="progressbar" aria-label="Boss HP" aria-valuemin="0" aria-valuemax="70" aria-valuenow="70"><div class="boss-hp-fill"></div></div><div class="boss-hud-bottom"><span id="boss-hp-text">70 / 70 PV</span><strong id="boss-timer" class="hidden">30 s</strong></div></section>
 
-  <div id="mascot-stage" class="mascot-stage" data-mood="neutral" aria-live="polite">
-    <img id="panda-image" class="mascot-image" src="assets/panda-chibi.svg" alt="ピクセルアートのパンダ">
-    <div id="mascot-bubble" class="mascot-bubble">Prêt pour la prochaine question ?</div>
-  </div>
   <div class="quiz-layout">
     <article class="question-card">
       <div class="question-meta"><strong id="survival-life-notice" class="hidden" style="color:#ffcf70;background:rgba(255,177,65,.13);border:1px solid rgba(255,177,65,.4);border-radius:999px;padding:5px 9px;font-size:11px;letter-spacing:.04em">⚠ UNE SEULE VIE · 1 ERREUR = FIN</strong><div class="question-meta-actions"><button class="question-list-add-btn" type="button" aria-label="Ajouter la question à une liste" data-question-list-add="main">＋ Ajouter à une liste</button><button id="report-question-btn" class="question-report-btn" type="button" title="Signaler un problème" aria-label="Signaler un problème">⚑ Signaler un problème</button></div></div>
@@ -692,7 +686,6 @@
 
 <section id="screen-pause" class="screen pause-screen">
   <div class="pause-card">
-    <div class="pause-art"><img id="pause-panda-image" src="assets/panda-chibi.svg" alt="ピクセルアートのパンダ"></div>
     <div class="pause-copy">
       <p class="eyebrow" data-i18n="pausedEyebrow">PROGRESSION SAUVEGARDÉE</p>
       <h1 data-i18n="paused">Petite pause ?</h1>
@@ -804,9 +797,9 @@
 <script src="random-all-results.js?v=20261206-random-02-report1"></script>
 <script src="scripts/progress-chart-utils.js?v=20261212-random-restart-reading1"></script>
 <script src="avatar-new-gen-runtime.js?v=20261220-new-gen-avatar-reactions1"></script>
-<script src="app.js?v=20261220-new-gen-avatar-reactions1"></script>
+<script src="app.js?v=20261220-avatar-phase2-replacement2"></script>
 <script src="avatar-reactions.js?v=20261220-reactions2"></script>
-<script src="kimatsu-avatar-manager.js?v=20261220-manager1"></script>
+<script src="kimatsu-avatar-manager.js?v=20261220-manager3"></script>
 <script src="scripts/progress-dashboard-utils.js?v=20261217-radar-empty-subjects1"></script>
 <script src="progress-dashboard.js?v=20261217-radar-empty-subjects1"></script>
 <script src="n3.js?v=20261220-avatar-reactions1"></script>
@@ -836,7 +829,6 @@
 <script src="admin-homepage-lab.js?v=20261219-real-dashboard-preview2"></script>
 <script src="admin-onboarding-lab.js?v=20261215-onboarding-design-lab1"></script>
 <script src="pwa.js?v=20261205-secondary-i18n1"></script>
-<script src="study-companion.js?v=20261214-settings-logo-companion1"></script>
 <script src="live-localization.js?v=20261202-live-localization2"></script>
 <script src="update-manager.js?v=20261217-settings-update-i18n1"></script>
 <script src="question-lists.js?v=20261217-favorites-v1"></script>

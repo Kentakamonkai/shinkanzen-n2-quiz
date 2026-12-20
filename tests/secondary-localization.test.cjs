@@ -49,11 +49,9 @@ function assertLocaleKeys(dictionary, label) {
 }
 
 const pwaSource = read("pwa.js");
-const companionSource = read("study-companion.js");
 const musicSource = read("music-challenges.js");
 const pwaCopy = extractObject(pwaSource, "const copy =");
 const noticeCopy = extractObject(pwaSource, "const noticeCopy =");
-const companionCopy = extractObject(companionSource, "const copy =");
 const musicCopy = extractObject(musicSource, "const COPY =");
 const songs = extractObject(musicSource, "const SONGS =");
 
@@ -66,20 +64,6 @@ test("PWA install instructions cover all 11 locales with complete matching keys"
     }
     assert.equal(typeof noticeCopy[locale].kicker, "string", locale + " / kicker");
     assert.equal(typeof noticeCopy[locale].close, "string", locale + " / close");
-  }
-});
-
-test("study companion copy covers all 11 locales and keeps all three offers aligned", () => {
-  assertLocaleKeys(companionCopy, "Study companion");
-  for (const locale of locales) {
-    for (const key of ["bubble", "title", "desc"]) {
-      assert.equal(companionCopy[locale][key].length, 3, locale + " / " + key + " must contain three offers");
-      assert.ok(companionCopy[locale][key].every((value) => typeof value === "string" && value.trim()), locale + " / " + key + " values");
-    }
-    for (const key of ["accept", "decline", "close", "hint", "avatarLabel"]) {
-      assert.equal(typeof companionCopy[locale][key], "string", locale + " / " + key);
-      assert.ok(companionCopy[locale][key].trim(), locale + " / " + key + " must not be empty");
-    }
   }
 });
 
@@ -97,16 +81,13 @@ test("music challenge prompts and feedback cover all 11 locales", () => {
   }
 });
 
-test("PWA and study companion accessibility labels are localized, not hardcoded in English", () => {
+test("PWA accessibility labels are localized, not hardcoded in English", () => {
   assert.match(pwaSource, /pwa-notice-kicker"\)\.textContent\s*=\s*c\.kicker/);
   assert.match(pwaSource, /setAttribute\("aria-label",\s*c\.close\)/);
   assert.match(pwaSource, /close\.textContent\s*=\s*noticeText\(\)\.close/);
   assert.doesNotMatch(pwaSource, /aria-label="Dismiss"|aria-label="Close"|>QUICK ACCESS</);
 
-  assert.match(companionSource, /avatarLabel/);
-  assert.match(companionSource, /setAttribute\("aria-label",\s*t\.avatarLabel\)/);
-  assert.match(companionSource, /setAttribute\("aria-label",\s*t\.close\)/);
-  assert.doesNotMatch(companionSource, /aria-label="Open study suggestion"|aria-label="Close"/);
+
 });
 
 test("music challenge feedback is announced to assistive technology", () => {
@@ -119,5 +100,4 @@ test("secondary localization assets have refreshed cache versions", () => {
   for (const file of ["pwa.js", "music-challenges.js"]) {
     assert.ok(html.includes(file + "?v=20261205-secondary-i18n1"), file + " cache version");
   }
-  assert.ok(html.includes("study-companion.js?v=20261214-settings-logo-companion1"), "study-companion.js cache version");
 });

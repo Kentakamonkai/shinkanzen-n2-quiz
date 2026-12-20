@@ -4,6 +4,7 @@
   const PROFILE_KEY = "n2-player-profile-v1";
   const MIN_AVATAR_ID = 100;
   const MAX_AVATAR_ID = 144;
+  const EXPRESSIONS = new Set(["neutral", "happy", "surprised", "sad", "angry", "cheering"]);
   let host = null;
   let avatarId = null;
   let expression = "neutral";
@@ -19,10 +20,6 @@
     }
   }
 
-  function dashboardIsActive() {
-    return Boolean(document.getElementById("screen-dashboard")?.classList.contains("active"));
-  }
-
   function ensureHost() {
     if (host?.isConnected) return host;
     host = document.createElement("div");
@@ -36,8 +33,7 @@
 
   function render() {
     const nextId = readAvatarId();
-    const visible = dashboardIsActive() && nextId !== null && runtimeReady;
-    if (!visible) {
+    if (nextId === null || !runtimeReady || !window.NewGenAvatarRuntime) {
       if (host) host.hidden = true;
       if (avatarId !== nextId) expression = "neutral";
       avatarId = nextId;
@@ -45,16 +41,15 @@
     }
 
     const target = ensureHost();
-    target.hidden = false;
     if (avatarId !== nextId) expression = "neutral";
     avatarId = nextId;
+    target.hidden = false;
     target.dataset.expression = expression;
     window.NewGenAvatarRuntime.renderInto(target, avatarId, { eager: true, expression });
   }
 
   function setExpression(nextExpression, eventAvatarId) {
-    const allowed = new Set(["neutral", "happy", "surprised", "sad", "angry", "cheering"]);
-    if (!allowed.has(nextExpression)) return;
+    if (!EXPRESSIONS.has(nextExpression)) return;
     const requestedId = Number(eventAvatarId);
     if (Number.isInteger(requestedId) && requestedId >= MIN_AVATAR_ID && requestedId <= MAX_AVATAR_ID) {
       avatarId = requestedId;
@@ -65,16 +60,12 @@
     render();
   }
 
-  function observeDashboard() {
-    const dashboard = document.getElementById("screen-dashboard");
-    const avatar = document.getElementById("dashboard-avatar");
-    if (dashboard) {
-      new MutationObserver(render).observe(dashboard, { attributes: true, attributeFilter: ["class"] });
-    }
-    if (avatar) {
-      new MutationObserver(() => requestAnimationFrame(render)).observe(avatar, { childList: true, subtree: true });
-    }
+  function initialize() {
     render();
+    const dashboardAvatar = document.getElementById("dashboard-avatar");
+    if (dashboardAvatar) {
+      new MutationObserver(() => requestAnimationFrame(render)).observe(dashboardAvatar, { childList: true, subtree: true });
+    }
   }
 
   window.addEventListener("new-gen-avatar-catalog-ready", () => {
@@ -82,6 +73,10 @@
     render();
   });
   window.addEventListener("kimatsu:player-avatar-updated", render);
+  window.addEventListener("kimatsu:avatar-session-started", event => {
+    const detail = event.detail || {};
+    setExpression("neutral", detail.avatarId);
+  });
   window.addEventListener("kimatsu:avatar-reaction", event => {
     const detail = event.detail || {};
     setExpression(detail.expression || "neutral", detail.avatarId);
@@ -98,9 +93,9 @@
   };
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", observeDashboard, { once: true });
+    document.addEventListener("DOMContentLoaded", initialize, { once: true });
   } else {
-    observeDashboard();
+    initialize();
   }
   if (window.NewGenAvatarRuntime?.getEntries?.().length === 45) {
     runtimeReady = true;
