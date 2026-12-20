@@ -75,7 +75,7 @@
  function saveStudySession(completed){
   if(!sessionStartedAt||!sessionId)return;
   const questions=sessionItems.map(x=>({id:key(x)}));
-  const record={id:sessionId,startedAt:sessionStartedAt,updatedAt:new Date().toISOString(),completedAt:completed?new Date().toISOString():null,completed:!!completed,reviewed:sessionReviewedKeys.size,total:sessionTotal,type:sessionType,questions,answers:{...sessionAnswers},reviewedKeys:Array.from(sessionReviewedKeys),seenKeys:Array.from(seenKeys),currentId:current?key(current):null,currentAnswered:!!answered,currentIsReview:!!currentIsReview,deckIds:deck.map(key),delayedIds:delayed.map(key),againQueue:againQueue.map(entry=>({id:key(entry.item),wait:entry.wait})),seen,errors:sessionMistakes.map(item=>({questionIndex:item.questionIndex,wrong:item.wrong})),attempts:Object.keys(sessionAnswers).length};
+  const record={id:sessionId,startedAt:sessionStartedAt,updatedAt:new Date().toISOString(),completedAt:completed?new Date().toISOString():null,completed:!!completed,reviewed:sessionReviewedKeys.size,total:sessionTotal,type:sessionType,questions,answers:{...sessionAnswers},reviewedKeys:Array.from(sessionReviewedKeys),seenKeys:Array.from(seenKeys),currentId:current?key(current):null,currentAnswered:!!answered,currentIsReview:!!currentIsReview,deckIds:deck.map(key),delayedIds:delayed.map(key),againQueue:againQueue.map(entry=>({id:key(entry.item),wait:entry.wait})),avatarWrongStreak:avatarTracker?.getWrongStreak?.()||0,seen,errors:sessionMistakes.map(item=>({questionIndex:item.questionIndex,wrong:item.wrong})),attempts:Object.keys(sessionAnswers).length};
   try{const history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");const index=history.findIndex(item=>item.id===sessionId);if(index>=0)history[index]=record;else history.unshift(record);localStorage.setItem("kanji-study-sessions-v1",JSON.stringify(history));}catch(e){}
   window.dispatchEvent(new CustomEvent("kanji-study-session-saved",{detail:record}));
  }
@@ -153,14 +153,14 @@
  }
  function normalizeReading(value){return String(value||"").normalize("NFKC").replace(/\s/g,"").replace(/[ァ-ン]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60))}
  function check(){const v=normalizeReading($("kanji-reading-input").value);if(!v)return;if(v===normalizeReading(current.reading)){reveal(true);return}const r=record(current);r.mistakes=(Number(r.mistakes)||0)+1;r.stage="again";put(current,r);if(!againQueue.some(entry=>key(entry.item)===key(current)))againQueue.push({item:current,wait:Math.max(2,10-r.mistakes*2)});reveal(false,true);home()}
- function rate(v){const r=record(current),writingMode=!exampleContainsWord(current);if(writingMode){const wasCorrect=v!=="again";recordSessionAnswer(current,wasCorrect,v==="again"?tr().again:"");avatarTracker?.answer(wasCorrect,wasCorrect?"correct":"incorrect");}if(v==="again"){r.mistakes=(Number(r.mistakes)||0)+1;r.stage="again";againQueue.push({item:current,wait:Math.max(2,10-r.mistakes*2)})}else if(v==="hard"){r.stage="hard";delayed.push(current)}else{r.easyCount=(r.easyCount||0)+1;if(r.easyCount>=2)r.stage="mastered";else{r.stage="easy1";delayed.push(current)}}put(current,r);$("kanji-rating-area").classList.add("hidden");next()}
+ function rate(v){const r=record(current),writingMode=!exampleContainsWord(current);if(writingMode){const wasCorrect=v!=="again";recordSessionAnswer(current,wasCorrect,v==="again"?tr().again:"");}if(v==="again"){r.mistakes=(Number(r.mistakes)||0)+1;r.stage="again";againQueue.push({item:current,wait:Math.max(2,10-r.mistakes*2)})}else if(v==="hard"){r.stage="hard";delayed.push(current)}else{r.easyCount=(r.easyCount||0)+1;if(r.easyCount>=2)r.stage="mastered";else{r.stage="easy1";delayed.push(current)}}put(current,r);$("kanji-rating-area").classList.add("hidden");next()}
  function mastered(){
   const list=rows().filter(x=>record(x).stage==="mastered");$("kanji-mastered-list").innerHTML=list.length?list.map(x=>'<div class="kanji-mastered-row"><div><strong>'+x.word+'</strong><small> · '+x.kanji+' · '+(x.example||"")+'</small></div><button data-reset="'+key(x)+'">'+tr().reset+'</button></div>').join(""):"<p>"+tr().empty+"</p>";
   $("kanji-mastered-list").querySelectorAll("[data-reset]").forEach(b=>b.onclick=()=>{const x=list.find(y=>key(y)===b.dataset.reset);put(x,{mistakes:0,stage:"new",easyCount:0});mastered();home()});
  }
  function resumeSession(id){
   let history=[];try{history=JSON.parse(localStorage.getItem("kanji-study-sessions-v1")||"[]");}catch(error){}
-  const record=history.find(item=>item.id===id);if(!record||!Array.isArray(record.questions))return false;avatarTracker?.reset();
+  const record=history.find(item=>item.id===id);if(!record||!Array.isArray(record.questions))return false;avatarTracker?.reset(Number(record.avatarWrongStreak)||0);
   const byId=new Map(rows().map(item=>[key(item),item]));
   const items=record.questions.map(q=>byId.get(q.id)).filter(Boolean);
   if(!items.length)return false;
