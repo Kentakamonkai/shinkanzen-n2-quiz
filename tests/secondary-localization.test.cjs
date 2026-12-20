@@ -81,7 +81,7 @@ test("music challenge prompts and feedback cover all 11 locales", () => {
   }
 });
 
-test("PWA and study companion accessibility labels are localized, not hardcoded in English", () => {
+test("PWA accessibility labels are localized, not hardcoded in English", () => {
   assert.match(pwaSource, /pwa-notice-kicker"\)\.textContent\s*=\s*c\.kicker/);
   assert.match(pwaSource, /setAttribute\("aria-label",\s*c\.close\)/);
   assert.match(pwaSource, /close\.textContent\s*=\s*noticeText\(\)\.close/);
