@@ -83,3 +83,31 @@ test("New Gen companion stays hidden when there is no valid player avatar", asyn
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#kimatsu-avatar-companion")).toBeHidden();
 });
+
+test("session completion has priority over late answer events until the next session starts", async ({ page }) => {
+  const companion = await openProfile(page);
+  await page.evaluate(() => {
+    window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-completed", {
+      detail: { avatarId: 100, message: "頑張って" }
+    }));
+    window.dispatchEvent(new CustomEvent("kimatsu:avatar-reaction", {
+      detail: { avatarId: 100, expression: "sad", wrongStreak: 1, kind: "late-answer" }
+    }));
+  });
+  await expect(companion).toHaveAttribute("data-expression", "cheering");
+
+  await page.evaluate(() => {
+    window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-started", {
+      detail: { avatarId: 100, wrongStreak: 0 }
+    }));
+    window.dispatchEvent(new CustomEvent("kimatsu:avatar-reaction", {
+      detail: { avatarId: 100, expression: "angry", wrongStreak: 2, kind: "invalid-threshold" }
+    }));
+  });
+  await expect(companion).toHaveAttribute("data-expression", "neutral");
+
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("kimatsu:avatar-reaction", {
+    detail: { avatarId: 100, expression: "angry", wrongStreak: 3, kind: "three-errors" }
+  })));
+  await expect(companion).toHaveAttribute("data-expression", "angry");
+});
