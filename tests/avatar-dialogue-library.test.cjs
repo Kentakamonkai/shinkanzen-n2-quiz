@@ -6,19 +6,40 @@ const path = require("node:path");
 const vm = require("node:vm");
 const source = fs.readFileSync(path.join(__dirname, "..", "avatar-dialogue-library.js"), "utf8");
 
-test("dialogue library exposes all eleven supported locales and four reaction categories", () => {
+function loadLibrary() {
   const window = {};
   vm.runInNewContext(source, { window, Math });
-  const library = window.KIMATSUAvatarDialogueLibrary;
+  return window.KIMATSUAvatarDialogueLibrary;
+}
+
+test("dialogue library exposes the Japanese source and all supported reaction categories", () => {
+  const library = loadLibrary();
   assert.equal(library.sourceLocale, "ja");
   assert.deepEqual(Array.from(library.supportedLocales), ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"]);
+  assert.deepEqual(Array.from(library.supportedExpressions), ["happy", "sad", "angry", "cheering"]);
+  for (const expression of library.supportedExpressions) {
+    assert.equal(library.sourceLines[expression].length, 3, "Japanese source: " + expression);
+    assert.ok(Object.isFrozen(library.sourceLines[expression]), "source lines must be immutable");
+  }
+});
+
+test("every locale has exactly three distinct, non-empty lines for every Japanese source category", () => {
+  const library = loadLibrary();
   for (const locale of library.supportedLocales) {
-    for (const expression of ["happy", "sad", "angry", "cheering"]) {
-      const line = library.getRandom(expression, locale);
-      assert.equal(typeof line, "string");
-      assert.ok(line.length > 0, locale + " / " + expression);
+    for (const expression of library.supportedExpressions) {
+      const lines = library.getLines(expression, locale);
+      assert.equal(lines.length, library.sourceLines[expression].length, locale + " / " + expression + " line count");
+      assert.ok(lines.every(line => typeof line === "string" && line.trim().length > 0), locale + " / " + expression + " contains an empty line");
+      assert.equal(new Set(lines).size, lines.length, locale + " / " + expression + " contains duplicate variants");
     }
   }
+});
+
+test("locale fallback uses French and unknown expressions safely return no dialogue", () => {
+  const library = loadLibrary();
+  assert.deepEqual(Array.from(library.getLines("happy", "unsupported-locale")), Array.from(library.getLines("happy", "fr")));
+  assert.deepEqual(Array.from(library.getLines("unknown-expression", "fr")), []);
+  assert.equal(library.getRandom("unknown-expression", "fr"), "");
 });
 
 test("dialogue selection avoids repeating the same line twice in a row when alternatives exist", () => {
@@ -35,7 +56,7 @@ test("dialogue selection avoids repeating the same line twice in a row when alte
 test("the global companion displays localized dialogue for reactions and celebration", () => {
   const manager = fs.readFileSync(path.join(__dirname, "..", "kimatsu-avatar-manager.js"), "utf8");
   assert.match(manager, /KIMATSUAvatarDialogueLibrary/);
-  assert.match(manager, /showDialogue\(nextExpression\)/);
-  assert.match(manager, /showDialogue\("cheering", detail\.message\)/);
+  assert.match(manager, /showDialogue\\(nextExpression\\)/);
+  assert.match(manager, /showDialogue\\("cheering", detail\\.message\\)/);
   assert.match(manager, /aria-live", "polite"/);
 });
