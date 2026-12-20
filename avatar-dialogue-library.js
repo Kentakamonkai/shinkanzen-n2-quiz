@@ -79,13 +79,13 @@
   let previous = Object.create(null);
   function getLines(expression, locale) {
     const lang = supported.includes(locale) ? locale : "fr";
-    const lines = getLines(expression, lang);
+    const lines = (translations[lang] && translations[lang][expression]) || translations.fr[expression];
     return Array.isArray(lines) ? lines.slice() : [];
   }
   function getRandom(expression, locale) {
     const lang = supported.includes(locale) ? locale : "fr";
-    const lines = (translations[lang] && translations[lang][expression]) || translations.fr[expression];
-    if (!Array.isArray(lines) || !lines.length) return "";
+    const lines = getLines(expression, lang);
+    if (!lines.length) return "";
     const key = lang + ":" + expression;
     let index = Math.floor(Math.random() * lines.length);
     if (lines.length > 1 && index === previous[key]) index = (index + 1) % lines.length;
