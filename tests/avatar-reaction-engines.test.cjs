@@ -12,6 +12,10 @@ test("all four study engines emit the approved avatar answer and completion even
  const [n2,n3,theme,kanji]=engines;
  assert.ok(n2.includes("kimatsu:avatar-reaction"));
  assert.ok(n2.includes("kimatsu:avatar-session-completed"));
+ assert.ok(n2.includes("subject:state.subjectId||\"\""));
+ assert.ok(n3.includes('createTracker?.({subject:"文法N3"})'));
+ assert.ok(theme.includes('setContext?.({subject:"テーマ別"})'));
+ assert.ok(kanji.includes('createTracker?.({subject:"漢字"})'));
  for(const source of [n3,theme,kanji]){
   assert.ok(source.includes("KIMATSUAvatarReactions?.createTracker"));
   assert.ok(source.includes("avatarTracker?.answer"));
@@ -27,7 +31,7 @@ test("the shared tracker maps consecutive answers and completion to approved rea
  const localStorage={getItem(key){return key==="n2-player-profile-v1"?JSON.stringify({avatarId:123}):null;}};
  class CustomEvent{constructor(type,options){this.type=type;this.detail=options?.detail||{};}}
  vm.runInNewContext(reactions,{window,document,localStorage,CustomEvent,console,Math});
- const tracker=window.KIMATSUAvatarReactions.createTracker();
+ const tracker=window.KIMATSUAvatarReactions.createTracker({subject:"文法N3"});
  assert.equal(tracker.answer(false).expression,"sad");
  assert.equal(tracker.answer(false).expression,"sad");
  const third=tracker.answer(false);
