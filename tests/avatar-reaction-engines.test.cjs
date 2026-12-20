@@ -47,7 +47,7 @@ test("the shared tracker maps consecutive answers and completion to approved rea
  assert.equal(completed.message,"頑張って");
  assert.deepEqual(events.map(event=>event.type),[
   "kimatsu:avatar-reaction","kimatsu:avatar-reaction","kimatsu:avatar-reaction",
-  "kimatsu:avatar-reaction","kimatsu:avatar-session-completed"
+  "kimatsu:avatar-reaction","kimatsu:avatar-reaction","kimatsu:avatar-session-completed"
  ]);
 });
 
