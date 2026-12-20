@@ -1,12 +1,13 @@
 const { test, expect } = require("@playwright/test");
 
-test("New Gen companion appears on the real dashboard and follows avatar reactions", async ({ page }) => {
+async function openProfile(page) {
   await page.addInitScript(() => {
     localStorage.setItem("shinkanzenN2Language", "fr");
     localStorage.setItem("n2-experience-mode-v1", "personalized");
     localStorage.setItem("n2-player-profile-v1", JSON.stringify({
       name: "Avatar Manager QA",
       avatarId: 100,
+      avatarCatalogVersion: "2026-12-new-gen-v1",
       xp: 0,
       xpByDay: {},
       completed: [],
@@ -20,7 +21,11 @@ test("New Gen companion appears on the real dashboard and follows avatar reactio
   const companion = page.locator("#kimatsu-avatar-companion");
   await expect(companion).toBeVisible({ timeout: 15000 });
   await expect.poll(() => companion.locator("canvas").getAttribute("data-new-gen-avatar-ready")).toBe("true");
+  return companion;
+}
 
+test("New Gen companion appears on the dashboard and follows all six approved expressions", async ({ page }) => {
+  const companion = await openProfile(page);
   for (const expression of ["neutral", "happy", "surprised", "sad", "angry", "cheering"]) {
     await page.evaluate(expression => {
       window.dispatchEvent(new CustomEvent("kimatsu:avatar-reaction", {
@@ -32,16 +37,26 @@ test("New Gen companion appears on the real dashboard and follows avatar reactio
   }
 });
 
-test("New Gen companion stays hidden for legacy avatars and outside the dashboard", async ({ page }) => {
+test("New Gen companion remains visible on Tests and Settings screens", async ({ page }) => {
+  const companion = await openProfile(page);
+  await page.locator("#dashboard-tests-btn").click();
+  await expect(page.locator("#screen-tests")).toHaveClass(/active/);
+  await expect(companion).toBeVisible();
+
+  await page.locator("#settings-open").click();
+  await expect(page.locator("#screen-settings")).toHaveClass(/active/);
+  await expect(companion).toBeVisible();
+});
+
+test("New Gen companion stays hidden when there is no valid player avatar", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("shinkanzenN2Language", "fr");
     localStorage.setItem("n2-experience-mode-v1", "personalized");
     localStorage.setItem("n2-player-profile-v1", JSON.stringify({
-      name: "Legacy Avatar QA", avatarId: 4, xp: 0, xpByDay: {},
-      completed: [], earned: [], title: "Débutant", setupComplete: true
+      name: "No Avatar QA", avatarId: null, xp: 0, xpByDay: {},
+      completed: [], earned: [], title: "Débutant", setupComplete: false
     }));
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
   await expect(page.locator("#kimatsu-avatar-companion")).toBeHidden();
 });
