@@ -27,5 +27,5 @@ test("recommendation copy covers all 11 interface languages and positive avatar 
  assert.match(script,/happy/);assert.match(script,/cheering/);
  const cacheName=worker.match(/const CACHE_NAME = ["\'](akamonkai-study-pwa-[^"\']+)["\']/)?.[1];
  assert.ok(cacheName,"service worker must declare a versioned PWA cache");
- assert.match(cacheName,/^akamonkai-study-pwa-v\\d+$/);assert.match(worker,/avatar-suggestions\\.js/);
+ assert.match(cacheName,/^akamonkai-study-pwa-v\d+$/);assert.match(worker,/avatar-suggestions\.js/);
 });
