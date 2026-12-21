@@ -1569,7 +1569,7 @@ test("all 45 New Gen neutral portraits render from their individual crop bounds"
       window.NewGenAvatarRuntime.setExpression(host, "neutral");
     }
   });
-  await expect.poll(() => page.locator("#avatar-catalog canvas[data-new-gen-avatar-ready]").count()).toBe(45);
+  await expect.poll(() => page.locator("#avatar-catalog canvas[data-new-gen-avatar-ready]").count()).toBe(58);
 
   const audit = await page.evaluate(() => window.NewGenAvatarRuntime.getEntries().map(entry => {
     const host = document.querySelector('#avatar-catalog [data-new-gen-avatar-id="' + entry.id + '"]');
