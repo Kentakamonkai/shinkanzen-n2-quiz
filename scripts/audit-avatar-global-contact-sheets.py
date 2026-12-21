@@ -22,6 +22,19 @@ ROOT_FILES = [
     "schoolgirl-yellow-cardigan-expressions.png",
     "student-boy-glasses-expressions.png",
     "young-scientist-goggles-expressions.png",
+    "assets/Gemini_Generated_Image_09a48f2c9da74adb.png",
+    "assets/Gemini_Generated_Image_09a48f2c9da74adb (1).png",
+    "assets/Gemini_Generated_Image_09a48f2c9da74adb (2).png",
+    "assets/Gemini_Generated_Image_09a48f2c9da74adb (3).png",
+    "assets/Gemini_Generated_Image_09a48f2c9da74adb (4).png",
+    "assets/Gemini_Generated_Image_09a48f2c9da74adb (5).png",
+    "assets/Gemini_Generated_Image_9d8418f67570e8a4.png",
+    "assets/Gemini_Generated_Image_9d8418f67570e8a4 (1).png",
+    "assets/Gemini_Generated_Image_dfce74502345c64a.png",
+    "assets/Gemini_Generated_Image_e814aa4d530c31f2.png",
+    "assets/Gemini_Generated_Image_e814aa4d530c31f2 (1).png",
+    "assets/Gemini_Generated_Image_e814aa4d530c31f2 (2).png",
+    "assets/Gemini_Generated_Image_e814aa4d530c31f2 (3).png",
 ]
 OUT = Path("artifacts/avatar-global-contact-sheets")
 THUMB = (360, 203)
