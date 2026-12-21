@@ -1,0 +1,13 @@
+/* Updated KIMATSU identity and restored Lucky Mix panda. */
+.brand-mark{display:grid;place-items:center;overflow:visible}
+.brand-mark .brand-logo-image{display:block;width:58px;height:58px;max-width:none;object-fit:contain}
+.pwa-install-btn .pwa-install-art{display:block;width:34px;height:34px;object-fit:contain;flex:0 0 auto}
+.random-all-art{position:relative}
+.random-all-panda{position:relative;z-index:2;display:block;width:min(100%,178px);height:auto;object-fit:contain;filter:drop-shadow(0 9px 12px rgba(62,48,77,.16));animation:random-all-panda-float 3.4s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes random-all-panda-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-11px) rotate(2deg)}}
+@media(max-width:680px){
+ .brand-mark .brand-logo-image{width:48px;height:48px}
+ .pwa-install-btn .pwa-install-art{width:30px;height:30px}
+ .random-all-panda{width:min(100%,138px)}
+}
+@media(prefers-reduced-motion:reduce){.random-all-panda{animation:none}}
