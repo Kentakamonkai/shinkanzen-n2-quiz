@@ -1,9 +1,9 @@
 # Catalogue Avatar New Gen
 
-Ce manifeste enregistre les 45 designs visuellement répertoriés dans le dossier New Gen.
+Ce manifeste enregistre les 58 designs visuellement répertoriés dans le dossier New Gen.
 
 - Version : `2026-12-new-gen-v1`
-- Identifiants réservés : `100–144`
+- Identifiants réservés : `100–157`
 - Six états déclarés : neutre, heureux, surpris, triste/inquiet, en colère/frustré et célébration.
 - Pour les 20 personnages initialement à cinq poses, la célébration pointe vers le PNG isolé revu dans `Sixth Poses/`.
 - Pour les 25 autres, les six poses restent référencées dans la planche source.
@@ -11,7 +11,7 @@ Ce manifeste enregistre les 45 designs visuellement répertoriés dans le dossie
 
 ## Géométrie des portraits
 
-Les coordonnées `portraitCrop` sont exprimées en pixels dans la planche source. Elles ont été déterminées à partir du composant alpha principal de chaque personnage (seuil alpha > 32), avec une petite marge, puis contrôlées visuellement sur une planche regroupant les 45 portraits.
+Les coordonnées `portraitCrop` sont exprimées en pixels dans la planche source. Elles ont été déterminées à partir du composant alpha principal de chaque personnage (seuil alpha > 32), avec une petite marge, puis contrôlées visuellement sur une planche regroupant les 58 portraits.
 
 Les limites des personnages ne coïncident pas toujours avec des cellules de largeur identique. Le runtime ne doit donc pas déduire les coordonnées en divisant la largeur de l'image par cinq ou six.
 
