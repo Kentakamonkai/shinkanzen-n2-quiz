@@ -3,7 +3,7 @@
   "catalogId": "new-gen",
   "catalogVersion": "2026-12-new-gen-v1",
   "status": "runtime-enabled",
-  "description": "Canonical registry for 45 visually reviewed New Gen character designs, including per-character neutral portrait crop bounds. This does not replace the legacy emoji catalogue or migrate player profiles.",
+  "description": "Canonical registry for 58 visually reviewed New Gen character designs, including per-character neutral portrait crop bounds. This does not replace the legacy emoji catalogue or migrate player profiles.",
   "legacyCompatibility": {
     "catalogVersion": "2026-12-pack-v1",
     "reservedNumericIds": [
@@ -12,7 +12,7 @@
     ],
     "newGenNumericIdRange": [
       100,
-      144
+      157
     ],
     "playerStorageKey": "n2-player-profile-v1",
     "migrationApplied": false
@@ -26,7 +26,7 @@
       "angry",
       "cheering"
     ],
-    "orderEvidence": "Visual inventory reviewed 2026-12-18; neutral portrait bounds are declared per entry, while other expression-frame geometry remains undeclared."
+    "orderEvidence": "Visual inventory reviewed 2026-12-22; neutral portrait bounds are declared per entry, while other expression-frame geometry remains undeclared."
   },
   "entries": [
     {
@@ -2413,16 +2413,705 @@
         "height": 338,
         "expression": "neutral"
       }
+    },
+    {
+      "id": 145,
+      "key": "wave-mascot",
+      "displayNameKey": "avatar.wave-mascot",
+      "asset": "assets/Gemini_Generated_Image_09a48f2c9da74adb.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six expressions are present in the individual source sheet. A colorful neon musical waveform mascot.",
+      "portraitCrop": {
+        "x": 0,
+        "y": 320,
+        "width": 224,
+        "height": 140,
+        "expression": "neutral"
+      }
+    },
+    {
+      "id": 146,
+      "key": "dark-star-fox",
+      "displayNameKey": "avatar.dark-star-fox",
+      "asset": "assets/Gemini_Generated_Image_09a48f2c9da74adb (1).png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six expressions are present in the individual source sheet. A dark fox mascot with golden star markings.",
+      "portraitCrop": {
+        "x": 26,
+        "y": 270,
+        "width": 190,
+        "height": 280,
+        "expression": "neutral"
+      }
+    },
+    {
+      "id": 147,
+      "key": "moon-owl",
+      "displayNameKey": "avatar.moon-owl",
+      "asset": "assets/Gemini_Generated_Image_09a48f2c9da74adb (2).png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six expressions are present in the individual source sheet. An owl mascot seated on a crescent moon.",
+      "portraitCrop": {
+        "x": 20,
+        "y": 275,
+        "width": 190,
+        "height": 265,
+        "expression": "neutral"
+      }
+    },
+    {
+      "id": 148,
+      "key": "dango-trio",
+      "displayNameKey": "avatar.dango-trio",
+      "asset": "assets/Gemini_Generated_Image_09a48f2c9da74adb (3).png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six expressions are present in the individual source sheet. A trio of three colorful dango characters presented as one group mascot.",
+      "portraitCrop": {
+        "x": 30,
+        "y": 140,
+        "width": 165,
+        "height": 540,
+        "expression": "neutral"
+      }
+    },
+    {
+      "id": 149,
+      "key": "luminous-slime",
+      "displayNameKey": "avatar.luminous-slime",
+      "asset": "assets/Gemini_Generated_Image_09a48f2c9da74adb (4).png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six expressions are present in the individual source sheet. A luminous pearlescent slime creature.",
+      "portraitCrop": {
+        "x": 18,
+        "y": 250,
+        "width": 195,
+        "height": 285,
+        "expression": "neutral"
+      }
+    },
+    {
+      "id": 150,
+      "key": "pixel-mascot",
+      "displayNameKey": "avatar.pixel-mascot",
+      "asset": "assets/Gemini_Generated_Image_09a48f2c9da74adb (5).png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six expressions are present in the individual source sheet. A pixel-art triangular mascot.",
+      "portraitCrop": {
+        "x": 22,
+        "y": 250,
+        "width": 195,
+        "height": 285,
+        "expression": "neutral"
+      }
+    },
+    {
+      "id": 151,
+      "key": "geometric-owl",
+      "displayNameKey": "avatar.geometric-owl",
+      "asset": "assets/Gemini_Generated_Image_9d8418f67570e8a4.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six expressions are present in the individual source sheet. A geometric black-and-gold owl.",
+      "portraitCrop": {
+        "x": 22,
+        "y": 250,
+        "width": 190,
+        "height": 280,
+        "expression": "neutral"
+      }
+    },
+    {
+      "id": 152,
+      "key": "ink-ghost",
+      "displayNameKey": "avatar.ink-ghost",
+      "asset": "assets/Gemini_Generated_Image_9d8418f67570e8a4 (1).png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six expressions are present in the individual source sheet. A monochrome ink-style ghost.",
+      "portraitCrop": {
+        "x": 18,
+        "y": 250,
+        "width": 195,
+        "height": 295,
+        "expression": "neutral"
+      }
+    },
+    {
+      "id": 153,
+      "key": "desktop-window",
+      "displayNameKey": "avatar.desktop-window",
+      "asset": "assets/Gemini_Generated_Image_dfce74502345c64a.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six expressions are present in the individual source sheet. A retro computer-window mascot with Japanese interface labels.",
+      "portraitCrop": {
+        "x": 18,
+        "y": 275,
+        "width": 195,
+        "height": 255,
+        "expression": "neutral"
+      }
+    },
+    {
+      "id": 154,
+      "key": "popcorn",
+      "displayNameKey": "avatar.popcorn",
+      "asset": "assets/Gemini_Generated_Image_e814aa4d530c31f2.png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six expressions are present in the individual source sheet. A cheerful popcorn bucket mascot.",
+      "portraitCrop": {
+        "x": 18,
+        "y": 250,
+        "width": 200,
+        "height": 295,
+        "expression": "neutral"
+      }
+    },
+    {
+      "id": 155,
+      "key": "lava-golem",
+      "displayNameKey": "avatar.lava-golem",
+      "asset": "assets/Gemini_Generated_Image_e814aa4d530c31f2 (1).png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six expressions are present in the individual source sheet. A lava-rock golem mascot.",
+      "portraitCrop": {
+        "x": 18,
+        "y": 250,
+        "width": 195,
+        "height": 295,
+        "expression": "neutral"
+      }
+    },
+    {
+      "id": 156,
+      "key": "ice-fairy",
+      "displayNameKey": "avatar.ice-fairy",
+      "asset": "assets/Gemini_Generated_Image_e814aa4d530c31f2 (2).png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six expressions are present in the individual source sheet. An ice fairy with snowflake crown and wings.",
+      "portraitCrop": {
+        "x": 20,
+        "y": 185,
+        "width": 195,
+        "height": 415,
+        "expression": "neutral"
+      }
+    },
+    {
+      "id": 157,
+      "key": "crystal-mascot",
+      "displayNameKey": "avatar.crystal-mascot",
+      "asset": "assets/Gemini_Generated_Image_e814aa4d530c31f2 (3).png",
+      "assetType": "expression-sprite-sheet",
+      "poseCount": 6,
+      "expressions": [
+        {
+          "id": "neutral",
+          "source": "sprite-sheet",
+          "visualOrder": 0
+        },
+        {
+          "id": "happy",
+          "source": "sprite-sheet",
+          "visualOrder": 1
+        },
+        {
+          "id": "surprised",
+          "source": "sprite-sheet",
+          "visualOrder": 2
+        },
+        {
+          "id": "sad",
+          "source": "sprite-sheet",
+          "visualOrder": 3
+        },
+        {
+          "id": "angry",
+          "source": "sprite-sheet",
+          "visualOrder": 4
+        },
+        {
+          "id": "cheering",
+          "source": "sprite-sheet",
+          "visualOrder": 5
+        }
+      ],
+      "validation": {
+        "visualIdentity": "reviewed",
+        "expressionCount": 6,
+        "sourceAssetUnmodified": true
+      },
+      "notes": "All six expressions are present in the individual source sheet. A faceted blue-and-pink crystal humanoid mascot.",
+      "portraitCrop": {
+        "x": 22,
+        "y": 245,
+        "width": 195,
+        "height": 295,
+        "expression": "neutral"
+      }
     }
   ],
   "portraitCropMetadata": {
     "coordinateSystem": "source-pixels",
     "sourceExpression": "neutral",
-    "method": "largest alpha-connected character component at alpha > 32",
+    "method": "Per-entry source-pixel bounds; original 45 use the alpha-connected-component method, while the 13 additions use manually reviewed neutral-cell bounds.",
     "padding": {
       "horizontal": 2,
       "vertical": 8
     },
-    "review": "All 45 resulting portrait crops were visually checked together; three overlapping frame-edge crops were manually tightened to exclude neighboring character fragments."
+    "review": "Original 45 portrait crops retained; 13 new source sheets visually reviewed and given neutral-cell bounds. Source PNG bytes are unchanged."
   }
 }
