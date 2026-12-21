@@ -1141,7 +1141,7 @@ function screen(name){
   if(getExperienceMode()==="personalized"&&localStorage.getItem(LANGUAGE_PREF_KEY)&&!player.setupComplete&&!["profile","settings","onboarding-language","onboarding-intro","onboarding-avatar"].includes(name))name="onboarding-intro";
   const activeScreenId=document.querySelector(".screen.active")?.id||"";
   const themePractice=document.getElementById("theme-practice-panel");
-  const leavingQuiz=["screen-quiz","screen-result","screen-n3-quiz","screen-n3-result"].includes(activeScreenId)||(activeScreenId==="screen-tests"&&themePractice&&!themePractice.classList.contains("hidden"));
+  const leavingQuiz=["screen-quiz","screen-result","screen-n3-quiz","screen-n3-result"].includes(activeScreenId)||(activeScreenId==="screen-theme-betsu"&&themePractice&&!themePractice.classList.contains("hidden"));
   if(leavingQuiz&&!(["quiz","result","n3-quiz","n3-result"].includes(name)))window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-exited"));
   document.querySelectorAll(".screen").forEach(el=>el.classList.remove("active"));
   $("screen-"+name).classList.add("active");
