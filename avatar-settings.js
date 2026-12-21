@@ -14,6 +14,21 @@
     my: {title:"လေ့လာရေးအဖော်", lead:"သင့်ကိုယ်ပွား၏ ပြသမှုကို စိတ်ကြိုက်ပြင်ပါ။", visible:"အဖော်ကို ပြသရန်", visibleHint:"လေ့လာနေစဉ် ကိုယ်ပွားကို ပြသရန် သို့မဟုတ် ဖျောက်ရန်။", dialogue:"စကားပြောပူဖောင်းများ ပြရန်", dialogueHint:"လေ့ကျင့်ခန်းများအတွင်း စာတိုများကို ပြရန် သို့မဟုတ် ဖျောက်ရန်။", saved:"ဆက်တင်များကို သိမ်းပြီးပါပြီ။"},
     be: {title:"Партнёр для вучобы", lead:"Наладзьце паказ свайго аватара.", visible:"Паказваць майго партнёра", visibleHint:"Паказваць або хаваць аватар падчас вучобы.", dialogue:"Паказваць аблокі паведамленняў", dialogueHint:"Паказваць або хаваць паведамленні падчас практыкаванняў.", saved:"Налады захаваны."}
   };
+
+  const pickerCopy = {
+    fr:{pickerTitle:"Changer de personnage",pickerLead:"Choisis un autre compagnon parmi les 45 personnages New Gen.",pickerSaved:"Ton personnage a été mis à jour.",pickerUnavailable:"Le catalogue des personnages est momentanément indisponible."},
+    en:{pickerTitle:"Change your character",pickerLead:"Choose another companion from the 45 New Gen characters.",pickerSaved:"Your character has been updated.",pickerUnavailable:"The character catalog is temporarily unavailable."},
+    vi:{pickerTitle:"Đổi nhân vật",pickerLead:"Chọn bạn đồng hành khác trong số 45 nhân vật New Gen.",pickerSaved:"Nhân vật của bạn đã được cập nhật.",pickerUnavailable:"Danh mục nhân vật hiện không khả dụng."},
+    "zh-CN":{pickerTitle:"更换角色",pickerLead:"从 45 个 New Gen 角色中选择新的伙伴。",pickerSaved:"角色已更新。",pickerUnavailable:"角色目录暂时无法使用。"},
+    "zh-TW":{pickerTitle:"更換角色",pickerLead:"從 45 個 New Gen 角色中選擇新的夥伴。",pickerSaved:"角色已更新。",pickerUnavailable:"角色目錄暫時無法使用。"},
+    ko:{pickerTitle:"캐릭터 변경",pickerLead:"45개의 New Gen 캐릭터 중 새로운 파트너를 선택하세요.",pickerSaved:"캐릭터가 업데이트되었습니다.",pickerUnavailable:"캐릭터 목록을 일시적으로 사용할 수 없습니다."},
+    es:{pickerTitle:"Cambiar de personaje",pickerLead:"Elige otro compañero entre los 45 personajes New Gen.",pickerSaved:"Tu personaje se ha actualizado.",pickerUnavailable:"El catálogo de personajes no está disponible temporalmente."},
+    it:{pickerTitle:"Cambia personaggio",pickerLead:"Scegli un altro compagno tra i 45 personaggi New Gen.",pickerSaved:"Il tuo personaggio è stato aggiornato.",pickerUnavailable:"Il catalogo dei personaggi non è momentaneamente disponibile."},
+    ne:{pickerTitle:"पात्र परिवर्तन गर्नुहोस्",pickerLead:"४५ New Gen पात्रमध्ये अर्को साथी छान्नुहोस्।",pickerSaved:"तपाईंको पात्र अद्यावधिक भयो।",pickerUnavailable:"पात्र सूची अहिले उपलब्ध छैन।"},
+    my:{pickerTitle:"ဇာတ်ကောင်ပြောင်းရန်",pickerLead:"New Gen ဇာတ်ကောင် ၄၅ ခုထဲမှ အဖော်အသစ်တစ်ဦးကို ရွေးပါ။",pickerSaved:"သင့်ဇာတ်ကောင်ကို အပ်ဒိတ်လုပ်ပြီးပါပြီ။",pickerUnavailable:"ဇာတ်ကောင်စာရင်းကို ယာယီအသုံးမပြုနိုင်ပါ။"},
+    be:{pickerTitle:"Змяніць персанажа",pickerLead:"Выберы іншага партнёра сярод 45 персанажаў New Gen.",pickerSaved:"Твой персанаж абноўлены.",pickerUnavailable:"Каталог персанажаў часова недаступны."}
+  };
+
   function locale() {
     const value = localStorage.getItem("shinkanzenN2Language") || "fr";
     return copy[value] ? value : "fr";
@@ -23,6 +38,11 @@
     document.querySelectorAll("[data-avatar-setting]").forEach(node => {
       const key = node.dataset.avatarSetting;
       if (text[key]) node.textContent = text[key];
+    });
+    const picker = pickerCopy[locale()] || pickerCopy.fr;
+    document.querySelectorAll("[data-avatar-picker]").forEach(node => {
+      const key = node.dataset.avatarPicker;
+      if (picker[key]) node.textContent = picker[key];
     });
   }
   function initialize() {
