@@ -988,8 +988,7 @@ test("player nickname and avatar survive settings changes and a full reload", as
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
   await expect(page.locator("#dashboard-greeting")).toContainText("PWA Player Persist");
   await page.locator("#dashboard-avatar").click();
-  await expect(page.locator("#avatar-suggestions-dialog")).toBeVisible();
-  await page.locator("#avatar-suggestion-profile").click();
+  await expect(page.locator("#screen-profile")).toHaveClass(/active/);
   await expect(page.locator("#profile-name")).toHaveText("PWA Player Persist");
   const profileAvatar = page.locator("#profile-avatar .new-gen-avatar-art");
   await expect(profileAvatar).toBeVisible();
