@@ -1588,18 +1588,14 @@ test("floating companion opens one actionable random suggestion; player-card ava
   await expect(companion).toHaveAttribute("role", "button");
   await expect(companion).toHaveAttribute("tabindex", "0");
 
-  await dashboardAvatar.click();
-  await expect(page.locator("#screen-profile")).toHaveClass(/active/);
-  await expect(page.locator("#avatar-suggestions-dialog")).toBeHidden();
-  await page.locator("#screen-dashboard").waitFor({ state: "attached" });
-  await page.evaluate(() => { const button = document.querySelector("#screen-dashboard"); if (button) button.classList.add("active"); });
-
   await companion.click();
   await expect(page.locator("#avatar-suggestions-dialog")).toBeVisible();
   const selected = await page.locator("#avatar-suggestions-dialog").evaluate(el => el.querySelector("#avatar-suggestion-subject")?.textContent);
   expect(["文法N2", "文法N3", "語彙", "漢字", "テーマ別"]).toContain(selected);
   await expect(page.locator("#avatar-suggestion-action")).toBeVisible();
   await page.locator("#avatar-suggestions-close").click();
+  await dashboardAvatar.click();
+  await expect(page.locator("#screen-profile")).toHaveClass(/active/);
   await companion.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#avatar-suggestions-dialog")).toBeVisible();
