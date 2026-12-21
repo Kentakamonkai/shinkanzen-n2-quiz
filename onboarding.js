@@ -408,7 +408,7 @@ document.addEventListener("click",event=>{
  const avatar=event.target.closest("[data-avatar-id]");if(avatar){selectAvatar(avatar.dataset.avatarId,Boolean(avatar.closest("#settings-avatar-catalog")));return;}
 });
 $("language-open").addEventListener("click",()=>{$("onboarding-language-grid").classList.toggle("hidden");$("language-open").classList.toggle("opened");});
-$("onboarding-intro-next").addEventListener("click",async()=>{
+document.addEventListener("click",async(event)=>{if(!event.target.closest("#onboarding-intro-next"))return;
  try{await window.NewGenAvatarRuntime?.load?.();}catch(error){console.warn("New Gen avatar catalog unavailable; using legacy choices.",error);}
  renderAvatarCatalog();
  const available=window.NewGenAvatarRuntime?.getEntries?.()||[];
