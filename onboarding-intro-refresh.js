@@ -45,4 +45,5 @@
   render();
   document.getElementById("language-select")?.addEventListener("change",render);
   window.addEventListener("storage",event=>{if(event.key==="shinkanzenN2Language")render();});
+  document.addEventListener("click",event=>{if(event.target.closest("[data-onboarding-lang]"))setTimeout(render,0);},true);
 })();
