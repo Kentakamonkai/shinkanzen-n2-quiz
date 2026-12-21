@@ -55,7 +55,7 @@ test("theme practice navigation is fully translated across all 11 locales", () =
   assertLocales(themeCopy, "Theme practice", ["pageTitle", "chooseCategory", "vocabCategory", "grammarCategory", "kanjiCategory", "allChapters", "chapter"]);
   assert.match(themeSource, /L\(\)\.pageTitle/);
   assert.match(themeSource, /L\(\)\.chooseCategory/);
-  assert.match(themeSource, /第1～5課/);
+  assert.match(themeSource, /第1～7課/);
   assert.match(themeSource, /L\(\)\.chapter/);
   assert.doesNotMatch(themeSource, /vocab,"言葉"|grammar,"文法"|kanji,"漢字"|カテゴリーを選択してください/);
 });
