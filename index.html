@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#23302d">
 <meta name="description" content="赤門会の学習者向け日本語総合試験対策サイト。中級1・中級2の学習をサポートします。">
-<meta name="app-version" content="20261221-avatar-companion-interaction1">
+<meta name="app-version" content="20261221-avatar-suggestion-comic1">
 <script src="./error-monitor.js?v=20261204-phase4-telemetry1"></script>
 <title>赤門会 総合試験対策</title>
 <!-- Google Analytics 4 -->
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="brand-panda-refresh.css?v=20261221-brand-panda1">
 <link rel="stylesheet" href="avatar-reactions.css?v=20261220-reactions1">
 <link rel="stylesheet" href="kimatsu-avatar-manager.css?v=20261221-avatar-companion-interaction1">
-<link rel="stylesheet" href="avatar-suggestions.css?v=20261221-companion-teacher1">
+<link rel="stylesheet" href="avatar-suggestions.css?v=20261221-companion-comic1">
 <link rel="stylesheet" href="player-card-avatar-crop.css?v=20261221-player-card-crop1">
 <link rel="stylesheet" href="progress-dashboard.css?v=20261216-stats-language-icons1">
 <link rel="stylesheet" href="course-structure.css?v=20261214-school-wide-exams1">
@@ -228,11 +228,9 @@
   <div class="dashboard-compat hidden" aria-hidden="true"><button id="dashboard-training"></button><select id="dashboard-language-select"><option value="fr">Français</option></select><span id="daily-mission-count"></span><i id="daily-mission-fill"></i><p id="daily-mission-status"></p><button id="daily-mission-start"></button></div>
 </section>
 <div id="avatar-suggestions-dialog" class="avatar-suggestions-overlay" hidden>
-<section class="avatar-suggestions-panel" role="dialog" aria-modal="true" aria-labelledby="avatar-suggestions-title">
+<section class="avatar-suggestions-panel" role="dialog" aria-modal="true" aria-label="Suggestion de révision">
 <button id="avatar-suggestions-close" class="avatar-suggestions-close" type="button" aria-label="Fermer">×</button>
-<p class="avatar-suggestions-kicker" data-suggestion-copy="kicker"></p>
-<h2 id="avatar-suggestions-title"></h2>
-<p class="avatar-suggestions-lead" data-suggestion-copy="lead"></p>
+<p id="avatar-suggestion-speech" class="avatar-suggestion-speech" aria-live="polite"></p>
 <div class="avatar-suggestion-choice"><span id="avatar-suggestion-icon" class="avatar-suggestion-icon" aria-hidden="true"></span><strong id="avatar-suggestion-subject"></strong></div>
 <button id="avatar-suggestion-action" class="avatar-suggestion-action" type="button"><span data-suggestion-copy="cta"></span><span aria-hidden="true">→</span></button>
 </section></div>
@@ -822,7 +820,7 @@
 <script src="avatar-dialogue-library.js?v=20261221-phase7-settings1"></script>
 <script src="avatar-settings.js?v=20261221-avatar-always-on1"></script>
 <script src="kimatsu-avatar-manager.js?v=20261221-avatar-companion-interaction1"></script>
-<script src="avatar-suggestions.js?v=20261221-companion-teacher1"></script>
+<script src="avatar-suggestions.js?v=20261221-companion-comic1"></script>
 <script src="scripts/progress-dashboard-utils.js?v=20261217-radar-empty-subjects1"></script>
 <script src="progress-dashboard.js?v=20261217-radar-empty-subjects1"></script>
 <script src="n3.js?v=20261221-avatar-quiz-lifecycle1"></script>
