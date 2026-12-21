@@ -1541,7 +1541,7 @@ test("first-time player creation offers all 58 New Gen avatars and persists the 
   await expect(create).toBeEnabled();
   await create.click();
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
-  await expect(page.locator("#dashboard-avatar .new-gen-avatar-art canvas[data-new-gen-avatar-ready]")).toBeVisible();
+  await expect(page.locator("#kimatsu-avatar-companion .kimatsu-avatar-companion-art canvas[data-new-gen-avatar-ready]")).toBeVisible();
 
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("n2-player-profile-v1")));
   expect(saved.name).toBe("Phase 3 QA");
@@ -4385,7 +4385,7 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
   expect(arcade.smartText).not.toBe("rgb(255, 255, 255)");
 });
 
-test("all 270 New Gen expressions render individually without neighboring sprite fragments", async ({ page }) => {
+test("all 348 New Gen expressions render individually without neighboring sprite fragments", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const report = await page.evaluate(async () => {
     const runtime = window.NewGenAvatarRuntime;
@@ -4419,7 +4419,7 @@ test("all 270 New Gen expressions render individually without neighboring sprite
     }
     return results;
   });
-  expect(report).toHaveLength(270);
+  expect(report).toHaveLength(348);
   for (const result of report) {
     expect(result.ready, result.key + "/" + result.expression).toBe(true);
     expect(result.visiblePixels, result.key + "/" + result.expression).toBeGreaterThan(100);
