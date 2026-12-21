@@ -67,7 +67,7 @@ function grammarExamplePrompt(){return ({fr:"Choisis une phrase qui illustre cet
 function grammarSelectPrompt(){return ({fr:"Quelle phrase correspond à cette notion ?",en:"Which sentence matches this grammar point?",vi:"Câu nào phù hợp với điểm ngữ pháp này?","zh-CN":"哪句话符合这个语法点？","zh-TW":"哪個句子符合這個文法項目？",ko:"어느 문장이 이 문법 항목에 해당하나요?",es:"¿Qué frase corresponde a este punto gramatical?",it:"Quale frase corrisponde a questo punto grammaticale?",ne:"कुन वाक्य यो व्याकरण बुँदासँग मिल्छ?",my:"မည်သည့်ဝါကျသည် ဤသဒ္ဒါအချက်နှင့် ကိုက်ညီသနည်း?",be:"Які сказ адпавядае гэтай граматычнай тэме?"})[lang()]||"Which sentence matches this grammar point?";}
 function grammarIdentifyPrompt(){return ({fr:"Identifie la notion grammaticale utilisée :",en:"Identify the grammar point used:",vi:"Xác định điểm ngữ pháp được sử dụng:","zh-CN":"指出这里使用的语法点：","zh-TW":"指出這裡使用的文法項目：",ko:"사용된 문법 항목을 고르세요:",es:"Identifica el punto gramatical utilizado:",it:"Individua il punto grammaticale utilizzato:",ne:"प्रयोग गरिएको व्याकरण बुँदा पहिचान गर्नुहोस्:",my:"အသုံးပြုထားသော သဒ္ဒါအချက်ကို ဖော်ထုတ်ပါ:",be:"Вызнач граматычную тэму, якая тут выкарыстоўваецца:"})[lang()]||"Identify the grammar point used:";}
 function choiceSet(answer,distractors){const values=[...new Set([answer,...shuffle(distractors).filter(x=>x&&x!==answer)])].slice(0,4);return values.length===4?shuffle(values):[];}
-const GAP_TARGETS={...(window.THEME_BETSU_CHAPTERS_6_7?.gapTargets||{}),
+const GAP_TARGETS={
 "～ようになる／～なくなる":["ようになりました","読めなくなってきました","運動するようになりました"],
 "～がる":["会いたがっています","ほしがっていた"],
 "～ては／といけない":["引いては／引くといけない","さびしがっては／さびしがるといけない"],
@@ -90,8 +90,9 @@ const GAP_TARGETS={...(window.THEME_BETSU_CHAPTERS_6_7?.gapTargets||{}),
 "～(よ)うともしない":["あやまろうともせずに","読もうともしない"],
 "～なんて":["会社員なんて","忘れるなんて"]
 };
+Object.assign(GAP_TARGETS, window.THEME_BETSU_CHAPTERS_6_7?.gapTargets || {});
 const JAPANESE_MEANINGS={"それでも":"それにもかかわらず","いけない":"してはいけない、よくない","～だって":"～も、～でも","なぞなぞ":"答えを考える遊びの質問","そこで":"その時、そのため","おしゃべり":"話すこと、よく話す人","～ことにする":"自分で決めて～する","はっきりする":"明確である、はっきりしている","ときどき":"時々、たまに","にっこりする":"うれしそうに笑う","ほっとする":"安心する","～うち":"～している間に","あふれる":"中に入りきらず外に出る","バランス":"つり合い","なつかしい":"昔のことを思い出して親しみを感じる","ことわざ":"昔から言い伝えられている短い教訓の言葉","それほど～ない":"そんなに～ではない","のんびりする":"ゆっくり気楽に過ごす","つい":"うっかり、思わず","また":"もう一度","～にたとえる":"～と似ているものとして説明する","うまい":"おいしい、または上手だ","ずっと":"長い間、またははるかに","きっと":"間違いなく","ぜひ":"どうしても、強くすすめる","～たばかり":"ちょうど～したところ","ころ":"ある時期、時分","がまんする":"つらいことを耐える","ふしぎ":"理由がわからず不思議に感じる","～てたまらない":"とても～で我慢できない","なんて":"～とは、驚きや軽視を表す","あきれる":"驚いたり困ったりして言葉が出ない","じっとする":"動かずにいる"};
-const USAGE_SENTENCES={...(window.THEME_BETSU_CHAPTERS_6_7?.usageSentences||{}),
+const USAGE_SENTENCES={
   "始める": "試験が近いので、今日から毎日漢字の勉強を（　）ことにした。",
   "心配する": "帰りが遅くなると、母はいつも私のことを（　）。",
   "それでも": "何度説明しても分からなかった。（　）、彼はあきらめずに質問した。",
@@ -202,6 +203,7 @@ const USAGE_SENTENCES={...(window.THEME_BETSU_CHAPTERS_6_7?.usageSentences||{}),
   "列": "店の前には、開店を待つ人たちの長い（　）ができていた。",
   "信じる": "彼は約束を守る人だから、私は彼の言葉を（　）。"
 };
+Object.assign(USAGE_SENTENCES, window.THEME_BETSU_CHAPTERS_6_7?.usageSentences || {});
 let themeCanonicalAdapter=null,themeCanonicalInitialization=null;
 async function ensureThemeCanonicalAdapter(){if(themeCanonicalAdapter)return true;if(themeCanonicalInitialization)return themeCanonicalInitialization;const bootstrap=window.KOTOBA_CANONICAL_BROWSER_BOOTSTRAP,api=window.KOTOBA_THEME_BETSU_ADAPTER_API;if(!bootstrap||typeof bootstrap.initializeCanonicalBanks!=="function"||!api||typeof api.createThemeBetsuAdapter!=="function")return false;themeCanonicalInitialization=(async()=>{try{const result=await bootstrap.initializeCanonicalBanks();themeCanonicalAdapter=api.createThemeBetsuAdapter(result.index,result.banks[5]);return true}catch(error){console.warn("[KOTOBA-01] Canonical テーマ別 adapter unavailable; keeping legacy questions",error);return false}finally{themeCanonicalInitialization=null}})();return themeCanonicalInitialization}
 function themeQuestionHash(q,category,discriminator=""){
