@@ -1571,21 +1571,21 @@ test("all 45 New Gen neutral portraits render from their individual crop bounds"
   await screenshot(page, "new-gen-avatar-portraits-all-45");
 });
 
-test("dashboard avatar opens the character profile and remains keyboard accessible", async ({ page }) => {
+test("dashboard avatar opens revision suggestions and remains keyboard accessible", async ({ page }) => {
   await prepare(page);
   const dashboardAvatar = page.locator("#dashboard-avatar");
-  const profileLabels = {
-    fr: "Ouvrir la fiche personnage",
-    en: "Open character profile",
-    vi: "Mở hồ sơ nhân vật",
-    "zh-CN": "打开角色资料",
-    "zh-TW": "開啟角色資料",
-    ko: "캐릭터 프로필 열기",
-    es: "Abrir perfil del personaje",
-    it: "Apri il profilo del personaggio",
-    ne: "खेलाडीको प्रोफाइल खोल्नुहोस्",
-    my: "ဇာတ်ကောင်ပရိုဖိုင်ကို ဖွင့်ပါ",
-    be: "Адкрыць профіль персанажа"
+  const suggestionLabels = {
+    fr: "On révise quoi aujourd’hui ?",
+    en: "What shall we review today?",
+    vi: "Hôm nay chúng ta ôn gì?",
+    "zh-CN": "今天复习什么？",
+    "zh-TW": "今天要複習什麼？",
+    ko: "오늘은 무엇을 복습할까요?",
+    es: "¿Qué repasamos hoy?",
+    it: "Cosa ripassiamo oggi?",
+    ne: "आज के दोहोर्‍याउने?",
+    my: "ဒီနေ့ ဘာကို ပြန်လေ့လာမလဲ။",
+    be: "Што паўторым сёння?"
   };
   const newGenAvatar = dashboardAvatar.locator(".new-gen-avatar-art");
   await expect(newGenAvatar).toBeVisible();
@@ -1593,33 +1593,31 @@ test("dashboard avatar opens the character profile and remains keyboard accessib
   await expect(newGenAvatar.locator("canvas")).toHaveAttribute("data-new-gen-avatar-ready", "true");
   await expect(dashboardAvatar).toHaveAttribute("role", "button");
   await expect(dashboardAvatar).toHaveAttribute("tabindex", "0");
-  await expect(dashboardAvatar).toHaveAttribute("aria-label", profileLabels.fr);
+  await expect(dashboardAvatar).toHaveAttribute("aria-label", suggestionLabels.fr);
 
   await dashboardAvatar.click();
-  await expect(page.locator("#screen-profile")).toHaveClass(/active/);
-  await page.locator("#global-home-btn").click();
-  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
-
+  await expect(page.locator("#avatar-suggestions-dialog")).toBeVisible();
+  await page.locator("#avatar-suggestions-close").click();
   await dashboardAvatar.focus();
   await page.keyboard.press("Enter");
+  await expect(page.locator("#avatar-suggestions-dialog")).toBeVisible();
+  await page.locator("#avatar-suggestion-profile").click();
   await expect(page.locator("#screen-profile")).toHaveClass(/active/);
 
-  await page.locator("#settings-open").click();
-  for (const [language, label] of Object.entries(profileLabels)) {
-    await page.locator("#settings-language-select").selectOption(language);
-    await expect(dashboardAvatar).toHaveAttribute("aria-label", label);
-    await expect(dashboardAvatar).toHaveAttribute("title", label);
-  }
-
-  await page.locator("#global-home-btn").click();
-  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
-  await dashboardAvatar.click();
   const profileAvatar = page.locator("#profile-avatar");
+  await expect(profileAvatar).toBeVisible();
   await expect(profileAvatar).toHaveAttribute("role", "button");
   await profileAvatar.focus();
   await page.keyboard.press("Space");
   await expect.poll(() => profileAvatar.locator(".avatar-3d").getAttribute("class"))
     .toContain("avatar-click-replay");
+
+  await page.locator("#settings-open").click();
+  for (const [language, label] of Object.entries(suggestionLabels)) {
+    await page.locator("#settings-language-select").selectOption(language);
+    await expect(dashboardAvatar).toHaveAttribute("aria-label", label);
+    await expect(dashboardAvatar).toHaveAttribute("title", label);
+  }
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   const animationName = await profileAvatar.locator(".new-gen-avatar-art canvas")
