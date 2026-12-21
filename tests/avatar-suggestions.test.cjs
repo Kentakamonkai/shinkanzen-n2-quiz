@@ -20,6 +20,6 @@ test("teacher presentation overlaps the panel and remains responsive",()=>{
  assert.match(html,/role="dialog" aria-modal="true"/);
 });
 test("recommendation labels cover all 11 interface languages and the new assets are precached",()=>{
- for(const locale of ["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"])assert.ok(script.includes(locale+":"),"missing "+locale);
+ for(const locale of ["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"])assert.ok(script.includes(locale+":{")||script.includes('"' + locale + '":{'),"missing "+locale);
  assert.match(worker,/akamonkai-study-pwa-v115/);assert.match(worker,/avatar-suggestions\.js/);
 });
