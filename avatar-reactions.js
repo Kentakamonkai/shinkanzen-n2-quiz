@@ -39,16 +39,6 @@
     window.NewGenAvatarRuntime.renderInto(art, avatarId, { eager: true, expression });
     return wrap;
   }
-  function showAnswerReaction(event) {
-    const detail = event.detail || {};
-    const feedback = document.getElementById("feedback");
-    if (!feedback) return;
-    feedback.querySelector(".kimatsu-avatar-reaction")?.remove();
-    const angry = detail.expression === "angry";
-    const portrait = createPortrait(detail.avatarId, detail.expression || "neutral", angry ? phrase() : "");
-    if (portrait) feedback.prepend(portrait);
-    lastReaction = detail;
-  }
   function showSessionReaction(event) {
     const detail = event.detail || {};
     const heading = document.querySelector("#screen-result .result-heading");
@@ -101,7 +91,6 @@
       getProgress(){return {answerCount,correctStreak,wrongStreak,subject};}
     };
   }
-  window.addEventListener("kimatsu:avatar-reaction", showAnswerReaction);
   window.addEventListener("kimatsu:avatar-session-completed", showSessionReaction);
   window.KIMATSUAvatarReactions = { getLastReaction: () => lastReaction, createTracker };
 })();
