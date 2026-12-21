@@ -2,6 +2,8 @@
 (() => {
   const root = document.getElementById("screen-onboarding-intro");
   if (!root) return;
+  // Keep the original CTA node: onboarding.js attaches its progression handler to this exact element.
+  const onboardingNextButton = root.querySelector("#onboarding-intro-next");
   const copy = {
     fr:{eyebrow:"TON ESPACE DE PRÉPARATION",title:"Tous les examens de 中級1 et 中級2, au même endroit.",lead:"Un espace complet pour revoir les cinq matières, t’entraîner à ton rythme et arriver prêt aux examens.",semester:"TON PROGRAMME",available:"CONTENU DU SEMESTRE",locked:"À venir · accès après déverrouillage",questions:"questions d’entraînement",n2:"Grammaire de niveau N2 et structures à maîtriser.",n3:"Consolide les bases et les points de grammaire N3.",theme:"Vocabulaire, grammaire et kanji organisés par thème.",vocab:"Développe ton vocabulaire avec des exercices contextualisés.",kanji:"Entraîne-toi à reconnaître et lire les kanji.",cta:"Découvrir mon espace de révision",note:"Les contenus de 中級2 apparaîtront dès leur déverrouillage."},
     en:{eyebrow:"YOUR EXAM PREPARATION SPACE",title:"Every 中級1 and 中級2 exam, all in one place.",lead:"A complete space to review all five subjects, practise at your own pace and feel ready for your exams.",semester:"YOUR CURRICULUM",available:"SEMESTER CONTENT",locked:"Coming soon · available after unlock",questions:"practice questions",n2:"Master N2-level grammar and essential structures.",n3:"Strengthen your foundations and N3 grammar.",theme:"Vocabulary, grammar and kanji organised by theme.",vocab:"Build your vocabulary with contextual exercises.",kanji:"Practise recognising and reading kanji.",cta:"Explore my study space",note:"中級2 content will appear as soon as it is unlocked."},
@@ -41,6 +43,13 @@
         <section class="intro-next-semester"><div class="intro-next-mark">中</div><div><span>${t.semester}</span><h2>中級2</h2><p>${t.note}</p></div><span class="intro-lock-mark" aria-label="${t.locked}">⌑</span></section>
         <button id="onboarding-intro-next" class="intro-rebuild-cta" type="button"><span>${t.cta}</span><b aria-hidden="true">→</b></button>
       </div>`;
+    const renderedNextButton=root.querySelector("#onboarding-intro-next");
+    if(onboardingNextButton && renderedNextButton){
+      onboardingNextButton.className=renderedNextButton.className;
+      onboardingNextButton.innerHTML=renderedNextButton.innerHTML;
+      onboardingNextButton.type="button";
+      renderedNextButton.replaceWith(onboardingNextButton);
+    }
   };
   render();
   window.addEventListener("load",()=>{
