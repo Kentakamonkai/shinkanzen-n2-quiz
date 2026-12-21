@@ -3220,7 +3220,7 @@ test("Theme-betsu kanji feedback shows the expected reading without inventing a 
   await expect(page.locator("#theme-feedback .theme-sentence-translation")).toHaveCount(0);
 });
 
-test("Theme-betsu kanji practice keeps all 88 A/B entries including historical pairs", async ({ page }) => {
+test("Theme-betsu kanji practice keeps all 129 A/B entries including historical pairs", async ({ page }) => {
   await prepare(page);
   await openTests(page);
 
@@ -3233,7 +3233,7 @@ test("Theme-betsu kanji practice keeps all 88 A/B entries including historical p
   await page.locator("#theme-selection-start").click();
   await expect(page.locator("#theme-practice-panel")).toBeVisible();
   await expect(page.locator("#theme-question-type")).not.toBeEmpty();
-  // The selected session length is 100; the full 88-entry inventory is asserted below from THEME_BETSU_DATA.
+  // The selected session length is 100; the full 129-entry inventory is asserted below from THEME_BETSU_DATA.
   await expect(page.locator("#theme-question-count")).toContainText("/ 100");
 
   const identity = await page.evaluate(() => {
@@ -3245,7 +3245,7 @@ test("Theme-betsu kanji practice keeps all 88 A/B entries including historical p
     }));
     return { count: rows.length, groups, pairs };
   });
-  expect(identity.count).toBe(88);
+  expect(identity.count).toBe(129);
   expect(identity.groups.A).toBeGreaterThan(0);
   expect(identity.groups.B).toBeGreaterThan(0);
   for (const pair of identity.pairs) expect(pair.groups).toEqual(["A", "B"]);
