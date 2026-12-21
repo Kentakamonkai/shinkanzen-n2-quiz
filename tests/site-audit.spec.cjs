@@ -1587,12 +1587,21 @@ test("floating companion opens one actionable random suggestion; player-card ava
   await expect(companion).toHaveAttribute("role", "button");
   await expect(companion).toHaveAttribute("tabindex", "0");
 
+  const companionCanvas = companion.locator(".new-gen-avatar-canvas");
+  await expect(companionCanvas).toHaveAttribute("data-new-gen-avatar-ready", "true");
+  const previousExpression = await companionCanvas.getAttribute("data-new-gen-avatar-ready-expression");
   await companion.click();
-  await expect(page.locator("#avatar-suggestions-dialog")).toBeVisible();
+  const suggestionDialog = page.locator("#avatar-suggestions-dialog");
+  await expect(suggestionDialog).toBeVisible();
+  await expect(page.locator("#avatar-suggestion-speech")).toBeVisible();
+  await expect(page.locator("#avatar-suggestion-speech")).not.toBeEmpty();
+  await expect(suggestionDialog.locator(".avatar-suggestions-kicker, #avatar-suggestions-title, .avatar-suggestions-lead")).toHaveCount(0);
+  await expect.poll(() => companionCanvas.getAttribute("data-new-gen-avatar-ready-expression")).toMatch(/^(happy|cheering)$/);
   const selected = await page.locator("#avatar-suggestions-dialog").evaluate(el => el.querySelector("#avatar-suggestion-subject")?.textContent);
   expect(["文法N2", "文法N3", "語彙", "漢字", "テーマ別"]).toContain(selected);
   await expect(page.locator("#avatar-suggestion-action")).toBeVisible();
   await page.locator("#avatar-suggestions-close").click();
+  await expect.poll(() => companionCanvas.getAttribute("data-new-gen-avatar-ready-expression")).toBe(previousExpression);
   await companion.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#avatar-suggestions-dialog")).toBeVisible();
