@@ -511,7 +511,11 @@ test("kanji selection and the appropriate flashcard answer path work", async ({ 
 
   await page.locator("#dashboard-kanji").click();
   await expect(page.locator("#screen-kanji-study")).toHaveClass(/active/);
-  await expect(page.locator("[data-range]")).toHaveCount(6);
+  await expect(page.locator("[data-range]")).toHaveCount(32);
+  await expect(page.locator("[data-range=\"0\"] strong")).toHaveText("ステップ1 : 1~6");
+  await expect(page.locator("[data-range=\"1\"] strong")).toHaveText("ステップ1 : 7~11");
+  await expect(page.locator("[data-range=\"2\"] strong")).toHaveText("ステップ2 : 1~8");
+  await expect(page.locator("[data-range=\"31\"] strong")).toHaveText("ステップ2 : 243~250");
   await screenshot(page, "kanji-home");
 
   await page.locator("[data-range='0']").click();
