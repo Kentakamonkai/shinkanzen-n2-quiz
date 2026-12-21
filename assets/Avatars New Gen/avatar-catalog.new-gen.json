@@ -2460,10 +2460,10 @@
       },
       "notes": "All six expressions are present in the individual source sheet. A colorful neon musical waveform mascot.",
       "portraitCrop": {
-        "x": 0,
-        "y": 320,
-        "width": 224,
-        "height": 140,
+        "x": 15,
+        "y": 327,
+        "width": 217,
+        "height": 111,
         "expression": "neutral"
       }
     },
@@ -2513,10 +2513,10 @@
       },
       "notes": "All six expressions are present in the individual source sheet. A dark fox mascot with golden star markings.",
       "portraitCrop": {
-        "x": 26,
-        "y": 270,
-        "width": 190,
-        "height": 280,
+        "x": 12,
+        "y": 255,
+        "width": 232,
+        "height": 288,
         "expression": "neutral"
       }
     },
@@ -2566,10 +2566,10 @@
       },
       "notes": "All six expressions are present in the individual source sheet. An owl mascot seated on a crescent moon.",
       "portraitCrop": {
-        "x": 20,
-        "y": 275,
-        "width": 190,
-        "height": 265,
+        "x": 12,
+        "y": 269,
+        "width": 219,
+        "height": 225,
         "expression": "neutral"
       }
     },
@@ -2620,9 +2620,9 @@
       "notes": "All six expressions are present in the individual source sheet. A trio of three colorful dango characters presented as one group mascot.",
       "portraitCrop": {
         "x": 30,
-        "y": 140,
-        "width": 165,
-        "height": 540,
+        "y": 142,
+        "width": 191,
+        "height": 508,
         "expression": "neutral"
       }
     },
@@ -2672,10 +2672,10 @@
       },
       "notes": "All six expressions are present in the individual source sheet. A luminous pearlescent slime creature.",
       "portraitCrop": {
-        "x": 18,
-        "y": 250,
-        "width": 195,
-        "height": 285,
+        "x": 13,
+        "y": 255,
+        "width": 229,
+        "height": 276,
         "expression": "neutral"
       }
     },
@@ -2725,10 +2725,10 @@
       },
       "notes": "All six expressions are present in the individual source sheet. A pixel-art triangular mascot.",
       "portraitCrop": {
-        "x": 22,
-        "y": 250,
-        "width": 195,
-        "height": 285,
+        "x": 26,
+        "y": 256,
+        "width": 188,
+        "height": 264,
         "expression": "neutral"
       }
     },
@@ -2778,10 +2778,10 @@
       },
       "notes": "All six expressions are present in the individual source sheet. A geometric black-and-gold owl.",
       "portraitCrop": {
-        "x": 22,
-        "y": 250,
-        "width": 190,
-        "height": 280,
+        "x": 21,
+        "y": 272,
+        "width": 186,
+        "height": 239,
         "expression": "neutral"
       }
     },
@@ -2831,10 +2831,10 @@
       },
       "notes": "All six expressions are present in the individual source sheet. A monochrome ink-style ghost.",
       "portraitCrop": {
-        "x": 18,
+        "x": 27,
         "y": 250,
-        "width": 195,
-        "height": 295,
+        "width": 207,
+        "height": 240,
         "expression": "neutral"
       }
     },
@@ -2885,9 +2885,9 @@
       "notes": "All six expressions are present in the individual source sheet. A retro computer-window mascot with Japanese interface labels.",
       "portraitCrop": {
         "x": 18,
-        "y": 275,
-        "width": 195,
-        "height": 255,
+        "y": 295,
+        "width": 211,
+        "height": 199,
         "expression": "neutral"
       }
     },
@@ -2937,10 +2937,10 @@
       },
       "notes": "All six expressions are present in the individual source sheet. A cheerful popcorn bucket mascot.",
       "portraitCrop": {
-        "x": 18,
-        "y": 250,
-        "width": 200,
-        "height": 295,
+        "x": 21,
+        "y": 257,
+        "width": 203,
+        "height": 281,
         "expression": "neutral"
       }
     },
@@ -2990,10 +2990,10 @@
       },
       "notes": "All six expressions are present in the individual source sheet. A lava-rock golem mascot.",
       "portraitCrop": {
-        "x": 18,
-        "y": 250,
-        "width": 195,
-        "height": 295,
+        "x": 16,
+        "y": 271,
+        "width": 223,
+        "height": 278,
         "expression": "neutral"
       }
     },
@@ -3043,10 +3043,10 @@
       },
       "notes": "All six expressions are present in the individual source sheet. An ice fairy with snowflake crown and wings.",
       "portraitCrop": {
-        "x": 20,
-        "y": 185,
-        "width": 195,
-        "height": 415,
+        "x": 14,
+        "y": 194,
+        "width": 216,
+        "height": 370,
         "expression": "neutral"
       }
     },
@@ -3096,10 +3096,10 @@
       },
       "notes": "All six expressions are present in the individual source sheet. A faceted blue-and-pink crystal humanoid mascot.",
       "portraitCrop": {
-        "x": 22,
-        "y": 245,
+        "x": 29,
+        "y": 218,
         "width": 195,
-        "height": 295,
+        "height": 328,
         "expression": "neutral"
       }
     }
@@ -3107,11 +3107,11 @@
   "portraitCropMetadata": {
     "coordinateSystem": "source-pixels",
     "sourceExpression": "neutral",
-    "method": "Per-entry source-pixel bounds; original 45 use the alpha-connected-component method, while the 13 additions use manually reviewed neutral-cell bounds.",
+    "method": "Largest alpha-connected component within the neutral six-cell frame at alpha > 32, with 12px cell bleed allowance and 8px padding; original 45 crop bounds retained.",
     "padding": {
       "horizontal": 2,
       "vertical": 8
     },
-    "review": "Original 45 portrait crops retained; 13 new source sheets visually reviewed and given neutral-cell bounds. Source PNG bytes are unchanged."
+    "review": "Original 45 portrait crops retained; 13 new neutral crops measured with the production alpha-component algorithm and visually reviewed in the contact sheets. Source PNG bytes are unchanged."
   }
 }
