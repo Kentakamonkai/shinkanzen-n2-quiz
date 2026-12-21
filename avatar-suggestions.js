@@ -9,7 +9,7 @@ const SUBJECTS=[
 ];
 const COPY={
  fr:{kicker:"TON COMPAGNON TE PROPOSE",title:"J’ai choisi ta prochaine révision !",lead:"Aujourd’hui, je te propose de travailler :",cta:"Commencer cette révision",close:"Fermer"},
- en:{kicker:"YOUR COMPANION SUGGESTS",title:"I picked your next review!",lead:"Today, I suggest practising:",cta:"Start this review",close:"Close"},
+ en:{kicker:"YOUR COMPANION SUGGESTS",title:"I picked your next review!",lead:"Today, I suggest practising:",cta:"Start this review",close:"Close",trigger:"Open the suggested review",description:"Click to discover the suggested review"},
  vi:{kicker:"BẠN ĐỒNG HÀNH GỢI Ý",title:"Mình đã chọn bài ôn tiếp theo!",lead:"Hôm nay, mình đề xuất ôn:",cta:"Bắt đầu ôn tập",close:"Đóng"},
  "zh-CN":{kicker:"学习伙伴为你推荐",title:"我选好了下一项复习！",lead:"今天建议你练习：",cta:"开始复习",close:"关闭"},
  "zh-TW":{kicker:"學習夥伴為你推薦",title:"我選好了下一項複習！",lead:"今天建議你練習：",cta:"開始複習",close:"關閉"},
@@ -32,6 +32,8 @@ const subjectIcon=modal.querySelector("#avatar-suggestion-icon");
 let previousFocus=null,selected=null;
 function locale(){const value=localStorage.getItem("shinkanzenN2Language")||document.documentElement.lang||"fr";return COPY[value]?value:"fr";}
 function copy(){return COPY[locale()];}
+function triggerLabel(){return copy().trigger||COPY.fr.trigger;}
+function triggerDescription(){return copy().description||COPY.fr.description;}
 function choose(){return SUBJECTS[Math.floor(Math.random()*SUBJECTS.length)];}
 function renderCopy(){
  const words=copy();
@@ -70,5 +72,5 @@ document.addEventListener("keydown",event=>{
 });
 window.addEventListener("kimatsu:language-changed",()=>{if(!modal.hidden)renderCopy();});
 document.getElementById("settings-language-select")?.addEventListener("change",()=>{if(!modal.hidden)renderCopy();});
-window.KIMATSUAvatarSuggestions={open,close,getSelected:()=>selected?.id||null};
+window.KIMATSUAvatarSuggestions={open,close,getSelected:()=>selected?.id||null,getTriggerLabel:triggerLabel,getTriggerDescription:triggerDescription,refresh:()=>{if(!modal.hidden)renderCopy();}};
 })();
