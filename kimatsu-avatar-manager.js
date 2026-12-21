@@ -22,6 +22,13 @@
     } catch (error) { return null; }
   }
 
+  function preference(key, fallback = true) {
+    try {
+      const value = localStorage.getItem(`kimatsu-avatar-${key}-v1`);
+      return value === null ? fallback : value === "true";
+    } catch (error) { return fallback; }
+  }
+
   function ensureHost() {
     if (host?.isConnected) return host;
     host = document.createElement("div");
@@ -50,7 +57,7 @@
     const target = ensureHost();
     if (avatarId !== nextId) expression = "neutral";
     avatarId = nextId;
-    target.hidden = false;
+    target.hidden = !preference("visible", true);
     target.dataset.expression = expression;
     if (currentSubject) target.dataset.subject = currentSubject;
     window.NewGenAvatarRuntime.renderInto(target.querySelector(".kimatsu-avatar-companion-art"), avatarId, { eager: true, expression });
@@ -66,6 +73,7 @@
 
   function showDialogue(nextExpression, explicitMessage, context) {
     if (!["happy", "sad", "angry", "cheering"].includes(nextExpression)) return;
+    if (!preference("dialogue", true)) return;
     const target = ensureHost();
     const locale = localStorage.getItem("shinkanzenN2Language") || document.documentElement.lang || "fr";
     const library = window.KIMATSUAvatarDialogueLibrary;
@@ -88,6 +96,7 @@
 
   window.addEventListener("new-gen-avatar-catalog-ready", () => { runtimeReady = true; render(); });
   window.addEventListener("kimatsu:player-avatar-updated", render);
+  window.addEventListener("kimatsu:avatar-settings-changed", render);
   window.addEventListener("kimatsu:avatar-session-started", event => {
     const detail = event.detail || {};
     sessionCompleted = false;
