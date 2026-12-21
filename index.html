@@ -497,6 +497,11 @@
     <label class="avatar-preference-row"><span><strong data-avatar-setting="visible">Afficher mon compagnon</strong><small data-avatar-setting="visibleHint">Montre ou masque l’avatar pendant la révision.</small></span><input id="avatar-setting-visible" type="checkbox" checked></label>
     <label class="avatar-preference-row"><span><strong data-avatar-setting="dialogue">Afficher les bulles</strong><small data-avatar-setting="dialogueHint">Autorise ou masque ses messages pendant les exercices.</small></span><input id="avatar-setting-dialogue" type="checkbox" checked></label>
     <p id="avatar-settings-status" class="muted avatar-settings-status" role="status" aria-live="polite"></p>
+    <div class="avatar-picker-section">
+      <div class="avatar-picker-heading"><h3 data-avatar-picker="pickerTitle">Changer de personnage</h3><p data-avatar-picker="pickerLead">Choisis un autre compagnon parmi les 45 personnages New Gen.</p></div>
+      <div id="settings-avatar-catalog" class="avatar-catalog avatar-settings-catalog" aria-label="Choisir un personnage"></div>
+    </div>
+    <p id="settings-avatar-status" class="muted avatar-settings-status" role="status" aria-live="polite"></p>
   </section>
   <div class="settings-card settings-update-card">
     <div class="settings-card-heading"><span class="settings-card-icon" aria-hidden="true">↻</span><div><h2 id="settings-update-title">Mettre à jour le site</h2><p id="settings-update-description">Recharge la dernière version disponible.</p></div></div>
@@ -821,7 +826,7 @@
 <script src="vocabulary-definitions.js?v=20261129-definitions1"></script>
 <script src="vocabulary-definitions-i18n.js?v=20261202-i18nfix1"></script>
 <script src="vocabulary-bridge.js?v=20261216-vocabulary-ui1"></script>
-<script src="onboarding.js?v=20261220-avatar-phase1-migration1"></script>
+<script src="onboarding.js?v=20261221-avatar-settings-picker1"></script>
 <script src="settings-sharing.js?v=20261203-settings-share1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="collective-sync.js?v=20261204-phase4-monitor1"></script>
