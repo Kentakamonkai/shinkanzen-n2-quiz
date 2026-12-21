@@ -349,7 +349,7 @@ function renderAvatarCatalog(){
   hosts.forEach(host=>{host.innerHTML='<p class="avatar-catalog-unavailable" role="status">Le catalogue des personnages est indisponible. Réessaie après avoir rechargé la page.</p>';});
   return;
  }
- const label=entry=>String(entry.key||"").replace(/-expressions$/,"").replace(/-/g," ").replace(/\\b\\w/g,char=>char.toUpperCase());
+ const label=entry=>String(entry.key||"").replace(/-expressions$/,"").replace(/-/g," ").replace(/\b\w/g,char=>char.toUpperCase());
  hosts.forEach(host=>{
   host.innerHTML=entries.map(entry=>{
    const selected=Number(entry.id)===Number(player.setupComplete?player.avatarId:window.selectedAvatarId);
