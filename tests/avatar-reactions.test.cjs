@@ -32,7 +32,7 @@ test("the anger dialogue has a translation for every supported interface languag
   }
 });
 
-test("session completion displays the cheering pose and 頑張って", () => {
+test("quiz answer feedback no longer injects a second avatar portrait", () => {\n  assert.doesNotMatch(reactions, /showAnswerReaction/);\n  assert.match(reactions, /showSessionReaction/);\n});\n\ntest("session completion displays the cheering pose and 頑張って", () => {
   assert.match(app, /kimatsu:avatar-session-completed/);
   assert.match(app, /expression:"cheering"/);
   assert.match(app, /message:"頑張って"/);
