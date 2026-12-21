@@ -59,7 +59,7 @@ test("the manager resets to neutral on each new question and when a quiz is exit
 test("the companion is enlarged on desktop and mobile", () => {
   const css = read("kimatsu-avatar-manager.css");
   assert.match(css, /width: clamp\\(140px, 16vw, 196px\\)/);
-  assert.match(css, /width: 104px/);
+  assert.ok(css.includes("width: 104px"));
 });
 test("the companion tracks study context and only opens dialogue for meaningful moments", () => {
   assert.match(manager, /sessionStats = \{ answerCount: 0, correctStreak: 0, wrongStreak: 0 \}/);
