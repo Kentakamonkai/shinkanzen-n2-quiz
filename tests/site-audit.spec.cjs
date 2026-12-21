@@ -710,6 +710,22 @@ test("secondary pages render and settings can change locale", async ({ page }) =
   await expect(page.locator("#screen-settings")).toHaveClass(/active/);
   await page.locator("#settings-language-select").selectOption("zh-TW");
   await expect(page.locator("html")).toHaveAttribute("lang", /zh/);
+  await expect(page.locator('[data-settings-description="language"]')).toHaveText("選擇解說語言。");
+  await expect(page.locator('[data-settings-description="profile"]')).toHaveText("個人化你的個人資料。");
+  await expect(page.locator('[data-settings-description="appearance"]')).toHaveText("自訂學習空間的外觀。");
+  await expect(page.locator("#pwa-install-btn")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(page.locator("#pwa-install-btn .pwa-install-label")).toBeHidden();
+  await expect(page.locator(".brand-mark")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  const manifest = await page.evaluate(async () => {
+    const response = await fetch("./manifest.webmanifest");
+    return response.json();
+  });
+  expect(manifest.icons).toContainEqual(expect.objectContaining({
+    src: "./assets/Logo%20kimatsu.png",
+    sizes: "1024x1024",
+    type: "image/png",
+    purpose: "any"
+  }));
   await screenshot(page, "settings-taiwanese-chinese");
 });
 
