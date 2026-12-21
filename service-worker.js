@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v119";
+const CACHE_NAME = "akamonkai-study-pwa-v120";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -87,6 +87,8 @@ const APP_SHELL = [
   "./vocabulary-definitions.js",
   "./vocabulary-definitions-i18n.js",
   "./vocabulary-bridge.js",
+  "./onboarding-intro-refresh.js?v=20261222-semester-overview2",
+  "./onboarding-intro-refresh.css?v=20261222-semester-overview1",
   "./onboarding.js",
   "./collective-sync.js",
   "./collective-dashboard.js",
