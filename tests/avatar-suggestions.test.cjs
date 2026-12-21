@@ -1,8 +1,25 @@
 "use strict";
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path");
 const read=n=>fs.readFileSync(path.join(__dirname,"..",n),"utf8");
-const html=read("index.html"),app=read("app.js"),layout=read("dashboard-home-layout.js"),script=read("avatar-suggestions.js"),manager=read("kimatsu-avatar-manager.js"),worker=read("service-worker.js"),css=read("avatar-suggestions.css");
-test("dashboard card avatar and floating companion open revision suggestions by mouse and keyboard",()=>{assert.match(app,/id==="dashboard-avatar"\)window\.KIMATSUAvatarSuggestions\?\.open\(\)/);assert.match(manager,/window\.KIMATSUAvatarSuggestions\?\.open\(\)/);assert.match(manager,/is-dashboard-interactive/);assert.match(html,/id="avatar-suggestions-dialog"/);assert.match(script,/function open\(\)/);assert.match(script,/Escape/);assert.match(manager,/Clique pour ouvrir les suggestions de révision/);});
-test("suggestion actions route to existing study screens and profile",()=>{for(const id of ["dashboard-mistakes-btn","dashboard-sessions-btn","dashboard-tests-btn"])assert.ok(script.includes(id));assert.match(script,/data-mode="smart"/);assert.match(app,/kimatsu:avatar-open-profile/);assert.doesNotMatch(layout,/avatar\.addEventListener\(.click., openProfile\)/);});
-test("suggestion copy covers all 11 interface languages",()=>{for(const locale of ["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"])assert.ok(script.includes(locale+":{")||script.includes('"'+locale+'":{'),"missing "+locale);assert.match(script,/data-suggestion-copy/);});
-test("suggestion dialog is responsive, accessible, and precached",()=>{assert.match(html,/role="dialog" aria-modal="true"/);assert.match(css,/\.avatar-suggestions-overlay/);assert.match(css,/prefers-reduced-motion/);assert.match(worker,/avatar-suggestions\.js/);assert.match(worker,/akamonkai-study-pwa-v11[3-9]/);});
+const html=read("index.html"),app=read("app.js"),script=read("avatar-suggestions.js"),manager=read("kimatsu-avatar-manager.js"),worker=read("service-worker.js"),css=read("avatar-suggestions.css"),managerCss=read("kimatsu-avatar-manager.css");
+test("floating companion opens a single actionable random recommendation",()=>{
+ for(const id of ["dashboard-start","dashboard-n3-open","dashboard-vocabulary","dashboard-kanji","dashboard-theme-betsu"])assert.ok(script.includes('button:"'+id+'"'),id);
+ assert.match(script,/function choose\(\)/);assert.match(script,/Math\.floor\(Math\.random\(\)\*SUBJECTS\.length\)/);
+ assert.match(html,/id="avatar-suggestion-action"/);assert.match(html,/id="avatar-suggestion-subject"/);
+ assert.doesNotMatch(html,/data-avatar-suggestion=/);assert.match(script,/button\?\.click\(\)/);
+ assert.match(manager,/window\.KIMATSUAvatarSuggestions\?\.open\(\)/);
+});
+test("the small dashboard player-card avatar opens the character profile, not suggestions",()=>{
+ assert.match(app,/if\(id==="dashboard-avatar"\)screen\("profile"\)/);
+ assert.doesNotMatch(app,/if\(id==="dashboard-avatar"\)window\.KIMATSUAvatarSuggestions\?\.open\(\)/);
+ assert.match(manager,/is-dashboard-interactive/);
+});
+test("teacher presentation overlaps the panel and remains responsive",()=>{
+ assert.match(css,/avatar-suggestions-open/);assert.match(css,/avatar-suggestion-choice/);
+ assert.match(css,/@media\(max-width:680px\)/);assert.match(managerCss,/kimatsu-avatar-companion/);
+ assert.match(html,/role="dialog" aria-modal="true"/);
+});
+test("recommendation labels cover all 11 interface languages and the new assets are precached",()=>{
+ for(const locale of ["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"])assert.ok(script.includes(locale+":"),"missing "+locale);
+ assert.match(worker,/akamonkai-study-pwa-v115/);assert.match(worker,/avatar-suggestions\.js/);
+});
