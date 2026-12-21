@@ -12,7 +12,7 @@ test("the central avatar manager reads the existing player profile without chang
   assert.match(manager, /n2-player-profile-v1/);
   assert.match(manager, /profile\.avatarId/);
   assert.match(manager, /100/);
-  assert.match(manager, /144/);
+  assert.match(manager, /157/);
   assert.doesNotMatch(manager, /localStorage\.setItem|savePlayer|xp\s*=|completed\s*=/);
 });
 
