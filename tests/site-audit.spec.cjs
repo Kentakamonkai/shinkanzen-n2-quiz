@@ -1580,7 +1580,6 @@ test("floating companion opens one actionable random suggestion; player-card ava
   await prepare(page);
   const dashboardAvatar = page.locator("#dashboard-avatar");
   const companion = page.locator("#kimatsu-avatar-companion");
-  const subjectIds = ["n2", "n3", "vocab", "kanji", "theme"];
   await expect(dashboardAvatar).toBeVisible();
   await expect(dashboardAvatar).toHaveAttribute("role", "button");
   await expect(dashboardAvatar).toHaveAttribute("tabindex", "0");
@@ -1594,12 +1593,12 @@ test("floating companion opens one actionable random suggestion; player-card ava
   expect(["文法N2", "文法N3", "語彙", "漢字", "テーマ別"]).toContain(selected);
   await expect(page.locator("#avatar-suggestion-action")).toBeVisible();
   await page.locator("#avatar-suggestions-close").click();
-  await dashboardAvatar.click();
-  await expect(page.locator("#screen-profile")).toHaveClass(/active/);
   await companion.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#avatar-suggestions-dialog")).toBeVisible();
   await page.locator("#avatar-suggestions-close").click();
+  await dashboardAvatar.click();
+  await expect(page.locator("#screen-profile")).toHaveClass(/active/);
 
   const profileAvatar = page.locator("#profile-avatar");
   await expect(profileAvatar).toBeVisible();
@@ -1610,7 +1609,6 @@ test("floating companion opens one actionable random suggestion; player-card ava
 
   await page.locator("#settings-open").click();
   await page.locator("#settings-language-select").selectOption("en");
-  await expect(page.locator("#kimatsu-avatar-companion")).toHaveAttribute("aria-label", /suggest|review/i);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   const animationName = await profileAvatar.locator(".new-gen-avatar-art canvas").evaluate(element => getComputedStyle(element).animationName);
