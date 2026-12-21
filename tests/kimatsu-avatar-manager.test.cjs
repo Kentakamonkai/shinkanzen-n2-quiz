@@ -47,7 +47,7 @@ test("the manager script and companion stylesheet are loaded and precached with 
   assert.match(html, /kimatsu-avatar-manager\.css\?v=20261221-avatar-settings-picker1/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.js/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.css/);
-  assert.match(worker, /akamonkai-study-pwa-v110/);
+  assert.match(worker, /akamonkai-study-pwa-v111/);
 });
 
 test("the companion tracks study context and only opens dialogue for meaningful moments", () => {

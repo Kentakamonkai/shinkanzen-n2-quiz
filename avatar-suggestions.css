@@ -1,0 +1,17 @@
+.avatar-suggestions-overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:rgba(20,29,27,.56);backdrop-filter:blur(7px)}
+.avatar-suggestions-overlay[hidden]{display:none!important}
+.avatar-suggestions-panel{position:relative;width:min(680px,100%);max-height:min(88vh,760px);overflow:auto;padding:34px;background:var(--card,#fffdf6);border:1px solid var(--line,#d9d5c8);border-radius:16px;box-shadow:0 24px 80px rgba(15,25,22,.28)}
+.avatar-suggestions-close{position:absolute;right:16px;top:13px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(35,48,45,.08);color:var(--ink,#202c2a);font-size:26px;cursor:pointer}
+.avatar-suggestions-kicker{margin:0 0 9px;color:var(--orange,#c46b45);font-size:10px;font-weight:800;letter-spacing:.14em}
+.avatar-suggestions-panel h2{margin:0 44px 8px 0;font-family:var(--display-font,Georgia,serif);font-size:clamp(26px,4vw,36px);font-weight:600;line-height:1.15}
+.avatar-suggestions-lead{margin:0;color:var(--muted,#72807a);font-size:14px;line-height:1.6}
+.avatar-suggestions-recommendation{margin:22px 0 10px;color:var(--orange-dark,#9d4f32);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.avatar-suggestions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.avatar-suggestion-card{position:relative;display:grid;gap:7px;min-height:112px;padding:17px 42px 16px 17px;text-align:left;border:1px solid var(--line,#d9d5c8);border-radius:10px;background:#fffefa;color:var(--ink,#202c2a);cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
+.avatar-suggestion-card:hover{transform:translateY(-2px);border-color:var(--green,#486b58)}
+.avatar-suggestion-card strong{font-size:14px;line-height:1.3}.avatar-suggestion-card small{color:var(--muted,#72807a);font-size:12px;line-height:1.5}
+.avatar-suggestion-card>span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--orange,#c46b45)}
+.avatar-suggestion-card.is-recommended{border-color:var(--orange,#c46b45);background:rgba(196,107,69,.08);box-shadow:0 0 0 1px rgba(196,107,69,.12)}
+.avatar-suggestion-profile{grid-column:1/-1;min-height:76px}
+@media(max-width:560px){.avatar-suggestions-panel{padding:28px 18px 20px}.avatar-suggestions-grid{grid-template-columns:1fr}.avatar-suggestion-profile{grid-column:auto}.avatar-suggestion-card{min-height:88px}}
+@media(prefers-reduced-motion:reduce){.avatar-suggestion-card{transition:none}.avatar-suggestion-card:hover{transform:none}}

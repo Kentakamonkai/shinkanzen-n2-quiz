@@ -44,7 +44,7 @@ test("subject marks and progress bars use restrained metallic-blue styling with 
 });
 
 test("new Tests assets are included in the PWA shell and cache is bumped", () => {
-  assert.match(worker, /akamonkai-study-pwa-v110/);
+  assert.match(worker, /akamonkai-study-pwa-v111/);
   assert.match(worker, /\.\/tests-page-enhancements\.css/);
   assert.match(worker, /\.\/tests-page-enhancements\.js/);
 });

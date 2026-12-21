@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v110";
+const CACHE_NAME = "akamonkai-study-pwa-v111";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -10,6 +10,8 @@ const APP_SHELL = [
   "./avatar-dialogue-library.js",
   "./avatar-settings.js",
   "./kimatsu-avatar-manager.js",
+  "./avatar-suggestions.js",
+  "./avatar-suggestions.css",
   "./kimatsu-avatar-manager.css",
   "./assets/Avatars New Gen/avatar-catalog.new-gen.json",
   "./scripts/progress-dashboard-utils.js",
