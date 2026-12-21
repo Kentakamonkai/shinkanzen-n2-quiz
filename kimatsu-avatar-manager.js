@@ -77,8 +77,8 @@
       target.setAttribute("role", "button");
       target.setAttribute("tabindex", "0");
       target.removeAttribute("aria-live");
-      target.setAttribute("aria-label", document.querySelector("#avatar-suggestions-title")?.textContent || "Open revision suggestions");
-      target.setAttribute("title", document.querySelector("#avatar-suggestions-title")?.textContent || "Open revision suggestions");
+      target.setAttribute("aria-label", document.querySelector("#avatar-suggestions-title")?.textContent || "Ouvrir les suggestions de révision");
+      target.setAttribute("title", document.querySelector("#avatar-suggestions-title")?.textContent || "Ouvrir les suggestions de révision");
     } else {
       target.setAttribute("role", "status");
       target.setAttribute("aria-live", "polite");
@@ -125,6 +125,12 @@
     render();
     const dashboardAvatar = document.getElementById("dashboard-avatar");
     if (dashboardAvatar) new MutationObserver(() => requestAnimationFrame(render)).observe(dashboardAvatar, { childList: true, subtree: true });
+    // The floating companion must become non-interactive as soon as navigation leaves the dashboard.
+    if (window.MutationObserver && document.body) {
+      new MutationObserver(() => requestAnimationFrame(render)).observe(document.body, {
+        attributes: true, attributeFilter: ["class"], subtree: true
+      });
+    }
   }
 
   window.addEventListener("new-gen-avatar-catalog-ready", () => { runtimeReady = true; render(); });
