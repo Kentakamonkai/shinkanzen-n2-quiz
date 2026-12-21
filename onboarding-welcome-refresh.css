@@ -1,0 +1,73 @@
+/* First-visit language screen refresh */
+body:has(#screen-onboarding-language.active) .topbar-actions,
+body:has(#screen-onboarding-language.active) #pwa-install-help { display: none !important; }
+body:has(#screen-onboarding-language.active) .topbar { justify-content: space-between; }
+#screen-onboarding-language .welcome-stage {
+  width: min(760px, 100%);
+  margin: clamp(34px, 8vh, 92px) auto 0;
+  padding: clamp(26px, 5vw, 54px);
+  border: 1px solid rgba(91, 123, 111, .18);
+  border-radius: 30px;
+  background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(247,250,244,.88));
+  box-shadow: 0 24px 70px rgba(38, 57, 49, .10), inset 0 1px 0 rgba(255,255,255,.9);
+  text-align: center;
+}
+#screen-onboarding-language .welcome-message > p {
+  margin: 0 0 12px; color: #668477; font-size: 13px; font-weight: 800; letter-spacing: .24em;
+}
+#screen-onboarding-language .welcome-message h1 {
+  margin: 0; color: #203c33; font-family: var(--display-font, Georgia, serif);
+  font-size: clamp(48px, 8vw, 76px); line-height: 1.08; letter-spacing: .02em;
+}
+#screen-onboarding-language .welcome-message > span {
+  display: block; margin: 18px auto 30px; color: #66766e; font-size: 15px; line-height: 1.7;
+}
+#screen-onboarding-language .language-launch-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 16px;
+  min-width: 210px; min-height: 58px; padding: 0 26px; border: 1px solid #294f41;
+  border-radius: 16px; color: #fff; background: linear-gradient(135deg, #315f4d, #203f35);
+  box-shadow: 0 10px 24px rgba(36, 75, 59, .2); font-size: 16px; font-weight: 800;
+  letter-spacing: .08em; cursor: pointer; transition: transform .18s, box-shadow .18s;
+}
+#screen-onboarding-language .language-launch-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(36,75,59,.25); }
+#screen-onboarding-language .language-launch-btn span {
+  display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%;
+  background: rgba(255,255,255,.16); font-size: 18px; transition: transform .2s;
+}
+#screen-onboarding-language .language-launch-btn.opened span { transform: rotate(45deg); }
+#screen-onboarding-language .language-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px;
+  margin: 28px auto 0; max-width: 650px; text-align: left;
+}
+#screen-onboarding-language .language-grid.hidden { display: none; }
+#screen-onboarding-language .language-choice {
+  display: grid; grid-template-columns: 38px minmax(0,1fr) 18px; align-items: center; gap: 10px;
+  min-width: 0; min-height: 66px; padding: 10px 12px; border: 1px solid #e0e8e1;
+  border-radius: 15px; color: #294238; background: rgba(255,255,255,.88);
+  box-shadow: 0 4px 12px rgba(36,57,47,.035); cursor: pointer;
+  transition: border-color .18s, background .18s, transform .18s, box-shadow .18s;
+}
+#screen-onboarding-language .language-choice:hover,
+#screen-onboarding-language .language-choice:focus-visible {
+  transform: translateY(-2px); border-color: #83aa94; background: #f2f8f2;
+  box-shadow: 0 9px 20px rgba(45,88,66,.10); outline: none;
+}
+#screen-onboarding-language .language-choice > span {
+  display: grid; width: 36px; height: 36px; place-items: center; overflow: hidden;
+  border-radius: 50%; background: #f0f4ef;
+}
+#screen-onboarding-language .language-choice .lang-flag {
+  display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+}
+#screen-onboarding-language .language-choice strong {
+  overflow: hidden; color: inherit; font-size: 13px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap;
+}
+#screen-onboarding-language .language-choice b { color: #83a18f; font-size: 17px; text-align: right; }
+@media (max-width: 620px) {
+  #screen-onboarding-language .welcome-stage { margin-top: 22px; padding: 28px 17px; border-radius: 22px; }
+  #screen-onboarding-language .language-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #screen-onboarding-language .language-choice { grid-template-columns: 30px minmax(0,1fr); min-height: 60px; gap: 8px; padding: 8px; }
+  #screen-onboarding-language .language-choice > span { width: 30px; height: 30px; }
+  #screen-onboarding-language .language-choice b { display: none; }
+}
+@media (max-width: 360px) { #screen-onboarding-language .language-grid { grid-template-columns: 1fr; } }
