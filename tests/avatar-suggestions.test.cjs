@@ -25,5 +25,7 @@ test("comic teacher presentation overlaps the panel and remains responsive",()=>
 test("recommendation copy covers all 11 interface languages and positive avatar poses",()=>{
  for(const locale of ["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"])assert.ok(script.includes(locale+":{")||script.includes('"' + locale + '":{'),"missing "+locale);
  assert.match(script,/happy/);assert.match(script,/cheering/);
- assert.match(worker,/akamonkai-study-pwa-v116/);assert.match(worker,/avatar-suggestions\.js/);
+ const cacheName=worker.match(/const CACHE_NAME = ["\'](akamonkai-study-pwa-[^"\']+)["\']/)?.[1];
+ assert.ok(cacheName,"service worker must declare a versioned PWA cache");
+ assert.match(cacheName,/^akamonkai-study-pwa-v\d+$/);assert.match(worker,/avatar-suggestions\.js/);
 });

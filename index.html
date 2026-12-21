@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml">
+<link rel="icon" href="./assets/Logo%20kimatsu.png" type="image/png">
 <link rel="stylesheet" href="styles.css?v=20261221-avatar-quiz-lifecycle1">
-<link rel="stylesheet" href="brand-panda-refresh.css?v=20261221-brand-panda1">
+<link rel="stylesheet" href="brand-panda-refresh.css?v=20261221-app-logo-settings-i18n2">
 <link rel="stylesheet" href="avatar-reactions.css?v=20261220-reactions1">
 <link rel="stylesheet" href="kimatsu-avatar-manager.css?v=20261221-avatar-companion-interaction1">
 <link rel="stylesheet" href="avatar-suggestions.css?v=20261221-companion-comic1">
@@ -488,17 +488,17 @@
 <section id="screen-settings" class="screen settings-screen">
   <div class="section-heading"><p class="eyebrow" data-onboarding="settingsKicker">PERSONALISATION</p><h1 data-onboarding="settingsTitle">Paramètres</h1><p class="muted" data-onboarding="settingsLead">Modifie ta langue et ton pseudo.</p></div>
   <div class="settings-card settings-language-card">
-    <div class="settings-card-heading"><span class="settings-card-icon" aria-hidden="true">文</span><div><h2 data-onboarding="languageSetting">Langue</h2><p>Choisis la langue des explications.</p></div></div>
+    <div class="settings-card-heading"><span class="settings-card-icon" aria-hidden="true">文</span><div><h2 data-onboarding="languageSetting">Langue</h2><p data-settings-description="language">Choisis la langue des explications.</p></div></div>
     <label class="settings-field"><span data-onboarding="languageSetting">Langue</span><span class="settings-language-row"><img id="settings-language-flag" class="lang-flag settings-language-flag" src="https://flagcdn.com/w40/fr.png" alt=""><select id="settings-language-select"></select></span></label>
     <button id="settings-back-language" class="secondary-btn settings-language-back" type="button" data-onboarding="back">Retour</button>
   </div>
   <div class="settings-card settings-name-card">
-    <div class="settings-card-heading"><span class="settings-card-icon" aria-hidden="true">＠</span><div><h2 data-onboarding="nickname">Pseudo</h2><p>Personnalise ton profil.</p></div></div>
+    <div class="settings-card-heading"><span class="settings-card-icon" aria-hidden="true">＠</span><div><h2 data-onboarding="nickname">Pseudo</h2><p data-settings-description="profile">Personnalise ton profil.</p></div></div>
     <label class="settings-field"><span data-onboarding="nickname">Pseudo</span><input id="settings-name-input" maxlength="18" autocomplete="nickname"></label>
     <button id="settings-save-profile" class="primary-btn" type="button" data-onboarding="saveSettings">Enregistrer</button>
   </div>
   <div class="settings-card settings-theme-card">
-    <div class="settings-card-heading"><span class="settings-card-icon" aria-hidden="true">◐</span><div><h2 data-theme-setting-label>Thème de couleurs</h2><p>Personnalise l’apparence de ton espace.</p></div></div>
+    <div class="settings-card-heading"><span class="settings-card-icon" aria-hidden="true">◐</span><div><h2 data-theme-setting-label>Thème de couleurs</h2><p data-settings-description="appearance">Personnalise l’apparence de ton espace.</p></div></div>
     <label class="settings-field theme-setting-field"><span data-theme-setting-label>Thème de couleurs</span><select id="settings-theme-select" aria-label="Thème de couleurs"><option value="night">Nuit</option><option value="sakura">Sakura</option><option value="matcha">Matcha</option><option value="retro">Rétro 8 bits</option><option value="classic">Naturel</option></select><small data-theme-setting-hint>Personnalise les couleurs de ton espace de révision.</small></label>
   </div>
   <section id="avatar-settings-card" class="settings-card avatar-settings-card" aria-labelledby="avatar-settings-title">
