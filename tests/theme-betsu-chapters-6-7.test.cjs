@@ -13,7 +13,7 @@ function load() {
 test("テーマ別 chapters 6–7 provide complete source inventories", () => {
   const w = load(), d = w.THEME_BETSU_DATA;
   assert.equal(d.vocabulary.filter(x => x[0] === 6).length, 32);
-  assert.equal(d.vocabulary.filter(x => x[0] === 7).length, 37);
+  assert.equal(d.vocabulary.filter(x => x[0] === 7).length, 38);
   assert.equal(d.grammar.filter(x => x[0] === 6).length, 5);
   assert.equal(d.grammar.filter(x => x[0] === 7).length, 5);
   assert.equal(d.kanji.filter(x => x[0] === 6).length, 18);
