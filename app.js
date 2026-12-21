@@ -1175,7 +1175,8 @@ function translateUi(){
   const languageSelect=$("language-select");if(languageSelect)languageSelect.setAttribute("aria-label",t("languageLabel"));
   const homeButton=$("global-home-btn");if(homeButton)homeButton.setAttribute("aria-label",t("home"));
   const brandLink=document.querySelector(".brand");if(brandLink)brandLink.setAttribute("aria-label",t("home"));
-  if(typeof updateAvatarAccessibilityLabels==="function")updateAvatarAccessibilityLabels();
+  if(typeof updateAvatarAccessibilityLabels==="function")window.addEventListener("kimatsu:avatar-open-profile",()=>screen("profile"));
+updateAvatarAccessibilityLabels();
   window.N3Study?.translate?.();
 }
 function setAppLanguage(code){
@@ -2514,9 +2515,9 @@ function updateAvatarAccessibilityLabels(){
  container.classList.add("avatar-interactive");
  container.setAttribute("role","button");
  container.setAttribute("tabindex","0");
- container.addEventListener("click",()=>playAvatarClickMotion(container));
+ container.addEventListener("click",()=>{playAvatarClickMotion(container);if(id==="dashboard-avatar")window.KIMATSUAvatarSuggestions?.open();});
  container.addEventListener("keydown",event=>{
-  if(event.key==="Enter"||event.key===" "){event.preventDefault();playAvatarClickMotion(container);}
+  if(event.key==="Enter"||event.key===" "){event.preventDefault();playAvatarClickMotion(container);if(id==="dashboard-avatar")window.KIMATSUAvatarSuggestions?.open();}
  });
 });
 updateAvatarAccessibilityLabels();
