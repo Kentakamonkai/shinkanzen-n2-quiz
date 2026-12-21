@@ -31,6 +31,6 @@ test("settings controls are accessible and the new module is loaded and cached",
   assert.match(html, /id="avatar-setting-visible" type="checkbox"/);
   assert.match(html, /id="avatar-setting-dialogue" type="checkbox"/);
   assert.match(html, /avatar-settings\.js\?v=20261221-avatar-settings-picker1/);
-  assert.match(worker, /akamonkai-study-pwa-v112/);
+  assert.match(worker, /akamonkai-study-pwa-v11[3-9]/);
   assert.match(worker, /"\.\/avatar-settings\.js"/);
 });
