@@ -1562,15 +1562,15 @@ function renderAvatarReport(rows){
  const newGenVersion="2026-12-new-gen-v1",legacyVersion="2026-12-pack-v1";
  if(!rows?.length){el.textContent=adminText("noProfiles");return;}
  const validId=(x,min,max)=>Number.isInteger(Number(x.avatar_id))&&Number(x.avatar_id)>=min&&Number(x.avatar_id)<=max;
- const current=rows.filter(x=>x.avatar_catalog_version===newGenVersion&&validId(x,100,144));
+ const current=rows.filter(x=>x.avatar_catalog_version===newGenVersion&&validId(x,100,157));
  const legacy=rows.filter(x=>x.avatar_catalog_version===legacyVersion&&validId(x,0,19));
  const unverified=rows.filter(x=>x.avatar_id!==null&&x.avatar_id!==undefined&&(!x.avatar_catalog_version||x.avatar_catalog_version==="legacy-unknown"));
  const waiting=rows.filter(x=>x.avatar_id===null||x.avatar_id===undefined);
  const different=rows.filter(x=>x.avatar_catalog_version&&![newGenVersion,legacyVersion,"legacy-unknown"].includes(x.avatar_catalog_version));
- const invalid=rows.filter(x=>x.avatar_id!==null&&x.avatar_id!==undefined&&(!Number.isInteger(Number(x.avatar_id))||!((x.avatar_catalog_version===newGenVersion&&validId(x,100,144))||(x.avatar_catalog_version===legacyVersion&&validId(x,0,19))||(unverified.includes(x)&&Number(x.avatar_id)>=0&&Number(x.avatar_id)<=144))));
+ const invalid=rows.filter(x=>x.avatar_id!==null&&x.avatar_id!==undefined&&(!Number.isInteger(Number(x.avatar_id))||!((x.avatar_catalog_version===newGenVersion&&validId(x,100,157))||(x.avatar_catalog_version===legacyVersion&&validId(x,0,19))||(unverified.includes(x)&&Number(x.avatar_id)>=0&&Number(x.avatar_id)<=157))));
  const status=x=>{
   if(x.avatar_id===null||x.avatar_id===undefined)return adminText("avatarWaiting");
-  if(x.avatar_catalog_version===newGenVersion&&validId(x,100,144))return adminText("avatarCurrent")+" · New Gen #"+x.avatar_id;
+  if(x.avatar_catalog_version===newGenVersion&&validId(x,100,157))return adminText("avatarCurrent")+" · New Gen #"+x.avatar_id;
   if(x.avatar_catalog_version===legacyVersion&&validId(x,0,19))return adminText("avatarOther")+" · Legacy #"+x.avatar_id;
   if(invalid.includes(x))return adminText("avatarInvalid")+" · #"+x.avatar_id;
   if(x.avatar_catalog_version&&x.avatar_catalog_version!=="legacy-unknown")return adminText("avatarOther")+" · "+x.avatar_catalog_version+" · #"+x.avatar_id;
