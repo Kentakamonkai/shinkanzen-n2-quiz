@@ -6,16 +6,16 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "assets/Avatars New Gen/avatar-catalog.new-gen.json"), "utf8"));
 
-test("New Gen catalog registers 45 distinct designs with runtime enabled and no profile migration", () => {
-  assert.equal(manifest.entries.length, 45);
+test("New Gen catalog registers 58 distinct designs with runtime enabled and no profile migration", () => {
+  assert.equal(manifest.entries.length, 58);
   assert.equal(manifest.status, "runtime-enabled");
   assert.equal(manifest.legacyCompatibility.migrationApplied, false);
 });
 
 test("New Gen IDs are unique and isolated from legacy IDs 0–19", () => {
   const ids = manifest.entries.map(entry => entry.id);
-  assert.equal(new Set(ids).size, 45);
-  assert.ok(ids.every(id => id >= 100 && id <= 144));
+  assert.equal(new Set(ids).size, 58);
+  assert.ok(ids.every(id => id >= 100 && id <= 157));
   assert.deepEqual(manifest.legacyCompatibility.reservedNumericIds, [0, 19]);
 });
 
@@ -65,4 +65,15 @@ test("Robot uses five source-sheet poses and its isolated sixth pose", () => {
   assert.ok(robot);
   assert.equal(robot.expressions.filter(expression => expression.source === "sprite-sheet").length, 5);
   assert.equal(robot.expressions.find(expression => expression.id === "cheering").source, "standalone-pose");
+});
+
+test("the 13 December additions are registered as distinct six-expression avatars", () => {
+  const additions = manifest.entries.filter(entry => entry.id >= 145 && entry.id <= 157);
+  assert.equal(additions.length, 13);
+  assert.deepEqual(additions.map(entry => entry.id), Array.from({ length: 13 }, (_, index) => index + 145));
+  for (const entry of additions) {
+    assert.equal(entry.poseCount, 6, entry.key);
+    assert.deepEqual(entry.expressions.map(expression => expression.id), ["neutral", "happy", "surprised", "sad", "angry", "cheering"], entry.key);
+    assert.ok(fs.existsSync(path.join(root, entry.asset)), entry.asset);
+  }
 });

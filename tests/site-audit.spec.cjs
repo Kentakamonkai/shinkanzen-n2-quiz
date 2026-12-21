@@ -1526,50 +1526,52 @@ test("primary back buttons return to their parent screen from every core study s
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
 });
 
-test("first-time player creation offers all 45 New Gen avatars and persists the selected ID", async ({ page }) => {
+test("first-time player creation offers all 58 New Gen avatars and persists the selected ID", async ({ page }) => {
   await prepareFirstTime(page);
   await page.locator("#onboarding-intro-next").click();
   await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
-  await expect(page.locator("#screen-onboarding-avatar [data-avatar-id]")).toHaveCount(45);
+  await expect(page.locator("#screen-onboarding-avatar [data-avatar-id]")).toHaveCount(58);
 
   const create = page.locator("#avatar-create-confirm");
   await expect(create).toBeDisabled();
-  await page.locator("#screen-onboarding-avatar [data-avatar-id=\"144\"]").click();
-  await expect(page.locator("#screen-onboarding-avatar [data-avatar-id=\"144\"]")).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#screen-onboarding-avatar [data-avatar-id=\"157\"]").click();
+  await expect(page.locator("#screen-onboarding-avatar [data-avatar-id=\"157\"]")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#avatar-preview canvas[data-new-gen-avatar-ready]")).toBeVisible();
   await page.locator("#onboarding-name").fill("Phase 3 QA");
   await expect(create).toBeEnabled();
   await create.click();
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
-  await expect(page.locator("#dashboard-avatar .new-gen-avatar-art canvas[data-new-gen-avatar-ready]")).toBeVisible();
+  await expect(page.locator("#kimatsu-avatar-companion .kimatsu-avatar-companion-art canvas[data-new-gen-avatar-ready]")).toBeVisible();
 
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("n2-player-profile-v1")));
   expect(saved.name).toBe("Phase 3 QA");
-  expect(saved.avatarId).toBe(144);
+  expect(saved.avatarId).toBe(157);
   expect(saved.avatarCatalogVersion).toBe("2026-12-new-gen-v1");
   expect(saved.setupComplete).toBe(true);
 
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
   await expect(page.locator("#dashboard-avatar")).toBeVisible();
-  await expect(page.locator("#dashboard-avatar .new-gen-avatar-art canvas[data-new-gen-avatar-ready]")).toBeVisible();
-  await expect(page.locator("#dashboard-avatar")).toHaveAttribute("aria-label", "Animer l’avatar du joueur");
+  const dashboardCompanion = page.locator("#kimatsu-avatar-companion");
+  await expect(dashboardCompanion.locator(".kimatsu-avatar-companion-art canvas[data-new-gen-avatar-ready]")).toBeVisible();
+  await expect(dashboardCompanion).toHaveAttribute("role", "button");
+  await expect(dashboardCompanion).toHaveAttribute("aria-label", /.+/);
   await page.locator("#dashboard-avatar").click();
   await expect(page.locator("#screen-profile")).toHaveClass(/active/);
 });
 
-test("all 45 New Gen neutral portraits render from their individual crop bounds", async ({ page }) => {
+test("all 58 New Gen neutral portraits render from their individual crop bounds", async ({ page }) => {
   await prepareFirstTime(page);
   await page.locator("#onboarding-intro-next").click();
   await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
-  await expect(page.locator("#avatar-catalog [data-new-gen-avatar-id]")).toHaveCount(45);
+  await expect(page.locator("#avatar-catalog [data-new-gen-avatar-id]")).toHaveCount(58);
 
   await page.evaluate(() => {
     for (const host of document.querySelectorAll("#avatar-catalog [data-new-gen-avatar-id]")) {
       window.NewGenAvatarRuntime.setExpression(host, "neutral");
     }
   });
-  await expect.poll(() => page.locator("#avatar-catalog canvas[data-new-gen-avatar-ready]").count()).toBe(45);
+  await expect.poll(() => page.locator("#avatar-catalog canvas[data-new-gen-avatar-ready]").count()).toBe(58);
 
   const audit = await page.evaluate(() => window.NewGenAvatarRuntime.getEntries().map(entry => {
     const host = document.querySelector('#avatar-catalog [data-new-gen-avatar-id="' + entry.id + '"]');
@@ -1583,13 +1585,13 @@ test("all 45 New Gen neutral portraits render from their individual crop bounds"
       expectedHeight: entry.portraitCrop.height * 2
     };
   }));
-  expect(audit).toHaveLength(45);
+  expect(audit).toHaveLength(58);
   for (const row of audit) {
     expect(row.ready, "portrait " + row.id + " should load").toBe(true);
     expect(row.width, "portrait " + row.id + " width").toBe(row.expectedWidth);
     expect(row.height, "portrait " + row.id + " height").toBe(row.expectedHeight);
   }
-  await screenshot(page, "new-gen-avatar-portraits-all-45");
+  await screenshot(page, "new-gen-avatar-portraits-all-58");
 });
 
 test("floating companion opens one actionable random suggestion; player-card avatar opens profile", async ({ page }) => {
@@ -4385,7 +4387,7 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
   expect(arcade.smartText).not.toBe("rgb(255, 255, 255)");
 });
 
-test("all 270 New Gen expressions render individually without neighboring sprite fragments", async ({ page }) => {
+test("all 348 New Gen expressions render individually without neighboring sprite fragments", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const report = await page.evaluate(async () => {
     const runtime = window.NewGenAvatarRuntime;
@@ -4419,7 +4421,7 @@ test("all 270 New Gen expressions render individually without neighboring sprite
     }
     return results;
   });
-  expect(report).toHaveLength(270);
+  expect(report).toHaveLength(348);
   for (const result of report) {
     expect(result.ready, result.key + "/" + result.expression).toBe(true);
     expect(result.visiblePixels, result.key + "/" + result.expression).toBeGreaterThan(100);

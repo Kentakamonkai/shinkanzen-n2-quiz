@@ -22,8 +22,8 @@ test("legacy migration is explicit and only changes avatar fields on the existin
   assert.match(onboarding, /dialog\.addEventListener\("cancel",event=>event\.preventDefault\(\)\)/);
 });
 
-test("avatar picker uses the canonical 45-entry catalog and supports later changes", () => {
-  assert.match(onboarding, /entries\.length!==45/);
+test("avatar picker uses the canonical 58-entry catalog and supports later changes", () => {
+  assert.match(onboarding, /entries\.length!==58/);
   assert.match(onboarding, /kimatsu-change-avatar/);
   assert.match(onboarding, /NewGenAvatarRuntime\.hydrate\(dialog\)/);
 });
@@ -31,6 +31,6 @@ test("avatar picker uses the canonical 45-entry catalog and supports later chang
 test("admin avatar report distinguishes New Gen from legacy catalog IDs", () => {
   assert.match(admin, /2026-12-new-gen-v1/);
   assert.match(admin, /2026-12-pack-v1/);
-  assert.match(admin, /validId\(x,100,144\)/);
+  assert.match(admin, /validId\(x,100,157\)/);
   assert.match(admin, /validId\(x,0,19\)/);
 });

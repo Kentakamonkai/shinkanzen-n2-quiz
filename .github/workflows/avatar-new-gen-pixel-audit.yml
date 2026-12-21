@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "assets/Avatars New Gen/**"
+      - "assets/Gemini_Generated_Image_*.png"
       - "scripts/audit-avatar-new-gen-pixels.py"
       - ".github/workflows/avatar-new-gen-pixel-audit.yml"
   workflow_dispatch:

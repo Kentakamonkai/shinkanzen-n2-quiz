@@ -12,13 +12,13 @@ if (manifest.schemaVersion !== 1) fail("Unsupported schemaVersion.");
 if (manifest.catalogId !== "new-gen") fail("Unexpected catalogId.");
 if (manifest.catalogVersion !== "2026-12-new-gen-v1") fail("Unexpected catalogVersion.");
 if (manifest.status !== "runtime-enabled") fail("Catalog must be runtime-enabled after the avatar runtime integration.");
-if (!Array.isArray(manifest.entries) || manifest.entries.length !== 45) fail("Expected exactly 45 New Gen character entries.");
+if (!Array.isArray(manifest.entries) || manifest.entries.length !== 58) fail("Expected exactly 58 New Gen character entries.");
 
 const ids = new Set();
 const keys = new Set();
 const expectedExpressions = ["neutral", "happy", "surprised", "sad", "angry", "cheering"];
 for (const entry of manifest.entries || []) {
-  if (!Number.isInteger(entry.id) || entry.id < 100 || entry.id > 144) fail(`Invalid reserved New Gen ID: ${entry.id}`);
+  if (!Number.isInteger(entry.id) || entry.id < 100 || entry.id > 157) fail(`Invalid reserved New Gen ID: ${entry.id}`);
   if (ids.has(entry.id)) fail(`Duplicate numeric ID: ${entry.id}`);
   ids.add(entry.id);
   if (!entry.key || keys.has(entry.key)) fail(`Missing or duplicate key: ${entry.key}`);
@@ -59,7 +59,7 @@ for (const entry of manifest.entries || []) {
     }
   }
 }
-if (ids.size !== 45) fail("Numeric IDs must be unique across all 45 entries.");
+if (ids.size !== 58) fail("Numeric IDs must be unique across all 58 entries.");
 if (manifest.legacyCompatibility?.reservedNumericIds?.[0] !== 0 || manifest.legacyCompatibility?.reservedNumericIds?.[1] !== 19) fail("Legacy numeric ID range was changed.");
 if (manifest.legacyCompatibility?.migrationApplied !== false) fail("Catalog registration must not claim a player migration.");
 
@@ -67,5 +67,5 @@ if (failures.length) {
   console.error(failures.map(item => `- ${item}`).join("\n"));
   process.exitCode = 1;
 } else {
-  console.log("Avatar New Gen catalog valid: 45 unique designs, six declared poses each, reviewed neutral portrait crops in bounds, legacy IDs preserved.");
+  console.log("Avatar New Gen catalog valid: 58 unique designs, six declared poses each, reviewed neutral portrait crops in bounds, legacy IDs preserved.");
 }

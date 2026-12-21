@@ -50,7 +50,7 @@
   }
 
   function selectedAvatarId() {
-    try { const profile=JSON.parse(localStorage.getItem("n2-player-profile-v1")||"{}");const id=Number(profile.avatarId);return Number.isInteger(id)&&id>=100&&id<=144?id:null; }
+    try { const profile=JSON.parse(localStorage.getItem("n2-player-profile-v1")||"{}");const id=Number(profile.avatarId);return Number.isInteger(id)&&id>=100&&id<=157?id:null; }
     catch(error){return null;}
   }
   function createTracker(options={}) {

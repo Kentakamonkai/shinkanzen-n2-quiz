@@ -10,7 +10,7 @@ function load(){
   if(!response.ok)throw new Error("Avatar New Gen catalog unavailable: "+response.status);
   return response.json();
  }).then(data=>{
-  if(!Array.isArray(data.entries)||data.entries.length!==45)throw new Error("Avatar New Gen catalog must contain 45 entries");
+  if(!Array.isArray(data.entries)||data.entries.length!==58)throw new Error("Avatar New Gen catalog must contain 45 entries");
   manifest=data;byId.clear();data.entries.forEach(entry=>byId.set(Number(entry.id),entry));
   window.dispatchEvent(new CustomEvent("new-gen-avatar-catalog-ready",{detail:{count:byId.size,version:data.catalogVersion}}));
   hydrate(document);return data;

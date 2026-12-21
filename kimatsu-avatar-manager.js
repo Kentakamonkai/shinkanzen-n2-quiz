@@ -2,7 +2,7 @@
   "use strict";
   const PROFILE_KEY = "n2-player-profile-v1";
   const MIN_AVATAR_ID = 100;
-  const MAX_AVATAR_ID = 144;
+  const MAX_AVATAR_ID = 157;
   const EXPRESSIONS = new Set(["neutral", "happy", "surprised", "sad", "angry", "cheering"]);
   let host = null;
   let avatarId = null;
@@ -186,5 +186,5 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, { once: true });
   else initialize();
-  if (window.NewGenAvatarRuntime?.getEntries?.().length === 45) { runtimeReady = true; render(); }
+  if (window.NewGenAvatarRuntime?.getEntries?.().length === 58) { runtimeReady = true; render(); }
 })();

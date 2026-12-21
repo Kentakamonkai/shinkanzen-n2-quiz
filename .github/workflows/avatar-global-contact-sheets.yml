@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "assets/Avatars New Gen/**"
+      - "assets/Gemini_Generated_Image_*.png"
       - "axolotl-mascot-expressions.png"
       - "mascot-collection-*.png"
       - "ninja-cat-mascot-expressions.png"
