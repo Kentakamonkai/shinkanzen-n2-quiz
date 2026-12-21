@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="styles.css?v=20261221-avatar-quiz-lifecycle1">
 <link rel="stylesheet" href="avatar-reactions.css?v=20261220-reactions1">
 <link rel="stylesheet" href="kimatsu-avatar-manager.css?v=20261221-avatar-settings-picker1">
+<link rel="stylesheet" href="avatar-suggestions.css?v=20261221-avatar-revision-suggestions1">
 <link rel="stylesheet" href="player-card-avatar-crop.css?v=20261221-player-card-crop1">
 <link rel="stylesheet" href="progress-dashboard.css?v=20261216-stats-language-icons1">
 <link rel="stylesheet" href="course-structure.css?v=20261214-school-wide-exams1">
@@ -225,6 +226,18 @@
   <p class="dashboard-admin-signature">健太</p>
   <div class="dashboard-compat hidden" aria-hidden="true"><button id="dashboard-training"></button><select id="dashboard-language-select"><option value="fr">Français</option></select><span id="daily-mission-count"></span><i id="daily-mission-fill"></i><p id="daily-mission-status"></p><button id="daily-mission-start"></button></div>
 </section>
+<div id="avatar-suggestions-dialog" class="avatar-suggestions-overlay" hidden>
+<section class="avatar-suggestions-panel" role="dialog" aria-modal="true" aria-labelledby="avatar-suggestions-title">
+<button id="avatar-suggestions-close" class="avatar-suggestions-close" type="button" aria-label="Fermer">×</button>
+<p class="avatar-suggestions-kicker" data-suggestion-copy="kicker"></p><h2 id="avatar-suggestions-title" data-suggestion-copy="title"></h2><p class="avatar-suggestions-lead" data-suggestion-copy="lead"></p>
+<p class="avatar-suggestions-recommendation" data-suggestion-copy="recommendation"></p>
+<div class="avatar-suggestions-grid">
+<button class="avatar-suggestion-card" data-avatar-suggestion="mistakes"><strong data-suggestion-copy="mistakesTitle"></strong><small data-suggestion-copy="mistakesLead"></small><span>→</span></button>
+<button class="avatar-suggestion-card" data-avatar-suggestion="smart"><strong data-suggestion-copy="smartTitle"></strong><small data-suggestion-copy="smartLead"></small><span>→</span></button>
+<button class="avatar-suggestion-card" data-avatar-suggestion="sessions"><strong data-suggestion-copy="sessionsTitle"></strong><small data-suggestion-copy="sessionsLead"></small><span>→</span></button>
+<button class="avatar-suggestion-card" data-avatar-suggestion="tests"><strong data-suggestion-copy="testsTitle"></strong><small data-suggestion-copy="testsLead"></small><span>→</span></button>
+<button class="avatar-suggestion-card avatar-suggestion-profile" id="avatar-suggestion-profile" data-avatar-suggestion="profile"><strong data-suggestion-copy="profileTitle"></strong><small data-suggestion-copy="profileLead"></small><span>→</span></button>
+</div></section></div>
 <section id="screen-agenda" class="screen app-page agenda-screen"><div class="section-heading"><p class="eyebrow" data-home-revision="agendaKicker">AGENDA // 学習予定</p><h1 data-home-revision="agendaTitle">Agenda</h1><p class="muted" data-home-revision="agendaLead">Tes prochaines échéances, sous contrôle.</p></div><button id="agenda-back" class="secondary-btn agenda-back-btn" type="button" data-home-revision="back">← Retour à l'accueil</button></section>
 <section id="screen-tests" class="screen app-page tests-screen">
   <div class="tests-page-topline">
@@ -809,11 +822,12 @@
 <script src="random-all-results.js?v=20261206-random-02-report1"></script>
 <script src="scripts/progress-chart-utils.js?v=20261212-random-restart-reading1"></script>
 <script src="avatar-new-gen-runtime.js?v=20261220-new-gen-avatar-reactions1"></script>
-<script src="app.js?v=20261221-avatar-settings-picker1"></script>
+<script src="app.js?v=20261221-avatar-revision-suggestions2"></script>
 <script src="avatar-reactions.js?v=20261221-avatar-quiz-lifecycle1"></script>
 <script src="avatar-dialogue-library.js?v=20261221-phase7-settings1"></script>
 <script src="avatar-settings.js?v=20261221-avatar-settings-picker1"></script>
 <script src="kimatsu-avatar-manager.js?v=20261221-avatar-quiz-lifecycle1"></script>
+<script src="avatar-suggestions.js?v=20261221-avatar-revision-suggestions1"></script>
 <script src="scripts/progress-dashboard-utils.js?v=20261217-radar-empty-subjects1"></script>
 <script src="progress-dashboard.js?v=20261217-radar-empty-subjects1"></script>
 <script src="n3.js?v=20261221-avatar-quiz-lifecycle1"></script>
@@ -847,7 +861,7 @@
 <script src="update-manager.js?v=20261217-settings-update-i18n1"></script>
 <script src="question-lists.js?v=20261217-favorites-v1"></script>
 <script src="course-structure.js?v=20261212-home-player-compact1"></script>
-<script src="dashboard-home-layout.js?v=20261217-player-hints1"></script>
+<script src="dashboard-home-layout.js?v=20261221-avatar-revision-suggestions1"></script>
 <script src="exam-calendar.js?v=20261216-agenda-bind-guard1"></script>
 <script src="scripts/kotoba-canonical-runtime.js?v=20261209-kotoba-phase3-bootstrap1"></script>
 <script src="scripts/kotoba-canonical-legacy-adapter.js?v=20261209-kotoba-phase3-bootstrap1"></script>
