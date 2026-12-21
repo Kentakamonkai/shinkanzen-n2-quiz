@@ -30,6 +30,6 @@ test("the settings module is loaded and cached by the updated PWA shell", () => 
   assert.match(html, /avatar-settings\.js\?v=20261221-avatar-always-on1/);
   const cacheName = worker.match(/const CACHE_NAME = ["\'](akamonkai-study-pwa-[^"\']+)["\']/)?.[1];
   assert.ok(cacheName, "service worker must declare a versioned PWA cache");
-  assert.match(cacheName, /^akamonkai-study-pwa-v\\d+$/, "PWA cache name must use the versioned cache convention");
+  assert.match(cacheName, /^akamonkai-study-pwa-v\d+$/, "PWA cache name must use the versioned cache convention");
   assert.match(worker, /"\.\/avatar-settings\.js"/);
 });
