@@ -342,30 +342,45 @@ function buildLanguageOptions(){
   updateLanguageFlag(select?.value||state.lang);
 }
 function renderAvatarCatalog(){
- const host=$("avatar-catalog");if(!host)return;
  const entries=window.NewGenAvatarRuntime?.getEntries?.()||[];
- if(entries.length){
-  const label=entry=>String(entry.key||"").replace(/-expressions$/,"").replace(/-/g," ").replace(/\b\w/g,char=>char.toUpperCase());
-  host.innerHTML=entries.map(entry=>'<button type="button" class="avatar-choice" data-avatar-id="'+entry.id+'" aria-pressed="false" aria-label="'+label(entry.key)+'"><span class="avatar-choice-art new-gen-avatar-art" data-new-gen-avatar-id="'+entry.id+'"></span><small>'+label(entry.key)+'</small></button>').join("");
-  window.NewGenAvatarRuntime.hydrate(host);return;
+ const hosts=["avatar-catalog","settings-avatar-catalog"].map(id=>$(id)).filter(Boolean);
+ if(!hosts.length)return;
+ if(!entries.length){
+  hosts.forEach(host=>{host.innerHTML='<p class="avatar-catalog-unavailable" role="status">Le catalogue des personnages est indisponible. Réessaie après avoir rechargé la page.</p>';});
+  return;
  }
- host.innerHTML='<p class="avatar-catalog-unavailable" role="status">Le catalogue des personnages est indisponible. Réessaie après avoir rechargé la page.</p>';
+ const label=entry=>String(entry.key||"").replace(/-expressions$/,"").replace(/-/g," ").replace(/\b\w/g,char=>char.toUpperCase());
+ hosts.forEach(host=>{
+  host.innerHTML=entries.map(entry=>{
+   const selected=Number(entry.id)===Number(player.setupComplete?player.avatarId:window.selectedAvatarId);
+   return '<button type="button" class="avatar-choice'+(selected?' selected':'')+'" data-avatar-id="'+entry.id+'" aria-pressed="'+String(selected)+'" aria-label="'+label(entry.key)+'"><span class="avatar-choice-art new-gen-avatar-art" data-new-gen-avatar-id="'+entry.id+'"></span><small>'+label(entry.key)+'</small></button>';
+  }).join("");
+  window.NewGenAvatarRuntime.hydrate(host);
+ });
 }
 function updatePlayerCreateButton(){
  const confirm=$("avatar-create-confirm"),name=$("onboarding-name");
  if(confirm)confirm.disabled=!(Number.isInteger(window.selectedAvatarId)&&!!name?.value.trim());const note=$("onboarding-name-required");if(note)note.hidden=!!name?.value.trim();
 }
-function selectAvatar(id){
- const numericId=Number(id),item=AVATARS.find(x=>x.id===numericId),newGen=window.NewGenAvatarRuntime?.getEntry?.(numericId);
- if(!item&&!newGen)return;
- document.querySelectorAll(".avatar-choice").forEach(el=>{const selected=Number(el.dataset.avatarId)===numericId;el.classList.toggle("selected",selected);el.setAttribute("aria-pressed",String(selected));});
- const preview=$("avatar-preview");
- if(preview){
-  if(newGen){preview.innerHTML='<span class="new-gen-avatar-art" data-new-gen-avatar-id="'+numericId+'"></span>';window.NewGenAvatarRuntime.hydrate(preview);}
-  else preview.innerHTML='<span class="avatar-emoji">'+item.emoji+'</span>';
- }
- const name=$("avatar-preview-name");if(name)name.textContent=$("onboarding-name").value.trim()||tr("playerDefault");
- window.selectedAvatarId=numericId;updatePlayerCreateButton();
+function selectAvatar(id,saveSettings=false){
+  const numericId=Number(id),item=AVATARS.find(x=>x.id===numericId),newGen=window.NewGenAvatarRuntime?.getEntry?.(numericId);
+  if(!newGen&&!item)return;
+  document.querySelectorAll(".avatar-choice").forEach(el=>{const selected=Number(el.dataset.avatarId)===numericId;el.classList.toggle("selected",selected);el.setAttribute("aria-pressed",String(selected));});
+  const preview=$("avatar-preview");
+  if(preview){
+   if(newGen){preview.innerHTML='<span class="new-gen-avatar-art" data-new-gen-avatar-id="'+numericId+'"></span>';window.NewGenAvatarRuntime.hydrate(preview);}
+   else preview.innerHTML='<span class="avatar-emoji">'+item.emoji+'</span>';
+  }
+  const name=$("avatar-preview-name"),nameInput=$("onboarding-name");if(name)name.textContent=nameInput?.value.trim()||tr("playerDefault");
+  window.selectedAvatarId=numericId;updatePlayerCreateButton();
+  if(saveSettings&&player.setupComplete&&numericId>=100&&numericId<=144){
+   player.avatarId=numericId;
+   player.avatarCatalogVersion=window.NewGenAvatarRuntime?.getVersion?.()||player.avatarCatalogVersion||"2026-12-new-gen-v1";
+   savePlayer();updateAvatar();renderDashboard();
+   window.dispatchEvent(new CustomEvent("kimatsu:player-avatar-updated",{detail:{avatarId:numericId}}));
+   const status=$("settings-avatar-status");
+   if(status)status.textContent=({fr:"Ton personnage a été mis à jour.",en:"Your character has been updated.",vi:"Nhân vật của bạn đã được cập nhật.","zh-CN":"角色已更新。","zh-TW":"角色已更新。",ko:"캐릭터가 업데이트되었습니다.",es:"Tu personaje se ha actualizado.",it:"Il tuo personaggio è stato aggiornato.",ne:"तपाईंको पात्र अद्यावधिक भयो।",my:"သင့်ဇာတ်ကောင်ကို အပ်ဒိတ်လုပ်ပြီးပါပြီ။",be:"Твой персанаж абноўлены."})[state.lang]||"Your character has been updated.";
+  }
 }
 const SITE_THEME_KEY="shinkanzen-site-theme-v1";
 const SITE_THEMES=["night","sakura","matcha","retro","classic"];
@@ -377,6 +392,7 @@ function renderSettingsValues(){
  if(select)select.value=localStorage.getItem(LANGUAGE_PREF_KEY)||state.lang;
   updateLanguageFlag(select?.value||state.lang);
  if(name)name.value=player.name||"";
+  if(player.setupComplete)window.selectedAvatarId=Number(player.avatarId);
 }
 function chooseLanguage(code){
  if(!ONBOARDING_LANGS.includes(code))return;
@@ -388,7 +404,7 @@ function chooseLanguage(code){
 }
 document.addEventListener("click",event=>{
  const lang=event.target.closest("[data-onboarding-lang]");if(lang){chooseLanguage(lang.dataset.onboardingLang);return;}
- const avatar=event.target.closest("[data-avatar-id]");if(avatar){selectAvatar(avatar.dataset.avatarId);return;}
+ const avatar=event.target.closest("[data-avatar-id]");if(avatar){selectAvatar(avatar.dataset.avatarId,Boolean(avatar.closest("#settings-avatar-catalog")));return;}
 });
 $("language-open").addEventListener("click",()=>{$("onboarding-language-grid").classList.toggle("hidden");$("language-open").classList.toggle("opened");});
 $("onboarding-intro-next").addEventListener("click",async()=>{
@@ -429,7 +445,12 @@ $("settings-save-profile").addEventListener("click",()=>{
 });
 const oldProfileEdit=$("avatar-edit-toggle");if(oldProfileEdit)oldProfileEdit.classList.add("hidden");
 buildLanguageOptions();
-$("settings-open").addEventListener("click",renderSettingsValues);
+async function prepareSettingsAvatarPicker(){
+ try{await window.NewGenAvatarRuntime?.load?.();}catch(error){console.warn("Could not load the New Gen avatar catalog in settings.",error);}
+ renderAvatarCatalog();
+ if(player.setupComplete&&Number.isInteger(Number(player.avatarId)))selectAvatar(player.avatarId,false);
+}
+$("settings-open").addEventListener("click",()=>{renderSettingsValues();void prepareSettingsAvatarPicker();});
 if(localStorage.getItem(LANGUAGE_PREF_KEY)&&ONBOARDING_LANGS.includes(localStorage.getItem(LANGUAGE_PREF_KEY)))state.lang=localStorage.getItem(LANGUAGE_PREF_KEY);
 else state.lang="fr";
 translateUi();renderSettingsValues();renderThemeSettingCopy();applySiteTheme(localStorage.getItem(SITE_THEME_KEY)||"classic");updateAvatar();

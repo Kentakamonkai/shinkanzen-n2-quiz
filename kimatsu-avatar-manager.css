@@ -15,3 +15,13 @@
 .avatar-preference-row input { flex:0 0 auto; width:22px; height:22px; accent-color:var(--accent, #416b5c); cursor:pointer; }
 .avatar-settings-status { min-height:1.3em; margin:8px 0 0; font-size:12px; }
 @media (max-width:600px) { .avatar-preference-row { gap:12px; } .avatar-preference-row strong { font-size:13px; } }
+
+.avatar-picker-section{margin-top:22px;padding-top:18px;border-top:1px solid rgba(35,48,45,.10)}
+.avatar-picker-heading{margin-bottom:14px}
+.avatar-picker-heading h3{margin:0 0 5px;font-size:15px;color:var(--text,#26332f)}
+.avatar-picker-heading p{margin:0;color:var(--muted,#718078);font-size:12px;line-height:1.5}
+.avatar-settings-catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;max-height:440px;overflow:auto;padding:4px 3px 10px;overscroll-behavior:contain}
+.avatar-settings-catalog .avatar-choice{min-width:0}
+.avatar-settings-catalog .avatar-choice.selected{outline:2px solid var(--accent,#416b5c);outline-offset:2px;background:rgba(65,107,92,.10)}
+.avatar-settings-status{min-height:1.3em}
+@media(max-width:600px){.avatar-settings-catalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:380px}}

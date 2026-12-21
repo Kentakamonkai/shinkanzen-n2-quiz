@@ -972,12 +972,15 @@ test("player nickname and avatar survive settings changes and a full reload", as
   await prepare(page);
   const before = await page.evaluate(() => JSON.parse(localStorage.getItem("n2-player-profile-v1") || "{}"));
   await page.locator("#settings-open").click();
+  await expect(page.locator("#settings-avatar-catalog [data-avatar-id]")).toHaveCount(45);
+  await page.locator('#settings-avatar-catalog [data-avatar-id="101"]').click();
+  await expect(page.locator("#settings-avatar-status")).toContainText(/updated|mis à jour|更新|업데이트|actualizado|aggiornato|अद्यावधिक|အပ်ဒိတ်|абноўлены/);
   await page.locator("#settings-name-input").fill("PWA Player Persist");
   await page.locator("#settings-save-profile").click();
   await expect(page.locator("#dashboard-greeting")).toContainText("PWA Player Persist");
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("n2-player-profile-v1") || "{}"));
   expect(saved.name).toBe("PWA Player Persist");
-  expect(saved.avatarId).toBe(before.avatarId);
+  expect(saved.avatarId).toBe(101);
   expect(saved.setupComplete).toBe(true);
 
   await page.reload({ waitUntil: "domcontentloaded" });
@@ -987,7 +990,7 @@ test("player nickname and avatar survive settings changes and a full reload", as
   await expect(page.locator("#profile-name")).toHaveText("PWA Player Persist");
   const profileAvatar = page.locator("#profile-avatar .new-gen-avatar-art");
   await expect(profileAvatar).toBeVisible();
-  await expect(profileAvatar).toHaveAttribute("data-new-gen-avatar-id", String(before.avatarId));
+  await expect(profileAvatar).toHaveAttribute("data-new-gen-avatar-id", "101");
   await expect(profileAvatar.locator("canvas")).toHaveAttribute("data-new-gen-avatar-ready", "true");
 });
 
@@ -1509,12 +1512,12 @@ test("first-time player creation offers all 45 New Gen avatars and persists the 
   await prepareFirstTime(page);
   await page.locator("#onboarding-intro-next").click();
   await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
-  await expect(page.locator("[data-avatar-id]")).toHaveCount(45);
+  await expect(page.locator("#screen-onboarding-avatar [data-avatar-id]")).toHaveCount(45);
 
   const create = page.locator("#avatar-create-confirm");
   await expect(create).toBeDisabled();
-  await page.locator("[data-avatar-id=\"144\"]").click();
-  await expect(page.locator("[data-avatar-id=\"144\"]")).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#screen-onboarding-avatar [data-avatar-id=\"144\"]").click();
+  await expect(page.locator("#screen-onboarding-avatar [data-avatar-id=\"144\"]")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#avatar-preview canvas[data-new-gen-avatar-ready]")).toBeVisible();
   await page.locator("#onboarding-name").fill("Phase 3 QA");
   await expect(create).toBeEnabled();
