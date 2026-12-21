@@ -19,7 +19,7 @@
   const getLang=()=>{try{return localStorage.getItem("shinkanzenN2Language")||"fr";}catch(_){return "fr";}};
   const countQuestions=()=>{
     const n2=window.GRAMMAR_QUIZ_DATA?.questions?.length||window.GRAMMAR_QUIZ_DATA?.length||0;
-    const n3=window.N3_QUIZ_DATA?.questions?.length||Object.values(window.N3_QUIZ_DATA?.blocks||{}).reduce((sum,b)=>sum+(Array.isArray(b.templates)?b.templates.length:0),0)+(window.N3_MANUAL_DATA?.questions?.length||0);
+    const n3=window.N3_QUIZ_DATA?.questions?.length||Object.values(window.N3_QUIZ_DATA?.blocks||{}).reduce((sum,b)=>sum+(Array.isArray(b.templates)?b.templates.length:0),0)+(window.N3_MANUAL_QUESTIONS?.length||0);
     const vocab=window.VOCABULARY_QUIZ_DATA?.questions?.length||0;
     const theme=typeof window.getThemeBetsuQuestionCount==="function"?window.getThemeBetsuQuestionCount():0;
     const kanji=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA.length:0;
