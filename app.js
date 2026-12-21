@@ -310,16 +310,17 @@ function avatarMarkup(size="large"){
  const fallback=id===9?{emoji:"🤖",name:"Robot"}:{emoji:"🐼",name:"Panda"};
  const emoji=item?item.emoji:fallback.emoji;
  const label=newGen?(window.NewGenAvatarRuntime?.getEntry?.(id)?.key||"New Gen avatar"):(item?item.name:fallback.name);
- const badgeSource=typeof window.getAchievementListV2==="function"?window.getAchievementListV2():(typeof achievementList==="function"?achievementList():[]);
- const pinned=badgeSource.find(b=>b.id===player.pinnedBadge&&b.ok);
- const pin=pinned?'<span class="avatar-badge-pin" aria-hidden="true">'+pinned.icon+'</span>':"";
  const art=newGen?'<span class="new-gen-avatar-art" data-new-gen-avatar-id="'+id+'"></span>':'<span class="avatar-emoji">'+emoji+'</span>';
- return '<div class="avatar-3d avatar-3d-'+id+' '+size+'" role="img" aria-label="'+label+(pinned?' · badge '+pinned.name:"")+'">'+art+pin+'</div>';
+ return '<div class="avatar-3d avatar-3d-'+id+' '+size+'" role="img" aria-label="'+label+'">'+art+'</div>';
 }
 const AVATAR_MOTIONS=["float","hop","spin","wiggle","pulse","tilt","bounce","wave","sway","spark"];
 function updateAvatar(){
  const motion=AVATAR_MOTIONS[avatarMotionIndex%AVATAR_MOTIONS.length];avatarMotionIndex++;
  ["profile-avatar","dashboard-avatar"].forEach(id=>{const el=$(id);if(el){el.innerHTML=avatarMarkup();window.NewGenAvatarRuntime?.hydrate?.(el);const avatar=el.querySelector(".avatar-3d");if(avatar)avatar.classList.add("avatar-motion-"+motion);}});
+ const badgeSource=typeof window.getAchievementListV2==="function"?window.getAchievementListV2():(typeof achievementList==="function"?achievementList():[]);
+ const pinned=badgeSource.find(b=>b.id===player.pinnedBadge&&b.ok);
+ const badgePin=$("dashboard-badge-pin");
+ if(badgePin){badgePin.hidden=!pinned;badgePin.textContent=pinned?.icon||"";badgePin.setAttribute("aria-label",pinned?"Badge épinglé : "+pinned.name:"");badgePin.title=pinned?.name||"";}
 }
 window.addEventListener("new-gen-avatar-catalog-ready",()=>{if(Number(player.avatarId)>=100)updateAvatar();});
 function playAvatarClickMotion(container){
