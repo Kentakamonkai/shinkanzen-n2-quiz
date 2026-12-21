@@ -38,6 +38,67 @@ def alpha_bbox(image, threshold):
     return alpha.getbbox()
 
 
+
+def largest_alpha_component_bounds(image, column=0):
+    """Mirror the browser runtime's largestAlphaBounds for one sprite cell."""
+    width, height = image.size
+    left = round(column * width / 6)
+    right = round((column + 1) * width / 6)
+    x0 = max(0, left - 12)
+    x1 = min(width, right + 12)
+    scan_width = x1 - x0
+    alpha = image.getchannel("A").load()
+    total = scan_width * height
+    visited = bytearray(total)
+    best_area = 0
+    best = None
+    for start in range(total):
+        if visited[start]:
+            continue
+        sx, sy = start % scan_width, start // scan_width
+        if alpha[x0 + sx, sy] <= 32:
+            visited[start] = 1
+            continue
+        stack = [start]
+        visited[start] = 1
+        min_x, min_y = scan_width, height
+        max_x = max_y = area = 0
+        while stack:
+            index = stack.pop()
+            x, y = index % scan_width, index // scan_width
+            area += 1
+            min_x, max_x = min(min_x, x), max(max_x, x)
+            min_y, max_y = min(min_y, y), max(max_y, y)
+            neighbors = []
+            if x > 0: neighbors.append(index - 1)
+            if x + 1 < scan_width: neighbors.append(index + 1)
+            if y > 0: neighbors.append(index - scan_width)
+            if y + 1 < height: neighbors.append(index + scan_width)
+            for nxt in neighbors:
+                if visited[nxt]:
+                    continue
+                nx, ny = nxt % scan_width, nxt // scan_width
+                visited[nxt] = 1
+                if alpha[x0 + nx, ny] > 32:
+                    stack.append(nxt)
+        if area > best_area:
+            best_area = area
+            best = {
+                "x": x0 + min_x,
+                "y": min_y,
+                "width": max_x - min_x + 1,
+                "height": max_y - min_y + 1,
+            }
+    if not best or best_area < 500:
+        return None
+    pad = 8
+    best["x"] = max(0, best["x"] - pad)
+    best["y"] = max(0, best["y"] - pad)
+    best["width"] = min(width - best["x"], best["width"] + pad * 2)
+    best["height"] = min(height - best["y"], best["height"] + pad * 2)
+    best["area_before_padding"] = best_area
+    return best
+
 def main():
     paths = sorted(list(ROOT.glob("*.png")) + [Path("assets/Gemini_Generated_Image_09a48f2c9da74adb.png"),
         Path("assets/Gemini_Generated_Image_09a48f2c9da74adb (1).png"),
@@ -86,6 +147,33 @@ def main():
                 "bbox_alpha_gt_128": alpha_bbox(rgba, 128),
                 "preview": str(tile_path),
             })
+
+
+    # Exact neutral-cell bounds for the 13 newly uploaded sheets. This mirrors
+    # the production browser runtime's alpha threshold, largest component,
+    # 12px cell bleed allowance and 8px output padding.
+    addition_paths = [
+        Path("assets/Gemini_Generated_Image_09a48f2c9da74adb.png"),
+        Path("assets/Gemini_Generated_Image_09a48f2c9da74adb (1).png"),
+        Path("assets/Gemini_Generated_Image_09a48f2c9da74adb (2).png"),
+        Path("assets/Gemini_Generated_Image_09a48f2c9da74adb (3).png"),
+        Path("assets/Gemini_Generated_Image_09a48f2c9da74adb (4).png"),
+        Path("assets/Gemini_Generated_Image_09a48f2c9da74adb (5).png"),
+        Path("assets/Gemini_Generated_Image_9d8418f67570e8a4.png"),
+        Path("assets/Gemini_Generated_Image_9d8418f67570e8a4 (1).png"),
+        Path("assets/Gemini_Generated_Image_dfce74502345c64a.png"),
+        Path("assets/Gemini_Generated_Image_e814aa4d530c31f2.png"),
+        Path("assets/Gemini_Generated_Image_e814aa4d530c31f2 (1).png"),
+        Path("assets/Gemini_Generated_Image_e814aa4d530c31f2 (2).png"),
+        Path("assets/Gemini_Generated_Image_e814aa4d530c31f2 (3).png")
+    ]
+    neutral_crops = {}
+    for path in addition_paths:
+        with Image.open(path) as source:
+            neutral_crops[path.name] = largest_alpha_component_bounds(source.convert("RGBA"), 0)
+    (OUT / "new-neutral-crops.json").write_text(
+        json.dumps(neutral_crops, indent=2) + "\\n", encoding="utf-8"
+    )
 
     font = ImageFont.load_default()
     for page_index in range(math.ceil(len(records) / PER_PAGE)):
