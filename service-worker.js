@@ -1,4 +1,4 @@
-const CACHE_PREFIX = "akamonkai-study-pwa-";
+const CACHE_PREFIX = "akamonkai-study-pwa-v2-";
 const CACHE_NAME = "akamonkai-study-pwa-v116";
 const APP_SHELL = [
   "./",
@@ -102,8 +102,8 @@ const APP_SHELL = [
   "./assets/panda-chibi.svg",
   "./assets/Logo kimatsu.png",
   "./assets/Logo étoile.png",
-  "./brand-panda-refresh.css?v=20261221-brand-panda1",
-  "./assets/app-icon.svg",
+  "./brand-panda-refresh.css?v=20261221-app-logo-settings-i18n1",
+  "./assets/Logo kimatsu.png",
   "./assets/icons/stats-chart.svg",
   "./assets/icons/sessions-cassette.svg",
   "./assets/icons/sessions-folder-play-reference.svg",
