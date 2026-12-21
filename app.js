@@ -1175,8 +1175,7 @@ function translateUi(){
   const languageSelect=$("language-select");if(languageSelect)languageSelect.setAttribute("aria-label",t("languageLabel"));
   const homeButton=$("global-home-btn");if(homeButton)homeButton.setAttribute("aria-label",t("home"));
   const brandLink=document.querySelector(".brand");if(brandLink)brandLink.setAttribute("aria-label",t("home"));
-  if(typeof updateAvatarAccessibilityLabels==="function")window.addEventListener("kimatsu:avatar-open-profile",()=>screen("profile"));
-updateAvatarAccessibilityLabels();
+  if(typeof updateAvatarAccessibilityLabels==="function")updateAvatarAccessibilityLabels();
   window.N3Study?.translate?.();
 }
 function setAppLanguage(code){
@@ -2520,6 +2519,7 @@ function updateAvatarAccessibilityLabels(){
   if(event.key==="Enter"||event.key===" "){event.preventDefault();playAvatarClickMotion(container);if(id==="dashboard-avatar")window.KIMATSUAvatarSuggestions?.open();}
  });
 });
+window.addEventListener("kimatsu:avatar-open-profile",()=>screen("profile"));
 updateAvatarAccessibilityLabels();
 /* N3 study world: selection and quiz are managed by n3.js. */
 const n3SelectedBlocks=new Set();
