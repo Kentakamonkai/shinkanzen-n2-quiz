@@ -1139,6 +1139,10 @@ function screen(name){
   if(name==="home")name=currentHomeScreen();
   if(getExperienceMode()==="personalized"&&!localStorage.getItem(LANGUAGE_PREF_KEY)&&!["onboarding-language","settings"].includes(name))name="onboarding-language";
   if(getExperienceMode()==="personalized"&&localStorage.getItem(LANGUAGE_PREF_KEY)&&!player.setupComplete&&!["profile","settings","onboarding-language","onboarding-intro","onboarding-avatar"].includes(name))name="onboarding-intro";
+  const activeScreenId=document.querySelector(".screen.active")?.id||"";
+  const themePractice=document.getElementById("theme-practice-panel");
+  const leavingQuiz=["screen-quiz","screen-result","screen-n3-quiz","screen-n3-result"].includes(activeScreenId)||(activeScreenId==="screen-tests"&&themePractice&&!themePractice.classList.contains("hidden"));
+  if(leavingQuiz&&!(["quiz","result","n3-quiz","n3-result"].includes(name)))window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-exited"));
   document.querySelectorAll(".screen").forEach(el=>el.classList.remove("active"));
   $("screen-"+name).classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1530,6 +1534,7 @@ function reportCurrentQuestion(){
 }
 function renderQuestion(){
   if(!state.order.length)return;
+  window.dispatchEvent(new CustomEvent("kimatsu:avatar-question-started"));
   const bossHud=document.getElementById("boss-hud"),bossPlayerHud=document.getElementById("boss-player-hud");
   const isBossMode=state.mode==="boss";
   if(bossHud)bossHud.classList.toggle("hidden",!isBossMode);
