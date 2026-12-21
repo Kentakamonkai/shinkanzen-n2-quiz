@@ -77,14 +77,16 @@
       target.setAttribute("role", "button");
       target.setAttribute("tabindex", "0");
       target.removeAttribute("aria-live");
-      target.setAttribute("aria-label", document.querySelector("#avatar-suggestions-title")?.textContent || "Ouvrir les suggestions de révision");
-      target.setAttribute("title", document.querySelector("#avatar-suggestions-title")?.textContent || "Ouvrir les suggestions de révision");
+      target.setAttribute("aria-label", document.querySelector("#avatar-suggestions-title")?.textContent || "On révise quoi aujourd’hui ?");
+      target.setAttribute("aria-description", document.querySelector("#avatar-suggestions-title")?.textContent ? "Clique pour ouvrir les suggestions de révision" : "Clique pour ouvrir les suggestions de révision");
+      target.setAttribute("title", "Clique pour ouvrir les suggestions de révision");
     } else {
       target.setAttribute("role", "status");
       target.setAttribute("aria-live", "polite");
       target.removeAttribute("tabindex");
       target.setAttribute("aria-label", "Revision companion");
       target.removeAttribute("title");
+      target.removeAttribute("aria-description");
     }
     target.dataset.expression = expression;
     if (currentSubject) target.dataset.subject = currentSubject;
