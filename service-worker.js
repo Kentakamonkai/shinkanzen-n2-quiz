@@ -91,6 +91,7 @@ const APP_SHELL = [
   "./collective-sync.js",
   "./collective-dashboard.js",
   "./theme-betsu-data.js",
+  "./theme-betsu-chapters-6-7.js",
   "./theme-betsu.js",
   "./question-lists.js",
   "./music-challenges.js",

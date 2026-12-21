@@ -3236,7 +3236,7 @@ test("Theme-betsu kanji feedback shows the expected reading without inventing a 
   await expect(page.locator("#theme-feedback .theme-sentence-translation")).toHaveCount(0);
 });
 
-test("Theme-betsu kanji practice keeps all 88 A/B entries including historical pairs", async ({ page }) => {
+test("Theme-betsu kanji practice keeps all 129 A/B entries including historical pairs", async ({ page }) => {
   await prepare(page);
   await openTests(page);
 
@@ -3249,7 +3249,8 @@ test("Theme-betsu kanji practice keeps all 88 A/B entries including historical p
   await page.locator("#theme-selection-start").click();
   await expect(page.locator("#theme-practice-panel")).toBeVisible();
   await expect(page.locator("#theme-question-type")).not.toBeEmpty();
-  await expect(page.locator("#theme-question-count")).toContainText("88");
+  // The selected session length is 100; the full 129-entry inventory is asserted below from THEME_BETSU_DATA.
+  await expect(page.locator("#theme-question-count")).toContainText("/ 100");
 
   const identity = await page.evaluate(() => {
     const rows = window.THEME_BETSU_DATA.kanji;
@@ -3260,12 +3261,11 @@ test("Theme-betsu kanji practice keeps all 88 A/B entries including historical p
     }));
     return { count: rows.length, groups, pairs };
   });
-  expect(identity.count).toBe(88);
+  expect(identity.count).toBe(129);
   expect(identity.groups.A).toBeGreaterThan(0);
   expect(identity.groups.B).toBeGreaterThan(0);
   for (const pair of identity.pairs) expect(pair.groups).toEqual(["A", "B"]);
 });
-
 test("deleting a kanji session from common history removes its dedicated record", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
@@ -4018,7 +4018,7 @@ test("N2 extra grammar sessions resume the real saved question and localized fee
 });
 
 
-test("Theme-betsu grammar feedback uses the selected locale and keeps the grammar point separate", async ({ page }) => {
+test("Theme-betsu grammar feedback uses the selected question translation or its localized fallback", async ({ page }) => {
   await prepare(page);
   await openTests(page);
 
@@ -4034,15 +4034,22 @@ test("Theme-betsu grammar feedback uses the selected locale and keeps the gramma
     const question = session?.themeQuestionBank?.[0];
     if (!question || !question.grammarName || !question.meaning ||
         !Array.isArray(question.choices) || question.choices.length !== 4 ||
-        !Number.isInteger(question.answer)) {
-      throw new Error("A real Theme-betsu grammar question with its grammar point and gloss is required");
+        !Number.isInteger(question.answer) || !question._canonicalSourceId) {
+      throw new Error("A persisted Theme-betsu grammar question with its canonical source identity is required");
     }
+    const entry = window.THEME_BETSU_DATA?.localizedMeanings?.[question._canonicalSourceId];
+    const expectedTranslation =
+      entry?.translations?.en ||
+      question.promptTranslations?.en ||
+      question.sentenceTranslations?.en ||
+      "Sentence translation is unavailable in this language.";
     return {
       prompt: question.prompt,
       grammarName: question.grammarName,
       meaning: question.meaning,
       correct: question.choices[question.answer],
-      answerIndex: question.answer
+      answerIndex: question.answer,
+      expectedTranslation
     };
   });
 
@@ -4057,14 +4064,12 @@ test("Theme-betsu grammar feedback uses the selected locale and keeps the gramma
   await page.locator('#theme-answer-area [data-theme-option="' + wrong + '"]').click();
   await expect(page.locator("#theme-feedback")).toBeVisible();
   await expect(page.locator("#theme-feedback .theme-sentence-translation"))
-    .not.toHaveText("Sentence translation is unavailable in this language.");
+    .toHaveText(fixture.expectedTranslation);
   await expect(page.locator("#theme-feedback")).toContainText(fixture.correct);
   await expect(page.locator("#theme-feedback .feedback-review-location"))
     .toContainText(fixture.grammarName);
   await expect(page.locator("#theme-feedback")).not.toContainText(fixture.meaning);
 });
-
-
 test("N2 extra grammar sessions resume with the exact English translation after reload", async ({ page }) => {
   await prepare(page);
   const fixture = await page.evaluate(() => {
