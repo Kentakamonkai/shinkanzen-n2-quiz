@@ -172,7 +172,7 @@ def main():
         with Image.open(path) as source:
             neutral_crops[path.name] = largest_alpha_component_bounds(source.convert("RGBA"), 0)
     (OUT / "new-neutral-crops.json").write_text(
-        json.dumps(neutral_crops, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(neutral_crops, indent=2) + "\n", encoding="utf-8"
     )
 
     font = ImageFont.load_default()
