@@ -23,7 +23,7 @@ test("legacy migration is explicit and only changes avatar fields on the existin
 });
 
 test("avatar picker uses the canonical 58-entry catalog and supports later changes", () => {
-  assert.match(onboarding, /entries\.length!==45/);
+  assert.match(onboarding, /entries\.length!==58/);
   assert.match(onboarding, /kimatsu-change-avatar/);
   assert.match(onboarding, /NewGenAvatarRuntime\.hydrate\(dialog\)/);
 });
