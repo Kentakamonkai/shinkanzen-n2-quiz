@@ -84,7 +84,7 @@
   }
   const $=id=>document.getElementById(id);
   let n3QuestionCount=25;
-  const avatarTracker=window.KIMATSUAvatarReactions?.createTracker?.()||null;
+  const avatarTracker=window.KIMATSUAvatarReactions?.createTracker?.({subject:"文法N3"})||null;
   const questionCountText=value=>String(value).replaceAll("25",String(n3QuestionCount));
   const STORE="shinkanzen-n3-study-v1";
   let canonicalN3AdapterPromise=null;

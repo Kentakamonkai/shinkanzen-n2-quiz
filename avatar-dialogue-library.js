@@ -82,12 +82,17 @@
     const lines = (translations[lang] && translations[lang][expression]) || translations.fr[expression];
     return Array.isArray(lines) ? lines.slice() : [];
   }
-  function getRandom(expression, locale) {
+  const contextualLineIndex = {
+    happy: { "first-correct": 0, comeback: 1, streak: 2 },
+    sad: { "first-error": 0, skipped: 1, timeout: 2 }
+  };
+  function getRandom(expression, locale, context) {
     const lang = supported.includes(locale) ? locale : "fr";
     const lines = getLines(expression, lang);
     if (!lines.length) return "";
     const key = lang + ":" + expression;
-    let index = Math.floor(Math.random() * lines.length);
+    const preferredIndex = contextualLineIndex[expression]?.[context];
+    let index = Number.isInteger(preferredIndex) ? preferredIndex : Math.floor(Math.random() * lines.length);
     if (lines.length > 1 && index === previous[key]) index = (index + 1) % lines.length;
     previous[key] = index;
     return lines[index];

@@ -43,9 +43,20 @@ test("the global companion remains non-interactive and respects mobile safe area
 });
 
 test("the manager script and companion stylesheet are loaded and precached with a refreshed PWA cache", () => {
-  assert.match(html, /kimatsu-avatar-manager\.js\?v=20261220-manager3/);
+  assert.match(html, /kimatsu-avatar-manager\.js\?v=20261221-phase6-context1/);
   assert.match(html, /kimatsu-avatar-manager\.css\?v=20261221-manager3/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.js/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.css/);
-  assert.match(worker, /akamonkai-study-pwa-v106/);
+  assert.match(worker, /akamonkai-study-pwa-v107/);
+});
+
+test("the companion tracks study context and only opens dialogue for meaningful moments", () => {
+  assert.match(manager, /sessionStats = \{ answerCount: 0, correctStreak: 0, wrongStreak: 0 \}/);
+  assert.match(manager, /first-correct/);
+  assert.match(manager, /comeback/);
+  assert.match(manager, /correctStreak % 5 === 0/);
+  assert.match(manager, /first-error/);
+  assert.match(manager, /kind === "skipped" \|\| kind === "timeout"/);
+  assert.match(manager, /if \(context\) showDialogue/);
+  assert.match(manager, /subject: currentSubject/);
 });

@@ -56,7 +56,25 @@ test("dialogue selection avoids repeating the same line twice in a row when alte
 test("the global companion displays localized dialogue for reactions and celebration", () => {
   const manager = fs.readFileSync(path.join(__dirname, "..", "kimatsu-avatar-manager.js"), "utf8");
   assert.match(manager, /KIMATSUAvatarDialogueLibrary/);
-  assert.ok(manager.includes("showDialogue(nextExpression)"));
+  assert.match(manager, /showDialogue\(nextExpression === "neutral" \? "sad" : nextExpression, undefined, context\)/);
   assert.ok(manager.includes('showDialogue("cheering", detail.message)'));
   assert.ok(manager.includes('aria-live", "polite"'));
+});
+
+test("dialogue variants are selected according to the learning moment", () => {
+  for (const [context, expectedIndex] of [["first-correct", 0], ["comeback", 1], ["streak", 2]]) {
+    const library = loadLibrary();
+    assert.equal(library.getRandom("happy", "fr", context), library.getLines("happy", "fr")[expectedIndex], context);
+  }
+  for (const [context, expectedIndex] of [["first-error", 0], ["skipped", 1], ["timeout", 2]]) {
+    const library = loadLibrary();
+    assert.equal(library.getRandom("sad", "fr", context), library.getLines("sad", "fr")[expectedIndex], context);
+  }
+});
+
+test("contextual dialogue still avoids immediate repetition", () => {
+  const library = loadLibrary();
+  const first = library.getRandom("happy", "fr", "first-correct");
+  const second = library.getRandom("happy", "fr", "first-correct");
+  assert.notEqual(first, second);
 });

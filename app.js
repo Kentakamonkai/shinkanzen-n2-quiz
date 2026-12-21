@@ -1657,7 +1657,7 @@ function answer(choice){
   saveSession();showAnswer(selected,false);
   window.dispatchEvent(new CustomEvent("kimatsu:avatar-reaction",{detail:{
     avatarId:Number(player.avatarId),expression:selected===-1?"neutral":(wrongStreak>=3?"angry":(selected>=0&&selected===Number(answeredQuestion.answer)?"happy":"sad")),
-    wrongStreak,kind:selected===-1?"skipped":(selected===-2?"timeout":(selected===Number(answeredQuestion.answer)?"correct":"incorrect"))
+    wrongStreak,subject:state.subjectId||"",kind:selected===-1?"skipped":(selected===-2?"timeout":(selected===Number(answeredQuestion.answer)?"correct":"incorrect"))
   }}));
 }
 

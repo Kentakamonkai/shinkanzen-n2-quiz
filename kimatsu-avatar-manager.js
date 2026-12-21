@@ -11,6 +11,8 @@
   let sessionCompleted = false;
   let bubble = null;
   let bubbleTimer = 0;
+  let currentSubject = "";
+  let sessionStats = { answerCount: 0, correctStreak: 0, wrongStreak: 0 };
 
   function readAvatarId() {
     try {
@@ -50,6 +52,7 @@
     avatarId = nextId;
     target.hidden = false;
     target.dataset.expression = expression;
+    if (currentSubject) target.dataset.subject = currentSubject;
     window.NewGenAvatarRuntime.renderInto(target.querySelector(".kimatsu-avatar-companion-art"), avatarId, { eager: true, expression });
   }
 
@@ -61,14 +64,14 @@
     render();
   }
 
-  function showDialogue(nextExpression, explicitMessage) {
+  function showDialogue(nextExpression, explicitMessage, context) {
     if (!["happy", "sad", "angry", "cheering"].includes(nextExpression)) return;
     const target = ensureHost();
     const locale = localStorage.getItem("shinkanzenN2Language") || document.documentElement.lang || "fr";
     const library = window.KIMATSUAvatarDialogueLibrary;
     const message = typeof explicitMessage === "string" && explicitMessage.trim()
       ? explicitMessage
-      : library?.getRandom?.(nextExpression, locale) || "";
+      : library?.getRandom?.(nextExpression, locale, context) || "";
     if (!message) return;
     if (!bubble || !bubble.isConnected) bubble = target.querySelector(".kimatsu-avatar-dialogue");
     bubble.textContent = message;
@@ -88,6 +91,8 @@
   window.addEventListener("kimatsu:avatar-session-started", event => {
     const detail = event.detail || {};
     sessionCompleted = false;
+    sessionStats = { answerCount: 0, correctStreak: 0, wrongStreak: Number(detail.wrongStreak) || 0 };
+    currentSubject = typeof detail.subject === "string" ? detail.subject : "";
     if (bubble) bubble.hidden = true;
     setExpression("neutral", detail.avatarId);
   });
@@ -96,12 +101,36 @@
     if (sessionCompleted) return;
     const nextExpression = detail.expression || "neutral";
     if (nextExpression === "angry" && Number(detail.wrongStreak) < 3) return;
+    if (typeof detail.subject === "string" && detail.subject) currentSubject = detail.subject;
+    const kind = detail.kind || "";
+    const previousWrongStreak = sessionStats.wrongStreak;
+    let context = detail.context || null;
+    if (nextExpression === "happy") {
+      sessionStats.answerCount++;
+      sessionStats.correctStreak++;
+      sessionStats.wrongStreak = 0;
+      if (!context) {
+        if (sessionStats.answerCount === 1) context = "first-correct";
+        else if (previousWrongStreak > 0) context = "comeback";
+        else if (sessionStats.correctStreak >= 5 && sessionStats.correctStreak % 5 === 0) context = "streak";
+      }
+    } else if (nextExpression === "sad" || nextExpression === "angry" || kind === "skipped" || kind === "timeout") {
+      sessionStats.answerCount++;
+      sessionStats.correctStreak = 0;
+      sessionStats.wrongStreak = Number.isFinite(Number(detail.wrongStreak)) ? Number(detail.wrongStreak) : previousWrongStreak + 1;
+      if (!context) {
+        if (kind === "skipped" || kind === "timeout") context = kind;
+        else if (sessionStats.wrongStreak === 1) context = "first-error";
+        else if (nextExpression === "angry") context = "anger";
+      }
+    }
     setExpression(nextExpression, detail.avatarId);
-    showDialogue(nextExpression);
+    if (context) showDialogue(nextExpression === "neutral" ? "sad" : nextExpression, undefined, context);
   });
   window.addEventListener("kimatsu:avatar-session-completed", event => {
     const detail = event.detail || {};
     sessionCompleted = true;
+    if (typeof detail.subject === "string" && detail.subject) currentSubject = detail.subject;
     setExpression("cheering", detail.avatarId);
     showDialogue("cheering", detail.message);
   });
@@ -109,7 +138,7 @@
   window.KIMATSUAvatarManager = {
     refresh: render,
     setExpression,
-    getState: () => ({ avatarId, expression, visible: Boolean(host && !host.hidden) })
+    getState: () => ({ avatarId, expression, subject: currentSubject, sessionStats: { ...sessionStats }, visible: Boolean(host && !host.hidden) })
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, { once: true });
   else initialize();

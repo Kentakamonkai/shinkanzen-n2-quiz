@@ -111,3 +111,41 @@ test("session completion has priority over late answer events until the next ses
   })));
   await expect(companion).toHaveAttribute("data-expression", "angry");
 });
+
+test("contextual companion dialogue is reserved for milestones, comebacks, first errors and persistent difficulty", async ({ page }) => {
+  const companion = await openProfile(page);
+  const bubble = companion.locator(".kimatsu-avatar-dialogue");
+  const send = async (expression, kind, wrongStreak = 0) => page.evaluate(({ expression, kind, wrongStreak }) => {
+    window.dispatchEvent(new CustomEvent("kimatsu:avatar-reaction", {
+      detail: { avatarId: 100, expression, kind, wrongStreak }
+    }));
+  }, { expression, kind, wrongStreak });
+
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-started", { detail: { avatarId: 100 } })));
+  await send("happy", "correct");
+  await expect(bubble).toBeVisible();
+  await expect(bubble).toContainText("Bien joué");
+
+  await expect(bubble).toBeHidden({ timeout: 7000 });
+  await send("happy", "correct");
+  await expect(bubble).toBeHidden();
+
+  await send("happy", "correct");
+  await send("happy", "correct");
+  await send("happy", "correct");
+  await expect(bubble).toBeVisible();
+
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-started", { detail: { avatarId: 100 } })));
+  await send("sad", "incorrect", 1);
+  await expect(bubble).toBeVisible();
+  await expect(bubble).toContainText("Pas loin");
+  await expect(bubble).toBeHidden({ timeout: 7000 });
+  await send("sad", "incorrect", 2);
+  await expect(bubble).toBeHidden();
+  await send("angry", "incorrect", 3);
+  await expect(bubble).toBeVisible();
+
+  await page.evaluate(() => window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-started", { detail: { avatarId: 100 } })));
+  await send("neutral", "skipped", 0);
+  await expect(bubble).toBeVisible();
+});
