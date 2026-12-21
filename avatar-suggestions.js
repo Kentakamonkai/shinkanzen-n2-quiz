@@ -49,7 +49,8 @@ function setSuggestionExpression(){
  const state=manager?.getState?.();
  previousExpression=state?.expression||"neutral";
  const next=Math.random()<.5?"happy":"cheering";
- expressionChanged=Boolean(manager?.setExpression?.(next));
+ expressionChanged=Boolean(manager&&typeof manager.setExpression==="function");
+ if(expressionChanged)manager.setExpression(next);
 }
 function restoreExpression(){
  if(expressionChanged&&previousExpression)window.KIMATSUAvatarManager?.setExpression?.(previousExpression);
