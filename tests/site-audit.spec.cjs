@@ -1511,12 +1511,12 @@ test("first-time player creation offers all 45 New Gen avatars and persists the 
   await prepareFirstTime(page);
   await page.locator("#onboarding-intro-next").click();
   await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
-  await expect(page.locator("[data-avatar-id]")).toHaveCount(45);
+  await expect(page.locator("#screen-onboarding-avatar [data-avatar-id]")).toHaveCount(45);
 
   const create = page.locator("#avatar-create-confirm");
   await expect(create).toBeDisabled();
-  await page.locator("[data-avatar-id=\"144\"]").click();
-  await expect(page.locator("[data-avatar-id=\"144\"]")).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#screen-onboarding-avatar [data-avatar-id=\"144\"]").click();
+  await expect(page.locator("#screen-onboarding-avatar [data-avatar-id=\"144\"]")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#avatar-preview canvas[data-new-gen-avatar-ready]")).toBeVisible();
   await page.locator("#onboarding-name").fill("Phase 3 QA");
   await expect(create).toBeEnabled();
