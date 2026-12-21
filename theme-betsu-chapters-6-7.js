@@ -34,7 +34,7 @@
     [6,"伝わる","つたわる","être transmis ; parvenir"],
     [6,"もの","","chose ; élément"],
     [6,"つもり","","intention ; conviction d'avoir fait"],
-    [6,"たしかに","","certainement ; il est vrai que"]
+    [6,"たしかに","","certainement ; il est vrai que"],
     [7,"外見","がいけん","apparence extérieure"],
     [7,"化粧する","けしょうする","se maquiller"],
     [7,"ポスター","","affiche"],
