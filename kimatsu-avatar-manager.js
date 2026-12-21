@@ -88,6 +88,11 @@
     bubbleTimer = window.setTimeout(() => { if (bubble) bubble.hidden = true; }, nextExpression === "cheering" ? 9000 : 4800);
   }
 
+  function resetToNeutral() {
+    window.clearTimeout(bubbleTimer); bubbleTimer = 0;
+    if (bubble) bubble.hidden = true;
+    setExpression("neutral");
+  }
   function initialize() {
     render();
     const dashboardAvatar = document.getElementById("dashboard-avatar");
@@ -97,6 +102,8 @@
   window.addEventListener("new-gen-avatar-catalog-ready", () => { runtimeReady = true; render(); });
   window.addEventListener("kimatsu:player-avatar-updated", render);
   window.addEventListener("kimatsu:avatar-settings-changed", render);
+  window.addEventListener("kimatsu:avatar-question-started", () => { sessionCompleted = false; resetToNeutral(); });
+  window.addEventListener("kimatsu:avatar-session-exited", () => { sessionCompleted = true; resetToNeutral(); });
   window.addEventListener("kimatsu:avatar-session-started", event => {
     const detail = event.detail || {};
     sessionCompleted = false;
