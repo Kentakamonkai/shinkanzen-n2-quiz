@@ -12,7 +12,7 @@ if (manifest.schemaVersion !== 1) fail("Unsupported schemaVersion.");
 if (manifest.catalogId !== "new-gen") fail("Unexpected catalogId.");
 if (manifest.catalogVersion !== "2026-12-new-gen-v1") fail("Unexpected catalogVersion.");
 if (manifest.status !== "runtime-enabled") fail("Catalog must be runtime-enabled after the avatar runtime integration.");
-if (!Array.isArray(manifest.entries) || manifest.entries.length !== 58) fail("Expected exactly 45 New Gen character entries.");
+if (!Array.isArray(manifest.entries) || manifest.entries.length !== 58) fail("Expected exactly 58 New Gen character entries.");
 
 const ids = new Set();
 const keys = new Set();
