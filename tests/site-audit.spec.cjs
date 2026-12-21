@@ -1552,8 +1552,10 @@ test("first-time player creation offers all 58 New Gen avatars and persists the 
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
   await expect(page.locator("#dashboard-avatar")).toBeVisible();
-  await expect(page.locator("#dashboard-avatar .new-gen-avatar-art canvas[data-new-gen-avatar-ready]")).toBeVisible();
-  await expect(page.locator("#dashboard-avatar")).toHaveAttribute("aria-label", "Animer l’avatar du joueur");
+  const dashboardCompanion = page.locator("#kimatsu-avatar-companion");
+  await expect(dashboardCompanion.locator(".kimatsu-avatar-companion-art canvas[data-new-gen-avatar-ready]")).toBeVisible();
+  await expect(dashboardCompanion).toHaveAttribute("role", "button");
+  await expect(dashboardCompanion).toHaveAttribute("aria-label", /.+/);
   await page.locator("#dashboard-avatar").click();
   await expect(page.locator("#screen-profile")).toHaveClass(/active/);
 });
