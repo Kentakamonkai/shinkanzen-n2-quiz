@@ -2508,6 +2508,8 @@ function updateAvatarAccessibilityLabels(){
   container.setAttribute("aria-label",copy.label);
   container.setAttribute("title",copy.title);
  });
+ // The app initializes on DOMContentLoaded, after the suggestions module; reapply its dashboard-specific accessible action label.
+ window.KIMATSUAvatarSuggestions?.refresh?.();
 }
 ["dashboard-avatar","profile-avatar"].forEach(id=>{
  const container=$(id);if(!container)return;
