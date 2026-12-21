@@ -1526,16 +1526,16 @@ test("primary back buttons return to their parent screen from every core study s
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
 });
 
-test("first-time player creation offers all 45 New Gen avatars and persists the selected ID", async ({ page }) => {
+test("first-time player creation offers all 58 New Gen avatars and persists the selected ID", async ({ page }) => {
   await prepareFirstTime(page);
   await page.locator("#onboarding-intro-next").click();
   await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
-  await expect(page.locator("#screen-onboarding-avatar [data-avatar-id]")).toHaveCount(45);
+  await expect(page.locator("#screen-onboarding-avatar [data-avatar-id]")).toHaveCount(58);
 
   const create = page.locator("#avatar-create-confirm");
   await expect(create).toBeDisabled();
-  await page.locator("#screen-onboarding-avatar [data-avatar-id=\"144\"]").click();
-  await expect(page.locator("#screen-onboarding-avatar [data-avatar-id=\"144\"]")).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#screen-onboarding-avatar [data-avatar-id=\"157\"]").click();
+  await expect(page.locator("#screen-onboarding-avatar [data-avatar-id=\"157\"]")).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#avatar-preview canvas[data-new-gen-avatar-ready]")).toBeVisible();
   await page.locator("#onboarding-name").fill("Phase 3 QA");
   await expect(create).toBeEnabled();
@@ -1545,7 +1545,7 @@ test("first-time player creation offers all 45 New Gen avatars and persists the 
 
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("n2-player-profile-v1")));
   expect(saved.name).toBe("Phase 3 QA");
-  expect(saved.avatarId).toBe(144);
+  expect(saved.avatarId).toBe(157);
   expect(saved.avatarCatalogVersion).toBe("2026-12-new-gen-v1");
   expect(saved.setupComplete).toBe(true);
 
@@ -1558,7 +1558,7 @@ test("first-time player creation offers all 45 New Gen avatars and persists the 
   await expect(page.locator("#screen-profile")).toHaveClass(/active/);
 });
 
-test("all 45 New Gen neutral portraits render from their individual crop bounds", async ({ page }) => {
+test("all 58 New Gen neutral portraits render from their individual crop bounds", async ({ page }) => {
   await prepareFirstTime(page);
   await page.locator("#onboarding-intro-next").click();
   await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
@@ -1583,13 +1583,13 @@ test("all 45 New Gen neutral portraits render from their individual crop bounds"
       expectedHeight: entry.portraitCrop.height * 2
     };
   }));
-  expect(audit).toHaveLength(45);
+  expect(audit).toHaveLength(58);
   for (const row of audit) {
     expect(row.ready, "portrait " + row.id + " should load").toBe(true);
     expect(row.width, "portrait " + row.id + " width").toBe(row.expectedWidth);
     expect(row.height, "portrait " + row.id + " height").toBe(row.expectedHeight);
   }
-  await screenshot(page, "new-gen-avatar-portraits-all-45");
+  await screenshot(page, "new-gen-avatar-portraits-all-58");
 });
 
 test("floating companion opens one actionable random suggestion; player-card avatar opens profile", async ({ page }) => {
