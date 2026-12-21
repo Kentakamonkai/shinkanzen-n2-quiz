@@ -24,7 +24,8 @@ test("the New Gen companion stays visible across screens but becomes interactive
   assert.match(manager, /window\.KIMATSUAvatarSuggestions\?\.open\(\)/);
   assert.match(manager, /observe\(document\.body,\s*\{\s*attributes:\s*true,\s*attributeFilter:\s*\["class"\],\s*subtree:\s*true/);
   assert.match(manager, /event\.key === "Enter" \|\| event\.key === " "/);
-  assert.match(manager, /target\.hidden = !preference\("visible", true\)/);
+  assert.match(manager, /target\.hidden = false/);
+  assert.doesNotMatch(manager, /preference\(/);
   assert.match(manager, /if \(avatarId !== nextId\) expression = "neutral"/);
 });
 
@@ -64,6 +65,7 @@ test("the companion tracks study context and only opens dialogue for meaningful 
   assert.match(manager, /first-error/);
   assert.match(manager, /kind === "skipped" \|\| kind === "timeout"/);
   assert.match(manager, /if \(context\) showDialogue/);
+  assert.doesNotMatch(manager, /preference\(/);
   assert.match(manager, /subject: currentSubject/);
 });
 
