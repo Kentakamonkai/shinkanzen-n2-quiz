@@ -3233,7 +3233,8 @@ test("Theme-betsu kanji practice keeps all 88 A/B entries including historical p
   await page.locator("#theme-selection-start").click();
   await expect(page.locator("#theme-practice-panel")).toBeVisible();
   await expect(page.locator("#theme-question-type")).not.toBeEmpty();
-  await expect(page.locator("#theme-question-count")).toContainText("88");
+  // The selected session length is 100; the full 88-entry inventory is asserted below from THEME_BETSU_DATA.
+  await expect(page.locator("#theme-question-count")).toContainText("/ 100");
 
   const identity = await page.evaluate(() => {
     const rows = window.THEME_BETSU_DATA.kanji;
