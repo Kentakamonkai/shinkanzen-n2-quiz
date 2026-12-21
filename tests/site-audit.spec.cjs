@@ -1588,6 +1588,7 @@ test("floating companion opens one actionable random suggestion; player-card ava
   await expect(companion).toHaveAttribute("tabindex", "0");
 
   const companionCanvas = companion.locator(".new-gen-avatar-canvas");
+  await expect(companionCanvas).toHaveAttribute("data-new-gen-avatar-ready", "true");
   const previousExpression = await companionCanvas.getAttribute("data-new-gen-avatar-ready-expression");
   await companion.click();
   const suggestionDialog = page.locator("#avatar-suggestions-dialog");
