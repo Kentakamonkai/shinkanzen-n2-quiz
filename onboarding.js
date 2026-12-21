@@ -294,6 +294,7 @@ function applyOnboardingTranslations(){
  set(".avatar-catalog-heading span",extra.count);
  const homeButton=$("global-home-btn");if(homeButton)homeButton.setAttribute("aria-label",extra.home);
  renderThemeSettingCopy();
+ renderSettingsDescriptions();
  const activeTitle=honoraryTitles().find(item=>item.name===player.title);
  const dashboardTitle=$("dashboard-honorary-title");if(activeTitle&&dashboardTitle)dashboardTitle.textContent=activeTitle.displayName||activeTitle.name;
  document.querySelectorAll("[data-onboarding]").forEach(el=>{const key=el.dataset.onboarding;if(dict[key])el.textContent=dict[key];});
@@ -471,7 +472,7 @@ async function prepareSettingsAvatarPicker(){
  renderAvatarCatalog();
  if(player.setupComplete&&Number.isInteger(Number(player.avatarId)))selectAvatar(player.avatarId,false);
 }
-$("settings-open").addEventListener("click",()=>{renderSettingsValues();void prepareSettingsAvatarPicker();});
+$("settings-open").addEventListener("click",()=>{renderSettingsValues();renderSettingsDescriptions();renderThemeSettingCopy();void prepareSettingsAvatarPicker();});
 if(localStorage.getItem(LANGUAGE_PREF_KEY)&&ONBOARDING_LANGS.includes(localStorage.getItem(LANGUAGE_PREF_KEY)))state.lang=localStorage.getItem(LANGUAGE_PREF_KEY);
 else state.lang="fr";
 translateUi();renderSettingsValues();renderSettingsDescriptions();renderThemeSettingCopy();applySiteTheme(localStorage.getItem(SITE_THEME_KEY)||"classic");updateAvatar();
