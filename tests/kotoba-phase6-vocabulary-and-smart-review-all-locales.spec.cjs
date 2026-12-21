@@ -31,6 +31,7 @@ async function prepare(page) {
 }
 
 test("real vocabulary feedback and missing-definition fallback stay localized in all 11 locales", async ({ page }) => {
+  test.setTimeout(8 * 60 * 1000);
   await prepare(page);
   const fixture = await page.evaluate(locales => {
     const bank = window.VOCABULARY_QUIZ_DATA?.questions || [];

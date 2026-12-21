@@ -29,6 +29,6 @@ test("avatar picker labels are translated in all 11 supported languages",()=>{
 test("the settings picker has a bounded responsive grid and an updated PWA cache",()=>{
  assert.match(css,/\.avatar-settings-catalog/);
  assert.match(css,/max-height:440px/);
- assert.match(worker,/akamonkai-study-pwa-v111/);
+ assert.match(worker,/akamonkai-study-pwa-v112/);
  assert.match(html,/onboarding\.js\?v=20261221-avatar-settings-picker1/);
 });

@@ -16,9 +16,14 @@ test("the central avatar manager reads the existing player profile without chang
   assert.doesNotMatch(manager, /localStorage\.setItem|savePlayer|xp\s*=|completed\s*=/);
 });
 
-test("the New Gen companion is global and independent of the active screen", () => {
+test("the New Gen companion stays visible across screens but becomes interactive only on the dashboard", () => {
   assert.match(manager, /kimatsu-avatar-companion/);
-  assert.doesNotMatch(manager, /dashboardIsActive|screen-dashboard/);
+  assert.match(manager, /screen-dashboard/);
+  assert.match(manager, /is-dashboard-interactive/);
+  assert.match(manager, /is-quiz-screen/);
+  assert.match(manager, /window\.KIMATSUAvatarSuggestions\?\.open\(\)/);
+  assert.match(manager, /observe\(document\.body,\s*\{\s*attributes:\s*true,\s*attributeFilter:\s*\["class"\],\s*subtree:\s*true/);
+  assert.match(manager, /event\.key === "Enter" \|\| event\.key === " "/);
   assert.match(manager, /target\.hidden = !preference\("visible", true\)/);
   assert.match(manager, /if \(avatarId !== nextId\) expression = "neutral"/);
 });
@@ -34,20 +39,21 @@ test("the manager consumes the approved reaction events and all six expressions"
   assert.match(manager, /NewGenAvatarRuntime\?\.getEntries/);
 });
 
-test("the global companion remains non-interactive and respects mobile safe areas and reduced motion", () => {
+test("the companion is non-interactive outside the dashboard, clickable on the dashboard, and lower during quizzes", () => {
   const css = read("kimatsu-avatar-manager.css");
   assert.match(css, /pointer-events:\s*none/);
-  assert.match(css, /env\(safe-area-inset-bottom\)/);
-  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+  assert.match(css, /is-dashboard-interactive\s*\{\s*pointer-events:\s*auto;\s*cursor:\s*pointer/);
+  assert.match(css, /is-quiz-screen\s*\{\s*bottom:\s*max\(4px/);
   assert.match(css, /bottom:\s*calc\(76px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
 test("the manager script and companion stylesheet are loaded and precached with a refreshed PWA cache", () => {
-  assert.match(html, /kimatsu-avatar-manager\.js\?v=20261221-avatar-quiz-lifecycle1/);
-  assert.match(html, /kimatsu-avatar-manager\.css\?v=20261221-avatar-settings-picker1/);
+  assert.match(html, /kimatsu-avatar-manager\.js\?v=20261221-avatar-companion-interaction1/);
+  assert.match(html, /kimatsu-avatar-manager\.css\?v=20261221-avatar-companion-interaction1/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.js/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.css/);
-  assert.match(worker, /akamonkai-study-pwa-v111/);
+  assert.match(worker, /akamonkai-study-pwa-v112/);
 });
 
 test("the companion tracks study context and only opens dialogue for meaningful moments", () => {
@@ -69,6 +75,6 @@ test("the manager resets to neutral on every new question and when a quiz is exi
 });
 test("the companion is enlarged on desktop and mobile", () => {
   const css = read("kimatsu-avatar-manager.css");
-  assert.ok(css.includes("width: clamp(140px, 16vw, 196px)"));
-  assert.ok(css.includes("width: 104px"));
+  assert.ok(css.includes("width: clamp(180px, 20vw, 240px)"));
+  assert.ok(css.includes("width: 128px"));
 });
