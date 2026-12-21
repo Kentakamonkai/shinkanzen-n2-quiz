@@ -7,7 +7,8 @@ test("floating companion opens one actionable random recommendation with comic d
  assert.match(script,/function choose\(\)/);assert.match(script,/Math\.floor\(Math\.random\(\)\*SUBJECTS\.length\)/);
  assert.match(html,/id="avatar-suggestion-action"/);assert.match(html,/id="avatar-suggestion-subject"/);assert.match(html,/id="avatar-suggestion-speech"/);
  assert.doesNotMatch(html,/avatar-suggestions-kicker|avatar-suggestions-title|avatar-suggestions-lead/);
- assert.match(script,/setExpression\?\.\(next\)/);assert.match(script,/"happy":"cheering"/);assert.match(script,/restoreExpression/);
+ assert.match(script,/if\(expressionChanged\)manager\.setExpression\(next\)/);
+ assert.match(script,/expressionChanged=Boolean\(manager&&typeof manager\.setExpression==="function"\)/);assert.match(script,/"happy":"cheering"/);assert.match(script,/restoreExpression/);
  assert.doesNotMatch(html,/data-avatar-suggestion=/);assert.match(script,/button\?\.click\(\)/);
  assert.match(manager,/window\.KIMATSUAvatarSuggestions\?\.open\(\)/);
 });
