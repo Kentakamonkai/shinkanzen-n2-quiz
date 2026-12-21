@@ -22,6 +22,7 @@ test("the New Gen companion stays visible across screens but becomes interactive
   assert.match(manager, /is-dashboard-interactive/);
   assert.match(manager, /is-quiz-screen/);
   assert.match(manager, /window\.KIMATSUAvatarSuggestions\?\.open\(\)/);
+  assert.match(manager, /observe\(document\.body,\s*\{\s*attributes:\s*true,\s*attributeFilter:\s*\["class"\],\s*subtree:\s*true/);
   assert.match(manager, /event\.key === "Enter" \|\| event\.key === " "/);
   assert.match(manager, /target\.hidden = !preference\("visible", true\)/);
   assert.match(manager, /if \(avatarId !== nextId\) expression = "neutral"/);
