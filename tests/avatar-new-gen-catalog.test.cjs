@@ -7,15 +7,15 @@ const root = path.resolve(__dirname, "..");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "assets/Avatars New Gen/avatar-catalog.new-gen.json"), "utf8"));
 
 test("New Gen catalog registers 45 distinct designs with runtime enabled and no profile migration", () => {
-  assert.equal(manifest.entries.length, 45);
+  assert.equal(manifest.entries.length, 58);
   assert.equal(manifest.status, "runtime-enabled");
   assert.equal(manifest.legacyCompatibility.migrationApplied, false);
 });
 
 test("New Gen IDs are unique and isolated from legacy IDs 0–19", () => {
   const ids = manifest.entries.map(entry => entry.id);
-  assert.equal(new Set(ids).size, 45);
-  assert.ok(ids.every(id => id >= 100 && id <= 144));
+  assert.equal(new Set(ids).size, 58);
+  assert.ok(ids.every(id => id >= 100 && id <= 157));
   assert.deepEqual(manifest.legacyCompatibility.reservedNumericIds, [0, 19]);
 });
 
