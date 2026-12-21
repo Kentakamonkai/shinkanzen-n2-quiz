@@ -1,39 +1,68 @@
 (() => {
 "use strict";
-const C={
-fr:{kicker:"TON COMPAGNON TE PROPOSE",title:"On révise quoi aujourd’hui ?",lead:"Ton compagnon a quelques idées pour la suite.",recommendation:"Suggestion prioritaire",mistakesTitle:"Revoir mes erreurs",mistakesLead:"Reprends les questions qui t’ont posé problème.",smartTitle:"Révision ciblée",smartLead:"Un entraînement construit autour de tes points faibles.",smartLocked:"Débloquée après 3 sessions et 30 réponses.",sessionsTitle:"Reprendre une session",sessionsLead:"Retrouve une révision enregistrée.",testsTitle:"Choisir une matière",testsLead:"Choisis une matière à réviser.",profileTitle:"Voir ma fiche joueur",profileLead:"Consulte ton profil et tes récompenses.",close:"Fermer"},
-en:{kicker:"YOUR COMPANION SUGGESTS",title:"What shall we review today?",lead:"Your companion has a few ideas for what to do next.",recommendation:"Top suggestion",mistakesTitle:"Review my mistakes",mistakesLead:"Practise the questions that challenged you.",smartTitle:"Targeted review",smartLead:"A practice session built around your weak areas.",smartLocked:"Unlock after 3 sessions and 30 answers.",sessionsTitle:"Resume a session",sessionsLead:"Return to a saved study session.",testsTitle:"Choose a subject",testsLead:"Pick a subject to review.",profileTitle:"View my player profile",profileLead:"See your profile and rewards.",close:"Close"},
-vi:{kicker:"BẠN ĐỒNG HÀNH GỢI Ý",title:"Hôm nay chúng ta ôn gì?",lead:"Bạn đồng hành có vài gợi ý cho bước tiếp theo.",recommendation:"Gợi ý ưu tiên",mistakesTitle:"Ôn lại lỗi sai",mistakesLead:"Luyện lại những câu hỏi bạn từng gặp khó khăn.",smartTitle:"Ôn tập có mục tiêu",smartLead:"Buổi luyện tập dựa trên những điểm còn yếu.",smartLocked:"Mở khóa sau 3 buổi học và 30 câu trả lời.",sessionsTitle:"Tiếp tục buổi học",sessionsLead:"Mở lại một buổi ôn tập đã lưu.",testsTitle:"Chọn môn học",testsLead:"Chọn một môn để ôn tập.",profileTitle:"Xem hồ sơ người học",profileLead:"Xem hồ sơ và phần thưởng của bạn.",close:"Đóng"},
-"zh-CN":{kicker:"学习伙伴为你推荐",title:"今天复习什么？",lead:"你的学习伙伴为接下来的复习准备了几个建议。",recommendation:"优先推荐",mistakesTitle:"复习错题",mistakesLead:"重新练习曾经遇到困难的题目。",smartTitle:"针对性复习",smartLead:"根据薄弱环节安排练习。",smartLocked:"完成 3 次学习并回答 30 道题后解锁。",sessionsTitle:"继续学习",sessionsLead:"继续之前保存的学习记录。",testsTitle:"选择科目",testsLead:"选择一门科目开始复习。",profileTitle:"查看学习档案",profileLead:"查看个人档案和奖励。",close:"关闭"},
-"zh-TW":{kicker:"學習夥伴為你推薦",title:"今天要複習什麼？",lead:"你的學習夥伴為接下來的複習準備了幾個建議。",recommendation:"優先推薦",mistakesTitle:"複習錯題",mistakesLead:"重新練習曾經遇到困難的題目。",smartTitle:"針對性複習",smartLead:"根據較弱的部分安排練習。",smartLocked:"完成 3 次學習並回答 30 題後解鎖。",sessionsTitle:"繼續學習",sessionsLead:"繼續之前儲存的學習紀錄。",testsTitle:"選擇科目",testsLead:"選擇一門科目開始複習。",profileTitle:"查看學習檔案",profileLead:"查看個人檔案和獎勵。",close:"關閉"},
-ko:{kicker:"학습 파트너의 추천",title:"오늘은 무엇을 복습할까요?",lead:"학습 파트너가 다음 학습을 위한 몇 가지 방법을 준비했어요.",recommendation:"우선 추천",mistakesTitle:"오답 복습",mistakesLead:"어려웠던 문제를 다시 풀어 보세요.",smartTitle:"맞춤 복습",smartLead:"취약한 부분을 바탕으로 구성된 연습입니다.",smartLocked:"학습 3회 및 답변 30개 후 잠금 해제됩니다.",sessionsTitle:"학습 이어하기",sessionsLead:"저장된 학습 세션을 다시 시작하세요.",testsTitle:"과목 선택",testsLead:"복습할 과목을 선택하세요.",profileTitle:"내 프로필 보기",profileLead:"프로필과 보상을 확인하세요.",close:"닫기"},
-es:{kicker:"TU COMPAÑERO TE SUGIERE",title:"¿Qué repasamos hoy?",lead:"Tu compañero tiene algunas ideas para continuar.",recommendation:"Sugerencia prioritaria",mistakesTitle:"Repasar mis errores",mistakesLead:"Vuelve a practicar las preguntas que te costaron.",smartTitle:"Repaso personalizado",smartLead:"Una práctica basada en tus puntos débiles.",smartLocked:"Se desbloquea tras 3 sesiones y 30 respuestas.",sessionsTitle:"Continuar una sesión",sessionsLead:"Vuelve a una sesión de estudio guardada.",testsTitle:"Elegir una materia",testsLead:"Elige una materia para repasar.",profileTitle:"Ver mi perfil",profileLead:"Consulta tu perfil y tus recompensas.",close:"Cerrar"},
-it:{kicker:"IL TUO COMPAGNO TI CONSIGLIA",title:"Cosa ripassiamo oggi?",lead:"Il tuo compagno ha qualche idea per continuare.",recommendation:"Suggerimento prioritario",mistakesTitle:"Ripassa gli errori",mistakesLead:"Riprova le domande che ti hanno messo in difficoltà.",smartTitle:"Ripasso mirato",smartLead:"Un allenamento basato sui tuoi punti deboli.",smartLocked:"Si sblocca dopo 3 sessioni e 30 risposte.",sessionsTitle:"Riprendi una sessione",sessionsLead:"Riapri una sessione di studio salvata.",testsTitle:"Scegli una materia",testsLead:"Scegli una materia da ripassare.",profileTitle:"Visualizza il profilo",profileLead:"Consulta il tuo profilo e i premi.",close:"Chiudi"},
-ne:{kicker:"तपाईंको साथीको सुझाव",title:"आज के दोहोर्‍याउने?",lead:"तपाईंको अध्ययन साथीले अर्को चरणका लागि केही सुझाव दिएको छ।",recommendation:"प्राथमिक सुझाव",mistakesTitle:"गल्तीहरू दोहोर्‍याउनुहोस्",mistakesLead:"गाह्रो भएका प्रश्नहरू फेरि अभ्यास गर्नुहोस्।",smartTitle:"लक्षित पुनरावृत्ति",smartLead:"कमजोर पक्षका आधारमा तयार गरिएको अभ्यास।",smartLocked:"३ सत्र र ३० उत्तरपछि खुल्छ।",sessionsTitle:"सत्र जारी राख्नुहोस्",sessionsLead:"सुरक्षित गरिएको अध्ययन सत्र फेरि खोल्नुहोस्।",testsTitle:"विषय छान्नुहोस्",testsLead:"दोहोर्‍याउन एउटा विषय छान्नुहोस्।",profileTitle:"मेरो प्रोफाइल हेर्नुहोस्",profileLead:"आफ्नो प्रोफाइल र पुरस्कार हेर्नुहोस्।",close:"बन्द गर्नुहोस्"},
-my:{kicker:"သင့်အဖော်၏ အကြံပြုချက်",title:"ဒီနေ့ ဘာကို ပြန်လေ့လာမလဲ။",lead:"နောက်တစ်ဆင့်အတွက် သင့်အဖော်မှာ အကြံပြုချက်အချို့ ရှိပါတယ်။",recommendation:"ဦးစားပေး အကြံပြုချက်",mistakesTitle:"အမှားများကို ပြန်လေ့လာရန်",mistakesLead:"ခက်ခဲခဲ့သော မေးခွန်းများကို ထပ်မံလေ့ကျင့်ပါ။",smartTitle:"အားနည်းချက်အလိုက် ပြန်လေ့လာရန်",smartLead:"သင့်အားနည်းသော အပိုင်းများကို အခြေခံထားသော လေ့ကျင့်မှု။",smartLocked:"လေ့လာမှု ၃ ကြိမ်နှင့် အဖြေ ၃၀ ပြီးနောက် ဖွင့်နိုင်သည်။",sessionsTitle:"လေ့လာမှု ဆက်လုပ်ရန်",sessionsLead:"သိမ်းထားသော လေ့လာမှုကို ပြန်ဖွင့်ပါ။",testsTitle:"ဘာသာရပ်ရွေးရန်",testsLead:"ပြန်လေ့လာမည့် ဘာသာရပ်ကို ရွေးပါ။",profileTitle:"ကိုယ်ရေးအကျဉ်း ကြည့်ရန်",profileLead:"သင့်ပရိုဖိုင်နှင့် ဆုများကို ကြည့်ပါ။",close:"ပိတ်ရန်"},
-be:{kicker:"ТВОЙ ПАРТНЁР РЭКАМЕНДУЕ",title:"Што паўторым сёння?",lead:"Твой партнёр падрыхтаваў некалькі ідэй для наступнага кроку.",recommendation:"Галоўная рэкамендацыя",mistakesTitle:"Паўтарыць памылкі",mistakesLead:"Яшчэ раз выканай пытанні, якія выклікалі цяжкасці.",smartTitle:"Мэтавае паўтарэнне",smartLead:"Практыкаванне з улікам тваіх слабых месцаў.",smartLocked:"Адкрыецца пасля 3 сесій і 30 адказаў.",sessionsTitle:"Працягнуць сесію",sessionsLead:"Вярніся да захаванай навучальнай сесіі.",testsTitle:"Выбраць прадмет",testsLead:"Выберы прадмет для паўтарэння.",profileTitle:"Паглядзець профіль",profileLead:"Праглядзі свой профіль і ўзнагароды.",close:"Закрыць"}
+const SUBJECTS=[
+ {id:"n2",button:"dashboard-start",name:"文法N2",icon:"文"},
+ {id:"n3",button:"dashboard-n3-open",name:"文法N3",icon:"学"},
+ {id:"vocab",button:"dashboard-vocabulary",name:"語彙",icon:"語"},
+ {id:"kanji",button:"dashboard-kanji",name:"漢字",icon:"漢"},
+ {id:"theme",button:"dashboard-theme-betsu",name:"テーマ別",icon:"複"}
+];
+const COPY={
+ fr:{kicker:"TON COMPAGNON TE PROPOSE",title:"J’ai choisi ta prochaine révision !",lead:"Aujourd’hui, je te propose de travailler :",cta:"Commencer cette révision",close:"Fermer"},
+ en:{kicker:"YOUR COMPANION SUGGESTS",title:"I picked your next review!",lead:"Today, I suggest practising:",cta:"Start this review",close:"Close"},
+ vi:{kicker:"BẠN ĐỒNG HÀNH GỢI Ý",title:"Mình đã chọn bài ôn tiếp theo!",lead:"Hôm nay, mình đề xuất ôn:",cta:"Bắt đầu ôn tập",close:"Đóng"},
+ "zh-CN":{kicker:"学习伙伴为你推荐",title:"我选好了下一项复习！",lead:"今天建议你练习：",cta:"开始复习",close:"关闭"},
+ "zh-TW":{kicker:"學習夥伴為你推薦",title:"我選好了下一項複習！",lead:"今天建議你練習：",cta:"開始複習",close:"關閉"},
+ ko:{kicker:"학습 파트너의 추천",title:"다음 복습을 골랐어요!",lead:"오늘은 다음 과목을 연습해 봐요:",cta:"복습 시작하기",close:"닫기"},
+ es:{kicker:"TU COMPAÑERO TE SUGIERE",title:"¡He elegido tu próximo repaso!",lead:"Hoy te propongo practicar:",cta:"Empezar este repaso",close:"Cerrar"},
+ it:{kicker:"IL TUO COMPAGNO TI CONSIGLIA",title:"Ho scelto il tuo prossimo ripasso!",lead:"Oggi ti propongo di esercitarti in:",cta:"Inizia il ripasso",close:"Chiudi"},
+ ne:{kicker:"तपाईंको साथीको सुझाव",title:"मैले अर्को अभ्यास छानेँ!",lead:"आज यो विषय अभ्यास गरौँ:",cta:"अभ्यास सुरु गर्नुहोस्",close:"बन्द गर्नुहोस्"},
+ my:{kicker:"သင့်အဖော်၏ အကြံပြုချက်",title:"နောက်ထပ်လေ့ကျင့်ခန်းကို ရွေးပြီးပါပြီ။",lead:"ဒီနေ့ ဒီဘာသာရပ်ကို လေ့ကျင့်ကြရအောင်။",cta:"စတင်လေ့ကျင့်ရန်",close:"ပိတ်ရန်"},
+ be:{kicker:"ТВОЙ ПАРТНЁР РЭКАМЕНДУЕ",title:"Я выбраў наступнае паўтарэнне!",lead:"Сёння прапаную папрактыкавацца ў:",cta:"Пачаць паўтарэнне",close:"Закрыць"}
 };
 const modal=document.getElementById("avatar-suggestions-dialog");if(!modal)return;
-const closeButton=document.getElementById("avatar-suggestions-close");let previousFocus=null;
-function locale(){const v=localStorage.getItem("shinkanzenN2Language")||document.documentElement.lang||"fr";return C[v]?v:"fr";}
-function applyCopy(){const words=C[locale()];modal.querySelectorAll("[data-suggestion-copy]").forEach(n=>{const k=n.dataset.suggestionCopy;if(words[k])n.textContent=words[k];});closeButton?.setAttribute("aria-label",words.close);
-const smart=document.querySelector('.game-card[data-mode="smart"]'),lead=modal.querySelector('[data-suggestion-copy="smartLead"]');
-if(smart?.classList.contains("is-locked")&&lead)lead.textContent=words.smartLocked;
-modal.querySelectorAll("[data-avatar-suggestion]").forEach(n=>n.classList.remove("is-recommended"));
-const priority=smart&&!smart.classList.contains("is-locked")?"smart":"mistakes";
-modal.querySelector('[data-avatar-suggestion="'+priority+'"]')?.classList.add("is-recommended");
-const avatar=document.getElementById("dashboard-avatar");if(avatar){avatar.setAttribute("aria-label",words.title);avatar.setAttribute("title",words.title);}}
-function open(){previousFocus=document.activeElement;applyCopy();modal.hidden=false;closeButton?.focus();return true;}
-function close(){modal.hidden=true;if(previousFocus?.isConnected)previousFocus.focus();}
-modal.addEventListener("click",e=>{if(e.target===modal){close();return;}const action=e.target.closest("[data-avatar-suggestion]")?.dataset.avatarSuggestion;if(!action)return;close();
-if(action==="mistakes")document.getElementById("dashboard-mistakes-btn")?.click();
-else if(action==="smart")document.querySelector('.game-card[data-mode="smart"]')?.click();
-else if(action==="sessions")document.getElementById("dashboard-sessions-btn")?.click();
-else if(action==="tests")document.getElementById("dashboard-tests-btn")?.click();
-else if(action==="profile")window.dispatchEvent(new CustomEvent("kimatsu:avatar-open-profile"));});
-closeButton?.addEventListener("click",close);
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)close();});
-window.addEventListener("kimatsu:language-changed",applyCopy);
-document.getElementById("settings-language-select")?.addEventListener("change",applyCopy);
-window.KIMATSUAvatarSuggestions={open,close,refresh:applyCopy};applyCopy();
+const closeButton=document.getElementById("avatar-suggestions-close");
+const actionButton=document.getElementById("avatar-suggestion-action");
+const title=modal.querySelector("#avatar-suggestions-title");
+const lead=modal.querySelector("[data-suggestion-copy='lead']");
+const kicker=modal.querySelector("[data-suggestion-copy='kicker']");
+const cta=modal.querySelector("[data-suggestion-copy='cta']");
+const subjectName=modal.querySelector("#avatar-suggestion-subject");
+const subjectIcon=modal.querySelector("#avatar-suggestion-icon");
+let previousFocus=null,selected=null;
+function locale(){const value=localStorage.getItem("shinkanzenN2Language")||document.documentElement.lang||"fr";return COPY[value]?value:"fr";}
+function copy(){return COPY[locale()];}
+function choose(){return SUBJECTS[Math.floor(Math.random()*SUBJECTS.length)];}
+function open(){
+ previousFocus=document.activeElement;selected=choose();const words=copy();
+ kicker.textContent=words.kicker;title.textContent=words.title;lead.textContent=words.lead;cta.textContent=words.cta;
+ subjectName.textContent=selected.name;subjectIcon.textContent=selected.icon;
+ actionButton.setAttribute("aria-label",words.cta+" : "+selected.name);
+ closeButton.setAttribute("aria-label",words.close);
+ modal.hidden=false;document.body.classList.add("avatar-suggestions-open");
+ actionButton.focus();return true;
+}
+function close(){
+ modal.hidden=true;document.body.classList.remove("avatar-suggestions-open");
+ if(previousFocus?.isConnected)previousFocus.focus();
+}
+modal.addEventListener("click",event=>{
+ if(event.target===modal){close();return;}
+ if(event.target.closest("#avatar-suggestion-action")&&selected){
+  const button=document.getElementById(selected.button);close();button?.click();
+ }
+});
+closeButton.addEventListener("click",close);
+document.addEventListener("keydown",event=>{
+ if(modal.hidden)return;
+ if(event.key==="Escape"){close();return;}
+ if(event.key==="Tab"){
+  const focusable=[closeButton,actionButton];
+  const first=focusable[0],last=focusable[focusable.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+ }
+});
+window.addEventListener("kimatsu:language-changed",()=>{if(!modal.hidden)open();});
+window.KIMATSUAvatarSuggestions={open,close,getSelected:()=>selected?.id||null};
 })();
