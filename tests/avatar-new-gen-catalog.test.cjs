@@ -66,3 +66,14 @@ test("Robot uses five source-sheet poses and its isolated sixth pose", () => {
   assert.equal(robot.expressions.filter(expression => expression.source === "sprite-sheet").length, 5);
   assert.equal(robot.expressions.find(expression => expression.id === "cheering").source, "standalone-pose");
 });
+
+test("the 13 December additions are registered as distinct six-expression avatars", () => {
+  const additions = manifest.entries.filter(entry => entry.id >= 145 && entry.id <= 157);
+  assert.equal(additions.length, 13);
+  assert.deepEqual(additions.map(entry => entry.id), Array.from({ length: 13 }, (_, index) => index + 145));
+  for (const entry of additions) {
+    assert.equal(entry.poseCount, 6, entry.key);
+    assert.deepEqual(entry.expressions.map(expression => expression.id), ["neutral", "happy", "surprised", "sad", "angry", "cheering"], entry.key);
+    assert.ok(fs.existsSync(path.join(root, entry.asset)), entry.asset);
+  }
+});
