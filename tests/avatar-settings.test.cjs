@@ -28,6 +28,6 @@ test("companion settings heading and picker are localized in all eleven supporte
 
 test("the settings module is loaded and cached by the updated PWA shell", () => {
   assert.match(html, /avatar-settings\.js\?v=20261221-avatar-always-on1/);
-  assert.match(worker, /akamonkai-study-pwa-v115/);
+  assert.match(worker, /akamonkai-study-pwa-v116/);
   assert.match(worker, /"\.\/avatar-settings\.js"/);
 });
