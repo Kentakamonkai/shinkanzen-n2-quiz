@@ -12,15 +12,9 @@
   "icons": [
     {
       "src": "./assets/Logo%20kimatsu.png",
-      "sizes": "any",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "./assets/Logo%20kimatsu.png",
-      "sizes": "any",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }
