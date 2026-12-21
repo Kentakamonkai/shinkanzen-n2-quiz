@@ -1562,7 +1562,7 @@ test("all 58 New Gen neutral portraits render from their individual crop bounds"
   await prepareFirstTime(page);
   await page.locator("#onboarding-intro-next").click();
   await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
-  await expect(page.locator("#avatar-catalog [data-new-gen-avatar-id]")).toHaveCount(45);
+  await expect(page.locator("#avatar-catalog [data-new-gen-avatar-id]")).toHaveCount(58);
 
   await page.evaluate(() => {
     for (const host of document.querySelectorAll("#avatar-catalog [data-new-gen-avatar-id]")) {
