@@ -38,6 +38,6 @@ test("the retired suggestion system and its assets are absent from the PWA shell
   assert.equal(fs.existsSync(path.join(root, "assets/panda-chibi-happy.svg")), false);
   assert.equal(fs.existsSync(path.join(root, "assets/panda-chibi-worried.svg")), false);
   assert.doesNotMatch(worker, /study-companion\.js|panda-chibi-happy\.svg|panda-chibi-worried\.svg/);
-  assert.match(worker, /akamonkai-study-pwa-v111/);
+  assert.match(worker, /akamonkai-study-pwa-v112/);
   assert.match(worker, /\.\/avatar-dialogue-library\.js/);
 });
