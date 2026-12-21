@@ -17,3 +17,13 @@
  .random-all-panda{width:min(100%,138px)}
 }
 @media(prefers-reduced-motion:reduce){.random-all-panda{animation:none}}
+
+
+/* KIMATSU brand correction: transparent wordmark and logo-only favorite/install control. */
+header.topbar .brand-mark{background:transparent!important;color:inherit!important;box-shadow:none!important;border:0!important}
+header.topbar .brand-mark .brand-logo-image{width:58px;height:58px;object-fit:contain}
+#pwa-install-btn.home-nav-btn,
+#pwa-install-btn.home-nav-btn:hover,
+#pwa-install-btn.home-nav-btn:active{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-width:44px!important;min-height:44px!important}
+#pwa-install-btn .pwa-install-art{display:block;width:38px;height:38px;object-fit:contain;background:transparent!important}
+#pwa-install-btn .pwa-install-label{display:none!important}
