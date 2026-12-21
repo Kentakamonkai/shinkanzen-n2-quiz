@@ -186,5 +186,5 @@
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, { once: true });
   else initialize();
-  if (window.NewGenAvatarRuntime?.getEntries?.().length === 45) { runtimeReady = true; render(); }
+  if (window.NewGenAvatarRuntime?.getEntries?.().length === 58) { runtimeReady = true; render(); }
 })();
