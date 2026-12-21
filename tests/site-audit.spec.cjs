@@ -974,7 +974,7 @@ test("player nickname and avatar survive settings changes and a full reload", as
   await page.locator("#settings-open").click();
   await expect(page.locator("#settings-avatar-catalog [data-avatar-id]")).toHaveCount(45);
   await page.locator('#settings-avatar-catalog [data-avatar-id="101"]').click();
-  await expect(page.locator("#settings-avatar-status")).toContainText("updated|mis à jour|更新|업데이트|actualizado|aggiornato|अद्यावधिक|အပ်ဒိတ်|абноўлены");
+  await expect(page.locator("#settings-avatar-status")).toContainText(/updated|mis à jour|更新|업데이트|actualizado|aggiornato|अद्यावधिक|အပ်ဒိတ်|абноўлены/);
   await page.locator("#settings-name-input").fill("PWA Player Persist");
   await page.locator("#settings-save-profile").click();
   await expect(page.locator("#dashboard-greeting")).toContainText("PWA Player Persist");
