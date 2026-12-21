@@ -70,9 +70,9 @@
       target.setAttribute("role", "button");
       target.setAttribute("tabindex", "0");
       target.removeAttribute("aria-live");
-      target.setAttribute("aria-label", document.querySelector("#avatar-suggestions-title")?.textContent || "On révise quoi aujourd’hui ?");
-      target.setAttribute("aria-description", document.querySelector("#avatar-suggestions-title")?.textContent ? "Clique pour ouvrir les suggestions de révision" : "Clique pour ouvrir les suggestions de révision");
-      target.setAttribute("title", "Clique pour ouvrir les suggestions de révision");
+      target.setAttribute("aria-label", window.KIMATSUAvatarSuggestions?.getTriggerLabel?.() || "Ouvrir une suggestion de révision");
+      target.setAttribute("aria-description", window.KIMATSUAvatarSuggestions?.getTriggerDescription?.() || "Clique pour découvrir une révision proposée");
+      target.setAttribute("title", window.KIMATSUAvatarSuggestions?.getTriggerLabel?.() || "Ouvrir une suggestion de révision");
     } else {
       target.setAttribute("role", "status");
       target.setAttribute("aria-live", "polite");

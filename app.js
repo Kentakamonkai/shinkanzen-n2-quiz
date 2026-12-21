@@ -2515,9 +2515,9 @@ function updateAvatarAccessibilityLabels(){
  container.classList.add("avatar-interactive");
  container.setAttribute("role","button");
  container.setAttribute("tabindex","0");
- container.addEventListener("click",()=>{playAvatarClickMotion(container);if(id==="dashboard-avatar")window.KIMATSUAvatarSuggestions?.open();});
+ container.addEventListener("click",()=>{playAvatarClickMotion(container);if(id==="dashboard-avatar")screen("profile");});
  container.addEventListener("keydown",event=>{
-  if(event.key==="Enter"||event.key===" "){event.preventDefault();playAvatarClickMotion(container);if(id==="dashboard-avatar")window.KIMATSUAvatarSuggestions?.open();}
+  if(event.key==="Enter"||event.key===" "){event.preventDefault();playAvatarClickMotion(container);if(id==="dashboard-avatar")screen("profile");}
  });
 });
 window.addEventListener("kimatsu:avatar-open-profile",()=>screen("profile"));
