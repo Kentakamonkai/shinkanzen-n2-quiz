@@ -2508,17 +2508,19 @@ function updateAvatarAccessibilityLabels(){
   container.setAttribute("aria-label",copy.label);
   container.setAttribute("title",copy.title);
  });
+ window.KIMATSUAvatarSuggestions?.refresh?.();
 }
 ["dashboard-avatar","profile-avatar"].forEach(id=>{
  const container=$(id);if(!container)return;
  container.classList.add("avatar-interactive");
  container.setAttribute("role","button");
  container.setAttribute("tabindex","0");
- container.addEventListener("click",()=>playAvatarClickMotion(container));
+ container.addEventListener("click",()=>{playAvatarClickMotion(container);if(id==="dashboard-avatar")window.KIMATSUAvatarSuggestions?.open();});
  container.addEventListener("keydown",event=>{
-  if(event.key==="Enter"||event.key===" "){event.preventDefault();playAvatarClickMotion(container);}
+  if(event.key==="Enter"||event.key===" "){event.preventDefault();playAvatarClickMotion(container);if(id==="dashboard-avatar")window.KIMATSUAvatarSuggestions?.open();}
  });
 });
+window.addEventListener("kimatsu:avatar-open-profile",()=>screen("profile"));
 updateAvatarAccessibilityLabels();
 /* N3 study world: selection and quiz are managed by n3.js. */
 const n3SelectedBlocks=new Set();
