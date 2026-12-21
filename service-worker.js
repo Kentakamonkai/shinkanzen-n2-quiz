@@ -172,7 +172,7 @@ self.addEventListener("push", event => {
     const options = {
       body: String(data.body || "").slice(0, 240),
       icon: new URL("./assets/Logo%20kimatsu.png", self.registration.scope).href,
-      badge: new URL("./assets/app-icon.svg", self.registration.scope).href,
+      badge: new URL("./assets/Logo%20kimatsu.png", self.registration.scope).href,
       data: { url: data.url || "./" },
       tag: data.tag || "akamonkai-announcement",
       renotify: false
