@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v117";
+const CACHE_NAME = "akamonkai-study-pwa-v118";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -102,7 +102,7 @@ const APP_SHELL = [
   "./assets/panda-chibi.svg",
   "./assets/Logo kimatsu.png",
   "./assets/Logo étoile.png",
-  "./brand-panda-refresh.css?v=20261221-app-logo-settings-i18n1",
+  "./brand-panda-refresh.css?v=20261221-app-logo-settings-i18n2",
   "./assets/icons/stats-chart.svg",
   "./assets/icons/sessions-cassette.svg",
   "./assets/icons/sessions-folder-play-reference.svg",
@@ -171,7 +171,7 @@ self.addEventListener("push", event => {
     const title = String(data.title || "Akamonkai · Révisions").slice(0, 80);
     const options = {
       body: String(data.body || "").slice(0, 240),
-      icon: new URL("./assets/app-icon.svg", self.registration.scope).href,
+      icon: new URL("./assets/Logo%20kimatsu.png", self.registration.scope).href,
       badge: new URL("./assets/app-icon.svg", self.registration.scope).href,
       data: { url: data.url || "./" },
       tag: data.tag || "akamonkai-announcement",
