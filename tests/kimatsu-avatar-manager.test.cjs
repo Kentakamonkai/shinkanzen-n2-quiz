@@ -19,7 +19,7 @@ test("the central avatar manager reads the existing player profile without chang
 test("the New Gen companion is global and independent of the active screen", () => {
   assert.match(manager, /kimatsu-avatar-companion/);
   assert.doesNotMatch(manager, /dashboardIsActive|screen-dashboard/);
-  assert.match(manager, /target\.hidden = false/);
+  assert.match(manager, /target\.hidden = !preference\("visible", true\)/);
   assert.match(manager, /if \(avatarId !== nextId\) expression = "neutral"/);
 });
 
@@ -43,11 +43,11 @@ test("the global companion remains non-interactive and respects mobile safe area
 });
 
 test("the manager script and companion stylesheet are loaded and precached with a refreshed PWA cache", () => {
-  assert.match(html, /kimatsu-avatar-manager\.js\?v=20261221-phase6-context1/);
-  assert.match(html, /kimatsu-avatar-manager\.css\?v=20261221-manager3/);
+  assert.match(html, /kimatsu-avatar-manager\.js\?v=20261221-phase7-settings1/);
+  assert.match(html, /kimatsu-avatar-manager\.css\?v=20261221-phase7-settings1/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.js/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.css/);
-  assert.match(worker, /akamonkai-study-pwa-v107/);
+  assert.match(worker, /akamonkai-study-pwa-v108/);
 });
 
 test("the companion tracks study context and only opens dialogue for meaningful moments", () => {
