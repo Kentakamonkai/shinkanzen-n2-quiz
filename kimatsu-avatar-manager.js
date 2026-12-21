@@ -36,6 +36,16 @@
     host.className = "kimatsu-avatar-companion";
     host.setAttribute("role", "status");
     host.setAttribute("aria-live", "polite");
+    host.addEventListener("click", () => {
+      if (host.classList.contains("is-dashboard-interactive")) window.KIMATSUAvatarSuggestions?.open();
+    });
+    host.addEventListener("keydown", event => {
+      if (!host.classList.contains("is-dashboard-interactive")) return;
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        window.KIMATSUAvatarSuggestions?.open();
+      }
+    });
     const art = document.createElement("div");
     art.className = "kimatsu-avatar-companion-art";
     bubble = document.createElement("div");
@@ -58,6 +68,24 @@
     if (avatarId !== nextId) expression = "neutral";
     avatarId = nextId;
     target.hidden = !preference("visible", true);
+    const activeScreen = document.querySelector(".screen.active");
+    const dashboardActive = Boolean(document.getElementById("screen-dashboard")?.classList.contains("active"));
+    const quizActive = Boolean(activeScreen && /quiz/i.test(activeScreen.id));
+    target.classList.toggle("is-dashboard-interactive", dashboardActive);
+    target.classList.toggle("is-quiz-screen", quizActive);
+    if (dashboardActive) {
+      target.setAttribute("role", "button");
+      target.setAttribute("tabindex", "0");
+      target.removeAttribute("aria-live");
+      target.setAttribute("aria-label", document.querySelector("#avatar-suggestions-title")?.textContent || "Open revision suggestions");
+      target.setAttribute("title", document.querySelector("#avatar-suggestions-title")?.textContent || "Open revision suggestions");
+    } else {
+      target.setAttribute("role", "status");
+      target.setAttribute("aria-live", "polite");
+      target.removeAttribute("tabindex");
+      target.setAttribute("aria-label", "Revision companion");
+      target.removeAttribute("title");
+    }
     target.dataset.expression = expression;
     if (currentSubject) target.dataset.subject = currentSubject;
     window.NewGenAvatarRuntime.renderInto(target.querySelector(".kimatsu-avatar-companion-art"), avatarId, { eager: true, expression });
