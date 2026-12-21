@@ -43,11 +43,11 @@ test("the global companion remains non-interactive and respects mobile safe area
 });
 
 test("the manager script and companion stylesheet are loaded and precached with a refreshed PWA cache", () => {
-  assert.match(html, /kimatsu-avatar-manager\.js\?v=20261221-phase7-settings1/);
-  assert.match(html, /kimatsu-avatar-manager\.css\?v=20261221-phase7-settings1/);
+  assert.match(html, /kimatsu-avatar-manager\.js\?v=20261221-avatar-quiz-lifecycle1/);
+  assert.match(html, /kimatsu-avatar-manager\.css\?v=20261221-avatar-quiz-lifecycle1/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.js/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.css/);
-  assert.match(worker, /akamonkai-study-pwa-v108/);
+  assert.match(worker, /akamonkai-study-pwa-v109/);
 });
 
 test("the companion tracks study context and only opens dialogue for meaningful moments", () => {
@@ -59,4 +59,16 @@ test("the companion tracks study context and only opens dialogue for meaningful 
   assert.match(manager, /kind === "skipped" \|\| kind === "timeout"/);
   assert.match(manager, /if \(context\) showDialogue/);
   assert.match(manager, /subject: currentSubject/);
+});
+
+test("the manager resets to neutral on every new question and when a quiz is exited", () => {
+  assert.ok(manager.includes("function resetToNeutral()"));
+  assert.ok(manager.includes("kimatsu:avatar-question-started"));
+  assert.ok(manager.includes("kimatsu:avatar-session-exited"));
+  assert.ok(manager.includes("bubble.hidden = true"));
+});
+test("the companion is enlarged on desktop and mobile", () => {
+  const css = read("kimatsu-avatar-manager.css");
+  assert.ok(css.includes("width: clamp(140px, 16vw, 196px)"));
+  assert.ok(css.includes("width: 104px"));
 });

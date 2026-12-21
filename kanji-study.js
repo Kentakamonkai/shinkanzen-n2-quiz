@@ -52,7 +52,7 @@
   $("kanji-error-count").textContent=errors.length;$("kanji-mastered-count").textContent=mastered.length;
   $("kanji-start-errors").disabled=!errors.length;$("kanji-start-errors").textContent="間違えた漢字を復習 →";
  }
- function view(v){$("kanji-home-view").classList.toggle("hidden",v!=="home");$("kanji-quiz-view").classList.toggle("hidden",v!=="quiz");$("kanji-mastered-view").classList.toggle("hidden",v!=="mastered")}
+ function view(v){if(v!=="quiz"&&!$("kanji-quiz-view").classList.contains("hidden"))window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-exited"));$("kanji-home-view").classList.toggle("hidden",v!=="home");$("kanji-quiz-view").classList.toggle("hidden",v!=="quiz");$("kanji-mastered-view").classList.toggle("hidden",v!=="mastered")}
  function begin(items,type){
   const active=items.filter(x=>record(x).stage!=="mastered");
   if(!active.length){alert(tr().noData);return}
@@ -99,6 +99,7 @@
   $("kanji-finish-home").onclick=()=>{view("home");home()};
  }
  function draw(){
+  window.dispatchEvent(new CustomEvent("kimatsu:avatar-question-started"));
   const x=current,target=targetInExample(x),contains=exampleContainsWord(x),d=tr(),example=String(x.example||x.word||"");
   $("kanji-quiz-view").dataset.canonicalQuestionId=x.canonicalId||"";
   const language=localStorage.getItem("shinkanzenN2Language")||document.documentElement.lang||"fr";

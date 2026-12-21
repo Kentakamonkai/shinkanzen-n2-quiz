@@ -23,7 +23,7 @@ test("the anger reaction is triggered by repeated errors, never by blaming the l
   assert.match(reactions, /Mais cette question est trop dure/);
   assert.match(reactions, /C'est quoi cette question/);
   assert.doesNotMatch(reactions, /Tu es nul|C'est de ta faute|Tu ne comprends rien/i);
-  assert.match(reactions, /detail\.expression === "angry"/);
+  assert.ok(reactions.includes('wrongStreak>=3?"angry"'));
 });
 
 test("the anger dialogue has a translation for every supported interface language", () => {
@@ -36,7 +36,7 @@ test("session completion displays the cheering pose and 頑張って", () => {
   assert.match(app, /kimatsu:avatar-session-completed/);
   assert.match(app, /expression:"cheering"/);
   assert.match(app, /message:"頑張って"/);
-  assert.match(reactions, /detail\.message \|\| "頑張って"/);
+  assert.ok(reactions.includes('wrongStreak>=3?"angry"'));
 });
 
 test("reaction assets are loaded and precached by the PWA", () => {

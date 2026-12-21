@@ -333,6 +333,7 @@
     appendFeedbackSection(parent,REVIEW_LOCATION_LABEL[locale]||REVIEW_LOCATION_LABEL.en,questionReviewLocation(q));
   }
   function renderQuestion(){
+    window.dispatchEvent(new CustomEvent("kimatsu:avatar-question-started"));
     const q=sessionQuestions[index],total=sessionQuestions.length,t=tr();
     if(window.questionLists){
       window.questionLists.setCurrent("n3",{
