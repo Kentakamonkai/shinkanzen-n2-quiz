@@ -6,7 +6,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "assets/Avatars New Gen/avatar-catalog.new-gen.json"), "utf8"));
 
-test("New Gen catalog registers 45 distinct designs with runtime enabled and no profile migration", () => {
+test("New Gen catalog registers 58 distinct designs with runtime enabled and no profile migration", () => {
   assert.equal(manifest.entries.length, 58);
   assert.equal(manifest.status, "runtime-enabled");
   assert.equal(manifest.legacyCompatibility.migrationApplied, false);
