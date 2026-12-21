@@ -21,7 +21,7 @@
     const n2=window.GRAMMAR_QUIZ_DATA?.questions?.length||window.GRAMMAR_QUIZ_DATA?.length||0;
     const n3=window.N3_QUIZ_DATA?.questions?.length||Object.values(window.N3_QUIZ_DATA?.blocks||{}).reduce((sum,b)=>sum+(Array.isArray(b.templates)?b.templates.length:0),0)+(window.N3_MANUAL_QUESTIONS?.length||0);
     const vocab=window.VOCABULARY_QUIZ_DATA?.questions?.length||0;
-    const theme=typeof window.getThemeBetsuQuestionCount==="function"?window.getThemeBetsuQuestionCount():0;
+    const theme=typeof window.getThemeBetsuQuestionCount==="function"?window.getThemeBetsuQuestionCount():null;
     const kanji=Array.isArray(window.KANJI_STUDY_DATA)?window.KANJI_STUDY_DATA.length:0;
     return {n2,n3,vocab,theme,kanji};
   };
@@ -43,6 +43,10 @@
       </div>`;
   };
   render();
+  window.addEventListener("load",()=>{
+    const total=typeof window.getThemeBetsuQuestionCount==="function"?window.getThemeBetsuQuestionCount():null;
+    if(total!==null){const count=root.querySelector(".intro-subject-theme .intro-card-count strong");if(count)count.textContent=Number(total).toLocaleString(getLang());}
+  },{once:true});
   document.getElementById("language-select")?.addEventListener("change",render);
   window.addEventListener("storage",event=>{if(event.key==="shinkanzenN2Language")render();});
   document.addEventListener("click",event=>{if(event.target.closest("[data-onboarding-lang]"))setTimeout(render,0);},true);
