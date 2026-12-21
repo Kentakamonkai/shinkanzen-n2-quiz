@@ -61,7 +61,7 @@
   updateRevisionCaptions();
   const updateProfileLabels = () => {
     const label = profileLabel();
-    [document.getElementById('dashboard-avatar'), document.getElementById('dashboard-honorary-title')].forEach(element => {
+    [document.getElementById('dashboard-honorary-title')].forEach(element => {
       if (!element) return;
       element.setAttribute('aria-label', label);
       element.setAttribute('title', label);
@@ -70,19 +70,6 @@
   const openProfile = () => {
     if (typeof screen === 'function') screen('profile');
   };
-
-  const avatar = document.getElementById('dashboard-avatar');
-  if (avatar) {
-    avatar.setAttribute('aria-label', profileLabel());
-    avatar.setAttribute('title', profileLabel());
-    avatar.addEventListener('click', openProfile);
-    avatar.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        openProfile();
-      }
-    });
-  }
 
   const honoraryTitle = document.getElementById('dashboard-honorary-title');
   if (honoraryTitle) {
