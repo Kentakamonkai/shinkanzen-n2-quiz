@@ -431,13 +431,34 @@ $("settings-language-select").addEventListener("change",event=>{
  state.lang=code;
  if(typeof window.setAppLanguage==="function")window.setAppLanguage(code);
  applyOnboardingTranslations();
- renderSettingsValues();
+ renderSettingsValues();renderSettingsDescriptions();renderThemeSettingCopy();
 });
 $("settings-theme-select").addEventListener("change",event=>applySiteTheme(event.target.value));
 const notificationBlockToggle=$("settings-block-notifications");if(notificationBlockToggle)notificationBlockToggle.addEventListener("change",event=>{try{localStorage.setItem("shinkanzen-block-push-notifications-v1",event.target.checked?"true":"false");}catch(error){console.warn("Could not save notification preference",error);}});
 applySiteTheme(localStorage.getItem(SITE_THEME_KEY)||"classic");
+const settingsCopy={
+fr:{language:"Choisis la langue des explications.",profile:"Personnalise ton profil.",appearance:"Personnalise l’apparence de ton espace.",excludedTitle:"Questions exclues",excludedDescription:"Consulte les questions que tu as choisi de ne plus revoir et réintègre-les si tu le souhaites.",excludedButton:"Gérer les questions exclues"},
+en:{language:"Choose the language for explanations.",profile:"Personalize your profile.",appearance:"Customize the appearance of your space.",excludedTitle:"Excluded questions",excludedDescription:"Review the questions you chose not to see again and restore them whenever you like.",excludedButton:"Manage excluded questions"},
+vi:{language:"Chọn ngôn ngữ giải thích.",profile:"Cá nhân hóa hồ sơ của bạn.",appearance:"Tùy chỉnh giao diện không gian học tập.",excludedTitle:"Câu hỏi đã loại trừ",excludedDescription:"Xem lại những câu hỏi bạn đã chọn không gặp lại và khôi phục nếu muốn.",excludedButton:"Quản lý câu hỏi đã loại trừ"},
+"zh-CN":{language:"选择讲解语言。",profile:"个性化你的个人资料。",appearance:"自定义学习空间的外观。",excludedTitle:"已排除的题目",excludedDescription:"查看你选择不再出现的题目，并可随时恢复。",excludedButton:"管理已排除的题目"},
+"zh-TW":{language:"選擇解說語言。",profile:"個人化你的個人資料。",appearance:"自訂學習空間的外觀。",excludedTitle:"已排除的題目",excludedDescription:"查看你選擇不再出現的題目，並可隨時恢復。",excludedButton:"管理已排除的題目"},
+ko:{language:"해설 언어를 선택하세요.",profile:"프로필을 설정하세요.",appearance:"학습 공간의 모습을 꾸며 보세요.",excludedTitle:"제외한 문제",excludedDescription:"다시 보지 않도록 선택한 문제를 확인하고 원할 때 복원하세요.",excludedButton:"제외한 문제 관리"},
+es:{language:"Elige el idioma de las explicaciones.",profile:"Personaliza tu perfil.",appearance:"Personaliza el aspecto de tu espacio.",excludedTitle:"Preguntas excluidas",excludedDescription:"Consulta las preguntas que decidiste no volver a ver y restáuralas cuando quieras.",excludedButton:"Gestionar preguntas excluidas"},
+it:{language:"Scegli la lingua delle spiegazioni.",profile:"Personalizza il tuo profilo.",appearance:"Personalizza l’aspetto del tuo spazio.",excludedTitle:"Domande escluse",excludedDescription:"Consulta le domande che hai scelto di non rivedere e ripristinale quando vuoi.",excludedButton:"Gestisci le domande escluse"},
+ne:{language:"व्याख्याको भाषा छान्नुहोस्।",profile:"आफ्नो प्रोफाइल अनुकूल बनाउनुहोस्।",appearance:"आफ्नो अध्ययन स्थानको रूप अनुकूल बनाउनुहोस्।",excludedTitle:"हटाइएका प्रश्नहरू",excludedDescription:"फेरि नहेर्ने भनेर छानेका प्रश्नहरू हेर्नुहोस् र चाहनुहुँदा पुनःस्थापित गर्नुहोस्।",excludedButton:"हटाइएका प्रश्नहरू व्यवस्थापन गर्नुहोस्"},
+my:{language:"ရှင်းလင်းချက်၏ ဘာသာစကားကို ရွေးပါ။",profile:"သင့်ပရိုဖိုင်ကို စိတ်ကြိုက်ပြင်ဆင်ပါ။",appearance:"သင့်လေ့လာရေးနေရာ၏ အသွင်အပြင်ကို စိတ်ကြိုက်ပြင်ဆင်ပါ။",excludedTitle:"ဖယ်ထားသော မေးခွန်းများ",excludedDescription:"ထပ်မံမတွေ့လိုကြောင်း ရွေးထားသော မေးခွန်းများကို ကြည့်ရှုပြီး လိုအပ်ပါက ပြန်ထည့်နိုင်ပါသည်။",excludedButton:"ဖယ်ထားသော မေးခွန်းများကို စီမံရန်"},
+be:{language:"Выберы мову тлумачэнняў.",profile:"Наладзь свой профіль.",appearance:"Наладзь выгляд сваёй прасторы.",excludedTitle:"Выключаныя пытанні",excludedDescription:"Праглядзі пытанні, якія ты вырашыў больш не бачыць, і аднаві іх, калі захочаш.",excludedButton:"Кіраваць выключанымі пытаннямі"}
+};
+function renderSettingsDescriptions(){
+ const d=settingsCopy[state.lang]||settingsCopy.en;
+ document.querySelectorAll("[data-settings-description]").forEach(node=>{const key=node.dataset.settingsDescription;if(d[key])node.textContent=d[key];});
+ const title=$("settings-never-shown-title"),description=$("settings-never-shown-description"),button=$("settings-never-shown-label");
+ if(title)title.textContent=d.excludedTitle;
+ if(description)description.textContent=d.excludedDescription;
+ if(button)button.textContent=d.excludedButton;
+}
 const themeLabels={fr:["Thème de couleurs","Personnalise les couleurs de ton espace de révision."],en:["Color theme","Choose the color palette for your study space."],vi:["Giao diện màu sắc","Tùy chỉnh màu sắc cho không gian ôn tập."],"zh-CN":["配色主题","自定义复习空间的配色。"],"zh-TW":["色彩主題","自訂複習空間的配色。"],ko:["색상 테마","복습 공간의 색상을 설정하세요."],es:["Tema de color","Personaliza los colores de tu espacio de estudio."],it:["Tema colore","Personalizza i colori del tuo spazio di studio."],ne:["रङ विषयवस्तु","आफ्नो अध्ययन स्थानका रङहरू छान्नुहोस्।"],my:["အရောင်အပြင်အဆင်","စာလေ့လာရာနေရာ၏ အရောင်များကို စိတ်ကြိုက်ပြင်ပါ။"],be:["Каляровая тэма","Наладзь колеры сваёй прасторы для вучобы."]};
-function renderThemeSettingCopy(){const d=themeLabels[state.lang]||themeLabels.en;const label=document.querySelector("[data-theme-setting-label]"),hint=document.querySelector("[data-theme-setting-hint]"),select=$("settings-theme-select");if(label)label.textContent=d[0];if(hint)hint.textContent=d[1];if(select){const names=({fr:["Nuit","Sakura","Matcha","Rétro 8 bits","Naturel"],en:["Night","Sakura","Matcha","8-bit retro","Natural"],vi:["Đêm","Sakura","Matcha","Hoài cổ 8 bit","Tự nhiên"],"zh-CN":["夜间","樱花","抹茶","8 位复古","自然"],"zh-TW":["夜間","櫻花","抹茶","8 位復古","自然"],ko:["나이트","사쿠라","말차","8비트 레트로","내추럴"],es:["Noche","Sakura","Matcha","Retro de 8 bits","Natural"],it:["Notte","Sakura","Matcha","Retrò 8 bit","Naturale"],ne:["रात","साकुरा","माचा","८-बिट रेट्रो","प्राकृतिक"],my:["ည","ဆာကူရာ","မတ်ချာ","8-bit ခေတ်ဟောင်း","သဘာဝ"],be:["Ноч","Сакура","Матча","Рэтра 8-біт","Натуральная"]})[state.lang]||["Night","Sakura","Matcha","8-bit retro","Natural"];Array.from(select.options).forEach((option,index)=>option.textContent=names[index]);}}
+function renderThemeSettingCopy(){const d=themeLabels[state.lang]||themeLabels.en;const label=document.querySelector("[data-theme-setting-label]"),hint=document.querySelector("[data-theme-setting-hint]"),select=$("settings-theme-select");if(label)label.textContent=d[0];if(hint)hint.textContent=d[1];if(select){select.setAttribute("aria-label",d[0]);const names=({fr:["Nuit","Sakura","Matcha","Rétro 8 bits","Naturel"],en:["Night","Sakura","Matcha","8-bit retro","Natural"],vi:["Đêm","Sakura","Matcha","Hoài cổ 8 bit","Tự nhiên"],"zh-CN":["夜间","樱花","抹茶","8 位复古","自然"],"zh-TW":["夜間","櫻花","抹茶","8 位復古","自然"],ko:["나이트","사쿠라","말차","8비트 레트로","내추럴"],es:["Noche","Sakura","Matcha","Retro de 8 bits","Natural"],it:["Notte","Sakura","Matcha","Retrò 8 bit","Naturale"],ne:["रात","साकुरा","माचा","८-बिट रेट्रो","प्राकृतिक"],my:["ည","ဆာကူရာ","မတ်ချာ","8-bit ခေတ်ဟောင်း","သဘာဝ"],be:["Ноч","Сакура","Матча","Рэтра 8-біт","Натуральная"]})[state.lang]||["Night","Sakura","Matcha","8-bit retro","Natural"];Array.from(select.options).forEach((option,index)=>option.textContent=names[index]);}}
 $("settings-save-profile").addEventListener("click",()=>{
  const input=$("settings-name-input"),name=(input.value.trim()||tr("playerDefault")).slice(0,18);
  player.name=name;savePlayer();renderDashboard();applyOnboardingTranslations();
@@ -453,7 +474,7 @@ async function prepareSettingsAvatarPicker(){
 $("settings-open").addEventListener("click",()=>{renderSettingsValues();void prepareSettingsAvatarPicker();});
 if(localStorage.getItem(LANGUAGE_PREF_KEY)&&ONBOARDING_LANGS.includes(localStorage.getItem(LANGUAGE_PREF_KEY)))state.lang=localStorage.getItem(LANGUAGE_PREF_KEY);
 else state.lang="fr";
-translateUi();renderSettingsValues();renderThemeSettingCopy();applySiteTheme(localStorage.getItem(SITE_THEME_KEY)||"classic");updateAvatar();
+translateUi();renderSettingsValues();renderSettingsDescriptions();renderThemeSettingCopy();applySiteTheme(localStorage.getItem(SITE_THEME_KEY)||"classic");updateAvatar();
 const firstScreen=!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language":(!player.setupComplete?"onboarding-intro":"dashboard");
 // Initial screen selection is deferred until all onboarding constants are initialized.
 
