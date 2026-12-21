@@ -8,29 +8,26 @@ const manager = fs.readFileSync(path.join(__dirname, "..", "kimatsu-avatar-manag
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 const worker = fs.readFileSync(path.join(__dirname, "..", "service-worker.js"), "utf8");
 
-test("avatar settings provide independent preferences with enabled-by-default persistence", () => {
-  assert.match(settings, /const keys = \["visible", "dialogue"\]/);
-  assert.match(settings, /avatar-setting-\$\{key\}/);
-  assert.match(settings, /kimatsu-avatar-\$\{key\}-v1/);
-  assert.match(settings, /saved === null \? true : saved === "true"/);
-  assert.match(manager, /preference\("visible", true\)/);
-  assert.match(manager, /preference\("dialogue", true\)/);
-});
-
-test("avatar settings are localized in all eleven supported interface languages", () => {
-  for (const locale of ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"]) {
-    assert.match(settings, new RegExp('(?:^|\\n)\\s*"?'+locale.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")+'"?:\\s*\\{'), "missing locale " + locale);
-  }
-  for (const key of ["title", "lead", "visible", "visibleHint", "dialogue", "dialogueHint", "saved"]) {
-    assert.match(settings, new RegExp(key + ":"));
-  }
-});
-
-test("settings controls are accessible and the new module is loaded and cached", () => {
+test("the companion and dialogue bubbles cannot be disabled from Settings", () => {
   assert.match(html, /id="avatar-settings-card"/);
-  assert.match(html, /id="avatar-setting-visible" type="checkbox"/);
-  assert.match(html, /id="avatar-setting-dialogue" type="checkbox"/);
-  assert.match(html, /avatar-settings\.js\?v=20261221-avatar-settings-picker1/);
-  assert.match(worker, /akamonkai-study-pwa-v11[3-9]/);
+  assert.doesNotMatch(html, /avatar-setting-(?:visible|dialogue)/);
+  assert.doesNotMatch(settings, /kimatsu-avatar-(?:visible|dialogue)-v1/);
+  assert.doesNotMatch(manager, /preference\("(?:visible|dialogue)"/);
+  assert.match(manager, /target\.hidden = false/);
+  assert.match(manager, /function showDialogue/);
+  assert.doesNotMatch(manager, /if \(!preference\("dialogue"/);
+});
+
+test("companion settings heading and picker are localized in all eleven supported languages", () => {
+  for (const locale of ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"]) {
+    assert.match(settings, new RegExp('(?:^|\\n)\\s*"?'+locale.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")+'"?\\s*:\\s*\\{'), "missing locale " + locale);
+  }
+  for (const key of ["title", "lead"]) assert.match(settings, new RegExp(key + ":"));
+  assert.match(settings, /pickerTitle/);
+});
+
+test("the settings module is loaded and cached by the updated PWA shell", () => {
+  assert.match(html, /avatar-settings\.js\?v=20261221-avatar-always-on1/);
+  assert.match(worker, /akamonkai-study-pwa-v114/);
   assert.match(worker, /"\.\/avatar-settings\.js"/);
 });
