@@ -39,7 +39,20 @@ def alpha_bbox(image, threshold):
 
 
 def main():
-    paths = sorted(ROOT.glob("*.png"))
+    paths = sorted(list(ROOT.glob("*.png")) + [Path("assets/Gemini_Generated_Image_09a48f2c9da74adb.png"),
+        Path("assets/Gemini_Generated_Image_09a48f2c9da74adb (1).png"),
+        Path("assets/Gemini_Generated_Image_09a48f2c9da74adb (2).png"),
+        Path("assets/Gemini_Generated_Image_09a48f2c9da74adb (3).png"),
+        Path("assets/Gemini_Generated_Image_09a48f2c9da74adb (4).png"),
+        Path("assets/Gemini_Generated_Image_09a48f2c9da74adb (5).png"),
+        Path("assets/Gemini_Generated_Image_9d8418f67570e8a4.png"),
+        Path("assets/Gemini_Generated_Image_9d8418f67570e8a4 (1).png"),
+        Path("assets/Gemini_Generated_Image_dfce74502345c64a.png"),
+        Path("assets/Gemini_Generated_Image_e814aa4d530c31f2.png"),
+        Path("assets/Gemini_Generated_Image_e814aa4d530c31f2 (1).png"),
+        Path("assets/Gemini_Generated_Image_e814aa4d530c31f2 (2).png"),
+        Path("assets/Gemini_Generated_Image_e814aa4d530c31f2 (3).png")
+    ])
     if not paths:
         raise SystemExit(f"No PNG files found in {ROOT}")
     OUT.mkdir(parents=True, exist_ok=True)
