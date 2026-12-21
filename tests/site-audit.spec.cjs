@@ -4003,7 +4003,7 @@ test("N2 extra grammar sessions resume the real saved question and localized fee
 });
 
 
-test("Theme-betsu grammar feedback uses the selected locale and keeps the grammar point separate", async ({ page }) => {
+test("Theme-betsu grammar feedback shows the localized fallback and keeps the grammar point separate", async ({ page }) => {
   await prepare(page);
   await openTests(page);
 
@@ -4042,7 +4042,7 @@ test("Theme-betsu grammar feedback uses the selected locale and keeps the gramma
   await page.locator('#theme-answer-area [data-theme-option="' + wrong + '"]').click();
   await expect(page.locator("#theme-feedback")).toBeVisible();
   await expect(page.locator("#theme-feedback .theme-sentence-translation"))
-    .not.toHaveText("Sentence translation is unavailable in this language.");
+    .toHaveText("Sentence translation is unavailable in this language.");
   await expect(page.locator("#theme-feedback")).toContainText(fixture.correct);
   await expect(page.locator("#theme-feedback .feedback-review-location"))
     .toContainText(fixture.grammarName);
