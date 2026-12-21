@@ -22,7 +22,7 @@ if(smart?.classList.contains("is-locked")&&lead)lead.textContent=words.smartLock
 modal.querySelectorAll("[data-avatar-suggestion]").forEach(n=>n.classList.remove("is-recommended"));
 const priority=smart&&!smart.classList.contains("is-locked")?"smart":"mistakes";
 modal.querySelector('[data-avatar-suggestion="'+priority+'"]')?.classList.add("is-recommended");
-const avatar=document.getElementById("dashboard-avatar");if(avatar){const label=({fr:"Clique pour ouvrir les suggestions de révision",en:"Click to open revision suggestions",vi:"Nhấn để mở gợi ý ôn tập","zh-CN":"点击打开复习建议","zh-TW":"點擊開啟複習建議",ko:"클릭하여 복습 추천 열기",es:"Haz clic para abrir las sugerencias de repaso",it:"Fai clic per aprire i suggerimenti di ripasso",ne:"पुनरावृत्ति सुझाव खोल्न क्लिक गर्नुहोस्",my:"ပြန်လည်လေ့လာရန် အကြံပြုချက်များကို ဖွင့်ရန် နှိပ်ပါ",be:"Націсніце, каб адкрыць прапановы для паўтарэння"})[locale()]||"Open revision suggestions";avatar.setAttribute("aria-label",label);avatar.setAttribute("title",label);}}
+const avatar=document.getElementById("dashboard-avatar");if(avatar){avatar.setAttribute("aria-label",words.title);avatar.setAttribute("title",words.title);}}
 function open(){previousFocus=document.activeElement;applyCopy();modal.hidden=false;closeButton?.focus();return true;}
 function close(){modal.hidden=true;if(previousFocus?.isConnected)previousFocus.focus();}
 modal.addEventListener("click",e=>{if(e.target===modal){close();return;}const action=e.target.closest("[data-avatar-suggestion]")?.dataset.avatarSuggestion;if(!action)return;close();
