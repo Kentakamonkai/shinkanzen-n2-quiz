@@ -22,13 +22,6 @@
     } catch (error) { return null; }
   }
 
-  function preference(key, fallback = true) {
-    try {
-      const value = localStorage.getItem(`kimatsu-avatar-${key}-v1`);
-      return value === null ? fallback : value === "true";
-    } catch (error) { return fallback; }
-  }
-
   function ensureHost() {
     if (host?.isConnected) return host;
     host = document.createElement("div");
@@ -67,7 +60,7 @@
     const target = ensureHost();
     if (avatarId !== nextId) expression = "neutral";
     avatarId = nextId;
-    target.hidden = !preference("visible", true);
+    target.hidden = false;
     const activeScreen = document.querySelector(".screen.active");
     const dashboardActive = Boolean(document.getElementById("screen-dashboard")?.classList.contains("active"));
     const quizActive = Boolean(activeScreen && /quiz/i.test(activeScreen.id));
@@ -103,7 +96,6 @@
 
   function showDialogue(nextExpression, explicitMessage, context) {
     if (!["happy", "sad", "angry", "cheering"].includes(nextExpression)) return;
-    if (!preference("dialogue", true)) return;
     const target = ensureHost();
     const locale = localStorage.getItem("shinkanzenN2Language") || document.documentElement.lang || "fr";
     const library = window.KIMATSUAvatarDialogueLibrary;
