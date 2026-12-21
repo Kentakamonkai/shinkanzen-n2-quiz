@@ -33,12 +33,17 @@ let previousFocus=null,selected=null;
 function locale(){const value=localStorage.getItem("shinkanzenN2Language")||document.documentElement.lang||"fr";return COPY[value]?value:"fr";}
 function copy(){return COPY[locale()];}
 function choose(){return SUBJECTS[Math.floor(Math.random()*SUBJECTS.length)];}
-function open(){
- previousFocus=document.activeElement;selected=choose();const words=copy();
+function renderCopy(){
+ const words=copy();
  kicker.textContent=words.kicker;title.textContent=words.title;lead.textContent=words.lead;cta.textContent=words.cta;
- subjectName.textContent=selected.name;subjectIcon.textContent=selected.icon;
- actionButton.setAttribute("aria-label",words.cta+" : "+selected.name);
  closeButton.setAttribute("aria-label",words.close);
+ if(selected){
+  subjectName.textContent=selected.name;subjectIcon.textContent=selected.icon;
+  actionButton.setAttribute("aria-label",words.cta+" : "+selected.name);
+ }
+}
+function open(){
+ previousFocus=document.activeElement;selected=choose();renderCopy();
  modal.hidden=false;document.body.classList.add("avatar-suggestions-open");
  actionButton.focus();return true;
 }
@@ -63,6 +68,7 @@ document.addEventListener("keydown",event=>{
   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
  }
 });
-window.addEventListener("kimatsu:language-changed",()=>{if(!modal.hidden)open();});
+window.addEventListener("kimatsu:language-changed",()=>{if(!modal.hidden)renderCopy();});
+document.getElementById("settings-language-select")?.addEventListener("change",()=>{if(!modal.hidden)renderCopy();});
 window.KIMATSUAvatarSuggestions={open,close,getSelected:()=>selected?.id||null};
 })();
