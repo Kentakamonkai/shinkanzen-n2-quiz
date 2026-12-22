@@ -3414,7 +3414,7 @@ test("Random All final results and review points are grouped under all five subj
   expect(result.reviewText).toMatch(/語彙 · Semaine [0-9]+ · jour [0-9]+/);
 });
 
-test("favorites can be created, organized into collections and reviewed outside quizzes", async ({ page }) => {
+test("favorites can be created, organized into collections and viewed without a review mode", async ({ page }) => {
   // Seed the complete profile in one init script before app.js reads localStorage.
   // Two independent addInitScript calls have no guaranteed execution order.
   await page.addInitScript(() => {
@@ -3478,7 +3478,7 @@ test("favorites can be created, organized into collections and reviewed outside 
   await page.locator("#dashboard-question-lists-btn").click();
   await expect(page.locator("#screen-question-lists")).toHaveClass(/active/);
   await expect(page.locator("#favorites-collections-panel")).toBeVisible();
-  await expect(page.locator("#favorites-review-btn")).toBeEnabled();
+  await expect(page.locator("#favorites-review-btn")).toHaveCount(0);
   await page.locator("#favorites-collections-panel summary").click();
   await page.locator('[data-question-list-select]') .filter({ hasText: "Grammaire difficile" }).click();
   await expect(page.locator("#question-list-active-header h2")).toHaveText("Grammaire difficile");
@@ -3507,8 +3507,7 @@ test("favorites can be created, organized into collections and reviewed outside 
   await page.setViewportSize({ width: 390, height: 844 });
   const fitsMobile = await page.locator("#screen-question-lists").evaluate(node => node.scrollWidth <= window.innerWidth);
   expect(fitsMobile).toBe(true);
-  await page.locator("#favorites-review-btn").click();
-  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#screen-question-lists")).toHaveClass(/active/);
 
 
 });

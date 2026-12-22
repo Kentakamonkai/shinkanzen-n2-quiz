@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#23302d">
 <meta name="description" content="赤門会の学習者向け日本語総合試験対策サイト。中級1・中級2の学習をサポートします。">
-<meta name="app-version" content="20261221-avatar-companion-interaction1">
+<meta name="app-version" content="20261222-exams-bottom-nav1">
 <script src="./error-monitor.js?v=20261204-phase4-telemetry1"></script>
 <title>赤門会 総合試験対策</title>
 <!-- Google Analytics 4 -->
@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./assets/Logo%20kimatsu.png" type="image/png">
-<link rel="stylesheet" href="styles.css?v=20261221-avatar-quiz-lifecycle1">
+<link rel="stylesheet" href="styles.css?v=20261222-exams-nav1">
 <link rel="stylesheet" href="brand-panda-refresh.css?v=20261221-app-logo-settings-i18n2">
 <link rel="stylesheet" href="avatar-reactions.css?v=20261220-reactions1">
 <link rel="stylesheet" href="kimatsu-avatar-manager.css?v=20261221-avatar-companion-interaction1">
@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="exam-calendar.css?v=20261212-agenda-fixed1">
 <link rel="stylesheet" href="dashboard-button-materials.css?v=20261217-player-hints1">
   <link rel="stylesheet" href="tests-page-enhancements.css?v=20261219-avatar-single-portraits1">
-<link rel="stylesheet" href="favorites.css?v=20261217-favorites-simple1">
+<link rel="stylesheet" href="favorites.css?v=20261222-favorites-no-review1">
 <link rel="stylesheet" href="never-shown-questions.css?v=20261217-never-shown1">
  <link rel="stylesheet" href="onboarding-welcome-refresh.css?v=20261222-welcome-language1">
 <link rel="stylesheet" href="onboarding-intro-refresh.css?v=20261222-semester-overview1">
@@ -441,7 +441,7 @@
 <section id="screen-question-lists" class="screen app-page question-lists-screen">
 <header class="favorites-header"><div class="favorites-heading-copy"><h1 id="question-lists-title">Mes favoris</h1><p id="question-lists-intro">Retrouve rapidement les questions que tu as enregistrées.</p></div><div class="favorites-total" aria-live="polite"><strong id="favorites-total">0</strong><span id="favorites-total-label">favoris</span></div></header>
 <div class="favorites-main-actions"><label class="favorites-search" for="favorites-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="favorites-search" type="search" placeholder="Rechercher…" autocomplete="off"></label>
-<label class="favorites-filter" for="favorites-subject-filter"><span class="sr-only" id="favorites-subject-filter-label">Matière</span><select id="favorites-subject-filter"><option value="">Toutes les matières</option><option value="grammar-n2">文法N2</option><option value="grammar-n3">文法N3</option><option value="vocabulary">語彙</option><option value="kanji">漢字</option><option value="theme-betsu">テーマ別</option></select></label><button id="favorites-review-btn" class="favorites-review-btn" type="button" disabled>Réviser mes favoris</button></div>
+<label class="favorites-filter" for="favorites-subject-filter"><span class="sr-only" id="favorites-subject-filter-label">Matière</span><select id="favorites-subject-filter"><option value="">Toutes les matières</option><option value="grammar-n2">文法N2</option><option value="grammar-n3">文法N3</option><option value="vocabulary">語彙</option><option value="kanji">漢字</option><option value="theme-betsu">テーマ別</option></select></label></div>
 <details id="favorites-collections-panel" class="favorites-collections-panel"><summary><span id="favorites-collections-heading">Collections</span><span class="favorites-collections-count" id="favorites-collections-count">0</span></summary><div class="favorites-collections-content">
 <button id="question-list-all-favorites" class="favorites-all-button is-active" type="button"><span data-favorites-all-label>Tous mes favoris</span><b data-count>0</b></button><div id="question-lists-manager" class="question-lists-manager"></div>
 <form id="question-list-create-form" class="question-list-create-form"><label class="sr-only" for="question-list-create-name">Nom de la collection</label><input id="question-list-create-name" type="text" maxlength="60" placeholder="Nom de la collection…" autocomplete="off"><button type="submit" id="question-list-create-submit"><span aria-hidden="true">＋</span><span>Créer</span></button></form></div></details>
@@ -470,6 +470,7 @@
   <button data-screen="progress" aria-label="Stats"><img class="mobile-nav-icon mobile-nav-icon--legacy" src="assets/icons/stats-chart.svg" alt=""><span class="important-icon important-icon--stats mobile-nav-sprite" aria-hidden="true"></span><small>Stats</small></button>
   <button data-screen="mistakes" aria-label="Erreurs"><img class="mobile-nav-icon mobile-nav-icon--legacy" src="assets/icons/mistakes-target.svg" alt=""><span class="important-icon important-icon--mistakes mobile-nav-sprite" aria-hidden="true"></span><small id="mobile-nav-mistakes-label" data-mistake-nav>Erreurs</small></button>
   <button data-screen="profile" aria-label="Personnage"><img class="mobile-nav-icon mobile-nav-icon--legacy" src="assets/icons/nav-profile.svg" alt=""><span class="important-icon important-icon--profile mobile-nav-sprite" aria-hidden="true"></span><small>Personnage</small></button>
+  <button data-screen="tests" aria-label="Exams"><svg class="mobile-nav-icon mobile-nav-icon--calendar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5a1.5 1.5 0 0 1 1-1.5Z"></path><path d="M14 3.5V8h4M9 12h6M9 15.5h6M9 19h3"></path></svg><small data-home-revision="testsTitle">Tests</small></button>
 </nav>
 <section id="screen-settings" class="screen settings-screen">
   <div class="section-heading"><p class="eyebrow" data-onboarding="settingsKicker">PERSONALISATION</p><h1 data-onboarding="settingsTitle">Paramètres</h1><p class="muted" data-onboarding="settingsLead">Modifie ta langue et ton pseudo.</p></div>
@@ -801,7 +802,7 @@
 <script src="random-all-results.js?v=20261206-random-02-report1"></script>
 <script src="scripts/progress-chart-utils.js?v=20261212-random-restart-reading1"></script>
 <script src="avatar-new-gen-runtime.js?v=20261222-new-gen-58-avatars1"></script>
-<script src="app.js?v=20261221-avatar-companion-interaction1"></script>
+<script src="app.js?v=20261222-exams-bottom-nav1"></script>
 <script src="avatar-reactions.js?v=20261221-avatar-quiz-lifecycle1"></script>
 <script src="avatar-dialogue-library.js?v=20261221-phase7-settings1"></script>
 <script src="avatar-settings.js?v=20261221-avatar-always-on1"></script>
@@ -840,7 +841,7 @@
 <script src="pwa.js?v=20261205-secondary-i18n1"></script>
 <script src="live-localization.js?v=20261202-live-localization2"></script>
 <script src="update-manager.js?v=20261217-settings-update-i18n1"></script>
-<script src="question-lists.js?v=20261217-favorites-v1"></script>
+<script src="question-lists.js?v=20261222-favorites-no-review1"></script>
 <script src="course-structure.js?v=20261212-home-player-compact1"></script>
 <script src="dashboard-home-layout.js?v=20261221-companion-teacher1"></script>
 <script src="exam-calendar.js?v=20261216-agenda-bind-guard1"></script>

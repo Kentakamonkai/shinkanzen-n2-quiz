@@ -1164,7 +1164,7 @@ function screen(name){
   if(typeof applyOnboardingTranslations==="function")applyOnboardingTranslations();
   updateMobileNavLabels();
   document.querySelectorAll("#mobile-nav button").forEach(button=>button.classList.toggle("active",button.dataset.screen===name));
-  const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",getExperienceMode()==="personalized"&&["dashboard","training","sessions","progress","mistakes","profile","agenda"].includes(name));
+  const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",getExperienceMode()==="personalized"&&["dashboard","training","sessions","progress","mistakes","profile","tests","agenda"].includes(name));
 }
 function translateUi(){
   document.querySelectorAll("[data-feedback-i18n]").forEach(el=>{const key=el.dataset.feedbackI18n;const dict=FEEDBACK_I18N[state.lang]||FEEDBACK_I18N.fr;if(dict&&dict[key])el.textContent=dict[key];});
