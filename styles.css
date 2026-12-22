@@ -5634,3 +5634,45 @@ html body #mobile-nav.mobile-nav.visible button.active{color:#a52d39!important}
   width:34px!important;height:34px!important;object-fit:contain!important;
   filter:none!important;opacity:1!important;transform:none!important;
 }
+
+
+/* Keep question action controls inside their card at every viewport width. */
+.question-meta-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+}
+.question-meta-actions .question-list-add-btn,
+.question-meta-actions .question-report-btn{
+  flex:1 1 10rem!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+}
+.question-meta-actions .question-list-add-btn *,
+.question-meta-actions .question-report-btn *{
+  min-width:0!important;
+  max-width:100%!important;
+}
+@media(max-width:420px){
+  .question-meta-actions .question-list-add-btn,
+  .question-meta-actions .question-report-btn{
+    flex-basis:100%!important;
+  }
+}
+.question-meta,
+.theme-question-meta,
+#theme-practice-panel{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
