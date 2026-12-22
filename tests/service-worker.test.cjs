@@ -40,7 +40,7 @@ test("service worker precaches every local JavaScript dependency referenced by t
   const root = path.join(__dirname, "..");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
-  const precache = new Set([...worker.matchAll(/"\.\/([^"]+)"/g)].map(match => match[1]));
+  const precache = new Set([...worker.matchAll(/"\.\/([^"]+)"/g)].map(match => match[1].split(/[?#]/, 1)[0]));
   const localScripts = [...html.matchAll(/<script[^>]+src=["']([^"'?#]+)(?:\?[^"']*)?["']/g)]
     .map(match => match[1].replace(/^\.\//, ""))
     .filter(source => !/^https?:/.test(source));
