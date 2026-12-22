@@ -26,6 +26,7 @@ test("mobile navigation exposes the existing localized exam agenda screen", () =
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   assert.match(html, /<button data-screen="agenda"[^>]*>[\s\S]*?data-home-revision="agendaTitle"/);
   assert.ok(html.includes('id="screen-agenda"'));
+  assert.ok(html.includes('id="exam-calendar"') === false);
   assert.ok(app.includes('"agenda"].includes(name)'));
-  assert.ok(app.includes('button.dataset.screen'));
+  assert.ok(app.includes('button.dataset.screen')));
 });
