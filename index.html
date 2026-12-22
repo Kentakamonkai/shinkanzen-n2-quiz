@@ -76,17 +76,13 @@
 <section id="screen-onboarding-avatar" class="screen onboarding-screen player-creation-screen">
   <div class="player-creation-shell">
     <div class="player-creation-heading">
-      <p class="eyebrow" data-onboarding="avatarKicker">CRÉATION DU JOUEUR</p>
-      <h1 data-onboarding="avatarTitle">Choisis ton compagnon de révision</h1>
-      <p data-onboarding="avatarLead">Crée ton personnage et prépare ton espace pour progresser en japonais.</p>
+      <h1 data-onboarding="avatarTitle">Choisis ton personnage</h1>
     </div>
     <div class="player-creation-layout">
       <section class="player-creation-main">
         <div class="avatar-preview-card player-preview-card">
-          <span class="player-preview-kicker">MY STUDY PARTNER</span>
           <div id="avatar-preview" class="avatar-preview"></div>
           <strong id="avatar-preview-name">Player</strong>
-          <small data-onboarding="avatarPreview">Ton compagnon de révision</small>
         </div>
         <div class="player-setup-panel">
           <label class="player-name-field" for="onboarding-name">
@@ -94,22 +90,9 @@
             <input id="onboarding-name" maxlength="18" autocomplete="nickname" placeholder="Ton pseudo" required aria-required="true">
           </label>
           <p class="player-name-required" id="onboarding-name-required" role="status">Choisis un pseudo pour continuer.</p>
-          <div class="avatar-catalog-heading"><strong>CHOISIS TON PERSONNAGE</strong><span>58 personnages</span></div>
           <div id="avatar-catalog" class="avatar-catalog" aria-label="Personnages disponibles"></div>
-          <p class="avatar-locked-note" data-onboarding="avatarLocked">Tu pourras modifier ton pseudo dans les paramètres.</p>
         </div>
       </section>
-      <aside class="player-study-preview">
-        <div class="player-study-preview-heading"><span class="player-preview-kicker">STUDY WORLD // 学習</span><h2 data-player-feature="title">Ton espace d'étude</h2><p data-player-feature="lead">Un compagnon, plusieurs façons de progresser.</p></div>
-        <div class="player-feature-list">
-          <article class="player-feature-card"><span>文</span><div><strong>文法N2</strong><small data-player-feature="grammar">Entraîne-toi avec les questions du Shin Kanzen Master.</small></div></article>
-          <article class="player-feature-card"><span>語</span><div><strong>語彙</strong><small data-player-feature="vocab">Enrichis ton vocabulaire avec des exercices ciblés.</small></div></article>
-          <article class="player-feature-card"><span>漢</span><div><strong>漢字</strong><small data-player-feature="kanji">Mémorise les kanjis et révise tes erreurs.</small></div></article>
-          <article class="player-feature-card"><span>冊</span><div><strong>テーマ別</strong><small data-player-feature="theme">Révise les mots, la grammaire et les kanjis par chapitre.</small></div></article>
-          <article class="player-feature-card"><span>✦</span><div><strong>MINI GAMES</strong><small data-player-feature="games">Gagne de l'XP avec des défis et des modes de jeu.</small></div></article>
-        </div>
-        <p class="player-feature-footnote" data-player-feature="note">Ces espaces seront accessibles depuis ton tableau de bord après la création du personnage.</p>
-      </aside>
     </div>
     <button id="avatar-create-confirm" class="primary-btn onboarding-next player-create-btn" type="button" disabled><span data-onboarding="createPlayer">Créer mon personnage</span><span>→</span></button>
   </div>
