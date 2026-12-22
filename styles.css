@@ -5567,3 +5567,43 @@ body[data-theme="night"] .settings-screen .settings-update-btn{background:linear
 
 /* The landing hero no longer reserves a column for the retired panda. */
 .home-hero{grid-template-columns:minmax(0,1fr)}
+
+
+/* White marble finish for the main bottom navigation + the actual Exams artwork. */
+.mobile-nav.visible{
+  position:fixed;
+  isolation:isolate;
+  overflow:hidden;
+  background-color:#fbfbfa;
+  background-image:
+    linear-gradient(124deg,transparent 0 18%,rgba(122,132,139,.075) 18.2%,transparent 18.8% 53%,rgba(150,157,161,.065) 53.3%,transparent 54% 100%),
+    linear-gradient(66deg,transparent 0 34%,rgba(142,150,156,.055) 34.2%,transparent 34.8% 76%,rgba(126,137,143,.06) 76.2%,transparent 76.8% 100%),
+    radial-gradient(ellipse at 18% 22%,rgba(255,255,255,.98),transparent 48%),
+    linear-gradient(145deg,#fff 0%,#f0f1ef 48%,#fdfdfc 100%);
+  background-size:cover;
+  border-top:1px solid rgba(112,120,126,.22);
+  box-shadow:0 -5px 22px rgba(34,42,48,.09),inset 0 1px 0 rgba(255,255,255,.95);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.mobile-nav.visible::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.42;
+  background:repeating-linear-gradient(151deg,transparent 0 47px,rgba(120,130,137,.045) 48px,transparent 50px 104px);
+}
+.mobile-nav.visible button{color:#59636a}
+.mobile-nav.visible button.active{color:#a52d39}
+.mobile-nav.visible .mobile-nav-icon--exam{
+  width:27px;
+  height:27px;
+  object-fit:contain;
+  filter:none!important;
+  opacity:1;
+}
+@media(min-width:760px){
+  .mobile-nav.visible{border:1px solid rgba(112,120,126,.22);border-radius:16px}
+}
