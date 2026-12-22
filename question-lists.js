@@ -254,19 +254,7 @@
     }
   }
 
-  const reviewCopy = {"fr":{"reviewAll":"Réviser mes favoris","reviewCollection":"Réviser cette collection","reviewSession":"Révision des favoris","count":"favoris","intro":"Retrouve rapidement les questions que tu as enregistrées."},"en":{"reviewAll":"Review my favorites","reviewCollection":"Review this collection","reviewSession":"Favorites review","count":"favorites","intro":"Quickly find the questions you have saved."},"vi":{"reviewAll":"Ôn tập yêu thích","reviewCollection":"Ôn tập bộ sưu tập","reviewSession":"Ôn tập câu hỏi yêu thích","count":"mục yêu thích","intro":"Nhanh chóng tìm lại những câu hỏi bạn đã lưu."},"zh-CN":{"reviewAll":"复习我的收藏","reviewCollection":"复习此收藏夹","reviewSession":"收藏题目复习","count":"个收藏","intro":"快速找回你保存的题目。"},"zh-TW":{"reviewAll":"複習我的收藏","reviewCollection":"複習此收藏夾","reviewSession":"收藏題目複習","count":"個收藏","intro":"快速找回你儲存的題目。"},"ko":{"reviewAll":"즐겨찾기 복습","reviewCollection":"이 컬렉션 복습","reviewSession":"즐겨찾기 복습","count":"개 즐겨찾기","intro":"저장한 문제를 빠르게 다시 찾아보세요."},"es":{"reviewAll":"Repasar mis favoritos","reviewCollection":"Repasar esta colección","reviewSession":"Repaso de favoritos","count":"favoritos","intro":"Encuentra rápidamente las preguntas que has guardado."},"it":{"reviewAll":"Ripassa i preferiti","reviewCollection":"Ripassa questa raccolta","reviewSession":"Ripasso dei preferiti","count":"preferiti","intro":"Ritrova rapidamente le domande che hai salvato."},"ne":{"reviewAll":"मनपर्ने दोहोर्‍याउनुहोस्","reviewCollection":"यो सङ्ग्रह दोहोर्‍याउनुहोस्","reviewSession":"मनपर्ने प्रश्नको अभ्यास","count":"मनपर्ने","intro":"तपाईंले सुरक्षित गरेका प्रश्नहरू छिट्टै फेला पार्नुहोस्।"},"my":{"reviewAll":"Kaji semula kegemaran","reviewCollection":"Kaji semula koleksi ini","reviewSession":"Ulang kaji kegemaran","count":"kegemaran","intro":"Cari semula soalan yang telah anda simpan dengan cepat."},"be":{"reviewAll":"Паўтарыць абранае","reviewCollection":"Паўтарыць гэтую калекцыю","reviewSession":"Паўтор абраных пытанняў","count":"абранае","intro":"Хутка знаходзь захаваныя пытанні."}};
-  function startFavoritesReview(questions) {
-    if (!questions.length || typeof window.startSession !== "function") return;
-    const prepared = questions.map(question => {
-      const choices = Array.isArray(question.choices) ? question.choices.slice() : [];
-      const source = String(question.subject || "grammar-n2");
-      const sourceSubject = source.includes("n3") ? "n3" : source.includes("kanji") ? "kanji" : source.includes("vocab") ? "vocabulary" : source.includes("theme-betsu") ? "theme-betsu-grammar" : "grammar";
-      return { ...question, id: question.key, answer: Math.max(0, choices.indexOf(question.correctAnswer)), _sourceSubject: sourceSubject };
-    });
-    const copy = reviewCopy[currentLanguage()] || reviewCopy.en;
-    window.ACTIVE_QUIZ_DATA = { questions: prepared, _randomAll: true, _timeAttackLabel: copy.reviewSession };
-    window.startSession("classic", prepared.map((_, index) => index), prepared.length);
-  }
+  const reviewCopy = {"fr":{"reviewAll":"Réviser mes favoris","count":"favoris","intro":"Retrouve rapidement les questions que tu as enregistrées."},"en":{"reviewAll":"Review my favorites","count":"favorites","intro":"Quickly find the questions you have saved."},"vi":{"reviewAll":"Ôn tập yêu thích","count":"mục yêu thích","intro":"Nhanh chóng tìm lại những câu hỏi bạn đã lưu."},"zh-CN":{"reviewAll":"复习我的收藏","count":"个收藏","intro":"快速找回你保存的题目。"},"zh-TW":{"reviewAll":"複習我的收藏","count":"個收藏","intro":"快速找回你儲存的題目。"},"ko":{"reviewAll":"즐겨찾기 복습","count":"개 즐겨찾기","intro":"저장한 문제를 빠르게 다시 찾아보세요."},"es":{"reviewAll":"Repasar mis favoritos","count":"favoritos","intro":"Encuentra rápidamente las preguntas que has guardado."},"it":{"reviewAll":"Ripassa i preferiti","count":"preferiti","intro":"Ritrova rapidamente le domande che hai salvato."},"ne":{"reviewAll":"मनपर्ने दोहोर्‍याउनुहोस्","count":"मनपर्ने","intro":"तपाईंले सुरक्षित गरेका प्रश्नहरू छिट्टै फेला पार्नुहोस्।"},"my":{"reviewAll":"Kaji semula kegemaran","count":"kegemaran","intro":"Cari semula soalan yang telah anda simpan dengan cepat."},"be":{"reviewAll":"Паўтарыць абранае","count":"абранае","intro":"Хутка знаходзь захаваныя пытанні."}};
   function renderPage() {
     const text = labels(), copy = reviewCopy[currentLanguage()] || reviewCopy.en;
     const page = document.getElementById("screen-question-lists"); if (!page) return;
@@ -308,9 +296,6 @@
     activeHeader.innerHTML = active
       ? '<div class="favorites-active-heading"><div><h2>' + escapeHtml(active.name) + '</h2><span>' + visible.length + ' / ' + active.questionKeys.length + '</span></div><div class="favorites-active-actions"><button type="button" data-question-list-rename="' + escapeHtml(active.id) + '">' + escapeHtml(text.rename) + '</button><button type="button" class="is-danger" data-question-list-delete="' + escapeHtml(active.id) + '">' + escapeHtml(text.delete) + '</button></div></div>'
       : '<div class="favorites-active-heading"><h2>' + escapeHtml(text.all) + '</h2><span>' + visible.length + ' / ' + favorites.length + '</span></div>';
-    const reviewButton = document.getElementById("favorites-review-btn");
-    reviewButton.disabled = visible.length === 0;
-    reviewButton.textContent = activeListId ? copy.reviewCollection : copy.reviewAll;
     if (!favorites.length) entries.innerHTML = '<div class="favorites-empty-state"><h3>' + escapeHtml(text.empty) + '</h3></div>';
     else if (!visible.length) entries.innerHTML = '<div class="favorites-empty-state"><h3>' + escapeHtml(active ? text.emptyCollection : text.emptySearch) + '</h3><button type="button" data-favorites-reset>' + escapeHtml(text.reset) + '</button></div>';
     else entries.innerHTML = visible.map(question => {
@@ -370,17 +355,6 @@
 
     document.getElementById("question-lists-back").addEventListener("click", () => screen("dashboard"));
     document.getElementById("question-list-all-favorites").addEventListener("click", () => { activeListId = null; renderPage(); });
-    document.getElementById("favorites-review-btn").addEventListener("click", () => {
-      const state = store.getState(), collection = state.collections.find(item => item.id === activeListId);
-      const search = document.getElementById("favorites-search").value.trim().toLocaleLowerCase();
-      const subject = document.getElementById("favorites-subject-filter").value;
-      const questions = state.favorites.filter(question => {
-        const inCollection = !activeListId || !!collection?.questionKeys.includes(question.key);
-        const haystack = [question.prompt, question.translation, question.explanation, question.correctAnswer, ...(question.choices || [])].join(" ").toLocaleLowerCase();
-        return inCollection && (!subject || subjectFilterKey(question.subject) === subject) && (!search || haystack.includes(search));
-      }).sort((a,b) => new Date(b.savedAt || 0) - new Date(a.savedAt || 0));
-      startFavoritesReview(questions);
-    });
     ["favorites-search","favorites-subject-filter"].forEach(id => document.getElementById(id).addEventListener(id === "favorites-search" ? "input" : "change", renderPage));
     document.getElementById("dashboard-question-lists-btn").addEventListener("click", () => {
       renderPage();
