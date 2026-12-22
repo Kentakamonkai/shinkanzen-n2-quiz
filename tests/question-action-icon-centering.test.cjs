@@ -20,3 +20,11 @@ test("question action icon CSS is cache-busted for the centering fix", () => {
   assert.match(html, /styles\.css\?v=[^"]+/);
   assert.match(worker, /akamonkai-study-pwa-v\d+/);
 });
+
+
+test("question action controls wrap inside their available card width", () => {
+  assert.match(rules, /\.question-meta-actions\{[\s\S]*?flex-wrap:wrap!important/);
+  assert.match(rules, /\.question-meta-actions \.question-list-add-btn,[\s\S]*?min-width:0!important/);
+  assert.match(rules, /overflow-wrap:anywhere!important/);
+  assert.match(rules, /@media\(max-width:420px\)/);
+});
