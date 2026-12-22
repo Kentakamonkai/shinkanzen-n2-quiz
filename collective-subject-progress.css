@@ -1,0 +1,14 @@
+/* Collective subject progress: one clear card per canonical subject. */
+#screen-collective .collective-subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#screen-collective .collective-subject-item{display:grid;gap:12px;min-width:0;padding:16px;border:1px solid rgba(139,163,197,.22);border-radius:16px;background:linear-gradient(145deg,#142238,#0d192b)}
+#screen-collective .collective-subject-top{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px}
+#screen-collective .collective-subject-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:rgba(117,151,195,.14);border:1px solid rgba(150,177,214,.22);color:#e8c77d;font-family:"Noto Serif JP",serif;font-size:16px;font-weight:800}
+#screen-collective .collective-subject-top strong{min-width:0;color:#f3f6fc;font-size:14px;letter-spacing:.02em}
+#screen-collective .collective-subject-rate{color:#e7c77f;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+#screen-collective .collective-subject-track{height:8px;overflow:hidden;border-radius:20px;background:#26364d}
+#screen-collective .collective-subject-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#709bd1,#e2c17b);transition:width .35s ease}
+#screen-collective .collective-subject-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;color:#aebed4;font-size:10px;line-height:1.4}
+#screen-collective .collective-subject-item.no-data .collective-subject-rate{color:#8090a7}
+#screen-collective .collective-subject-item.no-data .collective-subject-track{opacity:.5}
+#screen-collective .collective-subject-note{margin:12px 2px 0;color:#8799b2;font-size:10px;line-height:1.55}
+@media(max-width:620px){#screen-collective .collective-subject-grid{grid-template-columns:1fr;gap:9px}#screen-collective .collective-subject-item{padding:13px;gap:9px}}
