@@ -10,7 +10,7 @@ function load(){
   if(!response.ok)throw new Error("Avatar New Gen catalog unavailable: "+response.status);
   return response.json();
  }).then(data=>{
-  if(!Array.isArray(data.entries)||data.entries.length!==58)throw new Error("Avatar New Gen catalog must contain 45 entries");
+  if(!Array.isArray(data.entries)||data.entries.length!==58)throw new Error("Avatar New Gen catalog must contain 58 entries");
   manifest=data;byId.clear();data.entries.forEach(entry=>byId.set(Number(entry.id),entry));
   window.dispatchEvent(new CustomEvent("new-gen-avatar-catalog-ready",{detail:{count:byId.size,version:data.catalogVersion}}));
   hydrate(document);return data;
@@ -22,37 +22,29 @@ function getEntries(){return manifest?.entries||[];}
 function getVersion(){return manifest?.catalogVersion||null;}
 function assetUrl(path){return "./"+String(path||"").split("/").map(encodeURIComponent).join("/");}
 function largestAlphaBounds(source,left,right){
- const x0=Math.max(0,Math.floor(left)-12),x1=Math.min(source.naturalWidth,Math.ceil(right)+12);
+ const x0=Math.max(0,Math.floor(left)),x1=Math.min(source.naturalWidth,Math.ceil(right));
  const width=x1-x0,height=source.naturalHeight;
  if(width<1||height<1)return null;
  const scratch=document.createElement("canvas");scratch.width=width;scratch.height=height;
  const context=scratch.getContext("2d",{willReadFrequently:true});if(!context)return null;
  context.drawImage(source,x0,0,width,height,0,0,width,height);
  let pixels;try{pixels=context.getImageData(0,0,width,height).data;}catch(error){return null;}
- const total=width*height,visited=new Uint8Array(total),stack=new Int32Array(total);
- let bestArea=0,best=null;
- for(let start=0;start<total;start++){
-  if(visited[start]||pixels[start*4+3]<=32)continue;
-  let top=height,leftEdge=width,rightEdge=0,bottom=0,area=0,sp=0;
-  stack[sp++]=start;visited[start]=1;
-  while(sp){
-   const index=stack[--sp],x=index%width,y=(index/width)|0;
-   area++;if(x<leftEdge)leftEdge=x;if(x>rightEdge)rightEdge=x;
-   if(y<top)top=y;if(y>bottom)bottom=y;
-   let next;
-   if(x>0&&(next=index-1)>=0&&!visited[next]&&pixels[next*4+3]>32){visited[next]=1;stack[sp++]=next;}
-   if(x+1<width&&(next=index+1)<total&&!visited[next]&&pixels[next*4+3]>32){visited[next]=1;stack[sp++]=next;}
-   if(y>0&&(next=index-width)>=0&&!visited[next]&&pixels[next*4+3]>32){visited[next]=1;stack[sp++]=next;}
-   if(y+1<height&&(next=index+width)<total&&!visited[next]&&pixels[next*4+3]>32){visited[next]=1;stack[sp++]=next;}
+ let minX=width,minY=height,maxX=-1,maxY=-1,visible=0;
+ for(let y=0;y<height;y++){
+  for(let x=0;x<width;x++){
+   if(pixels[(y*width+x)*4+3]<=32)continue;
+   visible++;
+   if(x<minX)minX=x;if(x>maxX)maxX=x;
+   if(y<minY)minY=y;if(y>maxY)maxY=y;
   }
-  if(area>bestArea){bestArea=area;best={x:x0+leftEdge,y:top,width:rightEdge-leftEdge+1,height:bottom-top+1};}
  }
- if(!best||bestArea<500)return null;
+ if(visible<500||maxX<minX||maxY<minY)return null;
  const pad=8;
- best.x=Math.max(0,best.x-pad);best.y=Math.max(0,best.y-pad);
- best.width=Math.min(source.naturalWidth-best.x,best.width+pad*2);
- best.height=Math.min(source.naturalHeight-best.y,best.height+pad*2);
- return best;
+ const bounds={x:x0+minX,y:minY,width:maxX-minX+1,height:maxY-minY+1};
+ bounds.x=Math.max(x0,bounds.x-pad);bounds.y=Math.max(0,bounds.y-pad);
+ bounds.width=Math.min(x1-bounds.x,bounds.width+pad*2);
+ bounds.height=Math.min(source.naturalHeight-bounds.y,bounds.height+pad*2);
+ return bounds;
 }
 function expressionSource(entry,expression){
  return expression.source==="standalone-pose"?expression.asset:entry.asset;

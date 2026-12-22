@@ -306,7 +306,7 @@ function playerLevel(){let level=1,xp=Math.max(0,Number(player.xp)||0),needed=15
 function avatarMarkup(size="large"){
  const id=Number.isInteger(Number(player.avatarId))?Number(player.avatarId):4;
  const item=(window.AVATAR_CATALOG||[]).find(entry=>entry.id===id);
- const newGen=id>=100&&id<=144;
+ const newGen=id>=100&&id<=157;
  const fallback=id===9?{emoji:"🤖",name:"Robot"}:{emoji:"🐼",name:"Panda"};
  const emoji=item?item.emoji:fallback.emoji;
  const label=newGen?(window.NewGenAvatarRuntime?.getEntry?.(id)?.key||"New Gen avatar"):(item?item.name:fallback.name);

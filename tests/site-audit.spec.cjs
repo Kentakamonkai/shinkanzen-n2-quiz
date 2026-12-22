@@ -1594,6 +1594,39 @@ test("all 58 New Gen neutral portraits render from their individual crop bounds"
   await screenshot(page, "new-gen-avatar-portraits-all-58");
 });
 
+test("all six expressions of all 58 New Gen avatars render without empty crops", async ({ page }) => {
+  await prepareFirstTime(page);
+  await page.locator("#onboarding-intro-next").click();
+  await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
+  await expect(page.locator("#avatar-catalog [data-new-gen-avatar-id]")).toHaveCount(58);
+
+  for (const expression of ["neutral", "happy", "surprised", "sad", "angry", "cheering"]) {
+    await page.evaluate(expressionId => {
+      for (const host of document.querySelectorAll("#avatar-catalog [data-new-gen-avatar-id]")) {
+        window.NewGenAvatarRuntime.setExpression(host, expressionId);
+      }
+    }, expression);
+    await expect.poll(() =>
+      page.locator('#avatar-catalog canvas[data-new-gen-avatar-ready-expression="' + expression + '"]').count()
+    ).toBe(58);
+
+    const audit = await page.evaluate(() => [...document.querySelectorAll("#avatar-catalog [data-new-gen-avatar-id]")].map(host => {
+      const canvas = host.querySelector("canvas");
+      const context = canvas?.getContext("2d", { willReadFrequently: true });
+      if (!canvas || !context) return { id: host.dataset.newGenAvatarId, visiblePixels: 0 };
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      let visiblePixels = 0;
+      for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 32) visiblePixels++;
+      return { id: host.dataset.newGenAvatarId, visiblePixels };
+    }));
+    expect(audit).toHaveLength(58);
+    for (const row of audit) {
+      expect(row.visiblePixels, expression + " crop for avatar " + row.id + " must not be empty").toBeGreaterThan(500);
+    }
+    await screenshot(page, "new-gen-avatar-" + expression + "-all-58");
+  }
+});
+
 test("floating companion opens one actionable random suggestion; player-card avatar opens profile", async ({ page }) => {
   await prepare(page);
   const dashboardAvatar = page.locator("#dashboard-avatar");

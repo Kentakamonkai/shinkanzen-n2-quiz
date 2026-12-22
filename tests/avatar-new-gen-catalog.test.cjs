@@ -77,3 +77,9 @@ test("the 13 December additions are registered as distinct six-expression avatar
     assert.ok(fs.existsSync(path.join(root, entry.asset)), entry.asset);
   }
 });
+
+
+test("player-card renderer recognizes the complete New Gen ID range", () => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /const newGen=id>=100&&id<=157;/);
+});
