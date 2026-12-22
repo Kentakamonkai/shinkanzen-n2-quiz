@@ -268,7 +268,13 @@ function applyGlobalUiCopy(){
  const catalog=$("avatar-catalog");if(catalog)catalog.setAttribute("aria-label",d.catalog);
  set("[data-onboarding='avatarLocked']",d.locked);
  set("#profile-heading",d.profile);set("#profile-intro",d.profileIntro);
- const nav=document.querySelectorAll("#mobile-nav button small");d.nav.forEach((label,i)=>{if(nav[i])nav[i].textContent=label;});
+ const navLabels={progress:d.nav?.[2],mistakes:d.nav?.[3],profile:d.nav?.[4]};
+ const testsLabel=(HOME_REVISION_TEXT[state.lang]||HOME_REVISION_TEXT.en).testsTitle;
+ document.querySelectorAll("#mobile-nav button").forEach(button=>{
+  const label=button.querySelector("small");
+  const value=button.dataset.screen==="tests"?testsLabel:navLabels[button.dataset.screen];
+  if(label&&value)label.textContent=value;
+ });
  const navRoot=$("mobile-nav");if(navRoot)navRoot.setAttribute("aria-label",d.home);
  const level=$("profile-level");if(level&&/^Niveau |^Level |^Nivel |^Livello |^레벨 |^स्तर |^အဆင့် |^Узровень /.test(level.textContent))level.textContent=d.level+" "+(level.textContent.match(/\d+/)?.[0]||"1");
 }
@@ -317,8 +323,8 @@ function applyOnboardingTranslations(){
  const progress=$("progress-heading");if(progress)progress.textContent=tr("progressTitle");
  const profile=$("profile-heading");if(profile)profile.textContent=tr("profileTitle");
  const profileIntro=$("profile-intro");if(profileIntro)profileIntro.textContent=tr("profileLead");
- const nav=document.querySelectorAll("#mobile-nav button small");
- [tr("navHome"),pageText("navSessions"),pageText("navStats")].forEach((v,i)=>{if(nav[i])nav[i].textContent=v;});if(nav[4])nav[4].textContent=tr("navProfile");
+ // Bottom-navigation labels are assigned by data-screen in applyGlobalUiCopy().
+ // Avoid positional indexing: the current order is progress, tests, mistakes, profile.
  const gear=$("settings-open");if(gear){gear.setAttribute("aria-label",tr("settingsTitle"));gear.title=tr("settingsTitle");}
  document.documentElement.lang=state.lang==="es"?"es-CL":state.lang;
  applyPlayerFeatureCopy();
