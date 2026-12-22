@@ -16,3 +16,12 @@ if (!/\.mobile-nav\.visible\s*\{[\s\S]*?background-image:[\s\S]*?linear-gradient
   throw new Error("Bottom navigation must have its white marble finish");
 }
 console.log("Bottom navigation marble and Exams artwork checks passed.");
+
+const testPosition = nav.indexOf('data-screen="tests"');
+const statsPosition = nav.indexOf('data-screen="progress"');
+if (testPosition < 0 || statsPosition < 0 || testPosition > statsPosition) {
+  throw new Error("Tests artwork must appear in the central third position of the bottom navigation");
+}
+if (!/body\\[data-theme="night"\\] #mobile-nav\\.mobile-nav\\.visible[\\s\\S]*?background-color:#fbfbfa!important/.test(css)) {
+  throw new Error("Night theme must not override the white marble bottom navigation");
+}

@@ -5607,3 +5607,25 @@ body[data-theme="night"] .settings-screen .settings-update-btn{background:linear
 @media(min-width:760px){
   .mobile-nav.visible{border:1px solid rgba(112,120,126,.22);border-radius:16px}
 }
+
+
+/* Keep the marble dock white in every theme, including the higher-specificity night theme. */
+body[data-theme="night"] #mobile-nav.mobile-nav.visible{
+  background-color:#fbfbfa!important;
+  background-image:
+    linear-gradient(124deg,transparent 0 18%,rgba(122,132,139,.075) 18.2%,transparent 18.8% 53%,rgba(150,157,161,.065) 53.3%,transparent 54% 100%),
+    linear-gradient(66deg,transparent 0 34%,rgba(142,150,156,.055) 34.2%,transparent 34.8% 76%,rgba(126,137,143,.06) 76.2%,transparent 76.8% 100%),
+    radial-gradient(ellipse at 18% 22%,rgba(255,255,255,.98),transparent 48%),
+    linear-gradient(145deg,#fff 0%,#f0f1ef 48%,#fdfdfc 100%)!important;
+  border:1px solid rgba(112,120,126,.22)!important;
+  border-bottom:0!important;
+  box-shadow:0 -5px 22px rgba(34,42,48,.09),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+body[data-theme="night"] #mobile-nav.mobile-nav.visible button{color:#59636a}
+body[data-theme="night"] #mobile-nav.mobile-nav.visible button.active{
+  color:#a52d39;
+  background:rgba(165,45,57,.08);
+  box-shadow:inset 0 0 0 1px rgba(165,45,57,.14);
+}
