@@ -113,9 +113,32 @@
    $("collective-participants").textContent=number(o.participants);$("collective-answers").textContent=number(total);$("collective-accuracy").textContent=(total?Math.round(correct/total*100):0)+" %";$("collective-sessions").textContent=number(o.completed_sessions);
    const level=correct>=1000?3:correct>=500?2:correct>=100?1:0;$("collective-milestone").textContent=tr("m"+level);
    weak.innerHTML=p.length?p.map(x=>{const rate=Math.max(0,Math.min(100,Number(x.error_rate)||0));return '<article class="collective-weak-item"><strong>'+escapeHtml(questionName(x.question_key))+'</strong><small>'+number(x.wrong_answers)+' '+tr("errors")+' / '+number(x.attempts)+' '+tr("attempts")+' · '+rate.toLocaleString(({"zh-CN":"zh-CN","zh-TW":"zh-TW",ja:"ja-JP",en:"en-US",vi:"vi-VN",ko:"ko-KR",es:"es-ES",it:"it-IT",ne:"ne-NP",my:"my-MM",be:"be-BY",fr:"fr-FR"})[language()]||"en-US")+' %</small><span class="collective-weak-track"><i style="width:'+rate+'%"></i></span></article>'}).join(""):'<p class="muted">'+tr("empty")+'</p>';
-   const subjectNames=SUBJECT_NAMES.ja;
    const subjectHost=$("collective-subject-stats");
-   if(subjectHost)subjectHost.innerHTML=subjectRows.length?subjectRows.map(row=>{const id=String(row.subject_id||row.subjectId||row.subject||"unknown"),answers=Number(row.total_answers??row.answers??row.attempts??row.total_questions)||0,correct=Number(row.correct_answers??row.correct??row.correct_count)||0,sessions=Number(row.completed_sessions??row.sessions??row.session_count)||0,accuracy=answers?Math.round(correct/answers*100):0;return '<article class="collective-subject-item"><strong>'+escapeHtml(subjectNames[id]||id)+'</strong><span>'+number(accuracy)+' %</span><small>'+number(correct)+' / '+number(answers)+' '+tr("subjectAnswers")+' · '+number(sessions)+' '+tr("subjectSessions")+'</small><i><b style="width:'+accuracy+'%"></b></i></article>'}).join(""):'<p class="muted">'+tr("empty")+'</p>';
+   if(subjectHost){
+    const definitions=[
+     {id:"grammar-n2",name:"文法N2",icon:"文"},
+     {id:"n3-grammar",name:"文法N3",icon:"文"},
+     {id:"vocabulary",name:"語彙",icon:"語"},
+     {id:"kanji",name:"漢字",icon:"漢"},
+     {id:"theme-betsu",name:"テーマ別",icon:"話"}
+    ];
+    const totals=new Map(definitions.map(item=>[item.id,{answers:0,correct:0,sessions:0}]));
+    subjectRows.forEach(row=>{
+     const raw=String(row.subject_id||row.subjectId||row.subject||"");
+     let id=raw;
+     if(raw==="n2-grammar")id="grammar-n2";
+     if(raw.startsWith("theme-betsu-"))id="theme-betsu";
+     if(!totals.has(id))return; // Mixed challenges are not assigned to a single subject.
+     const target=totals.get(id);
+     target.answers+=Number(row.total_answers??row.answers??row.attempts??row.total_questions)||0;
+     target.correct+=Number(row.correct_answers??row.correct??row.correct_count)||0;
+     target.sessions+=Number(row.completed_sessions??row.sessions??row.session_count)||0;
+    });
+    subjectHost.innerHTML='<div class="collective-subject-grid">'+definitions.map(item=>{
+     const value=totals.get(item.id),hasData=value.answers>0,accuracy=hasData?Math.round(value.correct/value.answers*100):null;
+     return '<article class="collective-subject-item'+(hasData?' has-data':' no-data')+'"><div class="collective-subject-top"><span class="collective-subject-icon" aria-hidden="true">'+item.icon+'</span><strong>'+item.name+'</strong><span class="collective-subject-rate">'+(hasData?number(accuracy)+' %':'—')+'</span></div><div class="collective-subject-track"><i style="width:'+(hasData?accuracy:0)+'%"></i></div><div class="collective-subject-meta"><span>'+number(value.correct)+' / '+number(value.answers)+' '+tr("subjectAnswers")+'</span><span>'+number(value.sessions)+' '+tr("subjectSessions")+'</span></div></article>';
+    }).join('')+'</div><p class="collective-subject-note">'+(language()==="ja"?"複数科目を組み合わせたチャレンジは、科目別の集計には含めていません。":language()==="fr"?"Les défis qui mélangent plusieurs matières ne sont pas répartis artificiellement entre les matières.":"Mixed-subject challenges are not artificially assigned to individual subjects.")+'</p>';
+   }
    stats.hidden=false;status.hidden=true;
   }catch(e){console.warn("[Collective dashboard]",e);status.classList.add("error");status.textContent=tr("failed")}
  }
