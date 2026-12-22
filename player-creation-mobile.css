@@ -1,0 +1,40 @@
+/* Player creation onboarding — compact, mobile-first layout. */
+.player-creation-screen{width:100%;max-width:760px;margin:0 auto;padding:10px 0 20px}
+.player-creation-screen .player-creation-shell{padding:clamp(14px,3vw,24px);border-radius:24px;overflow:visible}
+.player-creation-screen .player-creation-shell:before{display:none}
+.player-creation-screen .player-creation-heading{margin:0 auto 14px;text-align:left}
+.player-creation-screen .player-creation-heading h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.15}
+.player-creation-screen .player-creation-layout{display:block}
+.player-creation-screen .player-creation-main{gap:12px}
+.player-creation-screen .player-preview-card{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;min-height:0;height:104px;padding:8px 14px;border-radius:17px}
+.player-creation-screen .player-preview-card:after{width:88px;height:88px;top:8px;left:50%;opacity:.45}
+.player-creation-screen .player-preview-card .avatar-preview{width:82px;height:82px;flex:0 0 82px}
+.player-creation-screen .player-preview-card strong{font-size:16px}
+.player-creation-screen .player-setup-panel{padding:14px;border-radius:17px}
+.player-creation-screen .player-name-field{gap:6px}
+.player-creation-screen .player-name-field span{font-size:11px}
+.player-creation-screen .player-name-field input{height:46px;font-size:16px}
+.player-creation-screen .player-name-required{min-height:0;margin:5px 0 10px;font-size:11px}
+.player-creation-screen .avatar-catalog-heading{display:none}
+.player-creation-screen .avatar-catalog{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-height:min(42vh,390px);overflow-y:auto;overscroll-behavior:contain;padding:2px 3px 5px;scrollbar-width:thin}
+.player-creation-screen .avatar-choice{min-width:0;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 3px;border-radius:12px}
+.player-creation-screen .avatar-choice-art{width:42px;height:42px;flex:0 0 42px}
+.player-creation-screen .avatar-choice small{max-width:100%;font-size:9px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-creation-screen .player-create-btn{position:sticky;bottom:10px;z-index:8;width:100%;margin-top:12px;min-height:52px;border-radius:14px;box-shadow:0 8px 22px rgba(153,79,49,.2)}
+.shell:has(#screen-onboarding-avatar.active) .topbar-actions{display:none!important}
+@media(max-width:600px){
+  .player-creation-screen{padding:0 0 12px}
+  .player-creation-screen .player-creation-shell{padding:13px;border-radius:18px}
+  .player-creation-screen .player-creation-heading{margin-bottom:11px}
+  .player-creation-screen .player-creation-heading h1{font-size:25px}
+  .player-creation-screen .player-preview-card{height:88px;justify-content:flex-start;padding-left:16px}
+  .player-creation-screen .player-preview-card .avatar-preview{width:70px;height:70px;flex-basis:70px}
+  .player-creation-screen .player-preview-card:after{width:76px;height:76px;left:51px;transform:none;top:6px}
+  .player-creation-screen .player-setup-panel{padding:12px}
+  .player-creation-screen .avatar-catalog{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-height:min(43vh,360px)}
+  .player-creation-screen .avatar-choice{min-height:70px}
+  .player-creation-screen .avatar-choice-art{width:38px;height:38px;flex-basis:38px}
+  .player-creation-screen .player-create-btn{bottom:6px;min-height:50px}
+}
+@media(max-width:360px){.player-creation-screen .avatar-catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.player-creation-screen *{scroll-behavior:auto;transition:none!important}}
