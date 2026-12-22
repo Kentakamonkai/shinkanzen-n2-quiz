@@ -25,8 +25,17 @@ test("favorites page keeps search, collections and saved-question actions withou
 test("mobile navigation exposes the existing localized Exams screen", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  const onboarding = fs.readFileSync(path.join(root, "onboarding.js"), "utf8");
   assert.match(html, /<button data-screen="tests"[^>]*>[\s\S]*?data-home-revision="testsTitle"/);
   assert.ok(html.includes('id="screen-tests"'));
+  const nav = html.match(/<nav id="mobile-nav"[\s\S]*?<\/nav>/)?.[0] || "";
+  assert.deepEqual([...nav.matchAll(/data-screen="([^"]+)"/g)].map(match => match[1]), ["progress", "tests", "mistakes", "profile"]);
+  assert.doesNotMatch(nav, /data-screen="dashboard"|data-screen="sessions"/);
+  assert.match(nav, /<small id="mobile-nav-progress-label">Stats<\/small>/);
+  assert.match(nav, /<small id="mobile-nav-mistakes-label" data-mistake-nav>Erreurs<\/small>/);
+  assert.match(onboarding, /const navLabels=\{progress:d\.nav\?\.\[2\],mistakes:d\.nav\?\.\[3\],profile:d\.nav\?\.\[4\]\}/);
+  assert.match(onboarding, /button\.dataset\.screen==="tests"\?testsLabel:navLabels\[button\.dataset\.screen\]/);
+  assert.doesNotMatch(onboarding, /querySelectorAll\("#mobile-nav button small"\)/);
   assert.ok(app.includes('"tests","agenda"].includes(name)'));
   assert.ok(app.includes('button.dataset.screen'));
 });
