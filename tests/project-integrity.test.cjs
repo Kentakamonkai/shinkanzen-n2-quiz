@@ -34,7 +34,7 @@ test("every first-party script loaded by index.html is precached by the Service 
     .map((match) => localPath(match[1]))
     .filter(Boolean);
   const precached = new Set(
-    [...serviceWorker.matchAll(/["']\.\/([^"']+)["']/g)].map((match) => match[1])
+    [...serviceWorker.matchAll(/["']\.\/([^"']+)["']/g)].map((match) => localPath(match[1]))
   );
   const missing = scripts.filter((script) => !precached.has(script));
   assert.deepEqual(missing, [], "Scripts missing from APP_SHELL: " + missing.join(", "));

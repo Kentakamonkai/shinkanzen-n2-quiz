@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="favorites.css?v=20261217-favorites-simple1">
 <link rel="stylesheet" href="never-shown-questions.css?v=20261217-never-shown1">
  <link rel="stylesheet" href="onboarding-welcome-refresh.css?v=20261222-welcome-language1">
+<link rel="stylesheet" href="onboarding-intro-refresh.css?v=20261222-semester-overview1">
 </head>
 <body>
 <div class="grain"></div>
@@ -64,16 +65,13 @@
   </div>
 </section>
 <section id="screen-onboarding-intro" class="screen onboarding-screen">
-  <div class="onboarding-heading"><p class="eyebrow" data-onboarding="introKicker">赤門会 · 中級1・中級2</p><h1 data-onboarding="introTitle">試験に向けて復習しよう！</h1><p data-onboarding="introLead">赤門会日本語学校・中級1の復習サイト</p></div>
-  <div class="overview-grid">
-    <article class="overview-tile overview-main"><span class="overview-icon">🎓</span><div><strong data-onboarding="overviewExam">Akamonkai · 中級1</strong><small data-onboarding="overviewExamSub">試験対策</small></div></article>
-    <article class="overview-tile"><span class="overview-icon">📘</span><div><strong>文法N2</strong><small>新完全マスター</small></div></article>
-    <article class="overview-tile"><span class="overview-icon">📝</span><div><strong>文法N3</strong><small data-onboarding="n3Sub">授業の復習</small></div></article>
-    <article class="overview-tile"><span class="overview-icon">📚</span><div><strong>語彙</strong><small>まとめ 語彙</small></div></article>
-    <article class="overview-tile"><span class="overview-icon">漢</span><div><strong>漢字</strong><small data-onboarding="kanjiSub">テストに出る漢字</small></div></article>
-    <article class="overview-tile"><span class="overview-icon">🗂️</span><div><strong>テーマ別</strong><small data-onboarding="themeSub">文法・語彙</small></div></article>
+  <div class="intro-rebuild-shell" aria-live="polite">
+    <header class="intro-rebuild-hero">
+      <span class="intro-rebuild-kicker">TON ESPACE DE PRÉPARATION</span>
+      <h1>Tous les examens de 中級1 et 中級2, au même endroit.</h1>
+      <p>Un espace complet pour revoir les cinq matières, t’entraîner à ton rythme et arriver prêt aux examens.</p>
+    </header>
   </div>
-  <button id="onboarding-intro-next" class="primary-btn onboarding-next" type="button"><span data-onboarding="continue">次へ</span><span>→</span></button>
 </section>
 <section id="screen-onboarding-avatar" class="screen onboarding-screen player-creation-screen">
   <div class="player-creation-shell">
@@ -836,6 +834,7 @@
 <script src="vocabulary-definitions.js?v=20261129-definitions1"></script>
 <script src="vocabulary-definitions-i18n.js?v=20261202-i18nfix1"></script>
 <script src="vocabulary-bridge.js?v=20261216-vocabulary-ui1"></script>
+<script src="onboarding-intro-refresh.js?v=20261222-semester-overview2"></script>
 <script src="onboarding.js?v=20261221-avatar-settings-picker1"></script>
 <script src="settings-sharing.js?v=20261203-settings-share1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
