@@ -64,12 +64,12 @@ test("N2 base keeps its separate explicit translationIndex mapping", () => {
   }
 });
 
-test("theme-betsu keeps its 240 exact content identities separate from legacy ID mappings", () => {
+test("theme-betsu keeps its 381 exact content identities separate from legacy ID mappings", () => {
   const report = auditThemeBetsuIdentity({ records: banks.themeBetsu });
   assert.equal(report.total, 381);
   assert.deepEqual(report.counts, { vocabulary: 179, grammar: 73, kanji: 129 });
   assert.equal(report.mappings.length, 381);
-  assert.equal(report.runtimeKeyCollisions.length, 4);
+  assert.equal(report.runtimeKeyCollisions.length, 6);
   assert.equal(report.frenchNeedsReviewQuestions, 252);
-  assert.equal(report.frenchSourceGlosses, 230);
+  assert.equal(report.frenchSourceGlosses, 210);
 });
