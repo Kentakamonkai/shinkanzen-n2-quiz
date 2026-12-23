@@ -30,5 +30,5 @@ test("the settings picker has a bounded responsive grid and an updated PWA cache
  assert.match(css,/\.avatar-settings-catalog/);
  assert.match(css,/max-height:440px/);
  assert.match(worker,/akamonkai-study-pwa-v\d+/);
- assert.match(html,/onboarding\.js\?v=20261221-avatar-settings-picker1/);
+ assert.match(html,/onboarding\.js\?v=20261223-profile-page-fixes1/);
 });
