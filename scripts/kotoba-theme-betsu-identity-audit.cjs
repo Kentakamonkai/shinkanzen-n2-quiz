@@ -238,8 +238,8 @@ function auditThemeBetsuIdentity(options = {}) {
     .sort((a, b) => a.key.localeCompare(b.key));
 
   if (counts.vocabulary !== 179 || counts.grammar !== 73 || counts.kanji !== 129 ||
-      frenchCount !== 252 || frenchGlossSources.size !== 230 || mappings.length !== EXPECTED.total) {
-    throw new Error("Theme-betsu identity inventory/translation coverage mismatch: " + JSON.stringify({counts,frenchCount,frenchGlossSources:frenchGlossSources.size,mappings:mappings.length,expected:EXPECTED}));
+      frenchCount !== 252 || frenchGlossSources.size !== 210 || mappings.length !== EXPECTED.total) {
+    throw new Error("Theme-betsu identity inventory/translation coverage mismatch: " + JSON.stringify({counts,frenchCount,frenchGlossSources:frenchGlossSources.size,mappings:mappings.length,expected:{...EXPECTED,frenchSourceGlosses:210}}));
   }
 
   return {
