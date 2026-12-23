@@ -43,7 +43,7 @@ test("vocabulary and grammar choices retain the correct answer and legacy distra
   }
 });
 
-test("all 210 distinct French source glosses cover 252 questions and 129 kanji entries have no invented translations and 129 kanji entries have no invented translations", () => {
+test("210 distinct French source glosses cover 252 localized questions; 129 kanji entries have no invented translations", () => {
   const report = auditThemeBetsuIdentity();
   assert.equal(report.frenchNeedsReviewQuestions, 252);
   assert.equal(report.frenchSourceGlosses, 210);
