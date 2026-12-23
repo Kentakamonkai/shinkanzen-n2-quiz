@@ -11,7 +11,7 @@
   "theme_color": "#101f3d",
   "icons": [
     {
-      "src": "./assets/Logo%20kimatsu.png",
+      "src": "./assets/Logo%20kimatsu.png?v=20261223-kimatsu-app-icon2",
       "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
