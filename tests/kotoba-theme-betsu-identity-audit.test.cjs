@@ -25,7 +25,7 @@ test("identity matching is independent of canonical array order", () => {
   const records = readRecords().reverse();
   const report = auditThemeBetsuIdentity({ records });
   assert.equal(report.total, 381);
-  assert.equal(report.runtimeKeyCollisions.length, 4);
+  assert.equal(report.runtimeKeyCollisions.length, 6);
 });
 
 test("vocabulary and grammar choices retain the correct answer and legacy distractor pools", () => {
@@ -54,10 +54,10 @@ test("210 distinct French source glosses cover 252 localized questions; 129 kanj
     Object.keys(record.translations || {}).length === 0).length, 129);
 });
 
-test("the historical session-key hash collapses four distinct A/B kanji records", () => {
+test("the legacy session-key hash exposes six distinct A/B kanji collisions", () => {
   const report = auditThemeBetsuIdentity();
   const collisions = report.runtimeKeyCollisions;
-  assert.equal(collisions.length, 4);
+  assert.equal(collisions.length, 6);
   const groups = collisions.map(collision => collision.entries.map(entry =>
     [entry.chapter, entry.prompt, entry.answer, entry.group].join("|")
   ).sort());
@@ -66,7 +66,9 @@ test("the historical session-key hash collapses four distinct A/B kanji records"
     "2|宣伝|せんでん|A <> 2|宣伝|せんでん|B",
     "2|景色|けしき|A <> 2|景色|けしき|B",
     "4|小判|こばん|A <> 4|小判|こばん|B",
-    "5|様子|ようす|A <> 5|様子|ようす|B"
+    "5|様子|ようす|A <> 5|様子|ようす|B",
+    "7|判断|はんだん|A <> 7|判断|はんだん|B",
+    "7|無視|むし|A <> 7|無視|むし|B"
   ].sort());
 });
 
