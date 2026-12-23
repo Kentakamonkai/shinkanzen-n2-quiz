@@ -56,7 +56,8 @@ test("unsupported locales do not silently fall back to French", () => {
 
 test("quiz screens are excluded and instructions use the existing companion bubble API", () => {
   assert.match(guidance, /\/quiz\/i\.test\(id\)/);
-  assert.match(manager, /sessionCompleted \|\| !activeScreen/);
+  assert.match(manager, /if \(!activeScreen \|\| \/quiz\/i\.test\(activeScreen\.id\)/);
+  assert.match(manager, /\["screen-result","screen-n3-result"\]\.includes\(activeScreen\.id\)/);
   assert.match(manager, /showInstruction/);
   assert.match(manager, /hideInstruction/);
   assert.match(manager, /bubble\.dataset\.kind = "page-instruction"/);
