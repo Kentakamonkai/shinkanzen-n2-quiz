@@ -78,10 +78,10 @@ test("chapter 6–7 translations record Japanese source fields rather than Frenc
 
 test("canonical テーマ別 bank preserves all eleven locales across chapters 1–7", () => {
   const canonical = JSON.parse(fs.readFileSync(path.join(ROOT, "data/kotoba-theme-betsu.v1.json"), "utf8"));
-  assert.equal(canonical.length, 340);
+  assert.equal(canonical.length, 381);
   assert.equal(canonical.filter(row => row.category === "vocabulary").length, 179);
   assert.equal(canonical.filter(row => row.category === "grammar").length, 73);
-  assert.equal(canonical.filter(row => row.category === "kanji").length, 88);
+  assert.equal(canonical.filter(row => row.category === "kanji").length, 129);
   const locales = ["fr", ...LOCALES];
   for (const row of canonical.filter(item => item.category !== "kanji")) {
     for (const locale of locales) {
