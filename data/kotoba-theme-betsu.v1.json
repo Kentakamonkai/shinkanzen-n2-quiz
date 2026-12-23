@@ -35660,5 +35660,1071 @@
     "group": "B",
     "themeCategory": "kanji",
     "id": "theme-kanji-ch5-85e8920f79cbf5c8"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "残業"
+    },
+    "choices": [],
+    "answer": {
+      "text": "ざんぎょう"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-89",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "残業",
+    "reading": "ざんぎょう",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "特急"
+    },
+    "choices": [],
+    "answer": {
+      "text": "とっきゅう"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-90",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "特急",
+    "reading": "とっきゅう",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "感じる"
+    },
+    "choices": [],
+    "answer": {
+      "text": "かんじる"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-91",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "感じる",
+    "reading": "かんじる",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "別"
+    },
+    "choices": [],
+    "answer": {
+      "text": "べつ"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-92",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "別",
+    "reading": "べつ",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "必要"
+    },
+    "choices": [],
+    "answer": {
+      "text": "ひつよう"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-93",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "必要",
+    "reading": "ひつよう",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "若い"
+    },
+    "choices": [],
+    "answer": {
+      "text": "わかい"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-94",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "若い",
+    "reading": "わかい",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "払う"
+    },
+    "choices": [],
+    "answer": {
+      "text": "はらう"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-95",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "払う",
+    "reading": "はらう",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "間違う"
+    },
+    "choices": [],
+    "answer": {
+      "text": "まちがう"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-96",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "間違う",
+    "reading": "まちがう",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "投書"
+    },
+    "choices": [],
+    "answer": {
+      "text": "とうしょ"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-97",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "投書",
+    "reading": "とうしょ",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "我慢"
+    },
+    "choices": [],
+    "answer": {
+      "text": "がまん"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-98",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "我慢",
+    "reading": "がまん",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "敬語"
+    },
+    "choices": [],
+    "answer": {
+      "text": "けいご"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-99",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "敬語",
+    "reading": "けいご",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "一日中"
+    },
+    "choices": [],
+    "answer": {
+      "text": "いちにちじゅう"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-100",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "一日中",
+    "reading": "いちにちじゅう",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "乗車"
+    },
+    "choices": [],
+    "answer": {
+      "text": "じょうしゃ"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-101",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "乗車",
+    "reading": "じょうしゃ",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "残す"
+    },
+    "choices": [],
+    "answer": {
+      "text": "のこす"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-102",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "残す",
+    "reading": "のこす",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "命令"
+    },
+    "choices": [],
+    "answer": {
+      "text": "めいれい"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-103",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "命令",
+    "reading": "めいれい",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "券"
+    },
+    "choices": [],
+    "answer": {
+      "text": "けん"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-104",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "券",
+    "reading": "けん",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "離れる"
+    },
+    "choices": [],
+    "answer": {
+      "text": "はなれる"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-105",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "離れる",
+    "reading": "はなれる",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 6,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "禁止"
+    },
+    "choices": [],
+    "answer": {
+      "text": "きんし"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-6-106",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "禁止",
+    "reading": "きんし",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "判断"
+    },
+    "choices": [],
+    "answer": {
+      "text": "はんだん"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-107",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "判断",
+    "reading": "はんだん",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "突然"
+    },
+    "choices": [],
+    "answer": {
+      "text": "とつぜん"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-108",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "突然",
+    "reading": "とつぜん",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "負ける"
+    },
+    "choices": [],
+    "answer": {
+      "text": "まける"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-109",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "負ける",
+    "reading": "まける",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "制服"
+    },
+    "choices": [],
+    "answer": {
+      "text": "せいふく"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-110",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "制服",
+    "reading": "せいふく",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "無視"
+    },
+    "choices": [],
+    "answer": {
+      "text": "むし"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-111",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "無視",
+    "reading": "むし",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "努力"
+    },
+    "choices": [],
+    "answer": {
+      "text": "どりょく"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-112",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "努力",
+    "reading": "どりょく",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "決める"
+    },
+    "choices": [],
+    "answer": {
+      "text": "きめる"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-113",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "決める",
+    "reading": "きめる",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "理想"
+    },
+    "choices": [],
+    "answer": {
+      "text": "りそう"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-114",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "理想",
+    "reading": "りそう",
+    "group": "A",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "判断"
+    },
+    "choices": [],
+    "answer": {
+      "text": "はんだん"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-115",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "判断",
+    "reading": "はんだん",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "選挙"
+    },
+    "choices": [],
+    "answer": {
+      "text": "せんきょ"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-116",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "選挙",
+    "reading": "せんきょ",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "地味な"
+    },
+    "choices": [],
+    "answer": {
+      "text": "じみ"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-117",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "地味な",
+    "reading": "じみ",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "肩書き"
+    },
+    "choices": [],
+    "answer": {
+      "text": "かたがき"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-118",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "肩書き",
+    "reading": "かたがき",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "確か"
+    },
+    "choices": [],
+    "answer": {
+      "text": "たしか"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-119",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "確か",
+    "reading": "たしか",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "手術"
+    },
+    "choices": [],
+    "answer": {
+      "text": "しゅじゅつ"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-120",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "手術",
+    "reading": "しゅじゅつ",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "影響"
+    },
+    "choices": [],
+    "answer": {
+      "text": "えいきょう"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-121",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "影響",
+    "reading": "えいきょう",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "進学"
+    },
+    "choices": [],
+    "answer": {
+      "text": "しんがく"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-122",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "進学",
+    "reading": "しんがく",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "安心"
+    },
+    "choices": [],
+    "answer": {
+      "text": "あんしん"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-123",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "安心",
+    "reading": "あんしん",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "人間"
+    },
+    "choices": [],
+    "answer": {
+      "text": "にんげん"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-124",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "人間",
+    "reading": "にんげん",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "化粧"
+    },
+    "choices": [],
+    "answer": {
+      "text": "けしょう"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-125",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "化粧",
+    "reading": "けしょう",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "表す"
+    },
+    "choices": [],
+    "answer": {
+      "text": "あらわす"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-126",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "表す",
+    "reading": "あらわす",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "名刺"
+    },
+    "choices": [],
+    "answer": {
+      "text": "めいし"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-127",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "名刺",
+    "reading": "めいし",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "信頼"
+    },
+    "choices": [],
+    "answer": {
+      "text": "しんらい"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-128",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "信頼",
+    "reading": "しんらい",
+    "group": "B",
+    "themeCategory": "kanji"
+  },
+  {
+    "schemaVersion": 1,
+    "module": "テーマ別",
+    "category": "kanji",
+    "chapter": 7,
+    "kind": "text",
+    "source": {
+      "language": "ja",
+      "prompt": "無視"
+    },
+    "choices": [],
+    "answer": {
+      "text": "むし"
+    },
+    "status": "draft",
+    "provenance": {
+      "sourceFile": "theme-betsu-data.js + theme-betsu-chapters-6-7.js",
+      "sourceId": "kanji-7-129",
+      "notes": "Imported as a reading-entry question; legacy A/B group is preserved."
+    },
+    "translations": {},
+    "word": "無視",
+    "reading": "むし",
+    "group": "B",
+    "themeCategory": "kanji"
   }
 ]
