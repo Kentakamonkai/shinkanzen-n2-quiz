@@ -5939,3 +5939,26 @@ body:has(#screen-profile.active) .kimatsu-avatar-companion{bottom:48px!important
 @media(max-width:600px){
   body:has(#screen-profile.active) .kimatsu-avatar-companion{bottom:calc(118px + env(safe-area-inset-bottom))!important}
 }
+
+
+/* Give each player shortcut a real label column and center its caption on the icon. */
+#screen-dashboard .player-card-actions .player-shortcut-item{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  justify-self:stretch!important;
+  align-self:stretch!important;
+}
+#screen-dashboard .player-card-actions .player-shortcut-item .player-shortcut-hint{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  padding:0 2px;
+  text-align:center!important;
+  justify-self:stretch!important;
+}
+@media(max-width:700px){
+  #screen-dashboard .player-card-actions{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+}
