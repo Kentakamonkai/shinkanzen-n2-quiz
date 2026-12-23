@@ -190,7 +190,9 @@
       const id=card.dataset.n3Block,active=n3SelectedBlocks.has(id),number=Number(id)-1;
       card.classList.toggle("selected",active);card.setAttribute("aria-pressed",String(active));
       const mark=card.querySelector(".n3-card-check");if(mark)mark.textContent=active?"✓":"＋";
-      const count=data.questions.filter(q=>!q.reviewRequired&&(q.blocks||[q.block]).includes(id)).length;\n      const points=data.blocks?.[id]?.points||[];\n      const panel=card.parentElement?.querySelector("[data-n3-points-panel]");\n      if(panel){panel.innerHTML="<ul>"+points.map(point=>"<li>"+String(point).replace(/[&<>\"\']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[char]))+"</li>").join("")+"</ul>";}
+      const count=data.questions.filter(q=>!q.reviewRequired&&(q.blocks||[q.block]).includes(id)).length;
+      const points=data.blocks?.[id]?.points||[];
+      const panel=card.parentElement?.querySelector("[data-n3-points-panel]");\n      if(panel){panel.innerHTML="<ul>"+points.map(point=>"<li>"+String(point).replace(/[&<>\"\']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[char]))+"</li>").join("")+"</ul>";}
       const strong=card.querySelector("strong");if(strong)strong.textContent=blockLabel(id);
       const small=card.querySelector("small");if(small)small.textContent=active?count+" "+t.available:(id==="J"?t.doors[8]:t.doors[number]);
     });
