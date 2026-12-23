@@ -479,7 +479,8 @@ test("theme-by-theme categories, chapter selection and practice work", async ({ 
   await expect(page.locator("#theme-practice-panel")).toBeVisible();
   await expect(page.locator("#theme-question-prompt")).not.toBeEmpty();
   await page.locator(".theme-option").first().click();
-  await expect(page.locator("#theme-feedback .theme-sentence-translation")).toContainText("Traduction de la phrase indisponible dans cette langue.");
+  await expect(page.locator("#theme-feedback .theme-sentence-translation")).not.toBeEmpty();
+  await expect(page.locator("#theme-feedback .theme-sentence-translation")).not.toContainText("Traduction de la phrase indisponible dans cette langue.");
   await screenshot(page, "theme-practice");
 });
 
