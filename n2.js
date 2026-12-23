@@ -25,7 +25,8 @@
  function render(){
   const t=tr();document.querySelectorAll("[data-n2-text]").forEach(el=>{const k=el.dataset.n2Text;if(t[k])el.textContent=t[k];});
   const grid=$("n2-chapter-grid");if(!grid)return;
-  grid.innerHTML=symbols.map((symbol,index)=>{const n=index+1,active=selected.has(n),available=DATA.questions.filter(q=>Number(q.ch)===n).length;return '<button type="button" class="n2-chapter-card'+(active?" selected":"")+'" data-n2-block="'+n+'" aria-pressed="'+active+'"><span class="n2-card-number">'+String(n).padStart(2,"0")+'</span><span class="n2-card-symbol">'+symbol+'</span><strong>'+chapterLabel(n)+'</strong><small>'+(active?available+" "+t.available:t.cardHint)+'</small><span class="n2-card-check">'+(active?"✓":"＋")+'</span></button>';}).join("");
+  const escapeHtml=value=>String(value).replace(/[&<>"\']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[char]));
+  grid.innerHTML=symbols.map((symbol,index)=>{const n=index+1,active=selected.has(n),available=DATA.questions.filter(q=>Number(q.ch)===n).length,points=(DATA.grammar||[]).filter(g=>Number(g.ch)===n).map(g=>g.name);return '<div class="chapter-preview-wrap n2-chapter-preview-wrap"><button type="button" class="n2-chapter-card'+(active?" selected":"")+'" data-n2-block="'+n+'" aria-pressed="'+active+'"><span class="n2-card-number">'+String(n).padStart(2,"0")+'</span><span class="n2-card-symbol">'+symbol+'</span><strong>'+chapterLabel(n)+'</strong><small>'+(active?available+" "+t.available:t.cardHint)+'</small><span class="n2-card-check">'+(active?"✓":"＋")+'</span></button><button type="button" class="chapter-preview-trigger" data-n2-points-toggle="'+n+'" aria-label="文法ポイント" title="文法ポイント">≡</button><div class="chapter-points-popover" data-n2-points-panel="'+n+'" hidden><ul>'+points.map(point=>'<li>'+escapeHtml(point)+'</li>').join("")+'</ul></div></div>';}).join("");
   const pool=indices(),count=selected.size;setText("n2-selected-count",String(count));
   const hint=$("n2-selection-hint");
   if(hint){if(!count)hint.textContent=t.empty;else if(pool.length<questionCount)hint.textContent=t.tooFew.replace("{n}",String(pool.length));else hint.textContent=count+" "+(count===1?t.one:t.many)+" "+t.selectedLabel+" · "+pool.length+" "+t.available;}
@@ -36,8 +37,9 @@
  function setSize(value){const n=Number(value);if([25,50,75,100].includes(n)){questionCount=n;render();}}
  function start(){const pool=indices();if(!selected.size||pool.length<questionCount){render();return;}window.ACTIVE_QUIZ_DATA=DATA;if(typeof startSession!=="function"){alert("Le module de quiz n’est pas disponible.");return;}startSession("classic",pool,questionCount);}
  function open(){window.ACTIVE_QUIZ_DATA=DATA;const l=lang();if(typeof state!=="undefined")state.lang=l;if($("language-select"))$("language-select").value=l;render();if(typeof screen==="function")screen("n2-world");}
- $("n2-chapter-grid")?.addEventListener("click",event=>{const card=event.target.closest("[data-n2-block]");if(card)toggleBlock(card.dataset.n2Block);});
+ $("n2-chapter-grid")?.addEventListener("click",event=>{const info=event.target.closest("[data-n2-points-toggle]");if(info){event.stopPropagation();const id=info.dataset.n2PointsToggle,panel=grid.querySelector("[data-n2-points-panel=\""+id+"\"]");const willOpen=panel?.hidden;document.querySelectorAll("[data-n2-points-panel]").forEach(item=>item.hidden=true);if(panel)panel.hidden=!willOpen;return;}const card=event.target.closest("[data-n2-block]");if(card)toggleBlock(card.dataset.n2Block);});
  document.querySelectorAll("[data-n2-size]").forEach(button=>button.addEventListener("click",()=>setSize(button.dataset.n2Size)));
+ document.addEventListener("click",event=>{if(!event.target.closest(".n2-chapter-preview-wrap"))document.querySelectorAll("[data-n2-points-panel]").forEach(item=>item.hidden=true);});
  $("n2-start-test")?.addEventListener("click",start);
  $("language-select")?.addEventListener("change",()=>{if($("screen-n2-world")?.classList.contains("active"))render();});
  $("n2-world-back")?.addEventListener("click",()=>{if(typeof screen==="function")screen("tests");});
