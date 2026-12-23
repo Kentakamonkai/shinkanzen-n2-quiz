@@ -324,6 +324,20 @@
   }
   const vocabularyOffset = D.vocabulary.length - vocabulary.length;
   const grammarOffset = D.grammar.length - grammar.length;
+
+  // French grammar feedback uses the French gloss already present beside each
+  // Japanese grammar pattern; this remains distinct from sentence translation.
+  for (let index = 0; index < grammarOffset; index++) {
+    const row = D.grammar[index];
+    row[4].forEach((_, exampleIndex) => {
+      const sourceId = "grammar-" + row[0] + "-" + (index + 1) + "-example-" + (exampleIndex + 1);
+      const entry = D.localizedMeanings[sourceId];
+      if (entry && typeof row[2] === "string" && row[2].trim()) {
+        entry.translations = { ...entry.translations, fr: row[2] };
+        entry.frenchSourceField = "theme-betsu-data.js / French grammar gloss";
+      }
+    });
+  }
   function localizedEntry(values, source, frenchValue) {
     if (values.length !== localeOrder.length || values.some(value => typeof value !== "string" || !value.trim())) {
       throw new Error("Incomplete chapter 6–7 localized meaning: " + source);
