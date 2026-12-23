@@ -185,7 +185,7 @@ my:{trainingEyebrow:"လေ့ကျင့်မှု",progressStartedSuffix:"�
 be:{trainingEyebrow:"НАВУЧАННЕ",progressStartedSuffix:"пачатых сесій",chapterPrefix:"Раздзел",sessionsQuestion:"Пытанне",arcadeKicker:"АРКАДА · СІСТЭМА XP"}
 };
 Object.keys(PAGE_TEXT_EXTRA).forEach(lang=>Object.assign(PAGE_TEXT[lang],PAGE_TEXT_EXTRA[lang]));
-function pageText(key){const lang=PAGE_TEXT[state.lang]||PAGE_TEXT.en;return lang[key]||PAGE_TEXT.en[key]||key;}
+function pageText(key){const lang=PAGE_TEXT[state.lang];const value=lang&&lang[key];if(typeof value==="string"&&value)return value;console.warn("Missing page translation",state.lang,key);return key;}
 window.pageText=pageText;
 
 const PROFILE_TOGGLE_COPY={
@@ -202,7 +202,7 @@ const PROFILE_TOGGLE_COPY={
  be:{hideBadges:"Схаваць закрытыя значкі",showBadges:"Паказаць закрытыя значкі",hideTitles:"Схаваць закрытыя тытулы",showTitles:"Паказаць закрытыя тытулы"}
 };
 function copy(){const base=D[state.lang]||D.en;const profileKickers={fr:"TON ESPACE",en:"YOUR SPACE",vi:"KHÔNG GIAN CỦA BẠN","zh-CN":"你的空间","zh-TW":"你的空間",ko:"나의 공간",es:"TU ESPACIO",it:"IL TUO SPAZIO",ne:"तपाईंको स्थान",my:"သင့်နေရာ",be:"ТВАЯ ПРАСТОРА"};const labels={fr:["Badges","Titres honorifiques"],en:["Badges","Honorary titles"],vi:["Huy hiệu","Danh hiệu"],"zh-CN":["徽章","荣誉称号"],"zh-TW":["徽章","榮譽稱號"],ko:["배지","명예 칭호"],es:["Insignias","Títulos honoríficos"],it:["Badge","Titoli onorifici"],ne:["ब्याजहरू","मानार्थ उपाधिहरू"],my:["တံဆိပ်များ","ဂုဏ်ထူးဆောင် ဘွဲ့များ"],be:["Значкі","Ганаровыя тытулы"]};const pair=labels[state.lang]||labels.en;const pinLabels={"fr":["débloqués","Épinglé sur l’avatar","Épingler sur l’avatar","À débloquer"],"en":["unlocked","Pinned to avatar","Pin to avatar","Not unlocked yet"],"vi":["đã mở khóa","Đã ghim vào hình đại diện","Ghim vào hình đại diện","Chưa mở khóa"],"zh-CN":["已解锁","已固定到头像","固定到头像","尚未解锁"],"zh-TW":["已解鎖","已固定到頭像","固定到頭像","尚未解鎖"],"ko":["잠금 해제","아바타에 고정됨","아바타에 고정","아직 잠금 해제되지 않음"],"es":["desbloqueados","Fijado al avatar","Fijar al avatar","Aún sin desbloquear"],"it":["sbloccati","Fissato sull’avatar","Fissa sull’avatar","Non ancora sbloccato"],"ne":["खोलिएका","अवतारमा पिन गरिएको","अवतारमा पिन गर्नुहोस्","अझै खोलिएको छैन"],"my":["သော့ဖွင့်ပြီး","ကိုယ်ပွားပုံတွင် ပင်ထားသည်","ကိုယ်ပွားပုံတွင် ပင်ရန်","မဖွင့်ရသေးပါ"],"be":["адкрыта","Замацавана на аватары","Замацаваць на аватары","Яшчэ не адкрыта"]};const pin=pinLabels[state.lang]||pinLabels.en;return {...base,profileKicker:profileKickers[state.lang]||profileKickers.en,badgesLabel:pair[0],titlesLabel:pair[1],badgesUnlocked:pin[0],badgePinned:pin[1],badgePin:pin[2],badgeLocked:pin[3],...(PROFILE_TOGGLE_COPY[state.lang]||PROFILE_TOGGLE_COPY.en)};}
-function tr(key){return copy()[key]||D.en[key]||key;}
+function tr(key){const value=copy()[key];if(typeof value==="string"&&value)return value;console.warn("Missing onboarding translation",state.lang,key);return key;}
  const FLAG_CODES={"vi":"vn","zh-CN":"cn","zh-TW":"tw","ko":"kr","es":"cl","it":"it","ne":"np","my":"mm","fr":"fr","en":"gb","be":"by"};
  function updateLanguageFlag(code){
   const flag=$("settings-language-flag");if(!flag)return;

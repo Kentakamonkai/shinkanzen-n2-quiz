@@ -39,7 +39,7 @@
     if(normalized.startsWith("fr"))return "fr";
     return "en";
   }
-  function tr(){return copy[language()]||copy.en;}
+  function tr(){return copy[language()]||{};}
   function updateLabels(){
     const c=tr();
     ["kicker","title","lead","label","hint","start","note"].forEach(key=>{
