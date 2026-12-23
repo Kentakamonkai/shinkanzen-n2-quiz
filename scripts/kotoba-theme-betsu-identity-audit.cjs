@@ -41,17 +41,24 @@ function runtimeQuestionKey(category, question) {
 function buildExpectedSources(sources) {
   const { data, usageSentences, gapTargets } = sources;
   const expected = [];
-  const vocabularyAnswers = data.vocabulary.map(row =>
+  const vocabulary = [...data.vocabulary, ...(sources.chapterVocabulary || [])];
+  const grammar = [...data.grammar, ...(sources.chapterGrammar || [])];
+  const kanji = [...data.kanji, ...(sources.chapterKanji || [])];
+  const vocabularyAnswers = vocabulary.map(row =>
     row[1] === "それほど～ない" ? "それほど" : String(row[1]).replace(/^～/, "")
   );
 
-  data.vocabulary.forEach((row, index) => {
+  vocabulary.forEach((row, index) => {
     const [chapter, term, reading, meaning] = row;
     const prompt = usageSentences[term];
     const answer = vocabularyAnswers[index];
     if (typeof prompt !== "string" || !prompt.trim()) throw new Error("Missing vocabulary usage sentence: " + term);
     const signature = JSON.stringify(["vocabulary", chapter, term, prompt, answer]);
-    const candidates = vocabularyAnswers.filter((_, candidateIndex) => candidateIndex !== index);
+    const legacyVocabularyAnswers = data.vocabulary.map(row =>
+      row[1] === "それほど～ない" ? "それほど" : String(row[1]).replace(/^～/, "")
+    );
+    const candidatePool = index < legacyVocabularyAnswers.length ? legacyVocabularyAnswers : vocabularyAnswers;
+    const candidates = candidatePool.filter((_, candidateIndex) => candidateIndex !== index);
     expected.push({
       category: "vocabulary", chapter, signature,
       sourceId: "vocabulary-" + chapter + "-" + (index + 1),
@@ -62,14 +69,15 @@ function buildExpectedSources(sources) {
     });
   });
 
-  data.grammar.forEach((row, rowIndex) => {
+  grammar.forEach((row, rowIndex) => {
     const [chapter, grammarName, meaning, form, examples] = row;
     const targets = gapTargets[grammarName] || [];
     const usable = examples.map((sentence, index) => ({ sentence, target: targets[index] || "" }))
       .filter(item => item.target && item.sentence.includes(item.target));
     usable.forEach((item, exampleIndex) => {
       const signature = JSON.stringify(["grammar", chapter, grammarName, item.sentence, item.target]);
-      const candidates = data.grammar
+      const candidateGrammar = rowIndex < 21 ? grammar.slice(0, 21) : grammar;
+      const candidates = candidateGrammar
         .filter(other => other !== row)
         .flatMap(other => gapTargets[other[1]] || []);
       const prompt = item.sentence.replace(item.target, "（　）");
@@ -85,7 +93,7 @@ function buildExpectedSources(sources) {
     });
   });
 
-  data.kanji.forEach((row, index) => {
+  kanji.forEach((row, index) => {
     const [chapter, word, reading, group] = row;
     const signature = JSON.stringify(["kanji", chapter, word, reading, group]);
     expected.push({
