@@ -76,7 +76,7 @@ function buildExpectedSources(sources) {
       expected.push({
         category: "grammar", chapter, signature,
         sourceId: "grammar-" + chapter + "-" + (rowIndex + 1) + "-example-" + (exampleIndex + 1),
-        sourceFile: "theme-betsu-data.js + theme-betsu.js",
+        sourceFile: chapter > 5 ? "theme-betsu-data.js + theme-betsu.js + theme-betsu-chapters-6-7.js" : "theme-betsu-data.js + theme-betsu.js",
         prompt, answer: item.target, candidates,
         grammarName, meaning, form, example: item.sentence,
         runtimeCategory: "grammar",
