@@ -4515,7 +4515,7 @@ test("character profile renders honorary titles, keeps avatar changes in Setting
     const caption = item.querySelector(".player-shortcut-hint").getBoundingClientRect();
     return {
       iconCenterDelta: Math.abs((icon.left + icon.right) / 2 - (button.left + button.right) / 2),
-      captionCenterDelta: Math.abs((caption.left + caption.right) / 2 - (item.getBoundingClientRect().left + item.getBoundingClientRect().right) / 2)
+      captionCenterDelta: Math.abs((caption.left + caption.right) / 2 - (button.left + button.right) / 2)
     };
   }));
   for (const item of shortcutAlignment) {
