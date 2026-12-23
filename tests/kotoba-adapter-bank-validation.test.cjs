@@ -203,13 +203,13 @@ test("the two non-choice banks retain their specialized exhaustive identity proo
   assert.equal(new Set(kanjiMappings.map(item => item.legacyKey)).size, 773);
   assert.equal(new Set(kanjiMappings.map(item => item.canonicalId)).size, 773);
 
-  assert.equal(themeReport.total, 240);
-  assert.deepEqual(themeReport.counts, { vocabulary: 109, grammar: 43, kanji: 88 });
-  assert.equal(new Set(themeReport.mappings.map(item => item.canonicalId)).size, 240);
+  assert.equal(themeReport.total, 381);
+  assert.deepEqual(themeReport.counts, { vocabulary: 179, grammar: 73, kanji: 129 });
+  assert.equal(new Set(themeReport.mappings.map(item => item.canonicalId)).size, 381);
 
   assert.ok(banks[4].every(record => record.kind === "flashcard"));
-  assert.equal(banks[5].filter(record => record.kind === "choice").length, 152);
-  assert.equal(banks[5].filter(record => record.kind === "text").length, 88);
+  assert.equal(banks[5].filter(record => record.kind === "choice").length, 252);
+  assert.equal(banks[5].filter(record => record.kind === "text").length, 129);
 });
 
 test("all six canonical banks total 2,600 unique questions and retain review statuses", () => {
@@ -217,7 +217,7 @@ test("all six canonical banks total 2,600 unique questions and retain review sta
   const records = banks.flat();
   assert.deepEqual(banks.map(bank => bank.length), [200, 240, 400, 606, 773, 381]);
   assert.equal(records.length, 2600);
-  assert.equal(new Set(records.map(record => record.id)).size, 2459);
+  assert.equal(new Set(records.map(record => record.id)).size, 2600);
   for (const record of records) {
     for (const translation of Object.values(record.translations || {})) {
       assert.notEqual(translation.status, "verified", record.id + " must not be promoted by a technical mapping test");
