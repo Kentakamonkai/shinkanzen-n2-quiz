@@ -5881,15 +5881,26 @@ html body #mobile-nav.mobile-nav.visible button.active{color:#a52d39!important}
 
 
 /* Profile page refinements: center shortcut art and captions, and lift the companion only on the character page. */
+#screen-dashboard .player-card-actions{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:start!important;
+  justify-content:stretch!important;
+  justify-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  gap:6px!important;
+}
 #screen-dashboard .player-card-actions .player-shortcut-item{
   display:grid!important;
   grid-template-rows:42px auto;
-  align-content:center;
+  align-content:start;
   justify-items:center!important;
   align-items:start;
   gap:5px;
-  width:100%;
+  width:100%!important;
   min-width:0;
+  justify-self:stretch!important;
   text-align:center!important;
 }
 #screen-dashboard .player-card-actions .player-shortcut-item>.profile-detail-btn{
