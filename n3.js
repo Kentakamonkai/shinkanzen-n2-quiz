@@ -190,7 +190,7 @@
       const id=card.dataset.n3Block,active=n3SelectedBlocks.has(id),number=Number(id)-1;
       card.classList.toggle("selected",active);card.setAttribute("aria-pressed",String(active));
       const mark=card.querySelector(".n3-card-check");if(mark)mark.textContent=active?"✓":"＋";
-      const count=data.questions.filter(q=>!q.reviewRequired&&(q.blocks||[q.block]).includes(id)).length;
+      const count=data.questions.filter(q=>!q.reviewRequired&&(q.blocks||[q.block]).includes(id)).length;\n      const points=data.blocks?.[id]?.points||[];\n      const panel=card.parentElement?.querySelector("[data-n3-points-panel]");\n      if(panel){panel.innerHTML="<ul>"+points.map(point=>"<li>"+String(point).replace(/[&<>\"\']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[char]))+"</li>").join("")+"</ul>";}
       const strong=card.querySelector("strong");if(strong)strong.textContent=blockLabel(id);
       const small=card.querySelector("small");if(small)small.textContent=active?count+" "+t.available:(id==="J"?t.doors[8]:t.doors[number]);
     });
@@ -204,7 +204,7 @@
     if(note){const pending=data.questions.filter(q=>q.reviewRequired).length;note.textContent=questionCountText(t.note)+(pending?" "+pending+t.pending:"");}
     const noteBadge=document.querySelector(".n3-world-note > span");if(noteBadge)noteBadge.setAttribute("aria-label",t.heldNote);
   }
-  function toggleBlock(id){if(n3SelectedBlocks.has(id))n3SelectedBlocks.delete(id);else n3SelectedBlocks.add(id);renderSelection();}
+  function toggleBlock(id){if(n3SelectedBlocks.has(id))n3SelectedBlocks.delete(id);else n3SelectedBlocks.add(id);renderSelection();}\n  $("n3-chapter-grid")?.addEventListener("click",event=>{const info=event.target.closest("[data-n3-points-toggle]");if(!info)return;event.stopPropagation();const wrapper=info.closest(".n3-chapter-preview-wrap"),panel=wrapper?.querySelector("[data-n3-points-panel]"),willOpen=panel?.hidden;document.querySelectorAll("[data-n3-points-panel]").forEach(item=>item.hidden=true);if(panel)panel.hidden=!willOpen;});\n  document.addEventListener("click",event=>{if(!event.target.closest(".n3-chapter-preview-wrap"))document.querySelectorAll("#n3-chapter-grid [data-n3-points-panel]").forEach(item=>item.hidden=true);});
   function saveSession(completed){
     if(!sessionId||!sessionStartedAt)return;
     let stats={};try{stats=JSON.parse(localStorage.getItem(STORE)||"{}");}catch(error){}
