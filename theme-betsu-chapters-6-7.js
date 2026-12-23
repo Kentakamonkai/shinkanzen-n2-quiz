@@ -322,8 +322,8 @@
   if (vocabularyTranslations.length !== vocabulary.length || grammarTranslations.length !== grammar.length) {
     throw new Error("Theme-betsu localization inventory mismatch for chapters 6–7");
   }
-  const vocabularyOffset = D.vocabulary.length;
-  const grammarOffset = D.grammar.length;
+  const vocabularyOffset = D.vocabulary.length - vocabulary.length;
+  const grammarOffset = D.grammar.length - grammar.length;
   function localizedEntry(values, source) {
     if (values.length !== localeOrder.length || values.some(value => typeof value !== "string" || !value.trim())) {
       throw new Error("Incomplete chapter 6–7 localized meaning: " + source);
