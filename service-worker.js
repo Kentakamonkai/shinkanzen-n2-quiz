@@ -1,8 +1,9 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v121";
+const CACHE_NAME = "akamonkai-study-pwa-v122";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./manifest.webmanifest?v=20261223-kimatsu-app-icon2",
   "./scripts/progress-chart-utils.js",
   "./avatar-new-gen-runtime.js",
   "./avatar-reactions.js",
@@ -104,6 +105,7 @@ const APP_SHELL = [
   "./push-notifications.js",
   "./assets/panda-chibi.svg",
   "./assets/Logo kimatsu.png",
+  "./assets/Logo kimatsu.png?v=20261223-kimatsu-app-icon2",
   "./assets/Logo étoile.png",
   "./brand-panda-refresh.css?v=20261221-app-logo-settings-i18n2",
   "./assets/icons/stats-chart.svg",
