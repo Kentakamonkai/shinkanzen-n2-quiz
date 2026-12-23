@@ -181,7 +181,6 @@
     const review=$("screen-n3-result")?.querySelector(".n3-result-panel h2");if(review)review.textContent=t.review;
     const retry=$("n3-result-retry");if(retry)retry.textContent=t.retry;
     const resultBack=$("n3-result-back");if(resultBack)resultBack.textContent=t.backWorld;
-    const worldBack=$("n3-world-back");if(worldBack)worldBack.textContent=t.back;
     renderSelection();
   }
   function renderSelection(){
