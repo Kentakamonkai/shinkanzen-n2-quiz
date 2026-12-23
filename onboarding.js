@@ -507,7 +507,6 @@ function achievementList(){
  ["timed5","Éclair","Terminer 5 Time Attack",countMode("timed")>=5,"⚡"],
  ["streak7","Série de 7 jours","Étudier 7 jours consécutifs",bestStreak>=7,"🌟"],
  ["streak14","Discipline de fer","Étudier 14 jours consécutifs",bestStreak>=14,"🛡️"],
- ["xp1500","Réserve d'énergie","Gagner 1 500 XP",xp>=1500,"🔋"],
  ["level7","Régulier","Atteindre le niveau 7",level>=7,"⭐"],
  ["level10","Niveau 10","Atteindre le niveau 10",level>=10,"👑"],
  ["level15","Niveau 15","Atteindre le niveau 15",level>=15,"💎"],
