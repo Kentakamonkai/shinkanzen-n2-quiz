@@ -41,9 +41,11 @@ function runtimeQuestionKey(category, question) {
 function buildExpectedSources(sources) {
   const { data, usageSentences, gapTargets } = sources;
   const expected = [];
-  const vocabulary = [...data.vocabulary, ...(sources.chapterVocabulary || [])];
-  const grammar = [...data.grammar, ...(sources.chapterGrammar || [])];
-  const kanji = [...data.kanji, ...(sources.chapterKanji || [])];
+  // theme-betsu-chapters-6-7.js appends its rows to THEME_BETSU_DATA
+  // while loadSources evaluates it. Do not append chapter arrays a second time.
+  const vocabulary = data.vocabulary;
+  const grammar = data.grammar;
+  const kanji = data.kanji;
   const vocabularyAnswers = vocabulary.map(row =>
     row[1] === "それほど～ない" ? "それほど" : String(row[1]).replace(/^～/, "")
   );
