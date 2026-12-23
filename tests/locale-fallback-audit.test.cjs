@@ -9,6 +9,8 @@ const { test } = require("node:test");
 const root = path.resolve(__dirname, "..");
 const appSource = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const onboardingSource = fs.readFileSync(path.join(root, "onboarding.js"), "utf8");
+const randomAllSource = fs.readFileSync(path.join(root, "random-all-quiz.js"), "utf8");
+const updateSource = fs.readFileSync(path.join(root, "update-manager.js"), "utf8");
 const locales = ["vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "fr", "en", "be"];
 
 function extractObject(source, marker) {
@@ -66,6 +68,9 @@ function extractFunction(source, name) {
 const ui = extractObject(appSource, "const UI=");
 const pageText = extractObject(onboardingSource, "const PAGE_TEXT=");
 const onboarding = extractObject(onboardingSource, "const D=");
+const randomAllCopy = extractObject(randomAllSource, "const copy =");
+const updateCopy = extractObject(updateSource, "const COPY=");
+const manualUpdateCopy = extractObject(updateSource, "const manualMessages =");
 
 test("main UI dictionary contains exactly the 11 supported locales", () => {
   assert.deepEqual(Object.keys(ui).sort(), [...locales].sort());
@@ -94,7 +99,7 @@ test("the main t() resolver returns the selected locale for every defined UI key
   }
 });
 
-for (const [name, dictionary] of [["onboarding", onboarding], ["page text", pageText]]) {
+for (const [name, dictionary] of [["onboarding", onboarding], ["page text", pageText], ["random-all quiz", randomAllCopy], ["update notification", updateCopy], ["manual update", manualUpdateCopy]]) {
   test(name + " dictionaries cover all 11 locales with identical, non-empty keys", () => {
     assert.deepEqual(Object.keys(dictionary).sort(), [...locales].sort());
     const expected = Object.keys(dictionary.fr).sort();
