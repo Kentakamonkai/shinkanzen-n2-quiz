@@ -8,8 +8,8 @@ const { BANKS, loadCanonicalBanks, validateCanonicalBanks } =
 test("permanent KOToba validation passes against all six committed canonical banks", () => {
   const report = validateCanonicalBanks(loadCanonicalBanks());
   assert.deepEqual(report.errors, []);
-  assert.equal(report.total, 2459);
-  assert.equal(report.uniqueIds, 2459);
+  assert.equal(report.total, 2600);
+  assert.equal(report.uniqueIds, 2600);
   assert.deepEqual(report.bankCounts, BANKS.map(bank => bank.count));
 });
 

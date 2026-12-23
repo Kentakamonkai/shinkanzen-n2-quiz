@@ -41,42 +41,52 @@ function runtimeQuestionKey(category, question) {
 function buildExpectedSources(sources) {
   const { data, usageSentences, gapTargets } = sources;
   const expected = [];
-  const vocabularyAnswers = data.vocabulary.map(row =>
+  // theme-betsu-chapters-6-7.js appends its rows to THEME_BETSU_DATA
+  // while loadSources evaluates it. Do not append chapter arrays a second time.
+  const vocabulary = data.vocabulary;
+  const grammar = data.grammar;
+  const kanji = data.kanji;
+  const vocabularyAnswers = vocabulary.map(row =>
     row[1] === "それほど～ない" ? "それほど" : String(row[1]).replace(/^～/, "")
   );
 
-  data.vocabulary.forEach((row, index) => {
+  vocabulary.forEach((row, index) => {
     const [chapter, term, reading, meaning] = row;
     const prompt = usageSentences[term];
     const answer = vocabularyAnswers[index];
     if (typeof prompt !== "string" || !prompt.trim()) throw new Error("Missing vocabulary usage sentence: " + term);
     const signature = JSON.stringify(["vocabulary", chapter, term, prompt, answer]);
-    const candidates = vocabularyAnswers.filter((_, candidateIndex) => candidateIndex !== index);
+    const legacyVocabularyAnswers = data.vocabulary.slice(0, 109).map(row =>
+      row[1] === "それほど～ない" ? "それほど" : String(row[1]).replace(/^～/, "")
+    );
+    const candidatePool = index < legacyVocabularyAnswers.length ? legacyVocabularyAnswers : vocabularyAnswers;
+    const candidates = candidatePool.filter((_, candidateIndex) => candidateIndex !== index);
     expected.push({
       category: "vocabulary", chapter, signature,
       sourceId: "vocabulary-" + chapter + "-" + (index + 1),
-      sourceFile: "theme-betsu-data.js + theme-betsu.js",
+      sourceFile: chapter > 5 ? "theme-betsu-data.js + theme-betsu.js + theme-betsu-chapters-6-7.js" : "theme-betsu-data.js + theme-betsu.js",
       prompt, answer, candidates, term, reading: reading || "",
       french: meaning, runtimeCategory: "vocab",
       runtimeQuestion: { chapter, prompt, answer, term, grammarName: "" }
     });
   });
 
-  data.grammar.forEach((row, rowIndex) => {
+  grammar.forEach((row, rowIndex) => {
     const [chapter, grammarName, meaning, form, examples] = row;
     const targets = gapTargets[grammarName] || [];
     const usable = examples.map((sentence, index) => ({ sentence, target: targets[index] || "" }))
       .filter(item => item.target && item.sentence.includes(item.target));
     usable.forEach((item, exampleIndex) => {
       const signature = JSON.stringify(["grammar", chapter, grammarName, item.sentence, item.target]);
-      const candidates = data.grammar
+      const candidateGrammar = rowIndex < 21 ? grammar.slice(0, 21) : grammar;
+      const candidates = candidateGrammar
         .filter(other => other !== row)
         .flatMap(other => gapTargets[other[1]] || []);
       const prompt = item.sentence.replace(item.target, "（　）");
       expected.push({
         category: "grammar", chapter, signature,
         sourceId: "grammar-" + chapter + "-" + (rowIndex + 1) + "-example-" + (exampleIndex + 1),
-        sourceFile: "theme-betsu-data.js + theme-betsu.js",
+        sourceFile: chapter > 5 ? "theme-betsu-data.js + theme-betsu.js + theme-betsu-chapters-6-7.js" : "theme-betsu-data.js + theme-betsu.js",
         prompt, answer: item.target, candidates,
         grammarName, meaning, form, example: item.sentence,
         runtimeCategory: "grammar",
@@ -85,13 +95,13 @@ function buildExpectedSources(sources) {
     });
   });
 
-  data.kanji.forEach((row, index) => {
+  kanji.forEach((row, index) => {
     const [chapter, word, reading, group] = row;
     const signature = JSON.stringify(["kanji", chapter, word, reading, group]);
     expected.push({
       category: "kanji", chapter, signature,
       sourceId: "kanji-" + chapter + "-" + (index + 1),
-      sourceFile: "theme-betsu-data.js",
+      sourceFile: chapter > 5 ? "theme-betsu-data.js + theme-betsu-chapters-6-7.js" : "theme-betsu-data.js",
       prompt: word, answer: reading, word, reading, group,
       runtimeCategory: "kanji",
       runtimeQuestion: { chapter, prompt: word, answer: reading, term: "", grammarName: "" }
@@ -109,7 +119,7 @@ function auditThemeBetsuIdentity(options = {}) {
   }
 
   const expected = buildExpectedSources(sources);
-  if (expected.length !== EXPECTED.total) throw new Error("Expected source inventory does not equal 240");
+  if (expected.length !== EXPECTED.total) throw new Error("Expected source inventory does not equal " + EXPECTED.total);
   const expectedBySignature = new Map();
   for (const item of expected) {
     if (expectedBySignature.has(item.signature)) throw new Error("Duplicate source identity: " + item.signature);
@@ -227,9 +237,9 @@ function auditThemeBetsuIdentity(options = {}) {
     .map(([key, entries]) => ({ key, entries }))
     .sort((a, b) => a.key.localeCompare(b.key));
 
-  if (counts.vocabulary !== 109 || counts.grammar !== 43 || counts.kanji !== 88 ||
-      frenchCount !== 152 || frenchGlossSources.size !== 130 || mappings.length !== 240) {
-    throw new Error("Theme-betsu identity inventory/translation coverage mismatch");
+  if (counts.vocabulary !== 179 || counts.grammar !== 73 || counts.kanji !== 129 ||
+      frenchCount !== 252 || frenchGlossSources.size !== 210 || mappings.length !== EXPECTED.total) {
+    throw new Error("Theme-betsu identity inventory/translation coverage mismatch: " + JSON.stringify({counts,frenchCount,frenchGlossSources:frenchGlossSources.size,mappings:mappings.length,expected:{...EXPECTED,frenchSourceGlosses:210}}));
   }
 
   return {

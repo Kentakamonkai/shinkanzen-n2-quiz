@@ -12,9 +12,9 @@ function fixture() {
 test("import provenance policy accepts all six canonical banks", () => {
   const report = validateImportProvenance(fixture());
   assert.deepEqual(report.errors, []);
-  assert.equal(report.totals.records, 2459);
-  assert.equal(report.totals.sourceFiles, 2459);
-  assert.equal(report.totals.sourceIds, 2459);
+  assert.equal(report.totals.records, 2600);
+  assert.equal(report.totals.sourceFiles, 2600);
+  assert.equal(report.totals.sourceIds, 2600);
 });
 
 test("import provenance policy rejects a source file not audited for its bank", () => {

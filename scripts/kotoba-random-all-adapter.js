@@ -5,7 +5,7 @@
 })(typeof window !== "undefined" ? window : globalThis, function () {
   "use strict";
 
-  const BANK_COUNTS = Object.freeze({ "文法N3": 400, "語彙": 606, "漢字": 773, "テーマ別": 240 });
+  const BANK_COUNTS = Object.freeze({ "文法N3": 400, "語彙": 606, "漢字": 773, "テーマ別": 381 });
 
   function answerText(record) {
     if (record && record.answer && typeof record.answer.text === "string") return record.answer.text;
@@ -19,7 +19,7 @@
   function createRandomAllAdapter(canonicalIndex, banks) {
     if (!(canonicalIndex instanceof Map)) throw new TypeError("A canonical ID index is required");
     if (!Array.isArray(banks) || banks.length !== 6) throw new TypeError("All six canonical banks are required");
-    const expected = [400, 606, 773, 240];
+    const expected = [400, 606, 773, 381];
     const selected = [banks[2], banks[3], banks[4], banks[5]];
     selected.forEach((bank, index) => {
       if (!Array.isArray(bank) || bank.length !== expected[index]) {

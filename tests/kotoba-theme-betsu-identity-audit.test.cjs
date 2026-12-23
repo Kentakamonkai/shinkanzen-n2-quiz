@@ -13,19 +13,19 @@ const ROOT = path.resolve(__dirname, "..");
 const canonicalPath = path.join(ROOT, "data", "kotoba-theme-betsu.v1.json");
 const readRecords = () => JSON.parse(fs.readFileSync(canonicalPath, "utf8"));
 
-test("theme-betsu identity audit proves a 240-to-240 signature bijection", () => {
+test("theme-betsu identity audit proves a 381-to-381 signature bijection", () => {
   const report = auditThemeBetsuIdentity();
-  assert.equal(report.total, 240);
-  assert.deepEqual(report.counts, { vocabulary: 109, grammar: 43, kanji: 88 });
-  assert.equal(new Set(report.mappings.map(item => item.signature)).size, 240);
-  assert.equal(new Set(report.mappings.map(item => item.canonicalId)).size, 240);
+  assert.equal(report.total, 381);
+  assert.deepEqual(report.counts, { vocabulary: 179, grammar: 73, kanji: 129 });
+  assert.equal(new Set(report.mappings.map(item => item.signature)).size, 381);
+  assert.equal(new Set(report.mappings.map(item => item.canonicalId)).size, 381);
 });
 
 test("identity matching is independent of canonical array order", () => {
   const records = readRecords().reverse();
   const report = auditThemeBetsuIdentity({ records });
-  assert.equal(report.total, 240);
-  assert.equal(report.runtimeKeyCollisions.length, 4);
+  assert.equal(report.total, 381);
+  assert.equal(report.runtimeKeyCollisions.length, 6);
 });
 
 test("vocabulary and grammar choices retain the correct answer and legacy distractor pools", () => {
@@ -43,21 +43,21 @@ test("vocabulary and grammar choices retain the correct answer and legacy distra
   }
 });
 
-test("all 130 French glosses remain needs_review and 88 kanji entries have no invented translations", () => {
+test("210 distinct French source glosses cover 252 localized questions; 129 kanji entries have no invented translations", () => {
   const report = auditThemeBetsuIdentity();
-  assert.equal(report.frenchNeedsReviewQuestions, 152);
-  assert.equal(report.frenchSourceGlosses, 130);
-  assert.equal(report.kanjiWithoutTranslations, 88);
+  assert.equal(report.frenchNeedsReviewQuestions, 252);
+  assert.equal(report.frenchSourceGlosses, 210);
+  assert.equal(report.kanjiWithoutTranslations, 129);
   const records = readRecords();
-  assert.equal(records.filter(record => record.translations?.fr?.status === "needs_review").length, 152);
+  assert.equal(records.filter(record => record.translations?.fr?.status === "needs_review").length, 252);
   assert.equal(records.filter(record => record.themeCategory === "kanji" &&
-    Object.keys(record.translations || {}).length === 0).length, 88);
+    Object.keys(record.translations || {}).length === 0).length, 129);
 });
 
-test("the historical session-key hash collapses four distinct A/B kanji records", () => {
+test("the legacy session-key hash exposes six distinct A/B kanji collisions", () => {
   const report = auditThemeBetsuIdentity();
   const collisions = report.runtimeKeyCollisions;
-  assert.equal(collisions.length, 4);
+  assert.equal(collisions.length, 6);
   const groups = collisions.map(collision => collision.entries.map(entry =>
     [entry.chapter, entry.prompt, entry.answer, entry.group].join("|")
   ).sort());
@@ -66,14 +66,16 @@ test("the historical session-key hash collapses four distinct A/B kanji records"
     "2|宣伝|せんでん|A <> 2|宣伝|せんでん|B",
     "2|景色|けしき|A <> 2|景色|けしき|B",
     "4|小判|こばん|A <> 4|小判|こばん|B",
-    "5|様子|ようす|A <> 5|様子|ようす|B"
+    "5|様子|ようす|A <> 5|様子|ようす|B",
+    "7|判断|はんだん|A <> 7|判断|はんだん|B",
+    "7|無視|むし|A <> 7|無視|むし|B"
   ].sort());
 });
 
 test("audit fails closed for missing, duplicate, or mutated canonical records", () => {
   const records = readRecords();
-  assert.throws(() => auditThemeBetsuIdentity({ records: records.slice(1) }), /exactly 240/);
-  assert.throws(() => auditThemeBetsuIdentity({ records: records.concat(records[0]) }), /exactly 240/);
+  assert.throws(() => auditThemeBetsuIdentity({ records: records.slice(1) }), /exactly 381/);
+  assert.throws(() => auditThemeBetsuIdentity({ records: records.concat(records[0]) }), /exactly 381/);
 
   const changedPrompt = readRecords();
   changedPrompt[0] = { ...changedPrompt[0], source: { ...changedPrompt[0].source, prompt: "MUTATED" } };

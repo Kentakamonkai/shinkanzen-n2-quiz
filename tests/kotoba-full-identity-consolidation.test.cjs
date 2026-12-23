@@ -22,16 +22,16 @@ const { auditThemeBetsuIdentity } = require("../scripts/kotoba-theme-betsu-ident
 const { validateQuestionCollection } = require("../scripts/kotoba-question-validator.cjs");
 
 test("KOToba-01 consolidated identity inventory covers all six canonical banks", () => {
-  const expected = { n2Base: 200, n2Extra: 240, n3: 400, vocabulary: 606, kanji: 773, themeBetsu: 240 };
+  const expected = { n2Base: 200, n2Extra: 240, n3: 400, vocabulary: 606, kanji: 773, themeBetsu: 381 };
   for (const [key, count] of Object.entries(expected)) {
     assert.equal(banks[key].length, count, key);
     assert.deepEqual(validateQuestionCollection(banks[key]), [], key + " schema validation");
   }
   const total = Object.values(banks).reduce((sum, bank) => sum + bank.length, 0);
-  assert.equal(total, 2459);
+  assert.equal(total, 2600);
   const index = indexCanonicalBanks(Object.values(banks));
-  assert.equal(index.size, 2459);
-  assert.equal(new Set([...index.keys()]).size, 2459);
+  assert.equal(index.size, 2600);
+  assert.equal(new Set([...index.keys()]).size, 2600);
 });
 
 test("all legacy ID and kanji content-hash identities resolve through the explicit bridge", () => {
@@ -64,12 +64,12 @@ test("N2 base keeps its separate explicit translationIndex mapping", () => {
   }
 });
 
-test("theme-betsu keeps its 240 exact content identities separate from legacy ID mappings", () => {
+test("theme-betsu keeps its 381 exact content identities separate from legacy ID mappings", () => {
   const report = auditThemeBetsuIdentity({ records: banks.themeBetsu });
-  assert.equal(report.total, 240);
-  assert.deepEqual(report.counts, { vocabulary: 109, grammar: 43, kanji: 88 });
-  assert.equal(report.mappings.length, 240);
-  assert.equal(report.runtimeKeyCollisions.length, 4);
-  assert.equal(report.frenchNeedsReviewQuestions, 152);
-  assert.equal(report.frenchSourceGlosses, 130);
+  assert.equal(report.total, 381);
+  assert.deepEqual(report.counts, { vocabulary: 179, grammar: 73, kanji: 129 });
+  assert.equal(report.mappings.length, 381);
+  assert.equal(report.runtimeKeyCollisions.length, 6);
+  assert.equal(report.frenchNeedsReviewQuestions, 252);
+  assert.equal(report.frenchSourceGlosses, 210);
 });

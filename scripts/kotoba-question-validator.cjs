@@ -33,7 +33,7 @@ function validateQuestionRecord(record) {
   if (record.module === "テーマ別") {
     if (!["vocabulary", "grammar", "kanji"].includes(record.themeCategory)) add("$.themeCategory", "theme-betsu records require a valid themeCategory");
     if (record.category !== record.themeCategory) add("$.category", "must match themeCategory for theme-betsu records");
-    if (!Number.isInteger(record.chapter) || record.chapter < 1 || record.chapter > 5) add("$.chapter", "theme-betsu records require chapter 1 through 5");
+    if (!Number.isInteger(record.chapter) || record.chapter < 1 || record.chapter > 7) add("$.chapter", "theme-betsu records require chapter 1 through 7");
     if (record.themeCategory === "vocabulary" && (typeof record.term !== "string" || !record.term.trim())) add("$.term", "theme-betsu vocabulary requires term");
     if (record.themeCategory === "grammar" && (typeof record.grammarName !== "string" || !record.grammarName.trim() || typeof record.form !== "string" || !record.form.trim())) add("$.grammarName", "theme-betsu grammar requires grammarName and form");
     if (record.themeCategory === "kanji" && (typeof record.word !== "string" || !record.word.trim() || typeof record.reading !== "string" || !record.reading.trim() || !["A", "B"].includes(record.group))) add("$.word", "theme-betsu kanji requires word, reading, and group A/B");
