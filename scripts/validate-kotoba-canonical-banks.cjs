@@ -11,7 +11,7 @@ const BANKS = Object.freeze([
   { file: "kotoba-n3.v1.json", count: 400, module: "文法N3", kinds: { choice: 400 } },
   { file: "kotoba-vocabulary.v1.json", count: 606, module: "語彙", kinds: { choice: 606 } },
   { file: "kotoba-kanji.v1.json", count: 773, module: "漢字", kinds: { flashcard: 773 } },
-  { file: "kotoba-theme-betsu.v1.json", count: 340, module: "テーマ別", kinds: { choice: 252, text: 88 } }
+  { file: "kotoba-theme-betsu.v1.json", count: 381, module: "テーマ別", kinds: { choice: 252, text: 129 } }
 ]);
 
 function validateCanonicalBanks(banks) {
@@ -77,8 +77,8 @@ function validateCanonicalBanks(banks) {
     }
   });
 
-  if (total !== 2559) errors.push("Expected 2559 total canonical records, found " + total);
-  if (globalIds.size !== 2559) errors.push("Expected 2559 globally unique question IDs, found " + globalIds.size);
+  if (total !== 2600) errors.push("Expected 2600 total canonical records, found " + total);
+  if (globalIds.size !== 2600) errors.push("Expected 2600 globally unique question IDs, found " + globalIds.size);
 
   const n2Base = banks[0];
   if (Array.isArray(n2Base)) {
