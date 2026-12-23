@@ -115,11 +115,16 @@ for (const [name, dictionary] of [["onboarding", onboarding], ["page text", page
   });
 }
 
-test("fallback audit documents all explicit French and English fallback sites in core resolvers", () => {
-  assert.match(appSource, /UI\[state\.lang\].*UI\.fr\[key\]/,
-    "Main UI currently falls back to French if a selected-locale key is missing");
-  assert.match(onboardingSource, /PAGE_TEXT\[state\.lang\].*PAGE_TEXT\.en\[key\]/,
-    "Page text currently falls back to English if a selected-locale key is missing");
-  assert.match(onboardingSource, /D\[state\.lang\].*D\.en\[key\]/,
-    "Onboarding copy currently falls back to English if a selected-locale key is missing");
+test("core resolvers do not contain silent cross-locale fallback paths", () => {
+  assert.match(appSource, /function t\(key\).*return key;/,
+    "Main UI must not silently fall back to French or English");
+  assert.match(onboardingSource, /function pageText\(key\).*return key;/,
+    "Page text must not silently fall back to English");
+  assert.match(onboardingSource, /function tr\(key\).*return key;/,
+    "Onboarding copy must not silently fall back to English");
+  assert.match(randomAllSource, /function tr\(\)\{return copy\[language\(\)\]\|\|\{\};\}/,
+    "Grand Mix must not silently fall back to English");
+  assert.match(updateSource, /const copy=\(\)=>COPY\[language\(\)\]\|\|\{\};/,
+    "Update notification must not silently fall back to French");
+  assert.doesNotMatch(updateSource, /manualMessages\[language\(\)\]\|\|manualMessages\.fr/);
 });
