@@ -722,7 +722,7 @@ test("secondary pages render and settings can change locale", async ({ page }) =
     return response.json();
   });
   expect(manifest.icons).toContainEqual(expect.objectContaining({
-    src: "./assets/Logo%20kimatsu.png",
+    src: "./assets/Logo%20kimatsu.png?v=20261223-kimatsu-app-icon2",
     sizes: "1024x1024",
     type: "image/png",
     purpose: "any"
