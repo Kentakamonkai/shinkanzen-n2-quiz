@@ -3598,7 +3598,8 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   await expect(bottomNav.locator('button[data-screen="sessions"]')).toHaveCount(0);
   await expect(bottomNav.locator('button[data-screen="tests"]')).toBeVisible();
   await expect(bottomNav.locator("#mobile-nav-progress-label")).toHaveText("Stats");
-  await expect(bottomNav.locator("#mobile-nav-mistakes-label")).toHaveText("Erreurs");
+  await expect(bottomNav.locator("button[data-screen=\"mistakes\"]")).toHaveCount(0);
+  await expect(bottomNav.locator("button")).toHaveCount(3);
 
   await expect(page.locator("#dashboard-profile-btn")).toHaveCount(0);
   await expect(page.locator("#dashboard-countdown-btn")).toHaveCount(0);
