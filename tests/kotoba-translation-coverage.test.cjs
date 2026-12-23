@@ -8,8 +8,8 @@ const { summarizeTranslationCoverage } = require("../scripts/report-kotoba-trans
 
 test("translation coverage report accounts for every question and locale slot", () => {
   const report = summarizeTranslationCoverage(loadCanonicalBanks());
-  assert.equal(report.totalQuestions, 2459);
-  assert.equal(report.totalLocaleSlots, 2459 * LOCALES.length);
+  assert.equal(report.totalQuestions, 2600);
+  assert.equal(report.totalLocaleSlots, 2600 * LOCALES.length);
   assert.equal(report.totalPresent + report.totalMissing, report.totalLocaleSlots);
   assert.equal(report.totalVerified + report.totalNeedsReview + report.totalDraft + report.totalRejected, report.totalPresent);
   assert.equal(report.banks.length, BANKS.length);
@@ -23,8 +23,8 @@ test("coverage report preserves known missing translation cases without inventin
   assert.equal(byFile["kotoba-vocabulary.v1.json"].locales.fr.needs_review, 606);
   assert.equal(byFile["kotoba-kanji.v1.json"].locales.es.present, 1);
   assert.equal(byFile["kotoba-kanji.v1.json"].locales.fr.missing, 773);
-  assert.equal(byFile["kotoba-theme-betsu.v1.json"].locales.fr.present, 152);
-  assert.equal(byFile["kotoba-theme-betsu.v1.json"].locales.fr.missing, 88);
+  assert.equal(byFile["kotoba-theme-betsu.v1.json"].locales.fr.present, 252);
+  assert.equal(byFile["kotoba-theme-betsu.v1.json"].locales.fr.missing, 129);
 });
 
 test("coverage report treats repeated text as a review signal, not a validation failure", () => {
