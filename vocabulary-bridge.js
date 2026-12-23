@@ -47,7 +47,7 @@
     set("vocabulary-kicker","語彙");
     set("vocabulary-heading",l.title);
     set("vocabulary-intro",u.intro);
-    set("vocabulary-back",l.back);
+    set("vocabulary-back","戻る");
     const grid=document.getElementById("vocabulary-categories"),host=document.getElementById("vocabulary-day-selector");
     if(!grid||!host)return;
     grid.innerHTML="";
