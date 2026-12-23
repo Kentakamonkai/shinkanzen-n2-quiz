@@ -27,3 +27,41 @@ header.topbar .brand-mark .brand-logo-image{width:58px;height:58px;object-fit:co
 #pwa-install-btn.home-nav-btn:active{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-width:44px!important;min-height:44px!important}
 #pwa-install-btn .pwa-install-art{display:block;width:38px;height:38px;object-fit:contain;background:transparent!important}
 #pwa-install-btn .pwa-install-label{display:none!important}
+
+
+/* Header logo: keep the mark balanced with the 52px navigation bar and text. */
+header.topbar .brand{
+  gap:9px;
+  min-width:0;
+}
+header.topbar .brand-mark{
+  width:44px!important;
+  height:44px!important;
+  flex:0 0 44px!important;
+  margin-left:-4px;
+  display:grid;
+  place-items:center;
+  overflow:visible;
+}
+header.topbar .brand-mark .brand-logo-image{
+  display:block;
+  width:44px!important;
+  height:44px!important;
+  max-width:44px!important;
+  object-fit:contain;
+  object-position:center;
+}
+@media(max-width:680px){
+  header.topbar .brand{gap:7px}
+  header.topbar .brand-mark{
+    width:40px!important;
+    height:40px!important;
+    flex-basis:40px!important;
+    margin-left:-2px;
+  }
+  header.topbar .brand-mark .brand-logo-image{
+    width:40px!important;
+    height:40px!important;
+    max-width:40px!important;
+  }
+}
