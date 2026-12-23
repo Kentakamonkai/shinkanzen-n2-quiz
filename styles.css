@@ -5795,3 +5795,15 @@ html body #mobile-nav.mobile-nav.visible button.active{color:#a52d39!important}
 .n2-chapter-preview-wrap{min-height:150px}
 .n3-chapter-preview-wrap{min-height:140px}
 @media(max-width:680px){.chapter-preview-trigger{top:7px;right:7px;width:22px;height:22px}.chapter-points-popover{top:32px;right:6px;width:min(210px,calc(100vw - 48px));max-height:170px}}
+
+
+/* Keep the grammar-point controls fully visible on every N3 grid column. */
+#n3-chapter-grid{overflow:visible}
+#n3-chapter-grid>.n3-chapter-preview-wrap{position:relative;z-index:0;min-width:0;overflow:visible}
+#n3-chapter-grid>.n3-chapter-preview-wrap:focus-within,
+#n3-chapter-grid>.n3-chapter-preview-wrap:hover{z-index:4}
+#n3-chapter-grid .chapter-preview-trigger{box-sizing:border-box;right:12px;top:12px;z-index:6;width:26px;height:26px;transform:none}
+#n3-chapter-grid .chapter-preview-trigger:focus-visible{outline-offset:2px}
+@media(max-width:680px){
+  #n3-chapter-grid .chapter-preview-trigger{right:10px;top:10px;width:25px;height:25px}
+}

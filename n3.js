@@ -160,9 +160,9 @@
   function translate(){
     const t=tr();
     const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
-    set("n3-world-title","Le jardin des connaissances");
+    set("n3-world-title","文法N3");
     const title=$("screen-n3-world")?.querySelector(".n3-world-hero h1");
-    if(title)title.textContent=({fr:"Le jardin des connaissances",en:"The Garden of Knowledge",vi:"Khu vườn tri thức","zh-CN":"知识花园","zh-TW":"知識花園",ko:"지식의 정원",es:"El jardín del conocimiento",it:"Il giardino della conoscenza",ne:"ज्ञानको बगैँचा",my:"အသိပညာဥယျာဉ်",be:"Сад ведаў"})[lang()];
+    if(title)title.textContent="文法N3";
     const lead=({fr:"Neuf portes, neuf chemins. Choisis les chapitres que tu souhaites explorer et laisse-toi guider par les phrases.",en:"Nine gates, nine paths. Choose the chapters you want to explore and let the sentences guide you.",vi:"Chín cánh cửa, chín con đường. Hãy chọn các bài học bạn muốn khám phá và để những câu văn dẫn lối.", "zh-CN":"九扇门，九条路。选择你想探索的课程，让句子带领你前进。","zh-TW":"九扇門，九條路。選擇你想探索的課程，讓句子帶領你前進。",ko:"아홉 개의 문, 아홉 갈래 길. 탐색할 단원을 선택하고 문장을 따라가 보세요.",es:"Nueve puertas, nueve caminos. Elige los capítulos que quieras explorar y deja que las frases te guíen.",it:"Nove porte, nove percorsi. Scegli i capitoli da esplorare e lasciati guidare dalle frasi.",ne:"नौ ढोका, नौ बाटा। आफूले अध्ययन गर्न चाहेका पाठ छान्नुहोस् र वाक्यहरूले मार्ग देखाउन दिनुहोस्।",my:"တံခါးကိုးပေါက်၊ လမ်းကိုးသွယ်။ လေ့လာလိုသည့်အခန်းများကို ရွေးချယ်ပြီး စာကြောင်းများ၏ လမ်းညွှန်မှုကို လိုက်ပါ။",be:"Дзевяць брам, дзевяць шляхоў. Выберы раздзелы для вывучэння і дазволь сказам весці цябе."})[lang()];
     const heroLead=$("screen-n3-world")?.querySelector(".n3-world-lead");if(heroLead)heroLead.textContent=lead;
     const stats=$("screen-n3-world")?.querySelectorAll(".n3-world-stats span");
