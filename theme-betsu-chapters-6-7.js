@@ -324,14 +324,19 @@
   }
   const vocabularyOffset = D.vocabulary.length - vocabulary.length;
   const grammarOffset = D.grammar.length - grammar.length;
-  function localizedEntry(values, source) {
+  function localizedEntry(values, source, frenchValue) {
     if (values.length !== localeOrder.length || values.some(value => typeof value !== "string" || !value.trim())) {
       throw new Error("Incomplete chapter 6–7 localized meaning: " + source);
     }
+    const translations = Object.fromEntries(localeOrder.map((locale, index) => [locale, values[index]]));
+    if (typeof frenchValue === "string" && frenchValue.trim()) translations.fr = frenchValue;
     return {
       status: "needs_review",
       sourceField: source,
-      translations: Object.fromEntries(localeOrder.map((locale, index) => [locale, values[index]]))
+      ...(typeof frenchValue === "string" && frenchValue.trim()
+        ? { frenchSourceField: "theme-betsu-chapters-6-7.js / French grammar gloss" }
+        : {}),
+      translations
     };
   }
   vocabularyTranslations.forEach((values, index) => {
@@ -344,7 +349,7 @@
     const grammarIndex = grammarOffset + index + 1;
     row[4].forEach((_, exampleIndex) => {
       const sourceId = "grammar-" + row[0] + "-" + grammarIndex + "-example-" + (exampleIndex + 1);
-      D.localizedMeanings[sourceId] = localizedEntry(values, "ja.grammarPattern + ja.examples");
+      D.localizedMeanings[sourceId] = localizedEntry(values, "ja.grammarPattern + ja.examples", row[2]);
     });
   });
 
