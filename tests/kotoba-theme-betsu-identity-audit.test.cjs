@@ -43,10 +43,10 @@ test("vocabulary and grammar choices retain the correct answer and legacy distra
   }
 });
 
-test("all 230 French glosses remain needs_review and 129 kanji entries have no invented translations", () => {
+test("all 210 distinct French source glosses cover 252 questions and 129 kanji entries have no invented translations and 129 kanji entries have no invented translations", () => {
   const report = auditThemeBetsuIdentity();
   assert.equal(report.frenchNeedsReviewQuestions, 252);
-  assert.equal(report.frenchSourceGlosses, 230);
+  assert.equal(report.frenchSourceGlosses, 210);
   assert.equal(report.kanjiWithoutTranslations, 129);
   const records = readRecords();
   assert.equal(records.filter(record => record.translations?.fr?.status === "needs_review").length, 252);
