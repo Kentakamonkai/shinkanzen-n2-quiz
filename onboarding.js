@@ -817,7 +817,7 @@ function renderProfile(){
  const titles=honoraryTitles(),unlockedTitles=titles.filter(x=>x.ok);
  if(!titles.some(x=>x.name===player.title&&x.ok)){player.title=unlockedTitles[0]?.name||"Débutant";savePlayer();}
  const selected=titles.find(x=>x.name===player.title&&x.ok)||unlockedTitles[0];
- if(selected){$("profile-title").textContent=selected.displayName||selected.name;const dashboardTitle=$("dashboard-honorary-title");if(dashboardTitle)dashboardTitle.textContent=selected.displayName||selected.name;}
+ if(selected){const profileTitle=$("profile-title");if(profileTitle)profileTitle.textContent=selected.displayName||selected.name;const dashboardTitle=$("dashboard-honorary-title");if(dashboardTitle)dashboardTitle.textContent=selected.displayName||selected.name;}
  const titleCount=$("title-count");if(titleCount)titleCount.textContent=unlockedTitles.length+" / "+titles.length+" "+tr("titlesUnlockedCount");
  const featured=$("featured-title-card");
  if(featured&&selected){featured.className="featured-title-card "+selected.style;featured.innerHTML='<span class="featured-title-ornament" aria-hidden="true">'+esc(selected.ornament)+'</span><div class="featured-title-copy"><small>'+esc(tr("equippedTitleLabel"))+'</small><strong>'+esc(selected.displayName||selected.name)+'</strong><span>'+esc(selected.displayDesc||selected.desc)+'</span></div><span class="featured-title-seal" aria-hidden="true">称号</span>';}
@@ -971,15 +971,7 @@ function openNewGenAvatarPicker(isMigration){
   dialog.showModal();return true;
  })();
 }
-function mountAvatarChangeControl(){
- const host=document.getElementById("profile-avatar");if(!host||document.getElementById("kimatsu-change-avatar"))return;
- const button=document.createElement("button");button.id="kimatsu-change-avatar";button.type="button";button.className="secondary-btn";button.textContent=avatarMigrationText().change;
- button.addEventListener("click",()=>openNewGenAvatarPicker(false));
- host.insertAdjacentElement("afterend",button);
-}
-mountAvatarChangeControl();
-const avatarProfileObserver=new MutationObserver(mountAvatarChangeControl);
-avatarProfileObserver.observe(document.body,{childList:true,subtree:true});
+// Avatar changes are available in Settings only; keep the character profile focused on rewards.
 if(player.setupComplete&&(!Number.isInteger(Number(player.avatarId))||Number(player.avatarId)<100||Number(player.avatarId)>157)){
  setTimeout(()=>openNewGenAvatarPicker(true),350);
 }else if(player.setupComplete&&player.avatarCatalogVersion!==AVATAR_NEW_GEN_VERSION){
