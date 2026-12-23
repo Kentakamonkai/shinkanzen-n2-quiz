@@ -50,7 +50,7 @@ test("the companion is non-interactive outside the dashboard, clickable on the d
 });
 
 test("the manager script and companion stylesheet are loaded and precached with a refreshed PWA cache", () => {
-  assert.match(html, /kimatsu-avatar-manager\.js\?v=20261221-avatar-companion-interaction1/);
+  assert.match(html, /kimatsu-avatar-manager\.js\?v=20261223-page-guidance1/);
   assert.match(html, /kimatsu-avatar-manager\.css\?v=20261221-avatar-companion-interaction1/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.js/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.css/);

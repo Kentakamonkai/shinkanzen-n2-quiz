@@ -115,8 +115,8 @@
     if (typeof message !== "string" || !message.trim()) return;
     const activeScreen = document.querySelector(".screen.active");
     if (!activeScreen || /quiz/i.test(activeScreen.id) || ["screen-result","screen-n3-result"].includes(activeScreen.id) || activeScreen.id === "screen-kanji-study" && document.querySelector("#kanji-quiz-view:not(.hidden)")) return;
-    const target = ensureHost();
-    if (target.hidden || !readAvatarId() || !runtimeReady) return;
+    if (!readAvatarId() || !runtimeReady || !host || !host.isConnected || host.hidden) return;
+    const target = host;
     if (!bubble || !bubble.isConnected) bubble = target.querySelector(".kimatsu-avatar-dialogue");
     window.clearTimeout(bubbleTimer);
     bubble.textContent = message;
