@@ -22,7 +22,7 @@ function loadThemeBetsuData() {
   return window.THEME_BETSU_DATA;
 }
 
-test("テーマ別 has localized feedback for every vocabulary and grammar question in all ten non-French locales", () => {
+test("テーマ別 has localized feedback for every vocabulary and grammar question in all eleven locales", () => {
   const data = loadThemeBetsuData();
   const keys = [];
 
@@ -50,6 +50,20 @@ test("テーマ別 has localized feedback for every vocabulary and grammar quest
       assert.ok(entry.translations[locale].trim(), "empty " + locale + " translation for " + key);
     }
   }
+
+  for (const [index, row] of data.vocabulary.entries()) {
+    assert.equal(typeof row[3], "string", "missing French vocabulary meaning at row " + (index + 1));
+    assert.ok(row[3].trim(), "empty French vocabulary meaning at row " + (index + 1));
+  }
+
+  data.grammar.forEach((row, index) => {
+    row[4].forEach((_, exampleIndex) => {
+      const key = "grammar-" + row[0] + "-" + (index + 1) + "-example-" + (exampleIndex + 1);
+      const french = data.localizedMeanings[key]?.translations?.fr;
+      assert.equal(typeof french, "string", "missing French grammar gloss for " + key);
+      assert.ok(french.trim(), "empty French grammar gloss for " + key);
+    });
+  });
 });
 
 test("chapter 6–7 translations record Japanese source fields rather than French-derived provenance", () => {
