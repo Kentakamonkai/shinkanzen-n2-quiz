@@ -75,3 +75,20 @@ test("chapter 6–7 translations record Japanese source fields rather than Frenc
   assert.equal(newEntries.length, 100);
   assert.ok(newEntries.every(([, entry]) => entry.status === "needs_review"));
 });
+
+test("canonical テーマ別 bank preserves all eleven locales across chapters 1–7", () => {
+  const canonical = JSON.parse(fs.readFileSync(path.join(ROOT, "data/kotoba-theme-betsu.v1.json"), "utf8"));
+  assert.equal(canonical.length, 340);
+  assert.equal(canonical.filter(row => row.category === "vocabulary").length, 179);
+  assert.equal(canonical.filter(row => row.category === "grammar").length, 73);
+  assert.equal(canonical.filter(row => row.category === "kanji").length, 88);
+  const locales = ["fr", ...LOCALES];
+  for (const row of canonical.filter(item => item.category !== "kanji")) {
+    for (const locale of locales) {
+      const translation = row.translations?.[locale];
+      assert.equal(typeof translation?.definition, "string", "missing " + locale + " canonical definition for " + row.provenance.sourceId);
+      assert.ok(translation.definition.trim(), "empty " + locale + " canonical definition for " + row.provenance.sourceId);
+      assert.equal(translation.status, "needs_review", "imported translation must not be auto-verified: " + row.provenance.sourceId);
+    }
+  }
+});
