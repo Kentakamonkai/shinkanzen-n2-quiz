@@ -5,9 +5,9 @@
 })(typeof window !== "undefined" ? window : globalThis, function () {
   "use strict";
 
-  const EXPECTED_COUNT = 240;
-  const EXPECTED_BY_CATEGORY = Object.freeze({ vocabulary: 109, grammar: 43, kanji: 88 });
-  const SOURCE_FILES = new Set(["theme-betsu-data.js", "theme-betsu-data.js + theme-betsu.js"]);
+  const EXPECTED_COUNT = 381;
+  const EXPECTED_BY_CATEGORY = Object.freeze({ vocabulary: 179, grammar: 73, kanji: 129 });
+  const SOURCE_FILES = new Set(["theme-betsu-data.js", "theme-betsu-data.js + theme-betsu.js", "theme-betsu-chapters-6-7.js", "theme-betsu-data.js + theme-betsu.js + theme-betsu-chapters-6-7.js", "theme-betsu-data.js + theme-betsu-chapters-6-7.js"]);
 
   function answerText(record) {
     if (record.answer && typeof record.answer.text === "string") return record.answer.text;
@@ -20,14 +20,14 @@
 
   function createThemeBetsuAdapter(canonicalIndex, bank) {
     if (!(canonicalIndex instanceof Map)) throw new TypeError("A canonical ID index is required");
-    if (!Array.isArray(bank) || bank.length !== EXPECTED_COUNT) throw new Error("Expected exactly 240 canonical テーマ別 questions");
+    if (!Array.isArray(bank) || bank.length !== EXPECTED_COUNT) throw new Error("Expected exactly 381 canonical テーマ別 questions");
 
     const bySourceId = new Map();
     const categoryCounts = { vocabulary: 0, grammar: 0, kanji: 0 };
     for (const record of bank) {
       if (!record || record.schemaVersion !== 1 || record.module !== "テーマ別" ||
           !Object.prototype.hasOwnProperty.call(EXPECTED_BY_CATEGORY, record.category) ||
-          !Number.isInteger(record.chapter) || record.chapter < 1 || record.chapter > 5 ||
+          !Number.isInteger(record.chapter) || record.chapter < 1 || record.chapter > 7 ||
           typeof record.id !== "string" || !record.provenance ||
           typeof record.provenance.sourceId !== "string" || !record.provenance.sourceId.trim() ||
           !SOURCE_FILES.has(record.provenance.sourceFile) ||
