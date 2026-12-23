@@ -37,7 +37,9 @@ test("every mapped screen has a distinct contextual key and all 11 locale transl
   assert.deepEqual(Array.from(api.locales), locales);
   const screenIds = Object.keys(api.screens);
   assert.ok(screenIds.length >= 25, "expected broad coverage of the site's actual screens");
+  const siteHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
   for (const [screenId,key] of Object.entries(api.screens)) {
+    assert.ok(siteHtml.includes('id="' + screenId + '"'), screenId + " must exist in index.html");
     assert.ok(api.source[key], screenId + " needs a Japanese source phrase");
     for (const locale of locales) {
       assert.equal(typeof api.translations[locale]?.[key], "string", locale + " missing " + screenId);
@@ -54,6 +56,7 @@ test("unsupported locales do not silently fall back to French", () => {
 
 test("quiz screens are excluded and instructions use the existing companion bubble API", () => {
   assert.match(guidance, /\/quiz\/i\.test\(id\)/);
+  assert.match(manager, /sessionCompleted \|\| !activeScreen/);
   assert.match(manager, /showInstruction/);
   assert.match(manager, /hideInstruction/);
   assert.match(manager, /bubble\.dataset\.kind = "page-instruction"/);

@@ -114,7 +114,7 @@
   function showInstruction(message) {
     if (typeof message !== "string" || !message.trim()) return;
     const activeScreen = document.querySelector(".screen.active");
-    if (!activeScreen || /quiz/i.test(activeScreen.id) || activeScreen.id === "screen-kanji-study" && document.querySelector("#kanji-quiz-view:not(.hidden)")) return;
+    if (sessionCompleted || !activeScreen || /quiz/i.test(activeScreen.id) || activeScreen.id === "screen-kanji-study" && document.querySelector("#kanji-quiz-view:not(.hidden)")) return;
     const target = ensureHost();
     if (target.hidden || !readAvatarId() || !runtimeReady) return;
     if (!bubble || !bubble.isConnected) bubble = target.querySelector(".kimatsu-avatar-dialogue");
