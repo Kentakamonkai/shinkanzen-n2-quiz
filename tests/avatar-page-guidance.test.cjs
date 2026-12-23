@@ -50,6 +50,7 @@ test("every mapped screen has a distinct contextual key and all 11 locale transl
 
 test("unsupported locales do not silently fall back to French", () => {
   const api = loadGuidance();
+  assert.equal(api.messageFor("screen-dashboard","fr"), "Tu préfères réviser les cours ou tester des examens personnalisés ?");
   assert.equal(api.messageFor("screen-dashboard","ja"), "");
   assert.equal(api.messageFor("screen-dashboard","unknown"), "");
 });
@@ -62,6 +63,6 @@ test("quiz screens are excluded and instructions use the existing companion bubb
   assert.match(manager, /hideInstruction/);
   assert.match(manager, /bubble\.dataset\.kind = "page-instruction"/);
   assert.match(html, /avatar-page-guidance\.js\?v=20261223-page-guidance1/);
-  assert.match(worker, /akamonkai-study-pwa-v125/);
+  assert.match(worker, /akamonkai-study-pwa-v126/);
   assert.match(worker, /avatar-page-guidance\.js\?v=20261223-page-guidance1/);
 });
