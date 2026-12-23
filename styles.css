@@ -5807,3 +5807,68 @@ html body #mobile-nav.mobile-nav.visible button.active{color:#a52d39!important}
 @media(max-width:680px){
   #n3-chapter-grid .chapter-preview-trigger{right:10px;top:10px;width:25px;height:25px}
 }
+
+
+/* Main bottom navigation: polished white Carrara marble and balanced three-item layout. */
+#mobile-nav.mobile-nav.visible{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:0!important;
+  padding:7px clamp(10px,3vw,24px) calc(7px + env(safe-area-inset-bottom,0px))!important;
+  background-color:#fff!important;
+  background-image:
+    radial-gradient(ellipse at 12% 18%,rgba(255,255,255,.98) 0 8%,transparent 42%),
+    radial-gradient(ellipse at 82% 76%,rgba(220,222,222,.42),transparent 38%),
+    linear-gradient(154deg,transparent 0 22%,rgba(145,151,154,.23) 22.15%,rgba(255,255,255,.82) 22.55%,transparent 23.1% 57%,rgba(155,160,162,.18) 57.2%,rgba(255,255,255,.9) 57.55%,transparent 58.1%),
+    linear-gradient(28deg,transparent 0 39%,rgba(170,174,175,.16) 39.15%,rgba(255,255,255,.92) 39.5%,transparent 40% 81%,rgba(155,160,162,.13) 81.2%,transparent 81.8%),
+    linear-gradient(135deg,#fff 0%,#f4f4f2 42%,#fff 68%,#eeeeec 100%)!important;
+  background-size:cover!important;
+  border-top:1px solid rgba(155,158,159,.38)!important;
+  box-shadow:0 -7px 25px rgba(40,44,46,.12),inset 0 1px 0 rgba(255,255,255,.98)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#mobile-nav.mobile-nav.visible::before{
+  opacity:.8!important;
+  background:
+    repeating-linear-gradient(161deg,transparent 0 35px,rgba(126,132,135,.10) 35.5px,rgba(255,255,255,.78) 36.5px,transparent 38px 92px),
+    repeating-linear-gradient(18deg,transparent 0 118px,rgba(145,150,152,.07) 119px,transparent 121px 190px)!important;
+}
+#mobile-nav.mobile-nav.visible button{
+  min-width:0!important;
+  width:100%!important;
+  min-height:59px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  padding:3px 5px!important;
+  text-align:center!important;
+}
+#mobile-nav.mobile-nav.visible button small{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  line-height:1.15!important;
+  font-size:clamp(10px,2.5vw,12px)!important;
+}
+#mobile-nav.mobile-nav.visible button[data-screen="tests"]{transform:none!important}
+#mobile-nav.mobile-nav.visible .mobile-nav-icon--exam{
+  width:43px!important;
+  height:43px!important;
+  max-width:43px!important;
+  max-height:43px!important;
+  object-fit:contain!important;
+  margin:0!important;
+}
+#mobile-nav.mobile-nav.visible button[data-screen="tests"] small{
+  font-weight:800!important;
+  font-size:clamp(11px,2.7vw,13px)!important;
+}
+@media(min-width:760px){
+  #mobile-nav.mobile-nav.visible{max-width:680px;margin-inline:auto}
+}
