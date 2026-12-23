@@ -32,7 +32,7 @@ test("mobile navigation exposes the existing localized Exams screen", () => {
   assert.deepEqual([...nav.matchAll(/data-screen="([^"]+)"/g)].map(match => match[1]), ["progress", "tests", "profile"]);
   assert.doesNotMatch(nav, /data-screen="dashboard"|data-screen="sessions"/);
   assert.match(nav, /<small id="mobile-nav-progress-label">Stats<\/small>/);
-  assert.match(nav, /<small id="mobile-nav-mistakes-label" data-mistake-nav>Erreurs<\/small>/);
+  assert.doesNotMatch(nav, /data-screen="mistakes"|mobile-nav-mistakes-label/);
   assert.match(onboarding, /const navLabels=\{progress:d\.nav\?\.\[2\],mistakes:d\.nav\?\.\[3\],profile:d\.nav\?\.\[4\]\}/);
   assert.match(onboarding, /button\.dataset\.screen==="tests"\?testsLabel:navLabels\[button\.dataset\.screen\]/);
   assert.doesNotMatch(onboarding, /querySelectorAll\("#mobile-nav button small"\)/);
