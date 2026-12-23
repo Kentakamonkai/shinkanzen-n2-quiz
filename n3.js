@@ -206,7 +206,9 @@
     if(note){const pending=data.questions.filter(q=>q.reviewRequired).length;note.textContent=questionCountText(t.note)+(pending?" "+pending+t.pending:"");}
     const noteBadge=document.querySelector(".n3-world-note > span");if(noteBadge)noteBadge.setAttribute("aria-label",t.heldNote);
   }
-  function toggleBlock(id){if(n3SelectedBlocks.has(id))n3SelectedBlocks.delete(id);else n3SelectedBlocks.add(id);renderSelection();}\n  $("n3-chapter-grid")?.addEventListener("click",event=>{const info=event.target.closest("[data-n3-points-toggle]");if(!info)return;event.stopPropagation();const wrapper=info.closest(".n3-chapter-preview-wrap"),panel=wrapper?.querySelector("[data-n3-points-panel]"),willOpen=panel?.hidden;document.querySelectorAll("[data-n3-points-panel]").forEach(item=>item.hidden=true);if(panel)panel.hidden=!willOpen;});\n  document.addEventListener("click",event=>{if(!event.target.closest(".n3-chapter-preview-wrap"))document.querySelectorAll("#n3-chapter-grid [data-n3-points-panel]").forEach(item=>item.hidden=true);});
+  function toggleBlock(id){if(n3SelectedBlocks.has(id))n3SelectedBlocks.delete(id);else n3SelectedBlocks.add(id);renderSelection();}
+  $("n3-chapter-grid")?.addEventListener("click",event=>{const info=event.target.closest("[data-n3-points-toggle]");if(!info)return;event.stopPropagation();const wrapper=info.closest(".n3-chapter-preview-wrap"),panel=wrapper?.querySelector("[data-n3-points-panel]"),willOpen=panel?.hidden;document.querySelectorAll("[data-n3-points-panel]").forEach(item=>item.hidden=true);if(panel)panel.hidden=!willOpen;});
+  document.addEventListener("click",event=>{if(!event.target.closest(".n3-chapter-preview-wrap"))document.querySelectorAll("#n3-chapter-grid [data-n3-points-panel]").forEach(item=>item.hidden=true);});
   function saveSession(completed){
     if(!sessionId||!sessionStartedAt)return;
     let stats={};try{stats=JSON.parse(localStorage.getItem(STORE)||"{}");}catch(error){}
