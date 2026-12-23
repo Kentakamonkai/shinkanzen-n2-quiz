@@ -18,7 +18,7 @@
   };
   let baseline=null,pending=false,checking=false,icon=null,dialog=null;
   const language=()=>{let value="";try{value=localStorage.getItem("shinkanzenN2Language")||"";}catch(e){}const doc=document.documentElement.lang||"";const lang=value||doc||"fr";return LANGS.includes(lang)?lang:"fr";};
-  const copy=()=>COPY[language()]||COPY.fr;
+  const copy=()=>COPY[language()]||{};
   async function readVersion(){
     const url=new URL(VERSION_URL.href);url.searchParams.set("_update_probe",String(Date.now()));
     const response=await fetch(url.href,{cache:"no-store",credentials:"same-origin",headers:{"Cache-Control":"no-cache"}});
@@ -83,7 +83,7 @@
 
   function updateButtonLabel(){
     const button=document.getElementById("settings-update-btn");
-    const copy=manualMessages[language()]||manualMessages.fr;
+    const copy=manualMessages[language()]||{};
     const title=document.getElementById("settings-update-title");
     const description=document.getElementById("settings-update-description");
     if(title)title.textContent=copy.title;
@@ -93,7 +93,7 @@
   async function manualUpdate(){
     const status=document.getElementById("settings-update-status");
     const button=document.getElementById("settings-update-btn");
-    const text=manualMessages[language()]||manualMessages.fr;
+    const text=manualMessages[language()]||{};
     if(status)status.textContent=text.checking;
     if(button)button.disabled=true;
     try{
