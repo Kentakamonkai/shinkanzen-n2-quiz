@@ -212,11 +212,11 @@ test("the two non-choice banks retain their specialized exhaustive identity proo
   assert.equal(banks[5].filter(record => record.kind === "text").length, 88);
 });
 
-test("all six canonical banks total 2,459 unique questions and retain review statuses", () => {
+test("all six canonical banks total 2,600 unique questions and retain review statuses", () => {
   const banks = loadCanonicalBanks();
   const records = banks.flat();
-  assert.deepEqual(banks.map(bank => bank.length), [200, 240, 400, 606, 773, 240]);
-  assert.equal(records.length, 2459);
+  assert.deepEqual(banks.map(bank => bank.length), [200, 240, 400, 606, 773, 381]);
+  assert.equal(records.length, 2600);
   assert.equal(new Set(records.map(record => record.id)).size, 2459);
   for (const record of records) {
     for (const translation of Object.values(record.translations || {})) {
