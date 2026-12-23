@@ -106,6 +106,7 @@
     if (!bubble || !bubble.isConnected) bubble = target.querySelector(".kimatsu-avatar-dialogue");
     bubble.textContent = message;
     bubble.hidden = false;
+    delete bubble.dataset.kind;
     window.clearTimeout(bubbleTimer);
     bubbleTimer = window.setTimeout(() => { if (bubble) bubble.hidden = true; }, nextExpression === "cheering" ? 9000 : 4800);
   }
