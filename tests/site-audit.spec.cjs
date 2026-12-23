@@ -4503,3 +4503,43 @@ test("N2 and N3 grammar-point preview controls open correctly and stay inside th
   await n3Trigger.click();
   await expect(n3Wrapper.locator("[data-n3-points-panel]")).toBeVisible();
 });
+
+
+test("character profile renders honorary titles, keeps avatar changes in Settings, and centers dashboard shortcuts", async ({ page }) => {
+  await prepare(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => page.locator("#screen-dashboard .player-shortcut-item").count()).toBe(3);
+  const shortcutAlignment = await page.locator("#screen-dashboard .player-shortcut-item").evaluateAll(items => items.map(item => {
+    const button = item.querySelector(".profile-detail-btn").getBoundingClientRect();
+    const icon = item.querySelector(".player-shortcut-icon").getBoundingClientRect();
+    const caption = item.querySelector(".player-shortcut-hint").getBoundingClientRect();
+    return {
+      iconCenterDelta: Math.abs((icon.left + icon.right) / 2 - (button.left + button.right) / 2),
+      captionCenterDelta: Math.abs((caption.left + caption.right) / 2 - (item.getBoundingClientRect().left + item.getBoundingClientRect().right) / 2)
+    };
+  }));
+  for (const item of shortcutAlignment) {
+    expect(item.iconCenterDelta).toBeLessThan(1);
+    expect(item.captionCenterDelta).toBeLessThan(1);
+  }
+
+  await page.locator("#dashboard-avatar").click();
+  await expect(page.locator("#screen-profile")).toHaveClass(/active/);
+  await expect(page.locator("#kimatsu-change-avatar")).toHaveCount(0);
+  const titlePanel = page.locator("#screen-profile .title-honors-panel");
+  await titlePanel.locator("summary").click();
+  await expect(titlePanel).toHaveAttribute("open", "");
+  await expect(page.locator("#title-count")).not.toBeEmpty();
+  const allTitles = page.locator("#title-gallery .title-chip");
+  await expect(allTitles).not.toHaveCount(0);
+  const total = await allTitles.count();
+  const toggle = page.locator("#title-locked-toggle");
+  await expect(toggle).toBeVisible();
+  await toggle.click();
+  await expect.poll(() => allTitles.count()).toBeLessThan(total);
+
+  const companion = page.locator(".kimatsu-avatar-companion");
+  await expect(companion).toBeVisible();
+  const companionBottom = await companion.evaluate(node => parseFloat(getComputedStyle(node).bottom));
+  expect(companionBottom).toBeGreaterThan(100);
+});
