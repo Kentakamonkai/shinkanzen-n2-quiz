@@ -1520,6 +1520,7 @@ test("primary back buttons return to their parent screen from every core study s
   await page.locator("#dashboard-kanji").click();
   await expect(page.locator("#screen-kanji-study")).toHaveClass(/active/);
   await expect(page.locator("#kanji-tests-back")).toBeVisible();
+  await expect(page.locator("#kanji-tests-back")).toHaveText("戻る");
   await page.locator("#kanji-tests-back").click();
   await expect(page.locator("#screen-tests")).toHaveClass(/active/);
 
