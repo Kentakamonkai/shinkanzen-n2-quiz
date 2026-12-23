@@ -11,7 +11,7 @@ const BANKS = Object.freeze([
   { file: "kotoba-n3.v1.json", count: 400, module: "文法N3", kinds: { choice: 400 } },
   { file: "kotoba-vocabulary.v1.json", count: 606, module: "語彙", kinds: { choice: 606 } },
   { file: "kotoba-kanji.v1.json", count: 773, module: "漢字", kinds: { flashcard: 773 } },
-  { file: "kotoba-theme-betsu.v1.json", count: 240, module: "テーマ別", kinds: { choice: 152, text: 88 } }
+  { file: "kotoba-theme-betsu.v1.json", count: 340, module: "テーマ別", kinds: { choice: 252, text: 88 } }
 ]);
 
 function validateCanonicalBanks(banks) {
