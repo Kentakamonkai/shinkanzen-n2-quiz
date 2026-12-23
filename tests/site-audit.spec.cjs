@@ -4473,3 +4473,32 @@ test("all 348 New Gen expressions render individually without neighboring sprite
     expect(result.visiblePixels, result.key + "/" + result.expression).toBeGreaterThan(100);
   }
 });
+
+
+test("N2 and N3 grammar-point preview controls open correctly and stay inside the chapter cards", async ({ page }) => {
+  await prepare(page);
+  await openTests(page);
+
+  await page.locator("#dashboard-start").click();
+  const n2Trigger = page.locator('#n2-chapter-grid [data-n2-points-toggle="1"]');
+  await expect(n2Trigger).toBeVisible();
+  await n2Trigger.click();
+  await expect(page.locator('#n2-chapter-grid [data-n2-points-panel="1"]')).toBeVisible();
+
+  await page.locator("#n2-world-back").click();
+  await page.locator("#dashboard-n3-open").click();
+  await expect(page.locator("#screen-n3-world .n3-world-hero h1")).toHaveText("文法N3");
+  const n3Wrapper = page.locator("#n3-chapter-grid .n3-chapter-preview-wrap").first();
+  const n3Trigger = n3Wrapper.locator("[data-n3-points-toggle]");
+  await expect(n3Trigger).toBeVisible();
+  const bounds = await n3Wrapper.evaluate(wrapper => {
+    const button = wrapper.querySelector("[data-n3-points-toggle]");
+    const card = wrapper.querySelector(".n3-chapter-card");
+    const b = button.getBoundingClientRect(), c = card.getBoundingClientRect();
+    return { buttonLeft:b.left, buttonRight:b.right, cardLeft:c.left, cardRight:c.right };
+  });
+  expect(bounds.buttonLeft).toBeGreaterThanOrEqual(bounds.cardLeft);
+  expect(bounds.buttonRight).toBeLessThanOrEqual(bounds.cardRight);
+  await n3Trigger.click();
+  await expect(n3Wrapper.locator("[data-n3-points-panel]")).toBeVisible();
+});
