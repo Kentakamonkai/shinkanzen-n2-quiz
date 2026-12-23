@@ -55,7 +55,7 @@ function buildExpectedSources(sources) {
     expected.push({
       category: "vocabulary", chapter, signature,
       sourceId: "vocabulary-" + chapter + "-" + (index + 1),
-      sourceFile: "theme-betsu-data.js + theme-betsu.js",
+      sourceFile: chapter > 5 ? "theme-betsu-data.js + theme-betsu.js + theme-betsu-chapters-6-7.js" : "theme-betsu-data.js + theme-betsu.js",
       prompt, answer, candidates, term, reading: reading || "",
       french: meaning, runtimeCategory: "vocab",
       runtimeQuestion: { chapter, prompt, answer, term, grammarName: "" }
@@ -91,7 +91,7 @@ function buildExpectedSources(sources) {
     expected.push({
       category: "kanji", chapter, signature,
       sourceId: "kanji-" + chapter + "-" + (index + 1),
-      sourceFile: "theme-betsu-data.js",
+      sourceFile: chapter > 5 ? "theme-betsu-data.js + theme-betsu-chapters-6-7.js" : "theme-betsu-data.js",
       prompt: word, answer: reading, word, reading, group,
       runtimeCategory: "kanji",
       runtimeQuestion: { chapter, prompt: word, answer: reading, term: "", grammarName: "" }
@@ -109,7 +109,7 @@ function auditThemeBetsuIdentity(options = {}) {
   }
 
   const expected = buildExpectedSources(sources);
-  if (expected.length !== EXPECTED.total) throw new Error("Expected source inventory does not equal 240");
+  if (expected.length !== EXPECTED.total) throw new Error("Expected source inventory does not equal " + EXPECTED.total);
   const expectedBySignature = new Map();
   for (const item of expected) {
     if (expectedBySignature.has(item.signature)) throw new Error("Duplicate source identity: " + item.signature);
@@ -227,8 +227,8 @@ function auditThemeBetsuIdentity(options = {}) {
     .map(([key, entries]) => ({ key, entries }))
     .sort((a, b) => a.key.localeCompare(b.key));
 
-  if (counts.vocabulary !== 109 || counts.grammar !== 43 || counts.kanji !== 88 ||
-      frenchCount !== 152 || frenchGlossSources.size !== 130 || mappings.length !== 240) {
+  if (counts.vocabulary !== 179 || counts.grammar !== 73 || counts.kanji !== 129 ||
+      frenchCount !== 252 || frenchGlossSources.size !== 230 || mappings.length !== EXPECTED.total) {
     throw new Error("Theme-betsu identity inventory/translation coverage mismatch");
   }
 
