@@ -367,5 +367,5 @@
     });
   });
 
-  root.THEME_BETSU_CHAPTERS_6_7 = Object.freeze({usageSentences, gapTargets, grammarMeanings});
+  root.THEME_BETSU_CHAPTERS_6_7 = Object.freeze({usageSentences, gapTargets, grammarMeanings, vocabulary, grammar});
 })(typeof window !== "undefined" ? window : globalThis);
