@@ -243,10 +243,13 @@ test("N3 session selector sits beside Start and answer feedback omits contextual
   await openTests(page);
 
   await page.locator("#dashboard-n3-open").click();
+  const selector = page.locator(".n3-session-panel");
   const footer = page.locator(".n3-selection-footer");
-  await expect(footer.locator(".n3-session-size")).toBeVisible();
+  await expect(selector).toBeVisible();
+  await expect(selector.locator(".n2-size-options")).toBeVisible();
+  await expect(selector.locator("[data-n3-size]")).toHaveCount(4);
   await expect(footer.locator("#n3-start-test")).toBeVisible();
-  await expect(page.locator(".n3-session-size")).toHaveCount(1);
+  await expect(page.locator(".n3-session-panel")).toHaveCount(1);
   await expect(page.locator(".n3-quiz-footnote")).toHaveCount(0);
 
   for (const block of await page.locator("[data-n3-block]").all()) await block.click();
