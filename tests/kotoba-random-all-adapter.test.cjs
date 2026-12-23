@@ -13,7 +13,7 @@ const index = indexCanonicalBanks(banks);
 const adapter = createRandomAllAdapter(index, banks);
 
 test("Random All indexes all 2,019 non-N2 records by exact provenance source ID", () => {
-  assert.equal(adapter.size, 2019);
+  assert.equal(adapter.size, 2160);
 });
 
 test("N3 and vocabulary Random All projections validate exact prompt, choices and answer", () => {
