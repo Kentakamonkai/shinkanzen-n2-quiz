@@ -35685,7 +35685,8 @@
     "word": "残業",
     "reading": "ざんぎょう",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-cbd3f7a9fc43ba37"
   },
   {
     "schemaVersion": 1,
@@ -35711,7 +35712,8 @@
     "word": "特急",
     "reading": "とっきゅう",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-f164a4aae444e4e8"
   },
   {
     "schemaVersion": 1,
@@ -35737,7 +35739,8 @@
     "word": "感じる",
     "reading": "かんじる",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-25d38ce8fb3d10ca"
   },
   {
     "schemaVersion": 1,
@@ -35763,7 +35766,8 @@
     "word": "別",
     "reading": "べつ",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-dcce2caa70edf5cd"
   },
   {
     "schemaVersion": 1,
@@ -35789,7 +35793,8 @@
     "word": "必要",
     "reading": "ひつよう",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-4ddd08fecd09f76d"
   },
   {
     "schemaVersion": 1,
@@ -35815,7 +35820,8 @@
     "word": "若い",
     "reading": "わかい",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-b6f7182e840174f2"
   },
   {
     "schemaVersion": 1,
@@ -35841,7 +35847,8 @@
     "word": "払う",
     "reading": "はらう",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-5985d1b977d993d4"
   },
   {
     "schemaVersion": 1,
@@ -35867,7 +35874,8 @@
     "word": "間違う",
     "reading": "まちがう",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-b8ace3343c92a8e4"
   },
   {
     "schemaVersion": 1,
@@ -35893,7 +35901,8 @@
     "word": "投書",
     "reading": "とうしょ",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-05dfeb6c6d088580"
   },
   {
     "schemaVersion": 1,
@@ -35919,7 +35928,8 @@
     "word": "我慢",
     "reading": "がまん",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-c5d08906c2acd028"
   },
   {
     "schemaVersion": 1,
@@ -35945,7 +35955,8 @@
     "word": "敬語",
     "reading": "けいご",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-c23fbe2409931ebd"
   },
   {
     "schemaVersion": 1,
@@ -35971,7 +35982,8 @@
     "word": "一日中",
     "reading": "いちにちじゅう",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-9faa7dfea53eab16"
   },
   {
     "schemaVersion": 1,
@@ -35997,7 +36009,8 @@
     "word": "乗車",
     "reading": "じょうしゃ",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-b56cddf05167890a"
   },
   {
     "schemaVersion": 1,
@@ -36023,7 +36036,8 @@
     "word": "残す",
     "reading": "のこす",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-f2ef96e43f82c89e"
   },
   {
     "schemaVersion": 1,
@@ -36049,7 +36063,8 @@
     "word": "命令",
     "reading": "めいれい",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-3a5f3856cc482848"
   },
   {
     "schemaVersion": 1,
@@ -36075,7 +36090,8 @@
     "word": "券",
     "reading": "けん",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-3066de22948d3184"
   },
   {
     "schemaVersion": 1,
@@ -36101,7 +36117,8 @@
     "word": "離れる",
     "reading": "はなれる",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-f8d64edada5fa5a9"
   },
   {
     "schemaVersion": 1,
@@ -36127,7 +36144,8 @@
     "word": "禁止",
     "reading": "きんし",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch6-8d0f70b4c21d9c62"
   },
   {
     "schemaVersion": 1,
@@ -36153,7 +36171,8 @@
     "word": "判断",
     "reading": "はんだん",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-a019f4c08acf23d0"
   },
   {
     "schemaVersion": 1,
@@ -36179,7 +36198,8 @@
     "word": "突然",
     "reading": "とつぜん",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-a8edbe0a8f3308ea"
   },
   {
     "schemaVersion": 1,
@@ -36205,7 +36225,8 @@
     "word": "負ける",
     "reading": "まける",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-71eeb8e71bb3f110"
   },
   {
     "schemaVersion": 1,
@@ -36231,7 +36252,8 @@
     "word": "制服",
     "reading": "せいふく",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-a51777d5ecf611e6"
   },
   {
     "schemaVersion": 1,
@@ -36257,7 +36279,8 @@
     "word": "無視",
     "reading": "むし",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-5a85455da8c17a8e"
   },
   {
     "schemaVersion": 1,
@@ -36283,7 +36306,8 @@
     "word": "努力",
     "reading": "どりょく",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-6d7356fec8a755f6"
   },
   {
     "schemaVersion": 1,
@@ -36309,7 +36333,8 @@
     "word": "決める",
     "reading": "きめる",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-a36a70434941dae7"
   },
   {
     "schemaVersion": 1,
@@ -36335,7 +36360,8 @@
     "word": "理想",
     "reading": "りそう",
     "group": "A",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-6256ba52f3179738"
   },
   {
     "schemaVersion": 1,
@@ -36361,7 +36387,8 @@
     "word": "判断",
     "reading": "はんだん",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-861d7dc07c171d9d"
   },
   {
     "schemaVersion": 1,
@@ -36387,7 +36414,8 @@
     "word": "選挙",
     "reading": "せんきょ",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-c4de0ec88963b4b0"
   },
   {
     "schemaVersion": 1,
@@ -36413,7 +36441,8 @@
     "word": "地味な",
     "reading": "じみ",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-377a299641345f39"
   },
   {
     "schemaVersion": 1,
@@ -36439,7 +36468,8 @@
     "word": "肩書き",
     "reading": "かたがき",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-25f15939748184de"
   },
   {
     "schemaVersion": 1,
@@ -36465,7 +36495,8 @@
     "word": "確か",
     "reading": "たしか",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-878a52630a9a1a87"
   },
   {
     "schemaVersion": 1,
@@ -36491,7 +36522,8 @@
     "word": "手術",
     "reading": "しゅじゅつ",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-3bbf31e01ba0f5a0"
   },
   {
     "schemaVersion": 1,
@@ -36517,7 +36549,8 @@
     "word": "影響",
     "reading": "えいきょう",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-afb5b401c1b51469"
   },
   {
     "schemaVersion": 1,
@@ -36543,7 +36576,8 @@
     "word": "進学",
     "reading": "しんがく",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-bd7f0a8d56223a74"
   },
   {
     "schemaVersion": 1,
@@ -36569,7 +36603,8 @@
     "word": "安心",
     "reading": "あんしん",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-60ffe0c2af3c58e6"
   },
   {
     "schemaVersion": 1,
@@ -36595,7 +36630,8 @@
     "word": "人間",
     "reading": "にんげん",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-611b0d966c117127"
   },
   {
     "schemaVersion": 1,
@@ -36621,7 +36657,8 @@
     "word": "化粧",
     "reading": "けしょう",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-6149fa85a58a3623"
   },
   {
     "schemaVersion": 1,
@@ -36647,7 +36684,8 @@
     "word": "表す",
     "reading": "あらわす",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-55118766f2b3329b"
   },
   {
     "schemaVersion": 1,
@@ -36673,7 +36711,8 @@
     "word": "名刺",
     "reading": "めいし",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-48ebb98cca42016a"
   },
   {
     "schemaVersion": 1,
@@ -36699,7 +36738,8 @@
     "word": "信頼",
     "reading": "しんらい",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-3e7bb24532574753"
   },
   {
     "schemaVersion": 1,
@@ -36725,6 +36765,7 @@
     "word": "無視",
     "reading": "むし",
     "group": "B",
-    "themeCategory": "kanji"
+    "themeCategory": "kanji",
+    "id": "theme-kanji-ch7-632f2a5dadaa2d57"
   }
 ]
