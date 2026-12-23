@@ -41,7 +41,7 @@ const SOURCE_POLICY = Object.freeze([
   {
     file: "kotoba-theme-betsu.v1.json",
     sourceFiles: ["theme-betsu-data.js + theme-betsu.js", "theme-betsu-data.js", "theme-betsu-data.js + theme-betsu.js + theme-betsu-chapters-6-7.js"],
-    sourceId: /^(?:vocabulary|kanji)-[1-5]-\d+$|^grammar-[1-5]-\d+-example-\d+$/
+    sourceId: /^(?:vocabulary|kanji)-[1-7]-\d+$|^grammar-[1-7]-\d+-example-\d+$/
   }
 ]);
 
