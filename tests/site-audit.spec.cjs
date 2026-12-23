@@ -1054,6 +1054,9 @@ test("manual site update button checks the published version and reports its sta
 
 
 test("home-screen shortcut notice is localized, dismissible and explains saved progress", async ({ page }) => {
+  // This audit switches locale and opens/closes the notice in all 11 supported languages.
+  // Give the full interaction sequence enough time on the slower two-worker CI runner.
+  test.setTimeout(90_000);
   await prepare(page);
   const notice = page.locator("#pwa-install-notice");
   await expect(notice).toBeVisible();
