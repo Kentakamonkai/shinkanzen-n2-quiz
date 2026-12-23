@@ -1513,6 +1513,10 @@ test("primary back buttons return to their parent screen from every core study s
     await page.locator(openButton).click();
     await expect(page.locator(screen)).toHaveClass(/active/);
     await expect(page.locator(backButton)).toBeVisible();
+    await expect(page.locator(backButton)).toHaveText("戻る");
+    if (screen === "#screen-vocabulary" || screen === "#screen-theme-betsu") {
+      await expect(page.locator(screen + " .subject-page-hero")).toBeVisible();
+    }
     await page.locator(backButton).click();
     await expect(page.locator("#screen-tests")).toHaveClass(/active/);
   }
@@ -1520,6 +1524,7 @@ test("primary back buttons return to their parent screen from every core study s
   await page.locator("#dashboard-kanji").click();
   await expect(page.locator("#screen-kanji-study")).toHaveClass(/active/);
   await expect(page.locator("#kanji-tests-back")).toBeVisible();
+  await expect(page.locator("#kanji-tests-back")).toHaveText("戻る");
   await page.locator("#kanji-tests-back").click();
   await expect(page.locator("#screen-tests")).toHaveClass(/active/);
 
