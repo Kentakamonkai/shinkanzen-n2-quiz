@@ -80,20 +80,24 @@ test("all canonical source IDs point to their exact legacy source rows", () => {
   const sandbox = { window: {} };
   vm.runInNewContext(source, sandbox);
   const data = sandbox.window.THEME_BETSU_DATA;
+  const chapterSandbox = { window: sandbox.window };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "theme-betsu-chapters-6-7.js"), "utf8"), chapterSandbox);
+  const chapter = sandbox.window.THEME_BETSU_CHAPTERS_6_7;
+  const extended = { vocabulary: [...data.vocabulary, ...chapter.vocabulary], grammar: [...data.grammar, ...chapter.grammar], kanji: [...data.kanji, ...chapter.kanji] };
   const bank = loadBanks()[5];
   for (const record of bank) {
     const sourceId = record.provenance.sourceId;
     if (record.category === "vocabulary") {
       const match = /^vocabulary-(\d+)-(\d+)$/.exec(sourceId);
       assert.ok(match, sourceId);
-      const row = data.vocabulary[Number(match[2]) - 1];
+      const row = extended.vocabulary[Number(match[2]) - 1];
       assert.ok(row, sourceId);
       assert.equal(row[0], record.chapter);
       assert.equal(row[1], record.term);
     } else if (record.category === "grammar") {
       const match = /^grammar-(\d+)-(\d+)-example-(\d+)$/.exec(sourceId);
       assert.ok(match, sourceId);
-      const row = data.grammar[Number(match[2]) - 1];
+      const row = extended.grammar[Number(match[2]) - 1];
       assert.ok(row, sourceId);
       assert.equal(row[0], record.chapter);
       assert.equal(row[1], record.grammarName);
@@ -102,7 +106,7 @@ test("all canonical source IDs point to their exact legacy source rows", () => {
     } else {
       const match = /^kanji-(\d+)-(\d+)$/.exec(sourceId);
       assert.ok(match, sourceId);
-      const row = data.kanji[Number(match[2]) - 1];
+      const row = extended.kanji[Number(match[2]) - 1];
       assert.ok(row, sourceId);
       assert.equal(row[0], record.chapter);
       assert.equal(row[1], record.word);
