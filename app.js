@@ -16,6 +16,16 @@ fr:{eyebrow:"Fais de la grammaire une compétence active.",subtitle:"新完全�
 
 UI.en={eyebrow:"Turn grammar into a skill.",subtitle:"新完全マスター文法 · Chapters 1–8",step1:"ステップ 01",chooseLanguage:"Choose the explanation language",languageNote:"Questions and answer choices are in Japanese.",language:"Language",prepare:"Open the review guide",savedProgress:"A saved session was found.",resume:"Resume",step2:"ステップ 02",reviewTitle:"Grammar review · Chapters 1–8",reviewIntro:"Review the forms, usage and nuances before starting.",back:"Back",startQuiz:"Start the quiz",practice:"PRACTICE MODE",pause:"Pause",restart:"Restart",fifty:"50/50",next:"Next question",quickReference:"REMINDER",referenceNote:"Grammar patterns appearing in the question and choices",paused:"Paused",pauseText:"Your progress has been saved on this device.",continueQuiz:"Continue",home:"Home",finished:"SESSION COMPLETE",resultTitle:"Session summary",score:"Score",completed:"Questions answered",outOf:"out of 100",chapterResults:"Results by chapter",reviewMistakes:"Topics to review",missedQuestions:"Incorrect answers",retry:"Retry all 100 questions",correct:"Correct!",incorrect:"Not quite",correctAnswer:"Correct answer",fiftyDone:"Two incorrect options have been removed.",allCorrect:"Excellent! No incorrect answers.",noMistakes:"No recurring mistakes found.",noMisses:"No incorrect answers.",reason:"This grammar pattern best fits the context.",restartConfirm:"Clear the current progress and start again?"};
 UI.be={eyebrow:"Ператвары японскую граматыку ў навык.",subtitle:"新完全マスター文法 · Раздзелы 1–8",step1:"ステップ 01",chooseLanguage:"Выберы мову тлумачэнняў",languageNote:"Пытанні і варыянты адказаў пададзены па-японску.",language:"Мова",prepare:"Адкрыць матэрыялы для паўтарэння",savedProgress:"Знойдзена захаваная сесія.",resume:"Працягнуць",step2:"ステップ 02",reviewTitle:"Паўтарэнне граматыкі · раздзелы 1–8",reviewIntro:"Паўтары формы, ужыванне і адценні значэння перад пачаткам.",back:"Назад",startQuiz:"Пачаць тэст",practice:"ТРЭНІРОЎКА",pause:"Паўза",restart:"Пачаць нанова",fifty:"50/50",next:"Наступнае пытанне",quickReference:"НАГАДВАННЕ",referenceNote:"Граматычныя формы з пытання і варыянтаў адказу",paused:"Паўза",pauseText:"Твой прагрэс захаваны на гэтай прыладзе.",continueQuiz:"Працягнуць тэст",home:"Галоўная",finished:"СЕСІЯ ЗАВЕРШАНА",resultTitle:"Вынікі сесіі",score:"Вынік",completed:"Адказана пытанняў",outOf:"са 100",chapterResults:"Вынікі па раздзелах",reviewMistakes:"Што трэба паўтарыць",missedQuestions:"Памылковыя адказы",retry:"Паўтарыць усе 100 пытанняў",correct:"Правільна!",incorrect:"Няправільна",correctAnswer:"Правільны адказ",fiftyDone:"Два няправільныя варыянты выключаны.",allCorrect:"Выдатна! Няма памылковых адказаў.",noMistakes:"Паўтаральных памылак не выяўлена.",noMisses:"Няма памылковых адказаў.",reason:"Гэтая граматычная форма найлепш адпавядае кантэксту.",restartConfirm:"Ачысціць бягучы прагрэс і пачаць нанова?"};
+Object.assign(UI.vi,{allCorrect:"Tuyệt vời! Không có câu sai."});
+Object.assign(UI["zh-CN"],{allCorrect:"太棒了！没有答错任何题目。"});
+Object.assign(UI["zh-TW"],{allCorrect:"太棒了！沒有答錯任何題目。"});
+Object.assign(UI.ko,{allCorrect:"훌륭합니다! 틀린 문제가 없습니다."});
+Object.assign(UI.es,{allCorrect:"¡Excelente! No hay respuestas incorrectas."});
+Object.assign(UI.it,{allCorrect:"Ottimo! Non ci sono risposte errate."});
+Object.assign(UI.ne,{allCorrect:"उत्कृष्ट! कुनै पनि प्रश्न गलत छैन।"});
+Object.assign(UI.my,{allCorrect:"အလွန်ကောင်းပါတယ်။ မှားသောအဖြေ မရှိပါ။"});
+Object.assign(UI.fr,{allCorrect:"Excellent ! Aucune réponse incorrecte."});
+
 
 const GLOSS={
 ni_kagirazu:["Không chỉ giới hạn ở…","不限于……","不限於……","~에 한정되지 않고","no solo…","non solo…","…मा मात्र सीमित नभई","…တွင်သာ ကန့်သတ်မထားဘဲ","Pas seulement…"],
@@ -235,7 +245,7 @@ function canonicalSubjectName(subjectId,fallback=""){
  if(id==="theme-betsu"||id.startsWith("theme-betsu-"))return "テーマ別";
  return fallback||id;
 }
-function t(key){const value=(UI[state.lang]&&UI[state.lang][key])||UI.fr[key]||UI.en[key];if(value)return value;console.warn("Missing interface translation",state.lang,key);return "";}
+function t(key){const dictionary=UI[state.lang];const value=dictionary&&dictionary[key];if(typeof value==="string"&&value)return value;console.warn("Missing interface translation",state.lang,key);return key;}
 function pt(key){return typeof window.pageText==="function"?window.pageText(key):t(key);}
 function escapeHtml(value){
   return String(value==null?"":value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
