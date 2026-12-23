@@ -488,62 +488,75 @@ const firstScreen=!localStorage.getItem(LANGUAGE_PREF_KEY)?"onboarding-language"
 function achievementList(){
  const done=completedSessions(),total=done.reduce((n,s)=>n+Object.keys(s.answers||{}).length,0),correct=done.reduce((n,s)=>n+(s.result?.score||0),0);
  const modes=new Set(done.map(s=>s.mode)),chapters=new Set(done.filter(s=>s.subjectId!=="kanji").flatMap(s=>(s.result?.chapters||[]).filter(c=>c.answered>0).map(c=>c.ch)));
- const streakDays=new Set(done.map(s=>localDateKey(new Date(s.createdAt||s.updatedAt||Date.now()))));
- const streak=(()=>{let n=0,d=new Date();while(streakDays.has(localDateKey(d))){n++;d.setDate(d.getDate()-1);}return n;})();
+ const streakDays=[...new Set(done.map(s=>localDateKey(new Date(s.createdAt||s.updatedAt||Date.now()))))].sort();
+ let currentStreak=0,d=new Date();while(streakDays.includes(localDateKey(d))){currentStreak++;d.setDate(d.getDate()-1);}
+ let bestStreak=0,run=0,previous=null;for(const key of streakDays){const date=new Date(key+"T12:00:00");if(previous){const diff=Math.round((date-previous)/86400000);run=diff===1?run+1:1;}else run=1;bestStreak=Math.max(bestStreak,run);previous=date;}
  const perfect=done.filter(s=>s.result?.score===Object.keys(s.answers||{}).length&&Object.keys(s.answers||{}).length>=10).length;
- const xp=Number(player.xp||0), level=playerLevel().level;
- const countMode=m=>done.filter(s=>s.mode===m).length;
+ const xp=Number(player.xp||0),level=playerLevel().level,countMode=m=>done.filter(s=>s.mode===m).length;
+ const mastery=done.some(s=>(s.result?.chapters||[]).some(c=>c.answered>=20&&c.correct===c.answered));
+ const rate=total?correct/total:0;
  const specs=[
- ["first","Premier pas","Terminer 1 session",done.length>=1,"✦"],
- ["three","Routine installée","Terminer 3 sessions",done.length>=3,"日"],
- ["five","Habitude solide","Terminer 5 sessions",done.length>=5,"🌱"],
- ["ten","Dix séances","Terminer 10 sessions",done.length>=10,"🏅"],
- ["twenty","Persévérance","Terminer 20 sessions",done.length>=20,"🏆"],
- ["hundred","Centenaire","Répondre à 100 questions",total>=100,"百"],
- ["threehundred","Mémoire active","Répondre à 300 questions",total>=300,"📚"],
  ["fivehundred","Vétéran","Répondre à 500 questions",total>=500,"盾"],
  ["thousand","Bibliothèque vivante","Répondre à 1 000 questions",total>=1000,"📖"],
- ["accuracy100","Cent bonnes réponses","Cumuler 100 bonnes réponses",correct>=100,"◎"],
  ["accuracy300","Précision confirmée","Cumuler 300 bonnes réponses",correct>=300,"🎯"],
- ["perfect1","Sans faute","Au moins 10 réponses comptabilisées, toutes justes, sans question passée",perfect>=1,"★"],
  ["perfect5","Perfectionniste","Réussir 5 sessions parfaites",perfect>=5,"💎"],
- ["chapters4","Demi-parcours","Travailler 4 chapitres différents",chapters.size>=4,"🧭"],
- ["chapters8","Explorateur","Travailler les 8 chapitres",chapters.size>=8,"🗺️"],
- ["boss1","Premier Boss","Terminer 1 Boss",countMode("boss")>=1,"♛"],
+ ["chapters8","Explorateur accompli","Travailler les 8 chapitres",chapters.size===8,"🗺️"],
  ["boss5","Briseur de Boss","Terminer 5 Boss",countMode("boss")>=5,"⚔️"],
- ["survival1","Survivant","Terminer 1 Survival",countMode("survival")>=1,"∞"],
  ["survival5","Inarrêtable","Terminer 5 Survival",countMode("survival")>=5,"🔥"],
- ["smart1","Esprit stratégique","Terminer 1 Smart Review",countMode("smart")>=1,"◎"],
  ["smart5","Analyste","Terminer 5 Smart Review",countMode("smart")>=5,"🧠"],
- ["timed1","Contre-la-montre","Terminer 1 Time Attack",countMode("timed")>=1,"⏱️"],
  ["timed5","Éclair","Terminer 5 Time Attack",countMode("timed")>=5,"⚡"],
- ["arcade","Joueur complet","Terminer chacun des 4 mini-jeux",["boss","survival","smart","timed"].every(m=>modes.has(m)),"🎮"],
- ["streak3","Série de 3 jours","Étudier 3 jours consécutifs",streak>=3,"🔥"],
- ["streak7","Série de 7 jours","Étudier 7 jours consécutifs",streak>=7,"🌟"],
- ["streak14","Discipline de fer","Étudier 14 jours consécutifs",streak>=14,"🛡️"],
- ["xp500","Collectionneur d'XP","Gagner 500 XP",xp>=500,"✨"],
+ ["streak7","Série de 7 jours","Étudier 7 jours consécutifs",bestStreak>=7,"🌟"],
+ ["streak14","Discipline de fer","Étudier 14 jours consécutifs",bestStreak>=14,"🛡️"],
  ["xp1500","Réserve d'énergie","Gagner 1 500 XP",xp>=1500,"🔋"],
- ["level2","Premier palier","Atteindre le niveau 2",level>=2,"⬆️"],
-  ["level3","En route","Atteindre le niveau 3",level>=3,"🌱"],
-  ["level5","En progression","Atteindre le niveau 5",level>=5,"🏅"],
-  ["level7","Régulier","Atteindre le niveau 7",level>=7,"⭐"],
-  ["level10","Niveau 10","Atteindre le niveau 10",level>=10,"👑"],
-  ["level15","Niveau 15","Atteindre le niveau 15",level>=15,"💎"],
-  ["level20","Niveau 20","Atteindre le niveau 20",level>=20,"🏆"],
- ["twentyfive","Assidu","Répondre à 25 questions dans une session",done.some(s=>Object.keys(s.answers||{}).length>=25),"📅"],
- ["fivehundredxp","Premier cap XP","Gagner 2 500 XP",xp>=2500,"💠"],
+ ["level7","Régulier","Atteindre le niveau 7",level>=7,"⭐"],
+ ["level10","Niveau 10","Atteindre le niveau 10",level>=10,"👑"],
+ ["level15","Niveau 15","Atteindre le niveau 15",level>=15,"💎"],
+ ["level20","Niveau 20","Atteindre le niveau 20",level>=20,"🏆"],
  ["boss10","Maître du Boss","Terminer 10 Boss",countMode("boss")>=10,"♜"],
  ["survival10","Dernier debout","Terminer 10 Survival",countMode("survival")>=10,"🧱"],
  ["smart10","Esprit affûté","Terminer 10 Smart Review",countMode("smart")>=10,"🔎"],
  ["timed10","Chronométreur","Terminer 10 Time Attack",countMode("timed")>=10,"⌛"],
  ["perfect10","Précision absolue","Réussir 10 sessions parfaites",perfect>=10,"💯"],
- ["chapters100","Chapitre maîtrisé","Atteindre 100 % sur un chapitre",done.some(s=>(s.result?.chapters||[]).some(c=>c.answered>0&&c.correct===c.answered)),"📗"],
- ["sessions50","Grand parcours","Terminer 50 sessions",done.length>=50,"🏵️"]
+ ["sessions50","Grand parcours","Terminer 50 sessions",done.length>=50,"🏵️"],
+ ["class-100","協力の第一歩","Récompense collective 100",(player.collectiveRewards||[]).includes("collective-100"),"✦"],
+ ["class-500","団結の証","Récompense collective 500",(player.collectiveRewards||[]).includes("collective-500"),"盾"],
+ ["class-1000","千の正解","Récompense collective 1 000",(player.collectiveRewards||[]).includes("collective-1000"),"千"],
+ ["class-2500","精鋭チーム","Récompense collective 2 500",(player.collectiveRewards||[]).includes("collective-2500"),"王"],
+ ["class-5000","クラスの伝説","Récompense collective 5 000",(player.collectiveRewards||[]).includes("collective-5000"),"冠"]
  ];
- const classRewardBadges=[
-  ["class-100","協力の第一歩","collective-100","✦"],["class-500","団結の証","collective-500","盾"],["class-1000","千の正解","collective-1000","千"],["class-2500","精鋭チーム","collective-2500","王"],["class-5000","クラスの伝説","collective-5000","冠"]
+ const hard=[
+ ["hard-answers-2000","Mémoire encyclopédique","Répondre à 2 000 questions",total>=2000,"📚"],
+ ["hard-answers-5000","Archive vivante","Répondre à 5 000 questions",total>=5000,"🏛️"],
+ ["hard-answers-10000","Mémoire monumentale","Répondre à 10 000 questions",total>=10000,"🗃️"],
+ ["hard-correct-2000","Précision durable","Cumuler 2 000 bonnes réponses",correct>=2000,"🎯"],
+ ["hard-correct-5000","Virtuose de la justesse","Cumuler 5 000 bonnes réponses",correct>=5000,"🏹"],
+ ["hard-rate-95","Rigueur absolue","Maintenir au moins 95 % de réussite sur 500 réponses",total>=500&&rate>=.95,"💠"],
+ ["hard-rate-90","Excellence constante","Maintenir au moins 90 % de réussite sur 1 000 réponses",total>=1000&&rate>=.90,"💎"],
+ ["hard-perfect-20","Sans compromis","Réussir 20 sessions parfaites",perfect>=20,"✨"],
+ ["hard-perfect-50","Perfection rare","Réussir 50 sessions parfaites",perfect>=50,"🌠"],
+ ["hard-sessions-100","Cent sessions","Terminer 100 sessions",done.length>=100,"🏅"],
+ ["hard-sessions-250","Pilier de KIMATSU","Terminer 250 sessions",done.length>=250,"🏯"],
+ ["hard-sessions-500","Infatigable","Terminer 500 sessions",done.length>=500,"♾️"],
+ ["hard-streak-21","Trois semaines de discipline","Étudier 21 jours consécutifs",bestStreak>=21,"🔥"],
+ ["hard-streak-30","Un mois de constance","Étudier 30 jours consécutifs",bestStreak>=30,"🌕"],
+ ["hard-streak-60","Discipline légendaire","Étudier 60 jours consécutifs",bestStreak>=60,"🗓️"],
+ ["hard-boss-25","Terreur des Boss","Terminer 25 Boss",countMode("boss")>=25,"⚔️"],
+ ["hard-boss-50","Conquérant des Boss","Terminer 50 Boss",countMode("boss")>=50,"♛"],
+ ["hard-survival-25","Survivant d'élite","Terminer 25 Survival",countMode("survival")>=25,"🛡️"],
+ ["hard-survival-50","Dernier rempart","Terminer 50 Survival",countMode("survival")>=50,"🏰"],
+ ["hard-smart-25","Architecte de mémoire","Terminer 25 Smart Review",countMode("smart")>=25,"🧠"],
+ ["hard-smart-50","Esprit inépuisable","Terminer 50 Smart Review",countMode("smart")>=50,"🔬"],
+ ["hard-timed-25","Maître du chronomètre","Terminer 25 Time Attack",countMode("timed")>=25,"⏱️"],
+ ["hard-timed-50","Seigneur du temps","Terminer 50 Time Attack",countMode("timed")>=50,"⌛"],
+ ["hard-level-25","Niveau 25","Atteindre le niveau 25",level>=25,"👑"],
+ ["hard-level-35","Niveau 35","Atteindre le niveau 35",level>=35,"💫"],
+ ["hard-level-50","Niveau 50","Atteindre le niveau 50",level>=50,"🌌"],
+ ["hard-xp-10000","Réserve exceptionnelle","Gagner 10 000 XP",xp>=10000,"🔋"],
+ ["hard-xp-25000","Fortune d'expérience","Gagner 25 000 XP",xp>=25000,"💰"],
+ ["hard-chapter-mastery","Maîtrise approfondie","Réussir sans erreur au moins 20 questions d'un chapitre",mastery,"📘"],
+ ["hard-arcade-100","Champion de l'arcade","Terminer au moins 25 fois chacun des quatre mini-jeux",["boss","survival","smart","timed"].every(m=>countMode(m)>=25),"🎮"]
  ];
- classRewardBadges.forEach(([id,name,rewardId,icon])=>specs.push([id,name,"Récompense débloquée grâce aux bonnes réponses de la classe.",(player.collectiveRewards||[]).includes(rewardId),icon]));
+ hard.forEach(x=>specs.push(x));
  return specs.map(([id,name,desc,ok,icon])=>({id,name,desc,ok,icon,collective:id.startsWith("class-")}));
 }
 window.getAchievementListV2=achievementList;
