@@ -56,7 +56,7 @@ function buildExpectedSources(sources) {
     const answer = vocabularyAnswers[index];
     if (typeof prompt !== "string" || !prompt.trim()) throw new Error("Missing vocabulary usage sentence: " + term);
     const signature = JSON.stringify(["vocabulary", chapter, term, prompt, answer]);
-    const legacyVocabularyAnswers = data.vocabulary.map(row =>
+    const legacyVocabularyAnswers = data.vocabulary.slice(0, 109).map(row =>
       row[1] === "それほど～ない" ? "それほど" : String(row[1]).replace(/^～/, "")
     );
     const candidatePool = index < legacyVocabularyAnswers.length ? legacyVocabularyAnswers : vocabularyAnswers;
