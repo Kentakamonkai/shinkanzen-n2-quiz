@@ -65,7 +65,9 @@ function extractFunction(source, name) {
   throw new Error("Could not extract function: " + name);
 }
 
-const ui = extractObject(appSource, "const UI=");\nui.en = extractObject(appSource, "UI.en=");\nui.be = extractObject(appSource, "UI.be=");
+const ui = extractObject(appSource, "const UI=");
+ui.en = extractObject(appSource, "UI.en=");
+ui.be = extractObject(appSource, "UI.be=");
 const pageText = extractObject(onboardingSource, "const PAGE_TEXT=");
 const onboarding = extractObject(onboardingSource, "const D=");
 const randomAllCopy = extractObject(randomAllSource, "const copy =");
