@@ -5878,3 +5878,53 @@ html body #mobile-nav.mobile-nav.visible button.active{color:#a52d39!important}
 #screen-mistakes{
   padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;
 }
+
+
+/* Profile page refinements: center shortcut art and captions, and lift the companion only on the character page. */
+#screen-dashboard .player-card-actions .player-shortcut-item{
+  display:grid!important;
+  grid-template-rows:42px auto;
+  align-content:center;
+  justify-items:center!important;
+  align-items:start;
+  gap:5px;
+  width:100%;
+  min-width:0;
+  text-align:center!important;
+}
+#screen-dashboard .player-card-actions .player-shortcut-item>.profile-detail-btn{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  place-items:center!important;
+  justify-self:center!important;
+  width:42px!important;
+  height:42px!important;
+  min-width:42px!important;
+  min-height:42px!important;
+  padding:0!important;
+  margin:0 auto!important;
+}
+#screen-dashboard .player-card-actions .player-shortcut-item .player-shortcut-icon{
+  display:grid!important;
+  place-items:center!important;
+  justify-self:center!important;
+  align-self:center!important;
+  width:100%!important;
+  height:100%!important;
+  margin:0!important;
+}
+#screen-dashboard .player-card-actions .player-shortcut-item .player-shortcut-hint{
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0;
+  text-align:center!important;
+  line-height:1.2;
+  font-size:10px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+body:has(#screen-profile.active) .kimatsu-avatar-companion{bottom:48px!important}
+@media(max-width:600px){
+  body:has(#screen-profile.active) .kimatsu-avatar-companion{bottom:calc(118px + env(safe-area-inset-bottom))!important}
+}
