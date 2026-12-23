@@ -49,7 +49,7 @@ test("audit fails visibly when a locale definition is missing or a Japanese scri
 
   const leaked = structuredClone(records);
   const second = leaked.find(record => record.themeCategory === "grammar");
-  second.translations.es.definition = "日本語";
+  second.translations.es.definition = "にほんご";
   const leakedReport = auditThemeBetsuLocalization(leaked);
   assert.equal(leakedReport.scriptLeakCandidates.length, 1);
 });
