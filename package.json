@@ -8,9 +8,10 @@
     "test": "npm run check:syntax && npm run validate:kotoba && npm run test:unit",
     "validate:kotoba": "node scripts/validate-kotoba-canonical-banks.cjs && node scripts/validate-kotoba-translation-policy.cjs && node scripts/validate-kotoba-import-provenance.cjs && node scripts/build-theme-betsu-canonical.cjs --check",
     "report:kotoba-coverage": "node scripts/report-kotoba-translation-coverage.cjs",
-    "audit:kotoba-duplicates": "node scripts/audit-kotoba-translation-duplicates.cjs"
+    "audit:kotoba-duplicates": "node scripts/audit-kotoba-translation-duplicates.cjs",
+    "audit:theme-betsu-localization": "node scripts/audit-theme-betsu-localization.cjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.0"
   }
-}
+}\n
