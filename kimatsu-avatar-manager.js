@@ -110,9 +110,28 @@
     bubbleTimer = window.setTimeout(() => { if (bubble) bubble.hidden = true; }, nextExpression === "cheering" ? 9000 : 4800);
   }
 
+  function showInstruction(message) {
+    if (typeof message !== "string" || !message.trim()) return;
+    const activeScreen = document.querySelector(".screen.active");
+    if (!activeScreen || /quiz/i.test(activeScreen.id) || activeScreen.id === "screen-kanji-study" && document.querySelector("#kanji-quiz-view:not(.hidden)")) return;
+    const target = ensureHost();
+    if (target.hidden || !readAvatarId() || !runtimeReady) return;
+    if (!bubble || !bubble.isConnected) bubble = target.querySelector(".kimatsu-avatar-dialogue");
+    window.clearTimeout(bubbleTimer);
+    bubble.textContent = message;
+    bubble.hidden = false;
+    bubble.dataset.kind = "page-instruction";
+    bubbleTimer = window.setTimeout(() => { if (bubble) { bubble.hidden = true; delete bubble.dataset.kind; } }, 5600);
+  }
+  function hideInstruction() {
+    if (bubble?.dataset.kind !== "page-instruction") return;
+    window.clearTimeout(bubbleTimer); bubbleTimer = 0;
+    bubble.hidden = true;
+    delete bubble.dataset.kind;
+  }
   function resetToNeutral() {
     window.clearTimeout(bubbleTimer); bubbleTimer = 0;
-    if (bubble) bubble.hidden = true;
+    if (bubble) { bubble.hidden = true; delete bubble.dataset.kind; }
     setExpression("neutral");
   }
   function initialize() {
@@ -181,6 +200,8 @@
 
   window.KIMATSUAvatarManager = {
     refresh: render,
+    showInstruction,
+    hideInstruction,
     setExpression,
     getState: () => ({ avatarId, expression, subject: currentSubject, sessionStats: { ...sessionStats }, visible: Boolean(host && !host.hidden) })
   };
