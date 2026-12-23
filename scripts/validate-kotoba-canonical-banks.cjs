@@ -78,7 +78,7 @@ function validateCanonicalBanks(banks) {
   });
 
   if (total !== 2559) errors.push("Expected 2559 total canonical records, found " + total);
-  if (globalIds.size !== 2459) errors.push("Expected 2459 globally unique question IDs, found " + globalIds.size);
+  if (globalIds.size !== 2559) errors.push("Expected 2559 globally unique question IDs, found " + globalIds.size);
 
   const n2Base = banks[0];
   if (Array.isArray(n2Base)) {
