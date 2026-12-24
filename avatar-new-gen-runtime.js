@@ -4,6 +4,7 @@ const MANIFEST_URL="./assets/Avatars%20New%20Gen/avatar-catalog.new-gen.json";
 let manifest=null,loadPromise=null;
 const byId=new Map();
 const states=new WeakMap();
+const spriteBoundsCache=new WeakMap();
 function load(){
  if(loadPromise)return loadPromise;
  loadPromise=fetch(MANIFEST_URL,{cache:"force-cache"}).then(response=>{
@@ -39,12 +40,56 @@ function largestAlphaBounds(source,left,right){
   }
  }
  if(visible<500||maxX<minX||maxY<minY)return null;
- const pad=8;
- const bounds={x:x0+minX,y:minY,width:maxX-minX+1,height:maxY-minY+1};
+ const edgeClipped=minX<=1||maxX>=width-2||minY<=1||maxY>=height-2;
+ const pad=10;
+ const bounds={x:x0+minX,y:minY,width:maxX-minX+1,height:maxY-minY+1,edgeClipped};
  bounds.x=Math.max(x0,bounds.x-pad);bounds.y=Math.max(0,bounds.y-pad);
  bounds.width=Math.min(x1-bounds.x,bounds.width+pad*2);
  bounds.height=Math.min(source.naturalHeight-bounds.y,bounds.height+pad*2);
  return bounds;
+}
+function spriteFrameBounds(source,count){
+ let cached=spriteBoundsCache.get(source);
+ if(cached?.has(count))return cached.get(count);
+ const width=source.naturalWidth,height=source.naturalHeight;
+ const scratch=document.createElement("canvas");scratch.width=width;scratch.height=height;
+ const context=scratch.getContext("2d",{willReadFrequently:true});
+ if(!context)return Array.from({length:count+1},(_,i)=>Math.round(i*width/count));
+ context.drawImage(source,0,0,width,height);
+ let pixels;try{pixels=context.getImageData(0,0,width,height).data;}catch(error){return Array.from({length:count+1},(_,i)=>Math.round(i*width/count));}
+ const occupancy=new Uint32Array(width);
+ for(let y=0;y<height;y++){
+  const row=y*width*4;
+  for(let x=0;x<width;x++)if(pixels[row+x*4+3]>32)occupancy[x]++;
+ }
+ const smoothed=new Float64Array(width);
+ for(let x=0;x<width;x++){
+  let total=0,samples=0;
+  for(let offset=-2;offset<=2;offset++){
+   const at=x+offset;if(at<0||at>=width)continue;
+   total+=occupancy[at];samples++;
+  }
+  smoothed[x]=total/samples;
+ }
+ const boundaries=[0],cellWidth=width/count;
+ for(let frame=1;frame<count;frame++){
+  const nominal=Math.round(frame*cellWidth);
+  const radius=Math.max(8,Math.floor(cellWidth*.22));
+  const low=Math.max(boundaries[boundaries.length-1]+Math.floor(cellWidth*.55),nominal-radius);
+  const high=Math.min(width-Math.floor((count-frame)*cellWidth*.55),nominal+radius);
+  let best=nominal,bestScore=Infinity,bestDistance=Infinity;
+  for(let x=low;x<=high;x++){
+   const score=smoothed[x],distance=Math.abs(x-nominal);
+   if(score<bestScore||(score===bestScore&&distance<bestDistance)){
+    best=x;bestScore=score;bestDistance=distance;
+   }
+  }
+  boundaries.push(best);
+ }
+ boundaries.push(width);
+ if(!cached){cached=new Map();spriteBoundsCache.set(source,cached);}
+ cached.set(count,boundaries);
+ return boundaries;
 }
 function expressionSource(entry,expression){
  return expression.source==="standalone-pose"?expression.asset:entry.asset;
@@ -55,9 +100,8 @@ function expressionBounds(entry,expression,source){
  const spriteExpressions=(entry.expressions||[]).filter(item=>item.source==="sprite-sheet");
  const columns=spriteExpressions.length,index=Number(expression.visualOrder);
  if(!columns||!Number.isInteger(index)||index<0||index>=columns)return null;
- const left=Math.round(index*source.naturalWidth/columns);
- const right=Math.round((index+1)*source.naturalWidth/columns);
- return largestAlphaBounds(source,left,right);
+ const boundaries=spriteFrameBounds(source,columns);
+ return largestAlphaBounds(source,boundaries[index],boundaries[index+1]);
 }
 function renderExpression(state,expressionId){
  const expression=state.entry.expressions.find(item=>item.id===expressionId);
@@ -84,6 +128,8 @@ function renderExpression(state,expressionId){
   const width=crop.width*scale,height=crop.height*scale;
   const x=(targetWidth-width)/2,y=(targetHeight-height)/2;
   try{context.clearRect(0,0,targetWidth,targetHeight);context.drawImage(state.source,crop.x,crop.y,crop.width,crop.height,x,y,width,height);}catch(error){fail();return;}
+  state.canvas.dataset.newGenAvatarSourceCrop=[crop.x,crop.y,crop.width,crop.height].join(",");
+  state.canvas.dataset.newGenAvatarCropEdgeClipped=String(Boolean(crop.edgeClipped));
   state.canvas.dataset.newGenAvatarReady="true";
   state.canvas.dataset.newGenAvatarReadyExpression=expression.id;
   state.host.classList.remove("new-gen-avatar-error");
