@@ -1633,7 +1633,8 @@ test("all six expressions of all 58 New Gen avatars render without empty crops",
         id: host.dataset.newGenAvatarId,
         visiblePixels,
         cropEdgeClipped: canvas?.dataset.newGenAvatarCropEdgeClipped === "true",
-        sourceCrop: canvas?.dataset.newGenAvatarSourceCrop || ""
+        sourceCrop: canvas?.dataset.newGenAvatarSourceCrop || "",
+        cropDiagnostic: canvas?.dataset.newGenAvatarCropDiagnostic || ""
       };
     }));
     expect(audit).toHaveLength(58);
