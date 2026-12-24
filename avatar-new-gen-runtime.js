@@ -49,7 +49,7 @@ function largestAlphaBounds(source,left,right){
  const hasTransparentCanvas=transparencyRatio>0.01&&perimeterTransparencyRatio>0.08;
  const edgeClipped=hasTransparentCanvas&&(minX<=1||maxX>=width-2||minY<=1||maxY>=height-2);
  const pad=10;
- const bounds={x:x0+minX,y:minY,width:maxX-minX+1,height:maxY-minY+1,edgeClipped};
+ const bounds={x:x0+minX,y:minY,width:maxX-minX+1,height:maxY-minY+1,edgeClipped,diagnostic:{transparencyRatio,perimeterTransparencyRatio,minX,minY,maxX,maxY,width,height}};
  bounds.x=Math.max(x0,bounds.x-pad);bounds.y=Math.max(0,bounds.y-pad);
  bounds.width=Math.min(x1-bounds.x,bounds.width+pad*2);
  bounds.height=Math.min(source.naturalHeight-bounds.y,bounds.height+pad*2);
@@ -137,6 +137,7 @@ function renderExpression(state,expressionId){
   try{context.clearRect(0,0,targetWidth,targetHeight);context.drawImage(state.source,crop.x,crop.y,crop.width,crop.height,x,y,width,height);}catch(error){fail();return;}
   state.canvas.dataset.newGenAvatarSourceCrop=[crop.x,crop.y,crop.width,crop.height].join(",");
   state.canvas.dataset.newGenAvatarCropEdgeClipped=String(Boolean(crop.edgeClipped));
+  if(crop.diagnostic)state.canvas.dataset.newGenAvatarCropDiagnostic=JSON.stringify(crop.diagnostic);
   state.canvas.dataset.newGenAvatarReady="true";
   state.canvas.dataset.newGenAvatarReadyExpression=expression.id;
   state.host.classList.remove("new-gen-avatar-error");
