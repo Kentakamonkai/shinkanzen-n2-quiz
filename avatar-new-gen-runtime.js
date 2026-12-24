@@ -30,17 +30,19 @@ function largestAlphaBounds(source,left,right){
  const context=scratch.getContext("2d",{willReadFrequently:true});if(!context)return null;
  context.drawImage(source,x0,0,width,height,0,0,width,height);
  let pixels;try{pixels=context.getImageData(0,0,width,height).data;}catch(error){return null;}
- let minX=width,minY=height,maxX=-1,maxY=-1,visible=0;
+ let minX=width,minY=height,maxX=-1,maxY=-1,visible=0,hasTransparency=false;
  for(let y=0;y<height;y++){
   for(let x=0;x<width;x++){
-   if(pixels[(y*width+x)*4+3]<=32)continue;
+   const alpha=pixels[(y*width+x)*4+3];
+   if(alpha<250)hasTransparency=true;
+   if(alpha<=32)continue;
    visible++;
    if(x<minX)minX=x;if(x>maxX)maxX=x;
    if(y<minY)minY=y;if(y>maxY)maxY=y;
   }
  }
  if(visible<500||maxX<minX||maxY<minY)return null;
- const edgeClipped=minX<=1||maxX>=width-2||minY<=1||maxY>=height-2;
+ const edgeClipped=hasTransparency&&(minX<=1||maxX>=width-2||minY<=1||maxY>=height-2);
  const pad=10;
  const bounds={x:x0+minX,y:minY,width:maxX-minX+1,height:maxY-minY+1,edgeClipped};
  bounds.x=Math.max(x0,bounds.x-pad);bounds.y=Math.max(0,bounds.y-pad);
