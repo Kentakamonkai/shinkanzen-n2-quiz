@@ -1641,7 +1641,7 @@ test("all six expressions of all 58 New Gen avatars render without empty crops",
     for (const row of audit) {
       expect(row.visiblePixels, expression + " crop for avatar " + row.id + " must not be empty").toBeGreaterThan(500);
       expect(row.sourceCrop, expression + " crop for avatar " + row.id + " must expose source bounds").toMatch(/^\d+,\d+,\d+,\d+$/);
-      expect(row.cropEdgeClipped, expression + " crop for avatar " + row.id + " must not cut through visible artwork").toBe(false);
+      expect(row.cropEdgeClipped, expression + " crop for avatar " + row.id + " must not cut through visible artwork; sourceCrop=" + row.sourceCrop + "; diagnostic=" + row.cropDiagnostic).toBe(false);
     }
     await screenshot(page, "new-gen-avatar-" + expression + "-all-58");
   }
