@@ -1629,11 +1629,18 @@ test("all six expressions of all 58 New Gen avatars render without empty crops",
       const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
       let visiblePixels = 0;
       for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 32) visiblePixels++;
-      return { id: host.dataset.newGenAvatarId, visiblePixels };
+      return {
+        id: host.dataset.newGenAvatarId,
+        visiblePixels,
+        cropEdgeClipped: canvas?.dataset.newGenAvatarCropEdgeClipped === "true",
+        sourceCrop: canvas?.dataset.newGenAvatarSourceCrop || ""
+      };
     }));
     expect(audit).toHaveLength(58);
     for (const row of audit) {
       expect(row.visiblePixels, expression + " crop for avatar " + row.id + " must not be empty").toBeGreaterThan(500);
+      expect(row.sourceCrop, expression + " crop for avatar " + row.id + " must expose source bounds").toMatch(/^\d+,\d+,\d+,\d+$/);
+      expect(row.cropEdgeClipped, expression + " crop for avatar " + row.id + " must not cut through visible artwork").toBe(false);
     }
     await screenshot(page, "new-gen-avatar-" + expression + "-all-58");
   }
