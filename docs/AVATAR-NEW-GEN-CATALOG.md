@@ -21,9 +21,21 @@ Le catalogue emoji historique reste inchangé. Les identifiants `0–19`, le pro
 
 Le statut `runtime-enabled` indique que les nouveaux avatars sont utilisés dans l'onboarding et la fiche personnage. `migrationApplied` reste `false` : aucun profil existant n'est converti automatiquement.
 
-## Expressions dynamiques
+## Expressions dynamiques et segmentation des crops
 
 Chaque expression est rendue isolément par le runtime :
+- les pixels sont segmentés en composantes connexes 4-voisins avec un seuil alpha documenté (> 32) ;
+- le composant principal est retenu, puis les composantes suffisamment grandes et proches sont regroupées pour conserver les mains, oreilles, queues et accessoires détachés ;
+- les petits pixels isolés et les décorations éloignées ne doivent pas étendre artificiellement le cadre jusqu'au bord de la cellule ;
+- les limites de cellules restent déterminées par les vallées d'occupation alpha et sont centrées dans les gouttières ;
+- les planches à fond opaque ne peuvent pas utiliser l'alpha pour séparer les poses : elles doivent conserver les limites géométriques nominales ou utiliser des coordonnées déclaratives vérifiées ;
+- les PNG standalone utilisent la même segmentation alpha, sans hypothèse de nombre de colonnes ;
+- une marge de sécurité est ajoutée après segmentation, sans sortir de la cellule ni de l'image source ;
+- le ratio d'aspect est conservé lors du rendu ; aucune pose n'est étirée.
+
+La segmentation et les limites de cellules sont centralisées dans `avatar-sprite-geometry.js` et couvertes par des tests Node.js synthétiques. Le contrôle Playwright examine les 348 poses et collecte tous les problèmes avant d'échouer.
+
+
 - les planches de six poses utilisent six cellules ;
 - les planches de cinq poses utilisent cinq cellules et le PNG indépendant pour la célébration ;
 - le nombre de cellules est déterminé à partir des expressions réellement déclarées, et non supposé égal à six ;
