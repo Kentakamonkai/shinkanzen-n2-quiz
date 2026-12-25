@@ -45,7 +45,8 @@ function largestAlphaBounds(source,left,right){
  const transparencyRatio=transparentPixels/(width*height);
  const perimeterTransparencyRatio=perimeterSamples?perimeterTransparent/perimeterSamples:0;
  const hasTransparentCanvas=transparencyRatio>0.01&&perimeterTransparencyRatio>0.08;
- const edgeClipped=hasTransparentCanvas&&(minX<=1||maxX>=width-2||minY<=1||maxY>=height-2);
+ // Flag clipping only when visible pixels actually reach the crop edge. A 1–2 px antialiased margin is not clipping; the previous near-edge heuristic produced false positives for tightly framed poses such as avatar 105 / happy.
+ const edgeClipped=hasTransparentCanvas&&(minX===0||maxX===width-1||minY===0||maxY===height-1);
  const pad=10;
  const bounds={x:x0+minX,y:minY,width:maxX-minX+1,height:maxY-minY+1,edgeClipped,diagnostic:{transparencyRatio,perimeterTransparencyRatio,minX,minY,maxX,maxY,width,height}};
  bounds.x=Math.max(x0,bounds.x-pad);bounds.y=Math.max(0,bounds.y-pad);
