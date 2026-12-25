@@ -890,6 +890,7 @@ function renderMistakeNotebook(refresh=false){
  if(refresh||!mistakeNotebookItemsCache)mistakeNotebookItemsCache=collectMistakeNotebook(false);
  const items=mistakeNotebookItemsCache,host=$("mistake-notebook-list"),search=$("mistake-notebook-search");
  if(!host)return;
+ if(!host.dataset.reportHandlerBound){host.dataset.reportHandlerBound="true";host.addEventListener("click",event=>{const button=event.target.closest("[data-mistake-report-key]");if(button)reportMistakeOccurrence(button.dataset.mistakeReportKey,button.dataset.mistakeReportOccurrence);});}
  const setText=(id,value)=>{const node=$(id);if(node)node.textContent=value;};
  setText("mistake-notebook-eyebrow",copy.eyebrow);setText("mistake-notebook-title",copy.title);setText("mistake-notebook-intro",copy.intro);setText("mistakes-back",copy.back);
  document.querySelectorAll("[data-mistake-nav]").forEach(node=>node.textContent=copy.nav);
