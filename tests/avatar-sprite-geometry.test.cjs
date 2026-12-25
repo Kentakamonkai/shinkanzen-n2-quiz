@@ -21,7 +21,7 @@ test("asymmetric gutters use their midpoint so neither neighboring pose is favor
   for (let x = 185; x < 216; x++) occupancy[x] = 0;
   for (let x = 389; x < 414; x++) occupancy[x] = 0;
 
-  assert.deepEqual(findFrameBoundaries(occupancy, height, 3), [0, 200, 402, 600]);
+  assert.deepEqual(findFrameBoundaries(occupancy, height, 3), [0, 200, 401, 600]);
 });
 
 test("opaque or overlapping sheets fall back to stable nominal boundaries", () => {
