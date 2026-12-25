@@ -965,6 +965,8 @@ test("all contextual dictionary terms are present in their Japanese source conte
 
 
 test("contextual dictionary visual fit is verified for every locale on desktop and mobile", async ({ page }) => {
+  // The full 11-locale by 2-viewport visual sweep needs more than the 30s default.
+  test.setTimeout(90_000);
   await prepare(page);
   await page.locator("#settings-open").click();
   const languages = ["vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "fr", "en", "be"];
@@ -1612,6 +1614,9 @@ test("all six expressions of all 58 New Gen avatars render without empty crops",
   await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
   await expect(page.locator("#avatar-catalog [data-new-gen-avatar-id]")).toHaveCount(58);
 
+  const unexpectedClips = [];
+  const acceptedHappyCropExceptions = new Set(["109", "114", "129"]);
+
   for (const expression of ["neutral", "happy", "surprised", "sad", "angry", "cheering"]) {
     await page.evaluate(expressionId => {
       for (const host of document.querySelectorAll("#avatar-catalog [data-new-gen-avatar-id]")) {
@@ -1629,14 +1634,35 @@ test("all six expressions of all 58 New Gen avatars render without empty crops",
       const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
       let visiblePixels = 0;
       for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 32) visiblePixels++;
-      return { id: host.dataset.newGenAvatarId, visiblePixels };
+      return {
+        id: host.dataset.newGenAvatarId,
+        visiblePixels,
+        sourceCrop: canvas.dataset.newGenAvatarSourceCrop || "",
+        cropEdgeClipped: canvas.dataset.newGenAvatarCropEdgeClipped === "true",
+        frameBounds: canvas.dataset.newGenAvatarFrameBounds || "",
+        cropDiagnostic: canvas.dataset.newGenAvatarCropDiagnostic || ""
+      };
     }));
     expect(audit).toHaveLength(58);
     for (const row of audit) {
       expect(row.visiblePixels, expression + " crop for avatar " + row.id + " must not be empty").toBeGreaterThan(500);
+      expect(row.sourceCrop, expression + " crop for avatar " + row.id + " must expose source bounds").toMatch(/^\d+,\d+,\d+,\d+$/);
+      if (row.cropEdgeClipped && !(acceptedHappyCropExceptions.has(String(row.id)) && expression === "happy")) {
+        unexpectedClips.push({
+          avatar: row.id,
+          expression,
+          sourceCrop: row.sourceCrop,
+          diagnostic: row.cropDiagnostic
+        });
+      }
+      if (row.frameBounds) expect(row.frameBounds, expression + " crop for avatar " + row.id + " must expose valid frame boundaries").toMatch(/^\d+,\d+$/);
     }
     await screenshot(page, "new-gen-avatar-" + expression + "-all-58");
   }
+
+  // Collect every unexpected clipping case across all 348 poses before failing.
+  // This prevents CI from revealing only the first problematic avatar per run.
+  expect(unexpectedClips, "Unexpected avatar crop clipping across the complete 58-avatar × 6-expression audit").toEqual([]);
 });
 
 test("floating companion opens one actionable random suggestion; player-card avatar opens profile", async ({ page }) => {
