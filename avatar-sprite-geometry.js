@@ -70,16 +70,10 @@ function findAlphaComponents(alpha,width,height,threshold=32){
    area++;sumX+=x;sumY+=y;
    if(x<minX)minX=x;if(x>maxX)maxX=x;
    if(y<minY)minY=y;if(y>maxY)maxY=y;
-   const neighbors=[];
-   if(x>0)neighbors.push(index-1);
-   if(x+1<width)neighbors.push(index+1);
-   if(y>0)neighbors.push(index-width);
-   if(y+1<height)neighbors.push(index+width);
-   for(const next of neighbors){
-    if(visited[next])continue;
-    visited[next]=1;
-    if(alpha[next]>threshold)stack[top++]=next;
-   }
+   if(x>0&&!visited[index-1]){visited[index-1]=1;if(alpha[index-1]>threshold)stack[top++]=index-1;}
+   if(x+1<width&&!visited[index+1]){visited[index+1]=1;if(alpha[index+1]>threshold)stack[top++]=index+1;}
+   if(y>0&&!visited[index-width]){visited[index-width]=1;if(alpha[index-width]>threshold)stack[top++]=index-width;}
+   if(y+1<height&&!visited[index+width]){visited[index+width]=1;if(alpha[index+width]>threshold)stack[top++]=index+width;}
   }
   components.push({x:minX,y:minY,width:maxX-minX+1,height:maxY-minY+1,area,centerX:sumX/area,centerY:sumY/area});
  }
