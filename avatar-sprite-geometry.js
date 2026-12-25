@@ -17,6 +17,25 @@ function smoothedAt(occupancy,x){
  }
  return samples?total/samples:0;
 }
+function longestRun(values){
+ let current=0,best=0;
+ for(const value of values||[]){
+  if(value){current++;if(current>best)best=current;}
+  else current=0;
+ }
+ return best;
+}
+function edgeContactRuns(edges){
+ return {
+  left:longestRun(edges?.left),
+  right:longestRun(edges?.right),
+  top:longestRun(edges?.top),
+  bottom:longestRun(edges?.bottom)
+ };
+}
+function hasSignificantEdgeContact(runs,minRun=12){
+ return Object.values(runs||{}).some(length=>Number.isFinite(length)&&length>=minRun);
+}
 function findFrameBoundaries(occupancy,height,count){
  const width=occupancy&&occupancy.length;
  if(!width||!Number.isInteger(count)||count<1||!Number.isFinite(height)||height<1)return [];
@@ -53,5 +72,5 @@ function findFrameBoundaries(occupancy,height,count){
  boundaries.push(width);
  return boundaries;
 }
-return Object.freeze({findFrameBoundaries,nominalBoundaries});
+return Object.freeze({findFrameBoundaries,nominalBoundaries,longestRun,edgeContactRuns,hasSignificantEdgeContact});
 });
