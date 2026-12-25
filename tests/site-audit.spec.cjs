@@ -4526,6 +4526,25 @@ test("character profile renders honorary titles, keeps avatar changes in Setting
     expect(item.captionCenterDelta).toBeLessThan(1);
   }
 
+  const statsIconGeometry = await page.locator("#dashboard-progress-btn").evaluate(button => {
+    const image = button.querySelector(".player-shortcut-icon > img");
+    const sprite = button.querySelector(".important-icon--stats");
+    const buttonRect = button.getBoundingClientRect();
+    const imageRect = image.getBoundingClientRect();
+    return {
+      imageWidth: imageRect.width,
+      imageHeight: imageRect.height,
+      imageCenterDeltaX: Math.abs((imageRect.left + imageRect.right) / 2 - (buttonRect.left + buttonRect.right) / 2),
+      imageCenterOffsetY: (imageRect.top + imageRect.bottom) / 2 - (buttonRect.top + buttonRect.bottom) / 2,
+      spriteDisplay: getComputedStyle(sprite).display
+    };
+  });
+  expect(statsIconGeometry.imageWidth).toBe(38);
+  expect(statsIconGeometry.imageHeight).toBe(38);
+  expect(statsIconGeometry.imageCenterDeltaX).toBeLessThan(1);
+  expect(statsIconGeometry.imageCenterOffsetY).toBeCloseTo(2, 0);
+  expect(statsIconGeometry.spriteDisplay).toBe("none");
+
   await page.locator("#dashboard-avatar").click();
   await expect(page.locator("#screen-profile")).toHaveClass(/active/);
   await expect(page.locator("#kimatsu-change-avatar")).toHaveCount(0);
