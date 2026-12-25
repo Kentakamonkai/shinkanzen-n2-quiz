@@ -84,7 +84,11 @@ function expressionBounds(entry,expression,source){
  const spriteExpressions=(entry.expressions||[]).filter(item=>item.source==="sprite-sheet");
  const columns=spriteExpressions.length,index=Number(expression.visualOrder);
  if(!columns||!Number.isInteger(index)||index<0||index>=columns)return null;
- const boundaries=spriteFrameBounds(source,columns);
+ const detectedBoundaries=spriteFrameBounds(source,columns);
+ const geometry=window.NewGenAvatarSpriteGeometry;
+ const boundaries=geometry?.applyBoundaryOffsets
+  ?geometry.applyBoundaryOffsets(detectedBoundaries,entry.spriteFrameBoundaryOffsets)
+  :detectedBoundaries;
  const left=boundaries[index],right=boundaries[index+1];
  const crop=largestAlphaBounds(source,left,right);
  if(crop)crop.frameBounds=[left,right];
