@@ -248,3 +248,35 @@
 @media(prefers-reduced-motion:reduce){
   #screen-dashboard .player-card-actions .player-shortcut-hint{transition:none!important}
 }
+
+
+/* The Stats shortcut already contains a complete chart SVG. Keep its drawing
+   independent from the legacy sprite overlay, whose intrinsic box can skew
+   the apparent center on different button layouts. */
+#screen-dashboard #dashboard-progress-btn .player-shortcut-icon{
+  position:relative!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 44px!important;
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  min-height:44px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  line-height:0!important;
+}
+#screen-dashboard #dashboard-progress-btn .player-shortcut-icon>img{
+  display:block!important;
+  width:38px!important;
+  height:38px!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:contain!important;
+  transform:translateY(2px)!important;
+}
+#screen-dashboard #dashboard-progress-btn .important-icon--stats{
+  display:none!important;
+}
