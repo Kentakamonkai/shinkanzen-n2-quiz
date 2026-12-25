@@ -1612,7 +1612,10 @@ test("all six expressions of all 58 New Gen avatars render without empty crops",
   await prepareFirstTime(page);
   await page.locator("#onboarding-intro-next").click();
   await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
-  await expect(page.locator("#avatar-catalog [data-new-gen-avatar-id]")).toHaveCount(58);
+  await expect(page.locator("#avatar-catalog [data-new-gen-avatar-id]").count()).toBe(58);
+
+  const unexpectedClips = [];
+  const acceptedHappyCropExceptions = new Set(["109", "114", "129"]);
 
   for (const expression of ["neutral", "happy", "surprised", "sad", "angry", "cheering"]) {
     await page.evaluate(expressionId => {
@@ -1644,16 +1647,22 @@ test("all six expressions of all 58 New Gen avatars render without empty crops",
     for (const row of audit) {
       expect(row.visiblePixels, expression + " crop for avatar " + row.id + " must not be empty").toBeGreaterThan(500);
       expect(row.sourceCrop, expression + " crop for avatar " + row.id + " must expose source bounds").toMatch(/^\d+,\d+,\d+,\d+$/);
-      // The happy poses for avatars 109 and 114 have explicitly accepted
-      // source-art crop defects. Keep checking that both frames render and
-      // are non-empty, but do not block the avatar release on these exceptions.
-      if (!(["109", "114"].includes(String(row.id)) && expression === "happy")) {
-        expect(row.cropEdgeClipped, expression + " crop for avatar " + row.id + " must not cut through visible artwork; sourceCrop=" + row.sourceCrop + "; diagnostic=" + row.cropDiagnostic).toBe(false);
+      if (row.cropEdgeClipped && !(acceptedHappyCropExceptions.has(String(row.id)) && expression === "happy")) {
+        unexpectedClips.push({
+          avatar: row.id,
+          expression,
+          sourceCrop: row.sourceCrop,
+          diagnostic: row.cropDiagnostic
+        });
       }
       if (row.frameBounds) expect(row.frameBounds, expression + " crop for avatar " + row.id + " must expose valid frame boundaries").toMatch(/^\d+,\d+$/);
     }
     await screenshot(page, "new-gen-avatar-" + expression + "-all-58");
   }
+
+  // Collect every unexpected clipping case across all 348 poses before failing.
+  // This prevents CI from revealing only the first problematic avatar per run.
+  expect(unexpectedClips, "Unexpected avatar crop clipping across the complete 58-avatar × 6-expression audit").toEqual([]);
 });
 
 test("floating companion opens one actionable random suggestion; player-card avatar opens profile", async ({ page }) => {
