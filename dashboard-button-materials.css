@@ -253,7 +253,7 @@
 /* The Stats shortcut already contains a complete chart SVG. Keep its drawing
    independent from the legacy sprite overlay, whose intrinsic box can skew
    the apparent center on different button layouts. */
-#screen-dashboard #dashboard-progress-btn .player-shortcut-icon{
+#dashboard-progress-btn .player-shortcut-icon{
   position:relative!important;
   display:grid!important;
   place-items:center!important;
@@ -266,7 +266,7 @@
   padding:0!important;
   line-height:0!important;
 }
-#screen-dashboard #dashboard-progress-btn .player-shortcut-icon>img{
+#dashboard-progress-btn .player-shortcut-icon>img{
   display:block!important;
   width:38px!important;
   height:38px!important;
@@ -277,17 +277,17 @@
   object-fit:contain!important;
   transform:translateY(2px)!important;
 }
-#screen-dashboard #dashboard-progress-btn .important-icon--stats{
+#dashboard-progress-btn .important-icon--stats{
   display:none!important;
 }
 
 
 /* The shortcut buttons are icon-only: center each icon independently of the
    accessible label node, which otherwise occupies a grid/flex slot and shifts it. */
-#screen-dashboard .player-card-actions .profile-detail-btn{
+.player-card-actions .profile-detail-btn{
   position:relative!important;
 }
-#screen-dashboard .player-card-actions .profile-detail-btn .player-shortcut-icon{
+.player-card-actions .profile-detail-btn .player-shortcut-icon{
   position:absolute!important;
   left:50%!important;
   top:50%!important;
