@@ -280,3 +280,17 @@
 #screen-dashboard #dashboard-progress-btn .important-icon--stats{
   display:none!important;
 }
+
+
+/* The shortcut buttons are icon-only: center each icon independently of the
+   accessible label node, which otherwise occupies a grid/flex slot and shifts it. */
+#screen-dashboard .player-card-actions .profile-detail-btn{
+  position:relative!important;
+}
+#screen-dashboard .player-card-actions .profile-detail-btn .player-shortcut-icon{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  margin:0!important;
+  transform:translate(-50%,-50%)!important;
+}
