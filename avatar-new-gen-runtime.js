@@ -29,35 +29,79 @@ function largestAlphaBounds(source,left,right){
  const context=scratch.getContext("2d",{willReadFrequently:true});if(!context)return null;
  context.drawImage(source,x0,0,width,height,0,0,width,height);
  let pixels;try{pixels=context.getImageData(0,0,width,height).data;}catch(error){return null;}
- let minX=width,minY=height,maxX=-1,maxY=-1,visible=0;
+ let minX=width,minY=height,maxX=-1,maxY=-1,visible=0,transparentPixels=0,perimeterTransparent=0,perimeterSamples=0;
+ const edgeSamples={left:new Uint8Array(height),right:new Uint8Array(height),top:new Uint8Array(width),bottom:new Uint8Array(width)};
  for(let y=0;y<height;y++){
   for(let x=0;x<width;x++){
-   if(pixels[(y*width+x)*4+3]<=32)continue;
+   const alpha=pixels[(y*width+x)*4+3];
+   if(alpha<250){transparentPixels++;if(x===0||x===width-1||y===0||y===height-1)perimeterTransparent++;}
+   if(x===0||x===width-1||y===0||y===height-1)perimeterSamples++;
+   if(alpha<=32)continue;
+   if(x===0)edgeSamples.left[y]=1;
+   if(x===width-1)edgeSamples.right[y]=1;
+   if(y===0)edgeSamples.top[x]=1;
+   if(y===height-1)edgeSamples.bottom[x]=1;
    visible++;
    if(x<minX)minX=x;if(x>maxX)maxX=x;
    if(y<minY)minY=y;if(y>maxY)maxY=y;
   }
  }
  if(visible<500||maxX<minX||maxY<minY)return null;
- const pad=8;
- const bounds={x:x0+minX,y:minY,width:maxX-minX+1,height:maxY-minY+1};
+ const transparencyRatio=transparentPixels/(width*height);
+ const perimeterTransparencyRatio=perimeterSamples?perimeterTransparent/perimeterSamples:0;
+ const hasTransparentCanvas=transparencyRatio>0.01&&perimeterTransparencyRatio>0.08;
+ // A single edge pixel can be a sparkle or antialiasing. Treat only a substantial
+ // contiguous run of visible artwork on an edge as evidence of a cut silhouette.
+ const geometry=window.NewGenAvatarSpriteGeometry;
+ const edgeRuns=geometry?.edgeContactRuns?geometry.edgeContactRuns(edgeSamples):{
+  left:0,right:0,top:0,bottom:0
+ };
+ const edgeThreshold=Math.max(12,Math.ceil(Math.min(width,height)*0.04));
+ const edgeClipped=hasTransparentCanvas&&(geometry?.hasSignificantEdgeContact
+  ?geometry.hasSignificantEdgeContact(edgeRuns,edgeThreshold)
+  :Object.values(edgeRuns).some(length=>length>=edgeThreshold));
+ const pad=10;
+ const bounds={x:x0+minX,y:minY,width:maxX-minX+1,height:maxY-minY+1,edgeClipped,diagnostic:{transparencyRatio,perimeterTransparencyRatio,minX,minY,maxX,maxY,width,height,edgeRuns,edgeThreshold}};
  bounds.x=Math.max(x0,bounds.x-pad);bounds.y=Math.max(0,bounds.y-pad);
  bounds.width=Math.min(x1-bounds.x,bounds.width+pad*2);
  bounds.height=Math.min(source.naturalHeight-bounds.y,bounds.height+pad*2);
  return bounds;
 }
+const spriteBoundsCache=new WeakMap();
+function spriteFrameBounds(source,count){
+ let cached=spriteBoundsCache.get(source);
+ if(cached?.has(count))return cached.get(count);
+ const width=source.naturalWidth,height=source.naturalHeight;
+ const scratch=document.createElement("canvas");scratch.width=width;scratch.height=height;
+ const context=scratch.getContext("2d",{willReadFrequently:true});
+ if(!context)return Array.from({length:count+1},(_,i)=>Math.round(i*width/count));
+ context.drawImage(source,0,0,width,height);
+ let pixels;try{pixels=context.getImageData(0,0,width,height).data;}catch(error){return Array.from({length:count+1},(_,i)=>Math.round(i*width/count));}
+ const occupancy=new Uint32Array(width);
+ for(let y=0;y<height;y++){
+  const row=y*width*4;
+  for(let x=0;x<width;x++)if(pixels[row+x*4+3]>32)occupancy[x]++;
+ }
+ const geometry=window.NewGenAvatarSpriteGeometry;
+ const boundaries=geometry?geometry.findFrameBoundaries(occupancy,height,count):Array.from({length:count+1},(_,i)=>Math.round(i*width/count));
+ if(!cached){cached=new Map();spriteBoundsCache.set(source,cached);}
+ cached.set(count,boundaries);
+ return boundaries;
+}
 function expressionSource(entry,expression){
  return expression.source==="standalone-pose"?expression.asset:entry.asset;
 }
 function expressionBounds(entry,expression,source){
- if(expression.id==="neutral"&&entry.portraitCrop)return entry.portraitCrop;
+ if(expression.id==="neutral"&&entry.portraitCrop)return {...entry.portraitCrop,edgeClipped:false};
  if(expression.source==="standalone-pose")return largestAlphaBounds(source,0,source.naturalWidth);
  const spriteExpressions=(entry.expressions||[]).filter(item=>item.source==="sprite-sheet");
  const columns=spriteExpressions.length,index=Number(expression.visualOrder);
  if(!columns||!Number.isInteger(index)||index<0||index>=columns)return null;
- const left=Math.round(index*source.naturalWidth/columns);
- const right=Math.round((index+1)*source.naturalWidth/columns);
- return largestAlphaBounds(source,left,right);
+ const boundaries=spriteFrameBounds(source,columns);
+ const left=boundaries[index],right=boundaries[index+1];
+ const crop=largestAlphaBounds(source,left,right);
+ if(crop)crop.frameBounds=[left,right];
+ return crop;
 }
 function renderExpression(state,expressionId){
  const expression=state.entry.expressions.find(item=>item.id===expressionId);
@@ -84,6 +128,10 @@ function renderExpression(state,expressionId){
   const width=crop.width*scale,height=crop.height*scale;
   const x=(targetWidth-width)/2,y=(targetHeight-height)/2;
   try{context.clearRect(0,0,targetWidth,targetHeight);context.drawImage(state.source,crop.x,crop.y,crop.width,crop.height,x,y,width,height);}catch(error){fail();return;}
+  state.canvas.dataset.newGenAvatarSourceCrop=[crop.x,crop.y,crop.width,crop.height].join(",");
+  state.canvas.dataset.newGenAvatarCropEdgeClipped=String(Boolean(crop.edgeClipped));
+  if(crop.diagnostic)state.canvas.dataset.newGenAvatarCropDiagnostic=JSON.stringify(crop.diagnostic);
+  if(crop.frameBounds)state.canvas.dataset.newGenAvatarFrameBounds=crop.frameBounds.join(",");
   state.canvas.dataset.newGenAvatarReady="true";
   state.canvas.dataset.newGenAvatarReadyExpression=expression.id;
   state.host.classList.remove("new-gen-avatar-error");
