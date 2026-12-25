@@ -80,8 +80,14 @@ function findAlphaComponents(alpha,width,height,threshold=32){
  return components.sort((a,b)=>b.area-a.area);
 }
 function gapBetween(a,b){
- const dx=Math.max(0,a.x-(b.x+b.width-1),b.x-(a.x+a.width-1));
- const dy=Math.max(0,a.y-(b.y+b.height-1),b.y-(a.y+a.height-1));
+ // Bounds accumulated during segmentation store right/bottom, while raw
+ // components store width/height. Normalize both shapes before measuring.
+ const aRight=Number.isFinite(a.right)?a.right:a.x+a.width-1;
+ const bRight=Number.isFinite(b.right)?b.right:b.x+b.width-1;
+ const aBottom=Number.isFinite(a.bottom)?a.bottom:a.y+a.height-1;
+ const bBottom=Number.isFinite(b.bottom)?b.bottom:b.y+b.height-1;
+ const dx=Math.max(0,a.x-bRight-1,b.x-aRight-1);
+ const dy=Math.max(0,a.y-bBottom-1,b.y-aBottom-1);
  return Math.hypot(dx,dy);
 }
 /*
