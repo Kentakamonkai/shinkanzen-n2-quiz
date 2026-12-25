@@ -1612,7 +1612,7 @@ test("all six expressions of all 58 New Gen avatars render without empty crops",
   await prepareFirstTime(page);
   await page.locator("#onboarding-intro-next").click();
   await expect(page.locator("#screen-onboarding-avatar")).toHaveClass(/active/);
-  await expect(page.locator("#avatar-catalog [data-new-gen-avatar-id]").count()).toBe(58);
+  await expect(page.locator("#avatar-catalog [data-new-gen-avatar-id]")).toHaveCount(58);
 
   const unexpectedClips = [];
   const acceptedHappyCropExceptions = new Set(["109", "114", "129"]);
