@@ -37,10 +37,7 @@ function findFrameBoundaries(occupancy,height,count){
     best=x;bestScore=score;bestDistance=distance;
    }
   }
-  // A gutter is useful only when it is genuinely sparse; opaque or overlapping sheets keep their nominal grid.
   if(bestScore>height*.03){boundaries.push(nominal);continue;}
-  // Center the crop boundary inside the whole low-alpha gutter. Picking its first pixel
-  // shifts every following frame into the previous pose and clips the next pose.
   const valleyLimit=bestScore+Math.max(1,height*.008);
   let valleyLeft=best,valleyRight=best;
   while(valleyLeft>low&&smoothedAt(occupancy,valleyLeft-1)<=valleyLimit)valleyLeft--;
@@ -53,5 +50,73 @@ function findFrameBoundaries(occupancy,height,count){
  boundaries.push(width);
  return boundaries;
 }
-return Object.freeze({findFrameBoundaries,nominalBoundaries});
+
+/*
+ * Extract 4-connected alpha components from a single frame region. Isolated
+ * pixels and neighboring-frame remnants remain separate instead of expanding
+ * the character's bounding box to the edge of the cell.
+ */
+function findAlphaComponents(alpha,width,height,threshold=32){
+ if(!alpha||!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||alpha.length!==width*height)return [];
+ const visited=new Uint8Array(alpha.length),stack=new Int32Array(alpha.length),components=[];
+ for(let start=0;start<alpha.length;start++){
+  if(visited[start])continue;
+  visited[start]=1;
+  if(alpha[start]<=threshold)continue;
+  let top=0;stack[top++]=start;
+  let minX=width,minY=height,maxX=-1,maxY=-1,area=0,sumX=0,sumY=0;
+  while(top){
+   const index=stack[--top],x=index%width,y=(index/width)|0;
+   area++;sumX+=x;sumY+=y;
+   if(x<minX)minX=x;if(x>maxX)maxX=x;
+   if(y<minY)minY=y;if(y>maxY)maxY=y;
+   const neighbors=[];
+   if(x>0)neighbors.push(index-1);
+   if(x+1<width)neighbors.push(index+1);
+   if(y>0)neighbors.push(index-width);
+   if(y+1<height)neighbors.push(index+width);
+   for(const next of neighbors){
+    if(visited[next])continue;
+    visited[next]=1;
+    if(alpha[next]>threshold)stack[top++]=next;
+   }
+  }
+  components.push({x:minX,y:minY,width:maxX-minX+1,height:maxY-minY+1,area,centerX:sumX/area,centerY:sumY/area});
+ }
+ return components.sort((a,b)=>b.area-a.area);
+}
+function gapBetween(a,b){
+ const dx=Math.max(0,a.x-(b.x+b.width-1),b.x-(a.x+a.width-1));
+ const dy=Math.max(0,a.y-(b.y+b.height-1),b.y-(a.y+a.height-1));
+ return Math.hypot(dx,dy);
+}
+/*
+ * Keep the dominant character component plus substantial nearby components
+ * (hands, ears, tails, accessories). Distant sparkles and tiny edge noise are
+ * excluded. The thresholds are relative to the measured subject, not the
+ * image dimensions alone.
+ */
+function findCharacterBounds(alpha,width,height,threshold=32){
+ const components=findAlphaComponents(alpha,width,height,threshold).filter(item=>item.area>=12);
+ if(!components.length)return null;
+ const primary=components[0];
+ let bounds={x:primary.x,y:primary.y,right:primary.x+primary.width-1,bottom:primary.y+primary.height-1,area:primary.area};
+ const included=new Set([primary]);
+ const minArea=Math.max(12,Math.ceil(primary.area*.0025));
+ const maxGap=Math.max(18,Math.min(width,height)*.045);
+ let changed=true;
+ while(changed){
+  changed=false;
+  for(const component of components){
+   if(included.has(component)||component.area<minArea)continue;
+   const candidate={x:component.x,y:component.y,right:component.x+component.width-1,bottom:component.y+component.height-1};
+   if(gapBetween(bounds,candidate)>maxGap)continue;
+   included.add(component);bounds.x=Math.min(bounds.x,candidate.x);bounds.y=Math.min(bounds.y,candidate.y);
+   bounds.right=Math.max(bounds.right,candidate.right);bounds.bottom=Math.max(bounds.bottom,candidate.bottom);
+   bounds.area+=component.area;changed=true;
+  }
+ }
+ return {x:bounds.x,y:bounds.y,width:bounds.right-bounds.x+1,height:bounds.bottom-bounds.y+1,area:bounds.area,componentCount:included.size,primaryArea:primary.area};
+}
+return Object.freeze({findFrameBoundaries,nominalBoundaries,findAlphaComponents,findCharacterBounds});
 });
