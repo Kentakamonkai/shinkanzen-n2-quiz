@@ -30,12 +30,17 @@ function largestAlphaBounds(source,left,right){
  context.drawImage(source,x0,0,width,height,0,0,width,height);
  let pixels;try{pixels=context.getImageData(0,0,width,height).data;}catch(error){return null;}
  let minX=width,minY=height,maxX=-1,maxY=-1,visible=0,transparentPixels=0,perimeterTransparent=0,perimeterSamples=0;
+ const edgeSamples={left:new Uint8Array(height),right:new Uint8Array(height),top:new Uint8Array(width),bottom:new Uint8Array(width)};
  for(let y=0;y<height;y++){
   for(let x=0;x<width;x++){
    const alpha=pixels[(y*width+x)*4+3];
    if(alpha<250){transparentPixels++;if(x===0||x===width-1||y===0||y===height-1)perimeterTransparent++;}
    if(x===0||x===width-1||y===0||y===height-1)perimeterSamples++;
    if(alpha<=32)continue;
+   if(x===0)edgeSamples.left[y]=1;
+   if(x===width-1)edgeSamples.right[y]=1;
+   if(y===0)edgeSamples.top[x]=1;
+   if(y===height-1)edgeSamples.bottom[x]=1;
    visible++;
    if(x<minX)minX=x;if(x>maxX)maxX=x;
    if(y<minY)minY=y;if(y>maxY)maxY=y;
@@ -45,10 +50,18 @@ function largestAlphaBounds(source,left,right){
  const transparencyRatio=transparentPixels/(width*height);
  const perimeterTransparencyRatio=perimeterSamples?perimeterTransparent/perimeterSamples:0;
  const hasTransparentCanvas=transparencyRatio>0.01&&perimeterTransparencyRatio>0.08;
- // Flag clipping only when visible pixels actually reach the crop edge. A 1–2 px antialiased margin is not clipping; the previous near-edge heuristic produced false positives for tightly framed poses such as avatar 105 / happy.
- const edgeClipped=hasTransparentCanvas&&(minX===0||maxX===width-1||minY===0||maxY===height-1);
+ // A single edge pixel can be a sparkle or antialiasing. Treat only a substantial
+ // contiguous run of visible artwork on an edge as evidence of a cut silhouette.
+ const geometry=window.NewGenAvatarSpriteGeometry;
+ const edgeRuns=geometry?.edgeContactRuns?geometry.edgeContactRuns(edgeSamples):{
+  left:0,right:0,top:0,bottom:0
+ };
+ const edgeThreshold=Math.max(12,Math.ceil(Math.min(width,height)*0.04));
+ const edgeClipped=hasTransparentCanvas&&(geometry?.hasSignificantEdgeContact
+  ?geometry.hasSignificantEdgeContact(edgeRuns,edgeThreshold)
+  :Object.values(edgeRuns).some(length=>length>=edgeThreshold));
  const pad=10;
- const bounds={x:x0+minX,y:minY,width:maxX-minX+1,height:maxY-minY+1,edgeClipped,diagnostic:{transparencyRatio,perimeterTransparencyRatio,minX,minY,maxX,maxY,width,height}};
+ const bounds={x:x0+minX,y:minY,width:maxX-minX+1,height:maxY-minY+1,edgeClipped,diagnostic:{transparencyRatio,perimeterTransparencyRatio,minX,minY,maxX,maxY,width,height,edgeRuns,edgeThreshold}};
  bounds.x=Math.max(x0,bounds.x-pad);bounds.y=Math.max(0,bounds.y-pad);
  bounds.width=Math.min(x1-bounds.x,bounds.width+pad*2);
  bounds.height=Math.min(source.naturalHeight-bounds.y,bounds.height+pad*2);
