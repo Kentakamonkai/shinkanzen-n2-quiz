@@ -965,6 +965,8 @@ test("all contextual dictionary terms are present in their Japanese source conte
 
 
 test("contextual dictionary visual fit is verified for every locale on desktop and mobile", async ({ page }) => {
+  // The full 11-locale by 2-viewport visual sweep needs more than the 30s default.
+  test.setTimeout(90_000);
   await prepare(page);
   await page.locator("#settings-open").click();
   const languages = ["vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "fr", "en", "be"];
@@ -1645,7 +1647,7 @@ test("all six expressions of all 58 New Gen avatars render without empty crops",
       // Avatar 109's happy pose is an accepted, known source-art crop defect.
       // Keep checking that the frame renders and is non-empty, but do not block
       // the complete avatar release on this one explicitly waived expression.
-      if (!(row.id === 109 && expression === "happy")) {
+      if (!(String(row.id) === "109" && expression === "happy")) {
         expect(row.cropEdgeClipped, expression + " crop for avatar " + row.id + " must not cut through visible artwork; sourceCrop=" + row.sourceCrop + "; diagnostic=" + row.cropDiagnostic).toBe(false);
       }
       if (row.frameBounds) expect(row.frameBounds, expression + " crop for avatar " + row.id + " must expose valid frame boundaries").toMatch(/^\d+,\d+$/);
