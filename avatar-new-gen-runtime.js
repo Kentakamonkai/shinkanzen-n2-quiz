@@ -29,30 +29,31 @@ function largestAlphaBounds(source,left,right){
  const context=scratch.getContext("2d",{willReadFrequently:true});if(!context)return null;
  context.drawImage(source,x0,0,width,height,0,0,width,height);
  let pixels;try{pixels=context.getImageData(0,0,width,height).data;}catch(error){return null;}
- let minX=width,minY=height,maxX=-1,maxY=-1,visible=0,transparentPixels=0,perimeterTransparent=0,perimeterSamples=0;
+ const alpha=new Uint8Array(width*height);
+ let transparentPixels=0,perimeterTransparent=0,perimeterSamples=0;
  for(let y=0;y<height;y++){
   for(let x=0;x<width;x++){
-   const alpha=pixels[(y*width+x)*4+3];
-   if(alpha<250){transparentPixels++;if(x===0||x===width-1||y===0||y===height-1)perimeterTransparent++;}
+   const value=pixels[(y*width+x)*4+3],index=y*width+x;
+   alpha[index]=value;
+   if(value<250){transparentPixels++;if(x===0||x===width-1||y===0||y===height-1)perimeterTransparent++;}
    if(x===0||x===width-1||y===0||y===height-1)perimeterSamples++;
-   if(alpha<=32)continue;
-   visible++;
-   if(x<minX)minX=x;if(x>maxX)maxX=x;
-   if(y<minY)minY=y;if(y>maxY)maxY=y;
   }
  }
- if(visible<500||maxX<minX||maxY<minY)return null;
+ const geometry=window.NewGenAvatarSpriteGeometry;
+ if(!geometry?.findCharacterBounds)return null;
+ const bounds=geometry.findCharacterBounds(alpha,width,height,32);
+ if(!bounds||bounds.area<500)return null;
  const transparencyRatio=transparentPixels/(width*height);
  const perimeterTransparencyRatio=perimeterSamples?perimeterTransparent/perimeterSamples:0;
  const hasTransparentCanvas=transparencyRatio>0.01&&perimeterTransparencyRatio>0.08;
- // Flag clipping only when visible pixels actually reach the crop edge. A 1–2 px antialiased margin is not clipping; the previous near-edge heuristic produced false positives for tightly framed poses such as avatar 105 / happy.
- const edgeClipped=hasTransparentCanvas&&(minX===0||maxX===width-1||minY===0||maxY===height-1);
+ const edgeClipped=hasTransparentCanvas&&(bounds.x===0||bounds.y===0||bounds.x+bounds.width>=width||bounds.y+bounds.height>=height);
  const pad=10;
- const bounds={x:x0+minX,y:minY,width:maxX-minX+1,height:maxY-minY+1,edgeClipped,diagnostic:{transparencyRatio,perimeterTransparencyRatio,minX,minY,maxX,maxY,width,height}};
- bounds.x=Math.max(x0,bounds.x-pad);bounds.y=Math.max(0,bounds.y-pad);
- bounds.width=Math.min(x1-bounds.x,bounds.width+pad*2);
- bounds.height=Math.min(source.naturalHeight-bounds.y,bounds.height+pad*2);
- return bounds;
+ const x=Math.max(0,bounds.x-pad),y=Math.max(0,bounds.y-pad);
+ return {
+  x:x0+x,y,width:Math.min(width-x,bounds.width+pad*2),height:Math.min(height-y,bounds.height+pad*2),
+  edgeClipped,
+  diagnostic:{transparencyRatio,perimeterTransparencyRatio,minX:bounds.x,minY:bounds.y,maxX:bounds.x+bounds.width-1,maxY:bounds.y+bounds.height-1,width,height,componentCount:bounds.componentCount,primaryArea:bounds.primaryArea}
+ };
 }
 const spriteBoundsCache=new WeakMap();
 function spriteFrameBounds(source,count){
