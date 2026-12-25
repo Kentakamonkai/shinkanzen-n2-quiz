@@ -1,10 +1,11 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v126";
+const CACHE_NAME = "akamonkai-study-pwa-v128";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest?v=20261223-kimatsu-app-icon2",
   "./scripts/progress-chart-utils.js",
+  "./avatar-sprite-geometry.js",
   "./avatar-new-gen-runtime.js",
   "./avatar-reactions.js",
   "./avatar-reactions.css",

@@ -550,13 +550,16 @@
         "expressionCount": 6,
         "sourceAssetUnmodified": true
       },
-      "notes": "All six poses are present in the individual source sheet.",
+      "notes": "All six poses are present in the individual source sheet. The first inter-frame boundary is shifted 8 px left so the happy pose's extended hand stays inside its crop.",
       "portraitCrop": {
         "x": 25,
         "y": 184,
         "width": 199,
         "height": 428,
         "expression": "neutral"
+      },
+      "spriteFrameBoundaryOffsets": {
+        "1": -8
       }
     },
     {
