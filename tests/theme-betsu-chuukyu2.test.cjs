@@ -15,7 +15,7 @@ test("中級2 テーマ別 data bank contains all six lessons and all question c
  assert.equal(d.questions.length,338);
  assert.equal(d.kanji_questions.length,6);
  assert.equal(d.kanji_questions.reduce((n,c)=>n+c.questions.length,0),188);
- assert.deepEqual(d.kanji_questions.map(c=>c.chapter),["第8課","第9課","第10課","第11課","第12課","第13課"]);
+ assert.equal(Array.from(d.kanji_questions,c=>c.chapter).join("|"),"第8課|第9課|第10課|第11課|第12課|第13課");
  for(const q of [...d.vocabulary_questions,...d.questions]){
   assert.ok(q.id);
   assert.equal(Object.keys(q.options).length,4);
