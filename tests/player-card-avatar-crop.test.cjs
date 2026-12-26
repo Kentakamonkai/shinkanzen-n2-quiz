@@ -9,7 +9,7 @@ const css = fs.readFileSync(path.join(root, "player-card-avatar-crop.css"), "utf
 
 test("player-card avatar crop is loaded and scoped to the dashboard portrait", () => {
   assert.match(html, /player-card-avatar-crop\.css\?v=/);
-  assert.match(css, /#screen-dashboard \.player-summary-card #dashboard-avatar/);
+  assert.match(css, /:is\\(#screen-dashboard, #screen-dashboard-chuukyu2\\) \\.player-summary-card :is\\(#dashboard-avatar, #chuukyu2-dashboard-avatar\\)/);
   assert.match(css, /overflow:\s*hidden/);
   assert.match(css, /transform:\s*scale\(1\.32\)/);
   assert.doesNotMatch(css, /#profile-avatar|#avatar-preview/);
