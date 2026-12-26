@@ -23,7 +23,7 @@ test("statistics use the live application language before any persisted fallback
 test("mini-game title artwork overlaps the arcade panel by the requested 40 percent", () => {
   assert.match(html, /class="arcade-heading-art"[^>]+src="assets\/mini-game-button-transparent\.png"/);
   assert.match(css, /:is\\(#screen-dashboard, #screen-dashboard-chuukyu2\\) \\.arcade-zone\\{overflow:visible\\}/););
-  assert.match(css, /#screen-dashboard \.arcade-heading-art\{margin-top:-80px/);
+  assert.match(css, /:is\\(#screen-dashboard, #screen-dashboard-chuukyu2\\) \\.arcade-heading-art\\{margin-top:-80px/););
   assert.match(css, /@media\(max-width:560px\)\{#screen-dashboard \.arcade-heading-art\{margin-top:-60px/);
 });
 
