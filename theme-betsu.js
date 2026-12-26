@@ -1,6 +1,6 @@
 "use strict";
 (()=>{
-const D=window.THEME_BETSU_DATA;if(!D)return;
+const D=window.THEME_BETSU_DATA;if(!D)return;const TB2=window.THEME_BETSU_CHUUKYU2_DATA||null;
 const EXTRA={
 fr:{all:"Tout sélectionner",format:"FORMAT DE SESSION",count:"Nombre de questions",length:"Choisis la longueur de ton entraînement.",selected:"chapitres sélectionnés",start:"Commencer"},
 en:{all:"Select all",format:"SESSION FORMAT",count:"Number of questions",length:"Choose your practice length.",selected:"chapters selected",start:"Start"},
@@ -47,21 +47,66 @@ ne:{intro:"पहिले श्रेणी र त्यसपछि पा�
 my:{intro:"အမျိုးအစားကိုရွေးပြီး သင်ခန်းစာကိုရွေးပါ။",vocab:"新しい言葉 · ဝေါဟာရ",grammar:"使いましょう · သဒ္ဒါ",kanji:"漢字を練習しましょう · ခန်းဂျိ",vocabNote:"စကားလုံးတစ်လုံးစီအတွက် ကွက်လပ်ပါသော ဝါကျတစ်ကြောင်းရှိသည်။ အကြောင်းအရာနှင့် ကိုက်ညီသော စကားလုံးကို ရွေးပါ။",grammarNote:"မေးခွန်းများကို ရရှိနိုင်သော ဥပမာဝါကျများအပေါ် အခြေခံထားသည်။",kanjiNote:"ဟီရာဂနဖြင့် ဖတ်ပုံကို ရိုက်ပါ။ A = ဖတ်/ရေး၊ B = ဖတ်ရန်သာ။",chapter:"သင်ခန်းစာ",start:"စတင်",back:"နောက်သို့",check:"စစ်ဆေး",next:"နောက်မေးခွန်း",finish:"ပြီးဆုံး",correct:"မှန်ကန်သည်!",wrong:"မမှန်သေးပါ။",answer:"အဖြေမှန်",write:"ဟီရာဂနဖြင့် ဖတ်ပုံရေးပါ",read:"ဖတ်ပုံမှန်ကို ရွေးပါ။",meaning:"အဓိပ္ပာယ်မှန်ကို ရွေးပါ။",identify:"ဤဖတ်ပုံနှင့်ကိုက်ညီသော စကားလုံးကို ရွေးပါ။",grammarPrompt:"ဤဝါကျတွင် မည်သည့်သဒ္ဒါအချက်ကို ပြထားသနည်း?",progress:"မေးခွန်း",done:"လေ့ကျင့်မှု ပြီးဆုံး",score:"ရလဒ်",retry:"ပြန်လုပ်ရန်",all:"第1～7課",A:"A · ဖတ်/ရေး",B:"B · ဖတ်ရန်သာ",kanjiPrompt:"ဤစကားလုံး၏ ဖတ်ပုံကို ဟီရာဂနဖြင့် ရိုက်ပါ:",empty:"အဖြေထည့်ပါ။",vocabBlankLabel:"ဝါကျကို ပြည့်စုံစေမည့် စကားလုံးကို ရွေးပါ:",grammarBlankLabel:"ဝါကျကို ပြည့်စုံစေမည့် သဒ္ဒါအသုံးအနှုန်းကို ရွေးပါ:",hint:"ပုဒ်ဖြတ်ပုဒ်ရပ်နှင့် နေရာလွတ် အနည်းငယ်ကွာခြားမှုကို လက်ခံသည်။",pageTitle:"テーマ別",chooseCategory:"စတင်ရန် အမျိုးအစားတစ်ခုကို ရွေးပါ။",vocabCategory:"ဝေါဟာရ",grammarCategory:"သဒ္ဒါ",kanjiCategory:"ခန်းဂျိ",allChapters:"သင်ခန်းစာအားလုံး (၁–၅)"},
 be:{intro:"Выберы катэгорыю, а затым урок.",vocab:"新しい言葉 · Слоўнік",grammar:"使いましょう · Граматыка",kanji:"漢字を練習しましょう · Кандзі",vocabNote:"Для кожнага слова ёсць сказ з пропускам: выберы слова, якое падыходзіць паводле кантэксту.",grammarNote:"Пытанні складзены на аснове наяўных прыкладаў.",kanjiNote:"Увядзі чытанне хіраганай. A = чытаць і пісаць; B = толькі чытаць.",chapter:"Урок",start:"Пачаць",back:"Назад",check:"Праверыць",next:"Наступнае пытанне",finish:"Завяршыць",correct:"Правільна!",wrong:"Не зусім.",answer:"Правільны адказ",write:"Увядзі чытанне хіраганай",read:"Выберы правільнае чытанне.",meaning:"Выберы правільнае значэнне.",identify:"Выберы слова для гэтага чытання.",grammarPrompt:"Якая граматычная тэма паказана ў гэтым сказе?",progress:"Пытанне",done:"Практыка завершана",score:"Вынік",retry:"Паўтарыць",all:"第1～7課",A:"A · Чытанне і пісьмо",B:"B · Толькі чытанне",kanjiPrompt:"Увядзі чытанне гэтага слова хіраганай:",empty:"Увядзі адказ.",vocabBlankLabel:"Выберы слова, якое дапоўніць сказ:",grammarBlankLabel:"Выберы граматычны выраз, які правільна дапоўніць сказ:",hint:"Невялікія адрозненні ў знаках прыпынку і прабелах не ўлічваюцца.",pageTitle:"テーマ別",chooseCategory:"Выберы катэгорыю, каб пачаць.",vocabCategory:"Лексіка",grammarCategory:"Граматыка",kanjiCategory:"Кандзі",allChapters:"Усе ўрокі (1–7)"}
 };
-let category="",chapter=1,questions=[],pos=0,correct=0,checked=false,themeSessionId="",themeSessionCreatedAt="",themeBank=[],themeAnswers={};
+let courseLevel="",category="",chapter=1,questions=[],pos=0,correct=0,checked=false,themeSessionId="",themeSessionCreatedAt="",themeBank=[],themeAnswers={};
 const avatarTracker=window.KIMATSUAvatarReactions?.createTracker?.()||null;
 const $=id=>document.getElementById(id);
 const lang=()=>$( "language-select")?.value||$("settings-language-select")?.value||"fr";
 const L=()=>LANG[lang()]||LANG.fr;
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const chapters=[1,2,3,4,5,6,7];const selectedChapters=new Set();let questionCount=25;
-function open(){category="";selectedChapters.clear();questionCount=25;$("theme-back").classList.remove("hidden");$("theme-category-grid").innerHTML=[["vocab",L().vocabCategory],["grammar",L().grammarCategory],["kanji",L().kanjiCategory]].map(([id,title])=>'<button class="theme-category-card" data-theme-cat="'+id+'"><span>'+title+'</span></button>').join("");$("theme-chapter-panel").classList.add("hidden");$("theme-practice-panel").classList.add("hidden");$("theme-heading").textContent=L().pageTitle;$("theme-intro").textContent=L().chooseCategory;$("theme-back").textContent="戻る";screen("theme-betsu");}
+const selectedChapters=new Set();let questionCount=25;
+const chaptersForLevel=()=>courseLevel==="chuukyu2"?[8,9,10,11,12,13]:[1,2,3,4,5,6,7];
+const chapterRangeLabel=()=>courseLevel==="chuukyu2"?"第8～13課":"第1～7課";
+const levelCopy=()=>({
+fr:{chooseLevel:"Choisis un niveau pour commencer.",chooseCategory:"Choisis une catégorie pour ce niveau.",back:"Changer de niveau"},
+en:{chooseLevel:"Choose a level to begin.",chooseCategory:"Choose a category for this level.",back:"Change level"},
+vi:{chooseLevel:"Chọn cấp độ để bắt đầu.",chooseCategory:"Chọn danh mục cho cấp độ này.",back:"Đổi cấp độ"},
+"zh-CN":{chooseLevel:"请选择学习级别。",chooseCategory:"请选择此级别的学习类别。",back:"更改级别"},
+"zh-TW":{chooseLevel:"請選擇學習級別。",chooseCategory:"請選擇此級別的學習類別。",back:"更改級別"},
+ko:{chooseLevel:"학습 레벨을 선택하세요.",chooseCategory:"이 레벨의 학습 분야를 선택하세요.",back:"레벨 변경"},
+es:{chooseLevel:"Elige un nivel para empezar.",chooseCategory:"Elige una categoría para este nivel.",back:"Cambiar de nivel"},
+it:{chooseLevel:"Scegli un livello per iniziare.",chooseCategory:"Scegli una categoria per questo livello.",back:"Cambia livello"},
+ne:{chooseLevel:"सुरु गर्न स्तर छान्नुहोस्।",chooseCategory:"यो स्तरका लागि श्रेणी छान्नुहोस्।",back:"स्तर बदल्नुहोस्"},
+my:{chooseLevel:"စတင်ရန် အဆင့်ကို ရွေးပါ။",chooseCategory:"ဤအဆင့်အတွက် အမျိုးအစားကို ရွေးပါ။",back:"အဆင့်ပြောင်းရန်"},
+be:{chooseLevel:"Выберы ўзровень, каб пачаць.",chooseCategory:"Выберы катэгорыю для гэтага ўзроўню.",back:"Змяніць узровень"}
+})[lang()]||{chooseLevel:"Choose a level to begin.",chooseCategory:"Choose a category for this level.",back:"Change level"};
+const kanjiWritingInstruction=()=>({
+fr:"Écris en kanji le mot correspondant à cette lecture :",
+en:"Write the kanji corresponding to this reading:",
+vi:"Viết kanji tương ứng với cách đọc này:",
+"zh-CN":"请写出与此读音对应的汉字：",
+"zh-TW":"請寫出與此讀音對應的漢字：",
+ko:"이 읽기에 해당하는 한자를 쓰세요:",
+es:"Escribe el kanji correspondiente a esta lectura:",
+it:"Scrivi il kanji corrispondente a questa lettura:",
+ne:"यस पढाइसँग मिल्ने कान्जी लेख्नुहोस्:",
+my:"ဤဖတ်ပုံနှင့် ကိုက်ညီသော ကန်ဂျိကို ရေးပါ။",
+be:"Напішы кандзі, якое адпавядае гэтаму чытанню:"
+})[lang()]||"Write the kanji corresponding to this reading:";
+function renderLevelSelection(){
+ const copy=levelCopy();
+ $("theme-category-grid").innerHTML=[
+  ["chuukyu1","中級1","第1課〜第7課"],
+  ["chuukyu2","中級2","第8課〜第13課"]
+ ].map(([id,title,range])=>'<button class="theme-category-card theme-level-card" type="button" data-theme-level="'+id+'"><span>'+title+'</span><small>'+range+'</small></button>').join("");
+ $("theme-chapter-panel").classList.add("hidden");$("theme-practice-panel").classList.add("hidden");
+ $("theme-intro").textContent=copy.chooseLevel;
+ const eyebrow=document.getElementById("theme-page-eyebrow");if(eyebrow)eyebrow.textContent="テーマ別";
+}
+function renderCategorySelection(){
+ const copy=levelCopy();
+ $("theme-category-grid").innerHTML='<button class="theme-category-card theme-level-back" type="button" data-theme-level-back><span>← '+esc(copy.back)+'</span></button>'+[["vocab",L().vocabCategory],["grammar",L().grammarCategory],["kanji",L().kanjiCategory]].map(([id,title])=>'<button class="theme-category-card" type="button" data-theme-cat="'+id+'"><span>'+title+'</span></button>').join("");
+ $("theme-intro").textContent=L().chooseCategory;
+ const eyebrow=document.querySelector(".subject-page-hero-copy .eyebrow");if(eyebrow)eyebrow.textContent="テーマ別 · "+(courseLevel==="chuukyu2"?"中級2 · 第8課〜第13課":"中級1 · 第1課〜第7課");
+}
+function open(){courseLevel="";category="";selectedChapters.clear();questionCount=25;$("theme-back").classList.remove("hidden");$("theme-heading").textContent=L().pageTitle;$("theme-back").textContent="戻る";renderLevelSelection();screen("theme-betsu");}
+function chooseLevel(id){if(id!=="chuukyu1"&&id!=="chuukyu2")return;if(id==="chuukyu2"&&!TB2){$("theme-intro").textContent="中級2 data unavailable";return;}courseLevel=id;category="";selectedChapters.clear();questionCount=25;renderCategorySelection();$("theme-chapter-panel").classList.add("hidden");$("theme-practice-panel").classList.add("hidden");}
 function choose(id){category=id;selectedChapters.clear();$("theme-category-title").textContent=({vocab:L().vocabCategory,grammar:L().grammarCategory,kanji:L().kanjiCategory})[id];renderChapterSelection();$("theme-chapter-panel").classList.remove("hidden");$("theme-practice-panel").classList.add("hidden");}
 function renderChapterSelection(){
- const grid=$("theme-chapter-grid"),e=E(),countKey=category==="vocab"?"vocabulary":category;
- grid.innerHTML='<button class="theme-chapter-card theme-all-chapters" data-theme-ch="all"><span>'+"第1～7課"+'</span></button>'+chapters.map(ch=>'<button class="theme-chapter-card'+(selectedChapters.has(ch)?" selected":"")+'" data-theme-ch="'+ch+'" aria-pressed="'+selectedChapters.has(ch)+'"><span>第'+["１","２","３","４","５","６","７"][ch-1]+'課</span></button>').join("");
+ const chapters=chaptersForLevel(),grid=$("theme-chapter-grid"),e=E();
+ grid.innerHTML='<button class="theme-chapter-card theme-all-chapters" type="button" data-theme-ch="all"><span>'+chapterRangeLabel()+'</span></button>'+chapters.map(ch=>'<button class="theme-chapter-card'+(selectedChapters.has(ch)?" selected":"")+'" type="button" data-theme-ch="'+ch+'" aria-pressed="'+selectedChapters.has(ch)+'"><span>第'+ch+'課</span></button>').join("");
  let controls=$("theme-session-controls");if(!controls){controls=document.createElement("div");controls.id="theme-session-controls";controls.className="n2-session-panel";$("theme-chapter-panel").appendChild(controls);}
- controls.innerHTML='<div class="n2-session-copy"><p class="n2-section-kicker">'+esc(e.format)+'</p><h2>'+esc(e.count)+'</h2><p>'+esc(e.length)+'</p></div><div class="n2-size-options">'+[25,50,75,100].map(n=>'<button type="button" data-theme-size="'+n+'" class="'+(questionCount===n?"selected":"")+'"><strong>'+n+'</strong></button>').join("")+'</div><div class="n2-selection-footer"><p>'+selectedChapters.size+' / 7 '+esc(e.selected)+'</p><button id="theme-selection-start" class="n2-start-btn" type="button" '+(selectedChapters.size?"":"disabled")+'>'+esc(e.start)+' · '+questionCount+' '+esc(L().progress.toLowerCase())+' →</button></div>';
+ controls.innerHTML='<div class="n2-session-copy"><p class="n2-section-kicker">'+esc(e.format)+'</p><h2>'+esc(e.count)+'</h2><p>'+esc(e.length)+'</p></div><div class="n2-size-options">'+[25,50,75,100].map(n=>'<button type="button" data-theme-size="'+n+'" class="'+(questionCount===n?"selected":"")+'"><strong>'+n+'</strong></button>').join("")+'</div><div class="n2-selection-footer"><p>'+selectedChapters.size+' / '+chapters.length+' '+esc(e.selected)+'</p><button id="theme-selection-start" class="n2-start-btn" type="button" '+(selectedChapters.size?"":"disabled")+'>'+esc(e.start)+' · '+questionCount+' '+esc(L().progress.toLowerCase())+' →</button></div>';
 }
 function grammarExamplePrompt(){return ({fr:"Choisis une phrase qui illustre cette notion :",en:"Choose a sentence that illustrates this grammar point:",vi:"Chọn câu minh họa điểm ngữ pháp này:", "zh-CN":"选择一个体现该语法点的句子：","zh-TW":"選擇一個呈現此文法項目的句子：",ko:"이 문법 항목을 보여 주는 문장을 고르세요:",es:"Elige una frase que ilustre este punto gramatical:",it:"Scegli una frase che illustri questo punto grammaticale:",ne:"यो व्याकरण बुँदा देखाउने वाक्य छान्नुहोस्:",my:"ဤသဒ္ဒါအချက်ကို ဖော်ပြသော ဝါကျကို ရွေးပါ:",be:"Выберы сказ, які ілюструе гэтую граматычную тэму:"})[lang()]||"Choose a sentence that illustrates this grammar point:";}
 function grammarSelectPrompt(){return ({fr:"Quelle phrase correspond à cette notion ?",en:"Which sentence matches this grammar point?",vi:"Câu nào phù hợp với điểm ngữ pháp này?","zh-CN":"哪句话符合这个语法点？","zh-TW":"哪個句子符合這個文法項目？",ko:"어느 문장이 이 문법 항목에 해당하나요?",es:"¿Qué frase corresponde a este punto gramatical?",it:"Quale frase corrisponde a questo punto grammaticale?",ne:"कुन वाक्य यो व्याकरण बुँदासँग मिल्छ?",my:"မည်သည့်ဝါကျသည် ဤသဒ္ဒါအချက်နှင့် ကိုက်ညီသနည်း?",be:"Які сказ адпавядае гэтай граматычнай тэме?"})[lang()]||"Which sentence matches this grammar point?";}
@@ -210,13 +255,11 @@ function themeQuestionHash(q,category,discriminator=""){
  const raw=[category,q.chapter,q.prompt,q.answer,q.term,q.grammarName].join("|")+(discriminator?"|"+discriminator:"");let hash=0;for(let i=0;i<raw.length;i++)hash=((hash<<5)-hash+raw.charCodeAt(i))|0;return "theme-"+category+"-"+q.chapter+"-"+Math.abs(hash).toString(36);
 }
 function buildThemeQuestionPool(sourceQuestions,category){
- const legacyIds=sourceQuestions.map(q=>themeQuestionHash(q,category));
+ const legacyIds=sourceQuestions.map(q=>typeof courseLevel!=="undefined"&&courseLevel==="chuukyu2"&&q.id?String(q.id):themeQuestionHash(q,category));
  const counts=new Map();legacyIds.forEach(id=>counts.set(id,(counts.get(id)||0)+1));
  const seen=new Set();
  return sourceQuestions.map((q,index)=>{
   const legacyId=legacyIds[index];let id=legacyId;
-  // Preserve the historical ID on B (the record retained by the old Map),
-  // while assigning a distinct ID to A only when an A/B collision exists.
   if(counts.get(legacyId)>1&&category==="kanji"&&q.group==="A")id=themeQuestionHash(q,category,"group:A");
   if(seen.has(id))id=themeQuestionHash(q,category,"group:"+String(q.group||""));
   if(seen.has(id))throw new Error("Duplicate テーマ別 question identity: "+legacyId);
@@ -224,52 +267,66 @@ function buildThemeQuestionPool(sourceQuestions,category){
   return {...q,id,_sourceSubject:"theme-betsu-"+category,ch:q.chapter||0};
  });
 }
+function chapterNumber(value){const match=String(value||"").match(/\\d+/);return match?Number(match[0]):0;}
+function makeChuukyu2Questions(){
+ if(!TB2)return [];
+ if(category==="vocab"){
+  return shuffle((TB2.vocabulary_questions||[]).filter(row=>selectedChapters.has(chapterNumber(row.chapter))).map(row=>{
+   const keys=Object.keys(row.options||{}).sort(),choices=keys.map(key=>row.options[key]),answer=row.options?.[row.correct_answer];
+   return {id:row.id,type:"choice",prompt:row.question,label:L().vocabBlankLabel,answer,choices,term:row.vocabulary_item,meaning:row.explanation_fr||"",chapter:chapterNumber(row.chapter),_canonicalSourceId:row.id};
+  }).filter(q=>q.prompt&&q.answer&&q.choices.length===4));
+ }
+ if(category==="grammar"){
+  return shuffle((TB2.questions||[]).filter(row=>selectedChapters.has(chapterNumber(row.chapter))).map(row=>{
+   const keys=Object.keys(row.options||{}).sort(),choices=keys.map(key=>row.options[key]),answer=row.options?.[row.correct_answer];
+   return {id:row.id,type:"choice",prompt:row.question,label:L().grammarBlankLabel,answer,choices,grammarName:row.grammar_point,meaning:row.explanation_fr||"",chapter:chapterNumber(row.chapter),_canonicalSourceId:row.id};
+  }).filter(q=>q.prompt&&q.answer&&q.choices.length===4));
+ }
+ const all=(TB2.kanji_questions||[]).flatMap(group=>(group.questions||[]).map(q=>({...q,chapter:group.chapter})));
+ return shuffle(all.filter(q=>selectedChapters.has(chapterNumber(q.chapter))).map(q=>{
+  const writing=q.type==="kanji_writing",answer=q.expected_answer||"",reading=q.target||"",sentence=q.sentence||"";
+  const prompt=writing?(sentence.includes(answer)?sentence.replace(answer,"（"+reading+"）"):"「"+reading+"」を漢字で書きなさい。"):(q.sentence_masked||sentence||q.target||"");
+  return {id:q.id,type:"text",prompt,answer,label:"",group:q.source_category==="B_reading_only"?"B":"A",answerForm:writing?"writing":"reading",chapter:chapterNumber(q.chapter),_canonicalSourceId:q.id};
+ }).filter(q=>q.prompt&&q.answer));
+}
 function makeQuestions(){
-if(category==="vocab"){const words=D.vocabulary.filter(x=>selectedChapters.has(x[0]));return shuffle(words.map(w=>{const answer=w[1]==="それほど～ない"?"それほど":w[1].replace(/^～/,"");const choices=choiceSet(answer,words.filter(x=>x!==w).map(x=>x[1]==="それほど～ない"?"それほど":x[1].replace(/^～/,"")));return {type:"choice",prompt:USAGE_SENTENCES[w[1]],label:L().vocabBlankLabel,answer,choices,term:w[1],meaning:w[3]||"",chapter:w[0],_canonicalSourceId:"vocabulary-"+w[0]+"-"+(D.vocabulary.indexOf(w)+1)};}).filter(q=>q.choices.length===4));}
-if(category==="grammar"){
-const gs=D.grammar.filter(x=>selectedChapters.has(x[0])),out=[];
-gs.forEach(g=>{
-const grammarIndex=D.grammar.indexOf(g)+1;
-const targets=GAP_TARGETS[g[1]]||[];
-const examples=g[4].map((sentence,i)=>({sentence,target:targets[i]||""})).filter(x=>x.target&&x.sentence.includes(x.target));
-if(!examples.length)return;
-for(const source of examples){
-const target=source.target;
-
-const choices=choiceSet(target,gs.filter(x=>x!==g).flatMap(x=>GAP_TARGETS[x[1]]||[]));if(choices.length!==4)return;out.push({type:"choice",prompt:source.sentence.replace(target,"（　）"),label:L().grammarBlankLabel,answer:target,choices,grammarName:g[1],meaning:g[2],form:g[3],example:source.sentence,chapter:g[0],_canonicalSourceId:"grammar-"+g[0]+"-"+grammarIndex+"-example-"+(g[4].indexOf(source.sentence)+1)});
-}
-});
-return shuffle(out);
-}
-return shuffle(D.kanji.filter(x=>selectedChapters.has(x[0])).map(k=>({type:"text",prompt:k[1],answer:k[2],label:"",group:k[3],chapter:k[0],_canonicalSourceId:"kanji-"+k[0]+"-"+(D.kanji.indexOf(k)+1)})));
+ if(courseLevel==="chuukyu2")return makeChuukyu2Questions();
+ if(category==="vocab"){const words=D.vocabulary.filter(x=>selectedChapters.has(x[0]));return shuffle(words.map(w=>{const answer=w[1]==="それほど～ない"?"それほど":w[1].replace(/^～/,"");const choices=choiceSet(answer,words.filter(x=>x!==w).map(x=>x[1]==="それほど～ない"?"それほど":x[1].replace(/^～/,"")));return {type:"choice",prompt:USAGE_SENTENCES[w[1]],label:L().vocabBlankLabel,answer,choices,term:w[1],meaning:w[3]||"",chapter:w[0],_canonicalSourceId:"vocabulary-"+w[0]+"-"+(D.vocabulary.indexOf(w)+1)};}).filter(q=>q.choices.length===4));}
+ if(category==="grammar"){
+ const gs=D.grammar.filter(x=>selectedChapters.has(x[0])),out=[];
+ gs.forEach(g=>{
+ const grammarIndex=D.grammar.indexOf(g)+1;
+ const targets=GAP_TARGETS[g[1]]||[];
+ const examples=g[4].map((sentence,i)=>({sentence,target:targets[i]||""})).filter(x=>x.target&&x.sentence.includes(x.target));
+ if(!examples.length)return;
+ for(const source of examples){
+ const target=source.target;
+ const choices=choiceSet(target,gs.filter(x=>x!==g).flatMap(x=>GAP_TARGETS[x[1]]||[]));if(choices.length!==4)return;out.push({type:"choice",prompt:source.sentence.replace(target,"（　）"),label:L().grammarBlankLabel,answer:target,choices,grammarName:g[1],meaning:g[2],form:g[3],example:source.sentence,chapter:g[0],_canonicalSourceId:"grammar-"+g[0]+"-"+grammarIndex+"-example-"+(g[4].indexOf(source.sentence)+1)});
+ }
+ });
+ return shuffle(out);
+ }
+ return shuffle(D.kanji.filter(x=>selectedChapters.has(x[0])).map(k=>({type:"text",prompt:k[1],answer:k[2],label:"",group:k[3],chapter:k[0],_canonicalSourceId:"kanji-"+(D.kanji.indexOf(k)+1)})));
 }
 window.getThemeBetsuQuestionCount=()=>{
- const previousCategory=category;
- const previousChapters=[...selectedChapters];
- let total=0;
+ const previousLevel=courseLevel,previousCategory=category,previousChapters=[...selectedChapters];let total=0;
  try{
-  for(const value of ["vocab","grammar","kanji"]){
-   category=value;
-   selectedChapters.clear();
-   chapters.forEach(number=>selectedChapters.add(number));
-   total+=makeQuestions().length;
+  for(const level of (TB2?["chuukyu1","chuukyu2"]:["chuukyu1"])){
+   courseLevel=level;
+   for(const value of ["vocab","grammar","kanji"]){category=value;selectedChapters.clear();chaptersForLevel().forEach(number=>selectedChapters.add(number));total+=makeQuestions().length;}
   }
   return total;
- }finally{
-  category=previousCategory;
-  selectedChapters.clear();
-  previousChapters.forEach(number=>selectedChapters.add(number));
- }
+ }finally{courseLevel=previousLevel;category=previousCategory;selectedChapters.clear();previousChapters.forEach(number=>selectedChapters.add(number));}
 };
 async function begin(){
-if(!themeCanonicalAdapter)await ensureThemeCanonicalAdapter();
+if(courseLevel!=="chuukyu2"&&!themeCanonicalAdapter)await ensureThemeCanonicalAdapter();
 const sourcePool=makeQuestions();
 let projectedPool=sourcePool;
-if(themeCanonicalAdapter){try{projectedPool=sourcePool.map(q=>themeCanonicalAdapter.toDisplayQuestion(q,category)||q);}catch(error){console.warn("[KOTOBA-01] Canonical テーマ別 projection mismatch; keeping the complete legacy question pool",error);projectedPool=sourcePool;}}
+if(courseLevel!=="chuukyu2"&&themeCanonicalAdapter){try{projectedPool=sourcePool.map(q=>themeCanonicalAdapter.toDisplayQuestion(q,category)||q);}catch(error){console.warn("[KOTOBA-01] Canonical テーマ別 projection mismatch; keeping the complete legacy question pool",error);projectedPool=sourcePool;}}
 const pool=buildThemeQuestionPool(projectedPool,category);
 questions=window.studyQuestionSelection?window.studyQuestionSelection.selectQuestions(pool,"theme-betsu-"+category,questionCount):shuffle(pool).slice(0,questionCount);
-pos=0;correct=0;checked=false;themeAnswers={};avatarTracker?.setContext?.({subject:"テーマ別"});avatarTracker?.reset();themeBank=questions.map(q=>({id:q.id,_canonicalQuestionId:q._canonicalQuestionId||q.canonicalId||null,term:category==="vocab"?(q.term||q.answer):"",grammar:category==="grammar"?(q.grammarName||""):"",grammarName:q.grammarName||"",kanji:category==="kanji"?q.prompt:"",prompt:q.prompt,choices:q.type==="choice"?q.choices.slice():[q.answer,"","",""],answer:q.type==="choice"?q.choices.indexOf(q.answer):0,ch:q.chapter||0,kind:category==="kanji"?"kanji":"blank",meaning:q.meaning||"",form:q.form||"",example:q.example||"",_canonicalSourceId:q._canonicalSourceId||"",promptTranslations:q.promptTranslations||null,sentenceTranslations:q.sentenceTranslations||null,_sourceSubject:"theme-betsu-"+category}));
-themeSessionId="theme-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);themeSessionCreatedAt=new Date().toISOString();persistThemeSession(false);
+pos=0;correct=0;checked=false;themeAnswers={};chapter=[...selectedChapters][0]||0;avatarTracker?.setContext?.({subject:"テーマ別"});avatarTracker?.reset();themeBank=questions.map(q=>({id:q.id,_canonicalQuestionId:q._canonicalQuestionId||q.canonicalId||null,term:category==="vocab"?(q.term||q.answer):"",grammar:category==="grammar"?(q.grammarName||""):"",grammarName:q.grammarName||"",kanji:category==="kanji"?q.prompt:"",prompt:q.prompt,choices:q.type==="choice"?q.choices.slice():[q.answer,"","",""],answer:q.type==="choice"?q.choices.indexOf(q.answer):0,ch:q.chapter||0,kind:category==="kanji"?"kanji":"blank",meaning:q.meaning||"",form:q.form||"",example:q.example||"",courseLevel,promptTranslations:q.promptTranslations||null,sentenceTranslations:q.sentenceTranslations||null,_canonicalSourceId:q._canonicalSourceId||"",_sourceSubject:"theme-betsu-"+category}));
+themeSessionId="theme-"+courseLevel+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);themeSessionCreatedAt=new Date().toISOString();persistThemeSession(false);
 $("theme-practice-panel").classList.remove("hidden");$("theme-chapter-panel").classList.add("hidden");$("theme-back").classList.add("hidden");render();
 }
 const THEME_REPORT_LABELS={"vi":["Báo lỗi câu hỏi","Hãy mô tả vấn đề bạn gặp phải trong câu hỏi này:","Đã gửi báo cáo. Cảm ơn bạn!","Không thể gửi báo cáo. Vui lòng thử lại sau."],"zh-CN":["报告题目问题","请描述这道题存在的问题：","问题已提交，感谢反馈！","提交失败，请稍后重试。"],"zh-TW":["回報題目問題","請描述這道題目的問題：","問題已送出，感謝回報！","無法送出，請稍後再試。"],"ko":["문항 오류 신고","이 문항의 문제를 설명해 주세요:","신고가 접수되었습니다. 감사합니다!","신고를 전송하지 못했습니다. 나중에 다시 시도해 주세요."],"es":["Informar de un problema","Describe el problema de esta pregunta:","Informe enviado. ¡Gracias!","No se pudo enviar. Inténtalo más tarde."],"it":["Segnala un problema","Descrivi il problema di questa domanda:","Segnalazione inviata. Grazie!","Invio non riuscito. Riprova più tardi."],"ne":["प्रश्नको समस्या रिपोर्ट गर्नुहोस्","यस प्रश्नमा भएको समस्या वर्णन गर्नुहोस्:","रिपोर्ट पठाइयो। धन्यवाद!","रिपोर्ट पठाउन सकिएन। पछि फेरि प्रयास गर्नुहोस्।"],"my":["မေးခွန်းပြဿနာကို တိုင်ကြားရန်","ဤမေးခွန်းတွင် တွေ့ရသော ပြဿနာကို ဖော်ပြပါ။","တိုင်ကြားချက် ပေးပို့ပြီးပါပြီ။ ကျေးဇူးတင်ပါသည်။","မပို့နိုင်ပါ။ နောက်မှ ထပ်ကြိုးစားပါ။"],"fr":["Signaler un problème","Décris le problème rencontré dans cette question :","Signalement envoyé. Merci !","Impossible d’envoyer le signalement. Réessaie plus tard."],"en":["Report a problem","Describe the problem with this question:","Report sent. Thank you!","Could not send the report. Please try again later."],"be":["Паведаміць пра праблему","Апішы праблему ў гэтым пытанні:","Паведамленне адпраўлена. Дзякуй!","Не ўдалося адправіць. Паспрабуй пазней."]};
@@ -300,15 +357,15 @@ if(window.questionLists){
  window.questionLists.updateActionButtons(lang());
 }
 const reportButton=$("theme-report-question-btn");if(reportButton){const reportCopy=THEME_REPORT_LABELS[lang()]||THEME_REPORT_LABELS.en;reportButton.title=reportCopy[0];reportButton.setAttribute("aria-label",reportCopy[0]);reportButton.disabled=false;}$("theme-question-count").textContent=L().progress+" "+(pos+1)+" / "+questions.length;$("theme-question-type").textContent=category==="kanji"?(q.group==="A"?L().A:L().B):category==="vocab"?L().vocabCategory:L().grammarCategory;$("theme-progress-fill").style.width=(pos/questions.length*100)+"%";const prompt=$("theme-question-prompt");if(prompt){const protectedTerms=[...(q.choices||[]),q.answer,q.term,q.word,q.grammar,q.grammarName,q.label].filter(Boolean);const dictionaryDisabled=category==="kanji"||category==="vocab";prompt.innerHTML=!dictionaryDisabled&&window.contextualDictionary?window.contextualDictionary.render(q.prompt,{excludeTerms:protectedTerms}):esc(q.prompt);}$("theme-question-extra").textContent=q.label;$("theme-feedback").className="feedback hidden";$("theme-feedback").textContent="";$("theme-next").classList.add("hidden");$("theme-check").classList.add("hidden");$("theme-check").textContent=L().check;
-if(q.type==="text"){$("theme-answer-area").innerHTML='<label class="theme-answer-label" for="theme-text-answer">'+esc(L().kanjiPrompt)+'</label><div class="theme-reading-entry"><input id="theme-text-answer" class="theme-text-answer" type="text" lang="ja" autocomplete="off" autocapitalize="off" placeholder="ひらがな" /><button id="theme-inline-check" class="primary-btn theme-inline-check" type="button">'+esc(L().check)+'</button></div>';$("theme-inline-check").onclick=check;$("theme-text-answer").onkeydown=e=>{if(e.key==="Enter")check();};}else{$("theme-answer-area").innerHTML='<div class="theme-options">'+q.choices.map((c,i)=>'<button type="button" class="theme-option" data-theme-option="'+i+'">'+esc(c)+'</button>').join("")+'</div>';}}
+if(q.type==="text"){const answerInstruction=q.answerForm==="writing"?kanjiWritingInstruction():L().kanjiPrompt,answerPlaceholder=q.answerForm==="writing"?"漢字":"ひらがな";$("theme-answer-area").innerHTML='<label class="theme-answer-label" for="theme-text-answer">'+esc(answerInstruction)+'</label><div class="theme-reading-entry"><input id="theme-text-answer" class="theme-text-answer" type="text" lang="ja" autocomplete="off" autocapitalize="off" placeholder="'+answerPlaceholder+'" /><button id="theme-inline-check" class="primary-btn theme-inline-check" type="button">'+esc(L().check)+'</button></div>';$("theme-inline-check").onclick=check;$("theme-text-answer").onkeydown=e=>{if(e.key==="Enter")check();};}else{$("theme-answer-area").innerHTML='<div class="theme-options">'+q.choices.map((c,i)=>'<button type="button" class="theme-option" data-theme-option="'+i+'">'+esc(c)+'</button>').join("")+'</div>';}}
 function normalize(s){return String(s||"").normalize("NFKC").replace(/[\s、。・,\.]/g,"").toLowerCase();}
 function check(){if(checked)return;const q=questions[pos];let value="";if(q.type==="text"){value=$("theme-text-answer").value.trim();if(!value){$("theme-feedback").textContent=L().empty;$("theme-feedback").className="feedback";return;}}else{const active=document.querySelector(".theme-option.selected");if(!active)return;value=q.choices[Number(active.dataset.themeOption)];}
 const ok=normalize(value)===normalize(q.answer);if(ok)correct++;checked=true;avatarTracker?.answer(ok,ok?"correct":"incorrect");if(window.themeBetsuBridge?.recordAttempt)window.themeBetsuBridge.recordAttempt(q,"theme-betsu-"+category,ok);if(window.themeBetsuBridge?.awardAnswerXP)window.themeBetsuBridge.awardAnswerXP();
 const bankQuestion=themeBank[pos];if(q.type==="text"){bankQuestion.choices=[q.answer,value,"",""];bankQuestion.answer=0;themeAnswers[pos]=ok?0:1;}else{bankQuestion.choices=q.choices.slice();bankQuestion.answer=q.choices.indexOf(q.answer);themeAnswers[pos]=q.choices.indexOf(value);}
-const inlineCheck=$("theme-inline-check");if(inlineCheck){inlineCheck.disabled=true;inlineCheck.classList.add("hidden");}$("theme-feedback").className="feedback "+(ok?"correct":"incorrect");const localizedEntry=D.localizedMeanings?.[q._canonicalSourceId];const localized=localizedEntry?.translations?.[lang()]||(category==="grammar"?sentenceTranslationForFeedback(q,lang()):category==="vocab"?(typeof window.localizedVocabularyDefinition==="function"?window.localizedVocabularyDefinition({_sourceSubject:"theme-betsu-vocab",term:q.term,meaning:q.meaning}):(lang()==="fr"?q.meaning:"")):(typeof q.translations==="object"?(q.translations[lang()]||""):q.translation));
+const inlineCheck=$("theme-inline-check");if(inlineCheck){inlineCheck.disabled=true;inlineCheck.classList.add("hidden");}$("theme-feedback").className="feedback "+(ok?"correct":"incorrect");const localizedEntry=D.localizedMeanings?.[q._canonicalSourceId];const localized=courseLevel==="chuukyu2"?(lang()==="fr"?(q.meaning||""):""):(localizedEntry?.translations?.[lang()]||(category==="grammar"?sentenceTranslationForFeedback(q,lang()):category==="vocab"?(typeof window.localizedVocabularyDefinition==="function"?window.localizedVocabularyDefinition({_sourceSubject:"theme-betsu-vocab",term:q.term,meaning:q.meaning}):(lang()==="fr"?q.meaning:"")):(typeof q.translations==="object"?(q.translations[lang()]||""):q.translation)));
 const localizedClass=category==="vocab"?"theme-vocabulary-definition":"theme-sentence-translation";
 $("theme-feedback").innerHTML="<strong>"+esc((ok?L().correct:L().wrong)+" "+L().answer+" : "+q.answer)+"</strong>"+(localized?"<p class=\""+localizedClass+"\">"+esc(localized)+"</p>":"");
-const reviewParts=["テーマ別"];
+const reviewParts=["テーマ別",courseLevel==="chuukyu2"?"中級2":"中級1"];
 if(Number(q.chapter)>0)reviewParts.push(L().chapter+" "+q.chapter);
 if(category==="grammar"&&q.grammarName)reviewParts.push(q.grammarName);
 if(category==="kanji"&&q.group)reviewParts.push(q.group);
@@ -317,10 +374,10 @@ if(q.type==="choice")document.querySelectorAll(".theme-option").forEach(b=>{b.di
 persistThemeSession(false);$("theme-check").classList.add("hidden");$("theme-next").classList.remove("hidden");$("theme-next").textContent=pos===questions.length-1?L().finish:L().next;}
 function persistThemeSession(completed){
 if(!themeSessionId||!window.themeBetsuBridge)return;
-window.themeBetsuBridge.save({sessionId:themeSessionId,createdAt:themeSessionCreatedAt,updatedAt:new Date().toISOString(),category,chapter,questions:themeBank,answers:{...themeAnswers},completed:!!completed,score:correct,answered:Object.keys(themeAnswers).length});
+window.themeBetsuBridge.save({sessionId:themeSessionId,createdAt:themeSessionCreatedAt,updatedAt:new Date().toISOString(),courseLevel,chapters:[...selectedChapters],category,chapter,questions:themeBank,answers:{...themeAnswers},completed:!!completed,score:correct,answered:Object.keys(themeAnswers).length});
 }
 function finish(){avatarTracker?.complete();persistThemeSession(true);if(questions.length>0&&correct===questions.length)window.showPerfectPetals?.();$("theme-question-count").textContent=L().done;$("theme-question-type").textContent=L().score;$("theme-progress-fill").style.width="100%";$("theme-question-prompt").textContent=correct+" / "+questions.length;$("theme-question-extra").textContent="";$("theme-answer-area").innerHTML='<button id="theme-retry" class="primary-btn">'+esc(L().retry)+'</button><button id="theme-return-chapters" class="secondary-btn">'+esc(L().back)+'</button>';$("theme-feedback").className="feedback hidden";$("theme-check").classList.add("hidden");$("theme-next").classList.add("hidden");$("theme-retry").onclick=begin;$("theme-return-chapters").onclick=()=>{window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-exited"));$("theme-practice-panel").classList.add("hidden");$("theme-chapter-panel").classList.remove("hidden");$("theme-back").classList.remove("hidden");};}
-document.addEventListener("click",e=>{if(e.target.closest("#theme-report-question-btn")){reportThemeQuestion();return;}const cat=e.target.closest("[data-theme-cat]");if(cat){choose(cat.dataset.themeCat);return;}const ch=e.target.closest("[data-theme-ch]");if(ch){if(ch.dataset.themeCh==="all"){chapters.forEach(n=>selectedChapters.add(n));}else{const n=Number(ch.dataset.themeCh);selectedChapters.has(n)?selectedChapters.delete(n):selectedChapters.add(n);}renderChapterSelection();return;}const sz=e.target.closest("[data-theme-size]");if(sz){questionCount=Number(sz.dataset.themeSize);renderChapterSelection();return;}if(e.target.closest("#theme-selection-start")){if(selectedChapters.size)begin();return;}const op=e.target.closest("[data-theme-option]");if(op&&!checked){document.querySelectorAll(".theme-option").forEach(b=>b.classList.remove("selected"));op.classList.add("selected");check();}});
+document.addEventListener("click",e=>{if(e.target.closest("#theme-report-question-btn")){reportThemeQuestion();return;}const level=e.target.closest("[data-theme-level]");if(level){chooseLevel(level.dataset.themeLevel);return;}if(e.target.closest("[data-theme-level-back]")){renderLevelSelection();return;}const cat=e.target.closest("[data-theme-cat]");if(cat){choose(cat.dataset.themeCat);return;}const ch=e.target.closest("[data-theme-ch]");if(ch){if(ch.dataset.themeCh==="all"){chaptersForLevel().forEach(n=>selectedChapters.add(n));}else{const n=Number(ch.dataset.themeCh);selectedChapters.has(n)?selectedChapters.delete(n):selectedChapters.add(n);}renderChapterSelection();return;}const sz=e.target.closest("[data-theme-size]");if(sz){questionCount=Number(sz.dataset.themeSize);renderChapterSelection();return;}if(e.target.closest("#theme-selection-start")){if(selectedChapters.size)begin();return;}const op=e.target.closest("[data-theme-option]");if(op&&!checked){document.querySelectorAll(".theme-option").forEach(b=>b.classList.remove("selected"));op.classList.add("selected");check();}});
 $("language-select")?.addEventListener("change",()=>{if(!$("theme-chapter-panel").classList.contains("hidden"))renderChapterSelection();});
  $("dashboard-theme-betsu")?.addEventListener("click",open);$("theme-back")?.addEventListener("click",()=>{if(!$("theme-practice-panel").classList.contains("hidden")){return;}else screen("tests");});$("theme-check")?.addEventListener("click",check);$("theme-next")?.addEventListener("click",()=>{pos++;render();});
 })();
