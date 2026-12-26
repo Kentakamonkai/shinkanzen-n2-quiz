@@ -1,5 +1,5 @@
 /* Main revisions: static black metallic panel and original large artwork. No special effects. */
-#screen-dashboard .main-revisions-section{
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revisions-section{
   position:relative;
   overflow:hidden;
   padding:clamp(18px,2.4vw,28px);
@@ -11,7 +11,7 @@
     linear-gradient(145deg,#080a0e 0%,#20242b 18%,#090b10 43%,#292d34 62%,#090b0f 100%);
   box-shadow:0 15px 34px #0009,inset 0 1px 0 #ffffff30,inset 0 2px 12px #ffffff0a,inset 0 -3px 10px #000b;
 }
-#screen-dashboard .main-revisions-section:before{
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revisions-section:before{
   content:"";
   position:absolute;
   inset:1px;
@@ -19,44 +19,44 @@
   border-radius:17px;
   pointer-events:none;
 }
-#screen-dashboard .main-revisions-section .dashboard-section-heading h2{
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revisions-section .dashboard-section-heading h2{
   color:#f3f5f8;
   text-shadow:0 1px 0 #000,0 0 16px #ffffff20;
   letter-spacing:.025em;
 }
-#screen-dashboard .main-revisions-actions{
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revisions-actions{
   position:relative;
   z-index:1;
   gap:clamp(8px,1.4vw,17px);
 }
-#screen-dashboard .main-revision-button{
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-button{
   position:relative;
   flex:0 0 auto;
   overflow:visible;
 }
-#screen-dashboard .main-revision-art{
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-art{
   position:relative;
   display:block;
   filter:drop-shadow(0 8px 10px #000b);
 }
-#screen-dashboard .main-revision-courses .main-revision-art{width:91%;max-width:none}
-#screen-dashboard .main-revision-tests .main-revision-art{width:112%;max-width:none}
-#screen-dashboard .main-revision-button:focus-visible{
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-courses .main-revision-art{width:91%;max-width:none}
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-tests .main-revision-art{width:112%;max-width:none}
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-button:focus-visible{
   outline:3px solid #f1d28b;
   outline-offset:5px;
 }
 @media(max-width:580px){
-  #screen-dashboard .main-revisions-section{padding:15px 10px}
-  #screen-dashboard .main-revisions-actions{gap:5px}
-  #screen-dashboard .main-revision-courses .main-revision-art{width:96%}
-  #screen-dashboard .main-revision-tests .main-revision-art{width:116%}
+  :is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revisions-section{padding:15px 10px}
+  :is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revisions-actions{gap:5px}
+  :is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-courses .main-revision-art{width:96%}
+  :is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-tests .main-revision-art{width:116%}
 }
 
 /* Small localized captions sit below the artwork without changing button dimensions. */
-#screen-dashboard .main-revisions-actions{align-items:start}
-#screen-dashboard .main-revision-choice{display:flex;flex-direction:column;align-items:center;min-width:0;gap:5px}
-#screen-dashboard .main-revision-choice .main-revision-button{width:100%;justify-content:center}
-#screen-dashboard .main-revision-caption{
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revisions-actions{align-items:start}
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-choice{display:flex;flex-direction:column;align-items:center;min-width:0;gap:5px}
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-choice .main-revision-button{width:100%;justify-content:center}
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-caption{
   display:block;
   max-width:100%;
   color:#c6ccd6;
@@ -69,12 +69,13 @@
   text-shadow:0 1px 3px #000;
 }
 /* Bring the courses caption right up beneath the visible lower edge of its logo. */
-#screen-dashboard .main-revision-courses + #main-revision-courses-caption{
+:is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-courses + #main-revision-courses-caption,
+:is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2 .main-revision-courses + #chuukyu2-main-revision-courses-caption{
   position:relative;
   z-index:2;
   transform:translateY(-47px);
 }
 @media(max-width:580px){
-  #screen-dashboard .main-revision-caption{font-size:9px;line-height:1.2}
-  #screen-dashboard .main-revision-courses + #main-revision-courses-caption{transform:translateY(-43px)}
+  :is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-caption{font-size:9px;line-height:1.2}
+  :is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-courses + #main-revision-courses-caption{transform:translateY(-43px)}
 }
