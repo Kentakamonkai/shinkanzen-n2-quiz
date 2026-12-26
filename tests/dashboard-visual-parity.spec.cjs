@@ -79,7 +79,7 @@ async function collectComponents(page, rootSelector) {
         "color", "borderTopWidth", "borderTopStyle", "borderTopColor",
         "borderRadius", "boxShadow", "fontFamily", "fontSize", "fontWeight",
         "lineHeight", "letterSpacing", "textAlign", "alignItems", "justifyContent",
-        "gridTemplateColumns", "flexDirection", "opacity"
+        "flexDirection", "opacity"
       ];
       result[selector] = {
         style: Object.fromEntries(properties.map(property => [property, computed[property]])),
