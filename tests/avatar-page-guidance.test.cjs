@@ -63,6 +63,6 @@ test("quiz screens are excluded and instructions use the existing companion bubb
   assert.match(manager, /hideInstruction/);
   assert.match(manager, /bubble\.dataset\.kind = "page-instruction"/);
   assert.match(html, /avatar-page-guidance\.js\?v=20261223-dashboard-choice1/);
-  assert.match(worker, /akamonkai-study-pwa-v\\d+/);
+  assert.ok(/akamonkai-study-pwa-v[0-9]+/.test(worker));
   assert.match(worker, /avatar-page-guidance\.js\?v=20261223-dashboard-choice1/);
 });
