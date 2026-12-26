@@ -4333,8 +4333,8 @@ test("final night-mode selection surfaces are dark and Theme-betsu chapter label
   await page.locator("#dashboard-theme-betsu").click();
   await page.locator('[data-theme-level="chuukyu1"]').click();
   await page.locator('[data-theme-cat="vocab"]').click();
-  await expect(page.locator("#theme-chapter-grid .theme-chapter-card").nth(1)).toContainText("第１課");
-  await expect(page.locator("#theme-chapter-grid .theme-chapter-card").nth(2)).toContainText("第２課");
+  await expect(page.locator("#theme-chapter-grid .theme-chapter-card").nth(1)).toContainText("第1課");
+  await expect(page.locator("#theme-chapter-grid .theme-chapter-card").nth(2)).toContainText("第2課");
   const themeStyles = await page.locator("#theme-session-controls").evaluate(el => ({
     background: getComputedStyle(el).backgroundColor,
     text: getComputedStyle(el.querySelector("h2")).color,
