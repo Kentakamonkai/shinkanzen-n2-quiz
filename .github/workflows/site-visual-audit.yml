@@ -43,6 +43,7 @@ jobs:
           name: site-visual-audit-${{ github.run_number }}
           path: |
             artifacts/site-audit/
+            artifacts/dashboard-parity/
             test-results/
             playwright-report/
           if-no-files-found: warn
