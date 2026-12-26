@@ -5,7 +5,6 @@
   if (!dashboard || dashboard.dataset.courseStructureReady === 'true') return;
   dashboard.dataset.courseStructureReady = 'true';
 
-
   const nav = document.createElement('section');
   nav.className = 'course-switcher';
   nav.setAttribute('aria-label', 'コース選択');
@@ -20,7 +19,7 @@
         <span class="course-option-copy"><strong>中級１</strong><small>現在の学期 · CURRENT</small></span>
         <span class="course-option-state">学習する →</span>
       </button>
-      <button type="button" class="course-option course-option-locked" data-course="2" aria-pressed="false">
+      <button type="button" class="course-option" data-course="2" aria-pressed="false">
         <span class="course-option-number">02</span>
         <span class="course-option-copy"><strong>中級2</strong><small>次の学期 · NEXT SEMESTER</small></span>
         <span class="course-option-state">学習する →</span>
