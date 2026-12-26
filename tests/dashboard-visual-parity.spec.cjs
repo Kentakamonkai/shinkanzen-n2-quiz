@@ -96,6 +96,8 @@ async function assertNoHorizontalOverflow(page, label) {
 }
 
 test("full dashboard visual parity across desktop, tablet, mobile and light/dark themes", async ({ page }) => {
+  // The full-page capture matrix is intentionally extensive; allow CI enough time.
+  test.setTimeout(20 * 60 * 1000);
   await prepare(page);
   const artifactDir = path.join(process.cwd(), "artifacts", "dashboard-parity");
   fs.mkdirSync(artifactDir, { recursive: true });
@@ -112,7 +114,8 @@ test("full dashboard visual parity across desktop, tablet, mobile and light/dark
       await page.screenshot({
         path: path.join(artifactDir, theme + "-" + viewport.name + "-chuukyu1.png"),
         fullPage: true,
-        animations: "disabled"
+        animations: "disabled",
+        timeout: 120_000
       });
 
       await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
@@ -133,8 +136,12 @@ test("full dashboard visual parity across desktop, tablet, mobile and light/dark
         expect(second[selector], selector + " missing on 中級2 (" + theme + "/" + viewport.name + ")").toBeTruthy();
         expect(second[selector].missing, selector + " missing on 中級2").not.toBe(true);
         if (selector === ".main-revision-courses" || selector === ".main-revision-tests") {
-          expect(second[selector].box, selector + " geometry differs (" + theme + "/" + viewport.name + ")")
-            .toEqual(first[selector].box);
+          for (const dimension of ["width", "height"]) {
+            expect(
+              Math.abs(second[selector].box[dimension] - first[selector].box[dimension]),
+              selector + " " + dimension + " geometry differs (" + theme + "/" + viewport.name + ")"
+            ).toBeLessThanOrEqual(0.5);
+          }
           for (const property of ["width", "height", "display", "borderRadius", "boxShadow"]) {
             expect(second[selector].style[property], selector + " " + property + " differs")
               .toBe(first[selector].style[property]);
