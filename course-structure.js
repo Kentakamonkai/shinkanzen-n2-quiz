@@ -41,7 +41,7 @@
       idMap.set(oldId, newId);
       el.id = newId;
     });
-    clone.querySelectorAll('*').forEach(el => {
+    [clone, ...clone.querySelectorAll('*')].forEach(el => {
       ['for','aria-labelledby','aria-describedby','aria-controls','aria-owns'].forEach(attr => {
         const value = el.getAttribute(attr);
         if (value) el.setAttribute(attr, value.split(/\\s+/).map(id => idMap.get(id) || ('chuukyu2-' + id)).join(' '));
