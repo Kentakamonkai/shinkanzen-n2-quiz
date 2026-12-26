@@ -680,7 +680,7 @@ test("homepage sections follow the requested order and keep main actions side by
   const order = await page.locator("#screen-dashboard > .player-summary-card, #screen-dashboard > .main-revisions-section, #screen-dashboard > .random-all-portal, #screen-dashboard > .collective-launch-panel, #screen-dashboard > .game-zone").evaluateAll(nodes => nodes.map(node => node.className));
   expect(order).toEqual(["player-summary-card", "revision-section main-revisions-section", "random-all-portal", "collective-launch-panel", "game-zone arcade-zone"]);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator(".main-revisions-actions")).toHaveCSS("grid-template-columns", /\S+\s+\S+/);
+  await expect(page.locator("#screen-dashboard .main-revisions-actions")).toHaveCSS("grid-template-columns", /\S+\s+\S+/);
   await expect(page.locator("#dashboard-countdown-btn")).toHaveCount(0);
   const questionsButton = page.locator("#dashboard-question-lists-btn");
   await expect(questionsButton).toHaveAttribute("aria-label", "Mes favoris");
@@ -4396,14 +4396,14 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
     expect(poolCounts[subject], subject + " must have a real question pool").toBeGreaterThanOrEqual(10);
   }
 
-  const copy = await page.locator(".game-zone.arcade-zone").evaluate(el => ({
+  const copy = await page.locator("#screen-dashboard .game-zone.arcade-zone").evaluate(el => ({
     lead: el.querySelector('[data-onboarding="gameLead"]')?.textContent,
     boss: el.querySelector('[data-onboarding="bossDesc"]')?.textContent
   }));
   expect(copy.lead).toBe("Gagne beaucoup d'XP et monte de niveau facilement.");
   for (const label of ["文法N2", "文法N3", "テーマ別", "語彙", "漢字"]) expect(copy.boss).toContain(label);
 
-  await page.locator('.game-card[data-mode="boss"]').click();
+  await page.locator('#screen-dashboard .game-card[data-mode="boss"]').click();
   await expect(page.locator("#mini-game-dialog")).toBeVisible();
   await expect(page.locator("#mini-game-dialog-description")).toContainText("grammaire N2 et N3");
   await page.locator("#mini-game-dialog-start").click();
@@ -4414,7 +4414,7 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
 
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
-  await page.locator('.game-card[data-mode="timed"]').click();
+  await page.locator('#screen-dashboard .game-card[data-mode="timed"]').click();
   await page.locator("#mini-game-dialog-start").click();
   await expect(page.locator("#screen-timed-select")).toHaveClass(/active/);
   await expect(page.locator("#time-attack-subject-grid [data-time-attack-subject]")).toHaveCount(6);
@@ -4434,7 +4434,7 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
     document.querySelector("#screen-dashboard").classList.add("active");
     document.body.removeAttribute("data-theme");
   });
-  const arcade = await page.locator(".game-grid.arcade-grid").evaluate(el => ({
+  const arcade = await page.locator("#screen-dashboard .game-grid.arcade-grid").evaluate(el => ({
     columns: getComputedStyle(el).gridTemplateColumns,
     smartBackground: getComputedStyle(el.querySelector(".arcade-smart")).backgroundColor,
     smartText: getComputedStyle(el.querySelector(".arcade-smart strong")).color

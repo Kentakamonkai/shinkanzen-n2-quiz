@@ -88,3 +88,23 @@ body[data-theme="night"] .course-switcher .course-option.is-active{
   background:linear-gradient(135deg,#80602a,#5a421e);
   color:#fff3d2;
 }
+
+
+/* 中級2 gets its own full home screen, mirroring the 中級1 dashboard layout. */
+.dashboard-screen--chuukyu2{width:100%}
+.chuukyu2-home-header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px;padding:17px 20px;border:1px solid rgba(171,133,64,.32);border-radius:13px;background:linear-gradient(125deg,#f5ecd5,#e8d8b2 52%,#f7efd9)}
+.chuukyu2-home-heading h1{margin:0;color:#263c52;font-family:"Noto Serif JP",serif;font-size:clamp(28px,5vw,42px);letter-spacing:.08em}
+.chuukyu2-home-heading>p:last-child{margin:4px 0 0;color:#6e695d;font-size:12px}
+.course-switcher--inside-page{width:min(100%,310px);margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.course-switcher--inside-page .course-switcher-heading{display:none!important}
+.course-switcher--inside-page .course-switcher-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.course-switcher--inside-page .course-option{min-height:38px;padding:7px 10px;border:1px solid rgba(156,122,59,.34);border-radius:8px;background:linear-gradient(180deg,rgba(255,252,242,.9),rgba(235,222,190,.88));color:#554526;text-align:center;font-family:"Noto Serif JP",serif;font-size:14px;font-weight:800;letter-spacing:.08em}
+.course-switcher--inside-page .course-option.is-active{border-color:#b58b3d;background:linear-gradient(135deg,#80602a,#5a421e);color:#fff3d2}
+.chuukyu2-home-copy button:disabled,.chuukyu2-home-copy input:disabled,.chuukyu2-home-copy select:disabled{cursor:not-allowed;filter:saturate(.72)}
+.chuukyu2-home-footer{display:flex;justify-content:center;padding:18px 0 34px}
+body[data-theme="night"] .chuukyu2-home-header{background:linear-gradient(125deg,#45391f,#302719 55%,#4a3b20);border-color:#927442}
+body[data-theme="night"] .chuukyu2-home-heading h1{color:#f3e4bd}
+body[data-theme="night"] .chuukyu2-home-heading>p:last-child{color:#c5b995}
+body[data-theme="night"] .course-switcher--inside-page .course-option{background:linear-gradient(180deg,#29344a,#1b2639);border-color:#6c5a37;color:#f3e4bd}
+body[data-theme="night"] .course-switcher--inside-page .course-option.is-active{background:linear-gradient(135deg,#80602a,#5a421e);color:#fff3d2}
+@media(max-width:600px){.chuukyu2-home-header{align-items:stretch;flex-direction:column;padding:15px}.course-switcher--inside-page{width:100%}}
