@@ -6037,3 +6037,93 @@ body:has(#screen-profile.active) .kimatsu-avatar-companion{bottom:48px!important
 }
 .mistake-report-btn:hover{border-color:#aebfd4;background:#edf3fa;color:#294c76}
 .mistake-report-btn:disabled{opacity:.55;cursor:wait}
+
+
+/* Question action buttons: one consistent icon-only layout for N3, themes and kanji. */
+.question-meta-actions{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:7px!important;
+  margin:0 0 0 auto!important;
+}
+.question-meta-actions .question-list-add-btn,
+.question-meta-actions .question-report-btn{
+  display:inline-grid!important;
+  flex:0 0 36px!important;
+  width:36px!important;
+  min-width:36px!important;
+  max-width:36px!important;
+  height:36px!important;
+  min-height:36px!important;
+  max-height:36px!important;
+  padding:0!important;
+  place-items:center!important;
+  position:relative!important;
+  border-radius:10px!important;
+  font-size:0!important;
+  line-height:0!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+}
+.question-meta-actions .question-list-add-btn::before,
+.question-meta-actions .question-report-btn::before{
+  position:static!important;
+  display:grid!important;
+  width:100%!important;
+  height:100%!important;
+  place-items:center!important;
+  font-size:18px!important;
+  line-height:1!important;
+  transform:none!important;
+  margin:0!important;
+}
+.question-meta-actions .question-list-add-btn::before{content:"＋"!important}
+.question-meta-actions .question-report-btn::before{content:"⚑"!important}
+.question-action-sr-label{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;
+  border:0!important;
+}
+.n3-question-meta,.theme-question-meta{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  min-width:0!important;
+}
+.n3-question-meta>span,.theme-question-meta>span{
+  min-width:0!important;
+}
+.n3-question-meta .question-meta-actions,
+.theme-question-meta .question-meta-actions{
+  margin-left:auto!important;
+  flex:0 0 auto!important;
+}
+.kanji-quiz-top .question-meta-actions{
+  width:auto!important;
+  margin-left:auto!important;
+  flex:0 0 auto!important;
+}
+@media(max-width:520px){
+  .n3-question-meta,.theme-question-meta{
+    flex-wrap:wrap!important;
+  }
+  .n3-question-meta .question-meta-actions,
+  .theme-question-meta .question-meta-actions{
+    width:auto!important;
+    margin:0 0 0 auto!important;
+  }
+}
