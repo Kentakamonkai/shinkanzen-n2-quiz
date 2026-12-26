@@ -19,7 +19,7 @@
   const currentLanguage=()=>{const live=window.getAppLanguage?.();if(live&&COPY[live])return live;if(state.lang&&COPY[state.lang])return state.lang;const select=document.getElementById("language-select");if(select?.value&&COPY[select.value])return select.value;try{const saved=localStorage.getItem("shinkanzenN2Language");if(saved&&COPY[saved])return saved;}catch(error){}return "en";};
   const copy=()=>COPY[currentLanguage()]||COPY.en;
   const esc=value=>typeof escapeHtml==="function"?escapeHtml(String(value)):String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  function rowsNow(){return allSessions().map(session=>({session,result:sessionSnapshot(session)})).filter(row=>Number(row.result&&row.result.answered)>0).sort((a,b)=>new Date(a.session.createdAt||0)-new Date(b.session.createdAt||0));}
+  function rowsNow(){return allSessions().filter(session=>String(session.courseId||"1")===(window.KIMATSU_ACTIVE_COURSE==="2"?"2":"1")).map(session=>({session,result:sessionSnapshot(session)})).filter(row=>Number(row.result&&row.result.answered)>0).sort((a,b)=>new Date(a.session.createdAt||0)-new Date(b.session.createdAt||0));}
   function radarSvg(summary){
     const cx=180,cy=145,r=94,n=5,angle=i=>-Math.PI/2+i*2*Math.PI/n,point=(i,scale)=>[cx+Math.cos(angle(i))*r*scale,cy+Math.sin(angle(i))*r*scale];
     const grid=[.25,.5,.75,1].map(scale=>'<polygon points="'+Array.from({length:n},(_,i)=>point(i,scale).join(",")).join(" ")+'" class="neo-radar-grid"/>').join("");
