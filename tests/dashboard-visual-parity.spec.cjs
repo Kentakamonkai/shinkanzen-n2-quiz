@@ -172,4 +172,12 @@ test("full dashboard visual parity across desktop, tablet, mobile and light/dark
     path.join(artifactDir, "dashboard-parity-report.json"),
     JSON.stringify({ themes, viewports, componentSelectors, results: report }, null, 2)
   );
+  const gallery = report.map(({ theme, viewport }) => {
+    const prefix = theme + "-" + viewport.name;
+    return '<section><h2>' + prefix + '</h2><div class="pair"><figure><figcaption>中級1</figcaption><img src="' + prefix + '-chuukyu1.png"></figure><figure><figcaption>中級2</figcaption><img src="' + prefix + '-chuukyu2.png"></figure></div></section>';
+  }).join("");
+  fs.writeFileSync(
+    path.join(artifactDir, "index.html"),
+    '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>KIMATSU — Audit visuel des dashboards</title><style>body{font:16px system-ui;margin:24px;background:#111827;color:#f3f4f6}section{margin:32px 0;padding:18px;border:1px solid #374151;border-radius:12px}h1,h2{font-size:18px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0;min-width:0}figcaption{margin:0 0 8px;font-weight:700}img{display:block;width:100%;height:auto;border:1px solid #4b5563;background:#fff}@media(max-width:700px){.pair{grid-template-columns:1fr}}</style><h1>KIMATSU — Audit visuel des dashboards 中級1 / 中級2</h1><p>Comparaison de 4 formats d’écran et 2 thèmes. Le rapport JSON contient les dimensions et styles calculés contrôlés.</p>' + gallery + '</html>'
+  );
 });
