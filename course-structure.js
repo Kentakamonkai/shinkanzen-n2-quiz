@@ -1,14 +1,10 @@
 (() => {
   'use strict';
 
-  const ACCESS_KEY = '0705';
-  const SESSION_KEY = 'chukyu2-unlocked';
   const dashboard = document.getElementById('screen-dashboard');
   if (!dashboard || dashboard.dataset.courseStructureReady === 'true') return;
   dashboard.dataset.courseStructureReady = 'true';
 
-  let unlocked = false;
-  try { unlocked = sessionStorage.getItem(SESSION_KEY) === '1'; } catch (_) {}
 
   const nav = document.createElement('section');
   nav.className = 'course-switcher';
@@ -27,7 +23,7 @@
       <button type="button" class="course-option course-option-locked" data-course="2" aria-pressed="false">
         <span class="course-option-number">02</span>
         <span class="course-option-copy"><strong>中級2</strong><small>次の学期 · NEXT SEMESTER</small></span>
-        <span class="course-option-state" data-course-lock-label>🔒 コードで解錠</span>
+        <span class="course-option-state">学習する →</span>
       </button>
     </div>`;
   const playerCard = dashboard.querySelector(".player-summary-card");
@@ -49,35 +45,8 @@
     </div>`;
   if (playerCard) playerCard.after(placeholder); else dashboard.append(placeholder);
 
-  const modal = document.createElement('div');
-  modal.className = 'course-code-overlay hidden';
-  modal.innerHTML = `
-    <form class="course-code-dialog" novalidate>
-      <button class="course-code-close" type="button" aria-label="閉じる">×</button>
-      <span class="course-coming-mark">02</span>
-      <p class="course-switcher-kicker">RESTRICTED ACCESS</p>
-      <h2>中級2</h2>
-      <p>このコースに入るにはアクセスコードが必要です。</p>
-      <label for="course-access-code">アクセスコード</label>
-      <input id="course-access-code" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required>
-      <p class="course-code-error" role="alert" aria-live="polite"></p>
-      <button class="primary-btn" type="submit">解錠する →</button>
-    </form>`;
-  document.body.appendChild(modal);
-
-  const lockLabel = nav.querySelector('[data-course-lock-label]');
   const secondButton = nav.querySelector('[data-course="2"]');
   const firstButton = nav.querySelector('[data-course="1"]');
-  const input = modal.querySelector('#course-access-code');
-  const error = modal.querySelector('.course-code-error');
-
-  function setUnlocked(value) {
-    unlocked = value;
-    secondButton.classList.toggle('course-option-locked', !value);
-    lockLabel.textContent = value ? '✓ 解錠済み' : '🔒 コードで解錠';
-  }
-  setUnlocked(unlocked);
-
   function showCourse(course) {
     const second = course === '2';
     existingSections.forEach(el => el.classList.toggle('hidden', second));
@@ -89,35 +58,7 @@
     if (second) dashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function openCodeDialog() {
-    error.textContent = '';
-    input.value = '';
-    modal.classList.remove('hidden');
-    window.setTimeout(() => input.focus(), 30);
-  }
-  function closeCodeDialog() { modal.classList.add('hidden'); }
-
   firstButton.addEventListener('click', () => showCourse('1'));
-  secondButton.addEventListener('click', () => {
-    if (unlocked) showCourse('2');
-    else openCodeDialog();
-  });
+  secondButton.addEventListener('click', () => showCourse('2'));
   placeholder.querySelector('[data-course-back]').addEventListener('click', () => showCourse('1'));
-  modal.querySelector('.course-code-close').addEventListener('click', closeCodeDialog);
-  modal.addEventListener('click', event => { if (event.target === modal) closeCodeDialog(); });
-  modal.querySelector('form').addEventListener('submit', event => {
-    event.preventDefault();
-    if (input.value.trim() !== ACCESS_KEY) {
-      error.textContent = 'コードが正しくありません。もう一度入力してください。';
-      input.select();
-      return;
-    }
-    try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
-    setUnlocked(true);
-    closeCodeDialog();
-    showCourse('2');
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !modal.classList.contains('hidden')) closeCodeDialog();
-  });
 })();
