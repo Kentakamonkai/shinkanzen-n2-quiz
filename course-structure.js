@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const dashboard = document.getElementById('screen-dashboard');
+  window.KIMATSU_ACTIVE_COURSE = localStorage.getItem('kimatsu-active-course') === '2' ? '2' : '1';
   if (!dashboard || dashboard.dataset.courseStructureReady === 'true') return;
   dashboard.dataset.courseStructureReady = 'true';
 
@@ -50,9 +51,28 @@
       if (href && href.startsWith('#')) el.setAttribute('href', '#chuukyu2-' + href.slice(1));
     });
     clone.querySelectorAll('button,input,select,textarea').forEach(control => {
-      control.disabled = true;
-      control.setAttribute('aria-disabled', 'true');
-      if (control.tagName === 'BUTTON') control.title = '中級2の機能は順次準備中です';
+      const originalId = control.id.replace(/^chuukyu2-/, '');
+      if (['dashboard-progress-btn','dashboard-sessions-btn','dashboard-mistakes-btn'].includes(originalId)) {
+        control.disabled = false;
+        control.removeAttribute('aria-disabled');
+        control.title = '中級2のデータと統計';
+        const destination = {
+          'dashboard-progress-btn': 'progress',
+          'dashboard-sessions-btn': 'sessions',
+          'dashboard-mistakes-btn': 'mistakes'
+        }[originalId];
+        control.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          window.KIMATSU_ACTIVE_COURSE = '2';
+          localStorage.setItem('kimatsu-active-course', '2');
+          if (typeof screen === 'function') screen(destination);
+        });
+      } else {
+        control.disabled = true;
+        control.setAttribute('aria-disabled', 'true');
+        if (control.tagName === 'BUTTON') control.title = '中級2の cours et tests seront raccordés ultérieurement';
+      }
     });
     clone.classList.add('chuukyu2-home-copy');
     secondScreen.append(clone);
@@ -71,8 +91,30 @@
       button.setAttribute('aria-pressed', String(active));
     }));
   }
+  function syncPlayerSummary() {
+    const source = dashboard.querySelector('.player-summary-card');
+    const target = secondScreen.querySelector('.player-summary-card');
+    if (!source || !target) return;
+    source.querySelectorAll('[id]').forEach(node => {
+      const copy = target.querySelector('#chuukyu2-' + node.id);
+      if (!copy) return;
+      if (node.id === 'dashboard-avatar' || node.id === 'dashboard-badge-pin') {
+        copy.innerHTML = node.innerHTML;
+        copy.className = node.className;
+        copy.setAttribute('style', node.getAttribute('style') || '');
+      } else {
+        copy.textContent = node.textContent;
+        if (node.hasAttribute('hidden')) copy.setAttribute('hidden', '');
+        else copy.removeAttribute('hidden');
+        if (node.id === 'dashboard-xp-fill') copy.style.width = node.style.width;
+      }
+    });
+  }
   function showCourse(course) {
+    window.KIMATSU_ACTIVE_COURSE = course === '2' ? '2' : '1';
+    localStorage.setItem('kimatsu-active-course', window.KIMATSU_ACTIVE_COURSE);
     selectCourse(course);
+    if (course === '2') syncPlayerSummary();
     if (typeof screen === 'function') screen(course === '2' ? 'dashboard-chuukyu2' : 'dashboard');
     else {
       document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
@@ -85,4 +127,6 @@
     if (button) showCourse(button.dataset.course);
   }));
   footer.querySelector('[data-course-back]').addEventListener('click', () => showCourse('1'));
+  if (window.KIMATSU_ACTIVE_COURSE === '2') showCourse('2');
+  else selectCourse('1');
 })();

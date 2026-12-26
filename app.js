@@ -548,7 +548,7 @@ window.themeBetsuBridge={
    if(!["vocab","grammar","kanji"].includes(category)||!Array.isArray(payload.questions))return false;
    const subjectId="theme-betsu-"+category;
    const subjectLabel="テーマ別";
-   const session={sessionId:String(payload.sessionId),createdAt:payload.createdAt||new Date().toISOString(),updatedAt:payload.updatedAt||new Date().toISOString(),subjectId,subjectLabel,themeCategory:category,themeChapter:payload.chapter==null?1:Number(payload.chapter),themeQuestionBank:payload.questions,order:payload.questions.map((_,i)=>i),answers:payload.answers||{},index:Math.max(0,Object.keys(payload.answers||{}).length-1),mode:"classic",modeLabel:"テーマ別",experienceMode:"classic",completed:!!payload.completed,paused:false,fifties:0,usedFifty:{}};
+   const session={sessionId:String(payload.sessionId),courseId:activeCourseId(),createdAt:payload.createdAt||new Date().toISOString(),updatedAt:payload.updatedAt||new Date().toISOString(),subjectId,subjectLabel,themeCategory:category,themeChapter:payload.chapter==null?1:Number(payload.chapter),themeQuestionBank:payload.questions,order:payload.questions.map((_,i)=>i),answers:payload.answers||{},index:Math.max(0,Object.keys(payload.answers||{}).length-1),mode:"classic",modeLabel:"テーマ別",experienceMode:"classic",completed:!!payload.completed,paused:false,fifties:0,usedFifty:{}};
    const sessions=loadSessions(),index=sessions.findIndex(item=>item.sessionId===session.sessionId);
    if(index>=0)sessions[index]=session;else sessions.unshift(session);
    sessions.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
@@ -817,7 +817,7 @@ function sessionSnapshot(session){
 }
 function collectMistakeNotebook(completedOnly=false){
  const grouped=new Map();
- allSessions().filter(session=>!completedOnly||(session.completed&&session.experienceMode!=="classic")).forEach(session=>{
+ allSessions().filter(session=>String(session.courseId||"1")===activeCourseId()).filter(session=>!completedOnly||(session.completed&&session.experienceMode!=="classic")).forEach(session=>{
   const bank=sessionQuizBank(session),result=sessionSnapshot(session);
   (result.missed||[]).forEach(missed=>{
    const question=bank.questions[missed.questionIndex]||{};
@@ -946,7 +946,7 @@ const PROGRESS_COPY_EXTRA={
 Object.keys(PROGRESS_COPY_EXTRA).forEach(lang=>Object.assign(PROGRESS_COPY[lang],PROGRESS_COPY_EXTRA[lang]));
 const progressCopy=()=>PROGRESS_COPY[state.lang]||PROGRESS_COPY.en;
 function renderProgress(){
- const rows=allSessions().map(session=>({session,result:sessionSnapshot(session)})).filter(row=>row.result.answered>0||row.session.subjectId==="kanji").sort((a,b)=>new Date(a.session.createdAt||0)-new Date(b.session.createdAt||0));
+ const rows=allSessions().filter(session=>String(session.courseId||"1")===activeCourseId()).map(session=>({session,result:sessionSnapshot(session)})).filter(row=>row.result.answered>0||row.session.subjectId==="kanji").sort((a,b)=>new Date(a.session.createdAt||0)-new Date(b.session.createdAt||0));
  const total=rows.reduce((n,row)=>n+row.result.answered,0),correct=rows.reduce((n,row)=>n+row.result.score,0);
  const accuracy=total?Math.round(correct/total*100):0,completed=rows.filter(row=>row.session.completed).length,active=rows.length-completed,wrong=total-correct,pc=progressCopy();
  $("progress-overview").innerHTML='<div class="progress-kpis"><article><span>'+pt("kpiAccuracy")+'</span><strong>'+accuracy+'%</strong><small>'+correct+' / '+total+' '+pc.totalQuestions.toLowerCase()+'</small></article><article><span>'+pt("kpiCompleted")+'</span><strong>'+completed+'</strong><small>'+rows.length+' '+pt("progressStartedSuffix")+'</small></article><article><span>'+pc.totalQuestions+'</span><strong>'+total+'</strong><small>'+pc.totalCorrect+' : '+correct+'</small></article><button id="progress-errors-link" class="progress-kpi-error" type="button"><span>'+pc.totalWrong+'</span><strong>'+wrong+'</strong><small>'+(total?Math.round(wrong/total*100):0)+'% · '+({fr:"Voir les erreurs",en:"View mistakes",vi:"Xem lỗi","zh-CN":"查看错误","zh-TW":"查看錯誤",ko:"오류 보기",es:"Ver errores",it:"Vedi errori",ne:"गल्तीहरू हेर्नुहोस्",my:"အမှားများကိုကြည့်ရန်",be:"Паглядзець памылкі"}[state.lang]||"View mistakes")+'</small></button><article><span>'+pt("kpiActive")+'</span><strong>'+active+'</strong><small>'+pt("kpiActiveSub")+'</small></article><article><span>'+pt("kpiXp")+'</span><strong>'+Number(player.xp||0)+'</strong><small>'+pt("kpiXpSub")+'</small></article></div>';
@@ -1157,6 +1157,7 @@ async function startSelectedMode(mode){
 
 function screen(name){
   if(name==="home")name=currentHomeScreen();
+  if(name==="dashboard"&&activeCourseId()==="2")name="dashboard-chuukyu2";
   if(getExperienceMode()==="personalized"&&!localStorage.getItem(LANGUAGE_PREF_KEY)&&!["onboarding-language","settings"].includes(name))name="onboarding-language";
   if(getExperienceMode()==="personalized"&&localStorage.getItem(LANGUAGE_PREF_KEY)&&!player.setupComplete&&!["profile","settings","onboarding-language","onboarding-intro","onboarding-avatar"].includes(name))name="onboarding-intro";
   const activeScreenId=document.querySelector(".screen.active")?.id||"";
@@ -1173,7 +1174,7 @@ function screen(name){
   if(name==="pause"){renderPauseSummary();if(modeTimer){clearInterval(modeTimer);modeTimer=null;}if(state.mode==="timed"&&state.timeDeadline)state.timeRemainingMs=Math.max(0,state.timeDeadline-Date.now());if(state.mode==="boss"&&state.boss?.deadline){if(state.boss.timeRemainingMs==null)state.boss.timeRemainingMs=Math.max(0,state.boss.deadline-Date.now());stopBossClock();}}
   if(name==="quiz"&&state.mode==="timed")startTimeAttackClock();
   if(name==="quiz"&&state.mode==="boss")startBossClock();
-  if(name==="dashboard")renderDashboard();
+  if(name==="dashboard"||name==="dashboard-chuukyu2")renderDashboard();
   if(name==="training")renderTraining();
   if(name==="progress")renderProgress();
   if(name==="sessions")renderSaves();
@@ -1263,6 +1264,7 @@ function kanjiRecordAsSession(record){
  const completed=!!(record.completed||record.completedAt);
  return {sessionId:String(record.id),subjectId:"kanji",subjectLabel:"漢字",createdAt:record.startedAt||record.updatedAt||new Date().toISOString(),updatedAt:record.updatedAt||record.completedAt||record.startedAt||new Date().toISOString(),completed,mode:"classic",modeLabel:"漢字",experienceMode:"kanji",kanjiSessionType:record.type||"selected",order:questions.map((_,index)=>index),answers,kanjiQuestionBank:questions,kanjiStudyData:{errors:Array.isArray(record.errors)?record.errors:[],reviewed:Number(record.reviewed)||answered,total:Number(record.total)||questions.length,legacy:!Array.isArray(record.questions)||record.questions.length===0},result:{score:correct,answered,accuracy:answered?Math.round(correct/answered*100):0,chapters:[],errors:[],missed:[]},fifties:0,usedFifty:{}};
 }
+function activeCourseId(){return window.KIMATSU_ACTIVE_COURSE==="2"?"2":"1";}
 function loadSessions(){
  let sessions=[];try{const value=JSON.parse(localStorage.getItem(SESSIONS_KEY)||"[]");sessions=Array.isArray(value)?value:[];}catch(error){}
  try{const history=JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1")||"{}").sessions||[];if(Array.isArray(history))history.forEach(record=>{const converted=n3RecordAsSession(record);if(!converted)return;const index=sessions.findIndex(item=>item.sessionId===converted.sessionId);if(index>=0){if(new Date(converted.updatedAt)>new Date(sessions[index].updatedAt||0))sessions[index]=converted;}else sessions.push(converted);});}catch(error){}
@@ -1271,11 +1273,12 @@ function loadSessions(){
   const index=sessions.findIndex(item=>item.sessionId===converted.sessionId);
   if(index>=0){if(new Date(converted.updatedAt)>new Date(sessions[index].updatedAt||0))sessions[index]=converted;}else sessions.push(converted);
  });}catch(error){}
- return sessions.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
+ return sessions.map(session=>({...session,courseId:String(session.courseId)==="2"?"2":"1"})).sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
 }
 function saveSession(){
   if(!state.sessionId)return;
   mistakeNotebookItemsCache=null;
+  state.courseId=String(state.courseId)==="2"?"2":activeCourseId();
   state.updatedAt=new Date().toISOString();
   try{
     const sessions=loadSessions();
@@ -1307,7 +1310,7 @@ function migrateLegacySave(){
 
 function renderSaves(){
   const host=$("sessions-list")||$("save-list");if(!host)return;
-  const labels=saveText(),sessions=loadSessions();
+  const labels=saveText(),sessions=loadSessions().filter(session=>String(session.courseId||"1")===activeCourseId());
   const page={
     fr:{title:"Sessions enregistrées",description:"Toutes tes sessions, avec leur type, leur sous-type et leurs résultats.",list:"Toutes les sessions",stats:"Statistiques par catégorie",completed:"terminées",active:"en cours",accuracy:"Réussite",empty:"Aucune session enregistrée pour le moment."},
     en:{title:"Saved sessions",description:"All sessions, with their type, subtype and results.",list:"All sessions",stats:"Statistics by category",completed:"completed",active:"in progress",accuracy:"Accuracy",empty:"No saved sessions yet."},
@@ -1480,7 +1483,7 @@ function startSession(mode="classic",customOrder=null,customSize=null){
   const pool=customOrder|| (isVocabulary?vocabularyPool:bank.questions.map((item,index)=>index));
   const sessionSize=isVocabulary?(Number.isInteger(customSize)?customSize:50):(Number.isInteger(customSize)?customSize:(mode==="classic"?25:pool.length));
   const order=prioritizeQuestionIndices(pool,bank.questions,isRandomAll?"random-all":(isVocabulary?"vocabulary":(isBossMixed?"boss-mix":(isSmartReview?"smart-review":"grammar-n2"))),sessionSize);
-  state={lang:lang,experienceMode:getExperienceMode(),subjectId:isRandomAll?"random-all":(isSmartReview?"smart-review":(isBossMixed?"boss-mix":(isVocabulary?"vocabulary":"grammar-n2"))),subjectLabel:isRandomAll?(bank._timeAttackLabel||mixedModeCopy("randomAll",lang)):(isSmartReview?mixedModeCopy("smartReview",lang):(isBossMixed?mixedModeCopy("bossMix",lang):(isVocabulary?(window.ACTIVE_VOCABULARY_LABEL||((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙")):"文法N2"))),smartQuestionBank:isSmartReview?bank.questions:null,randomAllQuestionBank:isRandomAll?bank.questions.slice():null,bossQuestionBank:isBossMixed?bank.questions.slice():null,boss:isBossMixed?{hp:70,maxHp:70,hearts:3,maxHearts:3,won:false,lost:false,skipped:[],expired:[],subjects:{grammar:{correct:0,total:0},vocabulary:{correct:0,total:0},kanji:{correct:0,total:0}}}:null,order:order,vocabularyCategory:isVocabulary?(window.ACTIVE_VOCABULARY_CATEGORY||"all"):null,mode:mode,modeLabel:mixedModeLabel(mode,lang),index:0,answers:{},fifties:0,usedFifty:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  state={lang:lang,courseId:activeCourseId(),experienceMode:getExperienceMode(),subjectId:isRandomAll?"random-all":(isSmartReview?"smart-review":(isBossMixed?"boss-mix":(isVocabulary?"vocabulary":"grammar-n2"))),subjectLabel:isRandomAll?(bank._timeAttackLabel||mixedModeCopy("randomAll",lang)):(isSmartReview?mixedModeCopy("smartReview",lang):(isBossMixed?mixedModeCopy("bossMix",lang):(isVocabulary?(window.ACTIVE_VOCABULARY_LABEL||((window.VOCABULARY_UI_LABELS&&window.VOCABULARY_UI_LABELS[lang]&&window.VOCABULARY_UI_LABELS[lang].subject)||"語彙")):"文法N2"))),smartQuestionBank:isSmartReview?bank.questions:null,randomAllQuestionBank:isRandomAll?bank.questions.slice():null,bossQuestionBank:isBossMixed?bank.questions.slice():null,boss:isBossMixed?{hp:70,maxHp:70,hearts:3,maxHearts:3,won:false,lost:false,skipped:[],expired:[],subjects:{grammar:{correct:0,total:0},vocabulary:{correct:0,total:0},kanji:{correct:0,total:0}}}:null,order:order,vocabularyCategory:isVocabulary?(window.ACTIVE_VOCABULARY_CATEGORY||"all"):null,mode:mode,modeLabel:mixedModeLabel(mode,lang),index:0,answers:{},fifties:0,usedFifty:{},paused:false,completed:false,sessionId:"session-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
 
   if(mode==="timed"){state.timeRemainingMs=300000;state.timeDeadline=Date.now()+state.timeRemainingMs;}
   saveSession();
