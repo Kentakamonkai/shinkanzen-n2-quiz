@@ -470,6 +470,7 @@ test("theme-by-theme categories, chapter selection and practice work", async ({ 
   await openTests(page);
 
   await page.locator("#dashboard-theme-betsu").click();
+  await page.locator('[data-theme-level="chuukyu1"]').click();
   await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
   await expect(page.locator("[data-theme-cat]")).toHaveCount(3);
   await screenshot(page, "theme-categories");
@@ -2044,6 +2045,7 @@ test("theme-by-theme question reports submit the active question context once", 
   await openTests(page);
 
   await page.locator("#dashboard-theme-betsu").click();
+  await page.locator('[data-theme-level="chuukyu1"]').click();
   await page.locator("[data-theme-cat='grammar']").click();
   await page.locator("[data-theme-ch='all']").click();
   await page.locator("#theme-selection-start").click();
@@ -3139,6 +3141,7 @@ test("Theme-betsu vocabulary feedback displays the French definition of the acti
   await openTests(page);
 
   await page.locator("#dashboard-theme-betsu").click();
+  await page.locator('[data-theme-level="chuukyu1"]').click();
   await page.locator('[data-theme-cat="vocab"]').click();
   await page.locator('[data-theme-ch="all"]').click();
   await page.locator("#theme-selection-start").click();
@@ -3255,6 +3258,7 @@ test("Theme-betsu kanji feedback shows the expected reading without inventing a 
   await openTests(page);
 
   await page.locator("#dashboard-theme-betsu").click();
+  await page.locator('[data-theme-level="chuukyu1"]').click();
   await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
   await page.locator('[data-theme-cat="kanji"]').click();
   await page.locator('[data-theme-ch="all"]').click();
@@ -3288,6 +3292,7 @@ test("Theme-betsu kanji practice keeps all 129 A/B entries including historical 
   await openTests(page);
 
   await page.locator("#dashboard-theme-betsu").click();
+  await page.locator('[data-theme-level="chuukyu1"]').click();
   await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
   await page.locator('[data-theme-cat="kanji"]').click();
   await expect(page.locator("#theme-chapter-panel")).toBeVisible();
@@ -4075,6 +4080,7 @@ test("Theme-betsu grammar feedback uses the selected question translation or its
   await openTests(page);
 
   await page.locator("#dashboard-theme-betsu").click();
+  await page.locator('[data-theme-level="chuukyu1"]').click();
   await page.locator('[data-theme-cat="grammar"]').click();
   await page.locator('[data-theme-ch="all"]').click();
   await page.locator("#theme-selection-start").click();
@@ -4325,6 +4331,7 @@ test("final night-mode selection surfaces are dark and Theme-betsu chapter label
 
 
   await page.locator("#dashboard-theme-betsu").click();
+  await page.locator('[data-theme-level="chuukyu1"]').click();
   await page.locator('[data-theme-cat="vocab"]').click();
   await expect(page.locator("#theme-chapter-grid .theme-chapter-card").nth(1)).toContainText("第１課");
   await expect(page.locator("#theme-chapter-grid .theme-chapter-card").nth(2)).toContainText("第２課");
