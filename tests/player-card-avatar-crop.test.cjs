@@ -24,9 +24,19 @@ test("pinned achievement is rendered in the top-right of the player card, not on
   assert.match(polish, /\.player-card-badge-pin[\s\S]*top:10px;right:12px/);
 });
 
-test("home navigation icon is white on black and player shortcuts are centered", () => {
+test("bottom navigation keeps its white marble finish and player shortcuts are centered", () => {
   const polish = fs.readFileSync(path.join(root, "player-card-polish.css"), "utf8");
-  assert.match(polish, /#mobile-nav\{background:#050505/);
-  assert.match(polish, /filter:brightness\(0\) invert\(1\)/);
+  const styles = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+  assert.match(styles, /\.mobile-nav\.visible\s*\{[\s\S]*?background-image:[\s\S]*?linear-gradient\(145deg,#fff 0%,#f0f1ef 48%,#fdfdfc 100%\)/);
+  assert.doesNotMatch(polish, /#mobile-nav\{background:#050505/);
   assert.match(polish, /\.player-card-actions \.profile-detail-btn[\s\S]*justify-content:center/);
+});
+
+test("player-card portrait and shortcut icons use circular medallion framing", () => {
+  const avatar = fs.readFileSync(path.join(root, "player-card-avatar-crop.css"), "utf8");
+  const buttons = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
+  assert.match(avatar, /border-radius:50%/);
+  assert.match(avatar, /border:3px solid #c5a96c/);
+  assert.match(buttons, /\.player-card-actions \.player-shortcut-icon[\s\S]*border-radius:50%/);
+  assert.match(buttons, /\.player-shortcut-icon img[\s\S]*object-fit:contain/);
 });
