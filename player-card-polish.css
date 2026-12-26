@@ -1,6 +1,6 @@
 /* Focused polish for the player card and home navigation. */
-#screen-dashboard .player-summary-card{position:relative}
-#screen-dashboard .player-card-badge-pin{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card{position:relative}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-badge-pin{
   position:absolute;z-index:4;top:10px;right:12px;
   width:34px;height:34px;display:grid;place-items:center;
   border:1px solid rgba(184,151,75,.48);border-radius:11px;
@@ -8,14 +8,14 @@
   color:#785719;font-size:20px;line-height:1;
   box-shadow:0 3px 9px rgba(65,48,17,.16),inset 0 1px rgba(255,255,255,.9);
 }
-#screen-dashboard .player-card-badge-pin[hidden]{display:none!important}
-#screen-dashboard .player-card-actions{align-self:center;align-items:stretch;justify-items:center}
-#screen-dashboard .player-card-actions .player-shortcut-item{width:100%;display:grid;justify-items:center}
-#screen-dashboard .player-card-actions .profile-detail-btn{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-badge-pin[hidden]{display:none!important}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{align-self:center;align-items:stretch;justify-items:center}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item{width:100%;display:grid;justify-items:center}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{
   width:100%;min-width:0;justify-content:center;justify-items:center;
   text-align:center;box-sizing:border-box;
 }
-#screen-dashboard .player-card-actions .player-shortcut-icon{display:grid;place-items:center;margin-inline:auto}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon{display:grid;place-items:center;margin-inline:auto}
 #mobile-nav{background:#050505!important;border-top-color:#252525!important}
 #mobile-nav button{color:#fff!important}
 #mobile-nav button.active{color:#fff!important}
