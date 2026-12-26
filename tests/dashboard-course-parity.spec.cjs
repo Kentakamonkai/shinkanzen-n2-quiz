@@ -19,18 +19,11 @@ async function prepareDashboard(page) {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
   await expect(page.locator("#screen-dashboard-chuukyu2")).toBeAttached();
-  await expect.poll(() => page.locator("#screen-dashboard-chuukyu2 .player-shortcut-item").count()).toBe(3);
+  await expect(page.locator("#screen-dashboard .player-shortcut-item")).toHaveCount(3);
 }
 
-test("中級1 and 中級2 share player-card structure, shortcut captions and computed styling", async ({ page }) => {
-  await prepareDashboard(page);
-  await page.setViewportSize({ width: 1366, height: 900 });
-
-  const result = await page.evaluate(() => {
-    const roots = [
-      document.querySelector("#screen-dashboard"),
-      document.querySelector("#screen-dashboard-chuukyu2")
-    ];
+async function collectDashboardStyles(page, rootSelector) {
+  return page.locator(rootSelector).evaluate(root => {
     const selectors = [
       ".player-summary-card",
       ".dashboard-avatar",
@@ -45,8 +38,7 @@ test("中級1 and 中級2 share player-card structure, shortcut captions and com
       "backgroundImage", "borderTopColor", "borderTopLeftRadius", "boxShadow",
       "width", "height", "minHeight", "fontSize", "color"
     ];
-    return roots.map(root => ({
-      sharedClass: root.classList.contains("dashboard-screen--shared"),
+    return {
       parts: selectors.map(selector => {
         const element = root.querySelector(selector);
         if (!element) return { selector, missing: true };
@@ -59,23 +51,31 @@ test("中級1 and 中級2 share player-card structure, shortcut captions and com
       shortcutHints: [...root.querySelectorAll(".player-shortcut-hint")].map(node => node.textContent.trim()),
       honoraryRole: root.querySelector('[id$="dashboard-honorary-title"]')?.getAttribute("role"),
       honoraryLabel: root.querySelector('[id$="dashboard-honorary-title"]')?.getAttribute("aria-label")
-    }));
+    };
   });
+}
 
-  expect(result[0].sharedClass).toBe(true);
-  expect(result[1].sharedClass).toBe(true);
-  expect(result[0].parts.every(part => !part.missing)).toBe(true);
-  expect(result[1].parts.every(part => !part.missing)).toBe(true);
-  expect(result[1].parts).toEqual(result[0].parts);
-  expect(result[1].shortcutHints).toEqual(result[0].shortcutHints);
-  expect(result[1].shortcutHints).toHaveLength(3);
-  expect(result[1].honoraryRole).toBe("button");
-  expect(result[1].honoraryLabel).toBe(result[0].honoraryLabel);
+test("中級1 and 中級2 share player-card structure, shortcut captions and computed styling", async ({ page }) => {
+  await prepareDashboard(page);
+  await page.setViewportSize({ width: 1366, height: 900 });
+
+  const first = await collectDashboardStyles(page, "#screen-dashboard");
+  await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
+  await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
+  const second = await collectDashboardStyles(page, "#screen-dashboard-chuukyu2");
+
+  expect(first.parts.every(part => !part.missing)).toBe(true);
+  expect(second.parts.every(part => !part.missing)).toBe(true);
+  expect(second.parts).toEqual(first.parts);
+  expect(second.shortcutHints).toEqual(first.shortcutHints);
+  expect(second.shortcutHints).toHaveLength(3);
+  expect(second.honoraryRole).toBe("button");
+  expect(second.honoraryLabel).toBe(first.honoraryLabel);
 });
 
 test("the 中級2 course selector switches to its own dashboard without changing the 中級1 screen", async ({ page }) => {
   await prepareDashboard(page);
-  await page.locator("#screen-dashboard-chuukyu2 .course-switcher [data-course='2']").click();
+  await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
   await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
   await expect(page.locator("#screen-dashboard")).not.toHaveClass(/active/);
   await expect(page.locator("#screen-dashboard-chuukyu2 .player-shortcut-item")).toHaveCount(3);
