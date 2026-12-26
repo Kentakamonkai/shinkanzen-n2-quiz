@@ -17,16 +17,6 @@ const componentSelectors = [
   ".main-revision-tests",
   ".main-revision-caption"
 ];
-const styleProperties = [
-  "display", "position", "boxSizing", "width", "height", "minHeight",
-  "paddingTop", "paddingRight", "paddingBottom", "paddingLeft",
-  "marginTop", "marginRight", "marginBottom", "marginLeft",
-  "gap", "rowGap", "columnGap", "backgroundColor", "backgroundImage",
-  "color", "borderTopWidth", "borderTopStyle", "borderTopColor",
-  "borderRadius", "boxShadow", "fontFamily", "fontSize", "fontWeight",
-  "lineHeight", "letterSpacing", "textAlign", "alignItems", "justifyContent",
-  "gridTemplateColumns", "flexDirection", "opacity"
-];
 
 async function prepare(page) {
   await page.addInitScript(() => {
