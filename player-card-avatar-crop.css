@@ -1,6 +1,6 @@
 /* Player-card portrait framing: enlarge the avatar artwork and crop the lower body,
    while leaving the full-size profile and onboarding previews untouched. */
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card #dashboard-avatar{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card :is(#dashboard-avatar, #chuukyu2-dashboard-avatar){
   position:relative;
   display:grid;
   place-items:center;
@@ -8,16 +8,16 @@
   isolation:isolate;
   border-radius:20px;
 }
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card #dashboard-avatar .avatar-3d{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card :is(#dashboard-avatar, #chuukyu2-dashboard-avatar) .avatar-3d{
   transform:scale(1.32) translateY(8%);
   transform-origin:50% 42%;
 }
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card #dashboard-avatar .avatar-3d .new-gen-avatar-art,
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card #dashboard-avatar .avatar-3d .avatar-emoji{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card :is(#dashboard-avatar, #chuukyu2-dashboard-avatar) .avatar-3d .new-gen-avatar-art,
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card :is(#dashboard-avatar, #chuukyu2-dashboard-avatar) .avatar-3d .avatar-emoji{
   transform-origin:50% 42%;
 }
 @media(max-width:560px){
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card #dashboard-avatar .avatar-3d{
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card :is(#dashboard-avatar, #chuukyu2-dashboard-avatar) .avatar-3d{
     transform:scale(1.28) translateY(7%);
   }
 }
