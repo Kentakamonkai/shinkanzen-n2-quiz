@@ -80,7 +80,7 @@ async function collectComponents(page, rootSelector) {
       };
     }
     return result;
-  }, selectors);
+  }, componentSelectors);
 }
 
 async function assertNoHorizontalOverflow(page, label) {
