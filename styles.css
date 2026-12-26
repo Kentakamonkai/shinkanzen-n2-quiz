@@ -5987,3 +5987,53 @@ body:has(#screen-profile.active) .kimatsu-avatar-companion{bottom:48px!important
   text-align:center!important;
   padding:0 2px!important;
 }
+
+
+/* Make the Tests destination the clear primary action in the bottom navigation. */
+#mobile-nav.mobile-nav.visible button[data-screen="tests"]{
+  flex:1.65 1 0!important;
+  position:relative!important;
+  align-self:stretch!important;
+  margin:-3px 4px!important;
+  padding:3px 4px 5px!important;
+  border:1px solid rgba(165,45,57,.2)!important;
+  border-radius:13px!important;
+  background:linear-gradient(180deg,rgba(165,45,57,.105),rgba(165,45,57,.035))!important;
+  color:#922b36!important;
+  font-weight:800!important;
+}
+#mobile-nav.mobile-nav.visible button[data-screen="tests"] .mobile-nav-icon--exam{
+  width:52px!important;
+  height:52px!important;
+  max-width:100%!important;
+}
+#mobile-nav.mobile-nav.visible button[data-screen="tests"] small{
+  font-size:10px!important;
+  font-weight:800!important;
+}
+#mobile-nav.mobile-nav.visible button[data-screen="tests"].active{
+  background:linear-gradient(180deg,rgba(165,45,57,.17),rgba(165,45,57,.07))!important;
+  border-color:rgba(165,45,57,.34)!important;
+}
+@media(max-width:380px){
+  #mobile-nav.mobile-nav.visible button[data-screen="tests"]{flex:1.5 1 0!important;margin-inline:2px!important}
+  #mobile-nav.mobile-nav.visible button[data-screen="tests"] .mobile-nav-icon--exam{width:46px!important;height:46px!important}
+}
+
+/* Compact report action attached to each individual mistake occurrence. */
+.mistake-report-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:27px;
+  margin-top:8px;
+  padding:4px 10px;
+  border:1px solid #d9e1eb;
+  border-radius:8px;
+  background:#f7f9fc;
+  color:#53657b;
+  font:700 10px/1.2 var(--ui-font,"DM Sans",Arial,sans-serif);
+  cursor:pointer;
+}
+.mistake-report-btn:hover{border-color:#aebfd4;background:#edf3fa;color:#294c76}
+.mistake-report-btn:disabled{opacity:.55;cursor:wait}

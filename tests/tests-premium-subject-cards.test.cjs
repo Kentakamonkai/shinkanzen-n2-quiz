@@ -40,8 +40,8 @@ test("PWA cache is bumped for the Tests card redesign", () => {
   assert.ok(Number(worker.match(/akamonkai-study-pwa-v([0-9]+)/)?.[1]) >= 113);
 });
 
-test("HTML asset versions match the new Tests card release", () => {
-  assert.match(html, /app-version" content="20261223-subject-page-back1"/);
+test("HTML asset versions match the current Tests page release", () => {
+  assert.match(html, /app-version" content="20261226-tests-nav-mistake-reports1"/);
   assert.match(html, /styles\.css\?v=[^"]+/);
-  assert.match(html, /app\.js\?v=20261223-subject-page-back1/);
+  assert.match(html, /app\.js\?v=20261226-tests-nav-mistake-reports1/);
 });

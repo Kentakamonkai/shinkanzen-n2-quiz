@@ -842,7 +842,7 @@ function collectMistakeNotebook(completedOnly=false){
    if(!item.lastDate||new Date(date).getTime()>=new Date(item.lastDate).getTime()){
     item.lastDate=date;item.lastWrong=missed.wrong;item.lastCorrect=missed.correct;item.lastSentence=missed.sentence||missed.prompt||"";item.lastWhy=item.type==="grammar"?item.detail:(missed.why||item.detail);
    }
-   item.occurrences.push({sessionId:session.sessionId||"",date,wrong:missed.wrong,correct:missed.correct,sentence:missed.sentence||missed.prompt||"",skipped:!!missed.skipped});
+   item.occurrences.push({sessionId:session.sessionId||"",date,wrong:missed.wrong,correct:missed.correct,sentence:missed.sentence||missed.prompt||"",skipped:!!missed.skipped,reportData:{subject_id:String(session.subjectId||"unknown"),question_key:String(question._sourceSubject||session.subjectId||"question")+":"+(question.id||question.grammar||question.translationIndex||missed.questionIndex),question_prompt:String(question.prompt||missed.sentence||missed.prompt||item.title||""),question_choices:Array.isArray(question.choices)?question.choices.map(String):[],correct_answer:Number.isInteger(question.answer)&&Array.isArray(question.choices)?String(question.choices[question.answer]||""):String(missed.correct||""),selected_answer:String(missed.wrong==null?"":missed.wrong),translation:String(question.meaning||question.explanation||item.detail||""),language:String(session.language||state.lang||"fr"),question_number:Number.isInteger(missed.questionIndex)?missed.questionIndex+1:null,session_id:String(session.sessionId||""),issue_details:"",browser_info:navigator.userAgent||""}});
   });
  });
  try{
@@ -877,11 +877,20 @@ const MISTAKE_NOTEBOOK_COPY={
  be:{nav:"Памылкі",reviewLabel:"Для паўтарэння",totalLabel:"Усяго памылак",eyebrow:"ТВОЙ СЛОЎНІК ПАМЫЛАК",title:"Мае памылкі",intro:"Паўтарай граматыку, кандзі і лексіку, у якіх дапускаў памылкі. Усе памылкі захоўваюцца для наступных заняткаў.",all:"Усё",grammar:"Граматыка",kanji:"Кандзі",vocabulary:"Лексіка",search:"Пошук тэмы, кандзі або слова…",errors:"памылак",topics:"тэм для паўтарэння",emptyTitle:"Памылак пакуль няма",emptyText:"Няправільныя адказы будуць аўтаматычна з'яўляцца тут пасля заняткаў.",noResults:"Па гэтых фільтрах нічога не знойдзена.",attempts:"памылак",sessions:"заняткаў",meaning:"Галоўнае",form:"Канструкцыя",example:"Прыклад",last:"Апошняя памылка",wrong:"Твой адказ",correct:"Правільны адказ",skipped:"Пытанне прапушчана",unknown:"Тлумачэнне недаступнае.",back:"На галоўную",date:"Апошняя спроба",history:"Усе твае памылкі",historyUnavailable:"Падрабязнасці гэтых старых памылак не захаваліся."}
 };
 let mistakeNotebookFilter="all",mistakeNotebookSearch="",mistakeNotebookItemsCache=null;
+function reportMistakeOccurrence(itemKey,occurrenceIndex){
+ const item=mistakeNotebookItemsCache?.find(entry=>entry.key===String(itemKey)),occurrence=item?.occurrences?.[Number(occurrenceIndex)],data=occurrence?.reportData;
+ if(!data)return;
+ const copy=QUESTION_REPORT_UI[state.lang]||QUESTION_REPORT_UI.en,details=window.prompt(copy.prompt);
+ if(details===null)return;if(!details.trim()){window.alert(copy.prompt);return;}
+ const button=Array.from(document.querySelectorAll("[data-mistake-report-key]")).find(node=>node.dataset.mistakeReportKey===String(itemKey)&&Number(node.dataset.mistakeReportOccurrence)===Number(occurrenceIndex));if(button)button.disabled=true;
+ Promise.resolve(window.collectiveSync?.reportQuestion?.({...data,report_type:"problem",issue_details:details.trim()})).then(ok=>window.alert(ok?copy.ok:copy.fail)).catch(()=>window.alert(copy.fail)).finally(()=>{if(button)button.disabled=false;});
+}
 function renderMistakeNotebook(refresh=false){
  const copy=MISTAKE_NOTEBOOK_COPY[state.lang]||MISTAKE_NOTEBOOK_COPY.fr;
  if(refresh||!mistakeNotebookItemsCache)mistakeNotebookItemsCache=collectMistakeNotebook(false);
  const items=mistakeNotebookItemsCache,host=$("mistake-notebook-list"),search=$("mistake-notebook-search");
  if(!host)return;
+ if(!host.dataset.reportHandlerBound){host.dataset.reportHandlerBound="true";host.addEventListener("click",event=>{const button=event.target.closest("[data-mistake-report-key]");if(button)reportMistakeOccurrence(button.dataset.mistakeReportKey,button.dataset.mistakeReportOccurrence);});}
  const setText=(id,value)=>{const node=$(id);if(node)node.textContent=value;};
  setText("mistake-notebook-eyebrow",copy.eyebrow);setText("mistake-notebook-title",copy.title);setText("mistake-notebook-intro",copy.intro);setText("mistakes-back",copy.back);
  document.querySelectorAll("[data-mistake-nav]").forEach(node=>node.textContent=copy.nav);
@@ -903,7 +912,7 @@ function renderMistakeNotebook(refresh=false){
   const history=occurrences.length?'<ol class="mistake-notebook-history">'+occurrences.map((occurrence,occurrenceIndex)=>{
    const date=occurrence.date?new Date(occurrence.date).toLocaleString(state.lang==="zh-CN"||state.lang==="zh-TW"?"zh-CN":state.lang):"";
    const sentence=occurrence.sentence||item.lastSentence||item.title,wrong=occurrence.wrong==null?copy.skipped:occurrence.wrong;
-   return '<li class="mistake-notebook-error"><div class="mistake-notebook-error-heading"><strong>#'+(occurrenceIndex+1)+'</strong><time>'+escapeHtml(date)+'</time></div><p class="mistake-notebook-error-question">'+escapeHtml(sentence)+'</p><div class="mistake-notebook-answers"><p><small>'+escapeHtml(copy.wrong)+'</small><strong>'+escapeHtml(wrong)+'</strong></p><p><small>'+escapeHtml(copy.correct)+'</small><strong>'+escapeHtml(occurrence.correct||"—")+'</strong></p></div></li>';
+   return '<li class="mistake-notebook-error"><div class="mistake-notebook-error-heading"><strong>#'+(occurrenceIndex+1)+'</strong><time>'+escapeHtml(date)+'</time></div><p class="mistake-notebook-error-question">'+escapeHtml(sentence)+'</p><div class="mistake-notebook-answers"><p><small>'+escapeHtml(copy.wrong)+'</small><strong>'+escapeHtml(wrong)+'</strong></p><p><small>'+escapeHtml(copy.correct)+'</small><strong>'+escapeHtml(occurrence.correct||"—")+'</strong></p></div><button type="button" class="mistake-report-btn" data-mistake-report-key="'+escapeHtml(item.key)+'" data-mistake-report-occurrence="'+occurrenceIndex+'">'+escapeHtml((QUESTION_REPORT_UI[state.lang]||QUESTION_REPORT_UI.en).label)+'</button></li>';
   }).join("")+'</ol>':'<p class="mistake-notebook-history-empty">'+escapeHtml(copy.historyUnavailable||copy.unknown)+'</p>';
   return '<details class="mistake-notebook-accordion" style="--card-index:'+Math.min(index,12)+'"><summary class="mistake-notebook-summary"><span class="mistake-notebook-summary-title">'+escapeHtml(item.title)+'</span><span class="mistake-notebook-summary-meta"><span class="mistake-notebook-category">'+escapeHtml(category)+'</span><span class="mistake-notebook-subcategory '+item.type+'">'+escapeHtml(typeLabel)+'</span><span class="mistake-count-tag">'+item.count+'× '+escapeHtml(copy.attempts)+'</span></span><span class="mistake-notebook-chevron" aria-hidden="true">⌄</span></summary><div class="mistake-notebook-expanded"><p class="mistake-notebook-detail">'+escapeHtml(detail)+'</p>'+form+example+'<section class="mistake-notebook-history-section"><h3>'+escapeHtml(copy.history||copy.last)+'</h3>'+history+'</section></div></details>';
  }).join("");
