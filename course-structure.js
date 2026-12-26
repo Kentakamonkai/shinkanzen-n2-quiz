@@ -73,7 +73,7 @@
   }
   function showCourse(course) {
     selectCourse(course);
-    if (typeof window.screen === 'function') window.screen(course === '2' ? 'dashboard-chuukyu2' : 'dashboard');
+    if (typeof screen === 'function') screen(course === '2' ? 'dashboard-chuukyu2' : 'dashboard');
     else {
       document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
       (course === '2' ? secondScreen : dashboard).classList.add('active');
