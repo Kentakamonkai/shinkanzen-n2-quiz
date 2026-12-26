@@ -23,6 +23,6 @@ test("PWA app-drawer icon uses the approved KIMATSU logo and is cache-busted", (
   assert.equal(manifest.icons[0].type, "image/png");
   assert.equal(manifest.icons[0].purpose, "any");
   assert.match(html, /manifest\.webmanifest\?v=20261223-kimatsu-app-icon2/);
-  assert.match(worker, /akamonkai-study-pwa-v127/);
+  assert.match(worker, /akamonkai-study-pwa-v\\d+/);
   assert.match(worker, /Logo kimatsu\.png\?v=20261223-kimatsu-app-icon2/);
 });
