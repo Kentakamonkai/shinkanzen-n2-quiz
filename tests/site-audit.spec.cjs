@@ -680,7 +680,7 @@ test("homepage sections follow the requested order and keep main actions side by
   const order = await page.locator("#screen-dashboard > .player-summary-card, #screen-dashboard > .main-revisions-section, #screen-dashboard > .random-all-portal, #screen-dashboard > .collective-launch-panel, #screen-dashboard > .game-zone").evaluateAll(nodes => nodes.map(node => node.className));
   expect(order).toEqual(["player-summary-card", "revision-section main-revisions-section", "random-all-portal", "collective-launch-panel", "game-zone arcade-zone"]);
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator(".main-revisions-actions")).toHaveCSS("grid-template-columns", /\S+\s+\S+/);
+  await expect(page.locator("#screen-dashboard .main-revisions-actions")).toHaveCSS("grid-template-columns", /\S+\s+\S+/);
   await expect(page.locator("#dashboard-countdown-btn")).toHaveCount(0);
   const questionsButton = page.locator("#dashboard-question-lists-btn");
   await expect(questionsButton).toHaveAttribute("aria-label", "Mes favoris");
@@ -4396,7 +4396,7 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
     expect(poolCounts[subject], subject + " must have a real question pool").toBeGreaterThanOrEqual(10);
   }
 
-  const copy = await page.locator(".game-zone.arcade-zone").evaluate(el => ({
+  const copy = await page.locator("#screen-dashboard .game-zone.arcade-zone").evaluate(el => ({
     lead: el.querySelector('[data-onboarding="gameLead"]')?.textContent,
     boss: el.querySelector('[data-onboarding="bossDesc"]')?.textContent
   }));
