@@ -253,7 +253,7 @@
 /* The Stats shortcut already contains a complete chart SVG. Keep its drawing
    independent from the legacy sprite overlay, whose intrinsic box can skew
    the apparent center on different button layouts. */
-#dashboard-progress-btn .player-shortcut-icon{
+:is(#dashboard-progress-btn, #chuukyu2-dashboard-progress-btn) .player-shortcut-icon{
   position:relative!important;
   display:grid!important;
   place-items:center!important;
@@ -266,7 +266,7 @@
   padding:0!important;
   line-height:0!important;
 }
-#dashboard-progress-btn .player-shortcut-icon>img{
+:is(#dashboard-progress-btn, #chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{
   display:block!important;
   width:38px!important;
   height:38px!important;
@@ -277,7 +277,7 @@
   object-fit:contain!important;
   transform:translateY(2px)!important;
 }
-#dashboard-progress-btn .important-icon--stats{
+:is(#dashboard-progress-btn, #chuukyu2-dashboard-progress-btn) .important-icon--stats{
   display:none!important;
 }
 
