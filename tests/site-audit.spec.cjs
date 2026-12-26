@@ -4414,7 +4414,7 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
 
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
-  await page.locator('.game-card[data-mode="timed"]').click();
+  await page.locator('#screen-dashboard .game-card[data-mode="timed"]').click();
   await page.locator("#mini-game-dialog-start").click();
   await expect(page.locator("#screen-timed-select")).toHaveClass(/active/);
   await expect(page.locator("#time-attack-subject-grid [data-time-attack-subject]")).toHaveCount(6);
