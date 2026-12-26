@@ -4403,7 +4403,7 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
   expect(copy.lead).toBe("Gagne beaucoup d'XP et monte de niveau facilement.");
   for (const label of ["文法N2", "文法N3", "テーマ別", "語彙", "漢字"]) expect(copy.boss).toContain(label);
 
-  await page.locator('.game-card[data-mode="boss"]').click();
+  await page.locator('#screen-dashboard .game-card[data-mode="boss"]').click();
   await expect(page.locator("#mini-game-dialog")).toBeVisible();
   await expect(page.locator("#mini-game-dialog-description")).toContainText("grammaire N2 et N3");
   await page.locator("#mini-game-dialog-start").click();
