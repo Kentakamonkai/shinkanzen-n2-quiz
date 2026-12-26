@@ -41,7 +41,7 @@ test("PWA cache is bumped for the Tests card redesign", () => {
 });
 
 test("HTML asset versions match the current Tests page release", () => {
-  assert.match(html, /app-version" content="20261226-tests-nav-mistake-reports1"/);
+  assert.match(html, /app-version" content="20261226-chuukyu2-course-data1"/);
   assert.match(html, /styles\.css\?v=[^"]+/);
-  assert.match(html, /app\.js\?v=20261226-tests-nav-mistake-reports1/);
+  assert.match(html, /app\.js\?v=20261226-chuukyu2-course-data1/);
 });
