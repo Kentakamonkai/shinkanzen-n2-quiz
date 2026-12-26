@@ -35,10 +35,9 @@ jobs:
       - name: Run browser, responsive and visual audit
         run: npm run test:visual
 
-      # Keep screenshots/traces only when the audit fails; successful runs
-      # should not create retained archives.
+      # Retain the dashboard comparison gallery and audit report on successful runs too.
       - name: Upload screenshots, traces and HTML report
-        if: failure()
+        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: site-visual-audit-${{ github.run_number }}
