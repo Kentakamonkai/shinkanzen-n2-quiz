@@ -20,7 +20,7 @@
 
   const secondScreen = document.createElement('section');
   secondScreen.id = 'screen-dashboard-chuukyu2';
-  secondScreen.className = 'screen dashboard-screen dashboard-screen--chuukyu2';
+  secondScreen.className = 'screen dashboard-screen dashboard-screen--shared dashboard-screen--chuukyu2';
   secondScreen.setAttribute('aria-label', '中級2 ホーム');
 
   const header = document.createElement('header');
