@@ -127,4 +127,6 @@
     if (button) showCourse(button.dataset.course);
   }));
   footer.querySelector('[data-course-back]').addEventListener('click', () => showCourse('1'));
+  if (window.KIMATSU_ACTIVE_COURSE === '2') showCourse('2');
+  else selectCourse('1');
 })();
