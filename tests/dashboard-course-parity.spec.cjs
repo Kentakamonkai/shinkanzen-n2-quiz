@@ -34,7 +34,7 @@ async function collectDashboardStyles(page, rootSelector) {
       ".dashboard-quick-links .dashboard-quick-link"
     ];
     const properties = [
-      "display", "gridTemplateColumns", "gap", "padding", "backgroundColor",
+      "display", "gap", "padding", "backgroundColor",
       "backgroundImage", "borderTopColor", "borderTopLeftRadius", "boxShadow",
       "width", "height", "minHeight", "fontSize", "color"
     ];
@@ -45,7 +45,8 @@ async function collectDashboardStyles(page, rootSelector) {
         const style = getComputedStyle(element);
         return {
           selector,
-          style: Object.fromEntries(properties.map(property => [property, style[property]]))
+          style: Object.fromEntries(properties.map(property => [property, style[property]])),
+          box: (() => { const rect = element.getBoundingClientRect(); return { width: Math.round(rect.width * 100) / 100, height: Math.round(rect.height * 100) / 100 }; })()
         };
       }),
       shortcutHints: [...root.querySelectorAll(".player-shortcut-hint")].map(node => node.textContent.trim()),
