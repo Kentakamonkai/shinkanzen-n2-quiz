@@ -743,7 +743,7 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 .sessions-page-list .save-session-body{padding:16px}
 .sessions-page-list .saved-session>summary{min-height:66px}
 .sessions-page-list .save-summary-score{font-size:12px;font-weight:800;color:#2867b0;white-space:nowrap}
-#dashboard-profile-btn span{display:inline!important;visibility:visible!important}
+:is(#dashboard-profile-btn, #chuukyu2-dashboard-profile-btn) span{display:inline!important;visibility:visible!important}
 .topbar-actions{display:flex!important;visibility:visible!important}
 .topbar #feedback-nav-btn{display:inline-flex!important;visibility:visible!important}
 .topbar-button-label{font-size:10px}
@@ -1359,7 +1359,7 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 
 
 /* Electric-blue player card — scoped to the home dashboard */
-#screen-dashboard .player-summary-card{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card{
   position:relative;isolation:isolate;overflow:hidden;
   gap:18px;padding:19px 20px;margin:0 0 30px;
   border:1px solid rgba(112,174,255,.34);border-radius:22px;
@@ -1369,39 +1369,39 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
     linear-gradient(135deg,#122344 0%,#0c1930 58%,#080f20 100%);
   box-shadow:0 16px 38px rgba(8,20,42,.2),inset 0 1px 0 rgba(255,255,255,.09);
 }
-#screen-dashboard .player-summary-card:before{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card:before{
   content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.12;
   background-image:linear-gradient(rgba(130,179,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(130,179,255,.22) 1px,transparent 1px);
   background-size:30px 30px;
   mask-image:linear-gradient(110deg,transparent 12%,#000 100%);
 }
-#screen-dashboard .player-summary-card:after{content:none!important;display:none!important;}
-#screen-dashboard .dashboard-avatar{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card:after{content:none!important;display:none!important;}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-avatar{
   position:relative;flex:0 0 84px;width:84px;height:84px;
   border:1px solid rgba(126,184,255,.55);border-radius:19px;
   background:linear-gradient(145deg,#244b86,#10213e);
   box-shadow:0 0 0 5px rgba(89,155,255,.08),0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.2);
 }
-#screen-dashboard .dashboard-avatar .avatar-3d{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-avatar .avatar-3d{
   background:radial-gradient(circle at 32% 22%,#456da5 0,#244575 62%,#142a4b 100%);
   box-shadow:inset 0 2px 8px rgba(255,255,255,.22),inset 0 -5px 12px rgba(4,13,29,.22);
 }
-#screen-dashboard .player-summary-copy .eyebrow{color:#83baff;letter-spacing:.2em;font-weight:800}
-#screen-dashboard .player-summary-copy h1{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-copy .eyebrow{color:#83baff;letter-spacing:.2em;font-weight:800}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-copy h1{
   color:#f4f8ff;font-family:var(--display-font);font-weight:700;
   letter-spacing:-.025em;text-shadow:0 2px 18px rgba(91,159,255,.2);
 }
-#screen-dashboard .player-level-row{color:#91c1ff}
-#screen-dashboard .player-level-row span:last-child{color:#b7c9e5}
-#screen-dashboard .player-xp-track{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-level-row{color:#91c1ff}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-level-row span:last-child{color:#b7c9e5}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-xp-track{
   height:6px;margin-top:10px;background:rgba(190,215,255,.16);
   border:1px solid rgba(151,192,255,.12);box-shadow:inset 0 1px 2px rgba(0,0,0,.22);
 }
-#screen-dashboard .player-xp-track i{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-xp-track i{
   background:linear-gradient(90deg,#3285ff,#78bdff);
   box-shadow:0 0 12px rgba(72,157,255,.65);
 }
-#screen-dashboard .dashboard-honorary-title{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-honorary-title{
   position:relative;isolation:isolate;overflow:hidden;
   border:1px solid #e7c978;border-radius:999px;
   background:linear-gradient(110deg,#fff4c8 0%,#e8c66e 32%,#fff0b4 57%,#c99a3c 100%);
@@ -1409,15 +1409,15 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 12px rgba(221,174,73,.2);
   text-shadow:0 1px 0 rgba(255,255,255,.65);
 }
-#screen-dashboard .dashboard-honorary-title:after{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-honorary-title:after{
   content:"";position:absolute;z-index:-1;top:-60%;left:-35%;width:24%;height:220%;
   transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
   animation:player-title-glint 5.5s ease-in-out infinite;
   pointer-events:none;
 }
 @keyframes player-title-glint{0%,65%{left:-35%;opacity:0}72%{opacity:.9}90%,100%{left:125%;opacity:0}}
-#screen-dashboard .player-card-actions{position:relative;z-index:1;gap:8px;min-width:174px}
-#screen-dashboard .player-card-actions .profile-detail-btn{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{position:relative;z-index:1;gap:8px;min-width:174px}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{
   position:relative;min-height:39px;justify-content:space-between;gap:10px;
   padding:9px 12px;border:1px solid rgba(120,174,255,.28);border-radius:11px;
   background:linear-gradient(135deg,rgba(47,91,151,.36),rgba(20,42,75,.72));
@@ -1425,40 +1425,40 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
   transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
 }
-#screen-dashboard .player-card-actions .profile-detail-btn b{color:#82baff;font-size:14px;transition:transform .18s ease,color .18s ease}
-#screen-dashboard .player-card-actions .profile-detail-btn:hover{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn b{color:#82baff;font-size:14px;transition:transform .18s ease,color .18s ease}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn:hover{
   transform:translateY(-2px);border-color:rgba(112,181,255,.75);
   background:linear-gradient(135deg,rgba(53,112,190,.56),rgba(24,52,91,.88));
   box-shadow:0 6px 18px rgba(0,0,0,.18),0 0 16px rgba(50,133,255,.13),inset 0 1px 0 rgba(255,255,255,.12);
 }
-#screen-dashboard .player-card-actions .profile-detail-btn:hover b{transform:translate(2px,-1px);color:#c3e0ff}
-#screen-dashboard .player-card-actions .profile-detail-btn:focus-visible{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn:hover b{transform:translate(2px,-1px);color:#c3e0ff}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn:focus-visible{
   outline:2px solid #8fc4ff;outline-offset:3px;
 }
-#screen-dashboard .player-card-actions #dashboard-profile-btn{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions :is(#dashboard-profile-btn, #chuukyu2-dashboard-profile-btn){
   border-color:rgba(95,164,255,.75);
   background:linear-gradient(120deg,#3285ff,#1b5fc7);
   color:#fff;box-shadow:0 5px 17px rgba(26,103,220,.27),inset 0 1px 0 rgba(255,255,255,.25);
 }
-#screen-dashboard .player-card-actions #dashboard-profile-btn b{color:#fff}
-#screen-dashboard .player-card-actions #dashboard-profile-btn:hover{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions :is(#dashboard-profile-btn, #chuukyu2-dashboard-profile-btn) b{color:#fff}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions :is(#dashboard-profile-btn, #chuukyu2-dashboard-profile-btn):hover{
   background:linear-gradient(120deg,#4a98ff,#2671df);
   box-shadow:0 7px 21px rgba(26,103,220,.34),0 0 18px rgba(65,145,255,.2);
 }
 @media(max-width:700px){
-  #screen-dashboard .player-summary-card{display:grid;grid-template-columns:70px minmax(0,1fr);gap:13px;padding:16px}
-  #screen-dashboard .dashboard-avatar{width:70px;height:70px;flex-basis:70px;border-radius:16px}
-  #screen-dashboard .player-summary-copy h1{font-size:clamp(19px,5vw,24px)}
-  #screen-dashboard .player-card-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;gap:7px}
-  #screen-dashboard .player-card-actions .profile-detail-btn{min-width:0;min-height:40px;padding:9px 10px;font-size:10px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card{display:grid;grid-template-columns:70px minmax(0,1fr);gap:13px;padding:16px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-avatar{width:70px;height:70px;flex-basis:70px;border-radius:16px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-copy h1{font-size:clamp(19px,5vw,24px)}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;gap:7px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{min-width:0;min-height:40px;padding:9px 10px;font-size:10px}
 }
 @media(max-width:390px){
-  #screen-dashboard .player-card-actions{grid-template-columns:1fr}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
-  #screen-dashboard .dashboard-honorary-title:after{animation:none}
-  #screen-dashboard .player-card-actions .profile-detail-btn,
-  #screen-dashboard .player-card-actions .profile-detail-btn b{transition:none}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-honorary-title:after{animation:none}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn,
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn b{transition:none}
 }
 
 /* Collective class dashboard */
@@ -1594,14 +1594,14 @@ body.show-mascot-prank #mascot-prank-button{display:grid!important;place-items:c
 }
 
 /* Distinct teal accent for the frequent-mistakes shortcut. */
-#screen-dashboard .player-card-actions .mistakes-shortcut-btn{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .mistakes-shortcut-btn{
  border-color:rgba(70,213,211,.62);
  background:linear-gradient(120deg,#168e9c,#12677f);
  color:#f0ffff;
  box-shadow:0 5px 16px rgba(16,133,151,.22),inset 0 1px 0 rgba(255,255,255,.16);
 }
-#screen-dashboard .player-card-actions .mistakes-shortcut-btn b{color:#a5ffff}
-#screen-dashboard .player-card-actions .mistakes-shortcut-btn:hover{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .mistakes-shortcut-btn b{color:#a5ffff}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .mistakes-shortcut-btn:hover{
  border-color:rgba(111,245,238,.9);
  background:linear-gradient(120deg,#20a8b3,#147d99);
  box-shadow:0 7px 20px rgba(16,153,169,.3),0 0 17px rgba(49,211,211,.16);
@@ -2987,13 +2987,13 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
 
 
 /* Player card shortcuts: six distinct, readable feature tiles. */
-#screen-dashboard .player-summary-card{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card{
   display:grid;
   grid-template-columns:84px minmax(0,1fr);
   align-items:center;
   gap:15px 18px;
 }
-#screen-dashboard .player-card-actions{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{
   grid-column:1/-1;
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -3001,7 +3001,7 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
   width:100%;
   min-width:0;
 }
-#screen-dashboard .player-card-actions .profile-detail-btn{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{
   box-sizing:border-box;
   display:grid;
   grid-template-columns:42px minmax(0,1fr) auto;
@@ -3020,13 +3020,13 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 14px rgba(0,0,0,.13);
   transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease;
 }
-#screen-dashboard .player-card-actions .profile-detail-btn:hover{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn:hover{
   transform:translateY(-2px);
   border-color:rgba(142,194,255,.75);
   background:linear-gradient(145deg,rgba(42,77,127,.98),rgba(19,42,75,.99));
   box-shadow:0 9px 22px rgba(0,0,0,.2),0 0 17px rgba(72,145,255,.13),inset 0 1px 0 rgba(255,255,255,.12);
 }
-#screen-dashboard .player-shortcut-icon{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon{
   display:grid;
   place-items:center;
   width:42px;
@@ -3037,7 +3037,7 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
   color:var(--shortcut-color,#a9ceff);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 12px rgba(0,0,0,.12);
 }
-#screen-dashboard .player-shortcut-icon svg{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon svg{
   display:block;
   width:25px;
   height:25px;
@@ -3046,12 +3046,12 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-#screen-dashboard .player-shortcut-copy{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-copy{
   display:grid;
   gap:4px;
   min-width:0;
 }
-#screen-dashboard .player-shortcut-label{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-label{
   position:absolute;
   width:1px;
   height:1px;
@@ -3062,97 +3062,97 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
   white-space:nowrap;
   border:0;
 }
-#screen-dashboard .player-shortcut-copy small{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-copy small{
   display:block;
   color:#a8bbd7;
   font-size:10px;
   line-height:1.25;
   font-weight:500;
 }
-#screen-dashboard .player-card-actions .profile-detail-btn>b{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn>b{
   align-self:center;
   color:#8ebeff;
   font-size:15px;
   font-weight:700;
 }
-#screen-dashboard .player-card-actions .player-shortcut-profile{--shortcut-color:#b8d8ff;--shortcut-border:rgba(119,177,255,.48)}
-#screen-dashboard .player-card-actions .player-shortcut-progress{--shortcut-color:#ffe09a;--shortcut-border:rgba(239,192,96,.48);--shortcut-bg:linear-gradient(145deg,rgba(190,137,39,.26),rgba(110,77,27,.2))}
-#screen-dashboard .player-card-actions .player-shortcut-sessions{--shortcut-color:#a8e6d2;--shortcut-border:rgba(103,211,174,.42);--shortcut-bg:linear-gradient(145deg,rgba(35,143,111,.24),rgba(20,83,69,.2))}
-#screen-dashboard .player-card-actions .player-shortcut-lists{--shortcut-color:#d0bdff;--shortcut-border:rgba(174,146,255,.48);--shortcut-bg:linear-gradient(145deg,rgba(115,82,190,.27),rgba(65,47,118,.2))}
-#screen-dashboard .player-card-actions .player-shortcut-countdown{--shortcut-color:#ffcfaa;--shortcut-border:rgba(242,163,111,.46);--shortcut-bg:linear-gradient(145deg,rgba(177,98,54,.26),rgba(105,57,37,.2))}
-#screen-dashboard .player-card-actions .player-shortcut-mistakes{--shortcut-color:#9ce9ee;--shortcut-border:rgba(91,207,215,.46);--shortcut-bg:linear-gradient(145deg,rgba(33,139,151,.27),rgba(19,79,93,.2))}
-#screen-dashboard .player-card-actions .progress-prominent-btn{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-profile{--shortcut-color:#b8d8ff;--shortcut-border:rgba(119,177,255,.48)}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-progress{--shortcut-color:#ffe09a;--shortcut-border:rgba(239,192,96,.48);--shortcut-bg:linear-gradient(145deg,rgba(190,137,39,.26),rgba(110,77,27,.2))}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-sessions{--shortcut-color:#a8e6d2;--shortcut-border:rgba(103,211,174,.42);--shortcut-bg:linear-gradient(145deg,rgba(35,143,111,.24),rgba(20,83,69,.2))}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-lists{--shortcut-color:#d0bdff;--shortcut-border:rgba(174,146,255,.48);--shortcut-bg:linear-gradient(145deg,rgba(115,82,190,.27),rgba(65,47,118,.2))}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-countdown{--shortcut-color:#ffcfaa;--shortcut-border:rgba(242,163,111,.46);--shortcut-bg:linear-gradient(145deg,rgba(177,98,54,.26),rgba(105,57,37,.2))}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-mistakes{--shortcut-color:#9ce9ee;--shortcut-border:rgba(91,207,215,.46);--shortcut-bg:linear-gradient(145deg,rgba(33,139,151,.27),rgba(19,79,93,.2))}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .progress-prominent-btn{
   border-color:rgba(239,192,96,.48)!important;
   background:linear-gradient(145deg,rgba(75,61,40,.94),rgba(36,34,31,.98))!important;
   color:#fff!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 5px 14px rgba(0,0,0,.13);
 }
-#screen-dashboard .player-card-actions .progress-prominent-btn .player-shortcut-label{color:#fff5dd}
-#screen-dashboard .player-card-actions .progress-prominent-btn .player-shortcut-copy small{color:#d5c6a6}
-#screen-dashboard .player-card-actions .mistakes-shortcut-btn{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .progress-prominent-btn .player-shortcut-label{color:#fff5dd}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .progress-prominent-btn .player-shortcut-copy small{color:#d5c6a6}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .mistakes-shortcut-btn{
   border-color:rgba(91,207,215,.32);
   background:linear-gradient(145deg,rgba(25,64,79,.96),rgba(13,38,54,.99));
   color:#fff;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 14px rgba(0,0,0,.13);
 }
-#screen-dashboard .player-card-actions .mistakes-shortcut-btn .player-shortcut-label{color:#eaffff}
-#screen-dashboard .player-card-actions .mistakes-shortcut-btn .player-shortcut-copy small{color:#a9d5dc}
-#screen-dashboard .player-card-actions .question-lists-shortcut-btn small{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .mistakes-shortcut-btn .player-shortcut-label{color:#eaffff}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .mistakes-shortcut-btn .player-shortcut-copy small{color:#a9d5dc}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .question-lists-shortcut-btn small{
   position:static;
   color:#c9baff;
   font-size:10px;
   font-weight:700;
 }
-#screen-dashboard .player-card-actions .profile-detail-btn:focus-visible{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn:focus-visible{
   outline:3px solid #a7ceff;
   outline-offset:3px;
 }
 @media(max-width:700px){
-  #screen-dashboard .player-summary-card{grid-template-columns:70px minmax(0,1fr);gap:13px;padding:16px}
-  #screen-dashboard .player-card-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  #screen-dashboard .player-card-actions .profile-detail-btn{min-height:72px;padding:10px;grid-template-columns:38px minmax(0,1fr) auto;gap:9px}
-  #screen-dashboard .player-shortcut-icon{width:38px;height:38px;border-radius:12px}
-  #screen-dashboard .player-shortcut-icon svg{width:23px;height:23px}
-  #screen-dashboard .player-shortcut-label{font-size:11px}
-  #screen-dashboard .player-shortcut-copy small{font-size:9px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card{grid-template-columns:70px minmax(0,1fr);gap:13px;padding:16px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{min-height:72px;padding:10px;grid-template-columns:38px minmax(0,1fr) auto;gap:9px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon{width:38px;height:38px;border-radius:12px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon svg{width:23px;height:23px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-label{font-size:11px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-copy small{font-size:9px}
 }
 @media(max-width:370px){
-  #screen-dashboard .player-card-actions{grid-template-columns:1fr 1fr}
-  #screen-dashboard .player-card-actions .profile-detail-btn{padding:8px;gap:7px;grid-template-columns:34px minmax(0,1fr)}
-  #screen-dashboard .player-card-actions .profile-detail-btn>b{display:none}
-  #screen-dashboard .player-shortcut-icon{width:34px;height:34px}
-  #screen-dashboard .player-shortcut-label{font-size:10px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{grid-template-columns:1fr 1fr}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{padding:8px;gap:7px;grid-template-columns:34px minmax(0,1fr)}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn>b{display:none}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon{width:34px;height:34px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-label{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){
-  #screen-dashboard .player-card-actions .profile-detail-btn{transition:none}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{transition:none}
 }
 
 
 /* Player shortcut v2: centered glyphs and six tactile, individual finishes. */
-#screen-dashboard .player-card-actions .profile-detail-btn{position:relative;isolation:isolate;overflow:hidden;border-width:1px;border-style:solid;border-radius:17px;min-height:82px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.2),0 8px 18px rgba(3,10,24,.2)}
-#screen-dashboard .player-card-actions .profile-detail-btn::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.2;background:repeating-linear-gradient(132deg,rgba(255,255,255,.16) 0 1px,transparent 1px 8px);mix-blend-mode:screen}
-#screen-dashboard .player-card-actions .profile-detail-btn::after{content:"";position:absolute;inset:1px;z-index:0;border-radius:15px;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.17),transparent 42%,rgba(0,0,0,.15));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-#screen-dashboard .player-card-actions .profile-detail-btn>*{position:relative;z-index:1}
-#screen-dashboard .player-card-actions .profile-detail-btn:hover{transform:translateY(-3px);filter:brightness(1.1) saturate(1.08)}
-#screen-dashboard .player-card-actions .player-shortcut-profile{border-color:#5489c9;background:radial-gradient(circle at 12% 0%,rgba(111,174,255,.5),transparent 52%),linear-gradient(145deg,#244d83,#122b50 56%,#0c1d38);color:#eaf4ff;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -3px 0 #04102388,0 8px 18px #11396944}
-#screen-dashboard .player-card-actions .player-shortcut-progress{border-color:#c69b4b!important;background:radial-gradient(circle at 15% 0%,rgba(255,229,158,.5),transparent 52%),linear-gradient(145deg,#725326,#493516 52%,#30230f)!important;color:#fff4d5!important;box-shadow:inset 0 1px 0 #fff2ca66,inset 0 -3px 0 #20150688,0 8px 18px #543a1040!important}
-#screen-dashboard .player-card-actions .player-shortcut-sessions{border-color:#5caa91;background:radial-gradient(circle at 12% 0%,rgba(131,231,199,.42),transparent 53%),linear-gradient(145deg,#1d6657,#15483f 55%,#0d302e);color:#e6fff5;box-shadow:inset 0 1px 0 #d9fff155,inset 0 -3px 0 #05231f88,0 8px 18px #094a3d44}
-#screen-dashboard .player-card-actions .player-shortcut-lists{border-color:#9d85d9;background:radial-gradient(circle at 12% 0%,rgba(205,177,255,.48),transparent 52%),linear-gradient(145deg,#57418c,#382c67 56%,#241d48);color:#f5efff;box-shadow:inset 0 1px 0 #f5e7ff55,inset 0 -3px 0 #19103588,0 8px 18px #37236648}
-#screen-dashboard .player-card-actions .player-shortcut-countdown{border-color:#cf885c;background:radial-gradient(circle at 12% 0%,rgba(255,190,145,.48),transparent 52%),linear-gradient(145deg,#874d31,#5e3528 55%,#3b211f);color:#fff0e5;box-shadow:inset 0 1px 0 #ffeedc55,inset 0 -3px 0 #28130f88,0 8px 18px #642e1c40}
-#screen-dashboard .player-card-actions .player-shortcut-mistakes{border-color:#5aa8c1;background:radial-gradient(circle at 12% 0%,rgba(143,226,241,.42),transparent 52%),linear-gradient(145deg,#225d78,#194257 55%,#102c40);color:#e8fbff;box-shadow:inset 0 1px 0 #defaff55,inset 0 -3px 0 #071b2a88,0 8px 18px #0f3f5648}
-#screen-dashboard .player-shortcut-icon{display:flex!important;align-items:center!important;justify-content:center!important;justify-self:center;align-self:center;flex:0 0 42px;width:42px;height:42px;padding:0;line-height:0;box-sizing:border-box;overflow:hidden}
-#screen-dashboard .player-shortcut-icon svg{display:block;flex:0 0 25px;width:25px;height:25px;margin:0 auto;align-self:center;transform:none}
-#screen-dashboard .player-card-actions .player-shortcut-profile .player-shortcut-icon{background:linear-gradient(145deg,#3f77b4,#1b416c);border-color:#8fc0f6;color:#e4f3ff;box-shadow:inset 0 1px 2px #ffffff55,0 3px 8px #06172c88}
-#screen-dashboard .player-card-actions .player-shortcut-progress .player-shortcut-icon{background:linear-gradient(145deg,#e2b95d,#93651f);border-color:#ffe5a0;color:#fff8df;box-shadow:inset 0 1px 2px #fff8d988,0 3px 8px #26180588}
-#screen-dashboard .player-card-actions .player-shortcut-sessions .player-shortcut-icon{background:linear-gradient(145deg,#55a98e,#1b6859);border-color:#9ce8cc;color:#edfff7;box-shadow:inset 0 1px 2px #eafff788,0 3px 8px #062b2588}
-#screen-dashboard .player-card-actions .player-shortcut-lists .player-shortcut-icon{background:linear-gradient(145deg,#a18ad9,#5b4694);border-color:#d8c8ff;color:#fbf7ff;box-shadow:inset 0 1px 2px #fff8ff88,0 3px 8px #21163d88}
-#screen-dashboard .player-card-actions .player-shortcut-countdown .player-shortcut-icon{background:linear-gradient(145deg,#d78e62,#8b4c31);border-color:#ffd0ad;color:#fff5ec;box-shadow:inset 0 1px 2px #fff3e888,0 3px 8px #32180e88}
-#screen-dashboard .player-card-actions .player-shortcut-mistakes .player-shortcut-icon{background:linear-gradient(145deg,#58a9c2,#23647d);border-color:#a8e9f5;color:#f0fdff;box-shadow:inset 0 1px 2px #efffff88,0 3px 8px #09283888}
-#screen-dashboard .player-card-actions .player-shortcut-label{font-size:12px;letter-spacing:.005em;text-shadow:0 1px 2px rgba(0,0,0,.25)}
-#screen-dashboard .player-card-actions .profile-detail-btn>b{color:rgba(255,255,255,.78)}
-#screen-dashboard .player-card-actions .profile-detail-btn:focus-visible{outline:3px solid #f5d58c;outline-offset:3px}
-@media(max-width:700px){#screen-dashboard .player-card-actions .profile-detail-btn{min-height:76px}#screen-dashboard .player-shortcut-icon{flex-basis:38px;width:38px;height:38px}#screen-dashboard .player-shortcut-icon svg{flex-basis:23px;width:23px;height:23px}}
-@media(prefers-reduced-motion:reduce){#screen-dashboard .player-card-actions .profile-detail-btn{transition:none;transform:none}}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{position:relative;isolation:isolate;overflow:hidden;border-width:1px;border-style:solid;border-radius:17px;min-height:82px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.2),0 8px 18px rgba(3,10,24,.2)}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.2;background:repeating-linear-gradient(132deg,rgba(255,255,255,.16) 0 1px,transparent 1px 8px);mix-blend-mode:screen}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn::after{content:"";position:absolute;inset:1px;z-index:0;border-radius:15px;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.17),transparent 42%,rgba(0,0,0,.15));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn>*{position:relative;z-index:1}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn:hover{transform:translateY(-3px);filter:brightness(1.1) saturate(1.08)}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-profile{border-color:#5489c9;background:radial-gradient(circle at 12% 0%,rgba(111,174,255,.5),transparent 52%),linear-gradient(145deg,#244d83,#122b50 56%,#0c1d38);color:#eaf4ff;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -3px 0 #04102388,0 8px 18px #11396944}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-progress{border-color:#c69b4b!important;background:radial-gradient(circle at 15% 0%,rgba(255,229,158,.5),transparent 52%),linear-gradient(145deg,#725326,#493516 52%,#30230f)!important;color:#fff4d5!important;box-shadow:inset 0 1px 0 #fff2ca66,inset 0 -3px 0 #20150688,0 8px 18px #543a1040!important}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-sessions{border-color:#5caa91;background:radial-gradient(circle at 12% 0%,rgba(131,231,199,.42),transparent 53%),linear-gradient(145deg,#1d6657,#15483f 55%,#0d302e);color:#e6fff5;box-shadow:inset 0 1px 0 #d9fff155,inset 0 -3px 0 #05231f88,0 8px 18px #094a3d44}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-lists{border-color:#9d85d9;background:radial-gradient(circle at 12% 0%,rgba(205,177,255,.48),transparent 52%),linear-gradient(145deg,#57418c,#382c67 56%,#241d48);color:#f5efff;box-shadow:inset 0 1px 0 #f5e7ff55,inset 0 -3px 0 #19103588,0 8px 18px #37236648}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-countdown{border-color:#cf885c;background:radial-gradient(circle at 12% 0%,rgba(255,190,145,.48),transparent 52%),linear-gradient(145deg,#874d31,#5e3528 55%,#3b211f);color:#fff0e5;box-shadow:inset 0 1px 0 #ffeedc55,inset 0 -3px 0 #28130f88,0 8px 18px #642e1c40}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-mistakes{border-color:#5aa8c1;background:radial-gradient(circle at 12% 0%,rgba(143,226,241,.42),transparent 52%),linear-gradient(145deg,#225d78,#194257 55%,#102c40);color:#e8fbff;box-shadow:inset 0 1px 0 #defaff55,inset 0 -3px 0 #071b2a88,0 8px 18px #0f3f5648}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon{display:flex!important;align-items:center!important;justify-content:center!important;justify-self:center;align-self:center;flex:0 0 42px;width:42px;height:42px;padding:0;line-height:0;box-sizing:border-box;overflow:hidden}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon svg{display:block;flex:0 0 25px;width:25px;height:25px;margin:0 auto;align-self:center;transform:none}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-profile .player-shortcut-icon{background:linear-gradient(145deg,#3f77b4,#1b416c);border-color:#8fc0f6;color:#e4f3ff;box-shadow:inset 0 1px 2px #ffffff55,0 3px 8px #06172c88}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-progress .player-shortcut-icon{background:linear-gradient(145deg,#e2b95d,#93651f);border-color:#ffe5a0;color:#fff8df;box-shadow:inset 0 1px 2px #fff8d988,0 3px 8px #26180588}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-sessions .player-shortcut-icon{background:linear-gradient(145deg,#55a98e,#1b6859);border-color:#9ce8cc;color:#edfff7;box-shadow:inset 0 1px 2px #eafff788,0 3px 8px #062b2588}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-lists .player-shortcut-icon{background:linear-gradient(145deg,#a18ad9,#5b4694);border-color:#d8c8ff;color:#fbf7ff;box-shadow:inset 0 1px 2px #fff8ff88,0 3px 8px #21163d88}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-countdown .player-shortcut-icon{background:linear-gradient(145deg,#d78e62,#8b4c31);border-color:#ffd0ad;color:#fff5ec;box-shadow:inset 0 1px 2px #fff3e888,0 3px 8px #32180e88}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-mistakes .player-shortcut-icon{background:linear-gradient(145deg,#58a9c2,#23647d);border-color:#a8e9f5;color:#f0fdff;box-shadow:inset 0 1px 2px #efffff88,0 3px 8px #09283888}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-label{font-size:12px;letter-spacing:.005em;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn>b{color:rgba(255,255,255,.78)}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn:focus-visible{outline:3px solid #f5d58c;outline-offset:3px}
+@media(max-width:700px){:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{min-height:76px}:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon{flex-basis:38px;width:38px;height:38px}:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon svg{flex-basis:23px;width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{transition:none;transform:none}}
 
 /* Question lists: a personal study library with a clear collection rail. */
 #screen-question-lists.question-lists-screen{width:min(100%,1080px);max-width:1080px}
@@ -4024,7 +4024,7 @@ body[data-theme="night"] #screen-n3-quiz :is(
 /* Other frequently visited screens: remove hard-coded white cards and make
    secondary copy readable without recolouring media or decorative artwork. */
 body[data-theme="night"] :is(
-  #screen-dashboard,#screen-settings,#screen-progress,#screen-mistakes,
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2),#screen-settings,#screen-progress,#screen-mistakes,
   #screen-result,#screen-feedback,#screen-kanji,#screen-vocabulary,
   #screen-theme,#screen-n3,#screen-n2
 ) :is(
@@ -4039,7 +4039,7 @@ body[data-theme="night"] :is(
   border-color: #344a68 !important;
 }
 body[data-theme="night"] :is(
-  #screen-dashboard,#screen-settings,#screen-progress,#screen-mistakes,
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2),#screen-settings,#screen-progress,#screen-mistakes,
   #screen-result,#screen-feedback,#screen-kanji,#screen-vocabulary,
   #screen-theme,#screen-n3,#screen-n2
 ) :is(
@@ -4050,7 +4050,7 @@ body[data-theme="night"] :is(
   .kanji-range-option,.grammar-card
 ) :is(h1,h2,h3,h4,strong,b,label) { color: #edf3ff !important; }
 body[data-theme="night"] :is(
-  #screen-dashboard,#screen-settings,#screen-progress,#screen-mistakes,
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2),#screen-settings,#screen-progress,#screen-mistakes,
   #screen-result,#screen-feedback,#screen-kanji,#screen-vocabulary,
   #screen-theme,#screen-n3,#screen-n2
 ) :is(
@@ -4061,7 +4061,7 @@ body[data-theme="night"] :is(
   .kanji-range-option,.grammar-card
 ) :is(p,small,.muted,[class*="description"],[class*="subtitle"]) { color: #b9c8df !important; }
 body[data-theme="night"] :is(
-  #screen-dashboard,#screen-settings,#screen-progress,#screen-mistakes,
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2),#screen-settings,#screen-progress,#screen-mistakes,
   #screen-result,#screen-feedback,#screen-kanji,#screen-vocabulary,
   #screen-theme,#screen-n3,#screen-n2
 ) :is(input,select,textarea) {
@@ -4070,7 +4070,7 @@ body[data-theme="night"] :is(
   border-color: #405779 !important;
 }
 body[data-theme="night"] :is(
-  #screen-dashboard,#screen-settings,#screen-progress,#screen-mistakes,
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2),#screen-settings,#screen-progress,#screen-mistakes,
   #screen-result,#screen-feedback,#screen-kanji,#screen-vocabulary,
   #screen-theme,#screen-n3,#screen-n2
 ) :is(input,textarea)::placeholder { color: #91a2bc !important; }
@@ -4591,7 +4591,7 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
 
 
 /* Compact player header: identity plus three icon-only destinations. */
-#screen-dashboard .player-summary-card{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card{
   display:grid;
   grid-template-columns:60px minmax(0,1fr) auto;
   align-items:center;
@@ -4600,25 +4600,25 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
   margin:0 0 17px;
   border-radius:17px;
 }
-#screen-dashboard .dashboard-avatar{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-avatar{
   width:58px;
   height:58px;
   flex-basis:58px;
   border-radius:14px;
   cursor:pointer;
 }
-#screen-dashboard .dashboard-avatar:focus-visible,
-#screen-dashboard .dashboard-profile-trigger:focus-visible{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-avatar:focus-visible,
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-profile-trigger:focus-visible{
   outline:2px solid #e7bd68;
   outline-offset:3px;
 }
-#screen-dashboard .player-summary-copy{min-width:0;align-self:center}
-#screen-dashboard .player-summary-copy>h1{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-copy{min-width:0;align-self:center}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-copy>h1{
   margin:0 0 3px;
   font-size:clamp(17px,2.4vw,21px);
   line-height:1.15;
 }
-#screen-dashboard .dashboard-honorary-title{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-honorary-title{
   width:max-content;
   max-width:100%;
   margin:0 0 4px;
@@ -4627,9 +4627,9 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
   line-height:1.25;
   cursor:pointer;
 }
-#screen-dashboard .player-level-row{gap:8px;margin:2px 0 4px;font-size:10px}
-#screen-dashboard .player-xp-track{height:4px;max-width:260px}
-#screen-dashboard .player-card-actions{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-level-row{gap:8px;margin:2px 0 4px;font-size:10px}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-xp-track{height:4px;max-width:260px}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{
   grid-column:auto;
   display:grid;
   grid-template-columns:repeat(3,42px);
@@ -4639,7 +4639,7 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
   width:auto;
   min-width:0;
 }
-#screen-dashboard .player-card-actions .profile-detail-btn{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{
   display:grid;
   place-items:center;
   grid-template-columns:1fr;
@@ -4650,7 +4650,7 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
   padding:0;
   border-radius:12px;
 }
-#screen-dashboard .player-card-actions .player-shortcut-copy{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-copy{
   position:absolute!important;
   width:1px!important;
   height:1px!important;
@@ -4661,46 +4661,46 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
   white-space:nowrap!important;
   border:0!important;
 }
-#screen-dashboard .player-card-actions .profile-detail-btn>b{display:none}
-#screen-dashboard .player-shortcut-icon{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn>b{display:none}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon{
   width:31px;
   height:31px;
   flex:0 0 31px;
   border-radius:9px;
 }
-#screen-dashboard .player-shortcut-icon svg{width:21px;height:21px;flex:0 0 21px}
-#screen-dashboard .player-card-actions .player-shortcut-progress{border-radius:12px}
-#screen-dashboard .player-card-actions .player-shortcut-sessions{border-radius:12px}
-#screen-dashboard .player-card-actions .player-shortcut-mistakes{border-radius:12px}
-#screen-dashboard .dashboard-profile-trigger{user-select:none}
-#screen-dashboard .dashboard-avatar:hover,
-#screen-dashboard .dashboard-profile-trigger:hover{filter:brightness(1.06)}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon svg{width:21px;height:21px;flex:0 0 21px}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-progress{border-radius:12px}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-sessions{border-radius:12px}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-mistakes{border-radius:12px}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-profile-trigger{user-select:none}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-avatar:hover,
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-profile-trigger:hover{filter:brightness(1.06)}
 @media(max-width:700px){
-  #screen-dashboard .player-summary-card{
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card{
     grid-template-columns:48px minmax(0,1fr) auto;
     gap:7px 9px;
     padding:9px 10px;
     margin-bottom:13px;
   }
-  #screen-dashboard .dashboard-avatar{width:48px;height:48px;flex-basis:48px;border-radius:12px}
-  #screen-dashboard .player-summary-copy>h1{font-size:17px}
-  #screen-dashboard .dashboard-honorary-title{font-size:8px;margin-bottom:3px}
-  #screen-dashboard .player-level-row{font-size:9px;margin:1px 0 3px}
-  #screen-dashboard .player-card-actions{grid-template-columns:repeat(3,35px);gap:4px}
-  #screen-dashboard .player-card-actions .profile-detail-btn{width:35px;height:35px;min-width:35px;min-height:35px;border-radius:10px}
-  #screen-dashboard .player-shortcut-icon{width:27px;height:27px;flex-basis:27px;border-radius:8px}
-  #screen-dashboard .player-shortcut-icon svg{width:19px;height:19px;flex-basis:19px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-avatar{width:48px;height:48px;flex-basis:48px;border-radius:12px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-copy>h1{font-size:17px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-honorary-title{font-size:8px;margin-bottom:3px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-level-row{font-size:9px;margin:1px 0 3px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{grid-template-columns:repeat(3,35px);gap:4px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{width:35px;height:35px;min-width:35px;min-height:35px;border-radius:10px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon{width:27px;height:27px;flex-basis:27px;border-radius:8px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon svg{width:19px;height:19px;flex-basis:19px}
 }
 @media(max-width:370px){
-  #screen-dashboard .player-summary-card{grid-template-columns:42px minmax(0,1fr) auto;gap:6px;padding:8px}
-  #screen-dashboard .dashboard-avatar{width:42px;height:42px;flex-basis:42px}
-  #screen-dashboard .player-card-actions{grid-template-columns:repeat(3,32px);gap:3px}
-  #screen-dashboard .player-card-actions .profile-detail-btn{width:32px;height:32px;min-width:32px;min-height:32px}
-  #screen-dashboard .player-shortcut-icon{width:25px;height:25px;flex-basis:25px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card{grid-template-columns:42px minmax(0,1fr) auto;gap:6px;padding:8px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-avatar{width:42px;height:42px;flex-basis:42px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{grid-template-columns:repeat(3,32px);gap:3px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{width:32px;height:32px;min-width:32px;min-height:32px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon{width:25px;height:25px;flex-basis:25px}
 }
 
 /* Secondary navigation is grouped after the arcade games, not inside the player card. */
-#screen-dashboard .dashboard-quick-links{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:9px;
@@ -4711,7 +4711,7 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
   background:linear-gradient(135deg,#e8ebef,#d8dde3 52%,#f0f1f2);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 7px 18px rgba(22,38,58,.07);
 }
-#screen-dashboard .dashboard-quick-link{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link{
   display:flex;
   align-items:center;
   justify-content:center;
@@ -4728,12 +4728,12 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
   box-shadow:inset 0 1px 0 #fff,0 3px 7px rgba(29,47,69,.08);
   transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
 }
-#screen-dashboard .dashboard-quick-link:hover{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link:hover{
   transform:translateY(-2px);
   border-color:#9eacbc;
   box-shadow:0 6px 13px rgba(29,47,69,.13),inset 0 1px 0 #fff;
 }
-#screen-dashboard .dashboard-quick-link-icon{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link-icon{
   display:grid;
   place-items:center;
   flex:0 0 28px;
@@ -4745,7 +4745,7 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
   color:#f3f8ff;
   box-shadow:inset 0 1px 0 #ffffff66,0 2px 5px #172b4633;
 }
-#screen-dashboard .dashboard-quick-link-icon svg{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link-icon svg{
   width:18px;
   height:18px;
   stroke:currentColor;
@@ -4753,34 +4753,34 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-#screen-dashboard .dashboard-quick-link-label{min-width:0;text-align:left}
-#screen-dashboard .dashboard-quick-link>b{color:#71839a;font-size:12px}
-#screen-dashboard .dashboard-quick-link:nth-child(2) .dashboard-quick-link-icon{background:linear-gradient(145deg,#9277c4,#55417e);border-color:#c7b5ea}
-#screen-dashboard .dashboard-quick-link:nth-child(3) .dashboard-quick-link-icon{background:linear-gradient(145deg,#bd9250,#785629);border-color:#e0c28b}
-#screen-dashboard .dashboard-quick-link:focus-visible{outline:3px solid #3979df;outline-offset:3px}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link-label{min-width:0;text-align:left}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link>b{color:#71839a;font-size:12px}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link:nth-child(2) .dashboard-quick-link-icon{background:linear-gradient(145deg,#9277c4,#55417e);border-color:#c7b5ea}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link:nth-child(3) .dashboard-quick-link-icon{background:linear-gradient(145deg,#bd9250,#785629);border-color:#e0c28b}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link:focus-visible{outline:3px solid #3979df;outline-offset:3px}
 @media(max-width:560px){
-  #screen-dashboard .dashboard-quick-links{gap:6px;padding:7px;margin-top:14px}
-  #screen-dashboard .dashboard-quick-link{flex-direction:column;gap:5px;min-height:67px;padding:7px 4px;font-size:9px;text-align:center}
-  #screen-dashboard .dashboard-quick-link-label{text-align:center;overflow-wrap:anywhere}
-  #screen-dashboard .dashboard-quick-link>b{display:none}
-  #screen-dashboard .dashboard-quick-link-icon{flex-basis:27px;width:27px;height:27px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links{gap:6px;padding:7px;margin-top:14px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link{flex-direction:column;gap:5px;min-height:67px;padding:7px 4px;font-size:9px;text-align:center}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link-label{text-align:center;overflow-wrap:anywhere}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link>b{display:none}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link-icon{flex-basis:27px;width:27px;height:27px}
 }
-body[data-theme="night"] #screen-dashboard .dashboard-quick-links{
+body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links{
   background:linear-gradient(135deg,#1d2b40,#172338 55%,#263247);
   border-color:#40536c;
   box-shadow:inset 0 1px 0 #ffffff12,0 7px 18px #0004;
 }
-body[data-theme="night"] #screen-dashboard .dashboard-quick-link{
+body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link{
   background:linear-gradient(145deg,#293a54,#1b2b42);
   border-color:#405875;
   color:#edf4ff;
 }
-body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7}
+body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link>b{color:#a8bbd7}
 
 
 /* Regression fix: keep the honorary-title ornament clear of its text and
    give the three icon shortcuts a real, visible grid area at every width. */
-#screen-dashboard .dashboard-honorary-title{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-honorary-title{
   display:inline-flex;
   align-items:center;
   box-sizing:border-box;
@@ -4792,20 +4792,20 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   white-space:normal;
   overflow-wrap:anywhere;
 }
-#screen-dashboard .dashboard-honorary-title:before{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-honorary-title:before{
   left:9px;
   top:50%;
   transform:translateY(-50%);
   z-index:1;
   line-height:1;
 }
-#screen-dashboard .player-summary-card{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card{
   grid-template-columns:58px minmax(0,1fr) minmax(150px,auto);
   align-items:center;
   column-gap:14px;
   overflow:visible;
 }
-#screen-dashboard .player-card-actions{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{
   display:grid;
   grid-template-columns:repeat(3,minmax(40px,42px));
   justify-content:end;
@@ -4816,7 +4816,7 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   max-width:100%;
   gap:7px;
 }
-#screen-dashboard .player-card-actions .profile-detail-btn{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{
   display:grid;
   place-items:center;
   box-sizing:border-box;
@@ -4829,13 +4829,13 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   overflow:visible;
 }
 @media(max-width:700px){
-  #screen-dashboard .player-summary-card{
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card{
     grid-template-columns:48px minmax(0,1fr);
     align-items:center;
     column-gap:10px;
     row-gap:10px;
   }
-  #screen-dashboard .player-card-actions{
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{
     grid-column:1/-1;
     justify-self:stretch;
     justify-content:center;
@@ -4844,29 +4844,29 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
     min-width:0;
     gap:9px;
   }
-  #screen-dashboard .player-card-actions .profile-detail-btn{
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{
     width:100%;
     min-width:0;
     max-width:none;
     height:42px;
     min-height:42px;
   }
-  #screen-dashboard .dashboard-honorary-title{
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-honorary-title{
     max-width:100%;
     padding-left:28px;
   }
 }
 @media(max-width:370px){
-  #screen-dashboard .player-summary-card{grid-template-columns:42px minmax(0,1fr);gap:8px}
-  #screen-dashboard .player-card-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  #screen-dashboard .player-card-actions .profile-detail-btn{height:38px;min-height:38px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-summary-card{grid-template-columns:42px minmax(0,1fr);gap:8px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{height:38px;min-height:38px}
 }
 
-#screen-dashboard .player-shortcut-icon img{display:block;width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon img{display:block;width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
 
 
 /* Dashboard shortcut artwork: let each illustration occupy the button itself. */
-#screen-dashboard .player-shortcut-icon{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon{
   display:grid!important;
   place-items:center!important;
   box-sizing:border-box!important;
@@ -4883,7 +4883,7 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   overflow:visible!important;
   color:inherit!important;
 }
-#screen-dashboard .player-shortcut-icon img{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon img{
   display:block;
   width:calc(100% - 2px);
   height:calc(100% - 2px);
@@ -4916,8 +4916,8 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 .important-icon--mistakes{background-position-x:50%}
 .important-icon--sessions{background-position-x:75%}
 .important-icon--stats{background-position-x:100%}
-#screen-dashboard .player-shortcut-icon .important-icon{width:27px;height:27px}
-#screen-dashboard .dashboard-quick-link-icon .important-icon{width:20px;height:20px}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon .important-icon{width:27px;height:27px}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link-icon .important-icon{width:20px;height:20px}
 .mobile-nav-icon.important-icon{width:25px;height:25px;filter:grayscale(1) brightness(.24) contrast(1.2)}
 .mobile-nav button{position:relative}
 .mobile-nav-icon--legacy{opacity:0!important}
@@ -4948,7 +4948,7 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 
 
 /* Step 2: use the supplied transparent Favorites artwork without the legacy icon tile. */
-#screen-dashboard .dashboard-quick-links .dashboard-quick-link:first-child .dashboard-quick-link-icon{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link:first-child .dashboard-quick-link-icon{
   flex:0 0 38px;
   width:38px;
   height:38px;
@@ -4957,14 +4957,14 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   background:transparent;
   box-shadow:none;
 }
-#screen-dashboard .dashboard-quick-links .dashboard-quick-link:first-child .dashboard-quick-link-icon img{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link:first-child .dashboard-quick-link-icon img{
   display:block;
   width:100%;
   height:100%;
   object-fit:contain;
 }
 @media(max-width:560px){
-  #screen-dashboard .dashboard-quick-links .dashboard-quick-link:first-child .dashboard-quick-link-icon{
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link:first-child .dashboard-quick-link-icon{
     flex-basis:34px;
     width:34px;
     height:34px;
@@ -4975,11 +4975,11 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 /* Agenda shortcut layout is defined once in dashboard-button-materials.css. */
 
 /* Step 5: supplied transparent Mini-games artwork sits above the arcade heading. */
-#screen-dashboard .arcade-zone{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .arcade-zone{
   overflow:visible;
   margin-top:58px;
 }
-#screen-dashboard .arcade-heading-art{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .arcade-heading-art{
   position:relative;
   z-index:2;
   display:block;
@@ -4990,8 +4990,8 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   margin:-76px auto 14px;
 }
 @media(max-width:560px){
-  #screen-dashboard .arcade-zone{margin-top:48px}
-  #screen-dashboard .arcade-heading-art{max-height:150px;margin-top:-62px;margin-bottom:10px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .arcade-zone{margin-top:48px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .arcade-heading-art{max-height:150px;margin-top:-62px;margin-bottom:10px}
 }
 
 
@@ -5021,7 +5021,7 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 
 /* UI polish — player shortcuts, secondary dashboard links and page navigation. */
 /* Keep the existing shortcut artwork untouched; refine only the three button surfaces. */
-#screen-dashboard .player-card-actions .profile-detail-btn{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn{
   min-height:43px;
   padding:10px 13px;
   border:1px solid rgba(126,184,255,.42);
@@ -5030,17 +5030,17 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 5px 13px rgba(0,0,0,.2);
   letter-spacing:.01em;
 }
-#screen-dashboard .player-card-actions .profile-detail-btn:not(#dashboard-profile-btn){
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn:not(:is(#dashboard-profile-btn, #chuukyu2-dashboard-profile-btn)){
   color:#e5efff;
 }
-#screen-dashboard .player-card-actions .profile-detail-btn:not(#dashboard-profile-btn):hover{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn:not(:is(#dashboard-profile-btn, #chuukyu2-dashboard-profile-btn)):hover{
   border-color:rgba(142,194,255,.85);
   background:linear-gradient(145deg,rgba(57,105,169,.9),rgba(20,48,83,.98));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 7px 17px rgba(0,0,0,.24),0 0 14px rgba(63,139,255,.12);
 }
 
 /* A unified, more intentional two-destination panel for saved questions and agenda. */
-#screen-dashboard .dashboard-quick-links{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links{
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   gap:12px;
   margin:22px 0 18px;
@@ -5050,7 +5050,7 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   background:linear-gradient(135deg,#101f36,#172b49 55%,#0d1b30);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 26px rgba(5,15,30,.17);
 }
-#screen-dashboard .dashboard-quick-links .dashboard-quick-link{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link{
   min-height:58px;
   justify-content:flex-start;
   gap:11px;
@@ -5062,13 +5062,13 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 12px rgba(0,0,0,.16);
   font-size:12px;
 }
-#screen-dashboard .dashboard-quick-links .dashboard-quick-link:hover{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link:hover{
   transform:translateY(-2px);
   border-color:rgba(145,194,255,.78);
   background:linear-gradient(145deg,rgba(58,104,164,.76),rgba(24,49,82,.98));
   box-shadow:0 8px 17px rgba(0,0,0,.22),0 0 15px rgba(70,145,255,.12);
 }
-#screen-dashboard .dashboard-quick-links .dashboard-quick-link-icon{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link-icon{
   flex:0 0 36px;
   width:36px;
   height:36px;
@@ -5076,22 +5076,22 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   border-radius:11px;
   background:linear-gradient(145deg,rgba(105,157,222,.22),rgba(35,68,111,.36));
 }
-#screen-dashboard .dashboard-quick-links .dashboard-quick-link-icon img{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link-icon img{
   width:29px;
   height:29px;
   object-fit:contain;
 }
-#screen-dashboard .dashboard-quick-links .dashboard-quick-link-label{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link-label{
   min-width:0;
   text-align:left;
 }
-#screen-dashboard .dashboard-quick-links .dashboard-quick-link>b{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link>b{
   margin-left:auto;
   color:#9fc9ff;
   font-size:16px;
 }
 /* Agenda uses the same card treatment, while retaining its original icon asset. */
-#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link{
   display:flex;
   place-items:initial;
   flex:initial;
@@ -5105,13 +5105,13 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   background:linear-gradient(145deg,rgba(49,82,128,.56),rgba(20,39,67,.92));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 12px rgba(0,0,0,.16);
 }
-#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link:hover{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link:hover{
   transform:translateY(-2px);
   border-color:rgba(145,194,255,.78);
   background:linear-gradient(145deg,rgba(58,104,164,.76),rgba(24,49,82,.98));
   box-shadow:0 8px 17px rgba(0,0,0,.22),0 0 15px rgba(70,145,255,.12);
 }
-#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link .dashboard-quick-link-icon{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link .dashboard-quick-link-icon{
   display:grid;
   place-items:center;
   flex:0 0 36px;
@@ -5122,7 +5122,7 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
   background:linear-gradient(145deg,rgba(105,157,222,.22),rgba(35,68,111,.36));
   box-shadow:none;
 }
-#screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link .important-icon--agenda{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link .important-icon--agenda{
   width:28px;
   height:28px;
 }
@@ -5140,31 +5140,31 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 #screen-question-lists .section-heading{margin-bottom:28px}
 #screen-question-lists .question-lists-workspace{margin-top:4px}
 @media(max-width:560px){
-  #screen-dashboard .dashboard-quick-links{gap:8px;padding:9px;margin:18px 0 16px}
-  #screen-dashboard .dashboard-quick-links .dashboard-quick-link,
-  #screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link{
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links{gap:8px;padding:9px;margin:18px 0 16px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link,
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link{
     min-height:54px;padding:8px 9px;gap:8px;font-size:10px;
   }
-  #screen-dashboard .dashboard-quick-links .dashboard-quick-link-icon,
-  #screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link .dashboard-quick-link-icon{
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link-icon,
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link .dashboard-quick-link-icon{
     flex-basis:31px;width:31px;height:31px;border-radius:9px;
   }
-  #screen-dashboard .dashboard-quick-links .dashboard-quick-link-icon img{width:25px;height:25px}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link-icon img{width:25px;height:25px}
   .app-page > .secondary-btn{margin:16px 0 24px}
 }
 @media(prefers-reduced-motion:reduce){
-  #screen-dashboard .player-card-actions .profile-detail-btn,
-  #screen-dashboard .dashboard-quick-links .dashboard-quick-link,
-  #screen-dashboard .dashboard-quick-links .dashboard-agenda-icon-link{transition:none}
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn,
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link,
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link{transition:none}
 }
 
 
 /* Keep supplied shortcut artwork geometrically centered inside its icon frame. */
-#screen-dashboard .player-card-actions .player-shortcut-icon{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon{
   align-items:center!important;
   justify-items:center!important;
 }
-#screen-dashboard .player-card-actions .player-shortcut-icon img{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon img{
   align-self:center!important;
   justify-self:center!important;
   margin:0!important;
@@ -5174,10 +5174,10 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 
 /* The audit measures the legacy SVG box as well as the visible sprite.
    Center that transparent SVG box explicitly; the sprite remains unchanged. */
-#screen-dashboard .player-card-actions .player-shortcut-icon{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon{
   position:relative!important;
 }
-#screen-dashboard .player-card-actions .player-shortcut-icon > img{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon > img{
   position:absolute!important;
   top:50%!important;
   left:50%!important;
@@ -5190,10 +5190,10 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 
 /* Preserve the legacy image's real 38px box for accessibility/audit geometry.
    The visible artwork remains the existing sprite layered above it. */
-#screen-dashboard .player-card-actions .player-shortcut-icon{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon{
   position:relative!important;
 }
-#screen-dashboard .player-card-actions .player-shortcut-icon > img{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon > img{
   position:absolute!important;
   top:50%!important;
   left:50%!important;
@@ -5286,9 +5286,9 @@ body[data-theme="night"] #screen-dashboard .dashboard-quick-link>b{color:#a8bbd7
 
 
 /* Final alignment and mini-game banner overlap refinement — 2026-12-16 */
-#screen-dashboard .arcade-zone{overflow:visible}
-#screen-dashboard .arcade-heading-art{margin-top:-80px;margin-bottom:14px}
-@media(max-width:560px){#screen-dashboard .arcade-heading-art{margin-top:-60px;margin-bottom:10px}}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .arcade-zone{overflow:visible}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .arcade-heading-art{margin-top:-80px;margin-bottom:14px}
+@media(max-width:560px){:is(#screen-dashboard, #screen-dashboard-chuukyu2) .arcade-heading-art{margin-top:-60px;margin-bottom:10px}}
 .question-meta-actions .question-list-add-btn::before,
 .question-meta-actions .question-report-btn::before{display:grid;width:100%;height:100%;place-items:center;line-height:1;text-align:center}
 
@@ -5507,8 +5507,8 @@ body[data-theme="night"] .settings-screen .settings-update-btn{background:linear
 
 
 /* Lift the oval MINI-JEUX title artwork slightly higher above the arcade panel. */
-#screen-dashboard .arcade-heading-art{margin-top:-100px}
-@media(max-width:560px){#screen-dashboard .arcade-heading-art{margin-top:-80px}}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .arcade-heading-art{margin-top:-100px}
+@media(max-width:560px){:is(#screen-dashboard, #screen-dashboard-chuukyu2) .arcade-heading-art{margin-top:-80px}}
 
 
 /* Make the repeat-question notice visibly discoverable as an expandable control. */
@@ -5881,7 +5881,7 @@ html body #mobile-nav.mobile-nav.visible button.active{color:#a52d39!important}
 
 
 /* Profile page refinements: center shortcut art and captions, and lift the companion only on the character page. */
-#screen-dashboard .player-card-actions{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{
   display:grid!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
   align-items:start!important;
@@ -5891,7 +5891,7 @@ html body #mobile-nav.mobile-nav.visible button.active{color:#a52d39!important}
   min-width:0!important;
   gap:6px!important;
 }
-#screen-dashboard .player-card-actions .player-shortcut-item{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item{
   display:grid!important;
   grid-template-rows:42px auto;
   align-content:start;
@@ -5903,7 +5903,7 @@ html body #mobile-nav.mobile-nav.visible button.active{color:#a52d39!important}
   justify-self:stretch!important;
   text-align:center!important;
 }
-#screen-dashboard .player-card-actions .player-shortcut-item>.profile-detail-btn{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item>.profile-detail-btn{
   display:grid!important;
   grid-template-columns:1fr!important;
   place-items:center!important;
@@ -5915,7 +5915,7 @@ html body #mobile-nav.mobile-nav.visible button.active{color:#a52d39!important}
   padding:0!important;
   margin:0 auto!important;
 }
-#screen-dashboard .player-card-actions .player-shortcut-item .player-shortcut-icon{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item .player-shortcut-icon{
   display:grid!important;
   place-items:center!important;
   justify-self:center!important;
@@ -5924,7 +5924,7 @@ html body #mobile-nav.mobile-nav.visible button.active{color:#a52d39!important}
   height:100%!important;
   margin:0!important;
 }
-#screen-dashboard .player-card-actions .player-shortcut-item .player-shortcut-hint{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item .player-shortcut-hint{
   display:block;
   width:100%;
   min-width:0;
@@ -5942,14 +5942,14 @@ body:has(#screen-profile.active) .kimatsu-avatar-companion{bottom:48px!important
 
 
 /* Give each player shortcut a real label column and center its caption on the icon. */
-#screen-dashboard .player-card-actions .player-shortcut-item{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item{
   box-sizing:border-box;
   width:100%;
   min-width:0;
   justify-self:stretch!important;
   align-self:stretch!important;
 }
-#screen-dashboard .player-card-actions .player-shortcut-item .player-shortcut-hint{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item .player-shortcut-hint{
   box-sizing:border-box;
   width:100%;
   min-width:0;
@@ -5958,14 +5958,14 @@ body:has(#screen-profile.active) .kimatsu-avatar-companion{bottom:48px!important
   justify-self:stretch!important;
 }
 @media(max-width:700px){
-  #screen-dashboard .player-card-actions{
+  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions{
     grid-template-columns:repeat(3,minmax(0,1fr))!important;
   }
 }
 
 
 /* Force the profile shortcut caption into the same centered column as its icon. */
-#screen-dashboard .player-card-actions .player-shortcut-item{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item{
   display:flex!important;
   flex-direction:column!important;
   align-items:center!important;
@@ -5974,11 +5974,11 @@ body:has(#screen-profile.active) .kimatsu-avatar-companion{bottom:48px!important
   min-width:0!important;
   box-sizing:border-box!important;
 }
-#screen-dashboard .player-card-actions .player-shortcut-item>.profile-detail-btn{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item>.profile-detail-btn{
   flex:0 0 42px!important;
   align-self:center!important;
 }
-#screen-dashboard .player-card-actions .player-shortcut-item>.player-shortcut-hint{
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item>.player-shortcut-hint{
   display:block!important;
   flex:0 0 auto!important;
   align-self:stretch!important;

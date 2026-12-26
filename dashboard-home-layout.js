@@ -3,10 +3,12 @@
 
   const dashboard = document.getElementById('screen-dashboard');
   if (!dashboard) return;
+  const dashboards = [dashboard, document.getElementById('screen-dashboard-chuukyu2')].filter(Boolean);
+  const scopedId = (screen, id) => screen.id === 'screen-dashboard' ? id : 'chuukyu2-' + id;
 
   // Keep the existing course access logic and button listeners, but reduce the
   // visible selector to two clear course labels.
-  const courseButtons = dashboard.querySelectorAll('.course-switcher [data-course]');
+  const courseButtons = dashboards.flatMap(screen => [...screen.querySelectorAll('.course-switcher [data-course]')]);
   courseButtons.forEach(button => {
     const course = button.dataset.course;
     button.textContent = course === '1' ? '中級1' : '中級2';
@@ -37,10 +39,12 @@
   };
   const updateRevisionCaptions = () => {
     const captions = revisionCaptions[currentLanguage] || revisionCaptions.fr;
-    const courses = document.getElementById('main-revision-courses-caption');
-    const tests = document.getElementById('main-revision-tests-caption');
-    if (courses) courses.textContent = captions[0];
-    if (tests) tests.textContent = captions[1];
+    dashboards.forEach(screen => {
+      const courses = screen.querySelector('#' + scopedId(screen, 'main-revision-courses-caption'));
+      const tests = screen.querySelector('#' + scopedId(screen, 'main-revision-tests-caption'));
+      if (courses) courses.textContent = captions[0];
+      if (tests) tests.textContent = captions[1];
+    });
   };
 
   const profileLabels = {
@@ -61,7 +65,8 @@
   updateRevisionCaptions();
   const updateProfileLabels = () => {
     const label = profileLabel();
-    [document.getElementById('dashboard-honorary-title')].forEach(element => {
+    dashboards.forEach(screen => {
+      const element = screen.querySelector('#' + scopedId(screen, 'dashboard-honorary-title'));
       if (!element) return;
       element.setAttribute('aria-label', label);
       element.setAttribute('title', label);
@@ -71,8 +76,10 @@
     if (typeof screen === 'function') screen('profile');
   };
 
-  const honoraryTitle = document.getElementById('dashboard-honorary-title');
-  if (honoraryTitle) {
+  dashboards.forEach(screen => {
+    const honoraryTitle = screen.querySelector('#' + scopedId(screen, 'dashboard-honorary-title'));
+    if (!honoraryTitle || honoraryTitle.dataset.profileTriggerReady === 'true') return;
+    honoraryTitle.dataset.profileTriggerReady = 'true';
     honoraryTitle.classList.add('dashboard-profile-trigger');
     honoraryTitle.setAttribute('role', 'button');
     honoraryTitle.setAttribute('tabindex', '0');
@@ -85,7 +92,7 @@
         openProfile();
       }
     });
-  }
+  });
   ['language-select', 'settings-language-select'].forEach(id => {
     document.getElementById(id)?.addEventListener('change', event => {
       currentLanguage = event.target.value || currentLanguage;
@@ -131,35 +138,38 @@
     'dashboard-sessions-btn',
     'dashboard-mistakes-btn'
   ];
-  const playerActions = dashboard.querySelector('.player-card-actions');
   const updatePlayerShortcutCaptions = () => {
     const captions = playerShortcutCaptions[currentLanguage] || playerShortcutCaptions.fr;
-    playerShortcutIds.forEach((id, index) => {
-      const button = document.getElementById(id);
-      if (!button) return;
-      let wrapper = button.closest('.player-shortcut-item');
-      if (!wrapper) {
-        wrapper = document.createElement('div');
-        wrapper.className = 'player-shortcut-item';
-        button.parentNode.insertBefore(wrapper, button);
-        wrapper.appendChild(button);
-      }
-      let caption = wrapper.querySelector('.player-shortcut-hint');
-      if (!caption) {
-        caption = document.createElement('span');
-        caption.className = 'player-shortcut-hint';
-        caption.setAttribute('aria-hidden', 'true');
-        wrapper.appendChild(caption);
-      }
-      caption.textContent = captions[index];
+    dashboards.forEach(screen => {
+      playerShortcutIds.forEach((id, index) => {
+        const button = screen.querySelector('#' + scopedId(screen, id));
+        if (!button) return;
+        let wrapper = button.closest('.player-shortcut-item');
+        if (!wrapper) {
+          wrapper = document.createElement('div');
+          wrapper.className = 'player-shortcut-item';
+          button.parentNode.insertBefore(wrapper, button);
+          wrapper.appendChild(button);
+        }
+        let caption = wrapper.querySelector('.player-shortcut-hint');
+        if (!caption) {
+          caption = document.createElement('span');
+          caption.className = 'player-shortcut-hint';
+          caption.setAttribute('aria-hidden', 'true');
+          wrapper.appendChild(caption);
+        }
+        caption.textContent = captions[index];
+      });
     });
   };
 
   updatePlayerShortcutCaptions();
-  if (window.MutationObserver && playerActions) {
-    new MutationObserver(() => {
-      if (dashboard.classList.contains('active')) updatePlayerShortcutCaptions();
-    }).observe(dashboard, { attributes: true, attributeFilter: ['class'] });
+  if (window.MutationObserver) {
+    dashboards.forEach(screen => {
+      new MutationObserver(() => {
+        if (screen.classList.contains('active')) updatePlayerShortcutCaptions();
+      }).observe(screen, { attributes: true, attributeFilter: ['class'] });
+    });
   }
 
 })();
