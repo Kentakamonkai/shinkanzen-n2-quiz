@@ -817,7 +817,7 @@ function sessionSnapshot(session){
 }
 function collectMistakeNotebook(completedOnly=false){
  const grouped=new Map();
- allSessions().filter(session=>!completedOnly||(session.completed&&session.experienceMode!=="classic")).forEach(session=>{
+ allSessions().filter(session=>String(session.courseId||"1")===activeCourseId()).filter(session=>!completedOnly||(session.completed&&session.experienceMode!=="classic")).forEach(session=>{
   const bank=sessionQuizBank(session),result=sessionSnapshot(session);
   (result.missed||[]).forEach(missed=>{
    const question=bank.questions[missed.questionIndex]||{};
