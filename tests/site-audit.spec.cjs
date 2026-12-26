@@ -4434,7 +4434,7 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
     document.querySelector("#screen-dashboard").classList.add("active");
     document.body.removeAttribute("data-theme");
   });
-  const arcade = await page.locator(".game-grid.arcade-grid").evaluate(el => ({
+  const arcade = await page.locator("#screen-dashboard .game-grid.arcade-grid").evaluate(el => ({
     columns: getComputedStyle(el).gridTemplateColumns,
     smartBackground: getComputedStyle(el.querySelector(".arcade-smart")).backgroundColor,
     smartText: getComputedStyle(el.querySelector(".arcade-smart strong")).color
