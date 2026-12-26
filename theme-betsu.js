@@ -96,7 +96,7 @@ function renderLevelSelection(){
 function renderCategorySelection(){
  const copy=levelCopy();
  $("theme-category-grid").innerHTML='<button class="theme-category-card theme-level-back" type="button" data-theme-level-back><span>← '+esc(copy.back)+'</span></button>'+[["vocab",L().vocabCategory],["grammar",L().grammarCategory],["kanji",L().kanjiCategory]].map(([id,title])=>'<button class="theme-category-card" type="button" data-theme-cat="'+id+'"><span>'+title+'</span></button>').join("");
- $("theme-intro").textContent=copy.chooseCategory;
+ $("theme-intro").textContent=L().chooseCategory;
  const eyebrow=document.querySelector(".subject-page-hero-copy .eyebrow");if(eyebrow)eyebrow.textContent="テーマ別 · "+(courseLevel==="chuukyu2"?"中級2 · 第8課〜第13課":"中級1 · 第1課〜第7課");
 }
 function open(){courseLevel="";category="";selectedChapters.clear();questionCount=25;$("theme-back").classList.remove("hidden");$("theme-heading").textContent=L().pageTitle;$("theme-back").textContent="戻る";renderLevelSelection();screen("theme-betsu");}
@@ -255,7 +255,7 @@ function themeQuestionHash(q,category,discriminator=""){
  const raw=[category,q.chapter,q.prompt,q.answer,q.term,q.grammarName].join("|")+(discriminator?"|"+discriminator:"");let hash=0;for(let i=0;i<raw.length;i++)hash=((hash<<5)-hash+raw.charCodeAt(i))|0;return "theme-"+category+"-"+q.chapter+"-"+Math.abs(hash).toString(36);
 }
 function buildThemeQuestionPool(sourceQuestions,category){
- const legacyIds=sourceQuestions.map(q=>courseLevel==="chuukyu2"&&q.id?String(q.id):themeQuestionHash(q,category));
+ const legacyIds=sourceQuestions.map(q=>typeof courseLevel!=="undefined"&&courseLevel==="chuukyu2"&&q.id?String(q.id):themeQuestionHash(q,category));
  const counts=new Map();legacyIds.forEach(id=>counts.set(id,(counts.get(id)||0)+1));
  const seen=new Set();
  return sourceQuestions.map((q,index)=>{
