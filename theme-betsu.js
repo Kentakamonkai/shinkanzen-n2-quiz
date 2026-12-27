@@ -395,6 +395,10 @@ function resumeSavedThemeSession(session){
  checked=false;
  window.KIMATSU_ACTIVE_COURSE=courseLevel==="chuukyu2"?"2":"1";
  localStorage.setItem("kimatsu-active-course",window.KIMATSU_ACTIVE_COURSE);
+ $("theme-heading").textContent=L().pageTitle;
+ renderCategorySelection();
+ renderChapterSelection();
+ $("theme-category-title").textContent=({vocab:L().vocabCategory,grammar:L().grammarCategory,kanji:L().kanjiCategory})[category];
  avatarTracker?.setContext?.({subject:"テーマ別"});
  avatarTracker?.reset();
  screen("theme-betsu");
