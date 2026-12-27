@@ -38,6 +38,8 @@ test("テーマ別 bridge persists sessions under the course passed by the runti
  assert.match(source,/const requestedLevel=String\(payload\.courseLevel\|\|""\)/);
  assert.match(source,/requestedLevel==="chuukyu2"\?"2":requestedLevel==="chuukyu1"\?"1":activeCourseId\(\)/);
  assert.match(source,/themeCourseLevel:courseId==="2"\?"chuukyu2":"chuukyu1"/);
+ assert.match(source,/sync\.recordAnswer\(q,selected,\{sessionId:session\.sessionId,subjectId:session\.subjectId,courseId:session\.courseId\}\)/);
+ assert.match(source,/sync\.recordSession\(\{sessionId:session\.sessionId,subjectId:session\.subjectId,courseId:session\.courseId\}/);
 });
 test("中級2 kanji-writing prompts use natural complete sentences and exact inflected answer keys",()=>{
  const context={window:{}};
