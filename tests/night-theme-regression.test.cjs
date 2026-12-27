@@ -6,14 +6,13 @@ const root = path.join(__dirname, "..");
 test("night palette overrides shared surfaces and controls", () => {
   const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
   assert.match(css, /body\[data-theme="night"\]\s*\{[^}]*color-scheme:\s*dark/s);
-  for (const selector of [".question-card", ".option-btn", ".settings-card", ".kanji-panel", "textarea", "input::placeholder", ".topbar .brand strong", ".topbar .brand small", ".question-actions .assist-btn", ".question-list-entry", ".question-list-active-header", ".progress-kpis article", ".progress-panel", ".save-error-item", ".sessions-category-card", ".sessions-flat-item", ".progress-stat-line", ".mistake-notebook-overview", ".mistake-notebook-toolbar", ".mistake-notebook-filters", ".mistake-notebook-card", ".mistake-notebook-form", ".mistake-notebook-example", ".mistake-notebook-answers", ".progress-chart-panel", "#sessions-list > *"]) {
+  for (const selector of [".question-card", ".option-btn", ".settings-card", ".kanji-panel", "textarea", "input::placeholder", ".topbar .brand strong", ".topbar .brand small", ".question-actions .assist-btn", ".question-list-active-header", ".progress-kpis article", ".progress-panel", ".save-error-item", ".sessions-category-card", ".sessions-flat-item", ".progress-stat-line", ".mistake-notebook-overview", ".mistake-notebook-toolbar", ".mistake-notebook-filters", ".mistake-notebook-card", ".mistake-notebook-form", ".mistake-notebook-example", ".mistake-notebook-answers", ".progress-chart-panel", "#sessions-list > *"]) {
     assert.ok(css.includes(selector), "night theme should style " + selector);
   }
   assert.match(css, /body\[data-theme="night"\] \.option-btn\.correct/);
   assert.match(css, /body\[data-theme="night"\] \.option-btn\.incorrect/);
   assert.match(css, /body\[data-theme="night"\] \.topbar \.brand strong[^}]*color:[^}]*!important/s);
   assert.match(css, /body\[data-theme="night"\] \.question-actions \.assist-btn/);
-  assert.match(css, /body\[data-theme="night"\] \.question-list-entry/);
   const courseCss = fs.readFileSync(path.join(root, "course-structure.css"), "utf8");
   assert.match(courseCss, /body\[data-theme="night"\] \.course-switcher/);
   assert.match(courseCss, /body\[data-theme="night"\] \.course-code-dialog/);
@@ -27,9 +26,8 @@ test("night palette overrides shared surfaces and controls", () => {
 test("index has no literal escaped newline between script tags", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.doesNotMatch(html, /\\n/);
-  const questionLists = html.indexOf('question-lists.js?v=');
   const courseStructure = html.indexOf('<script src="course-structure.js');
-  assert.ok(questionLists !== -1 && courseStructure !== -1 && questionLists < courseStructure, "question lists and course structure scripts should be present in order");
+  assert.ok(!html.includes("question-lists.js") && courseStructure !== -1, "favorites script is removed and course structure remains loaded");
 });
 test("main revision buttons keep the black metallic panel and static original artwork", () => {
   const css = fs.readFileSync(path.join(root, "main-revisions-effects.css"), "utf8");
