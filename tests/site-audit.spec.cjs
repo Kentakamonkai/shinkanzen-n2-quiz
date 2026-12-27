@@ -178,7 +178,6 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
       await page.locator("#theme-inline-check").click();
     } else {
       await page.locator(".theme-option").nth(correctChoice.index).click();
-      await page.locator("#theme-check").click();
     }
     await expect(page.locator("#theme-feedback")).toBeVisible();
 
