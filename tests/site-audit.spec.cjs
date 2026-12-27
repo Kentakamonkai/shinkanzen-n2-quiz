@@ -207,6 +207,12 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
     expect(saved.answers["0"]).toBeDefined();
     expect(saved.score).toBe(1);
     expect(saved.expectedNextPrompt).toBeTruthy();
+    await page.evaluate(sessionId => {
+      const rows = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+      const session = rows.find(item => item.sessionId === sessionId);
+      session.index = 0;
+      localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify(rows));
+    }, saved.sessionId);
 
     await page.reload({ waitUntil: "domcontentloaded" });
     await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/, { timeout: 20_000 });
