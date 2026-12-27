@@ -60,16 +60,15 @@ test("dashboard Admin shortcut uses the supplied transparent artwork", () => {
 });
 
 
-test("dashboard favorites shortcut is removed from the app shell", () => {
-  const root = path.join(__dirname, "..");
-  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
+test("favorites interface is hidden while its dormant module remains available", () => {
   assert.equal(html.includes('id="dashboard-question-lists-btn"'), false);
-  assert.equal(html.includes('question-lists.js'), false);
+  assert.equal(html.includes('id="screen-question-lists"'), false);
+  assert.equal(html.includes('class="question-list-add-btn"'), false);
+  assert.match(html, /question-lists\.js\?v=/);
+  assert.ok(worker.includes('"./question-lists.js"'));
   assert.equal(html.includes('favorites.css'), false);
-  assert.equal(worker.includes('"./question-lists.js"'), false);
   assert.equal(worker.includes('"./favorites.css'), false);
-  assert.equal(worker.includes('"./assets/favorites-button-transparent.png"'), false);
+  assert.equal(html.includes('"./assets/favorites-button-transparent.png"'), false);
 });
 test("dashboard Mini-games section displays the supplied transparent header artwork", () => {
   const root = path.join(__dirname, "..");
