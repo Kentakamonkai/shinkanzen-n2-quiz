@@ -1114,7 +1114,7 @@ test("collective outbox preserves answers offline and flushes them after reload 
     await window.collectiveSync.recordAnswer(
       { id: "audit-question-1", answer: 2, _sourceSubject: "grammar" },
       2,
-      { sessionId: "audit-session-1", subjectId: "grammar-n2" }
+      { sessionId: "audit-session-1", subjectId: "grammar-n2", courseId: "2" }
     );
     return {
       count: window.collectiveSync.pendingCount(),
@@ -1139,11 +1139,12 @@ test("collective outbox preserves answers offline and flushes them after reload 
   expect(sent.name).toBe("record_group_answer_scoped");
   expect(sent.args.p_session_id).toBe("audit-session-1");
   expect(sent.args.p_is_correct).toBe(true);
+  expect(sent.args.p_course_id).toBe("2");
 
   await page.evaluate(async () => {
     window.__setAuditOnline(false);
     await window.collectiveSync.recordSession(
-      { sessionId: "audit-session-1", subjectId: "grammar-n2" },
+      { sessionId: "audit-session-1", subjectId: "grammar-n2", courseId: "2" },
       { answered: 10, score: 8 }
     );
   });
@@ -1159,6 +1160,7 @@ test("collective outbox preserves answers offline and flushes them after reload 
   expect(session.name).toBe("record_group_session_scoped");
   expect(session.args.p_total_questions).toBe(10);
   expect(session.args.p_correct_answers).toBe(8);
+  expect(session.args.p_course_id).toBe("2");
 });
 
 test("personal progress and mistake notebook aggregate saved answers exactly once", async ({ page }) => {
