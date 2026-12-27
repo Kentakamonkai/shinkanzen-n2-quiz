@@ -3567,7 +3567,7 @@ test("Random All final results and review points are grouped under all five subj
   expect(result.reviewText).toMatch(/語彙 · Semaine [0-9]+ · jour [0-9]+/);
 });
 
-test("question saving is removed site-wide while question reporting remains available", async ({ page }) => {
+test("favorites interface is hidden site-wide while question reporting remains available", async ({ page }) => {
   await prepare(page);
   await expect(page.locator("#dashboard-question-lists-btn")).toHaveCount(0);
   await expect(page.locator("#screen-question-lists")).toHaveCount(0);
