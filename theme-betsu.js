@@ -391,7 +391,9 @@ function resumeSavedThemeSession(session){
  });
  if(!questions.length)return false;
  questionCount=questions.length;
- pos=Math.max(0,Math.min(questions.length-1,Number.isInteger(Number(session.index))?Number(session.index):Object.keys(themeAnswers).length));
+ const answeredCount=Object.keys(themeAnswers).length;
+ const storedIndex=Number.isInteger(Number(session.index))?Number(session.index):0;
+ pos=Math.max(0,Math.min(questions.length-1,Math.max(storedIndex,answeredCount)));
  checked=false;
  window.KIMATSU_ACTIVE_COURSE=courseLevel==="chuukyu2"?"2":"1";
  localStorage.setItem("kimatsu-active-course",window.KIMATSU_ACTIVE_COURSE);
