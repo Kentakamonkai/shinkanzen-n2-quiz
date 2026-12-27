@@ -138,6 +138,7 @@
     await ensureIdentity();
     const method = task.type === "answer" ? "record_group_answer_scoped" : "record_group_session_scoped";
     const args = Object.assign({ p_course_id: "1" }, task.args || {});
+    if (task.type === "answer" && !Object.prototype.hasOwnProperty.call(args, "p_canonical_question_id")) args.p_canonical_question_id = null;
     const response = await getClient().rpc(method, args);
     if (response.error) throw response.error;
   }
