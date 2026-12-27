@@ -77,7 +77,7 @@ test("favorite controls are absent in every supported interface language", async
     await expect(page.locator("#screen-question-lists")).toHaveCount(0);
     await expect(page.locator(".question-list-add-btn")).toHaveCount(0);
   }
-  await expect(page.locator(".question-report-btn").first()).toBeVisible();
+  await expect(page.locator(".question-report-btn")).toHaveCount(4);
 });
 
 
