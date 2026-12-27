@@ -107,7 +107,7 @@
   status.hidden=false;status.classList.remove("error");status.textContent=tr("loading");stats.hidden=true;
   try{
    const sync=window.collectiveSync;if(!sync||!(await sync.ready))throw new Error("Anonymous connection unavailable");
-   const [o,p]=await Promise.all([sync.getOverview(),sync.getWeakPoints(10)]);let subjectRows=[];try{subjectRows=await sync.getSubjectStats();}catch(subjectError){console.warn("[Collective subject stats]",subjectError);}
+   const courseId=window.KIMATSU_ACTIVE_COURSE==="2"?"2":"1";const [o,p]=await Promise.all([sync.getOverview(courseId),sync.getWeakPoints(10,courseId)]);let subjectRows=[];try{subjectRows=await sync.getSubjectStats(courseId);}catch(subjectError){console.warn("[Collective subject stats]",subjectError);}
    const total=Number(o.total_answers)||0,correct=Number(o.correct_answers)||0,myAnswers=Number(o.my_answers)||0;
    renderRewards(correct,myAnswers);
    $("collective-participants").textContent=number(o.participants);$("collective-answers").textContent=number(total);$("collective-accuracy").textContent=(total?Math.round(correct/total*100):0)+" %";$("collective-sessions").textContent=number(o.completed_sessions);
