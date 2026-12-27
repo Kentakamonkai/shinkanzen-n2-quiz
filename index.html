@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#23302d">
 <meta name="description" content="赤門会の学習者向け日本語総合試験対策サイト。中級1・中級2の学習をサポートします。">
-<meta name="app-version" content="20261227-course-scoped-stats1">
+<meta name="app-version" content="20261228-no-question-favorites1">
 <script src="./error-monitor.js?v=20261204-phase4-telemetry1"></script>
 <title>赤門会 総合試験対策</title>
 <!-- Google Analytics 4 -->
@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="./manifest.webmanifest?v=20261223-kimatsu-app-icon2">
 <link rel="icon" href="./assets/Logo%20kimatsu.png?v=20261223-kimatsu-header2" type="image/png">
-<link rel="stylesheet" href="styles.css?v=20261226-dashboard-parity1">
+<link rel="stylesheet" href="styles.css?v=20261228-no-question-favorites1">
 <link rel="stylesheet" href="brand-panda-refresh.css?v=20261223-brand-logo-fit2">
 <link rel="stylesheet" href="avatar-reactions.css?v=20261220-reactions1">
 <link rel="stylesheet" href="kimatsu-avatar-manager.css?v=20261221-avatar-companion-interaction1">
@@ -34,7 +34,6 @@
 <link rel="stylesheet" href="exam-calendar.css?v=20261212-agenda-fixed1">
 <link rel="stylesheet" href="dashboard-button-materials.css?v=20261227-player-medallion2">
   <link rel="stylesheet" href="tests-page-enhancements.css?v=20261219-avatar-single-portraits1">
-<link rel="stylesheet" href="favorites.css?v=20261222-favorites-no-review1">
 <link rel="stylesheet" href="never-shown-questions.css?v=20261217-never-shown1">
  <link rel="stylesheet" href="onboarding-welcome-refresh.css?v=20261222-welcome-language1">
 <link rel="stylesheet" href="onboarding-intro-refresh.css?v=20261222-semester-overview1">
@@ -192,13 +191,7 @@
     </div>
     <div class="arcade-footer"><span class="arcade-footer-mark">XP / REWARDS</span><p class="xp-rule-note" data-onboarding="xpRule">+8 XP par bonne réponse · bonus selon le mode · aucun retrait pour les indices.</p></div>
   </section>
-  <section class="dashboard-quick-links" aria-label="Autres raccourcis">
-    <button id="dashboard-question-lists-btn" class="dashboard-quick-link" type="button" aria-label="Questions" title="Questions">
-      <span class="dashboard-quick-link-icon" aria-hidden="true"><img src="assets/favorites-button-transparent.png" alt="" draggable="false" decoding="async"></span>
-      
-    </button>
-    </section>
-  <div id="mini-game-dialog" class="arcade-dialog-backdrop" hidden>
+    <div id="mini-game-dialog" class="arcade-dialog-backdrop" hidden>
     <section class="arcade-dialog" role="dialog" aria-modal="true" aria-labelledby="mini-game-dialog-title" aria-describedby="mini-game-dialog-description">
       <button id="mini-game-dialog-close" class="arcade-dialog-close" type="button" aria-label="Fermer">×</button>
       <p id="mini-game-dialog-kicker" class="arcade-dialog-kicker">ARCADE MODE // 01</p>
@@ -399,7 +392,7 @@
  <header class="subject-page-hero subject-page-hero--theme"><div class="subject-page-hero-copy"><p class="eyebrow" id="theme-page-eyebrow">テーマ別</p><h1 id="theme-heading">テーマ別</h1><p id="theme-intro">Choisis une catégorie et un chapitre pour commencer.</p><button id="theme-back" class="secondary-btn subject-hero-back" type="button">戻る</button></div><span class="subject-page-hero-mark" aria-hidden="true">話</span></header>
  <div id="theme-category-grid" class="theme-category-grid"></div>
  <div id="theme-chapter-panel" class="theme-chapter-panel hidden"><h2 id="theme-category-title"></h2><div class="theme-chapter-group"><div id="theme-chapter-grid" class="theme-chapter-grid"></div></div></div>
- <div id="theme-practice-panel" class="theme-practice-panel hidden"><div class="theme-question-meta"><span id="theme-question-count"></span><span id="theme-question-type"></span><div class="question-meta-actions"><button class="question-list-add-btn" type="button" aria-label="Ajouter la question à une liste" data-question-list-add="theme-betsu"><span class="question-action-sr-label">Ajouter à une liste</span></button><button id="theme-report-question-btn" class="question-report-btn" type="button" title="Signaler un problème" aria-label="Signaler un problème"><span class="question-action-sr-label">Signaler un problème</span></button></div></div><div class="progress-track"><div id="theme-progress-fill"></div></div><article class="question-card theme-question-card"><p id="theme-question-prompt" class="theme-question-prompt"></p><div id="theme-question-extra"></div><div id="theme-answer-area"></div><div id="theme-feedback" class="feedback hidden"></div><div class="theme-practice-actions"><button id="theme-check" class="primary-btn" type="button"></button><button id="theme-next" class="primary-btn hidden" type="button"></button></div></article></div>
+ <div id="theme-practice-panel" class="theme-practice-panel hidden"><div class="theme-question-meta"><span id="theme-question-count"></span><span id="theme-question-type"></span><div class="question-meta-actions"><button id="theme-report-question-btn" class="question-report-btn" type="button" title="Signaler un problème" aria-label="Signaler un problème"><span class="question-action-sr-label">Signaler un problème</span></button></div></div><div class="progress-track"><div id="theme-progress-fill"></div></div><article class="question-card theme-question-card"><p id="theme-question-prompt" class="theme-question-prompt"></p><div id="theme-question-extra"></div><div id="theme-answer-area"></div><div id="theme-feedback" class="feedback hidden"></div><div class="theme-practice-actions"><button id="theme-check" class="primary-btn" type="button"></button><button id="theme-next" class="primary-btn hidden" type="button"></button></div></article></div>
 </section>
 <section id="screen-progress" class="screen app-page">
   <div class="section-heading"><p class="eyebrow" id="progress-eyebrow">TON PARCOURS</p><h1 id="progress-heading">Progression et stats</h1><p class="muted" id="progress-intro">Une vue claire de tes résultats par matière et de tes habitudes de révision.</p></div>
@@ -437,15 +430,6 @@
   <div id="mistake-notebook-list" class="mistake-notebook-list" aria-live="polite"></div>
   <div class="sticky-actions"><button id="mistakes-back" class="secondary-btn" type="button">Retour à l’accueil</button></div>
 </section>
-<section id="screen-question-lists" class="screen app-page question-lists-screen">
-<header class="favorites-header"><div class="favorites-heading-copy"><h1 id="question-lists-title">Mes favoris</h1><p id="question-lists-intro">Retrouve rapidement les questions que tu as enregistrées.</p></div><div class="favorites-total" aria-live="polite"><strong id="favorites-total">0</strong><span id="favorites-total-label">favoris</span></div></header>
-<div class="favorites-main-actions"><label class="favorites-search" for="favorites-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="favorites-search" type="search" placeholder="Rechercher…" autocomplete="off"></label>
-<label class="favorites-filter" for="favorites-subject-filter"><span class="sr-only" id="favorites-subject-filter-label">Matière</span><select id="favorites-subject-filter"><option value="">Toutes les matières</option><option value="grammar-n2">文法N2</option><option value="grammar-n3">文法N3</option><option value="vocabulary">語彙</option><option value="kanji">漢字</option><option value="theme-betsu">テーマ別</option></select></label></div>
-<details id="favorites-collections-panel" class="favorites-collections-panel"><summary><span id="favorites-collections-heading">Collections</span><span class="favorites-collections-count" id="favorites-collections-count">0</span></summary><div class="favorites-collections-content">
-<button id="question-list-all-favorites" class="favorites-all-button is-active" type="button"><span data-favorites-all-label>Tous mes favoris</span><b data-count>0</b></button><div id="question-lists-manager" class="question-lists-manager"></div>
-<form id="question-list-create-form" class="question-list-create-form"><label class="sr-only" for="question-list-create-name">Nom de la collection</label><input id="question-list-create-name" type="text" maxlength="60" placeholder="Nom de la collection…" autocomplete="off"><button type="submit" id="question-list-create-submit"><span aria-hidden="true">＋</span><span>Créer</span></button></form></div></details>
-<div id="question-list-active-header" class="question-list-active-header"></div><div id="question-list-entries" class="question-list-entries" aria-live="polite"></div>
-<div class="sticky-actions"><button id="question-lists-back" class="secondary-btn" type="button">← Retour à l’accueil</button></div></section>
 
 <section id="screen-profile" class="screen app-page">
   <div class="section-heading"><p class="eyebrow" data-onboarding="profileKicker">TON ESPACE</p><h1 id="profile-heading">Profil</h1><p class="muted" id="profile-intro">Personnalise ton personnage et consulte tes récompenses.</p></div>
@@ -592,7 +576,7 @@
   <div class="n3-quiz-top"><button id="n3-quiz-back" class="secondary-btn" type="button">← Chapitres</button><span id="n3-quiz-source">GRAMMAIRE N3</span><span id="n3-quiz-progress">01 / 25</span></div>
   <div class="n3-quiz-progress"><i id="n3-quiz-progress-fill"></i></div>
   <article class="n3-question-card">
-    <div class="n3-question-meta"><span id="n3-question-block">CHAPITRE 1</span><span id="n3-question-origin">QUESTION INÉDITE</span><div class="question-meta-actions"><button class="question-list-add-btn" type="button" aria-label="Ajouter la question à une liste" data-question-list-add="n3"><span class="question-action-sr-label">Ajouter à une liste</span></button><button id="n3-report-question-btn" class="question-report-btn" type="button" title="Signaler un problème" aria-label="Signaler un problème"><span class="question-action-sr-label">Signaler un problème</span></button></div></div>
+    <div class="n3-question-meta"><span id="n3-question-block">CHAPITRE 1</span><span id="n3-question-origin">QUESTION INÉDITE</span><div class="question-meta-actions"><button id="n3-report-question-btn" class="question-report-btn" type="button" title="Signaler un problème" aria-label="Signaler un problème"><span class="question-action-sr-label">Signaler un problème</span></button></div></div>
     <h2 id="n3-question-prompt"></h2>
     <div id="n3-question-choices" class="n3-question-choices"></div>
     <div id="n3-question-feedback" class="n3-question-feedback hidden" aria-live="polite"></div>
@@ -658,7 +642,7 @@
 
   <div class="quiz-layout">
     <article class="question-card">
-      <div class="question-meta"><strong id="survival-life-notice" class="hidden" style="color:#ffcf70;background:rgba(255,177,65,.13);border:1px solid rgba(255,177,65,.4);border-radius:999px;padding:5px 9px;font-size:11px;letter-spacing:.04em">⚠ UNE SEULE VIE · 1 ERREUR = FIN</strong><div class="question-meta-actions"><button class="question-list-add-btn" type="button" aria-label="Ajouter la question à une liste" data-question-list-add="main">＋ Ajouter à une liste</button><button id="report-question-btn" class="question-report-btn" type="button" title="Signaler un problème" aria-label="Signaler un problème">⚑ Signaler un problème</button></div></div>
+      <div class="question-meta"><strong id="survival-life-notice" class="hidden" style="color:#ffcf70;background:rgba(255,177,65,.13);border:1px solid rgba(255,177,65,.4);border-radius:999px;padding:5px 9px;font-size:11px;letter-spacing:.04em">⚠ UNE SEULE VIE · 1 ERREUR = FIN</strong><div class="question-meta-actions"><button id="report-question-btn" class="question-report-btn" type="button" title="Signaler un problème" aria-label="Signaler un problème">⚑ Signaler un problème</button></div></div>
       <div id="question-repeat-note" class="question-repeat-note hidden"><button id="question-repeat-link" class="question-repeat-link" type="button" aria-expanded="false" aria-controls="question-repeat-actions"></button><div id="question-repeat-actions" class="question-repeat-actions hidden"><button id="question-repeat-never" class="text-btn" type="button"></button></div></div><p id="question-prompt" class="question-prompt"></p>
       <div id="options" class="options"></div>
       <div id="feedback" class="feedback hidden" aria-live="polite"></div>
@@ -753,7 +737,7 @@
     </div>
   </div>
   <section id="kanji-quiz-view" class="kanji-quiz-view hidden">
-    <div class="kanji-quiz-top"><button id="kanji-quit" class="text-btn" type="button">← 一覧に戻る</button><span id="kanji-queue-label">NEW WORDS</span><span id="kanji-progress-label">0 / 0</span><div class="question-meta-actions"><button class="question-list-add-btn" type="button" aria-label="Ajouter la question à une liste" data-question-list-add="kanji"><span class="question-action-sr-label">Ajouter à une liste</span></button><button id="kanji-report-question-btn" class="question-report-btn kanji-report-btn" type="button" title="Signaler un problème" aria-label="Signaler un problème"><span class="question-action-sr-label">Signaler un problème</span></button></div></div>
+    <div class="kanji-quiz-top"><button id="kanji-quit" class="text-btn" type="button">← 一覧に戻る</button><span id="kanji-queue-label">NEW WORDS</span><span id="kanji-progress-label">0 / 0</span><div class="question-meta-actions"><button id="kanji-report-question-btn" class="question-report-btn kanji-report-btn" type="button" title="Signaler un problème" aria-label="Signaler un problème"><span class="question-action-sr-label">Signaler un problème</span></button></div></div>
     <div class="kanji-progress-track"><i id="kanji-progress-fill"></i></div>
     <article class="kanji-flashcard">
       <div class="kanji-card-meta"><span id="kanji-card-kanji">漢</span><span id="kanji-card-index">01</span></div>
@@ -847,7 +831,6 @@
 <script src="pwa.js?v=20261205-secondary-i18n1"></script>
 <script src="live-localization.js?v=20261202-live-localization2"></script>
 <script src="update-manager.js?v=20261217-settings-update-i18n1"></script>
-<script src="question-lists.js?v=20261222-favorites-no-review1"></script>
 <script src="course-structure.js?v=20261226-dashboard-parity1"></script>
 <script src="dashboard-home-layout.js?v=20261226-dashboard-parity1"></script>
 <script src="exam-calendar.js?v=20261216-agenda-bind-guard1"></script>
