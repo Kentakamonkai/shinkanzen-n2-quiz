@@ -60,7 +60,8 @@ test("中級2 translation metadata matches supported site locales without false-
  for(const q of [...d.questions,...d.vocabulary_questions]){
   assert.deepEqual(Object.keys(q.translations_by_locale).sort(),expected);
   assert.equal(q.translations_by_locale.ja,"ready");
-  assert.equal(q.translations_by_locale.fr,"ready");
+  if(q.grammar_point) assert.equal(q.translations_by_locale.fr,"ready");
+  else assert.equal(q.translations_by_locale.fr,q.chapter==="第8課"?"pending":"ready");
   for(const locale of targetLocales.slice(1)) assert.equal(q.translations_by_locale[locale],"pending",q.id+" "+locale);
   assert.equal(q.translation_status,"pending");
  }
