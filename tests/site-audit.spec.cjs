@@ -165,12 +165,19 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
     const favoriteCount = await page.evaluate(() => window.questionLists.store.getState().favorites.length);
     expect(favoriteCount).toBeGreaterThan(0);
 
+    const correctChoice = await page.evaluate(category => {
+      const rows = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+      const session = rows.find(item => item.subjectId === "theme-betsu-" + category && item.courseId === "2");
+      const question = session && session.themeQuestionBank[0];
+      const answerIndex = Number(question && question.answer) || 0;
+      return { index: answerIndex, value: question && question.choices[answerIndex] };
+    }, category);
     const textAnswer = page.locator("#theme-text-answer");
     if (await textAnswer.isVisible()) {
-      await textAnswer.fill("監査用の誤答");
+      await textAnswer.fill(correctChoice.value);
       await page.locator("#theme-inline-check").click();
     } else {
-      await page.locator(".theme-option").first().click();
+      await page.locator(".theme-option").nth(correctChoice.index).click();
       await page.locator("#theme-check").click();
     }
     await expect(page.locator("#theme-feedback")).toBeVisible();
@@ -186,6 +193,7 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
         themeCourseLevel: session.themeCourseLevel,
         index: session.index,
         answers: session.answers,
+        score: session.score,
         expectedNextPrompt: next && next.prompt
       };
     }, category);
@@ -193,6 +201,7 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
     expect(saved.themeCourseLevel).toBe("chuukyu2");
     expect(saved.index).toBe(1);
     expect(saved.answers["0"]).toBeDefined();
+    expect(saved.score).toBe(1);
     expect(saved.expectedNextPrompt).toBeTruthy();
 
     await page.reload({ waitUntil: "domcontentloaded" });
