@@ -332,6 +332,19 @@ function reportThemeQuestion(){
  Promise.resolve(window.collectiveSync?.reportQuestion?.(payload)).then(ok=>window.alert(ok?copy[2]:copy[3])).catch(()=>window.alert(copy[3])).finally(()=>{if(button)button.disabled=false;});
 }
 function render(){const q=questions[pos];if(!q){finish();return;}window.dispatchEvent(new CustomEvent("kimatsu:avatar-question-started"));checked=false;
+if(window.questionLists){
+ const choices=Array.isArray(q.choices)?q.choices:[];
+ window.questionLists.setCurrent("theme-betsu",{
+  key:"theme-betsu-"+category+":"+(q.id||q.prompt||pos),
+  subject:"theme-betsu-"+category,
+  prompt:q.prompt||"",
+  choices,
+  correctAnswer:q.answer||"",
+  translation:typeof q.translations==="object"?(q.translations[lang()]||""):(q.translation||""),
+  explanation:q.meaning||q.rule||""
+ });
+ window.questionLists.updateActionButtons(lang());
+}
 const reportButton=$("theme-report-question-btn");if(reportButton){const reportCopy=THEME_REPORT_LABELS[lang()]||THEME_REPORT_LABELS.en;reportButton.title=reportCopy[0];reportButton.setAttribute("aria-label",reportCopy[0]);reportButton.disabled=false;}$("theme-question-count").textContent=L().progress+" "+(pos+1)+" / "+questions.length;$("theme-question-type").textContent=category==="kanji"?(q.group==="A"?L().A:L().B):category==="vocab"?L().vocabCategory:L().grammarCategory;$("theme-progress-fill").style.width=(pos/questions.length*100)+"%";const prompt=$("theme-question-prompt");if(prompt){const protectedTerms=[...(q.choices||[]),q.answer,q.term,q.word,q.grammar,q.grammarName,q.label].filter(Boolean);const dictionaryDisabled=category==="kanji"||category==="vocab";prompt.innerHTML=!dictionaryDisabled&&window.contextualDictionary?window.contextualDictionary.render(q.prompt,{excludeTerms:protectedTerms}):esc(q.prompt);}$("theme-question-extra").textContent=q.label;$("theme-feedback").className="feedback hidden";$("theme-feedback").textContent="";$("theme-next").classList.add("hidden");$("theme-check").classList.add("hidden");$("theme-check").textContent=L().check;
 if(q.type==="text"){const answerInstruction=q.answerForm==="writing"?kanjiWritingInstruction():L().kanjiPrompt,answerPlaceholder=q.answerForm==="writing"?"漢字":"ひらがな";$("theme-answer-area").innerHTML='<label class="theme-answer-label" for="theme-text-answer">'+esc(answerInstruction)+'</label><div class="theme-reading-entry"><input id="theme-text-answer" class="theme-text-answer" type="text" lang="ja" autocomplete="off" autocapitalize="off" placeholder="'+answerPlaceholder+'" /><button id="theme-inline-check" class="primary-btn theme-inline-check" type="button">'+esc(L().check)+'</button></div>';$("theme-inline-check").onclick=check;$("theme-text-answer").onkeydown=e=>{if(e.key==="Enter")check();};}else{$("theme-answer-area").innerHTML='<div class="theme-options">'+q.choices.map((c,i)=>'<button type="button" class="theme-option" data-theme-option="'+i+'">'+esc(c)+'</button>').join("")+'</div>';}}
 function normalize(s){return String(s||"").normalize("NFKC").replace(/[\s、。・,\.]/g,"").toLowerCase();}
