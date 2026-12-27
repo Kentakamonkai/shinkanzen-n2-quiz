@@ -39,8 +39,9 @@ test("テーマ別 bridge persists sessions under the course passed by the runti
  assert.match(source,/requestedLevel==="chuukyu2"\?"2":requestedLevel==="chuukyu1"\?"1":activeCourseId\(\)/);
  assert.match(source,/themeCourseLevel:courseId==="2"\?"chuukyu2":"chuukyu1"/);
  assert.match(source,/themeChapters:Array\.isArray\(payload\.chapters\)\?payload\.chapters\.slice\(\):\[\]/);
- assert.match(source,/window\.ThemeBetsu=\{resume:resumeSavedThemeSession\}/);
- assert.match(fs\.readFileSync\(path\.join\(root,"app\.js"\),"utf8"\),/window\.ThemeBetsu\?\.resume\?\.\(session\)/);
+ const themeSource=fs.readFileSync(path.join(root,"theme-betsu.js"),"utf8");
+ assert.match(themeSource,/window\.ThemeBetsu=\{resume:resumeSavedThemeSession\}/);
+ assert.match(source,/window\.ThemeBetsu\?\.resume\?\.\(session\)/);
  assert.match(source,/index:payload\.completed\?Math\.max\(0,Math\.min\(payload\.questions\.length-1,Object\.keys\(payload\.answers\|\|\{\}\)\.length-1\)\):Math\.min\(payload\.questions\.length-1,Object\.keys\(payload\.answers\|\|\{\}\)\.length\)/);
  assert.match(source,/sync\.recordAnswer\(q,selected,\{sessionId:session\.sessionId,subjectId:session\.subjectId,courseId:session\.courseId\}\)/);
  assert.match(source,/sync\.recordSession\(\{sessionId:session\.sessionId,subjectId:session\.subjectId,courseId:session\.courseId\}/);
