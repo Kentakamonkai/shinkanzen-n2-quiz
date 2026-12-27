@@ -313,9 +313,12 @@
     if (response.error) throw response.error;
     return Array.isArray(response.data) ? response.data : [];
   }
-  async function getPlayerStats(adminCode) {
+  async function getPlayerStats(adminCode, courseId) {
     await ensureIdentity();
-    const response = await getClient().rpc("get_admin_player_stats", { p_admin_code: String(adminCode || "") });
+    const response = await getClient().rpc("get_admin_player_stats_scoped", {
+      p_admin_code: String(adminCode || ""),
+      p_course_id: normalizedCourseId(courseId)
+    });
     if (response.error) throw response.error;
     return Array.isArray(response.data) ? response.data : [];
   }
