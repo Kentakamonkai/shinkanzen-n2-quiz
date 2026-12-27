@@ -297,6 +297,9 @@ as $$
   order by e.created_at desc limit greatest(1,least(coalesce(p_limit,25),100));
 $$;
 
+revoke all on function public.get_group_subject_stats() from public, anon;
+grant execute on function public.get_group_subject_stats() to authenticated;
+
 -- Preserve the legacy no-argument dashboard API as a 中級1-only view.
 create or replace function public.get_group_overview()
 returns jsonb language sql stable security definer set search_path = ''
