@@ -205,8 +205,11 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
     await expect(card).toBeVisible();
     await card.locator("summary").click();
     await card.locator('[data-action="resume"]').click();
-    await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
-    await expect(page.locator("#question-prompt")).toContainText(saved.expectedNextPrompt);
+    await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
+    await expect(page.locator("#theme-practice-panel")).toBeVisible();
+    await expect(page.locator("#theme-question-prompt")).toContainText(saved.expectedNextPrompt);
+    if (category === "kanji") await expect(page.locator("#theme-text-answer")).toBeVisible();
+    else await expect(page.locator(".theme-option").first()).toBeVisible();
     await page.reload({ waitUntil: "domcontentloaded" });
     await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/, { timeout: 20_000 });
   }
