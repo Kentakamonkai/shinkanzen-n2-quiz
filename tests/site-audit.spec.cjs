@@ -214,6 +214,7 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
     await card.locator("summary").click();
     await card.locator('[data-action="resume"]').click();
     await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
+    await expect(page.locator(".subject-page-hero-copy .eyebrow")).toContainText("中級2");
     await expect(page.locator("#theme-practice-panel")).toBeVisible();
     await expect(page.locator("#theme-question-prompt")).toContainText(saved.expectedNextPrompt);
     if (category === "kanji") await expect(page.locator("#theme-text-answer")).toBeVisible();
