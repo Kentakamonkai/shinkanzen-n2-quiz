@@ -138,9 +138,17 @@ async function assertNoHorizontalOverflow(page, label) {
 
 
 test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resume at the next unanswered question", async ({ page }) => {
-  await prepare(page, "2");
+  await prepare(page);
   for (const category of ["vocab", "grammar", "kanji"]) {
+    if (category !== "vocab") {
+      await page.locator('#screen-dashboard-chuukyu2 [data-course="1"]').click();
+      await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+    }
     await openTests(page);
+    await page.evaluate(() => {
+      window.KIMATSU_ACTIVE_COURSE = "2";
+      localStorage.setItem("kimatsu-active-course", "2");
+    });
     await page.locator("#dashboard-theme-betsu").click();
     await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
     await expect(page.locator("#theme-page-eyebrow")).toContainText("中級2");
@@ -188,8 +196,8 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
     expect(saved.expectedNextPrompt).toBeTruthy();
 
     await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
-    await page.locator("#dashboard-sessions-btn").click();
+    await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/, { timeout: 20_000 });
+    await page.locator("#chuukyu2-dashboard-sessions-btn").click();
     await expect(page.locator("#screen-sessions")).toHaveClass(/active/);
     const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
     await expect(card).toBeVisible();
@@ -198,7 +206,7 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
     await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
     await expect(page.locator("#question-prompt")).toContainText(saved.expectedNextPrompt);
     await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
+    await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/, { timeout: 20_000 });
   }
 });
 
