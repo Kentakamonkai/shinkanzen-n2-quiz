@@ -10,7 +10,6 @@ Base: `main` at `fd23ed4faf3ac23410965b8d652d96118fe2a380` (PR #526 merged)
 - Personal progress/history/mistake filtering.
 - Collective Supabase statistics and admin aggregates.
 - Translation readiness.
-- Favorites and saved-session resume behavior.
 - 中級1 regression and responsive/browser coverage.
 
 ## Confirmed
@@ -34,10 +33,9 @@ The original Supabase schema and RPC contract did not carry a course identifier,
 - `collective-sync.js` passes the active course, including offline outbox writes; old queued answer payloads are normalized safely.
 - The collective dashboard and admin dashboard request data for the active course.
 
-## Saved-session and favorites coverage — addressed
+## Saved-session coverage — addressed
 
 - E2E coverage starts vocabulary, grammar and kanji sessions in 中級2 and exercises the answer/check/next actions.
-- Favorites are saved and verified after a reload.
 - Incomplete Theme-betsu sessions resume in their native interface, preserving category, answer mode, order, score and course.
 - The resume logic also corrects legacy sessions whose stored index points to an already answered question.
 - The test continues the resumed session and verifies the score and next question.
