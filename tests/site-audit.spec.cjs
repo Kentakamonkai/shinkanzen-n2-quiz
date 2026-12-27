@@ -186,6 +186,8 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
       const session = rows.find(item => item.subjectId === "theme-betsu-" + category && item.courseId === "2");
       if (!session) throw new Error("中級2 theme session was not saved for " + category);
       const next = session.themeQuestionBank[session.order[1]];
+      const third = session.themeQuestionBank[session.order[2]];
+      const nextAnswerIndex = Number(next && next.answer) || 0;
       return {
         sessionId: session.sessionId,
         courseId: session.courseId,
@@ -193,7 +195,10 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
         index: session.index,
         answers: session.answers,
         score: session.score,
-        expectedNextPrompt: next && next.prompt
+        expectedNextPrompt: next && next.prompt,
+        expectedNextAnswerIndex: nextAnswerIndex,
+        expectedNextAnswer: next && next.choices[nextAnswerIndex],
+        expectedThirdPrompt: third && third.prompt
       };
     }, category);
     expect(saved.courseId).toBe("2");
@@ -217,8 +222,23 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
     await expect(page.locator(".subject-page-hero-copy .eyebrow")).toContainText("中級2");
     await expect(page.locator("#theme-practice-panel")).toBeVisible();
     await expect(page.locator("#theme-question-prompt")).toContainText(saved.expectedNextPrompt);
-    if (category === "kanji") await expect(page.locator("#theme-text-answer")).toBeVisible();
-    else await expect(page.locator(".theme-option").first()).toBeVisible();
+    const resumedTextAnswer = page.locator("#theme-text-answer");
+    if (category === "kanji") {
+      await expect(resumedTextAnswer).toBeVisible();
+      await resumedTextAnswer.fill(saved.expectedNextAnswer);
+      await page.locator("#theme-inline-check").click();
+    } else {
+      await expect(page.locator(".theme-option").first()).toBeVisible();
+      await page.locator(".theme-option").nth(saved.expectedNextAnswerIndex).click();
+    }
+    await expect(page.locator("#theme-feedback")).toBeVisible();
+    const resumedScore = await page.evaluate(category => {
+      const rows = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+      return rows.find(item => item.subjectId === "theme-betsu-" + category && item.courseId === "2").score;
+    }, category);
+    expect(resumedScore).toBe(2);
+    await page.locator("#theme-next").click();
+    await expect(page.locator("#theme-question-prompt")).toContainText(saved.expectedThirdPrompt);
     await page.reload({ waitUntil: "domcontentloaded" });
     await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/, { timeout: 20_000 });
   }
