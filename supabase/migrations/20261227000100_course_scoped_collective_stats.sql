@@ -208,14 +208,6 @@ as $$
   limit greatest(1, least(coalesce(p_limit, 10), 50));
 $$;
 
-drop function if exists public.get_group_subject_stats();
-create function public.get_group_subject_stats()
-returns table(subject_id text, attempts bigint, correct_answers bigint, wrong_answers bigint, error_rate numeric, participants bigint, completed_sessions bigint)
-language sql stable security definer set search_path = ''
-as $$
-  select * from public.get_group_subject_stats_scoped('1');
-$$;
-
 create or replace function public.get_group_subject_stats_scoped(p_course_id text)
 returns table(subject_id text, attempts bigint, correct_answers bigint, wrong_answers bigint, error_rate numeric, participants bigint, completed_sessions bigint)
 language plpgsql stable security definer set search_path = ''
@@ -254,6 +246,14 @@ begin
   from answers a left join people p using(subject_id) left join session_totals st using(subject_id)
   order by a.subject_id;
 end;
+$$;
+
+drop function if exists public.get_group_subject_stats();
+create function public.get_group_subject_stats()
+returns table(subject_id text, attempts bigint, correct_answers bigint, wrong_answers bigint, error_rate numeric, participants bigint, completed_sessions bigint)
+language sql stable security definer set search_path = ''
+as $$
+  select * from public.get_group_subject_stats_scoped('1');
 $$;
 
 create or replace function public.get_group_daily_stats_scoped(p_course_id text, p_days integer default 30)
