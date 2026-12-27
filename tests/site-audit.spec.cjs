@@ -137,7 +137,7 @@ async function assertNoHorizontalOverflow(page, label) {
 
 
 
-test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resume at the next unanswered question", async ({ page }) => {
+test("中級2 テーマ別 vocabulary, grammar and kanji resume at the next unanswered question", async ({ page }) => {
   await prepare(page);
   for (const category of ["vocab", "grammar", "kanji"]) {
     if (category !== "vocab") {
@@ -159,11 +159,6 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
     await expect(page.locator("#theme-practice-panel")).toBeVisible();
     await expect(page.locator("#theme-question-prompt")).not.toBeEmpty();
 
-    await page.locator('[data-question-list-add="theme-betsu"]').click();
-    await expect(page.locator("#question-list-modal")).toBeVisible();
-    await page.locator("#question-list-modal-save").click();
-    const favoriteCount = await page.evaluate(() => window.questionLists.store.getState().favorites.length);
-    expect(favoriteCount).toBeGreaterThan(0);
 
     const correctChoice = await page.evaluate(category => {
       const rows = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
@@ -216,8 +211,6 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
 
     await page.reload({ waitUntil: "domcontentloaded" });
     await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/, { timeout: 20_000 });
-    const persistedFavorites = await page.evaluate(() => window.questionLists.store.getState().favorites.length);
-    expect(persistedFavorites).toBeGreaterThan(0);
     await page.locator("#chuukyu2-dashboard-sessions-btn").click();
     await expect(page.locator("#screen-sessions")).toHaveClass(/active/);
     const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
@@ -798,11 +791,7 @@ test("homepage sections follow the requested order and keep main actions side by
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator("#screen-dashboard .main-revisions-actions")).toHaveCSS("grid-template-columns", /\S+\s+\S+/);
   await expect(page.locator("#dashboard-countdown-btn")).toHaveCount(0);
-  const questionsButton = page.locator("#dashboard-question-lists-btn");
-  await expect(questionsButton).toHaveAttribute("aria-label", "Mes favoris");
-  await expect(questionsButton).toHaveAttribute("title", "Mes favoris");
-  await expect(questionsButton.locator(".dashboard-quick-link-label")).toHaveCount(0);
-  await expect(questionsButton).toHaveJSProperty("innerText", "");
+  await expect(page.locator("#dashboard-question-lists-btn")).toHaveCount(0);
 });
 
 test("secondary pages render and settings can change locale", async ({ page }) => {
@@ -3578,111 +3567,16 @@ test("Random All final results and review points are grouped under all five subj
   expect(result.reviewText).toMatch(/語彙 · Semaine [0-9]+ · jour [0-9]+/);
 });
 
-test("favorites can be created, organized into collections and viewed without a review mode", async ({ page }) => {
-  // Seed the complete profile in one init script before app.js reads localStorage.
-  // Two independent addInitScript calls have no guaranteed execution order.
-  await page.addInitScript(() => {
-    localStorage.setItem("shinkanzenN2Language", "fr");
-    localStorage.setItem("n2-experience-mode-v1", "personalized");
-    localStorage.setItem("n2-player-profile-v1", JSON.stringify({
-      name: "Audit Playwright",
-      avatarId: 100,
-        avatarCatalogVersion: "2026-12-new-gen-v1",
-      xp: 0,
-      xpByDay: {},
-      completed: [],
-      earned: [],
-      title: "Débutant",
-      setupComplete: true
-    }));
-    localStorage.removeItem("shinkanzen-personal-question-lists-v1");
-  });
-  await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
-
-  await expect(page.locator(".question-list-add-btn")).toHaveCount(4);
-  await page.evaluate(() => {
-    window.questionLists.setCurrent("audit", {
-      key: "audit:question-1",
-      subject: "grammar-n2",
-      prompt: "雨が降っているので、傘を（　　　）。",
-      choices: ["持っていく", "持ってくる", "持っておく", "持ってしまう"],
-      correctAnswer: "持っていく",
-      schemaVersion: 1,
-      translations: {
-        fr: { status: "verified", prompt: "Comme il pleut, j'emporte un parapluie." },
-        en: { status: "verified", prompt: "Because it is raining, I am taking an umbrella." },
-        vi: { status: "verified", prompt: "Vì trời đang mưa nên tôi mang theo ô." },
-        "zh-CN": { status: "verified", prompt: "因为正在下雨，所以我带上了雨伞。" },
-        "zh-TW": { status: "verified", prompt: "因為正在下雨，所以我帶上了雨傘。" },
-        ko: { status: "verified", prompt: "비가 오고 있어서 우산을 가져갑니다." },
-        es: { status: "verified", prompt: "Como está lloviendo, llevo un paraguas." },
-        it: { status: "verified", prompt: "Dato che piove, porto un ombrello." },
-        ne: { status: "verified", prompt: "पानी परिरहेको हुनाले म छाता लिएर जान्छु।" },
-        my: { status: "verified", prompt: "Oleh sebab hujan, saya membawa payung." },
-        be: { status: "verified", prompt: "Паколькі ідзе дождж, я бяру парасон." }
-      },
-      translation: "Comme il pleut, j'emporte un parapluie.",
-      explanation: "Le mouvement s'éloigne du locuteur."
-    });
-    const button = document.createElement("button");
-    button.type = "button";
-    button.dataset.questionListAdd = "audit";
-    document.body.appendChild(button);
-    button.click();
-  });
-
-  await expect(page.locator("#question-list-modal")).toBeVisible();
-  await page.locator("#question-list-modal-new-name").fill("Grammaire difficile");
-  await page.locator("#question-list-modal-create").click();
-  await expect(page.locator("#question-list-modal-options")).toContainText("Grammaire difficile");
-  await page.locator("#question-list-modal-save").click();
-  await expect(page.locator("#question-list-modal")).toBeHidden();
-
-  await page.locator("#dashboard-question-lists-btn").click();
-  await expect(page.locator("#screen-question-lists")).toHaveClass(/active/);
-  await expect(page.locator("#favorites-collections-panel")).toBeVisible();
-  await expect(page.locator("#favorites-review-btn")).toHaveCount(0);
-  await page.locator("#favorites-collections-panel summary").click();
-  await page.locator('[data-question-list-select]') .filter({ hasText: "Grammaire difficile" }).click();
-  await expect(page.locator("#question-list-active-header h2")).toHaveText("Grammaire difficile");
-  await expect(page.locator(".favorites-question-card")).toContainText("雨が降っているので");
-  await page.locator("[data-question-list-reveal]").click();
-  await expect(page.locator(".favorites-answer")).toContainText("持っていく");
-  const localeCases = [
-    ["fr", "Matière", "Comme il pleut"],
-    ["en", "Subject", "Because it is raining"],
-    ["vi", "Môn học", "Vì trời đang mưa"],
-    ["zh-CN", "科目", "因为正在下雨"],
-    ["zh-TW", "科目", "因為正在下雨"],
-    ["ko", "과목", "비가 오고 있어서"],
-    ["es", "Materia", "Como está lloviendo"],
-    ["it", "Materia", "Dato che piove"],
-    ["ne", "विषय", "पानी परिरहेको"],
-    ["my", "Subjek", "Oleh sebab hujan"],
-    ["be", "Прадмет", "Паколькі ідзе дождж"]
-  ];
-  for (const [locale, subjectLabel, translation] of localeCases) {
-    await page.evaluate(code => window.setAppLanguage(code), locale);
-    await expect(page.locator("#favorites-subject-filter-label")).toHaveText(subjectLabel);
-    await expect(page.locator(".favorites-answer")).toContainText(translation);
-  }
-  await page.evaluate(() => window.setAppLanguage("fr"));
-  await page.setViewportSize({ width: 390, height: 844 });
-  const fitsMobile = await page.locator("#screen-question-lists").evaluate(node => node.scrollWidth <= window.innerWidth);
-  expect(fitsMobile).toBe(true);
-  await expect(page.locator("#screen-question-lists")).toHaveClass(/active/);
-
-
-});
-
-test("question action controls clearly distinguish saving from reporting", async ({ page }) => {
+test("question saving is removed site-wide while question reporting remains available", async ({ page }) => {
   await prepare(page);
-  const labels = await page.locator(".question-meta-actions").allTextContents();
-  expect(labels).toHaveLength(4);
-  for (const label of labels) {
-    expect(label).toContain("Ajouter aux favoris");
-    expect(label).toContain("Signaler un problème");
+  await expect(page.locator("#dashboard-question-lists-btn")).toHaveCount(0);
+  await expect(page.locator("#screen-question-lists")).toHaveCount(0);
+  await expect(page.locator(".question-list-add-btn")).toHaveCount(0);
+  await expect(page.locator("#question-list-modal")).toHaveCount(0);
+  const reportButtons = page.locator(".question-report-btn");
+  await expect(reportButtons).toHaveCount(4);
+  for (const button of await reportButtons.all()) {
+    await expect(button).toHaveAttribute("aria-label", "Signaler un problème");
   }
 });
 
@@ -3696,7 +3590,7 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   ];
   const buttons = page.locator("#screen-dashboard .player-card-actions .profile-detail-btn");
   await expect(buttons).toHaveCount(3);
-  await expect(page.locator("#dashboard-question-lists-count")).toHaveCount(0);
+  await expect(page.locator("#dashboard-question-lists-btn")).toHaveCount(0);
   for (const id of ids) {
     const button = page.locator("#" + id);
     await expect(button).toBeVisible();
@@ -3730,27 +3624,8 @@ test("player card shows three compact, accessible shortcut icons and moves secon
 
   await expect(page.locator("#dashboard-profile-btn")).toHaveCount(0);
   await expect(page.locator("#dashboard-countdown-btn")).toHaveCount(0);
-  const secondaryLinks = [
-    ["dashboard-question-lists-btn", "Mes favoris"]
-  ];
-  for (const [id, label] of secondaryLinks) {
-    const button = page.locator("#" + id);
-    await expect(button).toBeVisible();
-    await expect(button).toHaveAttribute("aria-label", label);
-    await expect(button).toHaveAttribute("title", label);
-    await expect(button.locator(".dashboard-quick-link-label")).toHaveCount(0);
-    const renderedLabel = await button.evaluate(element => ({
-      text: element.textContent.trim(),
-      before: getComputedStyle(element, "::before").content,
-      after: getComputedStyle(element, "::after").content
-    }));
-    expect(renderedLabel.text).toBe("");
-    expect(renderedLabel.before).not.toContain(label);
-    expect(renderedLabel.after).not.toContain(label);
-  }
-  const order = await page.locator("#screen-dashboard > .game-zone, #screen-dashboard > .dashboard-quick-links")
-    .evaluateAll(nodes => nodes.map(node => node.classList.contains("dashboard-quick-links") ? "quick-links" : "games"));
-  expect(order).toEqual(["games", "quick-links"]);
+  await expect(page.locator(".dashboard-quick-links")).toHaveCount(0);
+
 
   const title = page.locator("#dashboard-honorary-title");
   await expect(title).toBeVisible();
@@ -4480,7 +4355,7 @@ test("final night-mode selection surfaces are dark and Theme-betsu chapter label
 });
 
 
-test("N3 chapter selection and personal question-list headings keep readable night contrast", async ({ page }) => {
+test("N3 chapter selection keeps readable night contrast", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
     document.body.setAttribute("data-theme", "night");
@@ -4496,14 +4371,6 @@ test("N3 chapter selection and personal question-list headings keep readable nig
   expect(n3Card.background).not.toBe("rgb(255, 255, 255)");
   expect(n3Card.text).toBe("rgb(237, 243, 255)");
 
-  await page.evaluate(() => {
-    document.querySelector("#screen-n3-world").classList.remove("active");
-    document.querySelector("#screen-question-lists").classList.add("active");
-  });
-  const listHeading = await page.locator("#question-lists-title").evaluate(el => getComputedStyle(el).color);
-  expect(listHeading).toBe("rgb(237, 241, 235)");
-  const listPanel = await page.locator("#favorites-collections-panel").evaluate(el => getComputedStyle(el).color);
-  expect(listPanel).toBe("rgb(237, 241, 235)");
 });
 
 
