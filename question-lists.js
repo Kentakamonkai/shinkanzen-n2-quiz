@@ -400,12 +400,17 @@
       }
     });
 
+    // Handle question-save controls during capture so later delegated handlers
+    // cannot swallow the click before the favorites modal is opened.
     document.addEventListener("click", event => {
       const add = event.target.closest("[data-question-list-add]");
-      if (add) {
-        openAddModal(add.dataset.questionListAdd);
-        return;
-      }
+      if (!add) return;
+      event.preventDefault();
+      event.stopPropagation();
+      openAddModal(add.dataset.questionListAdd);
+    }, true);
+
+    document.addEventListener("click", event => {
       const reset = event.target.closest("[data-favorites-reset]");
       if (reset) {
         const search=document.getElementById("favorites-search"), subject=document.getElementById("favorites-subject-filter");
