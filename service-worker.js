@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v132";
+const CACHE_NAME = "akamonkai-study-pwa-v133";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -97,6 +97,7 @@ const APP_SHELL = [
   "./theme-betsu-chapters-6-7.js",
   "./theme-betsu-chuukyu2-data.js",
   "./theme-betsu.js",
+  "./question-lists.js",
   "./music-challenges.js",
   "./random-all-quiz.js",
   "./admin-changelog.js",
