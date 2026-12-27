@@ -31,6 +31,7 @@ test("course-scoped write RPCs validate course IDs and include course in idempot
  assert.ok(sync.includes('"record_group_session_scoped"'));
  assert.ok(sync.includes('p_course_id: String(quizState.courseId) === "2" ? "2" : "1"'));
  assert.ok(sync.includes('Object.assign({ p_course_id: "1" }, task.args || {})'));
+ assert.ok(sync.includes('if (task.type === "answer" && !Object.prototype.hasOwnProperty.call(args, "p_canonical_question_id")) args.p_canonical_question_id = null;'));
 });
 
 test("every collective read surface filters by course and legacy RPCs stay on course 1",()=>{
