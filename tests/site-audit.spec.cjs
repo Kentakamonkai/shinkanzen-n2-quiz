@@ -3591,11 +3591,14 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     await expect(button.locator(".player-shortcut-icon img")).toHaveAttribute("src", expectedIcon);
     await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
     const iconFrame = await button.locator(".player-shortcut-icon").evaluate(node => ({
-      background: getComputedStyle(node).backgroundColor,
+      backgroundColor: getComputedStyle(node).backgroundColor,
+      backgroundImage: getComputedStyle(node).backgroundImage,
       border: getComputedStyle(node).borderTopStyle,
       shadow: getComputedStyle(node).boxShadow
     }));
-    expect(iconFrame.background).not.toBe("rgba(0, 0, 0, 0)");
+    // The medallion is painted with a radial gradient; background-color alone
+    // remains transparent by CSS design, so inspect the actual rendered layer.
+    expect(iconFrame.backgroundImage).toMatch(/radial-gradient/);
     expect(iconFrame.border).toBe("solid");
     const iconRadius = await button.locator(".player-shortcut-icon").evaluate(node => getComputedStyle(node).borderRadius);
     expect(iconRadius).toBe("50%");
