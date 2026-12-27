@@ -294,3 +294,32 @@
   margin:0!important;
   transform:translate(-50%,-50%)!important;
 }
+
+
+/* Player-card shortcut symbols: distinct, readable circular medallions. */
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon{
+  width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  flex:0 0 42px!important;border-radius:50%!important;
+  border:1px solid rgba(210,190,145,.72)!important;
+  background:radial-gradient(circle at 32% 22%,#fffdf6 0%,#e9dfc7 55%,#c9b78e 100%)!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.95),inset 0 -3px 6px rgba(91,72,36,.16),0 2px 7px rgba(0,0,0,.28)!important;
+}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon img{
+  display:block!important;width:27px!important;height:27px!important;object-fit:contain!important;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.2));
+}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon .important-icon{
+  width:27px!important;height:27px!important;
+}
+
+
+/* Explicit dashboard button hooks: keep the medallion visible above legacy icon resets. */
+#screen-dashboard .player-card-actions .profile-detail-btn .player-shortcut-icon,
+#screen-dashboard-chuukyu2 .player-card-actions .profile-detail-btn .player-shortcut-icon{
+  box-sizing:border-box!important;
+  width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  flex:0 0 42px!important;border:1px solid rgba(210,190,145,.85)!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 32% 22%,#fffdf6 0%,#e9dfc7 55%,#c9b78e 100%)!important;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.95),inset 0 -3px 6px rgba(91,72,36,.16),0 2px 7px rgba(0,0,0,.28)!important;
+}

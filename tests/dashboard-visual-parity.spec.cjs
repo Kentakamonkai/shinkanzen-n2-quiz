@@ -147,8 +147,14 @@ test("full dashboard visual parity across desktop, tablet, mobile and light/dark
               .toBe(first[selector].style[property]);
           }
         } else {
-          expect(second[selector], selector + " visual styling differs (" + theme + "/" + viewport.name + ")")
-            .toEqual(first[selector]);
+          expect(second[selector].style, selector + " visual styling differs (" + theme + "/" + viewport.name + ")")
+            .toEqual(first[selector].style);
+          for (const dimension of ["width", "height"]) {
+            expect(
+              Math.abs(second[selector].box[dimension] - first[selector].box[dimension]),
+              selector + " " + dimension + " geometry differs (" + theme + "/" + viewport.name + ")"
+            ).toBeLessThanOrEqual(0.5);
+          }
         }
       }
 

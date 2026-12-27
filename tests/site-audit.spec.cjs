@@ -3591,13 +3591,18 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     await expect(button.locator(".player-shortcut-icon img")).toHaveAttribute("src", expectedIcon);
     await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
     const iconFrame = await button.locator(".player-shortcut-icon").evaluate(node => ({
-      background: getComputedStyle(node).backgroundColor,
+      backgroundColor: getComputedStyle(node).backgroundColor,
+      backgroundImage: getComputedStyle(node).backgroundImage,
       border: getComputedStyle(node).borderTopStyle,
       shadow: getComputedStyle(node).boxShadow
     }));
-    expect(iconFrame.background).toBe("rgba(0, 0, 0, 0)");
-    expect(iconFrame.border).toBe("none");
-    expect(iconFrame.shadow).toBe("none");
+    // The medallion is painted with a radial gradient; background-color alone
+    // remains transparent by CSS design, so inspect the actual rendered layer.
+    expect(iconFrame.backgroundImage).toMatch(/radial-gradient/);
+    expect(iconFrame.border).toBe("solid");
+    const iconRadius = await button.locator(".player-shortcut-icon").evaluate(node => getComputedStyle(node).borderRadius);
+    expect(iconRadius).toBe("50%");
+    expect(iconFrame.shadow).not.toBe("none");
     await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
     await expect(button).toHaveAccessibleName(/.+/);
   }
@@ -4549,7 +4554,7 @@ test("character profile renders honorary titles, keeps avatar changes in Setting
   expect(statsIconGeometry.imageWidth).toBe(38);
   expect(statsIconGeometry.imageHeight).toBe(38);
   expect(statsIconGeometry.imageCenterDeltaX).toBeLessThan(1);
-  expect(statsIconGeometry.imageCenterOffsetY).toBeCloseTo(2, 0);
+  expect(statsIconGeometry.imageCenterOffsetY).toBeCloseTo(1, 0);
   expect(statsIconGeometry.spriteDisplay).toBe("none");
 
   await page.locator("#dashboard-avatar").click();

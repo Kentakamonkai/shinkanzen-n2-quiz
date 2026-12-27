@@ -16,9 +16,5 @@
   text-align:center;box-sizing:border-box;
 }
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon{display:grid;place-items:center;margin-inline:auto}
-#mobile-nav{background:#050505!important;border-top-color:#252525!important}
-#mobile-nav button{color:#fff!important}
-#mobile-nav button.active{color:#fff!important}
-#mobile-nav button[data-screen="dashboard"] .mobile-nav-icon{filter:brightness(0) invert(1)!important}
 #global-home-btn svg{stroke:#fff!important;fill:none!important}
 #global-home-btn{background:#050505!important;border-color:#252525!important;color:#fff!important}
