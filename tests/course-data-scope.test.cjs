@@ -10,7 +10,9 @@ const insights = fs.readFileSync(path.join(root, "progress-dashboard.js"), "utf8
 
 test("new sessions record the active study course", () => {
   assert.match(app, /state=\{lang:lang,courseId:activeCourseId\(\),experienceMode:/);
-  assert.match(app, /courseId:activeCourseId\(\),createdAt:payload\.createdAt/);
+  assert.match(app, /const requestedLevel=String\(payload\.courseLevel\|\|""\)/);
+  assert.match(app, /requestedLevel==="chuukyu2"\?"2":requestedLevel==="chuukyu1"\?"1":activeCourseId\(\)/);
+  assert.match(app, /courseId,themeCourseLevel:courseId==="2"\?"chuukyu2":"chuukyu1",createdAt:payload\.createdAt/);
 });
 
 test("legacy sessions remain assigned to 中級1", () => {

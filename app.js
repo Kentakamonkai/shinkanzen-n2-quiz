@@ -548,7 +548,9 @@ window.themeBetsuBridge={
    if(!["vocab","grammar","kanji"].includes(category)||!Array.isArray(payload.questions))return false;
    const subjectId="theme-betsu-"+category;
    const subjectLabel="テーマ別";
-   const session={sessionId:String(payload.sessionId),courseId:activeCourseId(),createdAt:payload.createdAt||new Date().toISOString(),updatedAt:payload.updatedAt||new Date().toISOString(),subjectId,subjectLabel,themeCategory:category,themeChapter:payload.chapter==null?1:Number(payload.chapter),themeQuestionBank:payload.questions,order:payload.questions.map((_,i)=>i),answers:payload.answers||{},index:Math.max(0,Object.keys(payload.answers||{}).length-1),mode:"classic",modeLabel:"テーマ別",experienceMode:"classic",completed:!!payload.completed,paused:false,fifties:0,usedFifty:{}};
+   const requestedLevel=String(payload.courseLevel||"");
+   const courseId=requestedLevel==="chuukyu2"?"2":requestedLevel==="chuukyu1"?"1":activeCourseId();
+   const session={sessionId:String(payload.sessionId),courseId,themeCourseLevel:courseId==="2"?"chuukyu2":"chuukyu1",createdAt:payload.createdAt||new Date().toISOString(),updatedAt:payload.updatedAt||new Date().toISOString(),subjectId,subjectLabel,themeCategory:category,themeChapter:payload.chapter==null?1:Number(payload.chapter),themeQuestionBank:payload.questions,order:payload.questions.map((_,i)=>i),answers:payload.answers||{},index:Math.max(0,Object.keys(payload.answers||{}).length-1),mode:"classic",modeLabel:"テーマ別",experienceMode:"classic",completed:!!payload.completed,paused:false,fifties:0,usedFifty:{}};
    const sessions=loadSessions(),index=sessions.findIndex(item=>item.sessionId===session.sessionId);
    if(index>=0)sessions[index]=session;else sessions.unshift(session);
    sessions.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));

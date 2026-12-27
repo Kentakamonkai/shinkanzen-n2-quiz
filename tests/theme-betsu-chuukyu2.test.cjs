@@ -26,12 +26,18 @@ test("中級2 テーマ別 data bank contains all six lessons and all question c
  assert.equal(kanji.filter(q=>q.type==="kanji_writing").length,60);
  assert.equal(new Set([...d.vocabulary_questions,...d.questions,...kanji].map(q=>q.id)).size,762);
 });
-test("theme-betsu runtime exposes separate level selection and 中級2 bank mapping",()=>{
+test("テーマ別 opens directly in the active course without an in-module level selector",()=>{
  const source=fs.readFileSync(path.join(root,"theme-betsu.js"),"utf8");
- assert.match(source,/data-theme-level/);
- assert.match(source,/function chooseLevel\(/);
+ assert.match(source,/function open\(\)\{courseLevel=window\.KIMATSU_ACTIVE_COURSE==="2"\?"chuukyu2":"chuukyu1"/);
+ assert.doesNotMatch(source,/data-theme-level|function chooseLevel\(|function renderLevelSelection\(/);
  assert.match(source,/function makeChuukyu2Questions\(/);
  assert.match(source,/courseLevel==="chuukyu2"/);
+});
+test("テーマ別 bridge persists sessions under the course passed by the runtime",()=>{
+ const source=fs.readFileSync(path.join(root,"app.js"),"utf8");
+ assert.match(source,/const requestedLevel=String\(payload\.courseLevel\|\|""\)/);
+ assert.match(source,/requestedLevel==="chuukyu2"\?"2":requestedLevel==="chuukyu1"\?"1":activeCourseId\(\)/);
+ assert.match(source,/themeCourseLevel:courseId==="2"\?"chuukyu2":"chuukyu1"/);
 });
 test("中級2 kanji-writing prompts use natural complete sentences and exact inflected answer keys",()=>{
  const context={window:{}};
