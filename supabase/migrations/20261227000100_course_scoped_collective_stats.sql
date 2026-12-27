@@ -338,6 +338,85 @@ returns table(canonical_question_id text, subject_id text, attempts bigint, wron
 language sql stable security definer set search_path = ''
 as $$ select * from public.get_group_canonical_weak_points_scoped('1',p_limit); $$;
 
+
+-- Keep per-player admin aggregates course-scoped as well.
+create or replace function public.get_admin_player_stats_scoped(p_admin_code text, p_course_id text)
+returns table(
+  nickname text,
+  total_answers bigint,
+  correct_answers bigint,
+  incorrect_answers bigint,
+  completed_sessions bigint,
+  last_activity timestamptz
+)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  if p_admin_code is distinct from '0705' then raise exception 'Not authorized'; end if;
+  if p_course_id is null or p_course_id not in ('1','2') then raise exception 'Invalid course'; end if;
+
+  return query
+    with players as (
+      select e.user_id from public.group_answer_events e where e.course_id = p_course_id
+      union
+      select c.user_id from public.group_session_completions c where c.course_id = p_course_id
+    ),
+    answer_stats as (
+      select e.user_id,
+             count(*)::bigint total_answers,
+             count(*) filter (where e.is_correct)::bigint correct_answers,
+             count(*) filter (where not e.is_correct)::bigint incorrect_answers,
+             max(e.created_at) last_answer
+      from public.group_answer_events e
+      where e.course_id = p_course_id
+      group by e.user_id
+    ),
+    session_stats as (
+      select c.user_id,count(*)::bigint completed_sessions,max(c.completed_at) last_session
+      from public.group_session_completions c
+      where c.course_id = p_course_id
+      group by c.user_id
+    )
+    select coalesce(profiles.nickname, 'Joueur anonyme')::text,
+           coalesce(answer_stats.total_answers, 0)::bigint,
+           coalesce(answer_stats.correct_answers, 0)::bigint,
+           coalesce(answer_stats.incorrect_answers, 0)::bigint,
+           coalesce(session_stats.completed_sessions, 0)::bigint,
+           greatest(answer_stats.last_answer, session_stats.last_session)
+    from players
+    left join public.player_profiles profiles on profiles.user_id = players.user_id
+    left join answer_stats on answer_stats.user_id = players.user_id
+    left join session_stats on session_stats.user_id = players.user_id
+    order by coalesce(answer_stats.total_answers, 0) desc,
+             lower(coalesce(profiles.nickname, 'Joueur anonyme'));
+end;
+$$;
+
+create or replace function public.get_admin_player_stats(p_admin_code text)
+returns table(
+  nickname text,
+  total_answers bigint,
+  correct_answers bigint,
+  incorrect_answers bigint,
+  completed_sessions bigint,
+  last_activity timestamptz
+)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select * from public.get_admin_player_stats_scoped(p_admin_code, '1');
+$$;
+
+revoke all on function public.get_admin_player_stats_scoped(text,text) from public, anon;
+grant execute on function public.get_admin_player_stats_scoped(text,text) to authenticated;
+revoke all on function public.get_admin_player_stats(text) from public, anon;
+grant execute on function public.get_admin_player_stats(text) to authenticated;
+
 revoke all on function public.record_group_answer_scoped(text,text,text,boolean,text,text) from public, anon;
 revoke all on function public.record_group_session_scoped(text,text,integer,integer,text) from public, anon;
 revoke all on function public.get_group_overview_scoped(text) from public, anon;
