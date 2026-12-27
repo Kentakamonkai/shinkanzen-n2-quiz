@@ -7,11 +7,11 @@ const viewports = [
   { name: "mobile-390", width: 390, height: 844 }
 ];
 
-async function prepare(page) {
-  await page.addInitScript(() => {
+async function prepare(page, activeCourse = "1") {
+  await page.addInitScript((courseId) => {
     if (!localStorage.getItem("shinkanzenN2Language")) localStorage.setItem("shinkanzenN2Language", "fr");
     localStorage.setItem("n2-experience-mode-v1", "personalized");
-    localStorage.setItem("kimatsu-active-course", "1");
+    localStorage.setItem("kimatsu-active-course", courseId);
     if (!localStorage.getItem("n2-player-profile-v1")) {
       localStorage.setItem("n2-player-profile-v1", JSON.stringify({
         name: "Audit Playwright",
@@ -134,6 +134,121 @@ async function assertNoHorizontalOverflow(page, label) {
     `${label}: body horizontal overflow (${JSON.stringify(dimensions)})`
   ).toBeLessThanOrEqual(dimensions.viewport + 2);
 }
+
+
+
+test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resume at the next unanswered question", async ({ page }) => {
+  await prepare(page);
+  for (const category of ["vocab", "grammar", "kanji"]) {
+    if (category !== "vocab") {
+      await page.locator('#screen-dashboard-chuukyu2 [data-course="1"]').click();
+      await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+    }
+    await openTests(page);
+    await page.evaluate(() => {
+      window.KIMATSU_ACTIVE_COURSE = "2";
+      localStorage.setItem("kimatsu-active-course", "2");
+    });
+    await page.locator("#dashboard-theme-betsu").click();
+    await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
+    await expect(page.locator("#theme-page-eyebrow")).toContainText("中級2");
+    await page.locator('[data-theme-cat="' + category + '"]').click();
+    await expect(page.locator("#theme-chapter-panel")).toBeVisible();
+    await page.locator('[data-theme-ch="all"]').click();
+    await page.locator("#theme-selection-start").click();
+    await expect(page.locator("#theme-practice-panel")).toBeVisible();
+    await expect(page.locator("#theme-question-prompt")).not.toBeEmpty();
+
+    await page.locator('[data-question-list-add="theme-betsu"]').click();
+    await expect(page.locator("#question-list-modal")).toBeVisible();
+    await page.locator("#question-list-modal-save").click();
+    const favoriteCount = await page.evaluate(() => window.questionLists.store.getState().favorites.length);
+    expect(favoriteCount).toBeGreaterThan(0);
+
+    const correctChoice = await page.evaluate(category => {
+      const rows = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+      const session = rows.find(item => item.subjectId === "theme-betsu-" + category && item.courseId === "2");
+      const question = session && session.themeQuestionBank[0];
+      const answerIndex = Number(question && question.answer) || 0;
+      return { index: answerIndex, value: question && question.choices[answerIndex] };
+    }, category);
+    const textAnswer = page.locator("#theme-text-answer");
+    if (await textAnswer.isVisible()) {
+      await textAnswer.fill(correctChoice.value);
+      await page.locator("#theme-inline-check").click();
+    } else {
+      await page.locator(".theme-option").nth(correctChoice.index).click();
+    }
+    await expect(page.locator("#theme-feedback")).toBeVisible();
+
+    const saved = await page.evaluate(category => {
+      const rows = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+      const session = rows.find(item => item.subjectId === "theme-betsu-" + category && item.courseId === "2");
+      if (!session) throw new Error("中級2 theme session was not saved for " + category);
+      const next = session.themeQuestionBank[session.order[1]];
+      const third = session.themeQuestionBank[session.order[2]];
+      const nextAnswerIndex = Number(next && next.answer) || 0;
+      return {
+        sessionId: session.sessionId,
+        courseId: session.courseId,
+        themeCourseLevel: session.themeCourseLevel,
+        index: session.index,
+        answers: session.answers,
+        score: session.score,
+        expectedNextPrompt: next && next.prompt,
+        expectedNextAnswerIndex: nextAnswerIndex,
+        expectedNextAnswer: next && next.choices[nextAnswerIndex],
+        expectedThirdPrompt: third && third.prompt
+      };
+    }, category);
+    expect(saved.courseId).toBe("2");
+    expect(saved.themeCourseLevel).toBe("chuukyu2");
+    expect(saved.index).toBe(1);
+    expect(saved.answers["0"]).toBeDefined();
+    expect(saved.score).toBe(1);
+    expect(saved.expectedNextPrompt).toBeTruthy();
+    await page.evaluate(sessionId => {
+      const rows = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+      const session = rows.find(item => item.sessionId === sessionId);
+      session.index = 0;
+      localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify(rows));
+    }, saved.sessionId);
+
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/, { timeout: 20_000 });
+    const persistedFavorites = await page.evaluate(() => window.questionLists.store.getState().favorites.length);
+    expect(persistedFavorites).toBeGreaterThan(0);
+    await page.locator("#chuukyu2-dashboard-sessions-btn").click();
+    await expect(page.locator("#screen-sessions")).toHaveClass(/active/);
+    const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
+    await expect(card).toBeVisible();
+    await card.locator("summary").click();
+    await card.locator('[data-action="resume"]').click();
+    await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
+    await expect(page.locator(".subject-page-hero-copy .eyebrow")).toContainText("中級2");
+    await expect(page.locator("#theme-practice-panel")).toBeVisible();
+    await expect(page.locator("#theme-question-prompt")).toContainText(saved.expectedNextPrompt);
+    const resumedTextAnswer = page.locator("#theme-text-answer");
+    if (category === "kanji") {
+      await expect(resumedTextAnswer).toBeVisible();
+      await resumedTextAnswer.fill(saved.expectedNextAnswer);
+      await page.locator("#theme-inline-check").click();
+    } else {
+      await expect(page.locator(".theme-option").first()).toBeVisible();
+      await page.locator(".theme-option").nth(saved.expectedNextAnswerIndex).click();
+    }
+    await expect(page.locator("#theme-feedback")).toBeVisible();
+    const resumedScore = await page.evaluate(category => {
+      const rows = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
+      return rows.find(item => item.subjectId === "theme-betsu-" + category && item.courseId === "2").score;
+    }, category);
+    expect(resumedScore).toBe(2);
+    await page.locator("#theme-next").click();
+    await expect(page.locator("#theme-question-prompt")).toContainText(saved.expectedThirdPrompt);
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/, { timeout: 20_000 });
+  }
+});
 
 test("site boots without uncaught JavaScript errors or missing local assets", async ({ page }) => {
   const pageErrors = [];
@@ -1114,7 +1229,7 @@ test("collective outbox preserves answers offline and flushes them after reload 
     await window.collectiveSync.recordAnswer(
       { id: "audit-question-1", answer: 2, _sourceSubject: "grammar" },
       2,
-      { sessionId: "audit-session-1", subjectId: "grammar-n2" }
+      { sessionId: "audit-session-1", subjectId: "grammar-n2", courseId: "2" }
     );
     return {
       count: window.collectiveSync.pendingCount(),
@@ -1133,32 +1248,34 @@ test("collective outbox preserves answers offline and flushes them after reload 
 
   await page.evaluate(() => window.__setAuditOnline(true));
   await page.evaluate(() => window.collectiveSync.flush());
-  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.filter(call => call.name === "record_group_answer").length)).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.filter(call => call.name === "record_group_answer_scoped").length)).toBe(1);
   await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(0);
-  const sent = await page.evaluate(() => window.__collectiveRpcCalls.find(call => call.name === "record_group_answer"));
-  expect(sent.name).toBe("record_group_answer");
+  const sent = await page.evaluate(() => window.__collectiveRpcCalls.find(call => call.name === "record_group_answer_scoped"));
+  expect(sent.name).toBe("record_group_answer_scoped");
   expect(sent.args.p_session_id).toBe("audit-session-1");
   expect(sent.args.p_is_correct).toBe(true);
+  expect(sent.args.p_course_id).toBe("2");
 
   await page.evaluate(async () => {
     window.__setAuditOnline(false);
     await window.collectiveSync.recordSession(
-      { sessionId: "audit-session-1", subjectId: "grammar-n2" },
+      { sessionId: "audit-session-1", subjectId: "grammar-n2", courseId: "2" },
       { answered: 10, score: 8 }
     );
   });
   await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(1);
   await page.evaluate(() => { window.__setAuditOnline(true); window.__rpcFailNext = true; });
   await page.evaluate(() => window.collectiveSync.flush());
-  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.filter(call => call.name === "record_group_session").length)).toBe(1);
+  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.filter(call => call.name === "record_group_session_scoped").length)).toBe(1);
   await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(1);
   await page.evaluate(() => window.collectiveSync.flush());
-  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.filter(call => call.name === "record_group_session").length)).toBe(2);
+  await expect.poll(() => page.evaluate(() => window.__collectiveRpcCalls.filter(call => call.name === "record_group_session_scoped").length)).toBe(2);
   await expect.poll(() => page.evaluate(() => window.collectiveSync.pendingCount())).toBe(0);
-  const session = await page.evaluate(() => window.__collectiveRpcCalls.filter(call => call.name === "record_group_session")[1]);
-  expect(session.name).toBe("record_group_session");
+  const session = await page.evaluate(() => window.__collectiveRpcCalls.filter(call => call.name === "record_group_session_scoped")[1]);
+  expect(session.name).toBe("record_group_session_scoped");
   expect(session.args.p_total_questions).toBe(10);
   expect(session.args.p_correct_answers).toBe(8);
+  expect(session.args.p_course_id).toBe("2");
 });
 
 test("personal progress and mistake notebook aggregate saved answers exactly once", async ({ page }) => {
