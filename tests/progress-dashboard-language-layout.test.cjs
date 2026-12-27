@@ -28,5 +28,5 @@ test("mini-game title artwork overlaps the arcade panel by the requested 40 perc
 });
 
 test("question reporting glyph is centered in the full button cell", () => {
-  assert.match(css, /\\.question-report-btn::before\\{display:grid;width:100%;height:100%;place-items:center/);
+  assert.match(css, /\.question-report-btn::before\{display:grid;width:100%;height:100%;place-items:center/);
 });
