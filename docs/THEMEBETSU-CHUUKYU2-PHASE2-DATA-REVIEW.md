@@ -36,7 +36,7 @@ Les langues de traduction correspondent maintenant aux langues supportées par l
 Le japonais reste la langue source. Le français est la langue de contrôle.
 
 - 文法 : japonais et français prêts ; dix autres langues explicitement en attente.
-- 語彙 : explications françaises disponibles et marquées prêtes ; dix autres langues en attente.
+- 語彙 : 192/236 explications françaises sont déjà marquées prêtes ; les 44 questions du 第8課 restent en attente de relecture. Dix autres langues restent en attente pour toute la banque.
 - 漢字 : interface et exercices maintenus en japonais uniquement ; aucune traduction artificielle n’est déclarée nécessaire.
 - Les anciennes clés non supportées `de` et `pt` ont été retirées des métadonnées de cette banque.
 
