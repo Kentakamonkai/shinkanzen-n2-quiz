@@ -68,7 +68,7 @@ test("favorites interface is hidden while its dormant module remains available",
   assert.ok(worker.includes('"./question-lists.js"'));
   assert.equal(html.includes('favorites.css'), false);
   assert.equal(worker.includes('"./favorites.css'), false);
-  assert.equal(html.includes('"./assets/favorites-button-transparent.png"'), false);
+  assert.equal(html.includes("favorites-button-transparent.png"), false);
 });
 test("dashboard Mini-games section displays the supplied transparent header artwork", () => {
   const root = path.join(__dirname, "..");
