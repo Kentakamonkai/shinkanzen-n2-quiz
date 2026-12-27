@@ -4696,12 +4696,12 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
 /* Settings shortcut: keep only the supplied logo, without the white button tile. */
 #settings-open,
 #settings-open:hover{background:transparent;border:0;box-shadow:none}
-.settings-icon-btn .settings-button-art{display:block;width:54px;height:54px;object-fit:contain;flex:0 0 auto}
+.settings-icon-btn .settings-button-art{display:block;width:54px;height:54px;object-fit:contain;flex:0 0 auto;pointer-events:none}
 
 /* Keep the enlarged settings artwork optically centered with its neighboring topbar controls. */
 .topbar-actions{align-items:center!important}
 .topbar-actions .settings-icon-btn{display:flex!important;align-items:center!important;justify-content:center!important;align-self:center!important;height:44px!important;min-height:44px!important;line-height:0!important;padding:0!important}
-.topbar-actions .settings-icon-btn .settings-button-art{display:block;width:54px;height:54px;max-width:none;max-height:none;flex:0 0 54px;margin:0;vertical-align:middle}
+.topbar-actions .settings-icon-btn .settings-button-art{display:block;width:54px;height:54px;max-width:none;max-height:none;flex:0 0 54px;margin:0;vertical-align:middle;pointer-events:none}
 @media(max-width:700px){
  .topbar-actions .settings-icon-btn{height:40px!important;min-height:40px!important}
 }
