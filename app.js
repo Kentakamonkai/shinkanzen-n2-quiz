@@ -550,7 +550,7 @@ window.themeBetsuBridge={
    const subjectLabel="テーマ別";
    const requestedLevel=String(payload.courseLevel||"");
    const courseId=requestedLevel==="chuukyu2"?"2":requestedLevel==="chuukyu1"?"1":activeCourseId();
-   const session={sessionId:String(payload.sessionId),courseId,themeCourseLevel:courseId==="2"?"chuukyu2":"chuukyu1",createdAt:payload.createdAt||new Date().toISOString(),updatedAt:payload.updatedAt||new Date().toISOString(),subjectId,subjectLabel,themeCategory:category,themeChapter:payload.chapter==null?1:Number(payload.chapter),themeQuestionBank:payload.questions,order:payload.questions.map((_,i)=>i),answers:payload.answers||{},index:Math.max(0,Object.keys(payload.answers||{}).length-1),mode:"classic",modeLabel:"テーマ別",experienceMode:"classic",completed:!!payload.completed,paused:false,fifties:0,usedFifty:{}};
+   const session={sessionId:String(payload.sessionId),courseId,themeCourseLevel:courseId==="2"?"chuukyu2":"chuukyu1",createdAt:payload.createdAt||new Date().toISOString(),updatedAt:payload.updatedAt||new Date().toISOString(),subjectId,subjectLabel,themeCategory:category,themeChapter:payload.chapter==null?1:Number(payload.chapter),themeChapters:Array.isArray(payload.chapters)?payload.chapters.slice():[],themeQuestionBank:payload.questions,order:payload.questions.map((_,i)=>i),answers:payload.answers||{},score:Number(payload.score)||0,answered:Number(payload.answered)||Object.keys(payload.answers||{}).length,index:payload.completed?Math.max(0,Math.min(payload.questions.length-1,Object.keys(payload.answers||{}).length-1)):Math.min(payload.questions.length-1,Object.keys(payload.answers||{}).length),mode:"classic",modeLabel:"テーマ別",experienceMode:"classic",completed:!!payload.completed,paused:false,fifties:0,usedFifty:{}};
    const sessions=loadSessions(),index=sessions.findIndex(item=>item.sessionId===session.sessionId);
    if(index>=0)sessions[index]=session;else sessions.unshift(session);
    sessions.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
@@ -561,11 +561,11 @@ window.themeBetsuBridge={
     Promise.resolve().then(async ()=>{
      for(const [position,selected] of Object.entries(session.answers)){
       const syncKey=session.sessionId+":"+position;if(this.syncedAnswers.has(syncKey))continue;
-      const q=session.themeQuestionBank[Number(position)];if(q){this.syncedAnswers.add(syncKey);const saved=await sync.recordAnswer(q,selected,{sessionId:session.sessionId,subjectId:session.subjectId});if(!saved)this.syncedAnswers.delete(syncKey);}
+      const q=session.themeQuestionBank[Number(position)];if(q){this.syncedAnswers.add(syncKey);const saved=await sync.recordAnswer(q,selected,{sessionId:session.sessionId,subjectId:session.subjectId,courseId:session.courseId});if(!saved)this.syncedAnswers.delete(syncKey);}
      }
      if(session.completed&&!this.syncedSessions.has(session.sessionId)){
       const result=sessionSnapshot(session);this.syncedSessions.add(session.sessionId);
-      const saved=await sync.recordSession({sessionId:session.sessionId,subjectId:session.subjectId},{answered:result.answered,score:result.score});if(!saved)this.syncedSessions.delete(session.sessionId);
+      const saved=await sync.recordSession({sessionId:session.sessionId,subjectId:session.subjectId,courseId:session.courseId},{answered:result.answered,score:result.score});if(!saved)this.syncedSessions.delete(session.sessionId);
      }
     }).catch(error=>console.warn("[Theme Betsu sync]",error));
    }
@@ -2499,6 +2499,7 @@ function viewSessionResults(id){
 function resumeSession(id){
   const session=loadSessions().find(item=>item.sessionId===id);
   if(!session)return;
+  if(!session.completed&&String(session.subjectId||"").startsWith("theme-betsu-")&&window.ThemeBetsu?.resume?.(session))return;
   const selectedLanguage=state.lang||$("language-select").value||"fr";
   const restoredBank=sessionQuizBank(session);
   if(session.subjectId==="random-all"&&!restoredBank.questions.length){alert(t("questionBankError"));return;}
