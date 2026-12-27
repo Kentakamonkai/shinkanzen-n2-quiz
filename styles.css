@@ -3301,7 +3301,7 @@ body[data-theme="night"] .save-actions button:first-child{background:#263954;col
 body[data-theme="night"] .save-actions .delete-save{color:#ffaaaa}
 
 
-/* NIGHT THEME — extend the question-lists visual language to data-heavy screens.
+/* NIGHT THEME — consistent dark surfaces across data-heavy screens.
    Deep navy surfaces, restrained blue borders, readable muted text, and warm accents. */
 body[data-theme="night"] :is(#screen-progress,#screen-sessions,#screen-mistakes,#screen-result,#screen-feedback) {
   color: #edf2ff;
@@ -4503,85 +4503,6 @@ body[data-theme="night"] .mistake-notebook-history-empty{background:#111a2a;colo
   :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon{width:25px;height:25px;flex-basis:25px}
 }
 
-/* Secondary navigation is grouped after the arcade games, not inside the player card. */
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:9px;
-  margin:18px 0 12px;
-  padding:10px;
-  border:1px solid rgba(171,184,199,.42);
-  border-radius:15px;
-  background:linear-gradient(135deg,#e8ebef,#d8dde3 52%,#f0f1f2);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 7px 18px rgba(22,38,58,.07);
-}
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  min-width:0;
-  min-height:46px;
-  padding:8px 10px;
-  border:1px solid rgba(67,88,113,.22);
-  border-radius:10px;
-  background:linear-gradient(145deg,#fff,#e9edf2);
-  color:#233a56;
-  font:700 11px/1.25 var(--body-font,Arial,sans-serif);
-  cursor:pointer;
-  box-shadow:inset 0 1px 0 #fff,0 3px 7px rgba(29,47,69,.08);
-  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
-}
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link:hover{
-  transform:translateY(-2px);
-  border-color:#9eacbc;
-  box-shadow:0 6px 13px rgba(29,47,69,.13),inset 0 1px 0 #fff;
-}
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link-icon{
-  display:grid;
-  place-items:center;
-  flex:0 0 28px;
-  width:28px;
-  height:28px;
-  border:1px solid #b6c5d7;
-  border-radius:8px;
-  background:linear-gradient(145deg,#507ca9,#25496e);
-  color:#f3f8ff;
-  box-shadow:inset 0 1px 0 #ffffff66,0 2px 5px #172b4633;
-}
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link-icon svg{
-  width:18px;
-  height:18px;
-  stroke:currentColor;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link-label{min-width:0;text-align:left}
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link>b{color:#71839a;font-size:12px}
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link:nth-child(2) .dashboard-quick-link-icon{background:linear-gradient(145deg,#9277c4,#55417e);border-color:#c7b5ea}
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link:nth-child(3) .dashboard-quick-link-icon{background:linear-gradient(145deg,#bd9250,#785629);border-color:#e0c28b}
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link:focus-visible{outline:3px solid #3979df;outline-offset:3px}
-@media(max-width:560px){
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links{gap:6px;padding:7px;margin-top:14px}
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link{flex-direction:column;gap:5px;min-height:67px;padding:7px 4px;font-size:9px;text-align:center}
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link-label{text-align:center;overflow-wrap:anywhere}
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link>b{display:none}
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link-icon{flex-basis:27px;width:27px;height:27px}
-}
-body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links{
-  background:linear-gradient(135deg,#1d2b40,#172338 55%,#263247);
-  border-color:#40536c;
-  box-shadow:inset 0 1px 0 #ffffff12,0 7px 18px #0004;
-}
-body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link{
-  background:linear-gradient(145deg,#293a54,#1b2b42);
-  border-color:#405875;
-  color:#edf4ff;
-}
-body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link>b{color:#a8bbd7}
-
-
 /* Regression fix: keep the honorary-title ornament clear of its text and
    give the three icon shortcuts a real, visible grid area at every width. */
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-honorary-title{
@@ -4721,7 +4642,7 @@ body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .das
 .important-icon--sessions{background-position-x:75%}
 .important-icon--stats{background-position-x:100%}
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-shortcut-icon .important-icon{width:27px;height:27px}
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-link-icon .important-icon{width:20px;height:20px}
+:is(#screen-dashboard{width:20px;height:20px}
 .mobile-nav-icon.important-icon{width:25px;height:25px;filter:grayscale(1) brightness(.24) contrast(1.2)}
 .mobile-nav button{position:relative}
 .mobile-nav-icon--legacy{opacity:0!important}
@@ -4749,31 +4670,6 @@ body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .das
 .main-revision-courses .main-revision-art{width:76%;max-width:760px}
 .main-revision-tests .main-revision-art{width:100%;max-width:1040px}
 @media(max-width:580px){.main-revisions-actions{gap:4px}.main-revision-courses .main-revision-art{width:82%}.main-revision-tests .main-revision-art{width:100%}}
-
-
-/* Step 2: use the supplied transparent Favorites artwork without the legacy icon tile. */
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link:first-child .dashboard-quick-link-icon{
-  flex:0 0 38px;
-  width:38px;
-  height:38px;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  box-shadow:none;
-}
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link:first-child .dashboard-quick-link-icon img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
-@media(max-width:560px){
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link:first-child .dashboard-quick-link-icon{
-    flex-basis:34px;
-    width:34px;
-    height:34px;
-  }
-}
 
 
 /* Agenda shortcut layout is defined once in dashboard-button-materials.css. */
@@ -4844,7 +4740,7 @@ body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .das
 }
 
 /* A unified, more intentional two-destination panel for saved questions and agenda. */
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links{
+:is(#screen-dashboard{
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   gap:12px;
   margin:22px 0 18px;
@@ -4854,7 +4750,7 @@ body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .das
   background:linear-gradient(135deg,#101f36,#172b49 55%,#0d1b30);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 26px rgba(5,15,30,.17);
 }
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link{
+:is(#screen-dashboard{
   min-height:58px;
   justify-content:flex-start;
   gap:11px;
@@ -4866,13 +4762,13 @@ body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .das
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 12px rgba(0,0,0,.16);
   font-size:12px;
 }
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link:hover{
+:is(#screen-dashboard{
   transform:translateY(-2px);
   border-color:rgba(145,194,255,.78);
   background:linear-gradient(145deg,rgba(58,104,164,.76),rgba(24,49,82,.98));
   box-shadow:0 8px 17px rgba(0,0,0,.22),0 0 15px rgba(70,145,255,.12);
 }
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link-icon{
+:is(#screen-dashboard{
   flex:0 0 36px;
   width:36px;
   height:36px;
@@ -4880,22 +4776,22 @@ body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .das
   border-radius:11px;
   background:linear-gradient(145deg,rgba(105,157,222,.22),rgba(35,68,111,.36));
 }
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link-icon img{
+:is(#screen-dashboard{
   width:29px;
   height:29px;
   object-fit:contain;
 }
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link-label{
+:is(#screen-dashboard{
   min-width:0;
   text-align:left;
 }
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link>b{
+:is(#screen-dashboard{
   margin-left:auto;
   color:#9fc9ff;
   font-size:16px;
 }
 /* Agenda uses the same card treatment, while retaining its original icon asset. */
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link{
+:is(#screen-dashboard{
   display:flex;
   place-items:initial;
   flex:initial;
@@ -4909,13 +4805,13 @@ body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .das
   background:linear-gradient(145deg,rgba(49,82,128,.56),rgba(20,39,67,.92));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 12px rgba(0,0,0,.16);
 }
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link:hover{
+:is(#screen-dashboard{
   transform:translateY(-2px);
   border-color:rgba(145,194,255,.78);
   background:linear-gradient(145deg,rgba(58,104,164,.76),rgba(24,49,82,.98));
   box-shadow:0 8px 17px rgba(0,0,0,.22),0 0 15px rgba(70,145,255,.12);
 }
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link .dashboard-quick-link-icon{
+:is(#screen-dashboard{
   display:grid;
   place-items:center;
   flex:0 0 36px;
@@ -4926,7 +4822,7 @@ body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .das
   background:linear-gradient(145deg,rgba(105,157,222,.22),rgba(35,68,111,.36));
   box-shadow:none;
 }
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link .important-icon--agenda{
+:is(#screen-dashboard{
   width:28px;
   height:28px;
 }
@@ -4942,22 +4838,22 @@ body[data-theme="night"] :is(#screen-dashboard, #screen-dashboard-chuukyu2) .das
 .app-page .sticky-actions{margin-top:30px;padding-top:4px}
 .agenda-screen .agenda-back-btn{margin:20px 0 30px}
 @media(max-width:560px){
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links{gap:8px;padding:9px;margin:18px 0 16px}
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link,
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link{
+  :is(#screen-dashboard{gap:8px;padding:9px;margin:18px 0 16px}
+  :is(#screen-dashboard,
+  :is(#screen-dashboard{
     min-height:54px;padding:8px 9px;gap:8px;font-size:10px;
   }
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link-icon,
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link .dashboard-quick-link-icon{
+  :is(#screen-dashboard,
+  :is(#screen-dashboard{
     flex-basis:31px;width:31px;height:31px;border-radius:9px;
   }
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link-icon img{width:25px;height:25px}
+  :is(#screen-dashboard{width:25px;height:25px}
   .app-page > .secondary-btn{margin:16px 0 24px}
 }
 @media(prefers-reduced-motion:reduce){
   :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn,
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-quick-link,
-  :is(#screen-dashboard, #screen-dashboard-chuukyu2) .dashboard-quick-links .dashboard-agenda-icon-link{transition:none}
+  :is(#screen-dashboard,
+  :is(#screen-dashboard{transition:none}
 }
 
 
