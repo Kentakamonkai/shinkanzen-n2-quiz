@@ -49,15 +49,6 @@ test("service worker precaches every local JavaScript dependency referenced by t
 });
 
 
-test("dashboard question-list shortcut uses the supplied transparent favorites artwork", () => {
-  const root = path.join(__dirname, "..");
-  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const artwork = "assets/favorites-button-transparent.png";
-  assert.match(html, /id="dashboard-question-lists-btn"[\s\S]*?dashboard-quick-link-icon[\s\S]*?<img[^>]+src="assets\/favorites-button-transparent\.png"/);
-  assert.ok(fs.existsSync(path.join(root, artwork)), "the supplied favorites artwork must exist");
-});
-
-
 test("dashboard Admin shortcut uses the supplied transparent artwork", () => {
   const root = path.join(__dirname, "..");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -69,19 +60,16 @@ test("dashboard Admin shortcut uses the supplied transparent artwork", () => {
 });
 
 
-test("dashboard Agenda shortcut is removed while Questions remains available", () => {
+test("dashboard favorites shortcut is removed from the app shell", () => {
   const root = path.join(__dirname, "..");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  assert.equal(html.includes('id="dashboard-countdown-btn"'), false, "the Agenda dashboard button must be absent");
-  const questionsStart = html.indexOf('<button id="dashboard-question-lists-btn"');
-  assert.notEqual(questionsStart, -1, "the Questions shortcut must remain available");
-  const questionsEnd = html.indexOf("</button>", questionsStart);
-  assert.notEqual(questionsEnd, -1, "the Questions shortcut must have a closing button tag");
-  const questions = html.slice(questionsStart, questionsEnd + "</button>".length);
-  assert.match(questions, /aria-label="Questions"/);
-  assert.match(questions, /title="Questions"/);
-  assert.ok(questions.includes("favorites-button-transparent.png"));
-  assert.equal(questions.replace(/<[^>]*>/g, "").trim(), "", "Questions must remain icon-only");
+  const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
+  assert.equal(html.includes('id="dashboard-question-lists-btn"'), false);
+  assert.equal(html.includes('question-lists.js'), false);
+  assert.equal(html.includes('favorites.css'), false);
+  assert.equal(worker.includes('"./question-lists.js"'), false);
+  assert.equal(worker.includes('"./favorites.css'), false);
+  assert.equal(worker.includes('"./assets/favorites-button-transparent.png"'), false);
 });
 test("dashboard Mini-games section displays the supplied transparent header artwork", () => {
   const root = path.join(__dirname, "..");
