@@ -1211,6 +1211,7 @@ function setAppLanguage(code){
   savesUseJapanese=false;
   translateUi();
   window.collectiveDashboard?.translate?.();
+  window.questionLists?.render?.();
   window.randomAllQuiz?.translate?.();
   if(activeMiniGameDialogMode)openMiniGameDialog(activeMiniGameDialogMode);
   updateMobileNavLabels();
@@ -1565,6 +1566,22 @@ function renderQuestion(){
   if(bossPlayerHud)bossPlayerHud.classList.toggle("hidden",!isBossMode);
   if(isBossMode)updateBossHud();
   const question=canonicalMainQuestionForDisplay(current()),answered=Object.prototype.hasOwnProperty.call(state.answers,state.index);
+  if(window.questionLists){
+    const source=question._sourceSubject||state.subjectId||"grammar-n2";
+    const choices=Array.isArray(question.choices)?question.choices:[];
+    const answerIndex=Number(question.answer);
+    window.questionLists.setCurrent("main",{
+      ...question,
+      key:source+":"+(question.id||question.grammar||question.translationIndex||question.prompt||state.index),
+      subject:source,
+      prompt:question.prompt||"",
+      choices,
+      correctAnswer:Number.isInteger(answerIndex)?(choices[answerIndex]??""):(question.answer||""),
+      translation:localizedTranslation(question,question.translationIndex)||"",
+      explanation:question.explanation||question.rule||question.why||""
+    });
+    window.questionLists.updateActionButtons(state.lang);
+  }
   const repeatNote=$("question-repeat-note");
   const repeatHistory=getQuestionReviewHistory(question,state.subjectId),isWrongRepeat=!!repeatHistory&&repeatHistory.lastCorrect===false&&!answered;
   if(repeatNote)repeatNote.classList.toggle("hidden",!isWrongRepeat);
