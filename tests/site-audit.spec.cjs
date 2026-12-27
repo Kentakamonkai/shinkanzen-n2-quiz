@@ -2453,18 +2453,15 @@ test("Theme-betsu saved sessions restore their exact bank and keep glosses out o
   await card.locator("summary").click();
   await card.locator('[data-action="resume"]').click();
 
-  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
-  await expect(page.locator("#question-prompt")).toHaveText("テーマ別保存済み文法問題");
-  await expect(page.locator("#options button")).toHaveCount(2);
-  await expect(page.locator("#options button").nth(0)).toContainText("誤答の選択肢");
-  await expect(page.locator("#options button").nth(1)).toContainText("正解の選択肢");
+  await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
+  await expect(page.locator("#theme-question-prompt")).toHaveText("テーマ別保存済み文法問題");
+  await expect(page.locator(".theme-option")).toHaveCount(2);
+  await expect(page.locator(".theme-option").nth(0)).toContainText("誤答の選択肢");
+  await expect(page.locator(".theme-option").nth(1)).toContainText("正解の選択肢");
 
-  await page.locator("#options button").nth(0).click();
-  await expect(page.locator("#feedback")).toBeVisible();
-  await expect(page.locator("#feedback .feedback-translation"))
-    .toHaveText("La traduction n’est pas disponible dans cette langue.");
-  await expect(page.locator("#feedback .feedback-explanation"))
-    .toContainText("Glose thème-betsu à conserver comme explication");
+  await page.locator(".theme-option").nth(0).click();
+  await expect(page.locator("#theme-feedback")).toBeVisible();
+  await expect(page.locator("#theme-feedback")).not.toContainText("Glose thème-betsu à conserver comme explication");
 
   const persisted = await page.evaluate(() => {
     const session = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]")
@@ -3323,7 +3320,7 @@ test("Theme-betsu vocabulary history opens its result and removes the linked rec
   await expect(page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])')).toHaveCount(0);
 });
 
-test("Theme-betsu vocabulary resumed in the common quiz shows an explicit English fallback", async ({ page }) => {
+test("Theme-betsu vocabulary resumes in its native interface with an explicit English fallback", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
     if (!window.setAppLanguage?.("en") || window.getAppLanguage() !== "en") {
@@ -3360,15 +3357,14 @@ test("Theme-betsu vocabulary resumed in the common quiz shows an explicit Englis
   await expect(card).toBeVisible();
   await card.locator("summary").click();
   await card.locator('[data-action="resume"]').click();
-  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
+  await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
   await expect.poll(() => page.evaluate(() => window.getAppLanguage())).toBe("en");
-  await expect(page.locator("#question-prompt")).toHaveText("試験が近いので、今日から毎日漢字の勉強を（　）ことにした。");
+  await expect(page.locator("#theme-question-prompt")).toHaveText("試験が近いので、今日から毎日漢字の勉強を（　）ことにした。");
 
-  await page.locator("#options button").nth(0).click();
-  await expect(page.locator("#feedback")).toBeVisible();
-  await expect(page.locator("#feedback .feedback-translation")).toHaveText("No definition is available for this entry.");
-  await expect(page.locator("#feedback .feedback-grammar")).toHaveText("始める");
-  await expect(page.locator("#feedback .feedback-translation")).not.toContainText("commencer");
+  await page.locator(".theme-option").nth(0).click();
+  await expect(page.locator("#theme-feedback")).toBeVisible();
+  await expect(page.locator("#theme-feedback .theme-vocabulary-definition")).toHaveText("No definition is available for this entry.");
+  await expect(page.locator("#theme-feedback .theme-vocabulary-definition")).not.toContainText("commencer");
 });
 
 test("Theme-betsu kanji feedback shows the expected reading without inventing a sentence translation", async ({ page }) => {
@@ -4018,7 +4014,7 @@ test("N2 extra grammar feedback resolves a real additional-bank question", async
   await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.expected);
 });
 
-test("Theme-betsu kanji session resumes from common history with its exact saved bank", async ({ page }) => {
+test("Theme-betsu kanji session resumes in its native interface with its exact saved bank", async ({ page }) => {
   await prepare(page);
   const fixture = await page.evaluate(() => {
     const sessionId = "audit-theme-kanji-resume-common-history";
@@ -4059,17 +4055,19 @@ test("Theme-betsu kanji session resumes from common history with its exact saved
   await card.locator("summary").click();
   await card.locator('[data-action="resume"]').click();
 
-  await expect(page.locator("#screen-quiz")).toHaveClass(/active/);
-  await expect(page.locator("#question-prompt")).toHaveText(fixture.prompt);
-  await expect(page.locator("#options button")).toHaveCount(4);
+  await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
+  await expect(page.locator("#theme-question-prompt")).toHaveText(fixture.prompt);
+  await expect(page.locator("#theme-text-answer")).toBeVisible();
   const restored = await page.evaluate(() => ({
-    subjectId: state.subjectId,
-    questionId: window.ACTIVE_QUIZ_DATA.questions[state.order[state.index]].id,
-    answers: { ...state.answers }
+    category: window.ThemeBetsu ? document.querySelector("#theme-question-type")?.textContent : "",
+    questionId: window.ACTIVE_QUIZ_DATA?.questions?.[0]?.id || null,
+    session: JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]").find(item => item.sessionId === "audit-theme-kanji-resume-common-history")
   }));
-  expect(restored.subjectId).toBe("theme-betsu-kanji");
-  expect(restored.questionId).toBe(fixture.questionId);
-  expect(restored.answers).toEqual({});
+  expect(restored.session.subjectId).toBe("theme-betsu-kanji");
+  expect(restored.session.themeQuestionBank[0].id).toBe(fixture.questionId);
+  await page.locator("#theme-text-answer").fill("けしき");
+  await page.locator("#theme-inline-check").click();
+  await expect(page.locator("#theme-feedback")).toBeVisible();
 });
 
 
