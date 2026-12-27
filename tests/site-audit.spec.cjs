@@ -197,6 +197,8 @@ test("中級2 テーマ別 vocabulary, grammar and kanji save favorites and resu
 
     await page.reload({ waitUntil: "domcontentloaded" });
     await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/, { timeout: 20_000 });
+    const persistedFavorites = await page.evaluate(() => window.questionLists.store.getState().favorites.length);
+    expect(persistedFavorites).toBeGreaterThan(0);
     await page.locator("#chuukyu2-dashboard-sessions-btn").click();
     await expect(page.locator("#screen-sessions")).toHaveClass(/active/);
     const card = page.locator('.saved-session:has([data-id="' + saved.sessionId + '"])');
