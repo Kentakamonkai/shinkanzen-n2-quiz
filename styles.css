@@ -2623,8 +2623,6 @@ body[data-theme="night"] .settings-update-btn,body[data-theme="night"] .settings
 .lab-experiment>header small{font-size:9px;font-weight:900;letter-spacing:.15em;color:#327fca}
 .lab-experiment>header h3{margin:3px 0;font-size:15px;color:#172f4c}
 .lab-experiment>header p{margin:0;font-size:10px;line-height:1.4;color:#718198}
-.lab-favorite{flex:0 0 auto;border:1px solid #d5dfeb;border-radius:20px;background:#f7f9fc;padding:7px 9px;color:#53667d;font-size:10px;font-weight:800}
-.lab-favorite.is-saved{border-color:#c8a24d;background:#fff8e5;color:#87651c}
 .lab-preview{--lab-blue:#39a4ff;--lab-gold:#d7b45f;--lab-white:#f2f7ff;padding:13px;border-radius:12px;background:radial-gradient(ellipse at 80% 0%,#163d68 0,transparent 45%),#071629;color:var(--lab-white);overflow:hidden}
 .lab-player-card{position:relative;min-width:0;padding:13px;border:1px solid #25466b;border-radius:10px;background:linear-gradient(140deg,#0d2745,#09182b 72%);box-shadow:inset 0 1px #ffffff0c}
 .lab-card-main{display:flex;align-items:center;gap:11px;min-width:0}
