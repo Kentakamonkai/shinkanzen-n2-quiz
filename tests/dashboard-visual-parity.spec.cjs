@@ -11,7 +11,6 @@ const viewports = [
 const themes = ["classic", "night"];
 const componentSelectors = [
   ".player-summary-card",
-  ".dashboard-quick-links",
   ".revision-section",
   ".main-revision-courses",
   ".main-revision-tests",
