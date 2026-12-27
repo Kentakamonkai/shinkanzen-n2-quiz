@@ -136,8 +136,9 @@
 
   async function sendTask(task) {
     await ensureIdentity();
-    const method = task.type === "answer" ? "record_group_answer" : "record_group_session";
-    const response = await getClient().rpc(method, task.args);
+    const method = task.type === "answer" ? "record_group_answer_scoped" : "record_group_session_scoped";
+    const args = Object.assign({ p_course_id: "1" }, task.args || {});
+    const response = await getClient().rpc(method, args);
     if (response.error) throw response.error;
   }
 
@@ -191,9 +192,10 @@
         p_question_key: questionKey(question, quizState.subjectId),
         p_subject_id: subjectId,
         p_is_correct: selectedIndex >= 0 && selectedIndex === Number(question.answer),
-      p_canonical_question_id: canonicalQuestionId(question)
+      p_canonical_question_id: canonicalQuestionId(question),
+        p_course_id: String(quizState.courseId) === "2" ? "2" : "1"
       };
-      const id = "answer:" + args.p_session_id + ":" + args.p_question_key;
+      const id = "answer:" + args.p_course_id + ":" + args.p_session_id + ":" + args.p_question_key;
       return enqueue("answer", id, args);
     } catch (error) {
       console.warn("[Collective sync] Answer could not be queued.", error);
@@ -210,9 +212,10 @@
         p_session_id: String(quizState.sessionId),
         p_subject_id: String(quizState.subjectId),
         p_total_questions: total,
-        p_correct_answers: correct
+        p_correct_answers: correct,
+        p_course_id: String(quizState.courseId) === "2" ? "2" : "1"
       };
-      return enqueue("session", "session:" + args.p_session_id + ":" + args.p_subject_id, args);
+      return enqueue("session", "session:" + args.p_course_id + ":" + args.p_session_id + ":" + args.p_subject_id, args);
     } catch (error) {
       console.warn("[Collective sync] Session could not be queued.", error);
       return false;
@@ -315,33 +318,45 @@
     if (response.error) throw response.error;
     return Array.isArray(response.data) ? response.data : [];
   }
-  async function getOverview() {
+  function normalizedCourseId(courseId) {
+    return String(courseId) === "2" ? "2" : "1";
+  }
+  async function getOverview(courseId) {
     await ensureIdentity();
-    const response = await getClient().rpc("get_group_overview");
+    const response = await getClient().rpc("get_group_overview_scoped", { p_course_id: normalizedCourseId(courseId) });
     if (response.error) throw response.error;
     return response.data;
   }
-  async function getWeakPoints(limit) {
+  async function getWeakPoints(limit, courseId) {
     await ensureIdentity();
-    const response = await getClient().rpc("get_group_weak_points", { p_limit: Math.max(1, Math.min(50, Number(limit) || 10)) });
+    const response = await getClient().rpc("get_group_weak_points_scoped", {
+      p_course_id: normalizedCourseId(courseId),
+      p_limit: Math.max(1, Math.min(50, Number(limit) || 10))
+    });
     if (response.error) throw response.error;
     return Array.isArray(response.data) ? response.data : [];
   }
-  async function getSubjectStats() {
+  async function getSubjectStats(courseId) {
     await ensureIdentity();
-    const response = await getClient().rpc("get_group_subject_stats");
+    const response = await getClient().rpc("get_group_subject_stats_scoped", { p_course_id: normalizedCourseId(courseId) });
     if (response.error) throw response.error;
     return Array.isArray(response.data) ? response.data : [];
   }
-  async function getDailyStats(days) {
+  async function getDailyStats(days, courseId) {
     await ensureIdentity();
-    const response = await getClient().rpc("get_group_daily_stats", { p_days: Math.max(1, Math.min(90, Number(days) || 30)) });
+    const response = await getClient().rpc("get_group_daily_stats_scoped", {
+      p_course_id: normalizedCourseId(courseId),
+      p_days: Math.max(1, Math.min(90, Number(days) || 30))
+    });
     if (response.error) throw response.error;
     return Array.isArray(response.data) ? response.data : [];
   }
-  async function getRecentActivity(limit) {
+  async function getRecentActivity(limit, courseId) {
     await ensureIdentity();
-    const response = await getClient().rpc("get_group_recent_activity", { p_limit: Math.max(1, Math.min(100, Number(limit) || 25)) });
+    const response = await getClient().rpc("get_group_recent_activity_scoped", {
+      p_course_id: normalizedCourseId(courseId),
+      p_limit: Math.max(1, Math.min(100, Number(limit) || 25))
+    });
     if (response.error) throw response.error;
     return Array.isArray(response.data) ? response.data : [];
   }
