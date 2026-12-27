@@ -561,11 +561,11 @@ window.themeBetsuBridge={
     Promise.resolve().then(async ()=>{
      for(const [position,selected] of Object.entries(session.answers)){
       const syncKey=session.sessionId+":"+position;if(this.syncedAnswers.has(syncKey))continue;
-      const q=session.themeQuestionBank[Number(position)];if(q){this.syncedAnswers.add(syncKey);const saved=await sync.recordAnswer(q,selected,{sessionId:session.sessionId,subjectId:session.subjectId});if(!saved)this.syncedAnswers.delete(syncKey);}
+      const q=session.themeQuestionBank[Number(position)];if(q){this.syncedAnswers.add(syncKey);const saved=await sync.recordAnswer(q,selected,{sessionId:session.sessionId,subjectId:session.subjectId,courseId:session.courseId});if(!saved)this.syncedAnswers.delete(syncKey);}
      }
      if(session.completed&&!this.syncedSessions.has(session.sessionId)){
       const result=sessionSnapshot(session);this.syncedSessions.add(session.sessionId);
-      const saved=await sync.recordSession({sessionId:session.sessionId,subjectId:session.subjectId},{answered:result.answered,score:result.score});if(!saved)this.syncedSessions.delete(session.sessionId);
+      const saved=await sync.recordSession({sessionId:session.sessionId,subjectId:session.subjectId,courseId:session.courseId},{answered:result.answered,score:result.score});if(!saved)this.syncedSessions.delete(session.sessionId);
      }
     }).catch(error=>console.warn("[Theme Betsu sync]",error));
    }
