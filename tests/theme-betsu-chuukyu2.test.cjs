@@ -56,7 +56,7 @@ test("中級2 translation metadata matches supported site locales without false-
  const expected=["ja",...targetLocales].sort();
  assert.equal(d.integration_constraints.expected_translation_languages,11);
  assert.deepEqual(Object.keys(d.integration_constraints.translations_by_locale).sort(),expected);
- assert.deepEqual(d.integration_constraints.target_translation_locales,targetLocales);
+ assert.deepEqual(Array.from(d.integration_constraints.target_translation_locales),targetLocales);
  for(const q of [...d.questions,...d.vocabulary_questions]){
   assert.deepEqual(Object.keys(q.translations_by_locale).sort(),expected);
   assert.equal(q.translations_by_locale.ja,"ready");
