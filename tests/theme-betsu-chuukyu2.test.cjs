@@ -33,3 +33,40 @@ test("theme-betsu runtime exposes separate level selection and 中級2 bank mapp
  assert.match(source,/function makeChuukyu2Questions\(/);
  assert.match(source,/courseLevel==="chuukyu2"/);
 });
+test("中級2 kanji-writing prompts use natural complete sentences and exact inflected answer keys",()=>{
+ const context={window:{}};
+ vm.runInNewContext(fs.readFileSync(path.join(root,"theme-betsu-chuukyu2-data.js"),"utf8"),context);
+ const d=context.window.THEME_BETSU_CHUUKYU2_DATA;
+ const rows=d.kanji_questions.flatMap(group=>group.questions).filter(q=>q.type==="kanji_writing");
+ assert.equal(rows.length,60);
+ for(const q of rows){
+  assert.ok(q.sentence.includes(q.expected_answer),q.id+" must contain its exact answer form");
+  assert.equal(q.sentence_masked,q.sentence,q.id+" must keep the reviewed source sentence");
+  const prompt=q.sentence.replace(q.expected_answer,"（"+q.target+"）");
+  assert.notEqual(prompt,q.sentence,q.id+" must produce a kana replacement prompt");
+  assert.ok(prompt.includes("（"+q.target+"）"),q.id+" must expose the intended reading");
+  assert.ok(!q.expected_answer.includes("～"),q.id+" must not include a grammar placeholder");
+ }
+});
+test("中級2 translation metadata matches supported site locales without false-ready states",()=>{
+ const context={window:{}};
+ vm.runInNewContext(fs.readFileSync(path.join(root,"theme-betsu-chuukyu2-data.js"),"utf8"),context);
+ const d=context.window.THEME_BETSU_CHUUKYU2_DATA;
+ const targetLocales=["fr","en","vi","zh-CN","zh-TW","ko","es","it","ne","my","be"];
+ const expected=["ja",...targetLocales].sort();
+ assert.equal(d.integration_constraints.expected_translation_languages,11);
+ assert.deepEqual(Object.keys(d.integration_constraints.translations_by_locale).sort(),expected);
+ assert.deepEqual(d.integration_constraints.target_translation_locales,targetLocales);
+ for(const q of [...d.questions,...d.vocabulary_questions]){
+  assert.deepEqual(Object.keys(q.translations_by_locale).sort(),expected);
+  assert.equal(q.translations_by_locale.ja,"ready");
+  assert.equal(q.translations_by_locale.fr,"ready");
+  for(const locale of targetLocales.slice(1)) assert.equal(q.translations_by_locale[locale],"pending",q.id+" "+locale);
+  assert.equal(q.translation_status,"pending");
+ }
+ for(const q of d.kanji_questions.flatMap(group=>group.questions)){
+  assert.deepEqual(Object.keys(q.translations_by_locale),["ja"]);
+  assert.equal(q.translations_by_locale.ja,"ready");
+  assert.equal(q.translation_status,"not_required_japanese_only");
+ }
+});
