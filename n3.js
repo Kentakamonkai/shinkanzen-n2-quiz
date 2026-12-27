@@ -343,6 +343,18 @@
   function renderQuestion(){
     window.dispatchEvent(new CustomEvent("kimatsu:avatar-question-started"));
     const q=sessionQuestions[index],total=sessionQuestions.length,t=tr();
+    if(window.questionLists){
+      window.questionLists.setCurrent("n3",{
+        key:"n3-grammar:"+(q.id||q.prompt||index),
+        subject:"n3-grammar",
+        prompt:q.prompt||"",
+        choices:Array.isArray(q.choices)?q.choices:[],
+        correctAnswer:q.choices?.[q.answer]??q.answer??"",
+        translation:q.promptTranslations?.[lang()]||"",
+        explanation:q.ruleTranslations?.[lang()]||q.rule||""
+      });
+      window.questionLists.updateActionButtons(lang());
+    }
     $("n3-quiz-progress").textContent=String(index+1).padStart(2,"0")+" / "+total;
     $("n3-quiz-progress-fill").style.width=((index/total)*100)+"%";
     $("n3-question-block").textContent=blockLabel(q.block);
