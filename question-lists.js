@@ -400,15 +400,15 @@
       }
     });
 
-    // Handle question-save controls during capture so later delegated handlers
-    // cannot swallow the click before the favorites modal is opened.
-    document.addEventListener("click", event => {
-      const add = event.target.closest("[data-question-list-add]");
-      if (!add) return;
-      event.preventDefault();
-      event.stopPropagation();
-      openAddModal(add.dataset.questionListAdd);
-    }, true);
+    // Bind directly to the save controls. A document-level capture listener
+    // that stops propagation can prevent the click from reaching the button
+    // itself, and delegated handlers elsewhere may consume bubbling clicks.
+    document.querySelectorAll("[data-question-list-add]").forEach(button => {
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        openAddModal(button.dataset.questionListAdd);
+      });
+    });
 
     document.addEventListener("click", event => {
       const reset = event.target.closest("[data-favorites-reset]");
