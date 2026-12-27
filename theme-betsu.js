@@ -314,7 +314,7 @@ let projectedPool=sourcePool;
 if(courseLevel!=="chuukyu2"&&themeCanonicalAdapter){try{projectedPool=sourcePool.map(q=>themeCanonicalAdapter.toDisplayQuestion(q,category)||q);}catch(error){console.warn("[KOTOBA-01] Canonical テーマ別 projection mismatch; keeping the complete legacy question pool",error);projectedPool=sourcePool;}}
 const pool=buildThemeQuestionPool(projectedPool,category);
 questions=window.studyQuestionSelection?window.studyQuestionSelection.selectQuestions(pool,"theme-betsu-"+category,questionCount):shuffle(pool).slice(0,questionCount);
-pos=0;correct=0;checked=false;themeAnswers={};chapter=[...selectedChapters][0]||0;avatarTracker?.setContext?.({subject:"テーマ別"});avatarTracker?.reset();themeBank=questions.map(q=>({id:q.id,_canonicalQuestionId:q._canonicalQuestionId||q.canonicalId||null,term:category==="vocab"?(q.term||q.answer):"",grammar:category==="grammar"?(q.grammarName||""):"",grammarName:q.grammarName||"",kanji:category==="kanji"?q.prompt:"",prompt:q.prompt,choices:q.type==="choice"?q.choices.slice():[q.answer,"","",""],answer:q.type==="choice"?q.choices.indexOf(q.answer):0,ch:q.chapter||0,kind:category==="kanji"?"kanji":"blank",meaning:q.meaning||"",form:q.form||"",example:q.example||"",courseLevel,promptTranslations:q.promptTranslations||null,sentenceTranslations:q.sentenceTranslations||null,_canonicalSourceId:q._canonicalSourceId||"",_sourceSubject:"theme-betsu-"+category}));
+pos=0;correct=0;checked=false;themeAnswers={};chapter=[...selectedChapters][0]||0;avatarTracker?.setContext?.({subject:"テーマ別"});avatarTracker?.reset();themeBank=questions.map(q=>({id:q.id,type:q.type,group:q.group||"",_canonicalQuestionId:q._canonicalQuestionId||q.canonicalId||null,term:category==="vocab"?(q.term||q.answer):"",grammar:category==="grammar"?(q.grammarName||""):"",grammarName:q.grammarName||"",kanji:category==="kanji"?q.prompt:"",prompt:q.prompt,choices:q.type==="choice"?q.choices.slice():[q.answer,"","",""],answer:q.type==="choice"?q.choices.indexOf(q.answer):0,ch:q.chapter||0,kind:category==="kanji"?"kanji":"blank",meaning:q.meaning||"",form:q.form||"",example:q.example||"",courseLevel,promptTranslations:q.promptTranslations||null,sentenceTranslations:q.sentenceTranslations||null,_canonicalSourceId:q._canonicalSourceId||"",_sourceSubject:"theme-betsu-"+category}));
 themeSessionId="theme-"+courseLevel+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);themeSessionCreatedAt=new Date().toISOString();persistThemeSession(false);
 $("theme-practice-panel").classList.remove("hidden");$("theme-chapter-panel").classList.add("hidden");$("theme-back").classList.add("hidden");render();
 }
@@ -387,7 +387,7 @@ function resumeSavedThemeSession(session){
   const choices=Array.isArray(question.choices)?question.choices.slice():[];
   const answerIndex=Number(question.answer);
   const answer=Number.isInteger(answerIndex)?(choices[answerIndex]??choices[0]??""):String(question.answer||"");
-  return {...question,type:category==="kanji"?"text":"choice",choices:category==="kanji"?[]:choices,answer,chapter:Number(question.ch||question.chapter)||chapter};
+  return {...question,type:question.type==="text"||category==="kanji"?"text":"choice",choices:question.type==="text"||category==="kanji"?[]:choices,answer,chapter:Number(question.ch||question.chapter)||chapter};
  });
  if(!questions.length)return false;
  questionCount=questions.length;
