@@ -27,7 +27,8 @@ test("index has no literal escaped newline between script tags", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.doesNotMatch(html, /\\n/);
   const courseStructure = html.indexOf('<script src="course-structure.js');
-  assert.ok(!html.includes("question-lists.js") && courseStructure !== -1, "favorites script is removed and course structure remains loaded");
+  const questionLists = html.indexOf("question-lists.js?v=");
+  assert.ok(questionLists !== -1 && courseStructure !== -1 && questionLists < html.indexOf('app.js?v='), "favorites logic remains loaded before the app while its UI stays hidden");
 });
 test("main revision buttons keep the black metallic panel and static original artwork", () => {
   const css = fs.readFileSync(path.join(root, "main-revisions-effects.css"), "utf8");
