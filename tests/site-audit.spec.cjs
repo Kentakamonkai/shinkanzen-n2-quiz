@@ -4371,7 +4371,7 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
       });
       return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
     };
-    const stops = [...backgroundImage.matchAll(/rgb\(([^)]+)\\)/g)].map(match => match[0]);
+    const stops = [...backgroundImage.matchAll(/rgb\(([^)]+)\)/g)].map(match => match[0]);
     const textLuminance = luminance(textColor);
     const contrast = stops.map(stop => {
       const backgroundLuminance = luminance(stop);
@@ -4384,7 +4384,7 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
       minimumTextContrast: contrast.length ? Math.min(...contrast) : 0
     };
   });
-  expect(arcade.columns.trim().split(/\\s+/)).toHaveLength(2);
+  expect(arcade.columns.trim().split(/\s+/)).toHaveLength(2);
   expect(arcade.backgroundImage).toContain("linear-gradient");
   expect(arcade.minimumTextContrast).toBeGreaterThanOrEqual(4.5);
 });
