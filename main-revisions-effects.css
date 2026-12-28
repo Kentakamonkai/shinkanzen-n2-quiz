@@ -96,9 +96,6 @@
 #screen-dashboard-chuukyu2 .main-revision-choice .main-revision-button{width:100%;min-width:0;justify-content:center;}
 
 
-/* PR #527: final cascade owner for the Stats image's measured +2px offset. */
-:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon{position:relative!important;display:grid!important;place-items:center!important;}
-:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{position:relative!important;left:auto!important;top:2px!important;transform:none!important;margin:0!important;align-self:center!important;justify-self:center!important;}
 
 /* The report control is icon-only on narrow screens; keep its accessible name. */
 @media(max-width:640px){
@@ -110,11 +107,5 @@
 }
 
 
-/* PR #527: place the Stats bitmap at a deterministic +2px from the button center. */
-:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon{position:relative!important;display:block!important;width:42px!important;height:42px!important;}
-:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{position:absolute!important;left:50%!important;top:50%!important;width:38px!important;height:38px!important;transform:translate(-50%,-50%) translateY(2px)!important;margin:0!important;}
 
 
-/* PR #527: offset the whole Stats icon wrapper; its image is centered inside it. */
-:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon{transform:translateY(2px)!important;}
-:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{top:50%!important;transform:translate(-50%,-50%)!important;}
