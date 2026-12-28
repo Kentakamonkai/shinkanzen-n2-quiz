@@ -233,3 +233,17 @@
   align-self:center!important;
   justify-self:center!important;
 }
+
+
+
+/* PR 1/4 — Render the three supplied vector artworks, not the legacy sprite.
+   The old global sprite compatibility rule hides every shortcut image; restore
+   the SVG layer here and disable only its obsolete sibling sprite on dashboards. */
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon > img{
+  display:block!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon > .important-icon{
+  display:none!important;
+}
