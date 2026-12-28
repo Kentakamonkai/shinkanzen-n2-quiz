@@ -61,6 +61,11 @@ test("dashboard Admin shortcut uses the supplied transparent artwork", () => {
 
 
 test("favorites interface is hidden while its dormant module remains available", () => {
+  const root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
+  const moduleSource = fs.readFileSync(path.join(root, "question-lists.js"), "utf8");
+  assert.match(moduleSource, /if \(!document\.getElementById\("screen-question-lists"\)\) return/);
   assert.equal(html.includes('id="dashboard-question-lists-btn"'), false);
   assert.equal(html.includes('id="screen-question-lists"'), false);
   assert.equal(html.includes('class="question-list-add-btn"'), false);
