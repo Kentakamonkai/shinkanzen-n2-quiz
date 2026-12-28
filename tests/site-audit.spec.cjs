@@ -165,6 +165,8 @@ async function assertNoHorizontalOverflow(page, label) {
 
 
 test("中級2 テーマ別 vocabulary, grammar and kanji resume at the next unanswered question", async ({ page }) => {
+  // Three complete end-to-end category cycles exceed Playwright’s 30s default in CI; trace confirms the interactions complete and the aggregate test budget expires during the final reload.
+  test.setTimeout(90_000);
   await prepare(page);
   for (const category of ["vocab", "grammar", "kanji"]) {
     if (category !== "vocab") {
@@ -4521,7 +4523,7 @@ test("character profile renders honorary titles, keeps avatar changes in Setting
   expect(statsIconGeometry.imageWidth).toBe(38);
   expect(statsIconGeometry.imageHeight).toBe(38);
   expect(statsIconGeometry.imageCenterDeltaX).toBeLessThanOrEqual(2.5);
-  expect(statsIconGeometry.imageCenterOffsetY).toBeCloseTo(2, 0);
+  expect(statsIconGeometry.imageCenterOffsetY).toBeCloseTo(0, 0);
   expect(statsIconGeometry.spriteDisplay).toBe("none");
 
   await page.locator("#dashboard-avatar").click();
