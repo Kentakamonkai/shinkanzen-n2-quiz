@@ -5898,3 +5898,12 @@ body[data-theme="night"] #screen-n3-world .n3-chapter-card{
   transform:translate(-50%,-50%)!important;
   white-space:nowrap!important;
 }
+
+
+/* PR #527: the compact N2 quiz header must not force its action row to
+   occupy a second full-width flex item beside the question metadata. */
+@media(max-width:640px){
+  #screen-quiz .question-meta{min-width:0!important;max-width:100%!important;width:100%!important;}
+  #screen-quiz .question-meta-actions{width:auto!important;max-width:100%!important;min-width:0!important;margin:0 0 0 auto!important;flex:0 0 auto!important;}
+  #screen-quiz .question-meta>*{min-width:0!important;max-width:100%!important;}
+}
