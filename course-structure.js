@@ -127,6 +127,15 @@
     if (button) showCourse(button.dataset.course);
   }));
   footer.querySelector('[data-course-back]').addEventListener('click', () => showCourse('1'));
-  if (window.KIMATSU_ACTIVE_COURSE === '2') showCourse('2');
-  else selectCourse('1');
+  if (window.KIMATSU_ACTIVE_COURSE === '2') {
+    showCourse('2');
+    // app.js and the course shell are initialized by separate classic scripts.
+    // Re-apply the persisted course after the full page load so a later startup
+    // dashboard render cannot silently return the learner to 中級1.
+    window.addEventListener('load', () => {
+      if (localStorage.getItem('kimatsu-active-course') === '2') showCourse('2');
+    }, { once: true });
+  } else {
+    selectCourse('1');
+  }
 })();
