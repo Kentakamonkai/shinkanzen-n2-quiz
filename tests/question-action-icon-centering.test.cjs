@@ -21,7 +21,7 @@ test("question action icon CSS is cache-busted for the current release", () => {
   assert.ok(version);
   assert.match(html, new RegExp("app\\.js\\?v=" + version));
   assert.match(html, new RegExp("styles\\.css\\?v=" + version));
-  assert.match(worker, /akamonkai-study-pwa-v132/);
+  assert.match(worker, /akamonkai-study-pwa-v133/);
 });
 
 test("question report controls remain compact and adapt on narrow screens", () => {
