@@ -23,6 +23,7 @@
 <link rel="manifest" href="./manifest.webmanifest?v=20261223-kimatsu-app-icon2">
 <link rel="icon" href="./assets/Logo%20kimatsu.png?v=20261223-kimatsu-header2" type="image/png">
 <link rel="stylesheet" href="styles.css?v=20261228-pr527-real-fixes4">
+<link rel="stylesheet" href="n2-course.css?v=20261229-n2-lessons11-20">
 <link rel="stylesheet" href="brand-panda-refresh.css?v=20261223-brand-logo-fit2">
 <link rel="stylesheet" href="avatar-reactions.css?v=20261220-reactions1">
 <link rel="stylesheet" href="kimatsu-avatar-manager.css?v=20261228-pr527-real-fixes2">
@@ -275,7 +276,14 @@
   </section>
 </section>
 
-<section id="screen-courses" class="screen app-page courses-screen"><div class="section-heading"><p class="eyebrow">授業 // STUDY MATERIAL</p><h1 data-home-revision="coursesTitle">Cours</h1><p class="muted" data-home-revision="coursesPending">Les supports de cours seront ajoutés après l'import des PDF.</p></div><div class="course-material-pending"><span aria-hidden="true">授業</span><p data-home-revision="coursesPending">Les supports de cours seront ajoutés après l'import des PDF.</p></div><button id="courses-back" class="secondary-btn" type="button" data-home-revision="back">← Retour à l'accueil</button></section>
+<section id="screen-courses" class="screen app-page courses-screen">
+<div class="section-heading"><p class="eyebrow">授業 // STUDY MATERIAL</p><h1 data-home-revision="coursesTitle">Cours</h1><p class="muted">Choisis le cours que tu souhaites étudier.</p></div>
+<div class="course-material-grid"><button id="course-n2-open" class="course-material-card" type="button"><span class="course-material-kicker">JLPT · N2</span><strong>Grammaire N2</strong><span>Leçons 11 à 20 · 62 points de grammaire</span><b>Ouvrir le cours →</b></button></div>
+<button id="courses-back" class="secondary-btn" type="button" data-home-revision="back">← Retour à l'accueil</button></section>
+<section id="screen-course-n2" class="screen app-page n2-course-screen">
+<header class="n2-course-header"><div><p class="eyebrow">授業 // JLPT N2</p><h1>Grammaire N2</h1><p class="muted">Leçons 11 à 20 · 62 points de grammaire</p></div><button id="course-n2-back" class="secondary-btn" type="button">← Retour aux cours</button></header>
+<p id="n2-course-locale-note" class="n2-course-locale-note" hidden></p>
+<div class="n2-course-layout"><nav id="n2-course-lesson-list" class="n2-course-lesson-list" aria-label="Leçons N2"></nav><article id="n2-course-lesson-detail" class="n2-course-lesson-detail" aria-live="polite"><p class="n2-course-empty">Sélectionne une leçon pour commencer.</p></article></div></section>
 <section id="screen-admin" class="screen app-page admin-screen">
 <div class="section-heading"><p class="eyebrow" data-admin-i18n="adminEyebrow">ADMINISTRATION</p><h1>Admin</h1><p class="muted" data-admin-i18n="adminIntro">Centre de pilotage du site : activité pédagogique, retours des utilisateurs et audience.</p></div>
 <div id="admin-login-panel" class="admin-login-panel"><form id="admin-login-form" class="admin-login-form"><label for="admin-password" data-admin-i18n="password">Mot de passe</label><input id="admin-password" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="Mot de passe" data-admin-i18n-placeholder="password" required><button class="primary-btn" type="submit" data-admin-i18n="accessAdmin">Accéder à l'administration</button><p id="admin-login-error" class="admin-login-error" aria-live="polite"></p></form><div id="admin-panda-surprise" class="admin-panda-surprise" hidden role="status" aria-live="polite"><img src="assets/panda-chibi.svg" alt="" loading="lazy"><span data-admin-i18n="pandaNiceTry">Bien essayé !</span></div></div>
@@ -793,6 +801,7 @@
 <script src="avatar-new-gen-runtime.js?v=20261228-pr527-real-fixes2"></script>
 <script src="question-lists.js?v=20261228-favorites-ui-hidden1"></script>
 <script src="app.js?v=20261228-pr527-real-fixes4"></script>
+<script src="n2-course.js?v=20261229-n2-lessons11-20"></script>
 <script src="avatar-reactions.js?v=20261221-avatar-quiz-lifecycle1"></script>
 <script src="avatar-dialogue-library.js?v=20261221-phase7-settings1"></script>
 <script src="avatar-settings.js?v=20261221-avatar-always-on1"></script>
