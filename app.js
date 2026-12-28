@@ -717,15 +717,43 @@ const BOSS_MIX_DESCRIPTION={
  be:"Змешаны рэжым: граматыка N2 і N3, лексіка, тэматычныя матэрыялы і кандзі."
 };
 let activeMiniGameDialogMode=null;
+const BOSS_MIX_DESCRIPTION_CHUUKYU2={
+ fr:"Un mélange des matières disponibles dans le cours 中級2.",
+ en:"A mix of the subjects available in 中級2.",
+ vi:"Kết hợp các môn học hiện có trong khóa 中級2.",
+ "zh-CN":"混合中級2课程中可用的科目。",
+ "zh-TW":"混合中級2課程中可用的科目。",
+ ko:"中級2 과정에서 이용할 수 있는 과목을 섞은 모드입니다.",
+ es:"Una mezcla de las materias disponibles en el curso 中級2.",
+ it:"Un mix delle materie disponibili nel corso 中級2.",
+ ne:"中級2 पाठ्यक्रममा उपलब्ध विषयहरूको मिश्रण।",
+ my:"中級2 သင်ရိုးတွင် ရရှိနိုင်သော ဘာသာရပ်များကို ပေါင်းစပ်ထားသည်။",
+ be:"Змешванне прадметаў, даступных у курсе 中級2."
+};
+const COURSE2_ARCADE_COPY={
+ fr:{boss:"Un mélange des matières disponibles dans 中級2.",timed:"Choisis une matière disponible dans 中級2 ou mélange-les."},
+ en:{boss:"A mix of the subjects available in 中級2.",timed:"Choose an available 中級2 subject or mix them."},
+ vi:{boss:"Kết hợp các môn học hiện có trong khóa 中級2.",timed:"Chọn một môn học hiện có trong 中級2 hoặc trộn các môn."},
+ "zh-CN":{boss:"混合中級2课程中可用的科目。",timed:"选择中級2中可用的科目，或混合这些科目。"},
+ "zh-TW":{boss:"混合中級2課程中可用的科目。",timed:"選擇中級2中可用的科目，或混合這些科目。"},
+ ko:{boss:"中級2 과정에서 이용할 수 있는 과목을 섞은 모드입니다.",timed:"中級2에서 이용할 수 있는 과목을 선택하거나 섞으세요."},
+ es:{boss:"Una mezcla de las materias disponibles en el curso 中級2.",timed:"Elige una materia disponible en 中級2 o mézclalas."},
+ it:{boss:"Un mix delle materie disponibili nel corso 中級2.",timed:"Scegli una materia disponibile in 中級2 oppure mescolale."},
+ ne:{boss:"中級2 पाठ्यक्रममा उपलब्ध विषयहरूको मिश्रण।",timed:"中級2 मा उपलब्ध विषय छान्नुहोस् वा तिनलाई मिसाउनुहोस्।"},
+ my:{boss:"中級2 သင်ရိုးတွင် ရရှိနိုင်သော ဘာသာရပ်များကို ပေါင်းစပ်ထားသည်။",timed:"中級2 တွင် ရရှိနိုင်သော ဘာသာရပ်တစ်ခုကို ရွေးပါ သို့မဟုတ် ပေါင်းစပ်ပါ။"},
+ be:{boss:"Змешванне прадметаў, даступных у курсе 中級2.",timed:"Выберы даступны прадмет 中級2 або змяшай іх."}
+};
 function openMiniGameDialog(mode){
  const copy=MINI_GAME_DIALOG_COPY[state.lang]||MINI_GAME_DIALOG_COPY.en,entry=copy.modes[mode];if(!entry)return;
  activeMiniGameDialogMode=mode;
  const dialog=$("mini-game-dialog"),card=document.querySelector('.game-card[data-mode="'+mode+'"]');
+ const courseTwo=activeCourseId()==="2",courseCopy=COURSE2_ARCADE_COPY[state.lang]||COURSE2_ARCADE_COPY.en;
  $("mini-game-dialog-kicker").textContent="ARCADE MODE";
  $("mini-game-dialog-symbol").textContent=card?.querySelector(".game-icon")?.textContent||"✦";
  $("mini-game-dialog-title").textContent=entry[0];
- $("mini-game-dialog-description").textContent=mode==="boss"?(BOSS_MIX_DESCRIPTION[state.lang]||BOSS_MIX_DESCRIPTION.en):entry[2];
- $("mini-game-dialog-rules").replaceChildren(...entry.slice(3).map((line,index)=>{const row=document.createElement("p");row.className="arcade-rule-line";row.innerHTML='<span class="arcade-rule-marker" aria-hidden="true">◆</span><b></b>';row.querySelector("b").textContent=line;return row;}));
+ $("mini-game-dialog-description").textContent=mode==="boss"?(courseTwo?courseCopy.boss:(BOSS_MIX_DESCRIPTION[state.lang]||BOSS_MIX_DESCRIPTION.en)):entry[2];
+ const ruleLines=courseTwo&&mode==="timed"?[courseCopy.timed,...entry.slice(4)]:entry.slice(3);
+ $("mini-game-dialog-rules").replaceChildren(...ruleLines.map((line,index)=>{const row=document.createElement("p");row.className="arcade-rule-line";row.innerHTML='<span class="arcade-rule-marker" aria-hidden="true">◆</span><b></b>';row.querySelector("b").textContent=line;return row;}));
  $("mini-game-dialog-cancel").textContent=copy.back;
  const start=$("mini-game-dialog-start"),unlocked=mode!=="smart"||smartUnlocked();
  start.disabled=!unlocked;start.innerHTML="";const label=document.createElement("span");label.textContent=unlocked?copy.start:copy.locked;const arrow=document.createElement("b");arrow.textContent="→";start.append(label,arrow);
@@ -753,7 +781,13 @@ function renderTimeAttackSubjectSelection(){
  const title=$("time-attack-title"),lead=$("time-attack-lead"),back=$("time-attack-back"),grid=$("time-attack-subject-grid");
  if(title)title.textContent=copy.title;if(lead)lead.textContent=copy.lead;if(back)back.textContent=copy.back;
  if(!grid)return;
- const subjects=[
+ const courseTwo=activeCourseId()==="2";
+ const subjects=courseTwo?[
+  {id:"all",symbol:"全",label:copy.all,detail:"文法N2 · テーマ別 · 漢字",all:true},
+  {id:"文法N2",symbol:"N2",label:"文法N2"},
+  {id:"テーマ別",symbol:"話",label:"テーマ別"},
+  {id:"漢字",symbol:"漢",label:"漢字"}
+ ]:[
   {id:"all",symbol:"全",label:copy.all,detail:"文法N2 · 文法N3 · テーマ別 · 語彙 · 漢字",all:true},
   {id:"文法N2",symbol:"N2",label:"文法N2"},
   {id:"文法N3",symbol:"N3",label:"文法N3"},
@@ -775,6 +809,7 @@ function renderTimeAttackSubjectSelection(){
 }
 function startTimeAttackForSubject(subject){
  const copy=TIME_ATTACK_COPY[state.lang]||TIME_ATTACK_COPY.en;
+ if(activeCourseId()==="2"&&(subject==="文法N3"||subject==="語彙"))return;
  const all=window.randomAllQuiz?.collectQuestions?.();
  if(!Array.isArray(all)||!all.length){alert(copy.failed);return;}
  const selectedPool=subject==="all"?all:all.filter(question=>question._randomSubject===subject);
@@ -1159,6 +1194,7 @@ async function startSelectedMode(mode){
 
 function screen(name){
   if(name==="home")name=currentHomeScreen();
+  if(name==="n3-world"&&activeCourseId()==="2")name="tests";
   if(name==="dashboard"&&activeCourseId()==="2"&&document.getElementById("screen-dashboard-chuukyu2"))name="dashboard-chuukyu2";
   if(getExperienceMode()==="personalized"&&!localStorage.getItem(LANGUAGE_PREF_KEY)&&!["onboarding-language","settings"].includes(name))name="onboarding-language";
   if(getExperienceMode()==="personalized"&&localStorage.getItem(LANGUAGE_PREF_KEY)&&!player.setupComplete&&!["profile","settings","onboarding-language","onboarding-intro","onboarding-avatar"].includes(name))name="onboarding-intro";
@@ -1168,6 +1204,16 @@ function screen(name){
   if(leavingQuiz&&!(["quiz","result","n3-quiz","n3-result"].includes(name)))window.dispatchEvent(new CustomEvent("kimatsu:avatar-session-exited"));
   document.querySelectorAll(".screen").forEach(el=>el.classList.remove("active"));
   $("screen-"+name).classList.add("active");
+  if(name==="tests"){
+    const courseTwo=activeCourseId()==="2";
+    ["dashboard-n3-open","dashboard-vocabulary"].forEach(id=>{
+      const subject=document.getElementById(id);
+      if(!subject)return;
+      subject.hidden=courseTwo;
+      subject.disabled=courseTwo;
+      subject.setAttribute("aria-hidden",String(courseTwo));
+    });
+  }
   window.scrollTo({top:0,behavior:"smooth"});
   document.body.classList.remove("show-mascot-prank");
   document.body.classList.toggle("personalized-mode",getExperienceMode()==="personalized");
@@ -1184,6 +1230,11 @@ function screen(name){
   if(name==="profile")renderProfile();
   if(name==="never-shown")window.renderNeverShownQuestions?.();
   if(typeof applyOnboardingTranslations==="function")applyOnboardingTranslations();
+  if(name==="dashboard-chuukyu2"){
+    const copy=COURSE2_ARCADE_COPY[state.lang]||COURSE2_ARCADE_COPY.en;
+    const bossDescription=document.querySelector("#screen-dashboard-chuukyu2 [data-onboarding='bossDesc']");
+    if(bossDescription)bossDescription.textContent=copy.boss;
+  }
   updateMobileNavLabels();
   document.querySelectorAll("#mobile-nav button").forEach(button=>button.classList.toggle("active",button.dataset.screen===name));
   const nav=$("mobile-nav");if(nav)nav.classList.toggle("visible",getExperienceMode()==="personalized"&&["dashboard","training","sessions","progress","mistakes","profile","tests","agenda"].includes(name));
@@ -2551,7 +2602,7 @@ updateAvatarAccessibilityLabels();
 /* N3 study world: selection and quiz are managed by n3.js. */
 const n3SelectedBlocks=new Set();
 function renderN3Selection(){if(window.N3Study)window.N3Study.renderSelection();}
-function openN3World(){renderN3Selection();screen("n3-world");}
+function openN3World(){if(activeCourseId()==="2"){screen("tests");return;}renderN3Selection();screen("n3-world");}
 $("dashboard-n3-open")?.addEventListener("click",openN3World);
 $("n3-world-back")?.addEventListener("click",()=>screen("tests"));
 $("n3-chapter-grid")?.addEventListener("click",event=>{const card=event.target.closest("[data-n3-block]");if(!card)return;if(window.N3Study)window.N3Study.toggleBlock(card.dataset.n3Block);});
