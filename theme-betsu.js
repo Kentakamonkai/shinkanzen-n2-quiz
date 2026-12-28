@@ -256,7 +256,7 @@ function buildThemeQuestionPool(sourceQuestions,category){
   return {...q,id,_sourceSubject:"theme-betsu-"+category,ch:q.chapter||0};
  });
 }
-function chapterNumber(value){const match=String(value||"").match(/\\d+/);return match?Number(match[0]):0;}
+function chapterNumber(value){const match=String(value||"").match(/\d+/);return match?Number(match[0]):0;}
 function makeChuukyu2Questions(){
  if(!TB2)return [];
  if(category==="vocab"){
