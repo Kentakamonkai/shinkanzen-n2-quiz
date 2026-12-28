@@ -96,6 +96,15 @@
 #screen-dashboard-chuukyu2 .main-revision-choice .main-revision-button{width:100%;min-width:0;justify-content:center;}
 
 
-/* PR #527: final cascade owner for the Stats icon's measured optical offset. */
-:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon{position:relative!important;}
-:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{position:absolute!important;left:50%!important;top:calc(50% + 2px)!important;transform:translate(-50%,-50%)!important;}
+/* PR #527: final cascade owner for the Stats image's measured +2px offset. */
+:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon{position:relative!important;display:grid!important;place-items:center!important;}
+:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{position:relative!important;left:auto!important;top:2px!important;transform:none!important;margin:0!important;align-self:center!important;justify-self:center!important;}
+
+/* The report control is icon-only on narrow screens; keep its accessible name. */
+@media(max-width:640px){
+  #screen-quiz .question-meta{display:flex!important;flex-wrap:wrap!important;align-items:center!important;min-width:0!important;width:100%!important;}
+  #screen-quiz .question-meta-actions{display:flex!important;flex:0 1 auto!important;min-width:0!important;max-width:100%!important;width:auto!important;}
+  #screen-quiz .question-report-btn{overflow:hidden!important;white-space:nowrap!important;font-size:0!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;}
+  #screen-quiz .question-report-btn::before{content:"⚑";font-size:16px!important;line-height:1!important;}
+  #screen-quiz .question-card,#screen-quiz .quiz-layout{min-width:0!important;max-width:100%!important;}
+}
