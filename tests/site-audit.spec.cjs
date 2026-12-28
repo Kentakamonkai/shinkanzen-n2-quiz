@@ -163,7 +163,7 @@ test("中級2 テーマ別 vocabulary, grammar and kanji resume at the next unan
     const correctChoice = await page.evaluate(category => {
       const rows = JSON.parse(localStorage.getItem("shinkanzen-n2-quiz-sessions-v2") || "[]");
       const session = rows.find(item => item.subjectId === "theme-betsu-" + category && item.courseId === "2");
-      const question = session && session.themeQuestionBank[0];
+      const question = session && session.themeQuestionBank[session.order?.[session.index || 0] ?? 0];
       const answerIndex = Number(question && question.answer) || 0;
       return { index: answerIndex, value: question && question.choices[answerIndex] };
     }, category);
