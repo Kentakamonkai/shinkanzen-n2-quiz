@@ -222,3 +222,14 @@
   top:calc(50% + 2px)!important;
   transform:translate(-50%,-50%)!important;
 }
+
+
+/* PR #527: apply the Stats optical offset to the image itself, after centering. */
+:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{
+  position:relative!important;
+  left:auto!important;
+  top:2px!important;
+  transform:none!important;
+  align-self:center!important;
+  justify-self:center!important;
+}
