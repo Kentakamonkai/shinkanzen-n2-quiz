@@ -94,3 +94,8 @@
 #screen-dashboard-chuukyu2 .main-revision-choice{display:flex;flex-direction:column;align-items:center;min-width:0;width:100%;}
 #screen-dashboard .main-revision-choice .main-revision-button,
 #screen-dashboard-chuukyu2 .main-revision-choice .main-revision-button{width:100%;min-width:0;justify-content:center;}
+
+
+/* PR #527: final cascade owner for the Stats icon's measured optical offset. */
+:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon{position:relative!important;}
+:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{position:absolute!important;left:50%!important;top:calc(50% + 2px)!important;transform:translate(-50%,-50%)!important;}
