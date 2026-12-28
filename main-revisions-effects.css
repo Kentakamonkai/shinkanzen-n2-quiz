@@ -119,8 +119,8 @@
   pointer-events:none;
   user-select:none;
 }
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .main-revisions-section .main-revision-courses .main-revision-art{width:91%;max-width:760px}
-:is(#screen-dashboard, #screen-dashboard-chuukyu2) .main-revisions-section .main-revision-tests .main-revision-art{width:112%;max-width:1040px}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .main-revisions-section .main-revision-courses .main-revision-art{width:91%;max-width:none}
+:is(#screen-dashboard, #screen-dashboard-chuukyu2) .main-revisions-section .main-revision-tests .main-revision-art{width:112%;max-width:none}
 @media(max-width:580px){
   :is(#screen-dashboard, #screen-dashboard-chuukyu2) .main-revisions-section .main-revision-courses .main-revision-art{width:96%}
   :is(#screen-dashboard, #screen-dashboard-chuukyu2) .main-revisions-section .main-revision-tests .main-revision-art{width:116%}
