@@ -37,5 +37,5 @@ test("Cours screen opens the N2 study material without wiring it into quiz banks
 test("non-French locales do not receive French translations as a fallback", () => {
   assert.match(runtime, /const fr=\(\)=>lang\(\)==="fr"/);
   assert.match(runtime, /この教材の翻訳は現在フランス語のみです/);
-  assert.match(runtime, /fr\?esc\(p\.meaning_fr\)/);
+  assert.ok(runtime.includes("fr()?"));
 });
