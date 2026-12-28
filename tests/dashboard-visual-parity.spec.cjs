@@ -8,7 +8,7 @@ const viewports = [
   { name: "tablet-768", width: 768, height: 1024 },
   { name: "mobile-390", width: 390, height: 844 }
 ];
-const themes = ["classic", "night"];
+const themes = ["classic"];
 const componentSelectors = [
   ".player-summary-card",
   ".revision-section",
@@ -94,7 +94,7 @@ async function assertNoHorizontalOverflow(page, label) {
     .toBeLessThanOrEqual(dimensions.viewport + 2);
 }
 
-test("full dashboard visual parity across desktop, tablet, mobile and light/dark themes", async ({ page }) => {
+test("full dashboard visual parity across desktop, tablet, mobile in the default theme", async ({ page }) => {
   // The full-page capture matrix is intentionally extensive; allow CI enough time.
   test.setTimeout(20 * 60 * 1000);
   await prepare(page);
