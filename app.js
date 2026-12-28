@@ -245,7 +245,7 @@ function canonicalSubjectName(subjectId,fallback=""){
  if(id==="theme-betsu"||id.startsWith("theme-betsu-"))return "テーマ別";
  return fallback||id;
 }
-function t(key){const dictionary=UI[state.lang];const value=dictionary&&dictionary[key];if(typeof value==="string"&&value)return value;console.warn("Missing interface translation",state.lang,key);return key;}
+function t(key){const language=state.lang||localStorage.getItem("shinkanzenN2Language")||"fr";const dictionary=UI[language]||UI.fr;const value=dictionary&&dictionary[key];if(typeof value==="string"&&value)return value;console.warn("Missing interface translation",language,key);return key;}
 function pt(key){return typeof window.pageText==="function"?window.pageText(key):t(key);}
 function escapeHtml(value){
   return String(value==null?"":value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
