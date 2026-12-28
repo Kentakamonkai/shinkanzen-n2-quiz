@@ -132,9 +132,11 @@
     // app.js and the course shell are initialized by separate classic scripts.
     // Re-apply the persisted course after the full page load so a later startup
     // dashboard render cannot silently return the learner to 中級1.
-    window.addEventListener('load', () => {
+    const restorePersistedCourse = () => {
       if (localStorage.getItem('kimatsu-active-course') === '2') showCourse('2');
-    }, { once: true });
+    };
+    window.addEventListener('load', restorePersistedCourse, { once: true });
+    window.addEventListener('pageshow', restorePersistedCourse);
   } else {
     selectCourse('1');
   }
