@@ -11,7 +11,7 @@ async function prepare(page, activeCourse = "1") {
   await page.addInitScript((courseId) => {
     if (!localStorage.getItem("shinkanzenN2Language")) localStorage.setItem("shinkanzenN2Language", "fr");
     localStorage.setItem("n2-experience-mode-v1", "personalized");
-    localStorage.setItem("kimatsu-active-course", courseId);
+    if (!localStorage.getItem("kimatsu-active-course")) localStorage.setItem("kimatsu-active-course", courseId);
     if (!localStorage.getItem("n2-player-profile-v1")) {
       localStorage.setItem("n2-player-profile-v1", JSON.stringify({
         name: "Audit Playwright",
