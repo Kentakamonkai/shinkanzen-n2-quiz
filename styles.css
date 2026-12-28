@@ -5907,3 +5907,32 @@ body[data-theme="night"] #screen-n3-world .n3-chapter-card{
   #screen-quiz .question-meta-actions{width:auto!important;max-width:100%!important;min-width:0!important;margin:0 0 0 auto!important;flex:0 0 auto!important;}
   #screen-quiz .question-meta>*{min-width:0!important;max-width:100%!important;}
 }
+
+
+/* PR #527 follow-up: keep the legacy N2 quiz grid and its children inside
+   the mobile viewport; the desktop two-column grid must collapse completely. */
+@media(max-width:640px){
+  #screen-quiz .quiz-layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #screen-quiz .quiz-layout>*,
+  #screen-quiz .question-card,
+  #screen-quiz .question-meta,
+  #screen-quiz .question-prompt{
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
+
+/* Keep the Stats artwork optically two pixels below the shortcut center.
+   translate is independent of the existing transform centering rules. */
+#dashboard-progress-btn .player-shortcut-icon>img,
+#chuukyu2-dashboard-progress-btn .player-shortcut-icon>img{
+  translate:0 2px!important;
+}
