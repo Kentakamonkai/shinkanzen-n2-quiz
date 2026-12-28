@@ -144,6 +144,7 @@
       vocab.forEach((q,i)=>add({...q,id:"mix-vocab-"+(q.id||i),_canonicalSourceId:q.id||null,_sourceSubject:"vocabulary",_randomSubject:"語彙",_randomChapter:q.week?{week:q.week,day:q.day||null}:null}));
     }
 
+    let themeKanjiPool=[];
     if(courseTwo){
       const theme2=window.THEME_BETSU_CHUUKYU2_DATA;
       (theme2?.vocabulary_questions||[]).forEach(row=>{
@@ -157,11 +158,11 @@
         if(answer>=0)add({id:"mix-tb2-grammar-"+row.id,prompt:row.question,kind:"blank",choices,answer,_sourceSubject:"theme-betsu-grammar",_randomSubject:"テーマ別",_randomSubcategory:"文法",_randomChapter:row.chapter||null,_canonicalSourceId:row.id,grammarName:row.grammar_point,meaning:row.explanation_fr||"",hint:"テーマ別 · 文法"});
       });
       const theme2Kanji=(theme2?.kanji_questions||[]).flatMap(group=>(group.questions||[]).map(question=>({...question,chapter:group.chapter}))).filter(question=>question.type==="kanji_reading");
-      const theme2KanjiPool=theme2Kanji.map(question=>({word:String(question.target||""),reading:String(question.expected_answer||""),kanji:String(question.target||"")}));
+      themeKanjiPool=theme2Kanji.map(question=>({word:String(question.target||""),reading:String(question.expected_answer||""),kanji:String(question.target||"")}));
       theme2Kanji.forEach((question,index)=>{
         const word=String(question.target||""),reading=String(question.expected_answer||"");
         if(!word||!reading)return;
-        const options=kanjiReadingChoices(word,reading,theme2KanjiPool);
+        const options=kanjiReadingChoices(word,reading,themeKanjiPool);
         if(options)add({id:"mix-tb2-kanji-"+question.id,prompt:"「"+word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-kanji",_randomSubject:"テーマ別",_randomSubcategory:"漢字",_randomChapter:question.chapter||null,_canonicalSourceId:question.id,word,hint:"テーマ別 · 漢字"});
       });
     }else{
@@ -173,7 +174,7 @@
         if(options)add({id:"mix-theme-vocab-"+i,prompt:"「"+row.word+"」の読み方は？",kind:"reading",choices:options.choices,answer:options.answer,_sourceSubject:"theme-betsu-vocab",_randomSubject:"テーマ別",_randomSubcategory:"語彙",_randomChapter:row.chapter||null,_canonicalSourceId:row._canonicalSourceId,term:row.word,meaning:row.meaning,translation:row.meaning,hint:"テーマ別 · 語彙"});
       });
       const themeKanji=theme?.kanji||[];
-      const themeKanjiPool=themeKanji.map(row=>({word:String(row[1]||""),reading:String(row[2]||""),kanji:""}));
+      themeKanjiPool=themeKanji.map(row=>({word:String(row[1]||""),reading:String(row[2]||""),kanji:""}));
       themeKanji.forEach((row,i)=>{
         const word=String(row[1]||""),reading=String(row[2]||"");
         if(!word||!reading)return;
