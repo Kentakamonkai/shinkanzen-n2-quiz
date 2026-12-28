@@ -4569,3 +4569,65 @@ test("player-card vector shortcut artwork is active on 中級2 as well", async (
     await expect(button.locator(".player-shortcut-icon > .important-icon")).toHaveCSS("display", "none");
   }
 });
+
+
+test("main revisions panel and artwork buttons retain the approved metallic/artwork treatment on both dashboards", async ({ page }) => {
+  await prepare(page);
+  await page.setViewportSize({ width: 1366, height: 900 });
+
+  for (const rootSelector of ["#screen-dashboard", "#screen-dashboard-chuukyu2"]) {
+    if (rootSelector === "#screen-dashboard-chuukyu2") {
+      await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
+      await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
+    }
+
+    const root = page.locator(rootSelector);
+    const panel = root.locator(".main-revisions-section");
+    await expect(panel).toBeVisible();
+    const panelStyle = await panel.evaluate(node => {
+      const style = getComputedStyle(node);
+      return { backgroundImage: style.backgroundImage, color: style.color, borderRadius: style.borderRadius, borderColor: style.borderTopColor };
+    });
+    expect(panelStyle.backgroundImage).toContain("linear-gradient");
+    expect(panelStyle.color).toBe("rgb(242, 245, 250)");
+    expect(panelStyle.borderRadius).toBe("19px");
+
+    const buttons = panel.locator(".main-revision-button");
+    await expect(buttons).toHaveCount(2);
+    for (const button of await buttons.all()) {
+      await expect(button).toBeVisible();
+      const style = await button.evaluate(node => {
+        const computed = getComputedStyle(node);
+        const art = node.querySelector(".main-revision-art");
+        const rect = art.getBoundingClientRect();
+        return {
+          backgroundColor: computed.backgroundColor,
+          backgroundImage: computed.backgroundImage,
+          borderWidth: computed.borderTopWidth,
+          borderRadius: computed.borderRadius,
+          boxShadow: computed.boxShadow,
+          artVisible: !!art && rect.width > 0 && rect.height > 0 && art.naturalWidth > 0
+        };
+      });
+      expect(style.backgroundColor).toBe("rgba(0, 0, 0, 0)");
+      expect(style.backgroundImage).toBe("none");
+      expect(style.borderWidth).toBe("0px");
+      expect(style.borderRadius).toBe("0px");
+      expect(style.boxShadow).toBe("none");
+      expect(style.artVisible).toBe(true);
+    }
+
+    const coursesCaption = root.locator(".main-revision-courses").locator("xpath=following-sibling::*[1]");
+    const transform = await coursesCaption.evaluate(node => getComputedStyle(node).transform);
+    expect(transform).not.toBe("none");
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const firstCaption = page.locator("#screen-dashboard .main-revision-courses").locator("xpath=following-sibling::*[1]");
+  await expect(firstCaption).toBeVisible();
+  expect(await firstCaption.evaluate(node => getComputedStyle(node).transform)).not.toBe("none");
+  await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
+  const secondCaption = page.locator("#screen-dashboard-chuukyu2 .main-revision-courses").locator("xpath=following-sibling::*[1]");
+  await expect(secondCaption).toBeVisible();
+  expect(await secondCaption.evaluate(node => getComputedStyle(node).transform)).not.toBe("none");
+});
