@@ -3622,9 +3622,12 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   for (const id of ids) {
     const button = page.locator("#" + id);
     await expect(button).toBeVisible();
-    await expect(button.locator(".player-shortcut-icon img")).toBeVisible();
+    const iconArtwork = button.locator(".player-shortcut-icon > img");
+    await expect(iconArtwork).toBeVisible();
+    await expect(iconArtwork).toHaveCSS("opacity", "1");
+    await expect(button.locator(".player-shortcut-icon > .important-icon")).toHaveCSS("display", "none");
     const expectedIcon = id === "dashboard-mistakes-btn" ? /assets\/icons\/mistakes-target\.svg$/ : id === "dashboard-progress-btn" ? /assets\/icons\/stats-chart\.svg$/ : /assets\/icons\/sessions-folder-play-reference\.svg$/;
-    await expect(button.locator(".player-shortcut-icon img")).toHaveAttribute("src", expectedIcon);
+    await expect(iconArtwork).toHaveAttribute("src", expectedIcon);
     await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
     const iconFrame = await button.locator(".player-shortcut-icon").evaluate(node => ({
       backgroundColor: getComputedStyle(node).backgroundColor,
@@ -4545,4 +4548,24 @@ test("character profile renders honorary titles, keeps avatar changes in Setting
   await expect(companion).toBeVisible();
   const companionBottom = await companion.evaluate(node => parseFloat(getComputedStyle(node).bottom));
   expect(companionBottom).toBeGreaterThan(100);
+});
+
+
+test("player-card vector shortcut artwork is active on 中級2 as well", async ({ page }) => {
+  await prepare(page);
+  const dashboard = page.locator("#screen-dashboard-chuukyu2");
+  await expect(dashboard).toBeAttached();
+  const shortcuts = [
+    ["chuukyu2-dashboard-progress-btn", /assets\/icons\/stats-chart\.svg$/],
+    ["chuukyu2-dashboard-sessions-btn", /assets\/icons\/sessions-folder-play-reference\.svg$/],
+    ["chuukyu2-dashboard-mistakes-btn", /assets\/icons\/mistakes-target\.svg$/]
+  ];
+  await expect(dashboard.locator(".player-card-actions .profile-detail-btn")).toHaveCount(3);
+  for (const [id, expectedIcon] of shortcuts) {
+    const button = dashboard.locator("#" + id);
+    const artwork = button.locator(".player-shortcut-icon > img");
+    await expect(artwork).toHaveAttribute("src", expectedIcon);
+    await expect(artwork).toHaveCSS("opacity", "1");
+    await expect(button.locator(".player-shortcut-icon > .important-icon")).toHaveCSS("display", "none");
+  }
 });
