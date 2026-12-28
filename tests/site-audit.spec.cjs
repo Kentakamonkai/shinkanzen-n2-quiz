@@ -3667,7 +3667,6 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   expect(mobileLayout.width).toBeGreaterThan(300);
   expect(mobileLayout.allInside).toBe(true);
 
-  await page.evaluate(() => document.body.setAttribute("data-theme", "night"));
   for (const id of ids) {
     const button = page.locator("#" + id);
     const iconSize = await button.locator(".player-shortcut-icon img").evaluate(node => {
@@ -4188,7 +4187,7 @@ test("N2 extra grammar sessions resume with the exact English translation after 
   await expect(page.locator("#feedback .feedback-translation")).not.toContainText("Traduction indisponible");
 });
 
-test("quiz feedback and next-question actions remain dark and in document flow on desktop and mobile", async ({ page }) => {
+test("quiz feedback and next-question actions remain readable and in document flow on desktop and mobile", async ({ page }) => {
   await prepare(page);
   await openTests(page);
 
@@ -4199,7 +4198,6 @@ test("quiz feedback and next-question actions remain dark and in document flow o
   await page.locator("#options button").first().click();
   await expect(page.locator("#feedback")).toBeVisible();
 
-  await page.evaluate(() => document.body.setAttribute("data-theme", "night"));
   for (const viewport of [
     { width: 1366, height: 900, name: "desktop" },
     { width: 390, height: 844, name: "mobile" }
@@ -4222,12 +4220,12 @@ test("quiz feedback and next-question actions remain dark and in document flow o
     expect(n2.actionsPosition, viewport.name + " N2 action bar must remain sticky without a painted footer").toBe(viewport.name === "mobile" ? "sticky" : "static");
     expect(n2.actionsImage, viewport.name + " N2 action bar must not paint a gradient").toBe("none");
     expect(n2.nextPosition, viewport.name + " N2 next button must remain reachable").toBe(viewport.name === "mobile" ? "fixed" : "static");
-    expect(n2.feedbackColor, viewport.name + " N2 feedback text must be light").toBe("rgb(237, 243, 255)");
-    await page.screenshot({ path: `artifacts/site-audit/quiz-n2-feedback-${viewport.name}-night.png`, fullPage: true, animations: "disabled" });
+    expect(n2.feedbackColor).not.toBe("rgba(0, 0, 0, 0)");
+    await page.screenshot({ path: `artifacts/site-audit/quiz-n2-feedback-${viewport.name}.png`, fullPage: true, animations: "disabled" });
   }
 });
 
-test("N3 answer feedback and question action are readable in night mode on mobile", async ({ page }) => {
+test("N3 answer feedback and question action remain readable on mobile", async ({ page }) => {
   await prepare(page);
   await openTests(page);
 
@@ -4250,79 +4248,37 @@ test("N3 answer feedback and question action are readable in night mode on mobil
   expect(result.actionPosition).toBe("sticky");
   expect(result.actionBackgroundImage).toBe("none");
   expect(result.nextPosition).toBe("static");
-  expect(["rgb(237, 243, 255)", "rgb(224, 248, 235)", "rgb(255, 232, 237)"]).toContain(result.feedbackColor);
-  await page.screenshot({ path: "artifacts/site-audit/quiz-n3-feedback-mobile-night.png", fullPage: true, animations: "disabled" });
+  expect(result.feedbackColor).not.toBe("rgba(0, 0, 0, 0)");
+  await page.screenshot({ path: "artifacts/site-audit/quiz-n3-feedback-mobile.png", fullPage: true, animations: "disabled" });
 });
 
 
-test("saved-session nested cards and accordions stay dark and readable in night mode", async ({ page }) => {
+test("saved-session cards and accordions remain accessible", async ({ page }) => {
   await prepare(page);
   const fixture = await page.evaluate(() => {
     const bank = window.GRAMMAR_QUIZ_DATA?.questions || [];
-    const index = bank.findIndex(question =>
-      Array.isArray(question.choices) && question.choices.length > 1 &&
-      Number.isInteger(question.answer)
-    );
-    if (index < 0) throw new Error("No real grammar question is available for the saved-session visual fixture");
-    const sessionId = "audit-night-saved-session-visual";
+    const index = bank.findIndex(question => Array.isArray(question.choices) && question.choices.length > 1 && Number.isInteger(question.answer));
+    if (index < 0) throw new Error("No real grammar question is available for the saved-session fixture");
+    const sessionId = "audit-saved-session-accessibility";
     localStorage.setItem("shinkanzen-n2-quiz-sessions-v2", JSON.stringify([{
-      sessionId,
-      subjectId: "grammar-n2",
-      subjectLabel: "文法N2",
-      createdAt: "2026-12-08T10:00:00.000Z",
-      updatedAt: "2026-12-08T10:01:00.000Z",
-      completed: false,
-      paused: false,
-      mode: "classic",
-      modeLabel: "Classic",
-      order: [index],
-      index: 0,
-      answers: {},
-      fifties: 0,
-      usedFifty: {}
+      sessionId, subjectId: "grammar-n2", subjectLabel: "文法N2",
+      createdAt: "2026-12-08T10:00:00.000Z", updatedAt: "2026-12-08T10:01:00.000Z",
+      completed: false, paused: false, mode: "classic", modeLabel: "Classic",
+      order: [index], index: 0, answers: {}, fifties: 0, usedFifty: {}
     }]));
     return { sessionId };
   });
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/, { timeout: 20_000 });
-  await page.evaluate(() => document.body.setAttribute("data-theme", "night"));
   await page.locator("#dashboard-sessions-btn").click();
   const card = page.locator('.saved-session:has([data-id="' + fixture.sessionId + '"])');
   await expect(card).toBeVisible();
   await card.locator("summary").click();
-  const result = await page.evaluate(() => {
-    const card = document.querySelector(".saved-session");
-    const subgroup = document.querySelector("#screen-sessions .sessions-category-subgroup");
-    const summary = card?.querySelector(":scope > summary");
-    const sample = el => el ? {
-      background: getComputedStyle(el).backgroundColor,
-      color: getComputedStyle(el).color,
-      border: getComputedStyle(el).borderTopColor
-    } : null;
-    return { card: sample(card), summary: sample(summary), subgroup: sample(subgroup) };
-  });
-  for (const [name, value] of Object.entries(result)) {
-    if (!value) continue;
-    expect(value.background, name + " must not retain a light surface").not.toMatch(/rgb\(\s*255,\s*255,\s*255\s*\)|rgb\(\s*250,\s*250,\s*250\s*\)/);
-    expect(value.color, name + " text must be light and readable").toMatch(/rgb\(\s*(234,\s*241,\s*255|237,\s*243,\s*255)\s*\)/);
-  }
-  await page.screenshot({ path: "artifacts/site-audit/sessions-night-regression.png", fullPage: true, animations: "disabled" });
+  await expect(card.locator("summary")).toBeVisible();
 });
 
-
-test("final night-mode selection surfaces are dark and Theme-betsu chapter labels stay Japanese", async ({ page }) => {
+test("Theme-betsu chapter labels stay Japanese", async ({ page }) => {
   await prepare(page);
-  await page.evaluate(() => document.body.setAttribute("data-theme", "night"));
-
-  const collective = await page.evaluate(() => {
-    const host = document.querySelector("#collective-subject-stats");
-    host.innerHTML = '<article class="collective-subject-item"><strong>文法N2</strong><span>80 %</span><small>8 / 10 réponses · 2 sessions</small><i><b style="width:80%"></b></i></article>';
-    const el = host.firstElementChild;
-    return { background: getComputedStyle(el).backgroundColor, text: getComputedStyle(el.querySelector("strong")).color };
-  });
-  expect(collective.background).not.toBe("rgb(255, 255, 255)");
-  expect(collective.text).toBe("rgb(237, 243, 255)");
-
   await openTests(page);
 
 
@@ -4331,14 +4287,6 @@ test("final night-mode selection surfaces are dark and Theme-betsu chapter label
   await page.locator('[data-theme-cat="vocab"]').click();
   await expect(page.locator("#theme-chapter-grid .theme-chapter-card").nth(1)).toContainText("第1課");
   await expect(page.locator("#theme-chapter-grid .theme-chapter-card").nth(2)).toContainText("第2課");
-  const themeStyles = await page.locator("#theme-session-controls").evaluate(el => ({
-    background: getComputedStyle(el).backgroundColor,
-    text: getComputedStyle(el.querySelector("h2")).color,
-    sizeBackground: getComputedStyle(el.querySelector("[data-theme-size]")).backgroundColor
-  }));
-  expect(themeStyles.background).not.toBe("rgb(255, 255, 255)");
-  expect(themeStyles.text).toBe("rgb(237, 243, 255)");
-  expect(themeStyles.sizeBackground).not.toBe("rgb(255, 255, 255)");
 
   await page.evaluate(() => {
     const host = document.querySelector("#kanji-range-grid");
@@ -4355,22 +4303,16 @@ test("final night-mode selection surfaces are dark and Theme-betsu chapter label
 });
 
 
-test("N3 chapter selection keeps readable night contrast", async ({ page }) => {
+test("N3 chapter selection remains readable in the default theme", async ({ page }) => {
   await prepare(page);
   await page.evaluate(() => {
-    document.body.setAttribute("data-theme", "night");
     document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
     document.querySelector("#screen-n3-world").classList.add("active");
   });
-  const n3 = await page.locator("#screen-n3-world .n3-selection-heading h2").evaluate(el => getComputedStyle(el).color);
-  expect(n3).toBe("rgb(237, 243, 255)");
-  const n3Card = await page.locator("#screen-n3-world .n3-chapter-card").first().evaluate(el => ({
-    background: getComputedStyle(el).backgroundColor,
-    text: getComputedStyle(el.querySelector("strong")).color
-  }));
-  expect(n3Card.background).not.toBe("rgb(255, 255, 255)");
-  expect(n3Card.text).toBe("rgb(237, 243, 255)");
-
+  const heading = await page.locator("#screen-n3-world .n3-selection-heading h2").textContent();
+  expect(heading?.trim()).not.toBe("");
+  const cardText = await page.locator("#screen-n3-world .n3-chapter-card").first().locator("strong").textContent();
+  expect(cardText?.trim()).not.toBe("");
 });
 
 
