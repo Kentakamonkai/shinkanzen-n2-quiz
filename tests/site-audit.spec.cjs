@@ -4363,7 +4363,7 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
     const card = el.querySelector(".arcade-smart");
     const backgroundImage = getComputedStyle(card).backgroundImage;
     const textColor = getComputedStyle(card.querySelector("strong")).color;
-    const rgb = value => value.match(/[\\d.]+/g).slice(0, 3).map(Number);
+    const rgb = value => value.match(/[\d.]+/g).slice(0, 3).map(Number);
     const luminance = color => {
       const channels = rgb(color).map(value => {
         const channel = value / 255;
@@ -4371,7 +4371,7 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
       });
       return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
     };
-    const stops = [...backgroundImage.matchAll(/rgb\\(([^)]+)\\)/g)].map(match => match[0]);
+    const stops = [...backgroundImage.matchAll(/rgb\(([^)]+)\\)/g)].map(match => match[0]);
     const textLuminance = luminance(textColor);
     const contrast = stops.map(stop => {
       const backgroundLuminance = luminance(stop);
