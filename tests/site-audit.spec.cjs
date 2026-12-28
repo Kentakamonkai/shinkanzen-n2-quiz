@@ -4359,14 +4359,34 @@ test("arcade mini-games use all five real subject pools and keep a compact reada
     document.querySelector("#screen-dashboard").classList.add("active");
     document.body.removeAttribute("data-theme");
   });
-  const arcade = await page.locator("#screen-dashboard .game-grid.arcade-grid").evaluate(el => ({
-    columns: getComputedStyle(el).gridTemplateColumns,
-    smartBackground: getComputedStyle(el.querySelector(".arcade-smart")).backgroundColor,
-    smartText: getComputedStyle(el.querySelector(".arcade-smart strong")).color
-  }));
-  expect(arcade.columns.trim().split(/\s+/)).toHaveLength(2);
-  expect(arcade.smartBackground).not.toBe("rgb(255, 255, 255)");
-  expect(arcade.smartText).not.toBe("rgb(255, 255, 255)");
+  const arcade = await page.locator("#screen-dashboard .game-grid.arcade-grid").evaluate(el => {
+    const card = el.querySelector(".arcade-smart");
+    const backgroundImage = getComputedStyle(card).backgroundImage;
+    const textColor = getComputedStyle(card.querySelector("strong")).color;
+    const rgb = value => value.match(/[\\d.]+/g).slice(0, 3).map(Number);
+    const luminance = color => {
+      const channels = rgb(color).map(value => {
+        const channel = value / 255;
+        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+      });
+      return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+    };
+    const stops = [...backgroundImage.matchAll(/rgb\\(([^)]+)\\)/g)].map(match => match[0]);
+    const textLuminance = luminance(textColor);
+    const contrast = stops.map(stop => {
+      const backgroundLuminance = luminance(stop);
+      return (Math.max(textLuminance, backgroundLuminance) + 0.05) /
+        (Math.min(textLuminance, backgroundLuminance) + 0.05);
+    });
+    return {
+      columns: getComputedStyle(el).gridTemplateColumns,
+      backgroundImage,
+      minimumTextContrast: contrast.length ? Math.min(...contrast) : 0
+    };
+  });
+  expect(arcade.columns.trim().split(/\\s+/)).toHaveLength(2);
+  expect(arcade.backgroundImage).toContain("linear-gradient");
+  expect(arcade.minimumTextContrast).toBeGreaterThanOrEqual(4.5);
 });
 
 test("all 348 New Gen expressions render individually without neighboring sprite fragments", async ({ page }) => {
