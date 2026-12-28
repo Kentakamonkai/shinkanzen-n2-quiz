@@ -14,7 +14,8 @@ assert.match(app,/const jumpAllowed=state\.mode==="classic"&&state\.subjectId!==
 assert.match(random,/function isReadingQuestion\(question\)/);
 assert.match(random,/const targetNonReading=Math.min\(nonReadingQuestions\.length,readingQuestions\.length\?Math.max\(0,limit-1\):limit\)/,"mixed random sessions prioritize non-reading questions when available");
 assert.match(random,/const nonReadingQuestions=all\.filter\(question=>!isReadingQuestion\(question\)\)/);
-assert.match(random,/SUBJECT_ORDER\.forEach\(subject=>\{/);
+assert.match(random,/activeSubjectOrder\(\)\.forEach\(subject=>\{/,"the balanced selector must iterate the subjects available in the active course");
+assert.match(random,/function activeSubjectOrder\(\)/,"subject coverage must be course-aware");
 assert.match(html,/random-all-quiz\.js\?v=20261212-random-restart-reading1/);
 assert.match(worker,/akamonkai-study-pwa-v[0-9]+/);
 console.log("Random restart and reading-frequency regression checks passed.");

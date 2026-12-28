@@ -50,6 +50,8 @@
       const href = el.getAttribute('href');
       if (href && href.startsWith('#')) el.setAttribute('href', '#chuukyu2-' + href.slice(1));
     });
+    if (clone.id === 'chuukyu2-mini-game-dialog') return;
+    clone.querySelectorAll('#chuukyu2-mini-game-dialog').forEach(dialog => dialog.remove());
     clone.querySelectorAll('button,input,select,textarea').forEach(control => {
       const originalId = control.id.replace(/^chuukyu2-/, '');
       if (['dashboard-progress-btn','dashboard-sessions-btn','dashboard-mistakes-btn'].includes(originalId)) {
@@ -68,14 +70,58 @@
           localStorage.setItem('kimatsu-active-course', '2');
           if (typeof screen === 'function') screen(destination);
         });
+      } else if ([
+        'dashboard-courses-btn','dashboard-tests-btn','random-all-start'
+      ].includes(originalId)) {
+        control.disabled = false;
+        control.removeAttribute('aria-disabled');
+        control.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+          window.KIMATSU_ACTIVE_COURSE = '2';
+          localStorage.setItem('kimatsu-active-course', '2');
+          document.getElementById(originalId)?.click();
+        });
+      } else if (control.hasAttribute('data-random-count') || control.matches('.game-card[data-mode]')) {
+        control.disabled = false;
+        control.removeAttribute('aria-disabled');
       } else {
         control.disabled = true;
         control.setAttribute('aria-disabled', 'true');
-        if (control.tagName === 'BUTTON') control.title = '中級2の cours et tests seront raccordés ultérieurement';
+        if (control.tagName === 'BUTTON') control.title = 'この機能は中級2ではまだ利用できません';
       }
     });
     clone.classList.add('chuukyu2-home-copy');
     secondScreen.append(clone);
+  });
+
+  // Keep one shared arcade dialog outside both dashboards so it can open above
+  // the active course screen without duplicate IDs or hidden ancestors.
+  const arcadeDialog = dashboard.querySelector('#mini-game-dialog');
+  if (arcadeDialog) document.body.append(arcadeDialog);
+
+  secondScreen.addEventListener('click', event => {
+    const game = event.target.closest('.game-card[data-mode]');
+    if (game) {
+      event.preventDefault();
+      event.stopPropagation();
+      window.KIMATSU_ACTIVE_COURSE = '2';
+      localStorage.setItem('kimatsu-active-course', '2');
+      dashboard.querySelector('.game-card[data-mode="' + game.dataset.mode + '"]')?.click();
+      return;
+    }
+    const count = event.target.closest('[data-random-count]');
+    if (count) {
+      event.preventDefault();
+      event.stopPropagation();
+      const value = count.dataset.randomCount;
+      dashboard.querySelector('[data-random-count="' + value + '"]')?.click();
+      secondScreen.querySelectorAll('[data-random-count]').forEach(button => {
+        const selected = button.dataset.randomCount === value;
+        button.classList.toggle('is-selected', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+    }
   });
 
   const footer = document.createElement('div');

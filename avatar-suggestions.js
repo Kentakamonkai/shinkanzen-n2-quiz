@@ -32,7 +32,11 @@ function locale(){const value=localStorage.getItem("shinkanzenN2Language")||docu
 function copy(){return COPY[locale()];}
 function triggerLabel(){return copy().trigger;}
 function triggerDescription(){return copy().description;}
-function choose(){return SUBJECTS[Math.floor(Math.random()*SUBJECTS.length)];}
+function choose(){
+ const courseTwo=localStorage.getItem("kimatsu-active-course")==="2"||window.KIMATSU_ACTIVE_COURSE==="2";
+ const available=courseTwo?SUBJECTS.filter(subject=>subject.id!=="n3"&&subject.id!=="vocab"):SUBJECTS;
+ return available[Math.floor(Math.random()*available.length)];
+}
 function renderCopy(){
  const words=copy();
  speech.textContent=words.speech.replace("{subject}",selected?.name||"");
