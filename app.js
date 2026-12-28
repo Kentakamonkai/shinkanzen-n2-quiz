@@ -1159,7 +1159,7 @@ async function startSelectedMode(mode){
 
 function screen(name){
   if(name==="home")name=currentHomeScreen();
-  if(name==="dashboard"&&activeCourseId()==="2")name="dashboard-chuukyu2";
+  if(name==="dashboard"&&activeCourseId()==="2"&&document.getElementById("screen-dashboard-chuukyu2"))name="dashboard-chuukyu2";
   if(getExperienceMode()==="personalized"&&!localStorage.getItem(LANGUAGE_PREF_KEY)&&!["onboarding-language","settings"].includes(name))name="onboarding-language";
   if(getExperienceMode()==="personalized"&&localStorage.getItem(LANGUAGE_PREF_KEY)&&!player.setupComplete&&!["profile","settings","onboarding-language","onboarding-intro","onboarding-avatar"].includes(name))name="onboarding-intro";
   const activeScreenId=document.querySelector(".screen.active")?.id||"";
