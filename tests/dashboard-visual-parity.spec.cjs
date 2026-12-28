@@ -187,3 +187,71 @@ test("full dashboard visual parity across desktop, tablet, mobile in the default
     '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>KIMATSU — Audit visuel des dashboards</title><style>body{font:16px system-ui;margin:24px;background:#111827;color:#f3f4f6}section{margin:32px 0;padding:18px;border:1px solid #374151;border-radius:12px}h1,h2{font-size:18px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0;min-width:0}figcaption{margin:0 0 8px;font-weight:700}img{display:block;width:100%;height:auto;border:1px solid #4b5563;background:#fff}@media(max-width:700px){.pair{grid-template-columns:1fr}}</style><h1>KIMATSU — Audit visuel des dashboards 中級1 / 中級2</h1><p>Comparaison de 4 formats d’écran et 2 thèmes. Le rapport JSON contient les dimensions et styles calculés contrôlés.</p>' + gallery + '</html>'
   );
 });
+
+
+test("all dashboard content sections stay visually aligned and usable at narrow and short viewports", async ({ page }) => {
+  await prepare(page);
+  const viewports = [
+    { name: "compact-mobile", width: 320, height: 740 },
+    { name: "mobile", width: 390, height: 844 },
+    { name: "mobile-landscape", width: 844, height: 390 },
+    { name: "small-tablet", width: 580, height: 900 },
+    { name: "tablet-landscape", width: 1024, height: 600 }
+  ];
+  const sections = [
+    ".random-all-portal",
+    ".collective-launch-panel",
+    ".game-zone"
+  ];
+
+  async function snapshot(rootSelector) {
+    return page.locator(rootSelector).evaluate((root, selectors) => {
+      return selectors.map(selector => {
+        const element = root.querySelector(selector);
+        if (!element) return { selector, missing: true };
+        const style = getComputedStyle(element);
+        const rect = element.getBoundingClientRect();
+        return {
+          selector,
+          display: style.display,
+          width: Math.round(rect.width * 100) / 100,
+          height: Math.round(rect.height * 100) / 100,
+          padding: style.padding,
+          gap: style.gap,
+          borderRadius: style.borderRadius,
+          backgroundColor: style.backgroundColor,
+          backgroundImage: style.backgroundImage,
+          boxShadow: style.boxShadow,
+          overflowX: style.overflowX
+        };
+      });
+    }, sections);
+  }
+
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.waitForTimeout(100);
+    await assertNoHorizontalOverflow(page, viewport.name + "/chuukyu1");
+    const first = await snapshot("#screen-dashboard");
+
+    await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
+    await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
+    await page.waitForTimeout(100);
+    await assertNoHorizontalOverflow(page, viewport.name + "/chuukyu2");
+    const second = await snapshot("#screen-dashboard-chuukyu2");
+
+    expect(first.every(item => !item.missing), viewport.name + " 中級1 sections must exist").toBe(true);
+    expect(second.every(item => !item.missing), viewport.name + " 中級2 sections must exist").toBe(true);
+    expect(second, viewport.name + " shared sections must preserve computed visual styling").toEqual(first);
+
+    const imageState = await page.locator("#screen-dashboard-chuukyu2 .game-zone img, #screen-dashboard-chuukyu2 .collective-launch-panel img").evaluateAll(images =>
+      images.map(img => ({ src: img.getAttribute("src"), complete: img.complete, naturalWidth: img.naturalWidth }))
+    );
+    expect(imageState.filter(image => image.src), viewport.name + " dashboard artwork must load").toEqual(
+      imageState.filter(image => image.src && image.complete && image.naturalWidth > 0)
+    );
+
+    await page.locator("#screen-dashboard-chuukyu2 .course-switcher [data-course='1']").click();
+    await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+  }
+});
