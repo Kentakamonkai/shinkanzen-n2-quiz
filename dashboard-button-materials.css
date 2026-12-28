@@ -219,5 +219,6 @@
 
 /* Keep the Stats artwork's intentional two-pixel optical correction. */
 :is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{
-  transform:translate(-50%,calc(-50% + 2px))!important;
+  top:calc(50% + 2px)!important;
+  transform:translate(-50%,-50%)!important;
 }
