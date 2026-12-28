@@ -4596,6 +4596,7 @@ test("main revisions panel and artwork buttons retain the approved metallic/artw
     await expect(buttons).toHaveCount(2);
     for (const button of await buttons.all()) {
       await expect(button).toBeVisible();
+      await expect.poll(() => button.locator(".main-revision-art").evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
       const style = await button.evaluate(node => {
         const computed = getComputedStyle(node);
         const art = node.querySelector(".main-revision-art");
