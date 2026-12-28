@@ -20,11 +20,11 @@ function extractObject(marker) {
     const char = source[index];
     if (quote) {
       if (escaped) escaped = false;
-      else if (char === "\\\\") escaped = true;
+      else if (char === "\\") escaped = true;
       else if (char === quote) quote = null;
       continue;
     }
-    if (char === '"' || char === "'" || char === "`") quote = char;
+    if (char === '"' || char === "'" || char === "\`") quote = char;
     else if (char === "{") depth++;
     else if (char === "}" && --depth === 0) {
       return vm.runInNewContext("(" + source.slice(start, index + 1) + ")");
@@ -48,7 +48,7 @@ test("avatar page guidance covers all 11 locales with identical non-empty keys",
 });
 
 test("non-Japanese avatar guidance does not contain untranslated Japanese kana", () => {
-  const japaneseKana = /[\\u3040-\\u30ff]/;
+  const japaneseKana = /[\u3040-\u30ff]/;
   for (const locale of locales) {
     for (const [key, value] of Object.entries(translations[locale])) {
       assert.equal(japaneseKana.test(value), false, locale + " / " + key + " contains Japanese kana");
