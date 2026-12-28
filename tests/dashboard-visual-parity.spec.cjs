@@ -83,11 +83,15 @@ async function collectComponents(page, rootSelector) {
 }
 
 async function assertNoHorizontalOverflow(page, label) {
-  const dimensions = await page.evaluate(() => ({
-    viewport: document.documentElement.clientWidth,
-    document: document.documentElement.scrollWidth,
-    body: document.body.scrollWidth
-  }));
+  const dimensions = await page.evaluate(() => {
+    const viewport = document.documentElement.clientWidth;
+    const offenders = [...document.querySelectorAll("body *")].map(element => {
+      const rect = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      return { tag: element.tagName.toLowerCase(), id: element.id || "", className: typeof element.className === "string" ? element.className.slice(0,120) : "", left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), position: style.position, display: style.display };
+    }).filter(item => item.display !== "none" && item.width > 0 && (item.left < -2 || item.right > viewport + 2)).sort((a,b) => Math.max(b.right-viewport,-b.left)-Math.max(a.right-viewport,-a.left)).slice(0,12);
+    return { viewport, document: document.documentElement.scrollWidth, body: document.body.scrollWidth, offenders };
+  });
   expect(dimensions.document, label + " document overflow: " + JSON.stringify(dimensions))
     .toBeLessThanOrEqual(dimensions.viewport + 2);
   expect(dimensions.body, label + " body overflow: " + JSON.stringify(dimensions))
