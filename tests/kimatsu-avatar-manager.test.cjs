@@ -45,7 +45,7 @@ test("the companion is non-interactive outside the dashboard, clickable on the d
   assert.match(css, /pointer-events:\s*none/);
   assert.match(css, /is-dashboard-interactive\s*\{\s*pointer-events:\s*auto;\s*cursor:\s*pointer/);
   assert.match(css, /is-quiz-screen\s*\{\s*bottom:\s*max\(4px/);
-  assert.match(css, /bottom:\s*calc\(76px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(css, /bottom:\s*calc\(112px \+ env\(safe-area-inset-bottom\)\)/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
