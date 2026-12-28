@@ -215,3 +215,9 @@
 :is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon{position:relative!important;display:grid!important;place-items:center!important;}
 :is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon>img{position:absolute!important;left:50%!important;top:50%!important;margin:0!important;transform:translate(-50%,-50%)!important;}
 :is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;}
+
+
+/* Keep the Stats artwork's intentional two-pixel optical correction. */
+:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{
+  transform:translate(-50%,calc(-50% + 2px))!important;
+}
