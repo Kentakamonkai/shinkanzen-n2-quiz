@@ -1266,7 +1266,7 @@ function kanjiRecordAsSession(record){
  const completed=!!(record.completed||record.completedAt);
  return {sessionId:String(record.id),subjectId:"kanji",subjectLabel:"漢字",createdAt:record.startedAt||record.updatedAt||new Date().toISOString(),updatedAt:record.updatedAt||record.completedAt||record.startedAt||new Date().toISOString(),completed,mode:"classic",modeLabel:"漢字",experienceMode:"kanji",kanjiSessionType:record.type||"selected",order:questions.map((_,index)=>index),answers,kanjiQuestionBank:questions,kanjiStudyData:{errors:Array.isArray(record.errors)?record.errors:[],reviewed:Number(record.reviewed)||answered,total:Number(record.total)||questions.length,legacy:!Array.isArray(record.questions)||record.questions.length===0},result:{score:correct,answered,accuracy:answered?Math.round(correct/answered*100):0,chapters:[],errors:[],missed:[]},fifties:0,usedFifty:{}};
 }
-function activeCourseId(){return window.KIMATSU_ACTIVE_COURSE==="2"?"2":"1";}
+function activeCourseId(){const persisted=localStorage.getItem("kimatsu-active-course");if(persisted==="1"||persisted==="2")return persisted;return window.KIMATSU_ACTIVE_COURSE==="2"?"2":"1";}
 function loadSessions(){
  let sessions=[];try{const value=JSON.parse(localStorage.getItem(SESSIONS_KEY)||"[]");sessions=Array.isArray(value)?value:[];}catch(error){}
  try{const history=JSON.parse(localStorage.getItem("shinkanzen-n3-study-v1")||"{}").sessions||[];if(Array.isArray(history))history.forEach(record=>{const converted=n3RecordAsSession(record);if(!converted)return;const index=sessions.findIndex(item=>item.sessionId===converted.sessionId);if(index>=0){if(new Date(converted.updatedAt)>new Date(sessions[index].updatedAt||0))sessions[index]=converted;}else sessions.push(converted);});}catch(error){}
