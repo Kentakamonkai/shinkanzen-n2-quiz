@@ -137,12 +137,18 @@ async function assertNoHorizontalOverflow(page, label) {
         position: style.position,
         transform: style.transform
       };
-    }).filter(item => item.right > viewport + 1 || item.left < -1)
-      .sort((a, b) => b.right - a.right).slice(0, 18);
+    }).filter(item => item.right > viewport + 1 || item.left < -1 || item.scrollWidth > item.clientWidth + 1)
+      .sort((a, b) => Math.max(b.right - viewport, b.scrollWidth - b.clientWidth) - Math.max(a.right - viewport, a.scrollWidth - a.clientWidth)).slice(0, 30);
+    const pseudo = ["html","body"].flatMap(selector => ["::before","::after"].map(pseudo => {
+      const style = getComputedStyle(document.querySelector(selector), pseudo);
+      return {selector,pseudo,content:style.content,position:style.position,left:style.left,right:style.right,width:style.width,transform:style.transform};
+    }));
     return {
       viewport,
       document: document.documentElement.scrollWidth,
       body: document.body.scrollWidth,
+      root: {htmlClient:document.documentElement.clientWidth,htmlScroll:document.documentElement.scrollWidth,bodyClient:document.body.clientWidth,bodyScroll:document.body.scrollWidth},
+      pseudo,
       offenders
     };
   });
