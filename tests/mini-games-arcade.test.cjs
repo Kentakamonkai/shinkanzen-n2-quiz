@@ -31,10 +31,13 @@ test("Mini-jeux cards open a localized confirmation dialog before launching", ()
   assert.match(app, /mode!=="smart"\|\|smartUnlocked\(\)/);
 });
 
-test("Time Attack keeps all five subject choices in the refreshed selection screen", () => {
+test("Time Attack preserves 中級1 choices and scopes 中級2 to its available subjects", () => {
   for (const subject of ["all", "文法N2", "文法N3", "テーマ別", "語彙", "漢字"]) {
-    assert.ok(html.includes('data-time-attack-subject="' + subject + '"'), "missing subject " + subject);
+    assert.ok(html.includes('data-time-attack-subject="' + subject + '"'), "missing 中級1 subject " + subject);
   }
+  assert.match(app, /const courseTwo=activeCourseId\(\)==="2";/);
+  assert.match(app, /detail:"文法N2 · テーマ別 · 漢字"/);
+  assert.match(app, /activeCourseId\(\)==="2"&&\(subject==="文法N3"\|\|subject==="語彙"\)/);
   assert.match(app, /startTimeAttackForSubject\(button\.dataset\.timeAttackSubject\)/);
 });
 
