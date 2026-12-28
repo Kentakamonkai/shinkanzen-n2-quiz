@@ -146,7 +146,8 @@
       showCourse('2');
     }
   });
-  courseRestoreObserver.observe(dashboard, {
+  courseRestoreObserver.observe(document.documentElement, {
+    subtree: true,
     attributes: true,
     attributeFilter: ['class']
   });
