@@ -5859,3 +5859,6 @@ body[data-theme="night"] #screen-n3-world .n3-chapter-card{
 :is(#screen-dashboard,#screen-dashboard-chuukyu2) .main-revisions-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;min-width:0}
 :is(#screen-dashboard,#screen-dashboard-chuukyu2) .main-revision-choice{min-width:0;width:100%}
 #screen-dashboard .arcade-smart strong,#screen-dashboard .arcade-smart p{color:#edf5ff!important}
+
+/* Keep the oversized decorative settings artwork from intercepting adjacent header controls. */
+#settings-open .settings-button-art{pointer-events:none!important}
