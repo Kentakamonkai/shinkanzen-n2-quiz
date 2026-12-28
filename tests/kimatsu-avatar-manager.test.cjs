@@ -45,13 +45,13 @@ test("the companion is non-interactive outside the dashboard, clickable on the d
   assert.match(css, /pointer-events:\s*none/);
   assert.match(css, /is-dashboard-interactive\s*\{\s*pointer-events:\s*auto;\s*cursor:\s*pointer/);
   assert.match(css, /is-quiz-screen\s*\{\s*bottom:\s*max\(4px/);
-  assert.match(css, /bottom:\s*calc\(76px \+ env\(safe-area-inset-bottom\)\)/);
+  assert.match(css, /bottom:\s*calc\(112px \+ env\(safe-area-inset-bottom\)\)/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
 test("the manager script and companion stylesheet are loaded and precached with a refreshed PWA cache", () => {
   assert.match(html, /kimatsu-avatar-manager\.js\?v=20261223-page-guidance1/);
-  assert.match(html, /kimatsu-avatar-manager\.css\?v=20261221-avatar-companion-interaction1/);
+  assert.match(html, /kimatsu-avatar-manager\.css\?v=20261228-pr527-real-fixes2/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.js/);
   assert.match(worker, /\.\/kimatsu-avatar-manager\.css/);
   assert.match(worker, /akamonkai-study-pwa-v\d+/);

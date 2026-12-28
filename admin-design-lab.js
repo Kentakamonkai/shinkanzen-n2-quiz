@@ -1,7 +1,6 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
-const STORE="kimatsu-design-lab-favorites-v1";
 const tr=(key,fallback)=>window.adminTranslate?.(key)||fallback;
 const actions=[["◉",tr("profile","Profile")],["↗",tr("stats","Stats")],["▤",tr("sessions","Sessions")],["✎",tr("errors","Errors")]];
 const variants=[
@@ -30,8 +29,6 @@ function profile(){
  const avatarId=Number.isInteger(Number(p.avatarId))?Number(p.avatarId):4;
  return {name:p.name||"KENTA",title:p.title||"Débutant",level,within:xp,needed,avatarId};
 }
-function favorites(){try{return JSON.parse(localStorage.getItem(STORE)||"[]");}catch(e){return [];}}
-function saveFavorites(v){try{localStorage.setItem(STORE,JSON.stringify(v));}catch(e){}}
 function countdown(){return '<div class="lab-countdown"><span class="lab-countdown-mark">◷</span><span>'+tr("countdown","COUNTDOWN")+'</span><b>'+tr("independentAccess","INDEPENDENT ACCESS")+'</b></div>';}
 function actionsMarkup(layout){
  return '<div class="lab-actions lab-actions-'+layout+'">'+actions.map(([icon,label])=>'<span class="lab-action"><i aria-hidden="true">'+icon+'</i><small>'+label+'</small></span>').join("")+'</div>';
@@ -55,22 +52,14 @@ function cardMarkup(v,p){
  case "metal": body='<div class="lab-card-main">'+identity+level+'</div><div class="lab-metal-bottom">'+avatar+xp+'</div>'+actionsMarkup(v.layout);break;
  case "console": body='<div class="lab-console-top">'+avatar+identity+level+'</div>'+xp+actionsMarkup(v.layout);break;
  }
- return '<article class="lab-experiment"><header><div><small>'+tr("prototype","PROTOTYPE")+' '+v.id+'</small><h3>'+v.name+'</h3><p>'+v.note+'</p></div><button class="lab-favorite" type="button" data-favorite="'+v.id+'" aria-pressed="false">'+tr("keep","Save")+'</button></header><div class="lab-preview lab-split lab-variant-'+v.id+'"><div class="lab-player-card lab-frame-'+(v.frame||v.id)+'">'+body+'</div>'+countdown()+'</div></article>';
+ return '<article class="lab-experiment"><header><div><small>'+tr("prototype","PROTOTYPE")+' '+v.id+'</small><h3>'+v.name+'</h3><p>'+v.note+'</p></div></header><div class="lab-preview lab-split lab-variant-'+v.id+'"><div class="lab-player-card lab-frame-'+(v.frame||v.id)+'">'+body+'</div>'+countdown()+'</div></article>';
 }
 function render(){
  const el=$("admin-player-card-experiments");if(!el)return;
- const p=profile(),saved=favorites();
+ const p=profile();
  el.innerHTML=variants.map(v=>cardMarkup(v,p)).join("");
  window.NewGenAvatarRuntime?.hydrate?.(el);
- el.querySelectorAll("[data-favorite]").forEach(btn=>{
-  const id=btn.dataset.favorite,active=saved.includes(id);
-  btn.classList.toggle("is-saved",active);btn.setAttribute("aria-pressed",String(active));btn.textContent=active?"★ "+tr("kept","Saved"):"☆ "+tr("keep","Save");
- });
- el.onclick=e=>{
-  const btn=e.target.closest("[data-favorite]");if(!btn)return;
-  const id=btn.dataset.favorite,now=favorites(),next=now.includes(id)?now.filter(x=>x!==id):[...now,id];
-  saveFavorites(next);btn.classList.toggle("is-saved",next.includes(id));btn.setAttribute("aria-pressed",String(next.includes(id)));btn.textContent=next.includes(id)?"★ "+tr("kept","Saved"):"☆ "+tr("keep","Save");
- };
+
 }
 function openLab(){
  const main=$("admin-main-view"),lab=$("admin-lab-view");

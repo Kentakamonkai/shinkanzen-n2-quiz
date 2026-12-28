@@ -256,7 +256,7 @@ function buildThemeQuestionPool(sourceQuestions,category){
   return {...q,id,_sourceSubject:"theme-betsu-"+category,ch:q.chapter||0};
  });
 }
-function chapterNumber(value){const match=String(value||"").match(/\\d+/);return match?Number(match[0]):0;}
+function chapterNumber(value){const match=String(value||"").match(/\d+/);return match?Number(match[0]):0;}
 function makeChuukyu2Questions(){
  if(!TB2)return [];
  if(category==="vocab"){
@@ -314,7 +314,7 @@ let projectedPool=sourcePool;
 if(courseLevel!=="chuukyu2"&&themeCanonicalAdapter){try{projectedPool=sourcePool.map(q=>themeCanonicalAdapter.toDisplayQuestion(q,category)||q);}catch(error){console.warn("[KOTOBA-01] Canonical テーマ別 projection mismatch; keeping the complete legacy question pool",error);projectedPool=sourcePool;}}
 const pool=buildThemeQuestionPool(projectedPool,category);
 questions=window.studyQuestionSelection?window.studyQuestionSelection.selectQuestions(pool,"theme-betsu-"+category,questionCount):shuffle(pool).slice(0,questionCount);
-pos=0;correct=0;checked=false;themeAnswers={};chapter=[...selectedChapters][0]||0;avatarTracker?.setContext?.({subject:"テーマ別"});avatarTracker?.reset();themeBank=questions.map(q=>({id:q.id,_canonicalQuestionId:q._canonicalQuestionId||q.canonicalId||null,term:category==="vocab"?(q.term||q.answer):"",grammar:category==="grammar"?(q.grammarName||""):"",grammarName:q.grammarName||"",kanji:category==="kanji"?q.prompt:"",prompt:q.prompt,choices:q.type==="choice"?q.choices.slice():[q.answer,"","",""],answer:q.type==="choice"?q.choices.indexOf(q.answer):0,ch:q.chapter||0,kind:category==="kanji"?"kanji":"blank",meaning:q.meaning||"",form:q.form||"",example:q.example||"",courseLevel,promptTranslations:q.promptTranslations||null,sentenceTranslations:q.sentenceTranslations||null,_canonicalSourceId:q._canonicalSourceId||"",_sourceSubject:"theme-betsu-"+category}));
+pos=0;correct=0;checked=false;themeAnswers={};chapter=[...selectedChapters][0]||0;avatarTracker?.setContext?.({subject:"テーマ別"});avatarTracker?.reset();themeBank=questions.map(q=>({id:q.id,type:q.type,group:q.group||"",_canonicalQuestionId:q._canonicalQuestionId||q.canonicalId||null,term:category==="vocab"?(q.term||q.answer):"",grammar:category==="grammar"?(q.grammarName||""):"",grammarName:q.grammarName||"",kanji:category==="kanji"?q.prompt:"",prompt:q.prompt,choices:q.type==="choice"?q.choices.slice():[q.answer,"","",""],answer:q.type==="choice"?q.choices.indexOf(q.answer):0,ch:q.chapter||0,kind:category==="kanji"?"kanji":"blank",meaning:q.meaning||"",form:q.form||"",example:q.example||"",courseLevel,promptTranslations:q.promptTranslations||null,sentenceTranslations:q.sentenceTranslations||null,_canonicalSourceId:q._canonicalSourceId||"",_sourceSubject:"theme-betsu-"+category}));
 themeSessionId="theme-"+courseLevel+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,8);themeSessionCreatedAt=new Date().toISOString();persistThemeSession(false);
 $("theme-practice-panel").classList.remove("hidden");$("theme-chapter-panel").classList.add("hidden");$("theme-back").classList.add("hidden");render();
 }
@@ -369,4 +369,46 @@ function finish(){avatarTracker?.complete();persistThemeSession(true);if(questio
 document.addEventListener("click",e=>{if(e.target.closest("#theme-report-question-btn")){reportThemeQuestion();return;}if(e.target.closest("[data-theme-category-back]")){screen("tests");return;}const cat=e.target.closest("[data-theme-cat]");if(cat){choose(cat.dataset.themeCat);return;}const ch=e.target.closest("[data-theme-ch]");if(ch){if(ch.dataset.themeCh==="all"){chaptersForLevel().forEach(n=>selectedChapters.add(n));}else{const n=Number(ch.dataset.themeCh);selectedChapters.has(n)?selectedChapters.delete(n):selectedChapters.add(n);}renderChapterSelection();return;}const sz=e.target.closest("[data-theme-size]");if(sz){questionCount=Number(sz.dataset.themeSize);renderChapterSelection();return;}if(e.target.closest("#theme-selection-start")){if(selectedChapters.size)begin();return;}const op=e.target.closest("[data-theme-option]");if(op&&!checked){document.querySelectorAll(".theme-option").forEach(b=>b.classList.remove("selected"));op.classList.add("selected");check();}});
 $("language-select")?.addEventListener("change",()=>{if(!$("theme-chapter-panel").classList.contains("hidden"))renderChapterSelection();});
  $("dashboard-theme-betsu")?.addEventListener("click",open);$("theme-back")?.addEventListener("click",()=>{if(!$("theme-practice-panel").classList.contains("hidden")){return;}else screen("tests");});$("theme-check")?.addEventListener("click",check);$("theme-next")?.addEventListener("click",()=>{pos++;render();});
+
+function resumeSavedThemeSession(session){
+ if(!session||!Array.isArray(session.themeQuestionBank)||!["vocab","grammar","kanji"].includes(session.themeCategory))return false;
+ courseLevel=session.themeCourseLevel==="chuukyu2"||String(session.courseId)==="2"?"chuukyu2":"chuukyu1";
+ category=session.themeCategory;
+ chapter=Number(session.themeChapter)||0;
+ selectedChapters.clear();
+ const savedChapters=Array.isArray(session.themeChapters)?session.themeChapters:[chapter];
+ savedChapters.forEach(value=>{const n=Number(value);if(Number.isInteger(n)&&n>0)selectedChapters.add(n);});
+ themeSessionId=String(session.sessionId||"");
+ themeSessionCreatedAt=session.createdAt||new Date().toISOString();
+ themeBank=session.themeQuestionBank.map(question=>({...question,choices:Array.isArray(question.choices)?question.choices.slice():[]}));
+ themeAnswers={...(session.answers||{})};
+ correct=Number(session.score)||0;
+ questions=themeBank.map(question=>{
+  const choices=Array.isArray(question.choices)?question.choices.slice():[];
+  const answerIndex=Number(question.answer);
+  const answer=Number.isInteger(answerIndex)?(choices[answerIndex]??choices[0]??""):String(question.answer||"");
+  return {...question,type:question.type==="text"||category==="kanji"?"text":"choice",choices:question.type==="text"||category==="kanji"?[]:choices,answer,chapter:Number(question.ch||question.chapter)||chapter};
+ });
+ if(!questions.length)return false;
+ questionCount=questions.length;
+ const answeredCount=Object.keys(themeAnswers).length;
+ const storedIndex=Number.isInteger(Number(session.index))?Number(session.index):0;
+ pos=Math.max(0,Math.min(questions.length-1,Math.max(storedIndex,answeredCount)));
+ checked=false;
+ window.KIMATSU_ACTIVE_COURSE=courseLevel==="chuukyu2"?"2":"1";
+ localStorage.setItem("kimatsu-active-course",window.KIMATSU_ACTIVE_COURSE);
+ $("theme-heading").textContent=L().pageTitle;
+ renderCategorySelection();
+ renderChapterSelection();
+ $("theme-category-title").textContent=({vocab:L().vocabCategory,grammar:L().grammarCategory,kanji:L().kanjiCategory})[category];
+ avatarTracker?.setContext?.({subject:"テーマ別"});
+ avatarTracker?.reset();
+ screen("theme-betsu");
+ $("theme-practice-panel").classList.remove("hidden");
+ $("theme-chapter-panel").classList.add("hidden");
+ $("theme-back").classList.add("hidden");
+ render();
+ return true;
+}
+window.ThemeBetsu={resume:resumeSavedThemeSession};
 })();

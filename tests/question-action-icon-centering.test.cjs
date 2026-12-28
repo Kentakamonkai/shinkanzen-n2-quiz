@@ -3,28 +3,30 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const css = fs.readFileSync(path.join(__dirname, "..", "styles.css"), "utf8");
-const rules = css.slice(css.lastIndexOf("/* Pin question-action glyphs"));
+const root = path.join(__dirname, "..");
+const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 
-test("question action icons are absolutely centered in their button hit areas", () => {
-  assert.match(rules, /\.question-list-add-btn::before[\s\S]*?top:50%\s*!important/);
-  assert.match(rules, /left:50%\s*!important/);
-  assert.match(rules, /transform:translate\(-50%,-50%\)\s*!important/);
-  assert.match(rules, /font-size:16px\s*!important/);
-  assert.match(rules, /pointer-events:none/);
+test("question report icon is centered by the button's grid layout", () => {
+  assert.match(css, /\.question-meta-actions \.question-report-btn\{[\s\S]*?place-items:center!important/);
+  assert.match(css, /\.question-meta-actions \.question-report-btn::before\{[\s\S]*?display:grid!important/);
+  assert.match(css, /\.question-meta-actions \.question-report-btn::before\{[\s\S]*?width:100%!important/);
+  assert.match(css, /\.question-meta-actions \.question-report-btn::before\{[\s\S]*?height:100%!important/);
+  assert.match(css, /\.question-meta-actions \.question-report-btn::before\{[\s\S]*?place-items:center!important/);
 });
 
-test("question action icon CSS is cache-busted for the centering fix", () => {
-  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-  const worker = fs.readFileSync(path.join(__dirname, "..", "service-worker.js"), "utf8");
-  assert.match(html, /styles\.css\?v=[^"]+/);
-  assert.match(worker, /akamonkai-study-pwa-v\d+/);
+test("question action icon CSS is cache-busted for the current release", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
+  const version = html.match(/<meta name="app-version" content="([^"]+)"/)?.[1];
+  assert.ok(version);
+  assert.match(html, new RegExp("app\\.js\\?v=" + version));
+  assert.match(html, new RegExp("styles\\.css\\?v=" + version));
+  assert.match(worker, /akamonkai-study-pwa-v134/);
 });
 
-
-test("question action controls wrap inside their available card width", () => {
-  assert.match(rules, /\.question-meta-actions\{[\s\S]*?flex-wrap:wrap!important/);
-  assert.match(rules, /\.question-meta-actions \.question-list-add-btn,[\s\S]*?min-width:0!important/);
-  assert.match(rules, /overflow-wrap:anywhere!important/);
-  assert.match(rules, /@media\(max-width:420px\)/);
+test("question report controls remain compact and adapt on narrow screens", () => {
+  assert.match(css, /\.question-meta-actions\{[\s\S]*?flex-wrap:nowrap!important/);
+  assert.match(css, /\.question-meta-actions \.question-report-btn\{[\s\S]*?min-width:36px!important/);
+  assert.match(css, /overflow-wrap:anywhere!important/);
+  assert.match(css, /@media\(max-width:520px\)[\s\S]*?\.n3-question-meta,\.theme-question-meta\{[\s\S]*?flex-wrap:wrap!important/);
 });

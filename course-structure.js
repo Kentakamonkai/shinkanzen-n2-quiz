@@ -127,6 +127,31 @@
     if (button) showCourse(button.dataset.course);
   }));
   footer.querySelector('[data-course-back]').addEventListener('click', () => showCourse('1'));
-  if (window.KIMATSU_ACTIVE_COURSE === '2') showCourse('2');
-  else selectCourse('1');
+  if (window.KIMATSU_ACTIVE_COURSE === '2') {
+    showCourse('2');
+  } else {
+    selectCourse('1');
+  }
+
+  // The main application and the dynamically-created course dashboard are
+  // initialized by separate classic scripts. A later startup render can
+  // reactivate the default dashboard after this module has restored 中級2.
+  // Observe only screen activation; redirect a late 中級1 dashboard render
+  // back to the persisted 中級2 dashboard without changing the saved choice.
+  const courseRestoreObserver = new MutationObserver(() => {
+    if (
+      localStorage.getItem('kimatsu-active-course') === '2' &&
+      dashboard.classList.contains('active')
+    ) {
+      showCourse('2');
+    }
+  });
+  courseRestoreObserver.observe(document.documentElement, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class']
+  });
+  window.addEventListener('pageshow', () => {
+    if (localStorage.getItem('kimatsu-active-course') === '2') showCourse('2');
+  });
 })();

@@ -79,3 +79,33 @@
   :is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-caption{font-size:9px;line-height:1.2}
   :is(:is(#screen-dashboard, #screen-dashboard-chuukyu2), :is(#screen-dashboard, #screen-dashboard-chuukyu2)-chuukyu2) .main-revision-courses + #main-revision-courses-caption{transform:translateY(-43px)}
 }
+
+
+/* PR #527: final, explicit responsive two-column launch grid. */
+#screen-dashboard .main-revisions-actions,
+#screen-dashboard-chuukyu2 .main-revisions-actions{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:start!important;
+  min-width:0!important;
+  width:100%;
+}
+#screen-dashboard .main-revision-choice,
+#screen-dashboard-chuukyu2 .main-revision-choice{display:flex;flex-direction:column;align-items:center;min-width:0;width:100%;}
+#screen-dashboard .main-revision-choice .main-revision-button,
+#screen-dashboard-chuukyu2 .main-revision-choice .main-revision-button{width:100%;min-width:0;justify-content:center;}
+
+
+
+/* The report control is icon-only on narrow screens; keep its accessible name. */
+@media(max-width:640px){
+  #screen-quiz .question-meta{display:flex!important;flex-wrap:wrap!important;align-items:center!important;min-width:0!important;width:100%!important;}
+  #screen-quiz .question-meta-actions{display:flex!important;flex:0 1 auto!important;min-width:0!important;max-width:100%!important;width:auto!important;}
+  #screen-quiz .question-report-btn{overflow:hidden!important;white-space:nowrap!important;font-size:0!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;}
+  #screen-quiz .question-report-btn::before{content:"⚑";font-size:16px!important;line-height:1!important;}
+  #screen-quiz .question-card,#screen-quiz .quiz-layout{min-width:0!important;max-width:100%!important;}
+}
+
+
+
+

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v130";
+const CACHE_NAME = "akamonkai-study-pwa-v134";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -49,7 +49,6 @@ const APP_SHELL = [
   "./n2-extra-question-corrections.js",
   "./styles.css",
   "./tests-page-enhancements.css",
-  "./favorites.css?v=20261217-favorites-simple1",
   "./never-shown-questions.css",
   "./tests-page-enhancements.js",
   "./never-shown-questions.js",
@@ -121,7 +120,6 @@ const APP_SHELL = [
   "./assets/revisions-tests.webp",
   "./assets/settings-button-transparent.png",
   "./assets/admin-button-transparent.png",
-  "./assets/favorites-button-transparent.png",
   "./assets/courses-button-transparent.png",
   "./assets/tests-button-transparent.png",
   "./assets/mini-game-button-transparent.png",

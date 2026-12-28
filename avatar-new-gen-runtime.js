@@ -104,12 +104,12 @@ function renderInto(host,id,options={}){
  }
  host.dataset.newGenAvatarId=String(entry.id);
  host.dataset.newGenRenderedId=String(entry.id);
- host.classList.add("new-gen-avatar-art");host.replaceChildren();
+ host.classList.add("new-gen-avatar-art");host.style.cssText="position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden";host.replaceChildren();
  const canvas=document.createElement("canvas");
- canvas.setAttribute("role","img");canvas.className="new-gen-avatar-canvas";
+ canvas.setAttribute("role","img");canvas.className="new-gen-avatar-canvas";canvas.style.cssText="display:block;width:100%;height:100%;object-fit:contain";
  host.appendChild(canvas);
  const source=document.createElement("img");
- source.className="new-gen-avatar-source";source.alt="";source.decoding="async";source.loading="eager";host.appendChild(source);
+ source.className="new-gen-avatar-source";source.alt="";source.setAttribute("aria-hidden","true");source.decoding="async";source.loading="eager";source.style.cssText="position:absolute!important;left:0!important;top:0!important;width:1px!important;height:1px!important;max-width:1px!important;max-height:1px!important;opacity:0!important;pointer-events:none!important";host.appendChild(source);
  state={entry,host,canvas,source,token:0,expression:"neutral"};
  states.set(host,state);
  const beginLoad=()=>renderExpression(state,options.expression||"neutral");

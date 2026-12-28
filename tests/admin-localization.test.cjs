@@ -91,7 +91,8 @@ test("admin history and design lab copy covers all 11 locales", () => {
 test("admin history and design lab use localized runtime labels", () => {
   const lab = fs.readFileSync(path.join(__dirname, "..", "admin-design-lab.js"), "utf8");
   for (const key of ["historyCount","historyEmpty","currentVersion","mergedUpdate","pullRequest"]) assert.ok(adminSource.includes(key));
-  for (const key of ["prototype","keep","kept","countdown","independentAccess","profile","stats","sessions","errors","level","exp","rank","playerId"]) assert.ok(lab.includes(key));
+  for (const key of ["prototype","countdown","independentAccess","profile","stats","sessions","errors","level","exp","rank","playerId"]) assert.ok(lab.includes(key));
+  assert.doesNotMatch(lab,/favorites|data-favorite|lab-favorite/);
   assert.ok(adminSource.includes("window.adminTranslate=adminText"));
   assert.ok(adminSource.includes("toLocaleDateString(adminLocale()"));
   assert.doesNotThrow(() => new Function(lab));

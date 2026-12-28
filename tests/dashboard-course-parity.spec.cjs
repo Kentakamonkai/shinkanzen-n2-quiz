@@ -30,8 +30,6 @@ async function collectDashboardStyles(page, rootSelector) {
       ".player-summary-copy",
       ".player-card-actions",
       ".player-card-actions .profile-detail-btn",
-      ".dashboard-quick-links",
-      ".dashboard-quick-links .dashboard-quick-link"
     ];
     const properties = [
       "display", "gap", "padding", "backgroundColor",

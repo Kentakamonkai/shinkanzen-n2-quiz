@@ -336,6 +336,9 @@
   }
 
   function init() {
+    // Keep the historical store/API available, but do not initialize the removed UI.
+    if (!document.getElementById("screen-question-lists")) return;
+
     const modal = document.createElement("div");
     modal.id = "question-list-modal";
     modal.className = "question-list-modal";
