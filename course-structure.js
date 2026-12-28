@@ -50,6 +50,7 @@
       const href = el.getAttribute('href');
       if (href && href.startsWith('#')) el.setAttribute('href', '#chuukyu2-' + href.slice(1));
     });
+    if (clone.id === 'chuukyu2-mini-game-dialog') return;
     clone.querySelectorAll('#chuukyu2-mini-game-dialog').forEach(dialog => dialog.remove());
     clone.querySelectorAll('button,input,select,textarea').forEach(control => {
       const originalId = control.id.replace(/^chuukyu2-/, '');
