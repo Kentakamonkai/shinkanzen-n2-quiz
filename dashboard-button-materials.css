@@ -209,3 +209,9 @@
   text-align:center!important;
   align-self:center!important;
 }
+
+
+/* PR #527: center every shortcut glyph against its circular medallion, not the label flow. */
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon{position:relative!important;display:grid!important;place-items:center!important;}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon>img{position:absolute!important;left:50%!important;top:50%!important;margin:0!important;transform:translate(-50%,-50%)!important;}
+:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;}
