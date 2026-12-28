@@ -108,3 +108,8 @@
   #screen-quiz .question-report-btn::before{content:"⚑";font-size:16px!important;line-height:1!important;}
   #screen-quiz .question-card,#screen-quiz .quiz-layout{min-width:0!important;max-width:100%!important;}
 }
+
+
+/* PR #527: place the Stats bitmap at a deterministic +2px from the button center. */
+:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon{position:relative!important;display:block!important;width:42px!important;height:42px!important;}
+:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{position:absolute!important;left:50%!important;top:calc(50% + 2px)!important;width:38px!important;height:38px!important;transform:translate(-50%,-50%)!important;margin:0!important;}
