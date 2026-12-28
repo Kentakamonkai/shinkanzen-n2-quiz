@@ -717,19 +717,6 @@ const BOSS_MIX_DESCRIPTION={
  be:"Змешаны рэжым: граматыка N2 і N3, лексіка, тэматычныя матэрыялы і кандзі."
 };
 let activeMiniGameDialogMode=null;
-const BOSS_MIX_DESCRIPTION_CHUUKYU2={
- fr:"Un mélange des matières disponibles dans le cours 中級2.",
- en:"A mix of the subjects available in 中級2.",
- vi:"Kết hợp các môn học hiện có trong khóa 中級2.",
- "zh-CN":"混合中級2课程中可用的科目。",
- "zh-TW":"混合中級2課程中可用的科目。",
- ko:"中級2 과정에서 이용할 수 있는 과목을 섞은 모드입니다.",
- es:"Una mezcla de las materias disponibles en el curso 中級2.",
- it:"Un mix delle materie disponibili nel corso 中級2.",
- ne:"中級2 पाठ्यक्रममा उपलब्ध विषयहरूको मिश्रण।",
- my:"中級2 သင်ရိုးတွင် ရရှိနိုင်သော ဘာသာရပ်များကို ပေါင်းစပ်ထားသည်။",
- be:"Змешванне прадметаў, даступных у курсе 中級2."
-};
 const COURSE2_ARCADE_COPY={
  fr:{boss:"Un mélange des matières disponibles dans 中級2.",timed:"Choisis une matière disponible dans 中級2 ou mélange-les."},
  en:{boss:"A mix of the subjects available in 中級2.",timed:"Choose an available 中級2 subject or mix them."},
