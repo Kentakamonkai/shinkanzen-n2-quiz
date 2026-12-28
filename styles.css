@@ -5862,3 +5862,39 @@ body[data-theme="night"] #screen-n3-world .n3-chapter-card{
 
 /* Keep the oversized decorative settings artwork from intercepting adjacent header controls. */
 #settings-open .settings-button-art{pointer-events:none!important}
+
+
+/* PR #527 real fix: keep the accessible report label clipped to its icon button
+   in every quiz layout, including the legacy N2 question header. */
+.question-report-btn{
+  position:relative!important;
+  display:inline-grid!important;
+  place-items:center!important;
+  flex:0 0 36px!important;
+  width:36px!important;
+  min-width:36px!important;
+  max-width:36px!important;
+  height:36px!important;
+  min-height:36px!important;
+  max-height:36px!important;
+  box-sizing:border-box!important;
+  padding:0!important;
+  overflow:hidden!important;
+  font-size:0!important;
+  line-height:0!important;
+  white-space:nowrap!important;
+}
+.question-report-btn .question-action-sr-label{
+  position:absolute!important;
+  inset:auto!important;
+  left:50%!important;
+  top:50%!important;
+  width:1px!important;
+  height:1px!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  transform:translate(-50%,-50%)!important;
+  white-space:nowrap!important;
+}
