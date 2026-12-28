@@ -28,7 +28,14 @@ test("中級2 テーマ別 data bank contains all six lessons and all question c
 });
 test("テーマ別 opens directly in the active course without an in-module level selector",()=>{
  const source=fs.readFileSync(path.join(root,"theme-betsu.js"),"utf8");
- assert.match(source,/function open\(\)\{courseLevel=window\.KIMATSU_ACTIVE_COURSE==="2"\?"chuukyu2":"chuukyu1"/);
+ assert.match(source,/function open\(\)\{courseLevel=window\.KIMATSU_ACTIVE_COURSE==="2"\?"chuukyu2":"chuukyu1";if\(courseLevel==="chuukyu2"&&!TB2\)/);
+ assert.doesNotMatch(source,/vocabPendingLabel|courseLevel==="chuukyu2"&&id==="vocab"|category==="vocab"\)return \[\]|session\.themeCategory==="vocab"/);
+ assert.match(source,/function makeChuukyu2Questions\(\)/);
+ assert.match(source,/if\(!TB2\)return \[\]/);
+ assert.match(source,/function choose\(id\)\{category=id/);
+ assert.match(source,/function resumeSavedThemeSession\(session\)/);
+ assert.match(source,/requestedCourseLevel==="chuukyu2"&&!TB2/);
+ assert.match(source,/if\(category==="vocab"\)/);
  assert.doesNotMatch(source,/data-theme-level|function chooseLevel\(|function renderLevelSelection\(/);
  assert.match(source,/function makeChuukyu2Questions\(/);
  assert.match(source,/courseLevel==="chuukyu2"/);

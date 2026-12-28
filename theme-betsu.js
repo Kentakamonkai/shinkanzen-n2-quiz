@@ -89,7 +89,7 @@ function renderCategorySelection(){
  $("theme-intro").textContent=L().chooseCategory;
  const eyebrow=document.querySelector(".subject-page-hero-copy .eyebrow");if(eyebrow)eyebrow.textContent="テーマ別 · "+(courseLevel==="chuukyu2"?"中級2 · 第8課〜第13課":"中級1 · 第1課〜第7課");
 }
-function open(){courseLevel=window.KIMATSU_ACTIVE_COURSE==="2"?"chuukyu2":"chuukyu1";if(courseLevel==="chuukyu2"&&!TB2){courseLevel="chuukyu1";}category="";selectedChapters.clear();questionCount=25;$("theme-back").classList.remove("hidden");$("theme-heading").textContent=L().pageTitle;$("theme-back").textContent="戻る";renderCategorySelection();$("theme-chapter-panel").classList.add("hidden");$("theme-practice-panel").classList.add("hidden");screen("theme-betsu");}
+function open(){courseLevel=window.KIMATSU_ACTIVE_COURSE==="2"?"chuukyu2":"chuukyu1";if(courseLevel==="chuukyu2"&&!TB2){console.error("テーマ別 中級2 data bank is unavailable; refusing to fall back to 中級1.");return false;}category="";selectedChapters.clear();questionCount=25;$("theme-back").classList.remove("hidden");$("theme-heading").textContent=L().pageTitle;$("theme-back").textContent="戻る";renderCategorySelection();$("theme-chapter-panel").classList.add("hidden");$("theme-practice-panel").classList.add("hidden");screen("theme-betsu");}
 function choose(id){category=id;selectedChapters.clear();$("theme-category-title").textContent=({vocab:L().vocabCategory,grammar:L().grammarCategory,kanji:L().kanjiCategory})[id];renderChapterSelection();$("theme-chapter-panel").classList.remove("hidden");$("theme-practice-panel").classList.add("hidden");}
 function renderChapterSelection(){
  const chapters=chaptersForLevel(),grid=$("theme-chapter-grid"),e=E();
@@ -372,7 +372,9 @@ $("language-select")?.addEventListener("change",()=>{if(!$("theme-chapter-panel"
 
 function resumeSavedThemeSession(session){
  if(!session||!Array.isArray(session.themeQuestionBank)||!["vocab","grammar","kanji"].includes(session.themeCategory))return false;
- courseLevel=session.themeCourseLevel==="chuukyu2"||String(session.courseId)==="2"?"chuukyu2":"chuukyu1";
+ const requestedCourseLevel=session.themeCourseLevel==="chuukyu2"||String(session.courseId)==="2"?"chuukyu2":"chuukyu1";
+ if(requestedCourseLevel==="chuukyu2"&&!TB2)return false;
+ courseLevel=requestedCourseLevel;
  category=session.themeCategory;
  chapter=Number(session.themeChapter)||0;
  selectedChapters.clear();
