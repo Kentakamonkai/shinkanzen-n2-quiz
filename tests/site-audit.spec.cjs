@@ -4623,10 +4623,13 @@ test("main revisions panel and artwork buttons retain the approved metallic/artw
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#screen-dashboard-chuukyu2 .course-switcher [data-course='1']").click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
   const firstCaption = page.locator("#screen-dashboard .main-revision-courses").locator("xpath=following-sibling::*[1]");
   await expect(firstCaption).toBeVisible();
   expect(await firstCaption.evaluate(node => getComputedStyle(node).transform)).not.toBe("none");
   await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
+  await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
   const secondCaption = page.locator("#screen-dashboard-chuukyu2 .main-revision-courses").locator("xpath=following-sibling::*[1]");
   await expect(secondCaption).toBeVisible();
   expect(await secondCaption.evaluate(node => getComputedStyle(node).transform)).not.toBe("none");
