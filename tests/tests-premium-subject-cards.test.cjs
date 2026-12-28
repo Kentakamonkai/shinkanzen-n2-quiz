@@ -41,7 +41,10 @@ test("PWA cache is bumped for the Tests card redesign", () => {
 });
 
 test("HTML asset versions match the current Tests page release", () => {
-  assert.match(html, /app-version" content="20261228-pr527-real-fixes2"/);
+  const version = html.match(/<meta name="app-version" content="([^"]+)"/)?.[1];
+  assert.ok(version);
+  assert.match(html, new RegExp("app-version\\" content=\\"" + version + "\\""));
+  assert.match(html, new RegExp("app\\\\.js\\\\?v=" + version));
   assert.match(html, /styles\.css\?v=[^"]+/);
   assert.match(html, /app\.js\?v=20261228-pr527-real-fixes2/);
 });
