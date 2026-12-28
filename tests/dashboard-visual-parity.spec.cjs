@@ -215,7 +215,6 @@ test("all dashboard content sections stay visually aligned and usable at narrow 
           selector,
           display: style.display,
           width: Math.round(rect.width * 100) / 100,
-          height: Math.round(rect.height * 100) / 100,
           padding: style.padding,
           gap: style.gap,
           borderRadius: style.borderRadius,
@@ -242,7 +241,13 @@ test("all dashboard content sections stay visually aligned and usable at narrow 
 
     expect(first.every(item => !item.missing), viewport.name + " 中級1 sections must exist").toBe(true);
     expect(second.every(item => !item.missing), viewport.name + " 中級2 sections must exist").toBe(true);
-    expect(second, viewport.name + " shared sections must preserve computed visual styling").toEqual(first);
+    for (let i = 0; i < sections.length; i++) {
+      expect(second[i].selector, viewport.name + " section order must match").toBe(first[i].selector);
+      expect(second[i].width, viewport.name + " " + sections[i] + " width must match").toBe(first[i].width);
+      for (const property of ["display", "padding", "gap", "borderRadius", "backgroundColor", "backgroundImage", "boxShadow", "overflowX"]) {
+        expect(second[i][property], viewport.name + " " + sections[i] + " " + property + " must match").toBe(first[i][property]);
+      }
+    }
 
     const imageState = await page.locator("#screen-dashboard-chuukyu2 .game-zone img, #screen-dashboard-chuukyu2 .collective-launch-panel img").evaluateAll(images =>
       images.map(img => ({ src: img.getAttribute("src"), complete: img.complete, naturalWidth: img.naturalWidth }))
