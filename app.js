@@ -97,6 +97,13 @@ mukeda:["Tài liệu học tập này được biên soạn dành cho người h
 
 
 const $ = id => document.getElementById(id);
+
+// Viewport dialogs must not remain inside animated .screen elements.
+// A transformed ancestor changes the containing block of position:fixed overlays.
+["restart-dialog","repeat-question-reason"].forEach(id=>{
+  const dialog=$(id);
+  if(dialog&&dialog.parentElement!==document.body)document.body.append(dialog);
+});
 const SESSIONS_KEY = "shinkanzen-n2-quiz-sessions-v2";
 const PRAISE = {
   vi:{ok:["Giỏi lắm!","Tuyệt vời!","Chính xác rồi!"],ng:["Suýt đúng rồi!","Cố lên nhé!","Làm tốt vì bạn đã thử!"],skip:["Không sao, cùng xem lời giải nhé!"]},
