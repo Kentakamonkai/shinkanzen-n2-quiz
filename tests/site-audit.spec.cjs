@@ -3626,8 +3626,10 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     await expect(iconArtwork).toBeVisible();
     await expect(iconArtwork).toHaveCSS("opacity", "1");
     await expect(button.locator(".player-shortcut-icon > .important-icon")).toHaveCSS("display", "none");
-    const expectedIcon = id === "dashboard-mistakes-btn" ? /assets\/icons\/mistakes-target\.svg$/ : id === "dashboard-progress-btn" ? /assets\/icons\/stats-chart\.svg$/ : /assets\/icons\/sessions-folder-play-reference\.svg$/;
+    const expectedIcon = id === "dashboard-mistakes-btn" ? /assets\/icons\/gemini-mistakes-target\.svg$/ : id === "dashboard-progress-btn" ? /assets\/icons\/gemini-stats-chart\.svg$/ : /assets\/icons\/gemini-sessions-folder-play\.svg$/;
     await expect(iconArtwork).toHaveAttribute("src", expectedIcon);
+    const rendered = await iconArtwork.evaluate(img => ({ complete: img.complete, width: img.naturalWidth, height: img.naturalHeight }));
+    expect(rendered.complete && rendered.width > 0 && rendered.height > 0).toBe(true);
     await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
     const iconFrame = await button.locator(".player-shortcut-icon").evaluate(node => ({
       backgroundColor: getComputedStyle(node).backgroundColor,
