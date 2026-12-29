@@ -4665,3 +4665,33 @@ test("main revisions panel and artwork buttons retain the approved metallic/artw
   await expect(secondCaption).toBeVisible();
   expect(await secondCaption.evaluate(node => getComputedStyle(node).transform)).toBe("none");
 });
+
+
+test("player-card shortcuts render the supplied illustrated sprite, not the legacy Gemini SVGs", async ({ page }) => {
+  await prepare(page);
+  const icons = await page.evaluate(() => {
+    return [
+      ["#dashboard-progress-btn", "-208px 0px"],
+      ["#dashboard-sessions-btn", "-156px 0px"],
+      ["#dashboard-mistakes-btn", "-104px 0px"]
+    ].map(([selector, expectedPosition]) => {
+      const wrapper = document.querySelector(selector + " .player-shortcut-icon");
+      const image = wrapper.querySelector("img");
+      const style = getComputedStyle(wrapper);
+      return {
+        selector,
+        backgroundImage: style.backgroundImage,
+        backgroundSize: style.backgroundSize,
+        backgroundPosition: style.backgroundPosition,
+        imageDisplay: getComputedStyle(image).display,
+        expectedPosition
+      };
+    });
+  });
+  for (const icon of icons) {
+    expect(icon.backgroundImage).toContain("important-icons-sprite.webp");
+    expect(icon.backgroundSize).toBe("260px 52px");
+    expect(icon.backgroundPosition).toBe(icon.expectedPosition);
+    expect(icon.imageDisplay).toBe("none");
+  }
+});
