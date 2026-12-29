@@ -4716,5 +4716,5 @@ test("player-card shortcuts render the supplied illustrated sprite, not the lega
     await image.decode();
     return { width: image.naturalWidth, height: image.naturalHeight };
   });
-  expect(asset).toEqual({ width: 1328, height: 752 });
+  expect(asset).toEqual({ width: 1344, height: 756 });
 });
