@@ -3649,14 +3649,14 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   }
   await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
   await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
-  const secondCourseIcons = page.locator("#screen-dashboard-chuukyu2 .player-card-actions .player-shortcut-icon > img");
-  await expect(secondCourseIcons).toHaveCount(3);
-  for (const [expected, index] of [
-    [/gemini-stats-chart\.svg$/, 0],
-    [/gemini-sessions-folder-play\.svg$/, 1],
-    [/gemini-mistakes-target\.svg$/, 2]
-  ]) {
-    const icon = secondCourseIcons.nth(index);
+  const secondCourseShortcuts = [
+    ["chuukyu2-dashboard-progress-btn", /assets\/icons\/gemini-stats-chart\.svg$/],
+    ["chuukyu2-dashboard-sessions-btn", /assets\/icons\/gemini-sessions-folder-play\.svg$/],
+    ["chuukyu2-dashboard-mistakes-btn", /assets\/icons\/gemini-mistakes-target\.svg$/]
+  ];
+  await expect(page.locator("#screen-dashboard-chuukyu2 .player-card-actions .profile-detail-btn")).toHaveCount(3);
+  for (const [id, expected] of secondCourseShortcuts) {
+    const icon = page.locator("#screen-dashboard-chuukyu2 #" + id + " .player-shortcut-icon > img");
     await expect(icon).toHaveAttribute("src", expected);
     await expect.poll(() => icon.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   }
@@ -4574,9 +4574,9 @@ test("player-card vector shortcut artwork is active on 中級2 as well", async (
   const dashboard = page.locator("#screen-dashboard-chuukyu2");
   await expect(dashboard).toBeAttached();
   const shortcuts = [
-    ["chuukyu2-dashboard-progress-btn", /assets\/icons\/stats-chart\.svg$/],
-    ["chuukyu2-dashboard-sessions-btn", /assets\/icons\/sessions-folder-play-reference\.svg$/],
-    ["chuukyu2-dashboard-mistakes-btn", /assets\/icons\/mistakes-target\.svg$/]
+    ["chuukyu2-dashboard-progress-btn", /assets\/icons\/gemini-stats-chart\.svg$/],
+    ["chuukyu2-dashboard-sessions-btn", /assets\/icons\/gemini-sessions-folder-play\.svg$/],
+    ["chuukyu2-dashboard-mistakes-btn", /assets\/icons\/gemini-mistakes-target\.svg$/]
   ];
   await expect(dashboard.locator(".player-card-actions .profile-detail-btn")).toHaveCount(3);
   for (const [id, expectedIcon] of shortcuts) {
