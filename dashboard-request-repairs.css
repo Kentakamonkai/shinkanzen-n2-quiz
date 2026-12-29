@@ -19,7 +19,9 @@
   display:none!important;
 }
 :is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon{
-  position:relative!important;
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
   inset:auto!important;
   display:grid!important;
   place-items:center!important;
@@ -32,7 +34,7 @@
   border-radius:0!important;
   background:transparent!important;
   box-shadow:none!important;
-  transform:none!important;
+  transform:translate(-50%,-50%)!important;
 }
 :is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon>img{
   position:static!important;
