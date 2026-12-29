@@ -162,8 +162,8 @@
   display:flex!important;
   align-items:center!important;
   justify-content:center!important;
-  width:max-content!important;
-  max-width:100%!important;
+  width:calc(100% - 32px)!important;
+  max-width:420px!important;
   margin:6px auto 10px!important;
   padding:0!important;
   border:0!important;
