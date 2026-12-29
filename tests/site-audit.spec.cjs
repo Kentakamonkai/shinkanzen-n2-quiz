@@ -3650,9 +3650,9 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
   await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
   const secondCourseShortcuts = [
-    /assets\\/icons\\/gemini-stats-chart\\.svg$/,
-    /assets\\/icons\\/gemini-sessions-folder-play\\.svg$/,
-    /assets\\/icons\\/gemini-mistakes-target\\.svg$/
+    /assets\/icons\/gemini-stats-chart\.svg$/,
+    /assets\/icons\/gemini-sessions-folder-play\.svg$/,
+    /assets\/icons\/gemini-mistakes-target\.svg$/
   ];
   const secondCourseButtons = page.locator("#screen-dashboard-chuukyu2 .player-card-actions .profile-detail-btn");
   await expect(secondCourseButtons).toHaveCount(3);
