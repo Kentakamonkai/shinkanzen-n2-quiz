@@ -46,11 +46,12 @@ test("localized shortcut captions remain visible permanently without layout shif
   assert.match(js, /updatePlayerShortcutCaptions\(\)/);
 });
 
-test("player-card Stats, Sessions and Errors use the original main icon sprite", () => {
-  assert.ok(css.includes('assets/main-icons-transparent.png'), 'player card must use the original icon sprite');
-  assert.match(css, /#dashboard-progress-btn[\s\S]*?background-position:-266px -69px/);
-  assert.match(css, /#dashboard-sessions-btn[\s\S]*?background-position:-204px -69px/);
-  assert.match(css, /#dashboard-mistakes-btn[\s\S]*?background-position:-141px -69px/);
+test("player-card Stats, Sessions and Errors use the supplied five-icon illustration sprite", () => {
+  assert.ok(css.includes('assets/icons/important-icons-sprite.webp'), 'player card must use the supplied illustrated sprite');
+  assert.match(css, /background-size:260px 52px/);
+  assert.match(css, /#dashboard-progress-btn[\s\S]*?background-position:-208px 0/);
+  assert.match(css, /#dashboard-sessions-btn[\s\S]*?background-position:-156px 0/);
+  assert.match(css, /#dashboard-mistakes-btn[\s\S]*?background-position:-104px 0/);
   assert.match(css, /player-shortcut-icon>img[\s\S]*?display:none!important/);
   assert.match(css, /player-shortcut-icon>\.important-icon[\s\S]*?display:none!important/);
 });
