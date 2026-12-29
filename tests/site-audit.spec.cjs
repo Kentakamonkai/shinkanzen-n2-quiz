@@ -4712,7 +4712,7 @@ test("player-card shortcuts render the supplied illustrated sprite, not the lega
   }
   const asset = await page.evaluate(async () => {
     const image = new Image();
-    image.src = new URL("./assets/icons/main-icons-transparent.png", location.href).href;
+    image.src = new URL("./assets/main-icons-transparent.png", location.href).href;
     await image.decode();
     return { width: image.naturalWidth, height: image.naturalHeight };
   });
