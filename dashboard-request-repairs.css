@@ -157,3 +157,14 @@
   object-fit:contain!important;
   transform:translate(-50%,-50%)!important;
 }
+
+
+/* The icon is absolutely positioned; its own shortcut button must establish
+   the containing block. Without this, the icon is centered against the wider
+   player-card-actions grid and drifts 32px on the mobile audit viewport. */
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item>.profile-detail-btn{
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+}
