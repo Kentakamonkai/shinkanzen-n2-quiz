@@ -48,14 +48,14 @@ test("localized shortcut captions remain visible permanently without layout shif
 });
 
 test("player-card Stats, Sessions and Errors use the supplied five-icon illustration sprite after the final cascade", () => {
-  assert.ok(css.includes('assets/icons/important-icons-sprite.webp'), 'base player-card stylesheet references the supplied sprite');
-  assert.match(css, /background-size:260px 52px/);
-  assert.match(css, /#dashboard-progress-btn[\s\S]*?background-position:-208px 0/);
-  assert.match(css, /#dashboard-sessions-btn[\s\S]*?background-position:-156px 0/);
-  assert.match(css, /#dashboard-mistakes-btn[\s\S]*?background-position:-104px 0/);
-  assert.ok(finalCss.includes('background-image:url("./assets/icons/important-icons-sprite.webp")!important;'));
-  assert.ok(finalCss.includes('background-position:-208px 0!important;'));
-  assert.ok(finalCss.includes('background-position:-156px 0!important;'));
-  assert.ok(finalCss.includes('background-position:-104px 0!important;'));
+  assert.ok(css.includes('assets/main-icons-transparent.png'), 'base player-card stylesheet references the supplied sprite');
+  assert.match(css, /background-size:320px 189px/);
+  assert.match(css, /#dashboard-progress-btn[\s\S]*?background-position:-266px -69px/);
+  assert.match(css, /#dashboard-sessions-btn[\s\S]*?background-position:-204px -69px/);
+  assert.match(css, /#dashboard-mistakes-btn[\s\S]*?background-position:-141px -69px/);
+  assert.ok(finalCss.includes('background-image:url("./assets/main-icons-transparent.png")!important;'));
+  assert.ok(finalCss.includes('background-position:-266px -69px!important;'));
+  assert.ok(finalCss.includes('background-position:-204px -69px!important;'));
+  assert.ok(finalCss.includes('background-position:-141px -69px!important;'));
   assert.ok(finalCss.includes('display:none!important;'));
 });
