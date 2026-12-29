@@ -3650,14 +3650,15 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
   await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
   const secondCourseShortcuts = [
-    ["chuukyu2-dashboard-progress-btn", /assets\/icons\/gemini-stats-chart\.svg$/],
-    ["chuukyu2-dashboard-sessions-btn", /assets\/icons\/gemini-sessions-folder-play\.svg$/],
-    ["chuukyu2-dashboard-mistakes-btn", /assets\/icons\/gemini-mistakes-target\.svg$/]
+    /assets\\/icons\\/gemini-stats-chart\\.svg$/,
+    /assets\\/icons\\/gemini-sessions-folder-play\\.svg$/,
+    /assets\\/icons\\/gemini-mistakes-target\\.svg$/
   ];
-  await expect(page.locator("#screen-dashboard-chuukyu2 .player-card-actions .profile-detail-btn")).toHaveCount(3);
-  for (const [id, expected] of secondCourseShortcuts) {
-    const icon = page.locator("#screen-dashboard-chuukyu2 #" + id + " .player-shortcut-icon > img");
-    await expect(icon).toHaveAttribute("src", expected);
+  const secondCourseButtons = page.locator("#screen-dashboard-chuukyu2 .player-card-actions .profile-detail-btn");
+  await expect(secondCourseButtons).toHaveCount(3);
+  for (let index = 0; index < secondCourseShortcuts.length; index += 1) {
+    const icon = secondCourseButtons.nth(index).locator(".player-shortcut-icon > img");
+    await expect(icon).toHaveAttribute("src", secondCourseShortcuts[index]);
     await expect.poll(() => icon.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   }
   await page.locator("#screen-dashboard-chuukyu2 .course-switcher [data-course='1']").click();
