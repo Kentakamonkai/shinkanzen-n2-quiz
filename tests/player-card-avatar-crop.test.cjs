@@ -32,11 +32,13 @@ test("bottom navigation keeps its white marble finish and player shortcuts are c
   assert.match(polish, /\.player-card-actions \.profile-detail-btn[\s\S]*justify-content:center/);
 });
 
-test("player-card portrait and shortcut icons use circular medallion framing", () => {
+test("player-card portrait stays circular while shortcut icons use the original sprite", () => {
   const avatar = fs.readFileSync(path.join(root, "player-card-avatar-crop.css"), "utf8");
   const buttons = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
   assert.match(avatar, /border-radius:50%/);
   assert.match(avatar, /border:3px solid #c5a96c/);
-  assert.match(buttons, /\.player-card-actions \.player-shortcut-icon[\s\S]*border-radius:50%/);
-  assert.match(buttons, /\.player-shortcut-icon img[\s\S]*object-fit:contain/);
+  assert.match(buttons, /\.player-shortcut-icon[\s\S]*background-image:url\("\.\/assets\/main-icons-transparent\.png"\)/);
+  assert.match(buttons, /\.player-shortcut-icon[\s\S]*background-size:320px 189px/);
+  assert.match(buttons, /\.player-shortcut-icon[\s\S]*border-radius:0/);
+  assert.match(buttons, /\.player-shortcut-icon>img[\s\S]*display:none/);
 });
