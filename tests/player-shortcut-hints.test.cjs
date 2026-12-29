@@ -7,6 +7,7 @@ const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const js = fs.readFileSync(path.join(root, "dashboard-home-layout.js"), "utf8");
 const css = fs.readFileSync(path.join(root, "dashboard-button-materials.css"), "utf8");
+const finalCss = fs.readFileSync(path.join(root, "dashboard-request-repairs.css"), "utf8");
 
 test("player shortcut hints are attached to the three intended dashboard actions", () => {
   for (const id of ["dashboard-progress-btn", "dashboard-sessions-btn", "dashboard-mistakes-btn"]) {
