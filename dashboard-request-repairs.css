@@ -200,9 +200,9 @@
 
 
 /* Final player-card illustration override.
-   This stylesheet is loaded after dashboard-button-materials.css. The previous
-   Gemini repair rules above explicitly restored the inline SVG images and
-   removed the sprite background, so the sprite must be applied here, last. */
+   This file loads after dashboard-button-materials.css and the legacy Gemini
+   rules above. The supplied sprite is 160x32: five 32px cells ordered calendar,
+   profile, target, folder, chart. It is scaled to 260x52 (five 52px cells) here. */
 :is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn .player-shortcut-icon{
   display:block!important;
   width:52px!important;
