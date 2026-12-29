@@ -3647,6 +3647,22 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
     await expect(button).toHaveAccessibleName(/.+/);
   }
+  await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
+  await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
+  const secondCourseIcons = page.locator("#screen-dashboard-chuukyu2 .player-card-actions .player-shortcut-icon > img");
+  await expect(secondCourseIcons).toHaveCount(3);
+  for (const [i, expected] of [
+    [/gemini-stats-chart\\.svg$/, 0],
+    [/gemini-sessions-folder-play\\.svg$/, 1],
+    [/gemini-mistakes-target\\.svg$/, 2]
+  ]) {
+    const icon = secondCourseIcons.nth(expected);
+    await expect(icon).toHaveAttribute("src", i[0]);
+    await expect.poll(() => icon.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  }
+  await page.locator("#screen-dashboard-chuukyu2 .course-switcher [data-course='1']").click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+
   const bottomNav = page.locator("#mobile-nav");
   await expect(bottomNav.locator('button[data-screen="dashboard"]')).toHaveCount(0);
   await expect(bottomNav.locator('button[data-screen="sessions"]')).toHaveCount(0);
