@@ -740,7 +740,11 @@ const COURSE2_ARCADE_COPY={
 function openMiniGameDialog(mode){
  const copy=MINI_GAME_DIALOG_COPY[state.lang]||MINI_GAME_DIALOG_COPY.en,entry=copy.modes[mode];if(!entry)return;
  activeMiniGameDialogMode=mode;
- const dialog=$("mini-game-dialog"),card=document.querySelector('.game-card[data-mode="'+mode+'"]');
+ const dialog=$("mini-game-dialog");
+ // Always portal the launch dialog to body before opening it. This prevents it
+ // from inheriting a hidden dashboard ancestor or rendering inline at page end.
+ if(dialog&&dialog.parentElement!==document.body)document.body.append(dialog);
+ const card=document.querySelector('.game-card[data-mode="'+mode+'"]');
  const courseTwo=activeCourseId()==="2",courseCopy=COURSE2_ARCADE_COPY[state.lang]||COURSE2_ARCADE_COPY.en;
  $("mini-game-dialog-kicker").textContent="ARCADE MODE";
  $("mini-game-dialog-symbol").textContent=card?.querySelector(".game-icon")?.textContent||"✦";
@@ -754,6 +758,7 @@ function openMiniGameDialog(mode){
  dialog.hidden=false;document.body.classList.add("arcade-dialog-open");$("mini-game-dialog-close").focus();
 }
 function closeMiniGameDialog(){const dialog=$("mini-game-dialog");if(dialog)dialog.hidden=true;document.body.classList.remove("arcade-dialog-open");activeMiniGameDialogMode=null;}
+window.KIMATSU_OPEN_MINI_GAME_DIALOG=openMiniGameDialog;
 
 function renderTraining(){renderSmartReviewStatus();}
 

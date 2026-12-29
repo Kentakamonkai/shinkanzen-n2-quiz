@@ -107,7 +107,11 @@
       event.stopPropagation();
       window.KIMATSU_ACTIVE_COURSE = '2';
       localStorage.setItem('kimatsu-active-course', '2');
-      dashboard.querySelector('.game-card[data-mode="' + game.dataset.mode + '"]')?.click();
+      if (typeof window.KIMATSU_OPEN_MINI_GAME_DIALOG === "function") {
+        window.KIMATSU_OPEN_MINI_GAME_DIALOG(game.dataset.mode);
+      } else {
+        dashboard.querySelector('.game-card[data-mode="' + game.dataset.mode + '"]')?.click();
+      }
       return;
     }
     const count = event.target.closest('[data-random-count]');
