@@ -154,3 +154,52 @@
 
 
 
+
+
+/* PR #539: final cascade override for the compact repeat-question notice.
+   This file is loaded after the shared stylesheet and other UI layers. */
+#question-repeat-note.question-repeat-note{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:6px auto 10px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+#question-repeat-link.question-repeat-link{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-height:0!important;
+  padding:5px 9px!important;
+  border:1px solid #c83d3d!important;
+  border-radius:999px!important;
+  background:#c83d3d!important;
+  color:#fff!important;
+  font:750 10px/1.25 "DM Sans",sans-serif!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  box-shadow:0 2px 7px rgba(160,25,25,.18)!important;
+}
+#question-repeat-link.question-repeat-link::after{
+  border-color:rgba(255,255,255,.8)!important;
+}
+#question-repeat-link.question-repeat-link:hover{
+  background:#a92d2d!important;
+  border-color:#a92d2d!important;
+}
+#question-repeat-link.question-repeat-link:focus-visible{
+  outline:2px solid #c83d3d!important;
+  outline-offset:3px!important;
+}
+.dark-mode #question-repeat-link.question-repeat-link{
+  background:#d74747!important;
+  border-color:#d74747!important;
+  color:#fff!important;
+}
