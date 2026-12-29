@@ -38,7 +38,7 @@ test("player-card portrait stays circular while shortcut icons use the original 
   assert.match(avatar, /border-radius:50%/);
   assert.match(avatar, /border:3px solid #c5a96c/);
   assert.match(buttons, /\.player-shortcut-icon[\s\S]*background-image:url\("\.\/assets\/main-icons-transparent\.png"\)/);
-  assert.match(buttons, /\.player-shortcut-icon[\s\S]*background-size:320px 189px/);
+  assert.match(buttons, /\.player-shortcut-icon[\s\S]*background-size:240px 135px/);
   assert.match(buttons, /\.player-shortcut-icon[\s\S]*border-radius:0/);
   assert.match(buttons, /\.player-shortcut-icon>img[\s\S]*display:none/);
 });
