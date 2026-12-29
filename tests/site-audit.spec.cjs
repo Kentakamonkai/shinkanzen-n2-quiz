@@ -3652,9 +3652,9 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   const secondCourseIcons = page.locator("#screen-dashboard-chuukyu2 .player-card-actions .player-shortcut-icon > img");
   await expect(secondCourseIcons).toHaveCount(3);
   for (const [expected, index] of [
-    [/gemini-stats-chart\\.svg$/, 0],
-    [/gemini-sessions-folder-play\\.svg$/, 1],
-    [/gemini-mistakes-target\\.svg$/, 2]
+    [/gemini-stats-chart\.svg$/, 0],
+    [/gemini-sessions-folder-play\.svg$/, 1],
+    [/gemini-mistakes-target\.svg$/, 2]
   ]) {
     const icon = secondCourseIcons.nth(index);
     await expect(icon).toHaveAttribute("src", expected);
