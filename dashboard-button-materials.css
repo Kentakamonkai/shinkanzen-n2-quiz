@@ -112,20 +112,20 @@
   border:0!important;
   border-radius:0!important;
   background-color:transparent!important;
-  background-image:url("./assets/icons/important-icons-sprite.webp")!important;
+  background-image:url("./assets/main-icons-transparent.png")!important;
   background-repeat:no-repeat!important;
-  background-size:260px 52px!important;
+  background-size:320px 189px!important;
   box-shadow:none!important;
   line-height:0!important;
 }
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions :is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon{
-  background-position:-208px 0!important;
+  background-position:-266px -69px!important;
 }
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions :is(#dashboard-sessions-btn,#chuukyu2-dashboard-sessions-btn) .player-shortcut-icon{
-  background-position:-156px 0!important;
+  background-position:-204px -69px!important;
 }
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions :is(#dashboard-mistakes-btn,#chuukyu2-dashboard-mistakes-btn) .player-shortcut-icon{
-  background-position:-104px 0!important;
+  background-position:-141px -69px!important;
 }
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon>img,
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon>.important-icon{

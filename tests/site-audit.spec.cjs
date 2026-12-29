@@ -3625,14 +3625,14 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     const iconWrapper = button.locator(".player-shortcut-icon");
     await expect(iconWrapper).toBeVisible();
     await expect(iconWrapper).toHaveAttribute("aria-hidden", "true");
-    const expectedPosition = id === "dashboard-progress-btn" ? "-208px 0px" : id === "dashboard-sessions-btn" ? "-156px 0px" : "-104px 0px";
+    const expectedPosition = id === "dashboard-progress-btn" ? "-266px -69px" : id === "dashboard-sessions-btn" ? "-204px -69px" : "-141px -69px";
     const iconStyle = await iconWrapper.evaluate(node => {
       const style = getComputedStyle(node);
       const rect = node.getBoundingClientRect();
       return { backgroundImage: style.backgroundImage, backgroundSize: style.backgroundSize, backgroundPosition: style.backgroundPosition, width: rect.width, height: rect.height };
     });
-    expect(iconStyle.backgroundImage).toContain("important-icons-sprite.webp");
-    expect(iconStyle.backgroundSize).toBe("260px 52px");
+    expect(iconStyle.backgroundImage).toContain("main-icons-transparent.png");
+    expect(iconStyle.backgroundSize).toBe("320px 189px");
     expect(iconStyle.backgroundPosition).toBe(expectedPosition);
     expect(iconStyle.width).toBe(52);
     expect(iconStyle.height).toBe(52);
@@ -3644,7 +3644,7 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
   await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
   const secondCourseIds = ["chuukyu2-dashboard-progress-btn", "chuukyu2-dashboard-sessions-btn", "chuukyu2-dashboard-mistakes-btn"];
-  const secondCoursePositions = ["-208px 0px", "-156px 0px", "-104px 0px"];
+  const secondCoursePositions = ["-266px -69px", "-204px -69px", "-141px -69px"];
   const secondCourseButtons = page.locator("#screen-dashboard-chuukyu2 .player-card-actions .profile-detail-btn");
   await expect(secondCourseButtons).toHaveCount(3);
   for (let index = 0; index < secondCourseIds.length; index += 1) {
@@ -3655,8 +3655,8 @@ test("player card shows three compact, accessible shortcut icons and moves secon
       const computed = getComputedStyle(node);
       return { image: computed.backgroundImage, size: computed.backgroundSize, position: computed.backgroundPosition };
     });
-    expect(style.image).toContain("important-icons-sprite.webp");
-    expect(style.size).toBe("260px 52px");
+    expect(style.image).toContain("main-icons-transparent.png");
+    expect(style.size).toBe("320px 189px");
     expect(style.position).toBe(secondCoursePositions[index]);
     await expect(icon.locator("img")).toHaveCSS("display", "none");
   }
@@ -3733,7 +3733,7 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     expect(iconSize.height).toBe(52);
     expect(iconSize.centeredX).toBeLessThan(1);
     expect(iconSize.centeredY).toBeLessThan(1);
-    expect(iconSize.backgroundImage).toContain("important-icons-sprite.webp");
+    expect(iconSize.backgroundImage).toContain("main-icons-transparent.png");
   }
 });
 
@@ -4554,9 +4554,9 @@ test("character profile renders honorary titles, keeps avatar changes in Setting
   expect(statsIconGeometry.height).toBe(52);
   expect(statsIconGeometry.centerDeltaX).toBeLessThanOrEqual(2.5);
   expect(statsIconGeometry.centerOffsetY).toBeCloseTo(0, 0);
-  expect(statsIconGeometry.backgroundImage).toContain("important-icons-sprite.webp");
-  expect(statsIconGeometry.backgroundSize).toBe("260px 52px");
-  expect(statsIconGeometry.backgroundPosition).toBe("-208px 0px");
+  expect(statsIconGeometry.backgroundImage).toContain("main-icons-transparent.png");
+  expect(statsIconGeometry.backgroundSize).toBe("320px 189px");
+  expect(statsIconGeometry.backgroundPosition).toBe("-266px -69px");
 
   await page.locator("#dashboard-avatar").click();
   await expect(page.locator("#screen-profile")).toHaveClass(/active/);
@@ -4585,9 +4585,9 @@ test("player-card illustrated sprite artwork is active on 中級2 as well", asyn
   const dashboard = page.locator("#screen-dashboard-chuukyu2");
   await expect(dashboard).toBeAttached();
   const shortcuts = [
-    ["chuukyu2-dashboard-progress-btn", "-208px 0px"],
-    ["chuukyu2-dashboard-sessions-btn", "-156px 0px"],
-    ["chuukyu2-dashboard-mistakes-btn", "-104px 0px"]
+    ["chuukyu2-dashboard-progress-btn", "-266px -69px"],
+    ["chuukyu2-dashboard-sessions-btn", "-204px -69px"],
+    ["chuukyu2-dashboard-mistakes-btn", "-141px -69px"]
   ];
   await expect(dashboard.locator(".player-card-actions .profile-detail-btn")).toHaveCount(3);
   for (const [id, expectedPosition] of shortcuts) {
@@ -4597,8 +4597,8 @@ test("player-card illustrated sprite artwork is active on 中級2 as well", asyn
       const computed = getComputedStyle(node);
       return { image: computed.backgroundImage, size: computed.backgroundSize, position: computed.backgroundPosition };
     });
-    expect(style.image).toContain("important-icons-sprite.webp");
-    expect(style.size).toBe("260px 52px");
+    expect(style.image).toContain("main-icons-transparent.png");
+    expect(style.size).toBe("320px 189px");
     expect(style.position).toBe(expectedPosition);
     await expect(wrapper.locator("img")).toHaveCSS("display", "none");
   }
@@ -4687,9 +4687,9 @@ test("player-card shortcuts render the supplied illustrated sprite, not the lega
   await prepare(page);
   const icons = await page.evaluate(() => {
     return [
-      ["#dashboard-progress-btn", "-208px 0px"],
-      ["#dashboard-sessions-btn", "-156px 0px"],
-      ["#dashboard-mistakes-btn", "-104px 0px"]
+      ["#dashboard-progress-btn", "-266px -69px"],
+      ["#dashboard-sessions-btn", "-204px -69px"],
+      ["#dashboard-mistakes-btn", "-141px -69px"]
     ].map(([selector, expectedPosition]) => {
       const wrapper = document.querySelector(selector + " .player-shortcut-icon");
       const image = wrapper.querySelector("img");
@@ -4705,16 +4705,16 @@ test("player-card shortcuts render the supplied illustrated sprite, not the lega
     });
   });
   for (const icon of icons) {
-    expect(icon.backgroundImage).toContain("important-icons-sprite.webp");
-    expect(icon.backgroundSize).toBe("260px 52px");
+    expect(icon.backgroundImage).toContain("main-icons-transparent.png");
+    expect(icon.backgroundSize).toBe("320px 189px");
     expect(icon.backgroundPosition).toBe(icon.expectedPosition);
     expect(icon.imageDisplay).toBe("none");
   }
   const asset = await page.evaluate(async () => {
     const image = new Image();
-    image.src = new URL("./assets/icons/important-icons-sprite.webp", location.href).href;
+    image.src = new URL("./assets/main-icons-transparent.png", location.href).href;
     await image.decode();
     return { width: image.naturalWidth, height: image.naturalHeight };
   });
-  expect(asset).toEqual({ width: 160, height: 32 });
+  expect(asset).toEqual({ width: 1344, height: 756 });
 });
