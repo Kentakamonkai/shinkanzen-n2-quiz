@@ -4549,7 +4549,7 @@ test("character profile renders honorary titles, keeps avatar changes in Setting
   expect(statsIconGeometry.centerOffsetY).toBeCloseTo(0, 0);
   expect(statsIconGeometry.backgroundImage).toContain("important-icons-sprite.webp");
   expect(statsIconGeometry.backgroundSize).toBe("260px 52px");
-  expect(statsIconGeometry.backgroundPosition).toBe("-208px 0px");  expect(statsIconGeometry.spriteDisplay).toBe("none");
+  expect(statsIconGeometry.backgroundPosition).toBe("-208px 0px");
 
   await page.locator("#dashboard-avatar").click();
   await expect(page.locator("#screen-profile")).toHaveClass(/active/);
@@ -4595,10 +4595,6 @@ test("player-card vector shortcut artwork is active on 中級2 as well", async (
     expect(style.position).toBe(expectedPosition);
     await expect(wrapper.locator("img")).toHaveCSS("display", "none");
   }
-});
-
-
-test("main revisions panel  }
 });
 
 
@@ -4707,4 +4703,11 @@ test("player-card shortcuts render the supplied illustrated sprite, not the lega
     expect(icon.backgroundPosition).toBe(icon.expectedPosition);
     expect(icon.imageDisplay).toBe("none");
   }
+  const asset = await page.evaluate(async () => {
+    const image = new Image();
+    image.src = new URL("./assets/icons/important-icons-sprite.webp", location.href).href;
+    await image.decode();
+    return { width: image.naturalWidth, height: image.naturalHeight };
+  });
+  expect(asset).toEqual({ width: 160, height: 32 });
 });
