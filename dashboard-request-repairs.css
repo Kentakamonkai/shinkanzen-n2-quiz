@@ -116,3 +116,44 @@
   line-height:1.35!important;
   text-align:center!important;
 }
+
+
+/* Final cascade repair: the older, more-specific medallion and Stats rules in
+   dashboard-button-materials.css must be explicitly superseded. */
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn .player-shortcut-icon{
+  box-sizing:border-box!important;
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  inset:auto!important;
+  display:grid!important;
+  place-items:center!important;
+  width:64px!important;
+  height:64px!important;
+  min-width:64px!important;
+  min-height:64px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  transform:translate(-50%,-50%)!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn .player-shortcut-icon>img,
+:is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon>img{
+  box-sizing:border-box!important;
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  display:block!important;
+  width:60px!important;
+  height:60px!important;
+  max-width:60px!important;
+  max-height:60px!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:contain!important;
+  transform:translate(-50%,-50%)!important;
+}
