@@ -3718,15 +3718,22 @@ test("player card shows three compact, accessible shortcut icons and moves secon
 
   for (const id of ids) {
     const button = page.locator("#" + id);
-    const iconSize = await button.locator(".player-shortcut-icon img").evaluate(node => {
+    const iconSize = await button.locator(".player-shortcut-icon").evaluate(node => {
       const icon = node.getBoundingClientRect();
-      const host = node.closest(".player-shortcut-icon").getBoundingClientRect();
-      return { width: icon.width, height: icon.height, centeredX: Math.abs((icon.left + icon.right) / 2 - (host.left + host.right) / 2), centeredY: Math.abs((icon.top + icon.bottom) / 2 - (host.top + host.bottom) / 2) };
+      const style = getComputedStyle(node);
+      return {
+        width: icon.width,
+        height: icon.height,
+        centeredX: Math.abs((icon.left + icon.right) / 2 - (node.parentElement.getBoundingClientRect().left + node.parentElement.getBoundingClientRect().right) / 2),
+        centeredY: Math.abs((icon.top + icon.bottom) / 2 - (node.parentElement.getBoundingClientRect().top + node.parentElement.getBoundingClientRect().bottom) / 2),
+        backgroundImage: style.backgroundImage
+      };
     });
-    expect(iconSize.width).toBeGreaterThan(30);
-    expect(iconSize.height).toBeGreaterThan(30);
+    expect(iconSize.width).toBe(52);
+    expect(iconSize.height).toBe(52);
     expect(iconSize.centeredX).toBeLessThan(1);
     expect(iconSize.centeredY).toBeLessThan(1);
+    expect(iconSize.backgroundImage).toContain("important-icons-sprite.webp");
   }
 });
 
