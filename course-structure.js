@@ -142,6 +142,9 @@
     const target = secondScreen.querySelector('.player-summary-card');
     if (!source || !target) return;
     source.querySelectorAll('[id]').forEach(node => {
+      // Keep cloned shortcut-button markup intact. Replacing a button's
+      // textContent removes its nested Gemini artwork and label elements.
+      if (node.matches('.player-card-actions .profile-detail-btn')) return;
       const copy = target.querySelector('#chuukyu2-' + node.id);
       if (!copy) return;
       if (node.id === 'dashboard-avatar' || node.id === 'dashboard-badge-pin') {
