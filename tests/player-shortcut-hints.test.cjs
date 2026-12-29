@@ -47,7 +47,7 @@ test("localized shortcut captions remain visible permanently without layout shif
   assert.match(js, /updatePlayerShortcutCaptions\(\)/);
 });
 
-test("player-card Stats, Sessions and Errors use the supplied five-icon illustration sprite after the final cascade", () => {
+test("player-card Stats, Sessions and Errors use the original high-resolution main icon artwork after the final cascade", () => {
   assert.ok(css.includes('assets/main-icons-transparent.png'), 'base player-card stylesheet references the supplied sprite');
   assert.match(css, /background-size:320px 189px/);
   assert.match(css, /#dashboard-progress-btn[\s\S]*?background-position:-266px -69px/);
