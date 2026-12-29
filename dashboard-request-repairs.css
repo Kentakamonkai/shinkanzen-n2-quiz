@@ -197,3 +197,37 @@
   top:50%!important;
   transform:translate(-50%,-50%)!important;
 }
+
+
+/* Final player-card illustration override.
+   This stylesheet is loaded after dashboard-button-materials.css. The previous
+   Gemini repair rules above explicitly restored the inline SVG images and
+   removed the sprite background, so the sprite must be applied here, last. */
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn .player-shortcut-icon{
+  display:block!important;
+  width:52px!important;
+  height:52px!important;
+  min-width:52px!important;
+  min-height:52px!important;
+  background-color:transparent!important;
+  background-image:url("./assets/icons/important-icons-sprite.webp")!important;
+  background-repeat:no-repeat!important;
+  background-size:260px 52px!important;
+  box-shadow:none!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions #dashboard-progress-btn .player-shortcut-icon,
+:is(#screen-dashboard-chuukyu2) .player-card-actions #chuukyu2-dashboard-progress-btn .player-shortcut-icon{
+  background-position:-208px 0!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions #dashboard-sessions-btn .player-shortcut-icon,
+:is(#screen-dashboard-chuukyu2) .player-card-actions #chuukyu2-dashboard-sessions-btn .player-shortcut-icon{
+  background-position:-156px 0!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions #dashboard-mistakes-btn .player-shortcut-icon,
+:is(#screen-dashboard-chuukyu2) .player-card-actions #chuukyu2-dashboard-mistakes-btn .player-shortcut-icon{
+  background-position:-104px 0!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn .player-shortcut-icon>img,
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn .player-shortcut-icon>.important-icon{
+  display:none!important;
+}
