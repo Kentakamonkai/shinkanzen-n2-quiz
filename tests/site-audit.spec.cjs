@@ -3622,43 +3622,43 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   for (const id of ids) {
     const button = page.locator("#" + id);
     await expect(button).toBeVisible();
-    const iconArtwork = button.locator(".player-shortcut-icon > img");
-    await expect(iconArtwork).toBeVisible();
-    await expect(iconArtwork).toHaveCSS("opacity", "1");
-    await expect(button.locator(".player-shortcut-icon > .important-icon")).toHaveCSS("display", "none");
-    const expectedIcon = id === "dashboard-mistakes-btn" ? /assets\/icons\/gemini-mistakes-target\.svg$/ : id === "dashboard-progress-btn" ? /assets\/icons\/gemini-stats-chart\.svg$/ : /assets\/icons\/gemini-sessions-folder-play\.svg$/;
-    await expect(iconArtwork).toHaveAttribute("src", expectedIcon);
-    const rendered = await iconArtwork.evaluate(img => ({ complete: img.complete, width: img.naturalWidth, height: img.naturalHeight }));
-    expect(rendered.complete && rendered.width > 0 && rendered.height > 0).toBe(true);
-    await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
-    const iconFrame = await button.locator(".player-shortcut-icon").evaluate(node => ({
-      backgroundColor: getComputedStyle(node).backgroundColor,
-      backgroundImage: getComputedStyle(node).backgroundImage,
-      border: getComputedStyle(node).borderTopStyle,
-      shadow: getComputedStyle(node).boxShadow
-    }));
-    // Gemini artwork is shown directly, without the old circular medallion.
-    expect(iconFrame.backgroundImage).toBe("none");
-    expect(iconFrame.border).toBe("none");
-    const iconRadius = await button.locator(".player-shortcut-icon").evaluate(node => getComputedStyle(node).borderRadius);
-    expect(iconRadius).toBe("0px");
-    expect(iconFrame.shadow).toBe("none");
+    const iconWrapper = button.locator(".player-shortcut-icon");
+    await expect(iconWrapper).toBeVisible();
+    await expect(iconWrapper).toHaveAttribute("aria-hidden", "true");
+    const expectedPosition = id === "dashboard-progress-btn" ? "-208px 0px" : id === "dashboard-sessions-btn" ? "-156px 0px" : "-104px 0px";
+    const iconStyle = await iconWrapper.evaluate(node => {
+      const style = getComputedStyle(node);
+      const rect = node.getBoundingClientRect();
+      return { backgroundImage: style.backgroundImage, backgroundSize: style.backgroundSize, backgroundPosition: style.backgroundPosition, width: rect.width, height: rect.height };
+    });
+    expect(iconStyle.backgroundImage).toContain("important-icons-sprite.webp");
+    expect(iconStyle.backgroundSize).toBe("260px 52px");
+    expect(iconStyle.backgroundPosition).toBe(expectedPosition);
+    expect(iconStyle.width).toBe(52);
+    expect(iconStyle.height).toBe(52);
+    await expect(iconWrapper.locator("img")).toHaveCSS("display", "none");
+    await expect(iconWrapper.locator(".important-icon")).toHaveCSS("display", "none");
     await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
     await expect(button).toHaveAccessibleName(/.+/);
   }
   await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
   await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
-  const secondCourseShortcuts = [
-    /assets\/icons\/gemini-stats-chart\.svg$/,
-    /assets\/icons\/gemini-sessions-folder-play\.svg$/,
-    /assets\/icons\/gemini-mistakes-target\.svg$/
-  ];
+  const secondCourseIds = ["chuukyu2-dashboard-progress-btn", "chuukyu2-dashboard-sessions-btn", "chuukyu2-dashboard-mistakes-btn"];
+  const secondCoursePositions = ["-208px 0px", "-156px 0px", "-104px 0px"];
   const secondCourseButtons = page.locator("#screen-dashboard-chuukyu2 .player-card-actions .profile-detail-btn");
   await expect(secondCourseButtons).toHaveCount(3);
-  for (let index = 0; index < secondCourseShortcuts.length; index += 1) {
-    const icon = secondCourseButtons.nth(index).locator(".player-shortcut-icon > img");
-    await expect(icon).toHaveAttribute("src", secondCourseShortcuts[index]);
-    await expect.poll(() => icon.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  for (let index = 0; index < secondCourseIds.length; index += 1) {
+    const button = page.locator("#" + secondCourseIds[index]);
+    await expect(button).toBeVisible();
+    const icon = button.locator(".player-shortcut-icon");
+    const style = await icon.evaluate(node => {
+      const computed = getComputedStyle(node);
+      return { image: computed.backgroundImage, size: computed.backgroundSize, position: computed.backgroundPosition };
+    });
+    expect(style.image).toContain("important-icons-sprite.webp");
+    expect(style.size).toBe("260px 52px");
+    expect(style.position).toBe(secondCoursePositions[index]);
+    await expect(icon.locator("img")).toHaveCSS("display", "none");
   }
   await page.locator("#screen-dashboard-chuukyu2 .course-switcher [data-course='1']").click();
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
@@ -3718,15 +3718,22 @@ test("player card shows three compact, accessible shortcut icons and moves secon
 
   for (const id of ids) {
     const button = page.locator("#" + id);
-    const iconSize = await button.locator(".player-shortcut-icon img").evaluate(node => {
+    const iconSize = await button.locator(".player-shortcut-icon").evaluate(node => {
       const icon = node.getBoundingClientRect();
-      const host = node.closest(".player-shortcut-icon").getBoundingClientRect();
-      return { width: icon.width, height: icon.height, centeredX: Math.abs((icon.left + icon.right) / 2 - (host.left + host.right) / 2), centeredY: Math.abs((icon.top + icon.bottom) / 2 - (host.top + host.bottom) / 2) };
+      const style = getComputedStyle(node);
+      return {
+        width: icon.width,
+        height: icon.height,
+        centeredX: Math.abs((icon.left + icon.right) / 2 - (node.parentElement.getBoundingClientRect().left + node.parentElement.getBoundingClientRect().right) / 2),
+        centeredY: Math.abs((icon.top + icon.bottom) / 2 - (node.parentElement.getBoundingClientRect().top + node.parentElement.getBoundingClientRect().bottom) / 2),
+        backgroundImage: style.backgroundImage
+      };
     });
-    expect(iconSize.width).toBeGreaterThan(30);
-    expect(iconSize.height).toBeGreaterThan(30);
+    expect(iconSize.width).toBe(52);
+    expect(iconSize.height).toBe(52);
     expect(iconSize.centeredX).toBeLessThan(1);
     expect(iconSize.centeredY).toBeLessThan(1);
+    expect(iconSize.backgroundImage).toContain("important-icons-sprite.webp");
   }
 });
 
@@ -4529,23 +4536,27 @@ test("character profile renders honorary titles, keeps avatar changes in Setting
   }
 
   const statsIconGeometry = await page.locator("#dashboard-progress-btn").evaluate(button => {
-    const image = button.querySelector(".player-shortcut-icon > img");
-    const sprite = button.querySelector(".important-icon--stats");
+    const wrapper = button.querySelector(".player-shortcut-icon");
+    const rect = wrapper.getBoundingClientRect();
     const buttonRect = button.getBoundingClientRect();
-    const imageRect = image.getBoundingClientRect();
+    const style = getComputedStyle(wrapper);
     return {
-      imageWidth: imageRect.width,
-      imageHeight: imageRect.height,
-      imageCenterDeltaX: Math.abs((imageRect.left + imageRect.right) / 2 - (buttonRect.left + buttonRect.right) / 2),
-      imageCenterOffsetY: (imageRect.top + imageRect.bottom) / 2 - (buttonRect.top + buttonRect.bottom) / 2,
-      spriteDisplay: getComputedStyle(sprite).display
+      width: rect.width,
+      height: rect.height,
+      centerDeltaX: Math.abs((rect.left + rect.right) / 2 - (buttonRect.left + buttonRect.right) / 2),
+      centerOffsetY: (rect.top + rect.bottom) / 2 - (buttonRect.top + buttonRect.bottom) / 2,
+      backgroundImage: style.backgroundImage,
+      backgroundSize: style.backgroundSize,
+      backgroundPosition: style.backgroundPosition
     };
   });
-  expect(statsIconGeometry.imageWidth).toBe(60);
-  expect(statsIconGeometry.imageHeight).toBe(60);
-  expect(statsIconGeometry.imageCenterDeltaX).toBeLessThanOrEqual(2.5);
-  expect(statsIconGeometry.imageCenterOffsetY).toBeCloseTo(0, 0);
-  expect(statsIconGeometry.spriteDisplay).toBe("none");
+  expect(statsIconGeometry.width).toBe(52);
+  expect(statsIconGeometry.height).toBe(52);
+  expect(statsIconGeometry.centerDeltaX).toBeLessThanOrEqual(2.5);
+  expect(statsIconGeometry.centerOffsetY).toBeCloseTo(0, 0);
+  expect(statsIconGeometry.backgroundImage).toContain("important-icons-sprite.webp");
+  expect(statsIconGeometry.backgroundSize).toBe("260px 52px");
+  expect(statsIconGeometry.backgroundPosition).toBe("-208px 0px");
 
   await page.locator("#dashboard-avatar").click();
   await expect(page.locator("#screen-profile")).toHaveClass(/active/);
@@ -4569,22 +4580,27 @@ test("character profile renders honorary titles, keeps avatar changes in Setting
 });
 
 
-test("player-card vector shortcut artwork is active on 中級2 as well", async ({ page }) => {
+test("player-card illustrated sprite artwork is active on 中級2 as well", async ({ page }) => {
   await prepare(page);
   const dashboard = page.locator("#screen-dashboard-chuukyu2");
   await expect(dashboard).toBeAttached();
   const shortcuts = [
-    ["chuukyu2-dashboard-progress-btn", /assets\/icons\/gemini-stats-chart\.svg$/],
-    ["chuukyu2-dashboard-sessions-btn", /assets\/icons\/gemini-sessions-folder-play\.svg$/],
-    ["chuukyu2-dashboard-mistakes-btn", /assets\/icons\/gemini-mistakes-target\.svg$/]
+    ["chuukyu2-dashboard-progress-btn", "-208px 0px"],
+    ["chuukyu2-dashboard-sessions-btn", "-156px 0px"],
+    ["chuukyu2-dashboard-mistakes-btn", "-104px 0px"]
   ];
   await expect(dashboard.locator(".player-card-actions .profile-detail-btn")).toHaveCount(3);
-  for (const [id, expectedIcon] of shortcuts) {
+  for (const [id, expectedPosition] of shortcuts) {
     const button = dashboard.locator("#" + id);
-    const artwork = button.locator(".player-shortcut-icon > img");
-    await expect(artwork).toHaveAttribute("src", expectedIcon);
-    await expect(artwork).toHaveCSS("opacity", "1");
-    await expect(button.locator(".player-shortcut-icon > .important-icon")).toHaveCSS("display", "none");
+    const wrapper = button.locator(".player-shortcut-icon");
+    const style = await wrapper.evaluate(node => {
+      const computed = getComputedStyle(node);
+      return { image: computed.backgroundImage, size: computed.backgroundSize, position: computed.backgroundPosition };
+    });
+    expect(style.image).toContain("important-icons-sprite.webp");
+    expect(style.size).toBe("260px 52px");
+    expect(style.position).toBe(expectedPosition);
+    await expect(wrapper.locator("img")).toHaveCSS("display", "none");
   }
 });
 
@@ -4664,4 +4680,41 @@ test("main revisions panel and artwork buttons retain the approved metallic/artw
   const secondCaption = page.locator("#screen-dashboard-chuukyu2 .main-revision-courses").locator("xpath=following-sibling::*[1]");
   await expect(secondCaption).toBeVisible();
   expect(await secondCaption.evaluate(node => getComputedStyle(node).transform)).toBe("none");
+});
+
+
+test("player-card shortcuts render the supplied illustrated sprite, not the legacy Gemini SVGs", async ({ page }) => {
+  await prepare(page);
+  const icons = await page.evaluate(() => {
+    return [
+      ["#dashboard-progress-btn", "-208px 0px"],
+      ["#dashboard-sessions-btn", "-156px 0px"],
+      ["#dashboard-mistakes-btn", "-104px 0px"]
+    ].map(([selector, expectedPosition]) => {
+      const wrapper = document.querySelector(selector + " .player-shortcut-icon");
+      const image = wrapper.querySelector("img");
+      const style = getComputedStyle(wrapper);
+      return {
+        selector,
+        backgroundImage: style.backgroundImage,
+        backgroundSize: style.backgroundSize,
+        backgroundPosition: style.backgroundPosition,
+        imageDisplay: getComputedStyle(image).display,
+        expectedPosition
+      };
+    });
+  });
+  for (const icon of icons) {
+    expect(icon.backgroundImage).toContain("important-icons-sprite.webp");
+    expect(icon.backgroundSize).toBe("260px 52px");
+    expect(icon.backgroundPosition).toBe(icon.expectedPosition);
+    expect(icon.imageDisplay).toBe("none");
+  }
+  const asset = await page.evaluate(async () => {
+    const image = new Image();
+    image.src = new URL("./assets/icons/important-icons-sprite.webp", location.href).href;
+    await image.decode();
+    return { width: image.naturalWidth, height: image.naturalHeight };
+  });
+  expect(asset).toEqual({ width: 160, height: 32 });
 });
