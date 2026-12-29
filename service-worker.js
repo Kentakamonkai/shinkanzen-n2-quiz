@@ -121,7 +121,6 @@ const APP_SHELL = [
 
   "./assets/icons/nav-home.png",
   "./assets/icons/nav-profile.svg",
-  "./assets/icons/important-icons-sprite.webp",
   "./assets/revisions-courses.webp",
   "./assets/revisions-tests.webp",
   "./assets/settings-button-transparent.png",
