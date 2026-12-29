@@ -4635,3 +4635,25 @@ test("main revisions panel and artwork buttons retain the approved metallic/artw
   await expect(secondCaption).toBeVisible();
   expect(await secondCaption.evaluate(node => getComputedStyle(node).transform)).not.toBe("none");
 });
+
+
+test("mini-game block omits decorative status/footer and repeat-question notice is a compact red control", async ({ page }) => {
+  await prepare(page);
+  for (const dashboard of ["#screen-dashboard", "#screen-dashboard-chuukyu2"]) {
+    const zone = page.locator(dashboard + " .game-zone");
+    await expect(zone.locator(".arcade-status")).toHaveCount(0);
+    await expect(zone.locator(".arcade-footer")).toHaveCount(0);
+    await expect(zone.locator(".game-card[data-mode]")).toHaveCount(4);
+  }
+
+  const note = page.locator("#question-repeat-note");
+  const link = page.locator("#question-repeat-link");
+  await note.evaluate(el => el.classList.remove("hidden"));
+  await link.evaluate(el => { el.textContent = "Cette question revient parce que tu t’es trompé la dernière fois."; });
+  await expect(link).toHaveCSS("background-color", "rgb(200, 61, 61)");
+  await expect(link).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(link).toHaveCSS("font-size", "10px");
+  await expect(note).toHaveCSS("width", /\d+px/);
+  const dimensions = await note.evaluate(el => ({ width: el.getBoundingClientRect().width, parent: el.parentElement.getBoundingClientRect().width }));
+  expect(dimensions.width).toBeLessThan(dimensions.parent);
+});
