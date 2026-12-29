@@ -168,3 +168,32 @@
   width:100%!important;
   box-sizing:border-box!important;
 }
+
+
+/* Ensure the shortcut wrapper and its button share the same full-width box.
+   The previous grid centering made the button shrink to its intrinsic width,
+   while the absolutely positioned Gemini icon was centered on the wider row. */
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-width:0!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item>.profile-detail-btn{
+  display:grid!important;
+  position:relative!important;
+  justify-self:stretch!important;
+  align-self:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item>.profile-detail-btn .player-shortcut-icon{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+}
