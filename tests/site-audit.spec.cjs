@@ -4646,6 +4646,10 @@ test("mini-game block omits decorative status/footer and repeat-question notice 
     await expect(zone.locator(".game-card[data-mode]")).toHaveCount(4);
   }
 
+  // The notice lives inside the quiz screen, which prepare() leaves hidden on the dashboard.
+  // Activate its real layout before measuring dimensions; otherwise both it and its parent have zero width.
+  await page.locator("#screen-dashboard").evaluate(el => el.classList.remove("active"));
+  await page.locator("#screen-quiz").evaluate(el => el.classList.add("active"));
   const note = page.locator("#question-repeat-note");
   const link = page.locator("#question-repeat-link");
   await note.evaluate(el => el.classList.remove("hidden"));
