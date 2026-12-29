@@ -4573,7 +4573,7 @@ test("character profile renders honorary titles, keeps avatar changes in Setting
 });
 
 
-test("player-card vector shortcut artwork is active on 中級2 as well", async ({ page }) => {
+test("player-card illustrated sprite artwork is active on 中級2 as well", async ({ page }) => {
   await prepare(page);
   const dashboard = page.locator("#screen-dashboard-chuukyu2");
   await expect(dashboard).toBeAttached();
