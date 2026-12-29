@@ -3626,8 +3626,10 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     await expect(iconArtwork).toBeVisible();
     await expect(iconArtwork).toHaveCSS("opacity", "1");
     await expect(button.locator(".player-shortcut-icon > .important-icon")).toHaveCSS("display", "none");
-    const expectedIcon = id === "dashboard-mistakes-btn" ? /assets\/icons\/mistakes-target\.svg$/ : id === "dashboard-progress-btn" ? /assets\/icons\/stats-chart\.svg$/ : /assets\/icons\/sessions-folder-play-reference\.svg$/;
+    const expectedIcon = id === "dashboard-mistakes-btn" ? /assets\/icons\/gemini-mistakes-target\.svg$/ : id === "dashboard-progress-btn" ? /assets\/icons\/gemini-stats-chart\.svg$/ : /assets\/icons\/gemini-sessions-folder-play\.svg$/;
     await expect(iconArtwork).toHaveAttribute("src", expectedIcon);
+    const rendered = await iconArtwork.evaluate(img => ({ complete: img.complete, width: img.naturalWidth, height: img.naturalHeight }));
+    expect(rendered.complete && rendered.width > 0 && rendered.height > 0).toBe(true);
     await expect(button.locator(".player-shortcut-icon")).toHaveAttribute("aria-hidden", "true");
     const iconFrame = await button.locator(".player-shortcut-icon").evaluate(node => ({
       backgroundColor: getComputedStyle(node).backgroundColor,
@@ -3645,6 +3647,23 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
     await expect(button).toHaveAccessibleName(/.+/);
   }
+  await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
+  await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
+  const secondCourseShortcuts = [
+    /assets\/icons\/gemini-stats-chart\.svg$/,
+    /assets\/icons\/gemini-sessions-folder-play\.svg$/,
+    /assets\/icons\/gemini-mistakes-target\.svg$/
+  ];
+  const secondCourseButtons = page.locator("#screen-dashboard-chuukyu2 .player-card-actions .profile-detail-btn");
+  await expect(secondCourseButtons).toHaveCount(3);
+  for (let index = 0; index < secondCourseShortcuts.length; index += 1) {
+    const icon = secondCourseButtons.nth(index).locator(".player-shortcut-icon > img");
+    await expect(icon).toHaveAttribute("src", secondCourseShortcuts[index]);
+    await expect.poll(() => icon.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+  }
+  await page.locator("#screen-dashboard-chuukyu2 .course-switcher [data-course='1']").click();
+  await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
+
   const bottomNav = page.locator("#mobile-nav");
   await expect(bottomNav.locator('button[data-screen="dashboard"]')).toHaveCount(0);
   await expect(bottomNav.locator('button[data-screen="sessions"]')).toHaveCount(0);
@@ -4556,9 +4575,9 @@ test("player-card vector shortcut artwork is active on 中級2 as well", async (
   const dashboard = page.locator("#screen-dashboard-chuukyu2");
   await expect(dashboard).toBeAttached();
   const shortcuts = [
-    ["chuukyu2-dashboard-progress-btn", /assets\/icons\/stats-chart\.svg$/],
-    ["chuukyu2-dashboard-sessions-btn", /assets\/icons\/sessions-folder-play-reference\.svg$/],
-    ["chuukyu2-dashboard-mistakes-btn", /assets\/icons\/mistakes-target\.svg$/]
+    ["chuukyu2-dashboard-progress-btn", /assets\/icons\/gemini-stats-chart\.svg$/],
+    ["chuukyu2-dashboard-sessions-btn", /assets\/icons\/gemini-sessions-folder-play\.svg$/],
+    ["chuukyu2-dashboard-mistakes-btn", /assets\/icons\/gemini-mistakes-target\.svg$/]
   ];
   await expect(dashboard.locator(".player-card-actions .profile-detail-btn")).toHaveCount(3);
   for (const [id, expectedIcon] of shortcuts) {

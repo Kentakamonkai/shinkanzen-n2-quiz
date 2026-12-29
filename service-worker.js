@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v138";
+const CACHE_NAME = "akamonkai-study-pwa-v139";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -112,10 +112,12 @@ const APP_SHELL = [
   "./assets/Logo kimatsu.png?v=20261223-kimatsu-app-icon2",
   "./assets/Logo étoile.png",
   "./brand-panda-refresh.css?v=20261221-app-logo-settings-i18n2",
-  "./assets/icons/stats-chart.svg",
+  "./assets/icons/gemini-stats-chart.svg",
+  "./assets/icons/gemini-sessions-folder-play.svg",
+  "./assets/icons/gemini-mistakes-target.svg",
   "./assets/icons/sessions-cassette.svg",
   "./assets/icons/sessions-folder-play-reference.svg",
-  "./assets/icons/mistakes-target.svg",
+
   "./assets/icons/nav-home.png",
   "./assets/icons/nav-profile.svg",
   "./assets/icons/important-icons-sprite.webp",
