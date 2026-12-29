@@ -3637,13 +3637,12 @@ test("player card shows three compact, accessible shortcut icons and moves secon
       border: getComputedStyle(node).borderTopStyle,
       shadow: getComputedStyle(node).boxShadow
     }));
-    // The medallion is painted with a radial gradient; background-color alone
-    // remains transparent by CSS design, so inspect the actual rendered layer.
-    expect(iconFrame.backgroundImage).toMatch(/radial-gradient/);
-    expect(iconFrame.border).toBe("solid");
+    // Gemini artwork is shown directly, without the old circular medallion.
+    expect(iconFrame.backgroundImage).toBe("none");
+    expect(iconFrame.border).toBe("none");
     const iconRadius = await button.locator(".player-shortcut-icon").evaluate(node => getComputedStyle(node).borderRadius);
-    expect(iconRadius).toBe("50%");
-    expect(iconFrame.shadow).not.toBe("none");
+    expect(iconRadius).toBe("0px");
+    expect(iconFrame.shadow).toBe("none");
     await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
     await expect(button).toHaveAccessibleName(/.+/);
   }
@@ -4542,8 +4541,8 @@ test("character profile renders honorary titles, keeps avatar changes in Setting
       spriteDisplay: getComputedStyle(sprite).display
     };
   });
-  expect(statsIconGeometry.imageWidth).toBe(38);
-  expect(statsIconGeometry.imageHeight).toBe(38);
+  expect(statsIconGeometry.imageWidth).toBe(60);
+  expect(statsIconGeometry.imageHeight).toBe(60);
   expect(statsIconGeometry.imageCenterDeltaX).toBeLessThanOrEqual(2.5);
   expect(statsIconGeometry.imageCenterOffsetY).toBeCloseTo(0, 0);
   expect(statsIconGeometry.spriteDisplay).toBe("none");
@@ -4637,9 +4636,21 @@ test("main revisions panel and artwork buttons retain the approved metallic/artw
       expect(style.artVisible).toBe(true);
     }
 
-    const coursesCaption = root.locator(".main-revision-courses").locator("xpath=following-sibling::*[1]");
-    const transform = await coursesCaption.evaluate(node => getComputedStyle(node).transform);
-    expect(transform).not.toBe("none");
+    const coursesChoice = root.locator(".main-revision-courses").locator("xpath=..");
+    const testsChoice = root.locator(".main-revision-tests").locator("xpath=..");
+    const layout = await root.locator(".main-revisions-actions").evaluate(node => getComputedStyle(node).flexDirection);
+    expect(layout).toBe("column");
+    const coursesBottom = await coursesChoice.boundingBox();
+    const testsTop = await testsChoice.boundingBox();
+    expect(coursesBottom.y + coursesBottom.height).toBeLessThanOrEqual(testsTop.y + 1);
+    const coursesCaption = coursesChoice.locator(".main-revision-caption");
+    const captionPosition = await coursesCaption.evaluate(node => {
+      const caption = node.getBoundingClientRect();
+      const button = node.previousElementSibling.getBoundingClientRect();
+      return { below: caption.top >= button.bottom - 1, transform: getComputedStyle(node).transform };
+    });
+    expect(captionPosition.below).toBe(true);
+    expect(captionPosition.transform).toBe("none");
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -4647,10 +4658,10 @@ test("main revisions panel and artwork buttons retain the approved metallic/artw
   await expect(page.locator("#screen-dashboard")).toHaveClass(/active/);
   const firstCaption = page.locator("#screen-dashboard .main-revision-courses").locator("xpath=following-sibling::*[1]");
   await expect(firstCaption).toBeVisible();
-  expect(await firstCaption.evaluate(node => getComputedStyle(node).transform)).not.toBe("none");
+  expect(await firstCaption.evaluate(node => getComputedStyle(node).transform)).toBe("none");
   await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
   await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
   const secondCaption = page.locator("#screen-dashboard-chuukyu2 .main-revision-courses").locator("xpath=following-sibling::*[1]");
   await expect(secondCaption).toBeVisible();
-  expect(await secondCaption.evaluate(node => getComputedStyle(node).transform)).not.toBe("none");
+  expect(await secondCaption.evaluate(node => getComputedStyle(node).transform)).toBe("none");
 });
