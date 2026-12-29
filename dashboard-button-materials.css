@@ -247,3 +247,35 @@
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon > .important-icon{
   display:none!important;
 }
+
+
+/* Restore the original illustrated player-card icons from the supplied main
+   sprite sheet. The three crops are the chart (Stats), folder/play (Sessions)
+   and target (Errors) illustrations in assets/main-icons-transparent.png. */
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon{
+  box-sizing:border-box!important;
+  width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;
+  flex:0 0 52px!important;
+  border:0!important;border-radius:0!important;
+  background-color:transparent!important;
+  background-image:url("./assets/main-icons-transparent.png")!important;
+  background-repeat:no-repeat!important;
+  background-size:320px 189px!important;
+  box-shadow:none!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions #dashboard-progress-btn .player-shortcut-icon,
+:is(#screen-dashboard-chuukyu2) .player-card-actions #chuukyu2-dashboard-progress-btn .player-shortcut-icon{
+  background-position:-266px -69px!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions #dashboard-sessions-btn .player-shortcut-icon,
+:is(#screen-dashboard-chuukyu2) .player-card-actions #chuukyu2-dashboard-sessions-btn .player-shortcut-icon{
+  background-position:-204px -69px!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions #dashboard-mistakes-btn .player-shortcut-icon,
+:is(#screen-dashboard-chuukyu2) .player-card-actions #chuukyu2-dashboard-mistakes-btn .player-shortcut-icon{
+  background-position:-141px -69px!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon>img,
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon>.important-icon{
+  display:none!important;
+}
