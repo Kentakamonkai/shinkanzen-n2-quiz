@@ -5936,3 +5936,69 @@ body[data-theme="night"] #screen-n3-world .n3-chapter-card{
 #chuukyu2-dashboard-progress-btn .player-shortcut-icon>img{
   translate:0 2px!important;
 }
+
+
+/* Compact, high-visibility repeat-question control. */
+.question-repeat-note{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:max-content!important;
+  max-width:100%!important;
+  margin:6px auto 10px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.question-repeat-link{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  padding:5px 9px!important;
+  border:1px solid #c83d3d!important;
+  border-radius:999px!important;
+  background:#c83d3d!important;
+  color:#fff!important;
+  font-size:10px!important;
+  font-weight:750!important;
+  line-height:1.25!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  box-shadow:0 2px 7px rgba(160,25,25,.18)!important;
+}
+.question-repeat-link::after{
+  flex:0 0 14px!important;
+  width:14px!important;
+  height:14px!important;
+  border-color:rgba(255,255,255,.8)!important;
+  font-size:11px!important;
+}
+.question-repeat-link[aria-expanded="true"]::after{
+  background:rgba(255,255,255,.16)!important;
+}
+.question-repeat-link:hover{
+  background:#a92d2d!important;
+  border-color:#a92d2d!important;
+}
+.question-repeat-link:focus-visible{
+  outline:2px solid #c83d3d!important;
+  outline-offset:3px!important;
+}
+.dark-mode .question-repeat-note{
+  border:0!important;
+  background:transparent!important;
+}
+.dark-mode .question-repeat-link{
+  background:#d74747!important;
+  border-color:#d74747!important;
+  color:#fff!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .question-repeat-link::after{transition:none!important}
+}
