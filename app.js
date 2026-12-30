@@ -1189,7 +1189,7 @@ async function startSelectedMode(mode){
   startSession("boss",selected.map((_,i)=>i));
 }
  else if(activeMode==="timed"){renderTimeAttackSubjectSelection();screen("timed-select");}
- else startSession(activeMode,shuffle(DATA.questions.map((_,i)=>i)));
+ else if(activeMode==="survival"){const survivalPool=window.randomAllQuiz?.collectQuestions?.()||[];const selected=shuffle(survivalPool).slice(0,100);if(selected.length<100){alert(appCopy("bossNotEnough"));return;}window.ACTIVE_QUIZ_DATA={questions:selected,_survivalMixed:true};startSession("survival",selected.map((_,i)=>i));}else startSession(activeMode,shuffle(DATA.questions.map((_,i)=>i)));
 }
 
 function screen(name){
