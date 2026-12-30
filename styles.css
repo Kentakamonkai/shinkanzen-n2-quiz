@@ -5936,3 +5936,8 @@ body[data-theme="night"] #screen-n3-world .n3-chapter-card{
 #chuukyu2-dashboard-progress-btn .player-shortcut-icon>img{
   translate:0 2px!important;
 }
+
+
+/* 2026-12-30 arcade audit: preserve the supplied banner's full natural ratio. */
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .arcade-heading-art{width:min(100%,760px);max-height:none;height:auto;object-fit:contain;margin-top:-54px;margin-bottom:12px}
+@media(max-width:650px){:is(#screen-dashboard,#screen-dashboard-chuukyu2) .arcade-heading-art{width:min(100%,560px);max-height:none;margin-top:-38px;margin-bottom:10px}.game-card.arcade-card{min-height:132px;padding:12px 13px 10px}.game-card.arcade-card p{font-size:10px;line-height:1.4}.game-card.arcade-card small{font-size:9px}}

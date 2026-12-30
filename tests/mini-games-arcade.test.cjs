@@ -25,7 +25,7 @@ test("Mini-jeux cards open a localized confirmation dialog before launching", ()
   for (const language of ["fr", "en", "vi", "zh-CN", "zh-TW", "ko", "es", "it", "ne", "my", "be"]) {
     assert.ok(app.includes(language + ":{start:") || app.includes('"' + language + '":{start:'), "missing localized copy for " + language);
   }
-  assert.match(app, /openMiniGameDialog\(button\.dataset\.mode\)/);
+  assert.match(app, /openMiniGameDialog\(button\.dataset\.mode,button\)/);
   assert.match(app, /startSelectedMode\(mode\)/);
   assert.match(app, /event\.key==="Escape"[^\n]*closeMiniGameDialog/);
   assert.match(app, /mode!=="smart"\|\|smartUnlocked\(\)/);
@@ -47,4 +47,16 @@ test("Arcade redesign has responsive metallic blue styling and a refreshed PWA c
   assert.match(css, /@media\(max-width:650px\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(worker, /akamonkai-study-pwa-v[0-9]+/);
+});
+
+
+test("Smart Review dialog uses the actual repeated-topic unlock rule", () => {
+  assert.ok(app.includes('const ruleLines=mode==="smart"?[(SMART_REVIEW_COPY[state.lang]||SMART_REVIEW_COPY.en).locked'));
+  assert.ok(app.includes("collectMistakeNotebook(false).filter(item=>item.count>=2).length>=3"));
+});
+
+test("Mini-game dialog traps keyboard focus and restores the invoking card", () => {
+  assert.ok(app.includes("activeMiniGameDialogTrigger=trigger||document.activeElement"));
+  assert.ok(app.includes("if(trigger?.isConnected)trigger.focus()"));
+  assert.ok(app.includes("if(event.shiftKey&&document.activeElement===first)"));
 });
