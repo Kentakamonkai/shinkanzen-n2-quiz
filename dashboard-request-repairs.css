@@ -230,3 +230,43 @@
 :is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn .player-shortcut-icon>.important-icon{
   display:none!important;
 }
+
+
+/* Compact player shortcuts: reduce the button footprint and keep captions tight. */
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item{
+  gap:1px!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-item>.profile-detail-btn{
+  height:44px!important;
+  min-height:44px!important;
+  max-height:44px!important;
+  padding:0!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn .player-shortcut-icon{
+  width:32px!important;
+  height:32px!important;
+  min-width:32px!important;
+  min-height:32px!important;
+  background-size:183px 103px!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions #dashboard-progress-btn .player-shortcut-icon,
+:is(#screen-dashboard-chuukyu2) .player-card-actions #chuukyu2-dashboard-progress-btn .player-shortcut-icon{
+  background-position:-144px -37px!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions #dashboard-sessions-btn .player-shortcut-icon,
+:is(#screen-dashboard-chuukyu2) .player-card-actions #chuukyu2-dashboard-sessions-btn .player-shortcut-icon{
+  background-position:-110px -38px!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions #dashboard-mistakes-btn .player-shortcut-icon,
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions #chuukyu2-dashboard-mistakes-btn .player-shortcut-icon{
+  background-position:-75px -35px!important;
+}
+:is(#screen-dashboard,#screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-hint{
+  min-height:10px!important;
+  height:10px!important;
+  font-size:8px!important;
+  line-height:10px!important;
+}
+
+/* 中級2 receives the avatar markup even when its renderer finishes after the
+   course screen was cloned. The sync is driven by the source avatar mutations. */

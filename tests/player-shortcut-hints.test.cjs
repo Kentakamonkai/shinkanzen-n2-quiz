@@ -54,8 +54,18 @@ test("player-card Stats, Sessions and Errors use the original high-resolution ma
   assert.match(css, /#dashboard-sessions-btn[\s\S]*?background-position:-144px -50px/);
   assert.match(css, /#dashboard-mistakes-btn[\s\S]*?background-position:-98px -46px/);
   assert.ok(finalCss.includes('background-image:url("./assets/main-icons-transparent.png")!important;'));
-  assert.ok(finalCss.includes('background-position:-189px -48px!important;'));
-  assert.ok(finalCss.includes('background-position:-144px -50px!important;'));
-  assert.ok(finalCss.includes('background-position:-98px -46px!important;'));
+  assert.ok(finalCss.includes('background-position:-144px -37px!important;'));
+  assert.ok(finalCss.includes('background-position:-110px -38px!important;'));
+  assert.ok(finalCss.includes('background-position:-75px -35px!important;'));
   assert.ok(finalCss.includes('display:none!important;'));
+});
+
+test("player shortcuts use the compact 32px artwork and 44px button with captions close below", () => {
+  assert.match(finalCss, /height:44px!important/);
+  assert.match(finalCss, /min-height:44px!important/);
+  assert.match(finalCss, /width:32px!important/);
+  assert.match(finalCss, /height:32px!important/);
+  assert.match(finalCss, /background-size:183px 103px!important/);
+  assert.match(finalCss, /\.player-shortcut-item\{[\s\S]*?gap:1px!important/);
+  assert.match(finalCss, /\.player-shortcut-hint\{[\s\S]*?height:10px!important/);
 });

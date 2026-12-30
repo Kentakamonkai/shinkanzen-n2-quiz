@@ -42,3 +42,11 @@ test("player-card portrait stays circular while shortcut icons use the original 
   assert.match(buttons, /\.player-shortcut-icon[\s\S]*border-radius:0/);
   assert.match(buttons, /\.player-shortcut-icon>img[\s\S]*display:none/);
 });
+
+test("中級2 mirrors late avatar rendering into its own player medallion", () => {
+  const course = fs.readFileSync(path.join(root, "course-structure.js"), "utf8");
+  assert.match(course, /new MutationObserver\(\(\) => \{/);
+  assert.match(course, /#chuukyu2-dashboard-avatar/);
+  assert.match(course, /avatarObserver\.observe\(sourceAvatar/);
+  assert.match(course, /targetAvatar\.innerHTML !== sourceAvatar\.innerHTML/);
+});

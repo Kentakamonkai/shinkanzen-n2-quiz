@@ -79,3 +79,28 @@ test("the 中級2 course selector switches to its own dashboard without changing
   await expect(page.locator("#screen-dashboard")).not.toHaveClass(/active/);
   await expect(page.locator("#screen-dashboard-chuukyu2 .player-shortcut-item")).toHaveCount(3);
 });
+
+test("中級2 player medallion displays the New Gen avatar after asynchronous avatar rendering", async ({ page }) => {
+  await prepareDashboard(page);
+  await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
+  await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
+  const avatar = page.locator("#screen-dashboard-chuukyu2 #chuukyu2-dashboard-avatar");
+  await expect(avatar.locator(".avatar-3d")).toBeVisible({ timeout: 15_000 });
+  await expect(avatar.locator(".new-gen-avatar-art")).toBeVisible({ timeout: 15_000 });
+});
+
+test("player shortcut buttons and illustrations are compact on both course dashboards", async ({ page }) => {
+  await prepareDashboard(page);
+  for (const root of ["#screen-dashboard", "#screen-dashboard-chuukyu2"]) {
+    if (root === "#screen-dashboard-chuukyu2") {
+      await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
+      await expect(page.locator(root)).toHaveClass(/active/);
+    }
+    const firstButton = page.locator(root + " .player-shortcut-item > .profile-detail-btn").first();
+    const icon = firstButton.locator(".player-shortcut-icon");
+    await expect.poll(async () => firstButton.evaluate(el => Math.round(el.getBoundingClientRect().height))).toBe(44);
+    await expect.poll(async () => icon.evaluate(el => Math.round(el.getBoundingClientRect().width))).toBe(32);
+    const gap = await page.locator(root + " .player-shortcut-item").first().evaluate(el => getComputedStyle(el).gap);
+    expect(gap).toBe("1px");
+  }
+});
