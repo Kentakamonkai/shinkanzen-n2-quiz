@@ -163,6 +163,28 @@
       }
     });
   }
+  // The avatar renderer can finish asynchronously after 中級2 has been cloned.
+  // Mirror later source-avatar updates so the 中級2 medallion never stays empty.
+  const sourceAvatar = dashboard.querySelector('#dashboard-avatar');
+  if (sourceAvatar && typeof MutationObserver !== 'undefined') {
+    const avatarObserver = new MutationObserver(() => {
+      const targetAvatar = secondScreen.querySelector('#chuukyu2-dashboard-avatar');
+      if (!targetAvatar) return;
+      if (targetAvatar.innerHTML !== sourceAvatar.innerHTML) {
+        targetAvatar.innerHTML = sourceAvatar.innerHTML;
+      }
+      targetAvatar.className = sourceAvatar.className;
+      targetAvatar.setAttribute('style', sourceAvatar.getAttribute('style') || '');
+      targetAvatar.setAttribute('aria-label', sourceAvatar.getAttribute('aria-label') || 'Player avatar');
+    });
+    avatarObserver.observe(sourceAvatar, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      characterData: true
+    });
+  }
+
   function showCourse(course) {
     window.KIMATSU_ACTIVE_COURSE = course === '2' ? '2' : '1';
     localStorage.setItem('kimatsu-active-course', window.KIMATSU_ACTIVE_COURSE);
