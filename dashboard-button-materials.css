@@ -92,8 +92,7 @@
   :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-hint{transition:none!important}
 }
 
-/* The icon wrapper displays the exact five-illustration sprite supplied for the
-   dashboard: calendar, profile, target, sessions folder, and mountain chart. */
+/* The icon wrapper displays the exact original high-resolution sprite, cropped tightly and displayed at a smaller size. */
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .profile-detail-btn .player-shortcut-icon{
   position:absolute!important;
   z-index:1!important;
@@ -102,11 +101,11 @@
   transform:translate(-50%,-50%)!important;
   display:block!important;
   box-sizing:border-box!important;
-  width:52px!important;
-  height:52px!important;
-  min-width:52px!important;
-  min-height:52px!important;
-  flex:0 0 52px!important;
+  width:42px!important;
+  height:42px!important;
+  min-width:42px!important;
+  min-height:42px!important;
+  flex:0 0 42px!important;
   margin:0!important;
   padding:0!important;
   border:0!important;
@@ -114,18 +113,18 @@
   background-color:transparent!important;
   background-image:url("./assets/main-icons-transparent.png")!important;
   background-repeat:no-repeat!important;
-  background-size:320px 189px!important;
+  background-size:240px 135px!important;
   box-shadow:none!important;
   line-height:0!important;
 }
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions :is(#dashboard-progress-btn,#chuukyu2-dashboard-progress-btn) .player-shortcut-icon{
-  background-position:-266px -69px!important;
+  background-position:-189px -48px!important;
 }
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions :is(#dashboard-sessions-btn,#chuukyu2-dashboard-sessions-btn) .player-shortcut-icon{
-  background-position:-204px -69px!important;
+  background-position:-144px -50px!important;
 }
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions :is(#dashboard-mistakes-btn,#chuukyu2-dashboard-mistakes-btn) .player-shortcut-icon{
-  background-position:-141px -69px!important;
+  background-position:-98px -46px!important;
 }
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon>img,
 :is(#screen-dashboard, #screen-dashboard-chuukyu2) .player-card-actions .player-shortcut-icon>.important-icon{
