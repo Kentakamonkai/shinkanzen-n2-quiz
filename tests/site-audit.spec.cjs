@@ -3625,7 +3625,7 @@ test("player card shows three compact, accessible shortcut icons and moves secon
     const iconWrapper = button.locator(".player-shortcut-icon");
     await expect(iconWrapper).toBeVisible();
     await expect(iconWrapper).toHaveAttribute("aria-hidden", "true");
-    const expectedPosition = id === "dashboard-progress-btn" ? "-189px -48px" : id === "dashboard-sessions-btn" ? "-144px -50px" : "-98px -46px";
+    const expectedPosition = id === "dashboard-progress-btn" ? "-144px -37px" : id === "dashboard-sessions-btn" ? "-110px -38px" : "-75px -35px";
     const iconStyle = await iconWrapper.evaluate(node => {
       const style = getComputedStyle(node);
       const rect = node.getBoundingClientRect();
@@ -4585,9 +4585,9 @@ test("player-card illustrated sprite artwork is active on 中級2 as well", asyn
   const dashboard = page.locator("#screen-dashboard-chuukyu2");
   await expect(dashboard).toBeAttached();
   const shortcuts = [
-    ["chuukyu2-dashboard-progress-btn", "-189px -48px"],
-    ["chuukyu2-dashboard-sessions-btn", "-144px -50px"],
-    ["chuukyu2-dashboard-mistakes-btn", "-98px -46px"]
+    ["chuukyu2-dashboard-progress-btn", "-144px -37px"],
+    ["chuukyu2-dashboard-sessions-btn", "-110px -38px"],
+    ["chuukyu2-dashboard-mistakes-btn", "-75px -35px"]
   ];
   await expect(dashboard.locator(".player-card-actions .profile-detail-btn")).toHaveCount(3);
   for (const [id, expectedPosition] of shortcuts) {
@@ -4687,9 +4687,9 @@ test("player-card shortcuts render the supplied illustrated sprite, not the lega
   await prepare(page);
   const icons = await page.evaluate(() => {
     return [
-      ["#dashboard-progress-btn", "-189px -48px"],
-      ["#dashboard-sessions-btn", "-144px -50px"],
-      ["#dashboard-mistakes-btn", "-98px -46px"]
+      ["#dashboard-progress-btn", "-144px -37px"],
+      ["#dashboard-sessions-btn", "-110px -38px"],
+      ["#dashboard-mistakes-btn", "-75px -35px"]
     ].map(([selector, expectedPosition]) => {
       const wrapper = document.querySelector(selector + " .player-shortcut-icon");
       const image = wrapper.querySelector("img");
