@@ -3644,7 +3644,7 @@ test("player card shows three compact, accessible shortcut icons and moves secon
   await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
   await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
   const secondCourseIds = ["chuukyu2-dashboard-progress-btn", "chuukyu2-dashboard-sessions-btn", "chuukyu2-dashboard-mistakes-btn"];
-  const secondCoursePositions = ["-189px -48px", "-144px -50px", "-98px -46px"];
+  const secondCoursePositions = ["-144px -37px", "-110px -38px", "-75px -35px"];
   const secondCourseButtons = page.locator("#screen-dashboard-chuukyu2 .player-card-actions .profile-detail-btn");
   await expect(secondCourseButtons).toHaveCount(3);
   for (let index = 0; index < secondCourseIds.length; index += 1) {
@@ -4556,7 +4556,7 @@ test("character profile renders honorary titles, keeps avatar changes in Setting
   expect(statsIconGeometry.centerOffsetY).toBeCloseTo(0, 0);
   expect(statsIconGeometry.backgroundImage).toContain("main-icons-transparent.png");
   expect(statsIconGeometry.backgroundSize).toBe("183px 103px");
-  expect(statsIconGeometry.backgroundPosition).toBe("-189px -48px");
+  expect(statsIconGeometry.backgroundPosition).toBe("-144px -37px");
 
   await page.locator("#dashboard-avatar").click();
   await expect(page.locator("#screen-profile")).toHaveClass(/active/);
