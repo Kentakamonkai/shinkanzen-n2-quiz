@@ -4721,16 +4721,13 @@ test("player-card shortcuts render the supplied illustrated sprite, not the lega
 
 
 test("Mini-jeux arcade renders four usable cards and a correctly sized banner in both courses", async ({ page }) => {
+  await prepare(page, "1");
   for (const course of ["1", "2"]) {
     if (course === "2") {
-      await page.evaluate(() => {
-        localStorage.setItem("kimatsu-active-course", "2");
-        window.KIMATSU_ACTIVE_COURSE = "2";
-      });
-      await page.reload({ waitUntil: "domcontentloaded" });
+      const courseTwoSwitch = page.locator("#screen-dashboard .course-switcher [data-course='2']");
+      await expect(courseTwoSwitch).toBeVisible();
+      await courseTwoSwitch.click();
       await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/, { timeout: 20_000 });
-    } else {
-      await prepare(page, "1");
     }
 
     const dashboard = course === "2" ? "#screen-dashboard-chuukyu2" : "#screen-dashboard";
