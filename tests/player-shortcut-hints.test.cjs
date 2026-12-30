@@ -40,7 +40,7 @@ test("shortcut captions are localized for every supported app language", () => {
 });
 
 test("localized shortcut captions remain visible permanently without layout shift", () => {
-  assert.match(css, /player-shortcut-hint[\\s\\S]*?min-height:11px/);
+  assert.match(css, /player-shortcut-hint[\s\S]*?min-height:11px/);
   assert.match(css, /opacity:1;[\s\S]*?visibility:visible/);
   assert.doesNotMatch(css, /show-player-shortcut-hints/);
   assert.doesNotMatch(js, /showPlayerShortcutCaptions|playerShortcutHintTimer|setTimeout/);
