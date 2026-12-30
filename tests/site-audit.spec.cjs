@@ -4718,3 +4718,89 @@ test("player-card shortcuts render the supplied illustrated sprite, not the lega
   });
   expect(asset).toEqual({ width: 1344, height: 756 });
 });
+
+
+test("Mini-jeux arcade renders four usable cards and a correctly sized banner in both courses", async ({ page }) => {
+  for (const course of ["1", "2"]) {
+    if (course === "2") {
+      await page.evaluate(() => {
+        localStorage.setItem("kimatsu-active-course", "2");
+        window.KIMATSU_ACTIVE_COURSE = "2";
+      });
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/, { timeout: 20_000 });
+    } else {
+      await prepare(page, "1");
+    }
+
+    const dashboard = course === "2" ? "#screen-dashboard-chuukyu2" : "#screen-dashboard";
+    const arcade = page.locator(dashboard + " .game-zone.arcade-zone");
+    await expect(arcade).toBeVisible();
+    await expect(arcade.locator(".game-card.arcade-card")).toHaveCount(4);
+    const banner = arcade.locator(".arcade-heading-art");
+    await expect(banner).toBeVisible();
+    const image = await banner.evaluate(el => ({
+      complete: el.complete,
+      naturalWidth: el.naturalWidth,
+      naturalHeight: el.naturalHeight,
+      renderedWidth: el.getBoundingClientRect().width,
+      renderedHeight: el.getBoundingClientRect().height
+    }));
+    expect(image.complete, "arcade banner should finish loading in course " + course).toBe(true);
+    expect(image.naturalWidth, "arcade banner should have a real image source in course " + course).toBeGreaterThan(0);
+    expect(image.renderedWidth, "arcade banner should not collapse in course " + course).toBeGreaterThan(0);
+    expect(image.renderedHeight, "arcade banner should preserve visible height in course " + course).toBeGreaterThan(0);
+
+    for (const mode of ["boss", "survival", "smart", "timed"]) {
+      const card = arcade.locator('.game-card[data-mode="' + mode + '"]');
+      await expect(card).toBeVisible();
+      const bounds = await card.boundingBox();
+      expect(bounds, mode + " card should have rendered geometry in course " + course).not.toBeNull();
+      expect(bounds.width, mode + " card should not collapse in course " + course).toBeGreaterThan(100);
+      expect(bounds.x + bounds.width, mode + " card should remain inside viewport in course " + course).toBeLessThanOrEqual((await page.evaluate(() => document.documentElement.clientWidth)) + 1);
+
+      await card.click();
+      const dialog = page.locator("#mini-game-dialog");
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator('[role="dialog"]')).toBeVisible();
+      await expect(dialog.locator("#mini-game-dialog-title")).not.toBeEmpty();
+      await expect(dialog.locator("#mini-game-dialog-description")).not.toBeEmpty();
+      await expect(dialog.locator("#mini-game-dialog-cancel")).toBeVisible();
+      await expect(dialog.locator("#mini-game-dialog-close")).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(dialog).toBeHidden();
+      await expect(card).toBeFocused();
+    }
+  }
+});
+
+test("Mini-jeux arcade stays inside desktop, tablet and mobile viewports", async ({ page }) => {
+  await prepare(page);
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    const arcade = page.locator("#screen-dashboard .game-zone.arcade-zone");
+    await expect(arcade).toBeVisible();
+    const dimensions = await arcade.evaluate(el => {
+      const banner = el.querySelector(".arcade-heading-art").getBoundingClientRect();
+      const cards = [...el.querySelectorAll(".game-card")].map(card => {
+        const rect = card.getBoundingClientRect();
+        return { left: rect.left, right: rect.right, width: rect.width, height: rect.height };
+      });
+      return {
+        viewport: document.documentElement.clientWidth,
+        banner: { left: banner.left, right: banner.right, width: banner.width, height: banner.height },
+        cards,
+        columns: getComputedStyle(el.querySelector(".game-grid")).gridTemplateColumns
+      };
+    });
+    expect(dimensions.banner.width, viewport.name + ": banner should be visible").toBeGreaterThan(0);
+    expect(dimensions.banner.right, viewport.name + ": banner should stay inside viewport").toBeLessThanOrEqual(dimensions.viewport + 1);
+    expect(dimensions.cards).toHaveLength(4);
+    for (const [index, card] of dimensions.cards.entries()) {
+      expect(card.width, viewport.name + ": card " + index + " should not collapse").toBeGreaterThan(100);
+      expect(card.height, viewport.name + ": card " + index + " should not collapse").toBeGreaterThan(90);
+      expect(card.right, viewport.name + ": card " + index + " should stay inside viewport").toBeLessThanOrEqual(dimensions.viewport + 1);
+    }
+    await assertNoHorizontalOverflow(page, "arcade-" + viewport.name);
+  }
+});
