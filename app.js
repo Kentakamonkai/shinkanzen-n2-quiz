@@ -103,7 +103,6 @@ const $ = id => document.getElementById(id);
 ["restart-dialog","repeat-question-reason"].forEach(id=>{
   const dialog=$(id);
   if(dialog&&dialog.parentElement!==document.body)document.body.append(dialog);
- if(dialog){dialog.style.setProperty("position","fixed","important");dialog.style.setProperty("inset","0","important");dialog.style.setProperty("z-index","99999","important");dialog.style.setProperty("display","grid","important");dialog.style.setProperty("place-items","center","important");dialog.style.setProperty("box-sizing","border-box","important");dialog.style.setProperty("width","auto","important");dialog.style.setProperty("height","auto","important");dialog.style.setProperty("padding","18px","important");}
 });
 const SESSIONS_KEY = "shinkanzen-n2-quiz-sessions-v2";
 const PRAISE = {
@@ -763,7 +762,18 @@ function closeMiniGameDialog(){const dialog=$("mini-game-dialog");if(dialog)dial
 window.KIMATSU_OPEN_MINI_GAME_DIALOG=openMiniGameDialog;
 // Keep the launch dialog outside course/dashboard containers so it can never render as page content.
 const miniGameDialogRoot=$("mini-game-dialog");
-if(miniGameDialogRoot&&miniGameDialogRoot.parentElement!==document.body)document.body.appendChild(miniGameDialogRoot);
+if(miniGameDialogRoot){
+  if(miniGameDialogRoot.parentElement!==document.body)document.body.appendChild(miniGameDialogRoot);
+  miniGameDialogRoot.style.setProperty("position","fixed","important");
+  miniGameDialogRoot.style.setProperty("inset","0","important");
+  miniGameDialogRoot.style.setProperty("z-index","99999","important");
+  miniGameDialogRoot.style.setProperty("display","grid","important");
+  miniGameDialogRoot.style.setProperty("place-items","center","important");
+  miniGameDialogRoot.style.setProperty("box-sizing","border-box","important");
+  miniGameDialogRoot.style.setProperty("width","auto","important");
+  miniGameDialogRoot.style.setProperty("height","auto","important");
+  miniGameDialogRoot.style.setProperty("padding","18px","important");
+}
 
 function renderTraining(){renderSmartReviewStatus();}
 
