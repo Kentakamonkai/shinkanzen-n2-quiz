@@ -3632,10 +3632,10 @@ test("player card shows three compact, accessible shortcut icons and moves secon
       return { backgroundImage: style.backgroundImage, backgroundSize: style.backgroundSize, backgroundPosition: style.backgroundPosition, width: rect.width, height: rect.height };
     });
     expect(iconStyle.backgroundImage).toContain("main-icons-transparent.png");
-    expect(iconStyle.backgroundSize).toBe("240px 135px");
+    expect(iconStyle.backgroundSize).toBe("183px 103px");
     expect(iconStyle.backgroundPosition).toBe(expectedPosition);
-    expect(iconStyle.width).toBe(42);
-    expect(iconStyle.height).toBe(42);
+    expect(iconStyle.width).toBe(32);
+    expect(iconStyle.height).toBe(32);
     await expect(iconWrapper.locator("img")).toHaveCSS("display", "none");
     await expect(iconWrapper.locator(".important-icon")).toHaveCSS("display", "none");
     await expect(button.locator(".player-shortcut-label")).not.toBeEmpty();
@@ -3656,7 +3656,7 @@ test("player card shows three compact, accessible shortcut icons and moves secon
       return { image: computed.backgroundImage, size: computed.backgroundSize, position: computed.backgroundPosition };
     });
     expect(style.image).toContain("main-icons-transparent.png");
-    expect(style.size).toBe("240px 135px");
+    expect(style.size).toBe("183px 103px");
     expect(style.position).toBe(secondCoursePositions[index]);
     await expect(icon.locator("img")).toHaveCSS("display", "none");
   }
@@ -3729,8 +3729,8 @@ test("player card shows three compact, accessible shortcut icons and moves secon
         backgroundImage: style.backgroundImage
       };
     });
-    expect(iconSize.width).toBe(42);
-    expect(iconSize.height).toBe(42);
+    expect(iconSize.width).toBe(32);
+    expect(iconSize.height).toBe(32);
     expect(iconSize.centeredX).toBeLessThan(1);
     expect(iconSize.centeredY).toBeLessThan(1);
     expect(iconSize.backgroundImage).toContain("main-icons-transparent.png");
@@ -4550,12 +4550,12 @@ test("character profile renders honorary titles, keeps avatar changes in Setting
       backgroundPosition: style.backgroundPosition
     };
   });
-  expect(statsIconGeometry.width).toBe(42);
-  expect(statsIconGeometry.height).toBe(42);
+  expect(statsIconGeometry.width).toBe(32);
+  expect(statsIconGeometry.height).toBe(32);
   expect(statsIconGeometry.centerDeltaX).toBeLessThanOrEqual(2.5);
   expect(statsIconGeometry.centerOffsetY).toBeCloseTo(0, 0);
   expect(statsIconGeometry.backgroundImage).toContain("main-icons-transparent.png");
-  expect(statsIconGeometry.backgroundSize).toBe("240px 135px");
+  expect(statsIconGeometry.backgroundSize).toBe("183px 103px");
   expect(statsIconGeometry.backgroundPosition).toBe("-189px -48px");
 
   await page.locator("#dashboard-avatar").click();
@@ -4598,7 +4598,7 @@ test("player-card illustrated sprite artwork is active on 中級2 as well", asyn
       return { image: computed.backgroundImage, size: computed.backgroundSize, position: computed.backgroundPosition };
     });
     expect(style.image).toContain("main-icons-transparent.png");
-    expect(style.size).toBe("240px 135px");
+    expect(style.size).toBe("183px 103px");
     expect(style.position).toBe(expectedPosition);
     await expect(wrapper.locator("img")).toHaveCSS("display", "none");
   }
@@ -4706,7 +4706,7 @@ test("player-card shortcuts render the supplied illustrated sprite, not the lega
   });
   for (const icon of icons) {
     expect(icon.backgroundImage).toContain("main-icons-transparent.png");
-    expect(icon.backgroundSize).toBe("240px 135px");
+    expect(icon.backgroundSize).toBe("183px 103px");
     expect(icon.backgroundPosition).toBe(icon.expectedPosition);
     expect(icon.imageDisplay).toBe("none");
   }
