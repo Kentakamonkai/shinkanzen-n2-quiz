@@ -103,6 +103,7 @@ const $ = id => document.getElementById(id);
 ["restart-dialog","repeat-question-reason"].forEach(id=>{
   const dialog=$(id);
   if(dialog&&dialog.parentElement!==document.body)document.body.append(dialog);
+ if(dialog){dialog.style.setProperty("position","fixed","important");dialog.style.setProperty("inset","0","important");dialog.style.setProperty("z-index","99999","important");dialog.style.setProperty("display","grid","important");dialog.style.setProperty("place-items","center","important");dialog.style.setProperty("box-sizing","border-box","important");dialog.style.setProperty("width","auto","important");dialog.style.setProperty("height","auto","important");dialog.style.setProperty("padding","18px","important");}
 });
 const SESSIONS_KEY = "shinkanzen-n2-quiz-sessions-v2";
 const PRAISE = {
