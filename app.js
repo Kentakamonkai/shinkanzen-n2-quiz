@@ -767,7 +767,6 @@ if(miniGameDialogRoot){
   miniGameDialogRoot.style.setProperty("position","fixed","important");
   miniGameDialogRoot.style.setProperty("inset","0","important");
   miniGameDialogRoot.style.setProperty("z-index","99999","important");
-  miniGameDialogRoot.style.setProperty("display","grid","important");
   miniGameDialogRoot.style.setProperty("place-items","center","important");
   miniGameDialogRoot.style.setProperty("box-sizing","border-box","important");
   miniGameDialogRoot.style.setProperty("width","auto","important");
