@@ -4756,6 +4756,12 @@ test("Mini-jeux arcade renders four usable cards and a correctly sized banner in
       expect(bounds.width, mode + " card should not collapse in course " + course).toBeGreaterThan(100);
       expect(bounds.x + bounds.width, mode + " card should remain inside viewport in course " + course).toBeLessThanOrEqual((await page.evaluate(() => document.documentElement.clientWidth)) + 1);
 
+      if (mode === "smart") {
+        await expect(card).toHaveAttribute("aria-disabled", "true");
+        await expect(card).toHaveClass(/is-locked/);
+        continue;
+      }
+      await expect(card).toBeEnabled();
       await card.click();
       const dialog = page.locator("#mini-game-dialog");
       await expect(dialog).toBeVisible();
