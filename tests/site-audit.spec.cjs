@@ -4765,6 +4765,28 @@ test("Mini-jeux arcade renders four usable cards and a correctly sized banner in
       await card.click();
       const dialog = page.locator("#mini-game-dialog");
       await expect(dialog).toBeVisible();
+      const modalLayout = await dialog.evaluate(el => {
+        const backdrop = el.getBoundingClientRect();
+        const panel = el.querySelector('[role="dialog"]').getBoundingClientRect();
+        const style = getComputedStyle(el);
+        return {
+          parentIsBody: el.parentElement === document.body,
+          position: style.position,
+          display: style.display,
+          backdrop: { x: backdrop.x, y: backdrop.y, width: backdrop.width, height: backdrop.height },
+          panel: { centerX: panel.left + panel.width / 2, centerY: panel.top + panel.height / 2 },
+          viewport: { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight }
+        };
+      });
+      expect(modalLayout.parentIsBody, "arcade dialog must be portaled directly under body").toBe(true);
+      expect(modalLayout.position, "arcade backdrop must be fixed to the viewport").toBe("fixed");
+      expect(modalLayout.display, "arcade backdrop must use its overlay layout").toBe("grid");
+      expect(modalLayout.backdrop.x).toBe(0);
+      expect(modalLayout.backdrop.y).toBe(0);
+      expect(modalLayout.backdrop.width).toBeGreaterThanOrEqual(modalLayout.viewport.width - 1);
+      expect(modalLayout.backdrop.height).toBeGreaterThanOrEqual(modalLayout.viewport.height - 1);
+      expect(Math.abs(modalLayout.panel.centerX - modalLayout.viewport.width / 2)).toBeLessThanOrEqual(4);
+      expect(Math.abs(modalLayout.panel.centerY - modalLayout.viewport.height / 2)).toBeLessThanOrEqual(4);
       await expect(dialog.locator('[role="dialog"]')).toBeVisible();
       await expect(dialog.locator("#mini-game-dialog-title")).not.toBeEmpty();
       await expect(dialog.locator("#mini-game-dialog-description")).not.toBeEmpty();
