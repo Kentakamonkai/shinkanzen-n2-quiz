@@ -51,18 +51,19 @@ test("Arcade redesign has responsive metallic blue styling and a refreshed PWA c
 
 
 test("Survival uses the active course question pool and selects a complete 100-question run", () => {
-  assert.match(app, /activeMode===\"survival\"[\\s\\S]*?window\.randomAllQuiz\?\.collectQuestions\?\.\(\)/);
-  assert.match(app, /_survivalMixed:true/);
-  assert.match(app, /startSession\(\"survival\",selected\.map\(\(_,i\)=>i\)\)/);
+  assert.ok(app.includes('activeMode==="survival"'));
+  assert.ok(app.includes("window.randomAllQuiz?.collectQuestions?.()"));
+  assert.ok(app.includes("_survivalMixed:true"));
+  assert.ok(app.includes('startSession("survival",selected.map((_,i)=>i))'));
 });
 
 test("Smart Review dialog uses the actual repeated-topic unlock rule", () => {
-  assert.match(app, /mode===\"smart\"\?\[\(SMART_REVIEW_COPY\[state\.lang\]\\|\\|SMART_REVIEW_COPY\.en\)\.locked/);
-  assert.match(app, /collectMistakeNotebook\(false\)\.filter\(item=>item\.count>=2\)\.length>=3/);
+  assert.ok(app.includes('const ruleLines=mode==="smart"?[(SMART_REVIEW_COPY[state.lang]||SMART_REVIEW_COPY.en).locked'));
+  assert.ok(app.includes("collectMistakeNotebook(false).filter(item=>item.count>=2).length>=3"));
 });
 
 test("Mini-game dialog traps keyboard focus and restores the invoking card", () => {
-  assert.match(app, /activeMiniGameDialogTrigger=trigger\|\|document\.activeElement/);
-  assert.match(app, /if\(trigger\?\.isConnected\)trigger\.focus\(\)/);
-  assert.match(app, /if\(event\.shiftKey&&document\.activeElement===first\)/);
+  assert.ok(app.includes("activeMiniGameDialogTrigger=trigger||document.activeElement"));
+  assert.ok(app.includes("if(trigger?.isConnected)trigger.focus()"));
+  assert.ok(app.includes("if(event.shiftKey&&document.activeElement===first)"));
 });
