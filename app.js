@@ -760,6 +760,9 @@ function openMiniGameDialog(mode,trigger){
 }
 function closeMiniGameDialog(){const dialog=$("mini-game-dialog");if(dialog)dialog.hidden=true;document.body.classList.remove("arcade-dialog-open");activeMiniGameDialogMode=null;const trigger=activeMiniGameDialogTrigger;activeMiniGameDialogTrigger=null;if(trigger?.isConnected)trigger.focus();}
 window.KIMATSU_OPEN_MINI_GAME_DIALOG=openMiniGameDialog;
+// Keep the launch dialog outside course/dashboard containers so it can never render as page content.
+const miniGameDialogRoot=$("mini-game-dialog");
+if(miniGameDialogRoot&&miniGameDialogRoot.parentElement!==document.body)document.body.appendChild(miniGameDialogRoot);
 
 function renderTraining(){renderSmartReviewStatus();}
 
@@ -2631,7 +2634,7 @@ $("mistakes-back").addEventListener("click",()=>screen("dashboard"));
 $("mistake-notebook-filters").addEventListener("click",event=>{const button=event.target.closest("[data-mistake-filter]");if(!button)return;mistakeNotebookFilter=button.dataset.mistakeFilter;renderMistakeNotebook();});
 $("mistake-notebook-search").addEventListener("input",event=>{mistakeNotebookSearch=event.target.value||"";renderMistakeNotebook();});
 $("training-back").addEventListener("click",()=>screen("dashboard"));
-document.querySelectorAll(".game-card").forEach(button=>button.addEventListener("click",()=>openMiniGameDialog(button.dataset.mode,button)));
+document.addEventListener("click",event=>{const target=event.target instanceof Element?event.target:null;const button=target?.closest(".game-card[data-mode]");if(!button)return;openMiniGameDialog(button.dataset.mode,button);});
 $("mini-game-dialog-close").addEventListener("click",closeMiniGameDialog);
 $("mini-game-dialog-cancel").addEventListener("click",closeMiniGameDialog);
 $("mini-game-dialog").addEventListener("click",event=>{if(event.target.id==="mini-game-dialog")closeMiniGameDialog();});
