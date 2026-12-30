@@ -737,27 +737,28 @@ const COURSE2_ARCADE_COPY={
  my:{boss:"中級2 သင်ရိုးတွင် ရရှိနိုင်သော ဘာသာရပ်များကို ပေါင်းစပ်ထားသည်။",timed:"中級2 တွင် ရရှိနိုင်သော ဘာသာရပ်တစ်ခုကို ရွေးပါ သို့မဟုတ် ပေါင်းစပ်ပါ။"},
  be:{boss:"Змешванне прадметаў, даступных у курсе 中級2.",timed:"Выберы даступны прадмет 中級2 або змяшай іх."}
 };
-function openMiniGameDialog(mode){
+let activeMiniGameDialogTrigger=null;
+function openMiniGameDialog(mode,trigger){
  const copy=MINI_GAME_DIALOG_COPY[state.lang]||MINI_GAME_DIALOG_COPY.en,entry=copy.modes[mode];if(!entry)return;
- activeMiniGameDialogMode=mode;
+ activeMiniGameDialogMode=mode;activeMiniGameDialogTrigger=trigger||document.activeElement;
  const dialog=$("mini-game-dialog");
  // Always portal the launch dialog to body before opening it. This prevents it
  // from inheriting a hidden dashboard ancestor or rendering inline at page end.
  if(dialog&&dialog.parentElement!==document.body)document.body.append(dialog);
- const card=document.querySelector('.game-card[data-mode="'+mode+'"]');
+ const card=trigger?.closest?.('.game-card[data-mode="'+mode+'"]')||document.querySelector('.game-card[data-mode="'+mode+'"]');
  const courseTwo=activeCourseId()==="2",courseCopy=COURSE2_ARCADE_COPY[state.lang]||COURSE2_ARCADE_COPY.en;
  $("mini-game-dialog-kicker").textContent="ARCADE MODE";
  $("mini-game-dialog-symbol").textContent=card?.querySelector(".game-icon")?.textContent||"✦";
  $("mini-game-dialog-title").textContent=entry[0];
  $("mini-game-dialog-description").textContent=mode==="boss"?(courseTwo?courseCopy.boss:(BOSS_MIX_DESCRIPTION[state.lang]||BOSS_MIX_DESCRIPTION.en)):entry[2];
- const ruleLines=courseTwo&&mode==="timed"?[courseCopy.timed,...entry.slice(4)]:entry.slice(3);
+ const ruleLines=mode==="smart"?[(SMART_REVIEW_COPY[state.lang]||SMART_REVIEW_COPY.en).locked,...entry.slice(4)]:(courseTwo&&mode==="timed"?[courseCopy.timed,...entry.slice(4)]:entry.slice(3));
  $("mini-game-dialog-rules").replaceChildren(...ruleLines.map((line,index)=>{const row=document.createElement("p");row.className="arcade-rule-line";row.innerHTML='<span class="arcade-rule-marker" aria-hidden="true">◆</span><b></b>';row.querySelector("b").textContent=line;return row;}));
  $("mini-game-dialog-cancel").textContent=copy.back;
  const start=$("mini-game-dialog-start"),unlocked=mode!=="smart"||smartUnlocked();
  start.disabled=!unlocked;start.innerHTML="";const label=document.createElement("span");label.textContent=unlocked?copy.start:copy.locked;const arrow=document.createElement("b");arrow.textContent="→";start.append(label,arrow);
  dialog.hidden=false;document.body.classList.add("arcade-dialog-open");$("mini-game-dialog-close").focus();
 }
-function closeMiniGameDialog(){const dialog=$("mini-game-dialog");if(dialog)dialog.hidden=true;document.body.classList.remove("arcade-dialog-open");activeMiniGameDialogMode=null;}
+function closeMiniGameDialog(){const dialog=$("mini-game-dialog");if(dialog)dialog.hidden=true;document.body.classList.remove("arcade-dialog-open");activeMiniGameDialogMode=null;const trigger=activeMiniGameDialogTrigger;activeMiniGameDialogTrigger=null;if(trigger?.isConnected)trigger.focus();}
 window.KIMATSU_OPEN_MINI_GAME_DIALOG=openMiniGameDialog;
 
 function renderTraining(){renderSmartReviewStatus();}
@@ -2630,12 +2631,12 @@ $("mistakes-back").addEventListener("click",()=>screen("dashboard"));
 $("mistake-notebook-filters").addEventListener("click",event=>{const button=event.target.closest("[data-mistake-filter]");if(!button)return;mistakeNotebookFilter=button.dataset.mistakeFilter;renderMistakeNotebook();});
 $("mistake-notebook-search").addEventListener("input",event=>{mistakeNotebookSearch=event.target.value||"";renderMistakeNotebook();});
 $("training-back").addEventListener("click",()=>screen("dashboard"));
-document.querySelectorAll(".game-card").forEach(button=>button.addEventListener("click",()=>openMiniGameDialog(button.dataset.mode)));
+document.querySelectorAll(".game-card").forEach(button=>button.addEventListener("click",()=>openMiniGameDialog(button.dataset.mode,button)));
 $("mini-game-dialog-close").addEventListener("click",closeMiniGameDialog);
 $("mini-game-dialog-cancel").addEventListener("click",closeMiniGameDialog);
 $("mini-game-dialog").addEventListener("click",event=>{if(event.target.id==="mini-game-dialog")closeMiniGameDialog();});
 $("mini-game-dialog-start").addEventListener("click",()=>{const mode=activeMiniGameDialogMode;if(!mode||$("mini-game-dialog-start").disabled)return;closeMiniGameDialog();startSelectedMode(mode);});
-document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("mini-game-dialog").hidden)closeMiniGameDialog();});
+document.addEventListener("keydown",event=>{const dialog=$("mini-game-dialog");if(!dialog||dialog.hidden)return;if(event.key==="Escape"){event.preventDefault();closeMiniGameDialog();return;}if(event.key!=="Tab")return;const focusable=[...dialog.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(node=>node.getClientRects().length);if(!focusable.length){event.preventDefault();dialog.focus();return;}const first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}});
 document.querySelectorAll(".mode-card").forEach(button=>button.addEventListener("click",()=>{const mode=button.dataset.mode;if(mode==="classic"){state.lang=$("dashboard-language-select").value||"fr";$("language-select").value=state.lang;translateUi();screen("subject");}else startSelectedMode(mode);}));
 $("time-attack-back")?.addEventListener("click",()=>screen("training"));
 $("time-attack-subject-grid")?.addEventListener("click",event=>{const button=event.target.closest("[data-time-attack-subject]");if(button)startTimeAttackForSubject(button.dataset.timeAttackSubject);});
