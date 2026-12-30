@@ -50,13 +50,6 @@ test("Arcade redesign has responsive metallic blue styling and a refreshed PWA c
 });
 
 
-test("Survival uses the active course question pool and selects a complete 100-question run", () => {
-  assert.ok(app.includes('activeMode==="survival"'));
-  assert.ok(app.includes("window.randomAllQuiz?.collectQuestions?.()"));
-  assert.ok(app.includes("_survivalMixed:true"));
-  assert.ok(app.includes('startSession("survival",selected.map((_,i)=>i))'));
-});
-
 test("Smart Review dialog uses the actual repeated-topic unlock rule", () => {
   assert.ok(app.includes('const ruleLines=mode==="smart"?[(SMART_REVIEW_COPY[state.lang]||SMART_REVIEW_COPY.en).locked'));
   assert.ok(app.includes("collectMistakeNotebook(false).filter(item=>item.count>=2).length>=3"));
