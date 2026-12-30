@@ -92,6 +92,10 @@ test("中級2 player medallion displays the New Gen avatar after asynchronous av
 test("player shortcut buttons and illustrations are compact on both course dashboards", async ({ page }) => {
   await prepareDashboard(page);
   for (const root of ["#screen-dashboard", "#screen-dashboard-chuukyu2"]) {
+    if (root === "#screen-dashboard-chuukyu2") {
+      await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
+      await expect(page.locator(root)).toHaveClass(/active/);
+    }
     const firstButton = page.locator(root + " .player-shortcut-item > .profile-detail-btn").first();
     const icon = firstButton.locator(".player-shortcut-icon");
     await expect.poll(async () => firstButton.evaluate(el => Math.round(el.getBoundingClientRect().height))).toBe(44);
