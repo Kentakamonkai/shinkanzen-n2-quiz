@@ -155,6 +155,11 @@
         copy.innerHTML = node.innerHTML;
         copy.className = node.className;
         copy.setAttribute('style', node.getAttribute('style') || '');
+        if (node.id === 'dashboard-avatar') {
+          // Cloning innerHTML copies the canvas element but not its bitmap.
+          // Re-run the New Gen renderer in the 中級2 host to paint its own canvas.
+          window.NewGenAvatarRuntime?.hydrate?.(copy);
+        }
       } else {
         copy.textContent = node.textContent;
         if (node.hasAttribute('hidden')) copy.setAttribute('hidden', '');
@@ -176,6 +181,9 @@
       targetAvatar.className = sourceAvatar.className;
       targetAvatar.setAttribute('style', sourceAvatar.getAttribute('style') || '');
       targetAvatar.setAttribute('aria-label', sourceAvatar.getAttribute('aria-label') || 'Player avatar');
+      // Canvas pixels are not preserved by innerHTML copying; render the avatar
+      // independently inside 中級2 after every source-avatar update.
+      window.NewGenAvatarRuntime?.hydrate?.(targetAvatar);
     });
     avatarObserver.observe(sourceAvatar, {
       childList: true,

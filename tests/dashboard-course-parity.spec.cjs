@@ -86,7 +86,13 @@ test("中級2 player medallion displays the New Gen avatar after asynchronous av
   await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
   const avatar = page.locator("#screen-dashboard-chuukyu2 #chuukyu2-dashboard-avatar");
   await expect(avatar.locator(".avatar-3d")).toBeVisible({ timeout: 15_000 });
-  await expect(avatar.locator(".new-gen-avatar-art")).toBeVisible({ timeout: 15_000 });
+  const artwork = avatar.locator(".new-gen-avatar-art");
+  await expect(artwork).toBeVisible({ timeout: 15_000 });
+  // Visibility alone is insufficient: cloned canvas elements lose their bitmap.
+  // Require the 中級2 canvas to finish an independent New Gen render.
+  const canvas = artwork.locator("canvas.new-gen-avatar-canvas");
+  await expect(canvas).toHaveAttribute("data-new-gen-avatar-ready", "true", { timeout: 15_000 });
+  await expect(canvas).toHaveAttribute("data-new-gen-avatar-ready-expression", "neutral");
 });
 
 test("player shortcut buttons and illustrations are compact on both course dashboards", async ({ page }) => {
