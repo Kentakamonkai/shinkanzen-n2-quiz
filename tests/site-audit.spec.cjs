@@ -4774,7 +4774,7 @@ test("Mini-jeux arcade renders four usable cards and a correctly sized banner in
           position: style.position,
           display: style.display,
           backdropBackground: style.backgroundColor,
-          panelBackground: getComputedStyle(el.querySelector("[role=\\"dialog\\"]")).backgroundImage,
+          panelBackground: getComputedStyle(el.querySelector('[role="dialog"]')).backgroundImage,
           closeBorder: getComputedStyle(el.querySelector("#mini-game-dialog-close")).borderTopWidth,
           backdrop: { x: backdrop.x, y: backdrop.y, width: backdrop.width, height: backdrop.height },
           panel: { centerX: panel.left + panel.width / 2, centerY: panel.top + panel.height / 2 },
