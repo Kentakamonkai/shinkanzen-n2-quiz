@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "akamonkai-study-pwa-";
-const CACHE_NAME = "akamonkai-study-pwa-v151";
+const CACHE_NAME = "akamonkai-study-pwa-v152";
 const APP_SHELL = [
   "./",
   "./index.html",
