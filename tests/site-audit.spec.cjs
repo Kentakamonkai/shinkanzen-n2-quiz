@@ -610,8 +610,19 @@ test("theme-by-theme categories, chapter selection and practice work", async ({ 
   await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
   await expect(page.locator("#screen-theme-betsu")).toHaveClass(/active/);
   await expect(page.locator("[data-theme-cat]")).toHaveCount(3);
+  const infoButton = page.locator("[data-theme-info='grammar']");
+  await expect(infoButton).toBeVisible();
+  await infoButton.click();
+  await expect(page.locator("#theme-info-grammar")).toBeVisible();
+  await expect(infoButton).toHaveAttribute("aria-expanded", "true");
   await screenshot(page, "theme-categories");
 
+  await page.locator("[data-theme-cat='grammar']").click();
+  await expect(page.locator("#theme-category-grid")).toBeHidden();
+  await expect(page.locator("#theme-chapter-panel")).toBeVisible();
+  await page.locator("#theme-category-page-back").click();
+  await expect(page.locator("#theme-category-grid")).toBeVisible();
+  await expect(page.locator("#theme-chapter-panel")).toBeHidden();
   await page.locator("[data-theme-cat='grammar']").click();
   await expect(page.locator("#theme-chapter-panel")).toBeVisible();
   await page.locator("[data-theme-ch='all']").click();
