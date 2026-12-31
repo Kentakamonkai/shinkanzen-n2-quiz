@@ -404,6 +404,7 @@ function resumeSavedThemeSession(session){
  $("theme-heading").textContent=L().pageTitle;
  renderCategorySelection();
  renderChapterSelection();
+ $("theme-category-grid").classList.add("hidden");
  $("theme-category-title").textContent=({vocab:L().vocabCategory,grammar:L().grammarCategory,kanji:L().kanjiCategory})[category];
  avatarTracker?.setContext?.({subject:"テーマ別"});
  avatarTracker?.reset();
