@@ -756,9 +756,9 @@ function openMiniGameDialog(mode,trigger){
  $("mini-game-dialog-cancel").textContent=copy.back;
  const start=$("mini-game-dialog-start"),unlocked=mode!=="smart"||smartUnlocked();
  start.disabled=!unlocked;start.innerHTML="";const label=document.createElement("span");label.textContent=unlocked?copy.start:copy.locked;const arrow=document.createElement("b");arrow.textContent="→";start.append(label,arrow);
- dialog.hidden=false;document.body.classList.add("arcade-dialog-open");$("mini-game-dialog-close").focus();
+ dialog.style.display="grid";dialog.hidden=false;document.body.classList.add("arcade-dialog-open");$("mini-game-dialog-close").focus();
 }
-function closeMiniGameDialog(){const dialog=$("mini-game-dialog");if(dialog)dialog.hidden=true;document.body.classList.remove("arcade-dialog-open");activeMiniGameDialogMode=null;const trigger=activeMiniGameDialogTrigger;activeMiniGameDialogTrigger=null;if(trigger?.isConnected)trigger.focus();}
+function closeMiniGameDialog(){const dialog=$("mini-game-dialog");if(dialog){dialog.hidden=true;dialog.style.removeProperty("display");}document.body.classList.remove("arcade-dialog-open");activeMiniGameDialogMode=null;const trigger=activeMiniGameDialogTrigger;activeMiniGameDialogTrigger=null;if(trigger?.isConnected)trigger.focus();}
 window.KIMATSU_OPEN_MINI_GAME_DIALOG=openMiniGameDialog;
 // Keep the launch dialog outside course/dashboard containers so it can never render as page content.
 const miniGameDialogRoot=$("mini-game-dialog");
