@@ -772,6 +772,9 @@ if(miniGameDialogRoot){
   miniGameDialogRoot.style.setProperty("width","auto","important");
   miniGameDialogRoot.style.setProperty("height","auto","important");
   miniGameDialogRoot.style.setProperty("padding","18px","important");
+   miniGameDialogRoot.style.setProperty("background","rgba(2,6,12,.78)","important");
+   miniGameDialogRoot.style.setProperty("backdrop-filter","blur(12px)","important");
+   miniGameDialogRoot.style.setProperty("-webkit-backdrop-filter","blur(12px)","important");
 }
 
 function renderTraining(){renderSmartReviewStatus();}
