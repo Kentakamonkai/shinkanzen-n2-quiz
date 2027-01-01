@@ -10,10 +10,10 @@ const css = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
 
 test("Arcade modal assets use a fresh cache-busting release version", () => {
-  assert.match(html, /app-version" content="20270101-arcade-modal-cache1/);
-  assert.ok(html.includes('href="styles.css?v=20270101-arcade-modal-cache1'));
-  assert.ok(html.includes('src="app.js?v=20270101-arcade-modal-cache1'));
-  assert.match(worker, /akamonkai-study-pwa-v153/);
+  assert.match(html, /app-version" content="20270101-arcade-modal-cache2/);
+  assert.ok(html.includes('href="styles.css?v=20270101-arcade-modal-cache2'));
+  assert.ok(html.includes('src="app.js?v=20270101-arcade-modal-cache2'));
+  assert.match(worker, /akamonkai-study-pwa-v154/);
 });
 
 test("Mini-jeux dashboard uses the new arcade cards and accessible launch dialog", () => {
