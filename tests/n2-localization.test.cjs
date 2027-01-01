@@ -149,7 +149,7 @@ test("all 240 extra questions render a translation and an explanation in all 11 
 test("localized N2 explanations do not carry unrelated sentence-specific examples", () => {
   const unrelatedExamples = /Kyoto|京都|population|人口减少|物价上涨|call or alarm|La llamada o la alarma|meeting or other activity|while food is warm|falling population|survey results/i;
   for (const locale of locales) {
-    for (const [index, explanation] of explanationData[locale].entries()) {
+    for (const [index, explanation] of Object.values(explanationWindow.N2_QUESTION_EXPLANATIONS[locale]).entries()) {
       assert.doesNotMatch(
         explanation,
         unrelatedExamples,
