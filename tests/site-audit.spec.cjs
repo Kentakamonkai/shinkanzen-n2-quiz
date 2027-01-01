@@ -4784,6 +4784,9 @@ test("Mini-jeux arcade renders four usable cards and a correctly sized banner in
           parentIsBody: el.parentElement === document.body,
           position: style.position,
           display: style.display,
+          backdropBackground: style.backgroundColor,
+          panelBackground: getComputedStyle(el.querySelector('[role="dialog"]')).backgroundImage,
+          closeBorder: getComputedStyle(el.querySelector("#mini-game-dialog-close")).borderTopWidth,
           backdrop: { x: backdrop.x, y: backdrop.y, width: backdrop.width, height: backdrop.height },
           panel: { centerX: panel.left + panel.width / 2, centerY: panel.top + panel.height / 2 },
           viewport: { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight }
@@ -4792,6 +4795,9 @@ test("Mini-jeux arcade renders four usable cards and a correctly sized banner in
       expect(modalLayout.parentIsBody, "arcade dialog must be portaled directly under body").toBe(true);
       expect(modalLayout.position, "arcade backdrop must be fixed to the viewport").toBe("fixed");
       expect(modalLayout.display, "arcade backdrop must use its overlay layout").toBe("grid");
+      expect(modalLayout.backdropBackground, "arcade backdrop must visibly dim the page").not.toBe("rgba(0, 0, 0, 0)");
+      expect(modalLayout.panelBackground, "arcade dialog panel must have its designed background").toContain("gradient");
+      expect(modalLayout.closeBorder, "arcade close control must use the designed border").not.toBe("0px");
       expect(modalLayout.backdrop.x).toBe(0);
       expect(modalLayout.backdrop.y).toBe(0);
       expect(modalLayout.backdrop.width).toBeGreaterThanOrEqual(modalLayout.viewport.width - 1);

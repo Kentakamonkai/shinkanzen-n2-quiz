@@ -772,6 +772,36 @@ if(miniGameDialogRoot){
   miniGameDialogRoot.style.setProperty("width","auto","important");
   miniGameDialogRoot.style.setProperty("height","auto","important");
   miniGameDialogRoot.style.setProperty("padding","18px","important");
+   miniGameDialogRoot.style.setProperty("background","rgba(2,6,12,.78)","important");
+   miniGameDialogRoot.style.setProperty("backdrop-filter","blur(12px)","important");
+   miniGameDialogRoot.style.setProperty("-webkit-backdrop-filter","blur(12px)","important");
+  const miniGameDialogPanel=miniGameDialogRoot.querySelector(".arcade-dialog");
+  if(miniGameDialogPanel){
+    miniGameDialogPanel.style.setProperty("position","relative","important");
+    miniGameDialogPanel.style.setProperty("display","block","important");
+    miniGameDialogPanel.style.setProperty("width","min(100%,490px)","important");
+    miniGameDialogPanel.style.setProperty("box-sizing","border-box","important");
+    miniGameDialogPanel.style.setProperty("padding","30px","important");
+    miniGameDialogPanel.style.setProperty("border","1px solid rgba(99,157,225,.36)","important");
+    miniGameDialogPanel.style.setProperty("border-radius","20px","important");
+    miniGameDialogPanel.style.setProperty("background","radial-gradient(circle at 100% 0%,rgba(41,128,232,.2),transparent 45%),linear-gradient(145deg,#172332,#0a111b 80%)","important");
+    miniGameDialogPanel.style.setProperty("color","#eef5ff","important");
+    miniGameDialogPanel.style.setProperty("box-shadow","0 28px 90px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.07)","important");
+    miniGameDialogPanel.style.setProperty("overflow","hidden","important");
+  }
+  const miniGameClose=miniGameDialogRoot.querySelector("#mini-game-dialog-close");
+  if(miniGameClose){
+    miniGameClose.style.setProperty("position","absolute","important");
+    miniGameClose.style.setProperty("top","14px","important");
+    miniGameClose.style.setProperty("right","14px","important");
+    miniGameClose.style.setProperty("width","35px","important");
+    miniGameClose.style.setProperty("height","35px","important");
+    miniGameClose.style.setProperty("border","1px solid rgba(150,177,209,.18)","important");
+    miniGameClose.style.setProperty("border-radius","10px","important");
+    miniGameClose.style.setProperty("background","rgba(255,255,255,.04)","important");
+    miniGameClose.style.setProperty("color","#b7c8dc","important");
+    miniGameClose.style.setProperty("font-size","23px","important");
+  }
 }
 
 function renderTraining(){renderSmartReviewStatus();}
