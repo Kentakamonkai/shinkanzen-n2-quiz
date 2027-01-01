@@ -53,25 +53,25 @@
 
   const back = document.getElementById("courses-chuukyu1-back");
   back?.addEventListener("click", () => {
-    if (typeof window.screen === "function") window.screen("dashboard");
+    if (typeof screen === "function") screen("dashboard");
   });
 
   // The legacy N2 course remains available, but stays inside the N2 block.
   document.getElementById("course-n2-open-from-chuukyu1")?.addEventListener("click", () => {
-    if (typeof window.screen === "function") window.screen("course-n2");
+    if (typeof screen === "function") screen("course-n2");
     window.KIMATSU_N2_COURSE?.open?.();
   });
   // The legacy course's own back handler runs first; route it back to this
   // 中級1 overview instead of the 中級2 legacy courses screen.
   document.getElementById("course-n2-back")?.addEventListener("click", () => {
     const active = localStorage.getItem("kimatsu-active-course") || window.KIMATSU_ACTIVE_COURSE || "1";
-    if (active !== "2" && typeof window.screen === "function") window.screen("courses-chuukyu1");
+    if (active !== "2" && typeof screen === "function") screen("courses-chuukyu1");
   });
 
   // Preserve the existing 中級2 courses screen. Only 中級1 gets this new page.
   document.getElementById("dashboard-courses-btn")?.addEventListener("click", () => {
     const active = localStorage.getItem("kimatsu-active-course") || window.KIMATSU_ACTIVE_COURSE || "1";
-    if (active !== "2" && typeof window.screen === "function") window.screen("courses-chuukyu1");
+    if (active !== "2" && typeof screen === "function") screen("courses-chuukyu1");
   });
 
   if (typeof window.setAppLanguage === "function" && !window.setAppLanguage.__courseHomeWrapped) {
