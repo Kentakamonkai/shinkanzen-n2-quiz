@@ -4846,3 +4846,20 @@ test("Mini-jeux arcade stays inside desktop, tablet and mobile viewports", async
     await assertNoHorizontalOverflow(page, "arcade-" + viewport.name);
   }
 });
+
+
+test("bottom navigation stays visible on the 中級2 dashboard and keeps its destinations usable", async ({ page }) => {
+  await prepare(page, "1");
+  const bottomNav = page.locator("#mobile-nav");
+  await page.locator("#screen-dashboard .course-switcher [data-course='2']").click();
+  await expect(page.locator("#screen-dashboard-chuukyu2")).toHaveClass(/active/);
+  await expect(bottomNav).toHaveClass(/visible/);
+  await expect(bottomNav.locator('button[data-screen="progress"]')).toBeVisible();
+  await expect(bottomNav.locator('button[data-screen="tests"]')).toBeVisible();
+  await expect(bottomNav.locator('button[data-screen="profile"]')).toBeVisible();
+
+  await bottomNav.locator('button[data-screen="progress"]').click();
+  await expect(page.locator("#screen-progress")).toHaveClass(/active/);
+  await expect(bottomNav).toHaveClass(/visible/);
+  await expect(bottomNav.locator('button[data-screen="progress"]')).toHaveClass(/active/);
+});
