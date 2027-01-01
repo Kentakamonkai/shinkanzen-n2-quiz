@@ -173,6 +173,27 @@ test("base N2 translations contain 200 entries in every language and question 88
   assert.match(baseTranslations.fr[87], /cible ou le destinataire/);
 });
 
+test("base N2 feedback prefers each locale's grammar explanation over legacy sentence-specific examples", () => {
+  const previousWhy = context.WHY_FR;
+  try {
+    for (const id of explanationIds) {
+      context.WHY_FR = { [id]: "LEGACY_SENTENCE_SPECIFIC_EXAMPLE_" + id };
+      for (const locale of locales) {
+        context.state.lang = locale;
+        const question = { id: "n2-base-" + id, grammar: id, prompt: "独立した確認用の文です。" };
+        assert.equal(
+          context.questionExplanation(question),
+          explanationWindow.N2_QUESTION_EXPLANATIONS[locale][id],
+          id + " / " + locale + " must use the locale-specific grammar explanation"
+        );
+      }
+    }
+  } finally {
+    context.WHY_FR = previousWhy;
+    context.state.lang = "fr";
+  }
+});
+
 test("extra-question explanations use grammar IDs, not sentence translations", () => {
   const explanationFunction = extractFunction(appSource, "questionExplanation");
   const branchStart = explanationFunction.indexOf('if(String(question?.id||"").startsWith("n2-extra-"))');
