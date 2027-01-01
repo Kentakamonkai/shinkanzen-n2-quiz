@@ -31,7 +31,7 @@ test("the amateur-site disclaimer is removed from markup, runtime translations a
 test("main app and stylesheet cache versions match app metadata", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const version = html.match(/<meta name="app-version" content="([^"]+)"/)?.[1];
-  assert.match(version || "", /^20270[0-9]{2}-/);
+  assert.match(version || "", /^2027[0-9]{4}-/);
   assert.match(html, /styles\.css\?v=[^"]+/);
   assert.ok(html.includes("app.js?v=" + version));
 });
