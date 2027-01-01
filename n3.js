@@ -302,7 +302,7 @@
     };
     Promise.resolve(window.collectiveSync?.reportQuestion?.(payload)).then(ok=>window.alert(ok?copy.ok:copy.fail)).catch(()=>window.alert(copy.fail)).finally(()=>{if(button)button.disabled=false;});
   }
-  function localizedExplanation(q){const selected=lang();if(selected==="fr")return q.explanation;return q.explanations?.[selected]||window.N3_GENERATED_EXPLANATIONS_I18N?.[q.explanation]?.[selected]||tr().chapterExplanations[q.block]||tr().genericExplanation;}
+  function localizedExplanation(q){const selected=lang();if(selected==="fr")return q.explanation;return q.explanations?.[selected]||window.N3_GENERATED_EXPLANATIONS_I18N?.[q.explanation]?.[selected]||tr().genericExplanation;}
   function splitN3Explanation(q){
     const value=localizedExplanation(q).trim();
     if(q.source==="new"){

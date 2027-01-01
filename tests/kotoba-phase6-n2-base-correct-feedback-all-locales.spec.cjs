@@ -31,9 +31,12 @@ test("N2 base correct-answer feedback uses the active question's translation ind
     const translations = window.N2_QUESTION_TRANSLATIONS || {};
     const questionIndex = bank.findIndex(question =>
       Number.isInteger(question.translationIndex) &&
+      question.grammar === "saichu" &&
       locales.every(locale =>
         typeof translations[locale]?.[question.translationIndex] === "string" &&
-        translations[locale][question.translationIndex].trim()
+        translations[locale][question.translationIndex].trim() &&
+        typeof window.N2_QUESTION_EXPLANATIONS?.[locale]?.[question.grammar] === "string" &&
+        window.N2_QUESTION_EXPLANATIONS[locale][question.grammar].trim()
       ) &&
       Array.isArray(question.choices) &&
       question.choices.length > 1 &&
@@ -52,6 +55,11 @@ test("N2 base correct-answer feedback uses the active question's translation ind
         locale,
         translations[locale][question.translationIndex]
       ])),
+      explanations: Object.fromEntries(locales.map(locale => [
+        locale,
+        window.N2_QUESTION_EXPLANATIONS[locale][question.grammar]
+      ])),
+      grammar: question.grammar,
       correct: question.answer,
       question
     };
@@ -84,6 +92,8 @@ test("N2 base correct-answer feedback uses the active question's translation ind
     await page.locator("#options button").nth(fixture.correct).click();
     await expect(page.locator("#feedback")).toBeVisible();
     await expect(page.locator("#feedback .feedback-translation")).toHaveText(fixture.translations[locale]);
+    await expect(page.locator("#feedback .feedback-explanation p").nth(1))
+      .toHaveText(fixture.explanations[locale]);
     await expect(page.locator("#feedback .feedback-translation"))
       .not.toContainText("Traduction indisponible");
     await expect(page.locator("#feedback .feedback-translation"))

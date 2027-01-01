@@ -69,6 +69,10 @@ function extractFunction(source, name) {
 }
 
 const extraSource = read("n2-extra-questions.js");
+const baseSource = read("data.js");
+const baseWindow = {};
+vm.runInNewContext(baseSource, { window: baseWindow, console });
+const baseQuestions = baseWindow.GRAMMAR_QUIZ_DATA.questions;
 const explanationSource = read("question-explanations.js");
 const translationSource = read("question-translations.js");
 const appSource = read("app.js");
@@ -128,6 +132,22 @@ test("all eight chapters contain 30 extra questions", () => {
   }
 });
 
+test("all N2 base questions resolve the explanation for their own grammar ID in all 11 languages", () => {
+  assert.equal(baseQuestions.length, 200);
+  for (const question of baseQuestions) {
+    assert.ok(explanationIds.includes(question.grammar), "Missing explanation ID for " + question.id);
+    for (const locale of locales) {
+      context.state.lang = locale;
+      assert.equal(
+        context.questionExplanation(question),
+        explanationWindow.N2_QUESTION_EXPLANATIONS[locale][question.grammar],
+        question.id + " / " + locale + " explanation must match its grammar ID"
+      );
+    }
+  }
+  context.state.lang = "fr";
+});
+
 test("all 240 extra questions render a translation and an explanation in all 11 languages", () => {
   for (const question of extraQuestions) {
     assert.ok(question.translations, "Missing translation object: " + question.id);
@@ -142,6 +162,19 @@ test("all 240 extra questions render a translation and an explanation in all 11 
       assert.equal(typeof explanation, "string", question.id + " / " + locale + " explanation type");
       assert.ok(explanation.trim(), question.id + " / " + locale + " explanation");
       assert.notEqual(explanation, "translationUnavailable", question.id + " / " + locale + " fallback");
+    }
+  }
+});
+
+test("localized N2 explanations do not carry unrelated sentence-specific examples", () => {
+  const unrelatedExamples = /Kyoto|京都|population|人口减少|物价上涨|call or alarm|La llamada o la alarma|meeting or other activity|while food is warm|falling population|survey results/i;
+  for (const locale of locales) {
+    for (const [index, explanation] of Object.values(explanationWindow.N2_QUESTION_EXPLANATIONS[locale]).entries()) {
+      assert.doesNotMatch(
+        explanation,
+        unrelatedExamples,
+        locale + " / explanation " + (index + 1) + " must remain a reusable grammar explanation"
+      );
     }
   }
 });
@@ -171,6 +204,27 @@ test("base N2 translations contain 200 entries in every language and question 88
   }
   assert.match(baseTranslations.fr[87], /Dans ce contexte/);
   assert.match(baseTranslations.fr[87], /cible ou le destinataire/);
+});
+
+test("base N2 feedback prefers each locale's grammar explanation over legacy sentence-specific examples", () => {
+  const previousWhy = context.WHY_FR;
+  try {
+    for (const id of explanationIds) {
+      context.WHY_FR = { [id]: "LEGACY_SENTENCE_SPECIFIC_EXAMPLE_" + id };
+      for (const locale of locales) {
+        context.state.lang = locale;
+        const question = { id: "n2-base-" + id, grammar: id, prompt: "独立した確認用の文です。" };
+        assert.equal(
+          context.questionExplanation(question),
+          explanationWindow.N2_QUESTION_EXPLANATIONS[locale][id],
+          id + " / " + locale + " must use the locale-specific grammar explanation"
+        );
+      }
+    }
+  } finally {
+    context.WHY_FR = previousWhy;
+    context.state.lang = "fr";
+  }
 });
 
 test("extra-question explanations use grammar IDs, not sentence translations", () => {
