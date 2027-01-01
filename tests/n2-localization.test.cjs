@@ -146,6 +146,19 @@ test("all 240 extra questions render a translation and an explanation in all 11 
   }
 });
 
+test("localized N2 explanations do not carry unrelated sentence-specific examples", () => {
+  const unrelatedExamples = /Kyoto|京都|population|人口减少|物价上涨|call or alarm|La llamada o la alarma|meeting or other activity|while food is warm|falling population|survey results/i;
+  for (const locale of locales) {
+    for (const [index, explanation] of explanationData[locale].entries()) {
+      assert.doesNotMatch(
+        explanation,
+        unrelatedExamples,
+        locale + " / explanation " + (index + 1) + " must remain a reusable grammar explanation"
+      );
+    }
+  }
+});
+
 test("three questions per chapter pass the answer-block path in all 11 languages", () => {
   const sample = [];
   for (let chapter = 1; chapter <= 8; chapter++) {
