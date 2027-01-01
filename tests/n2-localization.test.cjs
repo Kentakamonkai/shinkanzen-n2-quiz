@@ -69,6 +69,10 @@ function extractFunction(source, name) {
 }
 
 const extraSource = read("n2-extra-questions.js");
+const baseSource = read("data.js");
+const baseWindow = {};
+vm.runInNewContext(baseSource, { window: baseWindow, console });
+const baseQuestions = baseWindow.GRAMMAR_QUIZ_DATA.questions;
 const explanationSource = read("question-explanations.js");
 const translationSource = read("question-translations.js");
 const appSource = read("app.js");
@@ -126,6 +130,22 @@ test("all eight chapters contain 30 extra questions", () => {
   for (let chapter = 1; chapter <= 8; chapter++) {
     assert.equal(extraQuestions.filter((question) => question.chapter === chapter).length, 30);
   }
+});
+
+test("all N2 base questions resolve the explanation for their own grammar ID in all 11 languages", () => {
+  assert.equal(baseQuestions.length, 200);
+  for (const question of baseQuestions) {
+    assert.ok(explanationIds.includes(question.grammar), "Missing explanation ID for " + question.id);
+    for (const locale of locales) {
+      context.state.lang = locale;
+      assert.equal(
+        context.questionExplanation(question),
+        explanationWindow.N2_QUESTION_EXPLANATIONS[locale][question.grammar],
+        question.id + " / " + locale + " explanation must match its grammar ID"
+      );
+    }
+  }
+  context.state.lang = "fr";
 });
 
 test("all 240 extra questions render a translation and an explanation in all 11 languages", () => {
