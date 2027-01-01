@@ -2251,7 +2251,7 @@ function questionExplanation(question){
   if(String(question?.id||"").startsWith("n2-extra-")){
     return (explanations&&explanations[id])||(state.lang==="fr"?(WHY_FR[id]||question.hint||"Le sens de la phrase correspond à cette construction grammaticale."):t("whyContext")+" "+localizedGloss(id)+".");
   }
-  if(state.lang==="fr")return WHY_FR[id]||question.hint||(explanations&&explanations[id])||"Le sens de la phrase correspond à cette construction grammaticale.";
+  if(state.lang==="fr")return (explanations&&explanations[id])||WHY_FR[id]||question.hint||"Le sens de la phrase correspond à cette construction grammaticale.";
   return (explanations&&explanations[id])||t("whyContext")+" "+localizedGloss(id)+".";
 }
 function canonicalQuestionTranslation(question,locale,unavailable){
