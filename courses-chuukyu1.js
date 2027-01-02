@@ -40,6 +40,20 @@
     }
   };
 
+  const KANJI_ACTION_COPY = {
+    fr: "Ouvrir les 773 fiches",
+    en: "Open all 773 cards",
+    vi: "Mở 773 thẻ",
+    "zh-CN": "打开全部773张卡片",
+    "zh-TW": "開啟全部773張卡片",
+    ko: "773개 카드 모두 열기",
+    es: "Abrir las 773 fichas",
+    it: "Apri tutte le 773 schede",
+    ne: "७७३ वटै कार्ड खोल्नुहोस्",
+    my: "ကတ် ၇၇၃ ခုလုံးကို ဖွင့်ရန်",
+    be: "Адкрыць усе 773 карткі"
+  };
+
   function currentLanguage() {
     return window.getAppLanguage?.() || document.documentElement.lang || "fr";
   }
@@ -49,7 +63,13 @@
       const value = dictionary[element.dataset.courseHome];
       if (typeof value === "string") element.textContent = value;
     });
+    const kanjiAction = root.querySelector('[data-course-home="openKanjiStudy"]');
+    if (kanjiAction) kanjiAction.textContent = KANJI_ACTION_COPY[currentLanguage()] || KANJI_ACTION_COPY.fr;
   }
+
+  document.getElementById("courses-chuukyu1-open-kanji")?.addEventListener("click", () => {
+    if (typeof screen === "function") screen("kanji-study");
+  });
 
   const back = document.getElementById("courses-chuukyu1-back");
   back?.addEventListener("click", () => {

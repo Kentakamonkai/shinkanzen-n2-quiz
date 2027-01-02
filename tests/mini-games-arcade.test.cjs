@@ -13,7 +13,7 @@ test("Arcade modal assets use a fresh cache-busting release version", () => {
   assert.match(html, /app-version" content="20270101-arcade-modal-cache3/);
   assert.ok(html.includes('href="styles.css?v=20270101-arcade-modal-cache3'));
   assert.ok(html.includes('src="app.js?v=20270101-arcade-modal-cache3'));
-  assert.match(worker, /akamonkai-study-pwa-v157/);
+  assert.match(worker, /akamonkai-study-pwa-v158/);
 });
 
 test("Mini-jeux dashboard uses the new arcade cards and accessible launch dialog", () => {

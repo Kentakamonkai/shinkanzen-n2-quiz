@@ -42,3 +42,11 @@
  .courses-chuukyu1-panel .courses-chuukyu1-theme{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:no-preference){.courses-chuukyu1-block>summary::after{transition:transform .16s ease}}
+
+
+/* The kanji course reuses the existing 773-card study bank and review screen. */
+.courses-chuukyu1-kanji-open {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+}
