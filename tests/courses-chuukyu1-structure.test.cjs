@@ -50,7 +50,7 @@ test("the existing N2 course remains reachable from the overview", () => {
 
 test("the service worker precaches the new overview assets and refreshes its cache", () => {
   const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
-  assert.match(worker, /akamonkai-study-pwa-v157/);
+  assert.match(worker, /akamonkai-study-pwa-v158/);
   assert.ok(worker.includes("\"./courses-chuukyu1.js\""));
   assert.ok(worker.includes("\"./courses-chuukyu1.css\""));
 });
