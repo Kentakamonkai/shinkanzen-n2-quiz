@@ -21,7 +21,7 @@ test("Cours 中級1 has exactly five independent native disclosure sections", ()
 });
 
 test("the five course blocks preserve the canonical inventory totals and group outlines", () => {
-  const start = html.indexOf('<section id="screen-courses-chuukyu1"');
+  const start = html.indexOf('<section id="screen-courses"');
   const end = html.indexOf('<section id="screen-course-n2"', start);
   const screen = html.slice(start, end);
   for (const expected of ['>773<', '>606<', '>400<', '>440<', '>381<']) {
@@ -42,12 +42,17 @@ test("the overview is localized in all 11 supported application languages", () =
   assert.match(script, /function translate\(\)/);
 });
 
-test("中級2 keeps its existing courses screen and the existing N2 course remains reachable", () => {
-  assert.match(script, /active !== "2".*screen\("courses-chuukyu1"\)/s);
-  assert.match(script, /course-n2-open/);
+test("the existing N2 course remains reachable from the overview", () => {
   assert.match(html, /id="course-n2-open"/);
-  assert.match(script, /course-n2-back/);
-  assert.match(html, /<script src="courses-chuukyu1\.js\?/);
+  assert.match(html, /id="course-n2-back"/);
+  assert.match(html, /<script src="courses-chuukyu1\\.js\\?/);
+});
+
+test("the service worker precaches the new overview assets and refreshes its cache", () => {
+  const worker = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
+  assert.match(worker, /akamonkai-study-pwa-v157/);
+  assert.match(worker, /"\\.\\/courses-chuukyu1\\.js"/);
+  assert.match(worker, /"\\.\\/courses-chuukyu1\\.css"/);
 });
 
 test("the overview has visible keyboard focus and responsive layouts", () => {
