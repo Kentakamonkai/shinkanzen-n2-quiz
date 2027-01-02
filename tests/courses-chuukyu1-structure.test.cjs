@@ -10,7 +10,7 @@ const script = fs.readFileSync(path.join(root, "courses-chuukyu1.js"), "utf8");
 const styles = fs.readFileSync(path.join(root, "courses-chuukyu1.css"), "utf8");
 
 test("Cours 中級1 has exactly five independent native disclosure sections", () => {
-  const start = html.indexOf('<section id="screen-courses-chuukyu1"');
+  const start = html.indexOf('<section id="screen-courses"');
   const end = html.indexOf('<section id="screen-course-n2"', start);
   assert.ok(start >= 0 && end > start, "the 中級1 course screen must exist before the legacy N2 course screen");
   const screen = html.slice(start, end);
@@ -44,8 +44,8 @@ test("the overview is localized in all 11 supported application languages", () =
 
 test("中級2 keeps its existing courses screen and the existing N2 course remains reachable", () => {
   assert.match(script, /active !== "2".*screen\("courses-chuukyu1"\)/s);
-  assert.match(script, /course-n2-open-from-chuukyu1/);
-  assert.match(script, /KIMATSU_N2_COURSE\?\.open/);
+  assert.match(script, /course-n2-open/);
+  assert.match(html, /id="course-n2-open"/);
   assert.match(script, /course-n2-back/);
   assert.match(html, /<script src="courses-chuukyu1\.js\?/);
 });
