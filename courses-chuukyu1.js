@@ -54,6 +54,20 @@
     be: "Адкрыць усе 773 карткі"
   };
 
+  const VOCABULARY_ACTION_COPY = {
+    fr: "Ouvrir les 606 questions",
+    en: "Open all 606 questions",
+    vi: "Mở 606 câu hỏi",
+    "zh-CN": "打开全部606道题",
+    "zh-TW": "開啟全部606題",
+    ko: "606문항 모두 열기",
+    es: "Abrir las 606 preguntas",
+    it: "Apri tutte le 606 domande",
+    ne: "६०६ वटै प्रश्न खोल्नुहोस्",
+    my: "မေးခွန်း ၆၀၆ ခုလုံးကို ဖွင့်ရန်",
+    be: "Адкрыць усе 606 пытанняў"
+  };
+
   function currentLanguage() {
     return window.getAppLanguage?.() || document.documentElement.lang || "fr";
   }
@@ -65,10 +79,15 @@
     });
     const kanjiAction = root.querySelector('[data-course-home="openKanjiStudy"]');
     if (kanjiAction) kanjiAction.textContent = KANJI_ACTION_COPY[currentLanguage()] || KANJI_ACTION_COPY.fr;
+    const vocabularyAction = root.querySelector('[data-course-home="openVocabulary"]');
+    if (vocabularyAction) vocabularyAction.textContent = VOCABULARY_ACTION_COPY[currentLanguage()] || VOCABULARY_ACTION_COPY.fr;
   }
 
   document.getElementById("courses-chuukyu1-open-kanji")?.addEventListener("click", () => {
     if (typeof screen === "function") screen("kanji-study");
+  });
+  document.getElementById("courses-chuukyu1-open-vocabulary")?.addEventListener("click", () => {
+    if (typeof screen === "function") screen("vocabulary");
   });
 
   const back = document.getElementById("courses-chuukyu1-back");
