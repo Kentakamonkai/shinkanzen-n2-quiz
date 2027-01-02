@@ -45,7 +45,7 @@ test("the overview is localized in all 11 supported application languages", () =
 test("the existing N2 course remains reachable from the overview", () => {
   assert.match(html, /id="course-n2-open"/);
   assert.match(html, /id="course-n2-back"/);
-  assert.ok(html.includes('<script src="./courses-chuukyu1.js?'), "the course overview script must be loaded");
+  assert.ok(html.includes('<script src="courses-chuukyu1.js?') || html.includes('<script src="./courses-chuukyu1.js?'), "the course overview script must be loaded");
 });
 
 test("the service worker precaches the new overview assets and refreshes its cache", () => {
