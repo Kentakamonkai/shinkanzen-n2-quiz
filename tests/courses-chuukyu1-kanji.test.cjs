@@ -55,5 +55,5 @@ test("the existing kanji study screen and all four data scripts remain loaded", 
 
 test("the service worker refreshes its cache for the kanji course entry point", () => {
   assert.match(serviceWorker, /akamonkai-study-pwa-v158/);
-  assert.ok(serviceWorker.includes('"\.\/courses-chuukyu1.js"'));
+  assert.ok(serviceWorker.includes('"./courses-chuukyu1.js"'));
 });
