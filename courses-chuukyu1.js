@@ -56,11 +56,6 @@
     if (typeof screen === "function") screen("dashboard");
   });
 
-  // The legacy N2 course remains available, but stays inside the N2 block.
-  document.getElementById("course-n2-open")?.addEventListener("click", () => {
-    if (typeof screen === "function") screen("course-n2");
-    window.KIMATSU_N2_COURSE?.open?.();
-  });
   if (typeof window.setAppLanguage === "function" && !window.setAppLanguage.__courseHomeWrapped) {
     const setLanguage = window.setAppLanguage;
     const wrapped = function (code) {
